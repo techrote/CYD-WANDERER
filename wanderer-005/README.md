@@ -25,3 +25,7 @@ The original renderer, display transport and scene loader are unchanged.
 - Physical touch, FPS and return journeys on the actual board are pending.
   This revision does not promote the underperforming grey scene or claim
   any FPS improvement.
+
+## COM9 witness
+
+The exact 005 binary above was written only to COM9's confirmed app partition and booted with ready and touch-ready telemetry. Its inherited startup banner incorrectly says stock-port-004; that is not a revision witness. See ../wanderer-006/README.md for the follow-up.
