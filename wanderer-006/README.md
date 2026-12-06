@@ -55,3 +55,13 @@ optical measurement, and resets after each report. Ending a benchmark
 restarts the selected scene as travel with the settings and pause restored;
 it does not claim to restore the old route position. ESP32 build passed;
 006 itself has not yet been flashed or hands-on qualified.
+
+## Live transfer witness on 005
+
+With the accelerated settings enabled at runtime, a 42-second COM9 capture
+recorded five consecutive in-scene transfers (two complete round trips).
+Scene generation advanced once per transfer; Crystal to Basalt took
+103.24–103.25 ms, and Basalt to Crystal took 123.94 ms. Ready remained true
+and input/telemetry drops stayed at zero. The capture did not witness
+deliberate left/right or BOOT actions, and does not certify touchscreen
+feel or LCD frame pacing.
