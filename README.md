@@ -23,3 +23,6 @@ COM14 is the dedicated prototype board on the original test rig. On another rig,
 Compile `tests/preview.cpp` with C++17 and the `src` include path (for example `c++ -std=c++17 -O2 -Isrc tests/preview.cpp -o preview`). Run it in the repo root to exercise target rejection, movement containment, arrivals, both scene switches, the release latch, renderer row bounds and depth order. It writes four RGB565-derived PPM views: opening, grove, landing, and lee shore. `python tests/contactsheet.py` assembles them into one PNG.
 
 Serial at 115200: `?` prints status; `o`, `c`, and `l` tap the projected overlook, grove and landing. `w` tries an unwalkable spot from the opening. These test the same picking and walking code, not the touch surface itself.
+
+After a fresh boot, `powershell -ExecutionPolicy Bypass -File tests/commission.ps1 -Port COM14` runs the on-board route and out-and-back scene-switch smoke test. Do not touch the panel until it finishes.
+
