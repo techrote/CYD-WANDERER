@@ -1,5 +1,7 @@
 # CYD WANDERER
 
+> **Baseline reset.** The standalone re-creation below and the [guided-travel experiment](direct-visions/README.md) are archived prototypes, not the foundation for CYD-WANDERER. The next baseline is unmodified CYD-VISI0NS, qualified on the actual CYD with original atlas scene #090 and its native display pipeline. Do not flash these experiments as the baseline.
+
 **Crystal Floodlands**, a quiet walk on the classic ESP32-2432S028R. The prototype interprets [VISI0NS atlas #090](https://github.com/techrote/CYD-VISI0NS/blob/main/docs/fx-atlas/families/foundation-96.md) as a walkable moonlit shore, not as a port of the original heightfield scene.
 
 - Tap dry ground ahead to walk there; the small mint brackets confirm a destination. The sea and far islands are scenic.
