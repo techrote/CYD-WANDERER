@@ -1,0 +1,99 @@
+--- a/src/population/worlds.cpp
++++ b/src/population/worlds.cpp
+@@ -159,6 +159,73 @@
+       else storeMaterial(unsigned(i), Stone);
+     }
+   }
++
++#if defined(VISIONS_RIFT_SIDE_CHASMS)
++  // Carve only the canyon shoulders, once at initialization. The original
++  // river, travel update, collision predicate and renderer remain unchanged.
++  void carveRiftChasms(uint32_t seed) {
++    struct Point { int x, y; };
++    uint32_t rng = mix(seed ^ 0x6aa7b3e1u);
++    const auto pick = [&](unsigned n) { return int(random32(rng) % n); };
++    const auto carve = [&](Point a, Point b, int width) {
++      const int dx=b.x-a.x, dy=b.y-a.y, denom=dx*dx+dy*dy;
++      const int radius=width+5;
++      if (!denom) return;
++      for (int y=std::min(a.y,b.y)-radius; y<=std::max(a.y,b.y)+radius; ++y) {
++        for (int x=std::min(a.x,b.x)-radius; x<=std::max(a.x,b.x)+radius; ++x) {
++          const int wx=x&127, wy=y&127;
++          if (wrappedDistance(wy,riftCenterCell(seed,unsigned(wx)))<=8) continue;
++          const int t=std::max(0,std::min(denom,(x-a.x)*dx+(y-a.y)*dy));
++          const int ex=(x-a.x)*16-dx*t*16/denom;
++          const int ey=(y-a.y)*16-dy*t*16/denom;
++          const int d2=ex*ex+ey*ey;
++          const int n=int(worldNoise(seed^0x431adecbu,wx,wy,4));
++          const int floorRadius=width*16+(n-128)/18;
++          if (d2>(radius*16)*(radius*16)) continue;
++          int tier=0;
++          while (tier<4 && d2>(floorRadius+tier*19)*(floorRadius+tier*19)) ++tier;
++          if (tier==4 && d2>(floorRadius+4*19)*(floorRadius+4*19)) continue;
++          // Basal tier <80 is traversable at #55's eye of 88; the first
++          // shoulder tier deliberately blocks, exactly as in the main rift.
++          const int h=tier==0 ? 64+n/24 : 81+(tier-1)*17+n/30;
++          const unsigned i=unsigned(wy*128+wx);
++          if (h>=height_[i]) continue;
++          height_[i]=uint8_t(h);
++          const bool crystal=tier>=2 && n>179 &&
++            worldNoise(seed^0x304f73a1u,wx,wy,16)>142;
++          storeMaterial(i, crystal?Crystal:tier&1?Stone:Sand);
++        }
++      }
++    };
++    // Three approximately perpendicular mouths per bank. The first two
++    // link beyond the bend; the third is a fork with two turnable termini.
++    for (int side : {-1,1}) {
++      const int anchors[3]={side<0?24:39,side<0?64:79,side<0?104:115};
++      Point ends[3]{};
++      for(int i=0;i<3;++i) {
++        const int x=anchors[i]+pick(7)-3;
++        const int cy=riftCenterCell(seed,unsigned(x));
++        const int width=5+pick(2);
++        const Point mouth{x,cy+side*7};
++        const Point throat{x,cy+side*(24+pick(4))};
++        const Point elbow{x+(pick(2)?1:-1)*(5+pick(4)),cy+side*(34+pick(3))};
++        ends[i]={elbow.x+pick(7)-3,cy+side*(44+pick(4))};
++        carve(mouth,throat,width);
++        carve(throat,elbow,width);
++        carve(elbow,ends[i],width);
++      }
++      const Point bend{(ends[0].x+ends[1].x)/2,
++          (ends[0].y+ends[1].y)/2+side*(5+pick(2))};
++      carve(ends[0],bend,5);
++      carve(bend,ends[1],5);
++      const Point end=ends[2];
++      for(int direction : {-1,1}) {
++        const Point spur{end.x+direction*(8+pick(3)),end.y-side*(1+pick(3))};
++        carve(end,spur,5);
++      }
++    }
++  }
++#endif
+ 
+   void buildRift(uint32_t seed) {
+     for (int y = 0; y < 128; ++y) for (int x = 0; x < 128; ++x) {
+@@ -192,6 +259,9 @@
+       }
+       height_[i] = uint8_t(clamp8(height));
+     }
++#if defined(VISIONS_RIFT_SIDE_CHASMS)
++    carveRiftChasms(seed);
++#endif
+   }
+ 
+   void buildCity(uint32_t seed) {
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -70,3 +70,10 @@
+ build_flags =
+   ${env:cyd.build_flags}
+   -DVISIONS_WANDERER=1
++
++; Experimental #55 map. Stock cyd-wanderer remains the preserved baseline.
++[env:cyd-wanderer-rift-chasms]
++extends = env:cyd-wanderer
++build_flags =
++  ${env:cyd-wanderer.build_flags}
++  -DVISIONS_RIFT_SIDE_CHASMS=1
