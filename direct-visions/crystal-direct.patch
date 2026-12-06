@@ -1,0 +1,163 @@
+diff --git a/include/visions/scene.h b/include/visions/scene.h
+index 07f03a5..657605b 100644
+--- a/include/visions/scene.h
++++ b/include/visions/scene.h
+@@ -90,6 +90,10 @@ class Scene {
+   // changes. Most scenes intentionally retain the default full-frame path.
+   virtual bool contentBounds(ContentBounds&) const { return false; }
+   virtual bool supportsParallelUpdate() const { return false; }
++  // Opt-in application controls. Existing scenes remain unchanged.
++  virtual bool enableGuidedView() { return false; }
++  virtual bool guidedView() const { return false; }
++  virtual bool pickGuidedDestination(int, int) { return false; }
+ };
+ inline uint32_t random32(uint32_t& state) {
+   if (!state) state = 0x6d2b79f5u;
+diff --git a/platformio.ini b/platformio.ini
+index c2eaab0..2f98911 100644
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -64,3 +64,10 @@ build_flags =
+   ${env:cyd-serial-ota-experimental.build_flags}
+   -DVISIONS_OTA_QUALIFICATION_REJECT=1
+ 
++
++; CYD-WANDERER exact VISI0NS renderer experiment.
++[env:cyd-wanderer-crystal]
++extends = env:cyd
++build_flags =
++  ${env:cyd.build_flags}
++  -DWANDERER_CRYSTAL_DIRECT=1
+diff --git a/src/app/app.cpp b/src/app/app.cpp
+index 65453eb..144611c 100644
+--- a/src/app/app.cpp
++++ b/src/app/app.cpp
+@@ -102,6 +102,7 @@ void App::input(const InputSample& s) {
+   if(s.down) {
+     if(!touch_down_) { touch_down_=true; touch_drag_=false; touch_start_x_=x; touch_start_y_=y; touch_start_ms_=s.time_ms; }
+     if(std::abs(x-touch_start_x_)+std::abs(y-touch_start_y_)>8) touch_drag_=true;
++    if(scene_ && scene_->guidedView()) return;
+     if(touch_drag_ && (!hud_ || touch_start_y_>=34) && (!hud_ || touch_start_y_<kHeight-30)) {
+       setParameters(static_cast<float>(x)/(kWidth-1),static_cast<float>(kHeight-1-y)/(kHeight-1));
+     }
+@@ -110,6 +111,10 @@ void App::input(const InputSample& s) {
+   if(!touch_down_) return;
+   touch_down_=false;
+   if(touch_drag_) return;
++  if(scene_ && scene_->guidedView()) {
++    if(s.time_ms-touch_start_ms_<650) scene_->pickGuidedDestination(touch_start_x_,touch_start_y_);
++    return;
++  }
+   if(s.time_ms-touch_start_ms_>=650) { action(Action::Pause); return; }
+   if(!hud_) { hud_=true; return; }
+   if(touch_start_y_<34) {
+diff --git a/src/platform/esp32/main.cpp b/src/platform/esp32/main.cpp
+index eee12bf..3425c20 100644
+--- a/src/platform/esp32/main.cpp
++++ b/src/platform/esp32/main.cpp
+@@ -455,9 +455,21 @@ void setup() {
+   if(!app){fail("Application allocation failed");return;}
+   display::Config cfg;cfg.strip_rows=VISIONS_DEFAULT_STRIP_ROWS;
+   if(!pipeline.configure(cfg,strips[0],strips[1],kWidth*kMaxRows)){fail("Pipeline initialization failed");return;}
++#if defined(WANDERER_CRYSTAL_DIRECT)
++  const int initial=findScene("renaissance");
++#else
+   const int initial=findScene("gate");
++#endif
+   if(!select(initial>=0?static_cast<size_t>(initial):0,0)){fail("Initial scene failed");return;}
+-  app->setHud(true);ready=true;previous_loop_us=esp_timer_get_time();
++#if defined(WANDERER_CRYSTAL_DIRECT)
++  app->setPalette(2);
++  if(!app->scene()->enableGuidedView()){fail("Crystal guidance failed");return;}
++  app->setHud(false);
++  Serial.println("CYD-WANDERER crystal-direct-002");
++#else
++  app->setHud(true);
++#endif
++  ready=true;previous_loop_us=esp_timer_get_time();
+ #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+   telemetry.line("{\"type\":\"build_marker\",\"value\":\"%s\"}",kFirmwareBuildMarker);
+ #endif
+diff --git a/src/population/worlds.cpp b/src/population/worlds.cpp
+index 750ec49..e5e1c11 100644
+--- a/src/population/worlds.cpp
++++ b/src/population/worlds.cpp
+@@ -107,6 +107,8 @@ class Worlds final : public Scene {
+   int camera_eye_ = 0;
+   unsigned preset_ = 0;
+   uint8_t max_height_ = 0;
++  bool guided_ = false;
++  int guide_remaining_q8_ = 0;
+   const unsigned family_;
+ #if !defined(ARDUINO)
+   const bool grouped_columns_;
+@@ -650,6 +652,52 @@ class Worlds final : public Scene {
+     out = {camera_x_, camera_y_, camera_eye_, angle_, frame_};
+   }
+ #endif
++  bool enableGuidedView() override {
++    if (preset_ != 3 || frame_ != 0) return false;
++    guided_ = true;
++    // Match the published Foundation atlas pose: Tidal, default seed, 240
++    // stock camera ticks at .5/.5. Only the final projection is needed.
++    for (unsigned i=0;i<240;++i) {
++      updateRenaissance(0.5f,0.5f);
++      ++frame_;
++    }
++    project(0.5f);
++    return true;
++  }
++  bool guidedView() const override { return guided_; }
++  bool pickGuidedDestination(int x, int y) override {
++    if (!guided_ || x<0 || x>=kWidth || y<0 || y>=kHeight) return false;
++    // One column of the same front-to-back occlusion test as projectColumns.
++    // Pick the surface that actually contributed this pixel, not a plane
++    // behind a crystal or a synthetic test normally unavailable to touch.
++    constexpr int focal=64;
++    const int dx=sine(angle_+16384u),dy=sine(angle_);
++    const int rx=(dx-dy*(x-kWidth/2)/190)/128;
++    const int ry=(dy+dx*(x-kWidth/2)/190)/128;
++    const int horizon=horizon_override_>=0 ? horizon_override_ : horizon_base_+sine(angle_*2u)/11000;
++    int roof=kHeight;
++    for (int z=2;z<=168 && roof>y;++z) {
++      const int wx=((camera_x_+rx*z)>>8)&127, wy=((camera_y_+ry*z)>>8)&127;
++      const unsigned i=unsigned(wy*128+wx);
++      const int numerator=(camera_eye_-height_[i])*focal;
++      if (!voxelVisible(numerator,z,roof-horizon)) continue;
++      const unsigned m=loadMaterial(i);
++      if (m==Air) continue;
++      const int top=std::max(0,horizon+divideByDepth(numerator,unsigned(z)));
++      if(top>=roof) continue;
++      if(y>=top) {
++        // The retained stock Crystal camera is a guided waterway. Walk
++        // navigation on dry islands requires its own qualified control mode.
++        const int progress=rx*z;
++        if(m!=River || progress<128 || progress>30*256) return false;
++        if(wrappedDistance(wy,riftCenterCell(route_phase_,unsigned(wx)))>5) return false;
++        guide_remaining_q8_=progress;
++        return true;
++      }
++      roof=top;
++    }
++    return false;
++  }
+   const SceneInfo& info() const override {
+     return kInfo[family_ == 1 ? RenaissanceIndex : family_ == 2 ? ExpeditionIndex : WorldsIndex];
+   }
+@@ -703,7 +751,15 @@ class Worlds final : public Scene {
+   void update(const FrameContext& f) override {
+     horizon_override_ = f.horizon_row;
+     const float altitude = unit(f.params.y);
+-    if (preset_ >= 3) {
++    if (guided_) {
++      if (guide_remaining_q8_<=0) return;
++      const int before=camera_x_;
++      // Preserve the stock route handler, camera altitude and collision.
++      updateRenaissance(0.5f,std::clamp(float(guide_remaining_q8_-9)/12.0f,0.0f,0.5f));
++      const int progress=(camera_x_-before)&32767;
++      guide_remaining_q8_=progress>0?std::max(0,guide_remaining_q8_-progress):0;
++      if(!progress)return;
++    } else if (preset_ >= 3) {
+       updateRenaissance(altitude, unit(f.params.x));
+     } else if (preset_ == 2) {
+       // X controls orbit pace (16..32 phase units per frame, never zero).
