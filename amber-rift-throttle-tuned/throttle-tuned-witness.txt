@@ -1,0 +1,6 @@
+throttle-tuned-witness.cpp
+sine.cpp
+sine_table.cpp
+registry-subset.cpp
+Generating Code...
+PASS: +200/0/-100 slider and +100 midpoint, 2x displacement, full-rate yaw ramp/release/reversal/wrap/cancel, stationary smooth turning and stable heading, 2x bank collision and tap-stop/resume. Also passed previous 4096 stock displacement comparisons and signed gesture regressions.

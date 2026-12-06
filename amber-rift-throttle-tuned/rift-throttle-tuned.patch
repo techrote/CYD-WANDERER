@@ -1,0 +1,70 @@
+--- a/include/visions/course.h
++++ b/include/visions/course.h
+@@ -28,6 +28,16 @@
+ struct RiftThrottle {
+   static constexpr int full=1024, tick=43, frac=32768*full;
+   int current=full, target=full, resume=full, rx=0, ry=0;
++#if defined(VISIONS_RIFT_TOUCH_TUNED)
++  // Heading units per simulation tick; retain the original peak rate.
++  static constexpr int turnMax=196, turnStep=20;
++  int turnRate=0;
++  void rotate(uint32_t& heading,int steer) {
++    const int err=turnMax*steer-turnRate;
++    turnRate+=err>turnStep?turnStep:err< -turnStep?-turnStep:err;
++    heading=(heading+uint32_t(turnRate))&65535u;
++  }
++#endif
+   int x0=0,y0=0;
+   uint32_t start=0;
+   bool captured=false, dragging=false, displaced=false;
+@@ -37,8 +47,13 @@
+     const int d=neutral-y;
+     const int a=d<0?-d:d;
+     if(a<=halfDead)return 0;
+-    const int v=(a-halfDead)*full/(neutral-edge-halfDead);
+-    const int u=v>full?full:v;
++#if defined(VISIONS_RIFT_TOUCH_TUNED)
++    const int cap=d<0?full:2*full;
++#else
++    const int cap=full;
++#endif
++    const int v=(a-halfDead)*cap/(neutral-edge-halfDead);
++    const int u=v>cap?cap:v;
+     return d<0?-u:u;
+   }
+ 
+@@ -55,6 +70,9 @@
+         else target=resume;
+       }
+       cancel(c);
++#if defined(VISIONS_RIFT_TOUCH_TUNED)
++      if(x<0)turnRate=0; // Modal input cancellation is not a physical release.
++#endif
+       return true;
+     }
+     const bool center=x>=kWidth/3 && x<2*kWidth/3;
+--- a/src/population/worlds.cpp
++++ b/src/population/worlds.cpp
+@@ -440,6 +440,10 @@
+   RiftThrottle throttle_;
+ #endif
+   void updateTravel() {
++#if defined(VISIONS_RIFT_TOUCH_TUNED)
++    if(preset_==1) throttle_.rotate(angle_,course_.steer);
++    else
++#endif
+     course_.rotate(angle_);
+     int dx=0,dy=0;
+ #if defined(VISIONS_RIFT_TOUCH_THROTTLE)
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -84,3 +84,9 @@
+ build_flags =
+   ${env:cyd-wanderer-rift-chasms.build_flags}
+   -DVISIONS_RIFT_TOUCH_THROTTLE=1
++
++[env:cyd-wanderer-rift-throttle-tuned]
++extends = env:cyd-wanderer-rift-throttle
++build_flags =
++  ${env:cyd-wanderer-rift-throttle.build_flags}
++  -DVISIONS_RIFT_TOUCH_TUNED=1

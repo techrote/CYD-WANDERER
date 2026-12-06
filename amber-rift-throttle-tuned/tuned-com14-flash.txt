@@ -1,0 +1,48 @@
+esptool.py v4.11.0
+Serial port COM14
+WARNING: Pre-connection option "no_reset" was selected. Connection may fail if the chip is not in bootloader or flasher stub mode.
+Connecting...
+Chip is ESP32-D0WD-V3 (revision v3.1)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: b4:a6:4a:7c:15:b4
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00010000 to 0x000bbfff...
+Compressed 704352 bytes to 433456...
+Writing at 0x00010000... (3 %)
+Writing at 0x00017280... (7 %)
+Writing at 0x00021205... (11 %)
+Writing at 0x000302f5... (14 %)
+Writing at 0x0003cb30... (18 %)
+Writing at 0x000426e3... (22 %)
+Writing at 0x00047a56... (25 %)
+Writing at 0x0004c983... (29 %)
+Writing at 0x00051abf... (33 %)
+Writing at 0x000569cd... (37 %)
+Writing at 0x0005bd95... (40 %)
+Writing at 0x00060f4f... (44 %)
+Writing at 0x0006679b... (48 %)
+Writing at 0x0006bbee... (51 %)
+Writing at 0x00071925... (55 %)
+Writing at 0x000775ff... (59 %)
+Writing at 0x0007c9d7... (62 %)
+Writing at 0x000821af... (66 %)
+Writing at 0x00087324... (70 %)
+Writing at 0x0008cc6c... (74 %)
+Writing at 0x00092532... (77 %)
+Writing at 0x00097d29... (81 %)
+Writing at 0x0009d3e5... (85 %)
+Writing at 0x000a2c34... (88 %)
+Writing at 0x000abf4c... (92 %)
+Writing at 0x000b3e71... (96 %)
+Writing at 0x000b951a... (100 %)
+Wrote 704352 bytes (433456 compressed) at 0x00010000 in 10.3 seconds (effective 547.7 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
