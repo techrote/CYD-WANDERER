@@ -1,0 +1,176 @@
+--- a/include/visions/course.h
++++ b/include/visions/course.h
+@@ -21,4 +21,70 @@
+     dx=sx/32768;dy=sy/32768;rx=sx%32768;ry=sy%32768;
+   }
+ };
++
++#if defined(VISIONS_RIFT_TOUCH_THROTTLE)
++// Q10 speed; Q25 displacement retains the original fractional precision
++// at full speed and also keeps very small nonzero slider speeds moving.
++struct RiftThrottle {
++  static constexpr int full=1024, tick=43, frac=32768*full;
++  int current=full, target=full, resume=full, rx=0, ry=0;
++  int x0=0,y0=0;
++  uint32_t start=0;
++  bool captured=false, dragging=false, displaced=false;
++
++  static int speedAt(int y) {
++    constexpr int neutral=kHeight/2, halfDead=6, edge=10;
++    const int d=neutral-y;
++    const int a=d<0?-d:d;
++    if(a<=halfDead)return 0;
++    const int v=(a-halfDead)*full/(neutral-edge-halfDead);
++    const int u=v>full?full:v;
++    return d<0?-u:u;
++  }
++
++  void cancel(CourseControl& c) {
++    captured=dragging=displaced=false;
++    c.input(0,false);
++  }
++
++  bool touch(CourseControl& c,int x,int y,bool pressed,uint32_t ms) {
++    if(!c.active)return false;
++    if(!pressed) {
++      if(x>=0 && captured && !dragging && !displaced && ms-start<=350u) {
++        if(target!=0) {resume=target;target=0;}
++        else target=resume;
++      }
++      cancel(c);
++      return true;
++    }
++    const bool center=x>=kWidth/3 && x<2*kWidth/3;
++    if(!c.down && center) {
++      c.down=true;c.steer=0;
++      captured=true;dragging=displaced=false;
++      x0=x;y0=y;start=ms;
++      return true;
++    }
++    if(captured) {
++      const int dx=x-x0,dy=y-y0;
++      if(dx>8 || dx< -8)displaced=true;
++      if(dy>=8 || dy<=-8)dragging=true;
++      if(dragging) {
++        if(target!=0)resume=target;
++        target=speedAt(y);
++        if(target!=0)resume=target;
++      }
++      return true;
++    }
++    return c.input(x,true);
++  }
++
++  void delta(int cX,int cY,int stride,int& dx,int& dy) {
++    const int err=target-current;
++    current+=err>tick?tick:err< -tick?-tick:err;
++    if(current==0){dx=dy=0;rx=ry=0;return;}
++    const int sx=rx+current*stride*cX, sy=ry+current*stride*cY;
++    dx=sx/frac;dy=sy/frac;rx=sx%frac;ry=sy%frac;
++  }
++};
++#endif
+ }
+--- a/include/visions/scene.h
++++ b/include/visions/scene.h
+@@ -95,6 +95,9 @@
+   // travel hooks. This does not participate in render or strip ownership.
+   virtual bool beginTravel() { return false; }
+   virtual bool travelInput(int, bool) { return false; }
++#if defined(VISIONS_RIFT_TOUCH_THROTTLE)
++  virtual bool travelTouch(int x,int,bool down,uint32_t) {return travelInput(x,down);}
++#endif
+   virtual int takeTravelExit() { return -1; }
+   virtual bool deferredProjectionSupported() const { return false; }
+   virtual void refreshProjection(const FrameContext&) {}
+--- a/include/visions/app.h
++++ b/include/visions/app.h
+@@ -36,13 +36,20 @@
+   void step(bool defer_projection=false);
+   void refreshProjection();
+   void input(const InputSample& sample);
+-  void cancelInput() { touch_down_=false; touch_drag_=false; }
++  void cancelInput() {
++#if defined(VISIONS_RIFT_TOUCH_THROTTLE)
++    if(scene_)scene_->travelTouch(-1,-1,false,0);
++#endif
++    touch_down_=false;touch_drag_=false;
++  }
+   void setParameters(float x, float y);
+   bool setHorizonRow(int row);
+   void setPaused(bool paused) { paused_ = paused; }
+   void setHud(bool visible) {
+     if(hud_==visible)return;
++#if !defined(VISIONS_RIFT_TOUCH_THROTTLE)
+     if(scene_)scene_->travelInput(0,false);
++#endif
+     cancelInput();
+     hud_=visible;
+   }
+--- a/src/app/app.cpp
++++ b/src/app/app.cpp
+@@ -105,7 +105,12 @@
+ }
+ void App::input(const InputSample& s) {
+   if(!s.valid) return; // Invalid acquisition is not a release.
++#if defined(VISIONS_RIFT_TOUCH_THROTTLE)
++  if (!hud_ && scene_ && scene_->travelTouch(std::clamp(s.x,0,kWidth-1),
++      std::clamp(s.y,0,kHeight-1),s.down,s.time_ms)) return;
++#else
+   if (!hud_ && scene_ && scene_->travelInput(s.x,s.down)) return;
++#endif
+   const int x=std::clamp(s.x,0,kWidth-1), y=std::clamp(s.y,0,kHeight-1);
+   if(s.down) {
+     if(!touch_down_) { touch_down_=true; touch_drag_=false; touch_start_x_=x; touch_start_y_=y; touch_start_ms_=s.time_ms; }
+--- a/src/population/worlds.cpp
++++ b/src/population/worlds.cpp
+@@ -436,9 +436,18 @@
+   }
+ 
+   CourseControl course_;
++#if defined(VISIONS_RIFT_TOUCH_THROTTLE)
++  RiftThrottle throttle_;
++#endif
+   void updateTravel() {
+     course_.rotate(angle_);
+     int dx=0,dy=0;
++#if defined(VISIONS_RIFT_TOUCH_THROTTLE)
++    if(preset_==1) {
++      throttle_.delta(sine(angle_+16384u),sine(angle_),24,dx,dy);
++      course_.reverse=throttle_.current<0;
++    } else
++#endif
+     course_.delta(sine(angle_+16384u),sine(angle_),preset_==4?5:24,dx,dy);
+     const int nx=(camera_x_+dx)&32767,ny=(camera_y_+dy)&32767;
+     const int eye=cameraEye(.5f);
+@@ -742,9 +751,17 @@
+   bool beginTravel() override {
+     if(preset_!=1 && preset_!=3 && preset_!=4)return false;
+     course_=CourseControl{};course_.active=true;travel_=true;
++#if defined(VISIONS_RIFT_TOUCH_THROTTLE)
++    throttle_=RiftThrottle{};
++#endif
+     return true;
+   }
+   bool travelInput(int x,bool down) override {return course_.input(x,down);}
++#if defined(VISIONS_RIFT_TOUCH_THROTTLE)
++  bool travelTouch(int x,int y,bool down,uint32_t ms) override {
++    return preset_==1?throttle_.touch(course_,x,y,down,ms):travelInput(x,down);
++  }
++#endif
+   bool deferredProjectionSupported() const override {return true;}
+   void refreshProjection(const FrameContext& f) override {
+     project(travel_?.5f:unit(f.params.y),f.compute);
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -77,3 +77,10 @@
+ build_flags =
+   ${env:cyd-wanderer.build_flags}
+   -DVISIONS_RIFT_SIDE_CHASMS=1
++
++; Opt-in #55 control experiment; previous chasm and 008 targets stay unchanged.
++[env:cyd-wanderer-rift-throttle]
++extends = env:cyd-wanderer-rift-chasms
++build_flags =
++  ${env:cyd-wanderer-rift-chasms.build_flags}
++  -DVISIONS_RIFT_TOUCH_THROTTLE=1

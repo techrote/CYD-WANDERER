@@ -1,0 +1,6 @@
+throttle-witness.cpp
+sine.cpp
+sine_table.cpp
+registry-subset.cpp
+Generating Code...
+PASS: slider endpoints/neutral/monotonicity, bounded forward and reverse ramp, tap resume at partial negative speed, no long/cancelled tap, captured and unmodified edge gestures, 4096 exact full-speed movement comparisons, actual #55 stop/restart/reverse.
