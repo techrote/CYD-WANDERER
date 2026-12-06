@@ -1,6 +1,6 @@
 # CYD WANDERER
 
-**Current work:** [stock COM14 baseline](docs/stock-baseline-com14.md) and [Wanderer 003](wanderer-003/README.md), which adds only continuous three-zone movement and in-scene transfers. Hardware qualification of 003 is pending.
+**Current work:** [stock COM14 baseline](docs/stock-baseline-com14.md) and [Wanderer 004](wanderer-004/README.md), which adds three-zone movement and in-scene transfers, with BOOT to open the stock controls. Hardware qualification of 004 is pending.
 
 > **Baseline reset.** The standalone re-creation below and the [guided-travel experiment](direct-visions/README.md) are archived prototypes, not the foundation for CYD-WANDERER. The next baseline is unmodified CYD-VISI0NS, qualified on the actual CYD with original atlas scene #090 and its native display pipeline. Do not flash these experiments as the baseline.
 
