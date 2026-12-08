@@ -1,0 +1,203 @@
+{
+  "status": "PASS",
+  "checks": 47,
+  "cases": [
+    {
+      "name": "valid single-root ZIP",
+      "pass": true
+    },
+    {
+      "name": "unsafe ZIP name ../escape",
+      "rejected": true
+    },
+    {
+      "name": "unsafe ZIP name package/../../escape",
+      "rejected": true
+    },
+    {
+      "name": "unsafe ZIP name /absolute/file",
+      "rejected": true
+    },
+    {
+      "name": "unsafe ZIP name package/C:/escape",
+      "rejected": true
+    },
+    {
+      "name": "unsafe ZIP name package/back\\slash",
+      "rejected": true
+    },
+    {
+      "name": "unsafe ZIP name package/con.txt",
+      "rejected": true
+    },
+    {
+      "name": "unsafe ZIP name package/file. ",
+      "rejected": true
+    },
+    {
+      "name": "unsafe ZIP name package/query?.txt",
+      "rejected": true
+    },
+    {
+      "name": "unsafe ZIP name package/star*.txt",
+      "rejected": true
+    },
+    {
+      "name": "case collision",
+      "rejected": true
+    },
+    {
+      "name": "multiple roots",
+      "rejected": true
+    },
+    {
+      "name": "symlink",
+      "rejected": true
+    },
+    {
+      "name": "named pipe",
+      "rejected": true
+    },
+    {
+      "name": "file ancestor",
+      "rejected": true
+    },
+    {
+      "name": "case-insensitive file ancestor",
+      "rejected": true
+    },
+    {
+      "name": "directory payload",
+      "rejected": true
+    },
+    {
+      "name": "payload CRC differs from central directory",
+      "rejected": true
+    },
+    {
+      "name": "duplicate JSON keys",
+      "rejected": true
+    },
+    {
+      "name": "incorrect manifest digest",
+      "rejected": true
+    },
+    {
+      "name": "omitted inventory member",
+      "rejected": true
+    },
+    {
+      "name": "S3 chip identity",
+      "rejected": true
+    },
+    {
+      "name": "80MHz image",
+      "rejected": true
+    },
+    {
+      "name": "corrupted segment",
+      "rejected": true
+    },
+    {
+      "name": "corrupted digest",
+      "rejected": true
+    },
+    {
+      "name": "corrupted partition MD5",
+      "rejected": true
+    },
+    {
+      "name": "truncated partition table",
+      "rejected": true
+    },
+    {
+      "name": "swapped tangent ELF/map",
+      "rejected": true
+    },
+    {
+      "name": "actual embedded module and optional docs link",
+      "pass": true
+    },
+    {
+      "name": "runtime dependency <script src=\"https://example.invalid/required.js\"></script>",
+      "rejected": true
+    },
+    {
+      "name": "runtime dependency <script>fetch(\"https://example.invalid/required\")</script>",
+      "rejected": true
+    },
+    {
+      "name": "runtime dependency <img src=\"../outside.png\">",
+      "rejected": true
+    },
+    {
+      "name": "runtime dependency <script type=\"module\">import {x} from \"https://example.invalid/module.js\";</script>",
+      "rejected": true
+    },
+    {
+      "name": "external WASM fetch path",
+      "rejected": true
+    },
+    {
+      "name": "WASM bad magic",
+      "rejected": true
+    },
+    {
+      "name": "WASM truncated body",
+      "rejected": true
+    },
+    {
+      "name": "whole browser archive, strict Git binding and fresh extraction",
+      "pass": true
+    },
+    {
+      "name": "altered non-build copied notice",
+      "rejected": true
+    },
+    {
+      "name": "coherently rebound non-build notice differs from Git blob",
+      "rejected": true
+    },
+    {
+      "name": "omitted mandatory non-build input",
+      "rejected": true
+    },
+    {
+      "name": "omitted package copy mapping",
+      "rejected": true
+    },
+    {
+      "name": "donor identity differs from committed intake",
+      "rejected": true
+    },
+    {
+      "name": "stale human-readable checksum inventory",
+      "rejected": true
+    },
+    {
+      "name": "build output changed after receipt",
+      "rejected": true
+    },
+    {
+      "name": "coherently forged source receipt differs from actual Git blob",
+      "rejected": true
+    },
+    {
+      "name": "coherent receipt omits a donor production dependency",
+      "rejected": true
+    },
+    {
+      "name": "false Git commit/tree relation",
+      "rejected": true
+    }
+  ],
+  "firmware_executed": false,
+  "serial_access": false,
+  "git_fixture": {
+    "scope": "Synthetic temporary Git object store, actual current bytes",
+    "parent": "ba9fcb8f2466be1a0a30761788c8f627c84e3ec5",
+    "commit": "260134fb87a82f95593e567494112af6ac6f791c",
+    "shared_branch_or_ref_changed": false
+  },
+  "verifier_sha256": "95705b06729cc5a43dc73a054e7384cb70a15f51cc401306602448627cfe430e"
+}

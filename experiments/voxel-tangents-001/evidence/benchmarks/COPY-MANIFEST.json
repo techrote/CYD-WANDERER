@@ -1,0 +1,79 @@
+{
+  "scope": "Byte-for-byte evidence copies; original receipts are unmodified; executable binaries and large captures intentionally omitted",
+  "files": [
+    {
+      "source": "build/benchmarks-interleaved/20261208T192053Z/SUMMARY.md",
+      "copy": "evidence/benchmarks/SUMMARY.md",
+      "sha256": "0bfb52db42fc9de6314553b5627f9c27cc06fea3798b14cdf1b86c4863b0628f",
+      "bytes": 1821
+    },
+    {
+      "source": "build/benchmarks-interleaved/20261208T192053Z/benchmark.json",
+      "copy": "evidence/benchmarks/benchmark.json",
+      "sha256": "3743487b8da5b0e661cbbbc5a44e6c8f3db520cf726c1671c0a25ff87d4df7e1",
+      "bytes": 29219
+    },
+    {
+      "source": "build/benchmarks-interleaved/20261208T192053Z/compile.log",
+      "copy": "evidence/benchmarks/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "build/benchmarks-interleaved/20261208T192053Z/frame-samples.csv",
+      "copy": "evidence/benchmarks/frame-samples.csv",
+      "sha256": "2b0b6010e8a83b1200b7dde97a43dbfbb3ea164661879042069729d259c4f3ed",
+      "bytes": 336058
+    },
+    {
+      "source": "build/benchmarks-interleaved/20261208T192053Z/original-sequential-benchmark.json",
+      "copy": "evidence/benchmarks/original-sequential-benchmark.json",
+      "sha256": "f8eefb16df8b6f50ddf4414c5ff337cbc50750e147572f8bc44f97711330e8e9",
+      "bytes": 4952
+    },
+    {
+      "source": "build/benchmarks-interleaved/20261208T192053Z/receipt.json",
+      "copy": "evidence/benchmarks/receipt.json",
+      "sha256": "6147c4e057b5e0abafb69edc53857d24d419bbcd04478e64bdea90254f6dfbd2",
+      "bytes": 7968
+    },
+    {
+      "source": "build/benchmarks-interleaved/20261208T192053Z/reset-samples.csv",
+      "copy": "evidence/benchmarks/reset-samples.csv",
+      "sha256": "e0004983146d59b7d34e42b073ceaa86b428801222815b62020960ad35cf8f13",
+      "bytes": 82062
+    },
+    {
+      "source": "build/benchmarks-interleaved/20261208T192053Z/stderr.log",
+      "copy": "evidence/benchmarks/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "build/benchmarks-interleaved/20261208T192053Z/stdout.log",
+      "copy": "evidence/benchmarks/stdout.log",
+      "sha256": "240e5df27fb29c6a888fa291324ed3acae5cc5fbbf3af72b8f2a7d55ebffa85a",
+      "bytes": 551
+    },
+    {
+      "source": "build/benchmarks-interleaved/original-sequential-origin.json",
+      "copy": "evidence/benchmarks/original-sequential-origin.json",
+      "sha256": "7c5ce4b55355b69e627050796d223e15efd34266bd768eefe821bff95e8dcaba",
+      "bytes": 274
+    }
+  ],
+  "derived_files": {
+    "README.md": {
+      "sha256": "f6a40fb457479a280939a71f16e0610e60c5923c6199e3f00acfcb51f371e20f",
+      "bytes": 4248
+    },
+    "REPORT-TABLES.md": {
+      "sha256": "2c5f7f26f9f7dee358854f4e2030aeb959cae6aad839e988687a6883caad07be",
+      "bytes": 5083
+    },
+    "table-audit.json": {
+      "sha256": "2e4b042b54eb612e26c92e1aaa90d3ea48ed4e0d0617edcd1d9b83e2b05b66ac",
+      "bytes": 1350
+    }
+  }
+}

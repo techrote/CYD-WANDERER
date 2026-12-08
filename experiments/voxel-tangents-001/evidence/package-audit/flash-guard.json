@@ -1,0 +1,279 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "checks": 24,
+  "cases": [
+    {
+      "name": "default local validation aviator",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "default local validation sideworld",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "default local validation isometric",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "no default mode",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "write lacks every identity",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "missing --port",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "missing --expected-mac",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "missing --board",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "malformed MAC",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "unpinned esptool",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "unexpected chip MAC",
+      "pass": true,
+      "mocked_subprocess_calls": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-m",
+            "esptool",
+            "--chip",
+            "esp32",
+            "--port",
+            "UNITTEST-NO-PHYSICAL-DEVICE",
+            "--before",
+            "default_reset",
+            "--after",
+            "no_reset",
+            "read_mac"
+          ],
+          "kwargs": {
+            "text": true,
+            "capture_output": true,
+            "check": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROM/chip read rejected",
+      "pass": true,
+      "mocked_subprocess_calls": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-m",
+            "esptool",
+            "--chip",
+            "esp32",
+            "--port",
+            "UNITTEST-NO-PHYSICAL-DEVICE",
+            "--before",
+            "default_reset",
+            "--after",
+            "no_reset",
+            "read_mac"
+          ],
+          "kwargs": {
+            "text": true,
+            "capture_output": true,
+            "check": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "typed confirmation declined",
+      "pass": true,
+      "mocked_subprocess_calls": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-m",
+            "esptool",
+            "--chip",
+            "esp32",
+            "--port",
+            "UNITTEST-NO-PHYSICAL-DEVICE",
+            "--before",
+            "default_reset",
+            "--after",
+            "no_reset",
+            "read_mac"
+          ],
+          "kwargs": {
+            "text": true,
+            "capture_output": true,
+            "check": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "fully explicit intended write is intercepted",
+      "pass": true,
+      "mocked_subprocess_calls": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-m",
+            "esptool",
+            "--chip",
+            "esp32",
+            "--port",
+            "UNITTEST-NO-PHYSICAL-DEVICE",
+            "--before",
+            "default_reset",
+            "--after",
+            "no_reset",
+            "read_mac"
+          ],
+          "kwargs": {
+            "text": true,
+            "capture_output": true,
+            "check": true
+          }
+        },
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-m",
+            "esptool",
+            "--chip",
+            "esp32",
+            "--port",
+            "UNITTEST-NO-PHYSICAL-DEVICE",
+            "--baud",
+            "115200",
+            "--before",
+            "default_reset",
+            "--after",
+            "hard_reset",
+            "write_flash",
+            "--flash_mode",
+            "dio",
+            "--flash_freq",
+            "40m",
+            "--flash_size",
+            "4MB",
+            "0x1000",
+            "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/package-verification/flash-guard-kemegrxb/extracted-cgcu303o/CYD-VOXEL-TANGENTS-001-FIRMWARE/modes/sideworld/bootloader.bin",
+            "0x8000",
+            "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/package-verification/flash-guard-kemegrxb/extracted-cgcu303o/CYD-VOXEL-TANGENTS-001-FIRMWARE/modes/sideworld/partitions.bin",
+            "0xe000",
+            "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/package-verification/flash-guard-kemegrxb/extracted-cgcu303o/CYD-VOXEL-TANGENTS-001-FIRMWARE/modes/sideworld/boot_app0.bin",
+            "0x10000",
+            "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/package-verification/flash-guard-kemegrxb/extracted-cgcu303o/CYD-VOXEL-TANGENTS-001-FIRMWARE/modes/sideworld/firmware.bin"
+          ],
+          "kwargs": {
+            "check": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "omitted image cannot skip hashing",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "extra unlisted file rejected",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "nested manifest is not exempt from inventory",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "symbolic link rejected",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "changed image rejected before any device inspection",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "manifest alone cannot rebind produced image",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "image changed during confirmation is rechecked",
+      "pass": true,
+      "mocked_subprocess_calls": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-m",
+            "esptool",
+            "--chip",
+            "esp32",
+            "--port",
+            "UNITTEST-NO-PHYSICAL-DEVICE",
+            "--before",
+            "default_reset",
+            "--after",
+            "no_reset",
+            "read_mac"
+          ],
+          "kwargs": {
+            "text": true,
+            "capture_output": true,
+            "check": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "receipt cannot be rebound without SOURCE",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "changed flash offset rejected",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    },
+    {
+      "name": "coherent wrong OTA data rejected by pinned digest",
+      "pass": true,
+      "mocked_subprocess_calls": []
+    }
+  ],
+  "helper_sha256": "e4284286680473b378b3bb68819ccb461a1a22ac63edc80b2ab237eaf4092689",
+  "test_sha256": "44cefb21533cd2c052df98bf5f20c9e7b8685cc961e100e80a66c25bebaca441",
+  "fixture_archive_sha256": "0827096aac6a6784a37d1d94bb8291885318de7295d30e62d530f5e3e4750311",
+  "scope": "Repository helper; all subprocess/input/version boundaries injected; fresh package fixture only",
+  "real_subprocess_calls": 0,
+  "serial_access": false,
+  "physical_operations": []
+}

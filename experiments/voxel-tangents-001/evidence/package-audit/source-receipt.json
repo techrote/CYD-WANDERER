@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "utc": "2026-12-08T19:45:34.485112+00:00",
+  "scope": "Independent source review and actual preliminary ZIP extraction; final source-bound repackaging awaits another strict audit",
+  "workspace_head": "ba9fcb8f2466be1a0a30761788c8f627c84e3ec5",
+  "audited_files": {
+    "tools/verify_packages.py": {
+      "sha256": "95705b06729cc5a43dc73a054e7384cb70a15f51cc401306602448627cfe430e",
+      "bytes": 50067
+    },
+    "tests/test_package_verifier.py": {
+      "sha256": "dc9c1a2822ebce581c172418989b82e882001f957488d0a2ab6be88e43e0b6c0",
+      "bytes": 18262
+    },
+    "distribution/flash_verified.py": {
+      "sha256": "e4284286680473b378b3bb68819ccb461a1a22ac63edc80b2ab237eaf4092689",
+      "bytes": 10207
+    },
+    "tests/test_flash_guard.py": {
+      "sha256": "44cefb21533cd2c052df98bf5f20c9e7b8685cc961e100e80a66c25bebaca441",
+      "bytes": 10263
+    },
+    "distribution/FLASH-GUIDE.md": {
+      "sha256": "b21ebab89160655cd1c16330e72ce403c8ed47bb5a21847d3af5b45cf6d20a4d",
+      "bytes": 6497
+    },
+    "distribution/PHYSICAL-EVALUATION.md": {
+      "sha256": "21d07da33d6c8657b96693076b5e62304d88525228ffb47bf0284441741aeb7c",
+      "bytes": 4467
+    },
+    "tools/package.py": {
+      "sha256": "e59b47bd7692d162a97a92baadeadf2a9b56cffca099320b1294403e830eb0ba",
+      "bytes": 12640
+    }
+  },
+  "retained_evidence": {
+    "README.md": {
+      "sha256": "f856f283794ccaa2c5e3d4f73b4b81d9101a75036c882ef61f551b75afb6399f",
+      "bytes": 7087
+    },
+    "negative-fixture-storage-limit.json": {
+      "sha256": "821dd2412eeaaf340119205ba6d0e381990fa1ba0630f61e41ecf18a5d8aa9d4",
+      "bytes": 518
+    },
+    "verifier-selftest.json": {
+      "sha256": "13fe2e4176c8837e36bfaca65931b5a06511a96725ffe17f767f3a4e8c83378f",
+      "bytes": 4523
+    },
+    "initial-distributions-ba9fcb8.json": {
+      "sha256": "d34236ed5ef5a206bbd624c59783a06e3bc8ddd9b75c3b2108ba30997b76f485",
+      "bytes": 30694
+    },
+    "flash-guard.json": {
+      "sha256": "21d22d7f71673db4c29827fc49b239dfff2c240d33eb3829bbe8b3eca4bff1f3",
+      "bytes": 7708
+    }
+  },
+  "physical_operations": [],
+  "serial_access": false
+}

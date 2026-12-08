@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "elf_sha256": "4cd48d6988c50e4c4d00e52bb15adf753eda6ed8ccacc1ab2608a516b57c282c",
+  "target": "classic ESP32 / Xtensa ELF32",
+  "compiler_sizeof": {
+    "magic": 1413959217,
+    "version": 1,
+    "mode": 2,
+    "engine_bytes": 10684,
+    "mode_storage_bytes": 10392,
+    "dma_strip_bytes": 5120,
+    "dma_strip_count": 2,
+    "worker_stack_bytes": 4096,
+    "loop_stack_bytes": 8192,
+    "touch_queue_bytes": 384,
+    "elf_section": ".flash.rodata",
+    "elf_section_flags": 3,
+    "address": 1061164748
+  },
+  "static_dram_bytes": 25180,
+  "iram_sections_bytes": 62803,
+  "startup_game_allocations_bytes": 20924,
+  "explicit_game_dma_and_task_stack_payload_bytes": 33212,
+  "allocated_sections": {
+    ".rtc_noinit": 16,
+    ".iram0.vectors": 1027,
+    ".iram0.text": 61775,
+    ".dram0.data": 17172,
+    ".dram0.bss": 8008,
+    ".flash.appdesc": 256,
+    ".flash.rodata": 97392,
+    ".flash.text": 227291,
+    ".iram0.text_end": 1
+  },
+  "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+  "additional_runtime_costs": [
+    "RTOS task control blocks and worker semaphore",
+    "Arduino/ESP-IDF and peripheral driver allocations",
+    "LovyanGFX SPI DMA descriptors and driver state",
+    "allocator alignment/metadata and maximum simultaneous temporary storage"
+  ],
+  "physical_operations": []
+}

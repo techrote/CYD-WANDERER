@@ -469,6 +469,8 @@ class BrowserQualification:
             self.report["tested_web_files"] = self.start_hashes
             self.report["source_mismatches_at_end"] = [name for name, digest in self.report["build_receipt"]["inputs"].items()
                 if not (ROOT / name).is_file() or sha256(ROOT / name) != digest]
+            require(not self.report["source_mismatches_at_end"] or self.args.allow_stale_source,
+                    "Source changed during browser qualification: " + ", ".join(self.report["source_mismatches_at_end"]))
             self.report["all_passed"] = True
             self.report["qualification_scope"] = "full" if not self.args.skip_playthroughs and not self.report["source_mismatches"] and not self.report["source_mismatches_at_end"] else "preliminary"
             return 0

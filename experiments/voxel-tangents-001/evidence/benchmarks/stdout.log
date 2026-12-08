@@ -1,0 +1,8 @@
+qualified mode=0 scene=0 exact_frames=128 Fast_changed_frames=120
+qualified mode=0 scene=1 exact_frames=128 Fast_changed_frames=120
+qualified mode=0 scene=2 exact_frames=128 Fast_changed_frames=120
+qualified mode=1 scene=0 exact_frames=128 Fast_changed_frames=120
+qualified mode=1 scene=1 exact_frames=128 Fast_changed_frames=120
+qualified mode=1 scene=2 exact_frames=128 Fast_changed_frames=120
+qualified mode=2 scene=0 exact_frames=128 Fast_changed_frames=0
+PASS: 896 Reference/Balanced full-frame comparisons; 128 Isometric Fast alias comparisons.

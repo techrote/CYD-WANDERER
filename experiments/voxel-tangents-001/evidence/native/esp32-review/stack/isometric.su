@@ -1,0 +1,26 @@
+isometric.cpp:76:9:uint8_t tangents::isometric::Isometric::heightAt(int, int) const	32	static
+isometric.cpp:29:6:bool tangents::isometric::Isometric::isRoad(int, int) const	32	static
+isometric.cpp:40:6:void tangents::isometric::Isometric::buildWorld()	80	static
+isometric.cpp:76:9:uint8_t tangents::isometric::Isometric::heightAt(int, int) const	32	static
+isometric.cpp:79:9:uint8_t tangents::isometric::Isometric::materialAt(int, int) const	32	static
+isometric.cpp:83:5:int tangents::isometric::Isometric::supportHeight(float, float) const	48	static
+isometric.cpp:94:6:bool tangents::isometric::Isometric::traversable(float, float, int) const	32	static
+isometric.cpp:94:6:bool tangents::isometric::Isometric::traversable(float, float, int) const	32	static
+isometric.cpp:100:6:void tangents::isometric::Isometric::cancelInput()	32	static
+isometric.cpp:106:6:void tangents::isometric::Isometric::restoreCheckpoint()	48	static
+isometric.cpp:114:6:void tangents::isometric::Isometric::survey()	48	static
+isometric.cpp:195:6:void tangents::isometric::Isometric::project(float, float, float, int&, int&) const	48	static
+isometric.cpp:206:17:tangents::isometric::Isometric::Tile tangents::isometric::Isometric::projectTile(int, int) const	64	static
+isometric.cpp:215:6:void tangents::isometric::Isometric::prepare(float, const tangents::RenderSettings&)	64	static
+isometric.cpp:20:6:void tangents::isometric::Isometric::reset(uint8_t, uint32_t)	48	static
+isometric.cpp:243:6:static bool tangents::isometric::Isometric::topContains(const tangents::isometric::Isometric::Tile&, int, int)	32	static
+isometric.cpp:247:6:static bool tangents::isometric::Isometric::faceContains(const tangents::isometric::Isometric::Tile&, int, int)	32	static
+isometric.cpp:257:6:bool tangents::isometric::Isometric::pick(int, int, int&, int&) const	48	static
+isometric.cpp:127:6:void tangents::isometric::Isometric::tick(const tangents::Input&)	80	static
+isometric.cpp:267:10:static uint16_t tangents::isometric::Isometric::shade(uint16_t, unsigned int)	32	static
+isometric.cpp:271:10:static uint16_t tangents::isometric::Isometric::topColor(uint8_t, int, int, uint32_t)	48	static
+isometric.cpp:277:6:static void tangents::isometric::Isometric::span(int, int, int, int, int, uint16_t, uint16_t*)	32	static
+isometric.cpp:316:6:void tangents::isometric::Isometric::drawObjectsRow(const tangents::isometric::Isometric::Tile&, int, int, int, uint16_t*) const	80	static
+isometric.cpp:282:6:void tangents::isometric::Isometric::drawTileRow(const tangents::isometric::Isometric::Tile&, int, int, int, uint16_t*) const	112	static
+isometric.cpp:354:6:void tangents::isometric::Isometric::renderRow(int, int, int, uint16_t*) const	80	static
+isometric.cpp:377:8:tangents::Status tangents::isometric::Isometric::status() const	32	static

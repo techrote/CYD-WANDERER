@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "cases": [
+    {
+      "source_drift": false,
+      "exit_code": 0,
+      "reported_pass": true
+    },
+    {
+      "source_drift": true,
+      "exit_code": 1,
+      "reported_pass": false
+    }
+  ],
+  "runner_sha256": "55d3e32732849854aea8673d20448baeca6b3f1d0cc9676d7530498cbbf1686d",
+  "test_sha256": "d44f590ebfb7930fbbb8190af27357e654c4ed211cb0d3b28ce3de394c4be23e",
+  "scope": "Actual runner finalization with inert browser transport; no real browser or game qualification"
+}
