@@ -32,22 +32,22 @@ owner-directed write. Record the actual CPU/LCD configuration used.
 
 ## Mode-specific probes
 
-Aviator: test all three districts at level, maximum pitch, low clearance, high
+Aviator: test the original three districts and all five new courses at level, maximum pitch, low clearance, high
 altitude, slow/fast cruise and hover. Turn toward a visible pass, contact a real
 wall, climb while stopped, and resume. Compare row and projection workers
 independently at identical quality/scene/seed/input. Check that menu/focus-like
 cancellation requires deliberate cruise reacquisition. Verify ring occlusion,
-heading/clearance readings, world bounds and horizon stability.
+heading/clearance readings, world bounds and horizon stability. Complete contour legs, hold the inspection viewpoint, and confirm a true stable landing. Check altitude changes and slow heading motion. Visit optional spires and continue/replay the campaign.
 
 Sideworld: test the ordinary Prism route, deep Vault descent/ascent, Foundry
 upper route and lower service tunnel. Hold a single directional footer contact
 while swipe-jumping and rearming. Check coyote/jump buffering, automatic small
 steps, wall/ceiling collision, gate blockage before the third relay, checkpoint
-recovery and slow parallax. No invisible floor should bridge real negative space.
+recovery and slow parallax. Complete all five new stages, tall ladders/shafts, passable water, switch-controlled gates and optional archives. Test the upper/lower Aurora routes and both final-vault loops. No invisible floor should bridge real negative space.
 
 Relay Mesa: survey all four relays and return to launch. Test camera-relative
 steering, visible-top selection, blocked direct targets, foreground occlusion,
-ramps, causeways, edge stopping, STOP/camp controls and repeated reacquisition.
+ramps, causeways, edge stopping, STOP/camp controls and repeated reacquisition. Complete all three new areas, gates and optional archives, then return to camp.
 
 ## Measurement scope
 
@@ -69,3 +69,7 @@ successful compile and a low static-RAM percentage do not establish runtime
 heap margin. A software touch-initialization flag does not establish physical
 touchscreen acceptance. Only an owner-directed measured run can change a
 physical row above from NOT RUN to an evidence-linked result.
+
+## Bounded progress persistence
+
+Complete a chapter, allow the deferred verified write to finish, restart through normal controls and check entrance resume with retained journal. Inspect the expedition-save telemetry (ready/restored/pending/verified_writes/error). A later owner may qualify power interruption and slot fallback separately; the software Preferences doubles are not physical NVS endurance or power-loss evidence.

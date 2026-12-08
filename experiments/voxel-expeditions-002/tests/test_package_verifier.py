@@ -114,118 +114,99 @@ def main():
     wasm = base64.b64decode(payload, validate=True); verifier.inspect_wasm(wasm)
     rejects("WASM bad magic", lambda: verifier.inspect_wasm(b"xxxx" + wasm[4:]))
     rejects("WASM truncated body", lambda: verifier.inspect_wasm(wasm[:-100]))
-    # Actual compiled outputs plus current non-build sources form a synthetic
-    # test-only Git object store. No shared repository branch/ref is mutated.
-    # Real distribution acceptance separately requires its real candidate commit.
-    bound = work / "source-bound-browser"; shutil.copytree(ROOT / "build/web", bound)
-    receipt = verifier.json_document(bound / "build-receipt.json")
-    original_repository = ROOT.parents[1]
-    original_head = subprocess.check_output(['git', '-C', str(original_repository), 'rev-parse', 'HEAD'], text=True).strip()
-    original_objects = subprocess.check_output(['git', '-C', str(original_repository), 'rev-parse', '--path-format=absolute', '--git-path', 'objects'], text=True).strip()
-    repository = work / 'fixture.git'
-    subprocess.run(['git', 'init', '--bare', '--quiet', str(repository)], check=True)
-    (repository / 'objects/info/alternates').write_text(original_objects + '\n')
-    def git(*arguments):
-        return subprocess.check_output(["git", "-C", str(repository), *arguments], text=True).strip()
-    package_paths = {'tools/package.py', 'evidence/intake/source-identities.json', 'vendor/SOURCES.json', 'aviator/NOTICE.md',
-                     'aviator/evidence/aviator-visual-atlas.png', 'sideworld/evidence/sideworld-atlas.png', 'isometric/evidence/isometric-atlas.png',
-                     'evidence/browser-firefox/comparative-atlas.png', 'aviator/evidence/source-receipt.json',
-                     'sideworld/evidence/receipt.json', 'sideworld/evidence/MANIFEST.json', 'isometric/evidence/qualification-receipt.json',
-                     'isometric/evidence/route-input-trace.jsonl', 'sideworld/evidence/foundry-service-tunnel-input.csv'}
-    for scene in range(3):
-        package_paths.update({f'aviator/evidence/aviator-{scene}-input.csv', f'sideworld/evidence/scene-{scene}-input.csv'})
-    for folder in ('vendor/notices', 'media'):
-        package_paths.update(str(path.relative_to(ROOT)) for path in (ROOT / folder).rglob('*') if path.is_file())
-    package_paths.update(str(path.relative_to(ROOT)) for path in (ROOT / 'sideworld/evidence').glob('*.gif'))
-    package_paths.update(str(path.relative_to(ROOT)) for path in (ROOT / 'aviator/evidence').glob('*-video.json'))
-    git('read-tree', original_head)
-    inputs, copies = {}, {}
-    for name in sorted(package_paths):
-        raw = (ROOT / name).read_bytes(); inputs[name] = verifier.sha(raw)
-        blob = subprocess.check_output(['git', '-C', str(repository), 'hash-object', '-w', '--stdin'], input=raw).decode().strip()
-        git('update-index', '--add', '--cacheinfo', '100644', blob, 'experiments/voxel-tangents-001/' + name)
-        if name in ('tools/package.py', 'evidence/intake/source-identities.json'): continue
-        destination = ('licenses/' + Path(name).name) if name.startswith('vendor/notices/') else {
-            'aviator/NOTICE.md': 'licenses/VOXEL-LINEAGE.md', 'vendor/SOURCES.json': 'licenses/DISPLAY-SOURCES.json'}.get(name, 'research/' + name)
-        copies[destination] = name
-        target = bound / destination; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(raw)
-    fixture_tree = git('write-tree')
-    fixture_commit = subprocess.check_output(['git', '-C', str(repository), '-c', 'user.name=Package Audit Fixture',
-        '-c', 'user.email=fixture@example.invalid', 'commit-tree', fixture_tree, '-p', original_head],
-        input=b'Synthetic verification fixture; no published/shared ref mutation\n').decode().strip()
-    intake = verifier.json_document(ROOT / 'evidence/intake/source-identities.json')
-    source = {"format": 1, "repository": "techrote/CYD-WANDERER", "commit": fixture_commit,
-              "tree": fixture_tree, "base": "c6e517f8e944f3591f6745862ce76149a28e50f5",
-              "targets": {"web": {"inputs": receipt["inputs"], "source_sha256": receipt["source_sha256"],
-                                   "build_receipt_sha256": verifier.sha((bound / "build-receipt.json").read_bytes()),
-                                   "build_commit": receipt["commit"], "build_tree": receipt["tree"]}},
-              "donors": {'visions': intake['visions_reference'], 'wander_readonly': intake['wander_readonly_reference'],
-                         'inspected_pr1': intake['pr1'], 'amber_rift': intake['amber_rift']},
-              'package_inputs': inputs, 'package_files': copies, "physical_operations": []}
-    (bound / "SOURCE.json").write_text(json.dumps(source, indent=2) + "\n")
-    sums = ''.join(verifier.sha(path.read_bytes()) + '  ' + str(path.relative_to(bound)) + '\n'
-                   for path in sorted(bound.rglob('*')) if path.is_file())
-    (bound / 'SHA256SUMS.txt').write_text(sums)
-    source_binding = {"commit": source["commit"], "tree": source["tree"], "source_file_sha256": verifier.sha((bound / "SOURCE.json").read_bytes())}
-    manifest = {"format": 1, "kind": "browser", "source": source_binding,
-                'generator': {'path': 'experiments/voxel-tangents-001/tools/package.py', 'sha256': inputs['tools/package.py']},
-                "files": {str(path.relative_to(bound)): {"sha256": verifier.sha(path.read_bytes()), "bytes": path.stat().st_size}
-                          for path in bound.rglob("*") if path.is_file()}}
-    (bound / "package-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    bound_zip = work / "source-bound-browser.zip"
-    with zipfile.ZipFile(bound_zip, "w", zipfile.ZIP_DEFLATED) as output:
-        for path in bound.rglob("*"):
-            if path.is_file(): output.write(path, "fixture/" + str(path.relative_to(bound)))
-    result = verifier.verify_package(bound_zip, Namespace(extract_parent=work / "extracted", repo=repository,
-                                     source_prefix="experiments/voxel-tangents-001", no_git=False))
-    assert result["status"] == "PASS" and result["archive"] == str(bound_zip.resolve()) and result["extracted_rehash"] == "PASS"
-    checks.append({"name": "whole browser archive, strict Git binding and fresh extraction", "pass": True})
+    # Exercise the actually delivered archive after fresh independent extraction.
+    # No synthetic Git identity is substituted for the candidate source.
+    repository = ROOT.parents[1]
+    prefix = "experiments/voxel-expeditions-002"
+    archive_path = ROOT / "build/distributions/CYD-VOXEL-EXPEDITIONS-002-BROWSER.zip"
+    result = verifier.verify_package(archive_path, Namespace(extract_parent=work / "extracted",
+                                      repo=repository, source_prefix=prefix, no_git=False))
+    assert result["status"] == "PASS" and result["extracted_rehash"] == "PASS"
+    checks.append({"name": "actual whole browser archive, strict Git binding and fresh extraction", "pass": True})
+    bound = Path(result["extracted_root"])
+    source = verifier.json_document(bound / "SOURCE.json")
+    manifest = verifier.json_document(bound / "package-manifest.json")
     baseline_source = json.dumps(source)
-    def write_source():
-        (bound / 'SOURCE.json').write_text(json.dumps(source, indent=2) + '\n')
-        source_binding['source_file_sha256'] = verifier.sha((bound / 'SOURCE.json').read_bytes())
-    notice = bound / 'licenses/VOXEL-LINEAGE.md'; original_notice = notice.read_bytes()
-    notice.write_bytes(original_notice + b'\nAltered non-build source fixture.\n')
-    rejects('altered non-build copied notice', lambda: verifier.verify_source(bound, manifest, repository, 'experiments/voxel-tangents-001', False))
-    source['package_inputs']['aviator/NOTICE.md'] = verifier.sha(notice.read_bytes()); write_source()
-    rejects('coherently rebound non-build notice differs from Git blob', lambda: verifier.verify_source(bound, manifest, repository, 'experiments/voxel-tangents-001', False))
-    notice.write_bytes(original_notice); source = json.loads(baseline_source); write_source()
-    del source['package_inputs']['aviator/NOTICE.md']; write_source()
-    rejects('omitted mandatory non-build input', lambda: verifier.verify_source(bound, manifest, repository, 'experiments/voxel-tangents-001', False))
-    source = json.loads(baseline_source); del source['package_files']['licenses/VOXEL-LINEAGE.md']; write_source()
-    rejects('omitted package copy mapping', lambda: verifier.verify_source(bound, manifest, repository, 'experiments/voxel-tangents-001', False))
-    source = json.loads(baseline_source); source['donors']['visions'] = {'commit': '0' * 40}; write_source()
-    rejects('donor identity differs from committed intake', lambda: verifier.verify_source(bound, manifest, repository, 'experiments/voxel-tangents-001', False))
-    source = json.loads(baseline_source); write_source()
-    original_sums = (bound / 'SHA256SUMS.txt').read_bytes(); (bound / 'SHA256SUMS.txt').write_bytes(b'0' * 64 + b'  fake.txt\n')
-    rejects('stale human-readable checksum inventory', lambda: verifier.verify_source(bound, manifest, repository, 'experiments/voxel-tangents-001', False))
-    (bound / 'SHA256SUMS.txt').write_bytes(original_sums)
-    original_js = (bound / "lab.js").read_bytes(); (bound / "lab.js").write_bytes(original_js + b"\n// changed\n")
-    rejects("build output changed after receipt", lambda: verifier.verify_source(bound, manifest, repository, "experiments/voxel-tangents-001", False))
-    (bound / "lab.js").write_bytes(original_js)
+    baseline_manifest = json.dumps(manifest)
+    original_receipt = (bound / "build-receipt.json").read_bytes()
+    original_media_receipt = (bound / "media/build-receipt.json").read_bytes()
+    def rebind():
+        """Repair outer hashes so the deeper semantic check must reject."""
+        (bound / "SOURCE.json").write_text(json.dumps(source, indent=2) + "\n")
+        manifest["source"] = {"commit": source["commit"], "tree": source["tree"],
+                             "source_file_sha256": verifier.sha((bound / "SOURCE.json").read_bytes())}
+        files = sorted(p for p in bound.rglob("*") if p.is_file() and p.name not in ("package-manifest.json", "SHA256SUMS.txt"))
+        (bound / "SHA256SUMS.txt").write_text("".join(verifier.sha(p.read_bytes()) + "  " +
+                                                   p.relative_to(bound).as_posix() + "\n" for p in files))
+        manifest["files"] = {p.relative_to(bound).as_posix(): {"sha256": verifier.sha(p.read_bytes()), "bytes": p.stat().st_size}
+                             for p in bound.rglob("*") if p.is_file() and p.name != "package-manifest.json"}
+        (bound / "package-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    def check_rejection(name):
+        rebind()
+        rejects(name, lambda: verifier.verify_source(bound, manifest, repository, prefix, False))
+    def reset():
+        nonlocal source, manifest
+        source = json.loads(baseline_source); manifest = json.loads(baseline_manifest)
+        (bound / "build-receipt.json").write_bytes(original_receipt)
+        (bound / "media/build-receipt.json").write_bytes(original_media_receipt)
+        rebind()
+    notice = bound / "licenses/VOXEL-LINEAGE.md"; original_notice = notice.read_bytes()
+    notice.write_bytes(original_notice + b"\nAltered non-build source fixture.\n")
+    check_rejection("altered non-build copied notice with coherent outer hashes")
+    source["package_inputs"]["aviator/NOTICE.md"] = verifier.sha(notice.read_bytes())
+    check_rejection("coherently rebound non-build notice differs from actual Git blob")
+    notice.write_bytes(original_notice); reset()
+    del source["package_inputs"]["aviator/NOTICE.md"]
+    check_rejection("omitted mandatory non-build input"); reset()
+    del source["package_files"]["licenses/VOXEL-LINEAGE.md"]
+    check_rejection("omitted package copy mapping"); reset()
+    source["donors"]["visions"] = {"commit": "0" * 40}
+    check_rejection("donor identity differs from committed intake"); reset()
+    original_sums = (bound / "SHA256SUMS.txt").read_bytes()
+    (bound / "SHA256SUMS.txt").write_bytes(b"0" * 64 + b"  fake.txt\n")
+    rejects("stale human-readable checksum inventory", lambda: verifier.verify_source(bound, manifest, repository, prefix, False))
+    (bound / "SHA256SUMS.txt").write_bytes(original_sums)
+    script = bound / "lab.js"; original_js = script.read_bytes()
+    script.write_bytes(original_js + b"\n// changed after compilation\n")
+    check_rejection("build output changed after receipt"); script.write_bytes(original_js); reset()
+    receipt = json.loads(original_receipt)
     receipt["inputs"]["sideworld/sideworld.cpp"] = "0" * 64
     receipt["source_sha256"] = verifier.input_digest(receipt["inputs"])
     (bound / "build-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     source["targets"]["web"].update(inputs=receipt["inputs"], source_sha256=receipt["source_sha256"],
-                                 build_receipt_sha256=verifier.sha((bound / "build-receipt.json").read_bytes()))
-    (bound / "SOURCE.json").write_text(json.dumps(source, indent=2) + "\n")
-    source_binding["source_file_sha256"] = verifier.sha((bound / "SOURCE.json").read_bytes())
-    rejects("coherently forged source receipt differs from actual Git blob", lambda: verifier.verify_source(bound, manifest, repository, "experiments/voxel-tangents-001", False))
-    del receipt["inputs"]["vendor/visions/include/visions/display/pipeline.h"]
+                                    build_receipt_sha256=verifier.sha((bound / "build-receipt.json").read_bytes()))
+    check_rejection("coherently forged production input differs from actual Git blob"); reset()
+    receipt = json.loads(original_receipt)
+    del receipt["inputs"]["sideworld/expedition_world.hpp"]
     receipt["source_sha256"] = verifier.input_digest(receipt["inputs"])
     (bound / "build-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     source["targets"]["web"].update(inputs=receipt["inputs"], source_sha256=receipt["source_sha256"],
-                                 build_receipt_sha256=verifier.sha((bound / "build-receipt.json").read_bytes()))
-    (bound / "SOURCE.json").write_text(json.dumps(source, indent=2) + "\n")
-    source_binding["source_file_sha256"] = verifier.sha((bound / "SOURCE.json").read_bytes())
-    rejects("coherent receipt omits a donor production dependency", lambda: verifier.verify_source(bound, manifest, repository, "experiments/voxel-tangents-001", False))
-    source["tree"] = "0" * 40; source_binding["tree"] = source["tree"]
-    (bound / "SOURCE.json").write_text(json.dumps(source, indent=2) + "\n")
-    source_binding["source_file_sha256"] = verifier.sha((bound / "SOURCE.json").read_bytes())
-    rejects("false Git commit/tree relation", lambda: verifier.verify_source(bound, manifest, repository, "experiments/voxel-tangents-001", False))
+                                    build_receipt_sha256=verifier.sha((bound / "build-receipt.json").read_bytes()))
+    check_rejection("coherent receipt omits authored world production dependency"); reset()
+    atlas = bound / "media/atlas/native-atlas.png"; original_atlas = atlas.read_bytes()
+    atlas.write_bytes(original_atlas[:-1] + bytes([original_atlas[-1] ^ 1]))
+    check_rejection("generated atlas changed despite coherent outer inventory")
+    atlas.write_bytes(original_atlas); reset()
+    del source["generated"]
+    check_rejection("generated evidence binding omitted"); reset()
+    media = json.loads(original_media_receipt)
+    del media["inputs"]["tools/build_media.py"]
+    media["source_sha256"] = verifier.input_digest(media["inputs"])
+    (bound / "media/build-receipt.json").write_text(json.dumps(media, indent=2) + "\n")
+    source["generated"]["media"].update(inputs=media["inputs"], source_sha256=media["source_sha256"],
+        build_receipt_sha256=verifier.sha((bound / "media/build-receipt.json").read_bytes()))
+    check_rejection("coherent evidence receipt omits actual producer"); reset()
+    media = json.loads(original_media_receipt)
+    media["commit"] = source["base"]
+    (bound / "media/build-receipt.json").write_text(json.dumps(media, indent=2) + "\n")
+    source["generated"]["media"].update(build_commit=media["commit"],
+        build_receipt_sha256=verifier.sha((bound / "media/build-receipt.json").read_bytes()))
+    check_rejection("generated media from a different source commit"); reset()
+    source["tree"] = "0" * 40
+    check_rejection("false Git commit/tree relationship"); reset()
     result = {"status": "PASS", "checks": len(checks), "cases": checks, "firmware_executed": False, "serial_access": False,
-              'git_fixture': {'scope': 'Synthetic temporary Git object store, actual current bytes', 'parent': original_head,
-                              'commit': fixture_commit, 'shared_branch_or_ref_changed': False},
+              'source_fixture': {'scope': 'Actual independently extracted successor browser package',
+                                 'commit': source['commit'], 'shared_branch_or_ref_changed': False},
               "verifier_sha256": hashlib.sha256((ROOT / "tools/verify_packages.py").read_bytes()).hexdigest()}
     (parent / "selftest.json").write_text(json.dumps(result, indent=2) + "\n")
     shutil.rmtree(work)  # Passing disposable fixtures are reproducible from the retained source and receipts.

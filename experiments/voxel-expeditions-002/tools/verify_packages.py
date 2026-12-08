@@ -181,6 +181,8 @@ def production_inputs_from_tree(paths, target):
         if (path.parent == PurePosixPath("common") and path.suffix == ".hpp") or (
             name.startswith("vendor/visions/include/") and path.suffix == ".h"):
             expected.add(name)
+        if path.parent.as_posix() in MODES and path.suffix in (".hpp", ".h"):
+            expected.add(name)
         if target == "web" and path.parent == PurePosixPath("web"):
             expected.add(name)
         if target != "web" and (path.parent == PurePosixPath("platform/esp32") or (
@@ -197,18 +199,7 @@ def package_inputs_from_tree(paths, kind):
     if kind == 'firmware':
         required.update('distribution/' + name for name in ('flash_verified.py', 'FLASH-GUIDE.md', 'PHYSICAL-EVALUATION.md'))
     else:
-        required.update({'aviator/evidence/aviator-visual-atlas.png', 'sideworld/evidence/sideworld-atlas.png',
-                         'isometric/evidence/isometric-atlas.png', 'evidence/browser-firefox/comparative-atlas.png',
-                         'aviator/evidence/source-receipt.json', 'sideworld/evidence/receipt.json',
-                         'sideworld/evidence/MANIFEST.json', 'isometric/evidence/qualification-receipt.json',
-                         'isometric/evidence/route-input-trace.jsonl', 'sideworld/evidence/foundry-service-tunnel-input.csv'})
-        for scene in range(3):
-            required.update({f'aviator/evidence/aviator-{scene}-input.csv', f'sideworld/evidence/scene-{scene}-input.csv'})
-        required.update(name for name in paths if name.startswith('media/') or (
-            name.startswith('sideworld/evidence/') and name.endswith('.gif')) or (
-            name.startswith('aviator/evidence/') and name.endswith('-video.json')))
-        require(sum(name.startswith('media/') and name.endswith('.mp4') for name in required) >= 6,
-                'Browser package source tree lacks the six retained Aviator/Mesa motion recordings')
+        required.update({'OPERATOR-GUIDE.md', 'AUTHORING.md'})
     require(required <= set(paths), 'Claimed source tree omits required package documentation/media inputs')
     return required
 
@@ -263,6 +254,85 @@ def verify_package_sources(root, manifest, source, bound_build_files, repo, pref
     require(sums == expected_sums, 'SHA256SUMS inventory/digests differ from the actual package manifest')
     return {'inputs': len(inputs), 'copied_files': len(copies), 'git_verified': not no_git,
             'generator_bound': True, 'donors_match_committed_intake': not no_git, 'sha256sums': 'PASS'}
+
+
+
+def media_inputs_from_tree(paths):
+    """Independently enumerate the native producer dependency contract."""
+    expected = production_inputs_from_tree(paths, "firmware")
+    expected.difference_update({"platformio.ini", "tools/pio_receipt.py", "tools/elf_resources.py"})
+    expected.update({"platform/native.cpp", "tools/build_media.py", "tools/run_benchmarks.py",
+                     "sideworld/run_expeditions.py", "sideworld/compare_coverage.py",
+                     "isometric/run_cache_benchmark.py", "aviator/run_expedition_evidence.py",
+                     "research/volumetric/render_review.py"})
+    for name in paths:
+        path = PurePosixPath(name)
+        if path.parts[0] in (*MODES, "tests", "research") and path.suffix in (".cpp", ".hpp", ".h"):
+            expected.add(name)
+    require(expected <= set(paths), "Media source tree omits a required producer")
+    return expected
+
+
+def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
+    generated = source.get("generated")
+    require(isinstance(generated, dict) and set(generated) == {"media"},
+            "Browser package lacks its generated-media source binding")
+    detail = generated["media"]; require(isinstance(detail, dict), "Invalid media binding")
+    folder = root / "media"; receipt_path = folder / "build-receipt.json"
+    receipt = json_document(receipt_path)
+    inputs = detail.get("inputs")
+    require(input_digest(inputs) == detail.get("source_sha256"), "Media source aggregate mismatch")
+    require(sha(receipt_path.read_bytes()) == detail.get("build_receipt_sha256"), "Media receipt digest mismatch")
+    require(receipt.get("format") == 1 and receipt.get("target") == "media" and
+            receipt.get("physical_operations") == [] and type(receipt.get("dirty")) is bool,
+            "Invalid media producer scope")
+    require(receipt.get("inputs") == inputs and receipt.get("source_sha256") == detail["source_sha256"],
+            "Media receipt/source input mismatch")
+    require(receipt.get("commit") == detail.get("build_commit") == source["commit"] and
+            receipt.get("tree") == detail.get("build_tree") == source["tree"],
+            "Media producer is not the exact packaged source")
+    if not no_git:
+        require(media_inputs_from_tree(tree_paths) == set(inputs), "Media producer dependency inventory differs")
+        for name, digest in inputs.items():
+            raw = git_text(repo, "cat-file", "blob", source["commit"] + ":" + str(PurePosixPath(prefix) / safe_relative(name)))
+            require(sha(raw) == digest, "Media input differs from actual committed source: " + name)
+    outputs = receipt.get("outputs")
+    require(isinstance(outputs, dict) and outputs, "Media output inventory missing")
+    required = {"index.html", "atlas/native-atlas.png", "replays/INDEX.json",
+                "evidence/native-build-receipt.json", "flight/receipt.json", "sideworld/receipt.json",
+                "mesa/mesa-1.mp4", "mesa/mesa-3.mp4", "cave/research-receipt.json"}
+    required.update(f"flight/aviator-{scene}-keys.mp4" for scene in range(3,8))
+    require(required <= set(outputs), "Missing complete campaigns, research, atlas or replay evidence")
+    actual = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}
+    require(actual == set(outputs) | {"build-receipt.json"}, "Generated media has missing/unbound files")
+    for name, digest in outputs.items():
+        path = folder.joinpath(*safe_relative(name).parts)
+        require(HEX64.fullmatch(str(digest)) and path.is_file() and sha(path.read_bytes()) == digest,
+                "Generated evidence changed after production: " + name)
+    native_path = folder / "evidence/native-build-receipt.json"
+    native = json_document(native_path)
+    dependency = receipt.get("dependency", {})
+    require(native.get("target") == "host" and native.get("commit") == source["commit"] and
+            native.get("tree") == source["tree"] and native.get("physical_operations") == [] and
+            dependency.get("receipt_sha256") == sha(native_path.read_bytes()) and
+            dependency.get("verified_outputs") == len(native.get("outputs", {})),
+            "Generated evidence lacks an exact qualified native dependency")
+    require(input_digest(native.get("inputs")) == native.get("source_sha256"), "Native dependency aggregate mismatch")
+    require(all(inputs.get(name) == digest for name, digest in native["inputs"].items()),
+            "Native and media producer source dependencies differ")
+    index = json_document(folder / "replays/INDEX.json", object_required=False)
+    require(isinstance(index, list) and len(index) >= 40, "Replay inventory is incomplete")
+    for item in index:
+        relative = safe_relative(item.get("file"))
+        require(relative.parts[0] == "replays" and str(relative) in outputs, "Unbound replay index entry")
+        replay = json_document(folder.joinpath(*relative.parts))
+        require(replay.get("format") == "CYD-VOXEL-EXPEDITIONS-002-INPUT" and replay.get("version") == 1 and
+                type(replay.get("ticks")) is int and 1 <= replay["ticks"] <= 216000 and
+                isinstance(replay.get("events"), list) and len(replay["events"]) <= 50000,
+                "Invalid bounded ordinary-input replay")
+    bound = {"media/" + name for name in outputs} | {"media/build-receipt.json"}
+    return bound, {"source_exact": not no_git, "inputs": len(inputs), "outputs": len(outputs),
+                   "replays": len(index), "native_dependency_bound": True}
 
 
 def verify_source(root, manifest, repo, prefix, no_git):
@@ -324,7 +394,7 @@ def verify_source(root, manifest, repo, prefix, no_git):
                     qualification.get("flash_bytes") == FLASH_BYTES and qualification.get("psram_required") is False,
                     f"Firmware build receipt does not pin stock classic target: {target}")
         require(receipt.get("inputs") == inputs and receipt.get("source_sha256") == detail["source_sha256"], f"Build receipt/source input mismatch: {target}")
-        require(receipt.get("commit") == detail.get("build_commit") and receipt.get("tree") == detail.get("build_tree"), f"Build provenance mismatch: {target}")
+        require(receipt.get("commit") == detail.get("build_commit") == source["commit"] and receipt.get("tree") == detail.get("build_tree") == source["tree"], f"Build provenance is not the exact source commit/tree: {target}")
         for field in ("build_commit", "build_tree"):
             require(HEX40.fullmatch(str(detail.get(field, ""))), f"Bad {field} for {target}")
         outputs = receipt.get("outputs")
@@ -346,9 +416,15 @@ def verify_source(root, manifest, repo, prefix, no_git):
                     cached[name] = sha(git_text(repo, "cat-file", "blob", source["commit"] + ":" + blob_path))
                 require(cached[name] == digest, f"Packaged input does not match claimed Git commit: {name}")
         source_checks.append({"target": target, "inputs": len(inputs), "bound_outputs": len(outputs), "build_dirty": receipt.get("dirty"), "source_sha256": detail["source_sha256"]})
+    generated_report = None
+    if manifest["kind"] == "browser":
+        generated_files, generated_report = verify_generated_media(root, source, repo, prefix, no_git, tree_paths)
+        bound_build_files.update(generated_files)
+    else:
+        require(not source.get("generated"), "Firmware contains an unexpected generated-media binding")
     package_report = verify_package_sources(root, manifest, source, bound_build_files, repo, prefix, no_git, tree_paths)
     return source, {"git_verified": not no_git, "production_input_inventory_verified": not no_git, "targets": source_checks,
-                    "package_sources": package_report, "candidate_commit": source["commit"], "candidate_tree": source["tree"]}
+                    "package_sources": package_report, "generated_media": generated_report, "candidate_commit": source["commit"], "candidate_tree": source["tree"]}
 
 
 class ResourceHTML(HTMLParser):
@@ -683,7 +759,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archives", nargs="+", type=Path)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[3])
-    parser.add_argument("--source-prefix", default="experiments/voxel-tangents-001")
+    parser.add_argument("--source-prefix", default="experiments/voxel-expeditions-002")
     parser.add_argument("--extract-parent", type=Path, default=Path(__file__).resolve().parents[1] / "build" / "package-verification")
     parser.add_argument("--report", type=Path)
     parser.add_argument("--no-git", action="store_true", help="Structure/hash inspection only; report PARTIAL instead of full source-qualified PASS")

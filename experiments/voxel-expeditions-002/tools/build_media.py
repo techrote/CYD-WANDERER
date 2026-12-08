@@ -8,6 +8,7 @@ from __future__ import annotations
 import base64
 import csv
 import hashlib
+import html
 import json
 import os
 from pathlib import Path
@@ -34,7 +35,7 @@ def copy(source,destination):
 
 def sources():
     result=source_inputs("host")
-    for name in ("tools/build_media.py","sideworld/run_expeditions.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py"):
+    for name in ("tools/build_media.py","tools/run_benchmarks.py","sideworld/run_expeditions.py","sideworld/compare_coverage.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py","research/volumetric/render_review.py"):
         result[name]=digest(ROOT/name)
     return result
 
@@ -141,6 +142,26 @@ def input_json(path,mode,scene,kind):
     target.write_text(json.dumps(data,separators=(",",":"))+"\n")
     return {"file":str(target.relative_to(OUT)),"mode":mode,"scene":scene,"ticks":ticks,"events":len(events)}
 
+
+def gallery(replays):
+    parts=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expedition field recordings</title><style>body{max-width:1080px;margin:auto;padding:24px;background:#0b1620;color:#dcebe8;font:16px/1.6 system-ui}a{color:#8ee7ca}h2{margin-top:3rem}img{max-width:100%;height:auto;image-rendering:pixelated}video{width:640px;max-width:100%;background:#000}figure{margin:24px 0;padding:16px;border:1px solid #29424b}small{color:#a2b6bb}li{margin:.5rem 0}</style><body><a href="../index.html">Return to Expedition Lab</a><h1>Field recordings &amp; route library</h1><p>Every frame below comes from the actual C++ RGB565 renderer. Complete journeys use ordinary keyboard or single-contact input. These native recordings run at a declared capture cadence; they do not measure physical CYD display performance.</p><p>PNG atlases preserve native pixels. MP4 and GIF copies are compressed previews. Exact source, frame hashes, raw control traces and producer commands accompany each set.</p><h2>Twenty authored scenes</h2><a href="atlas/native-atlas.png"><img src="atlas/native-atlas.png" alt="Native 320 by 240 opening captures of all twenty scenes"></a>']
+    for folder,title,scope in [("flight","Voxel Aviator","Five full flights, optional single-contact run, stationary and slow-motion probes."),("sideworld","Voxel Sideworld","Long exploration routes, actual ceilings and shafts, plus slow camera/parallax probes."),("mesa","Relay Mesa","Connected terrace expeditions and visible-top navigation."),("cave","Roofed voxel research","Bounded native geometry prototype. Separate from the three firmware games; target and physical acceptance remain unqualified.")]:
+        parts.append("<h2>"+title+"</h2><p>"+scope+"</p>")
+        for path in sorted((OUT/folder).rglob("*.mp4")):
+            rel=html.escape(path.relative_to(OUT).as_posix(),quote=True)
+            parts.append('<figure><figcaption>'+html.escape(path.stem.replace("-"," "))+'</figcaption><video controls preload="none" src="'+rel+'"></video><p><a href="'+rel+'">Open recording</a></p></figure>')
+        atlases=[p for p in (OUT/folder).rglob("*.png") if "atlas" in p.name or "contact" in p.name]
+        for path in sorted(atlases):
+            rel=html.escape(path.relative_to(OUT).as_posix(),quote=True)
+            parts.append('<p><a href="'+rel+'">'+html.escape(path.stem)+'</a></p>')
+    parts.append('<h2>Play these routes in the live core</h2><p>Save a JSON replay below, return to the lab, choose Load replay, and select it. Playback uses the actual game controllers at 60 simulation ticks per second. Pause or stop at any time. The files contain input events, never a position or progress setter.</p><ul>')
+    for item in replays:
+        rel=html.escape(item["file"],quote=True)
+        parts.append('<li><a download href="'+rel+'">'+html.escape(Path(item["file"]).stem)+'</a> — '+str(item["ticks"])+' fixed ticks, '+str(item["events"])+' input/presentation events</li>')
+    parts.append('</ul><p><a href="build-receipt.json">Exact-source media receipt</a> · <a href="../SOURCE.json">Package source identity</a></p></body></html>')
+    (OUT/"index.html").write_text("\n".join(parts)+"\n")
+
+
 def main():
     if OUT.exists():raise SystemExit("Use a fresh build/media directory; previous evidence is not overwritten")
     OUT.mkdir(parents=True)
@@ -153,8 +174,8 @@ def main():
             if path.suffix in (".json",".csv",".jsonl"):
                 copy(path,OUT/"evidence"/folder.name/path.name)
     for path in sorted(NATIVE.glob("*.log")):copy(path,OUT/"evidence/native-logs"/path.name)
-    for path in sorted((ROOT/"build/benchmarks").glob("*")):
-        if path.suffix in (".json",".csv",".md",".log"):copy(path,OUT/"evidence/benchmarks"/path.name)
+    for path in sorted((ROOT/"build/benchmarks").rglob("*")):
+        if path.is_file() and path.suffix in (".json",".csv",".md",".log",".patch"):copy(path,OUT/"evidence/benchmarks"/path.relative_to(ROOT/"build/benchmarks"))
     for path in sorted((ROOT/"build/mesa-cache").rglob("*")):
         if path.is_file() and path.suffix in (".json",".csv",".md",".log",".patch"):copy(path,OUT/"evidence/mesa-cache"/path.name)
     # Sideworld keeps raw PPMs, so the original native receipt still verifies.
@@ -180,6 +201,7 @@ def main():
         trace=NATIVE/f"isometric-test_expedition-captures/mesa-{scene}-keyboard.csv"
         encode([executable,scene,trace,mesa/f"mesa-{scene}-frames.jsonl"],
                mesa/f"mesa-{scene}.mp4",10,"rgb",mesa/f"mesa-{scene}.log")
+    run([sys.executable,"research/volumetric/render_review.py","--native",NATIVE,"--output",OUT/"cave","--print-png-base64"])
     replays=[]
     for scene in range(3,8):
         replays.append(input_json(NATIVE/f"aviator-test_expedition-captures/sector-{scene}-keys.csv",0,scene,"keys"))
@@ -194,6 +216,7 @@ def main():
     (OUT/"replays/INDEX.json").write_text(json.dumps(replays,indent=2)+"\n")
     # The packaged gallery uses PNG/MP4; raw source frames are in native artifact.
     for path in flight.glob("*.ppm"):path.unlink()
+    gallery(replays)
     if sources()!=initial:raise ValueError("Source changed during evidence generation")
     outputs={p.relative_to(OUT).as_posix():digest(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
     receipt={"format":1,"target":"media","commit":git_value("rev-parse","HEAD"),"tree":git_value("rev-parse","HEAD^{tree}"),

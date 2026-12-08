@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the real successor C++ witness and package source-bound pixel evidence."""
 import argparse
+import base64
 import csv
 import hashlib
 import json
@@ -49,6 +50,18 @@ def visuals(directory):
                       f"{name} / {['opening', 'upper route', 'last mechanism', 'complete'][col]}",
                       fill=(213, 229, 229))
     atlas.save(directory / "sideworld-expeditions-atlas.png")
+    shaft = directory / "scene-5-shaft.ppm"
+    if shaft.exists():
+        with Image.open(shaft) as frame:
+            frame.save(directory / "scene-5-shaft.png")
+    # Source pixel previews for independent review when a local executor is absent.
+    for name in ["scene-3-step-0.png", "scene-4-step-0.png", "scene-5-shaft.png",
+                 "scene-6-step-0.png", "scene-7-step-0.png"]:
+        path = directory / name
+        if path.exists():
+            print("SIDEWORLD_VISUAL_PREVIEW " + json.dumps({"file": name, "width": 320,
+                  "height": 240, "sha256": sha(path),
+                  "png_base64": base64.b64encode(path.read_bytes()).decode("ascii")}))
     movies = []
     for prefix, fps in [("scene-3-motion", 12), ("scene-7-motion", 12), ("slow-motion", 30)]:
         paths = sorted(directory.glob(prefix + "-*.ppm"))

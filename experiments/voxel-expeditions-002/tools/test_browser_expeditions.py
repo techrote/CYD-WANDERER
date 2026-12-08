@@ -97,6 +97,7 @@ class ExpeditionQualification(BrowserQualification):
         rows=self.rows(path)
         self.page.evaluate("()=>{for(let k=0;k<10;++k)window.lab.api.key(k,0);window.lab.api.pointer(0,0,0,0);}")
         self.select(0,scene)
+        self.page.evaluate("window.lab.api.pointer(0,160,100,1)")
         events=[{k:int(row[k]) for k in ("down","x","y","advance_us")} for row in rows]
         state=self.page.evaluate("""events=>{
             let ticks=0;
@@ -106,7 +107,7 @@ class ExpeditionQualification(BrowserQualification):
         }""",events)
         expected=sum(1 for e in events if e["down"]<0)
         require(state["ticks"]==expected and state["complete"] and state["collisions"]==0,
-                "Single-contact flight pointer route did not complete cleanly")
+                "Single-contact flight pointer route did not complete cleanly: "+str(state)+" expected_ticks="+str(expected))
         require(state["clearance"]<=3.25 and state["speed"]<.5,"Flight completion is not a settled landing")
         self.capture(f"mode0-scene{scene}-pointer-landed")
         item={"mode":0,"scene":scene,"trace_sha256":sha256(path),"events":len(events),"input_ticks":expected,
@@ -118,7 +119,7 @@ class ExpeditionQualification(BrowserQualification):
         source=self.rows(path)
         self.page.evaluate("()=>{for(let k=0;k<10;++k)window.lab.api.key(k,0);window.lab.api.pointer(0,0,0,0);}")
         self.select(mode,scene,103 if mode==2 else 0x12345678)
-        self.page.evaluate("window.lab.api.calm(0)")
+        self.page.evaluate("()=>{window.lab.api.calm(0);window.lab.api.pointer(0,160,100,1);}")
         events=[]
         for row in source:
             kind=row.get("event",row.get("kind"))
@@ -211,6 +212,37 @@ class ExpeditionQualification(BrowserQualification):
         require(rejected,"Malformed replay changed game")
         self.check("actual UI keyboard recording, bounded replay validation and exact end-state replay",
                    {"events":len(trace["events"]),"ticks":trace["ticks"]})
+
+
+        # Real scaled pointer events are recorded with the last displayed
+        # interpolation phase, then replayed at a different presentation cadence.
+        self.select(2,1,103)
+        self.page.evaluate("window.lab.api.calm(0)")
+        self.page.locator("#record").click()
+        samples=self.rows(NATIVE/"isometric-test_expedition-captures/mesa-1-pointer.csv")
+        ticks=0
+        for row in samples:
+            event=row["event"]
+            if event=="prepare":
+                self.page.evaluate("window.lab.draw(0.37)")
+            elif event=="pointer":
+                px,py=self.point(int(row["x"]),int(row["y"]))
+                self.page.mouse.move(px,py)
+                self.page.mouse.down() if int(row["down"]) else self.page.mouse.up()
+            else:
+                self.advance(1);ticks+=1
+                if ticks>=180:break
+        self.page.mouse.up()
+        recorded=self.status()
+        with self.page.expect_download() as download:self.page.locator("#record").click()
+        trace=json.loads(Path(download.value.path()).read_text())
+        require(any(e["type"]=="frame" for e in trace["events"]),"Pointer recording omitted displayed view")
+        self.page.evaluate("v=>window.lab.startReplay(v)",trace)
+        final=self.page.evaluate("n=>window.lab.replayTicks(n+1)",trace["ticks"])
+        require(all(final[k]==recorded[k] for k in ("x","y","z","ticks","collected","complete")),
+                "Actual pointer record/replay differs with recorded view: "+str(final))
+        self.check("actual Mesa pointer recording retains displayed-view picking across replay cadence",
+                   {"ticks":ticks,"events":len(trace["events"]),"final":final})
 
         self.select(0,3)
         comparison=self.page.evaluate("()=>window.lab.benchmark({downloadResult:false})")

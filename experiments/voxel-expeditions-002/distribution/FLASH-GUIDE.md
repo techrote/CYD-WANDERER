@@ -80,6 +80,8 @@ selects joined projection. Sequential projection is the default; Reference
 quality always uses the scalar projection path. These toggles permit
 same-scene/same-quality comparisons. They are not a claim of speedup.
 
+The expedition-save status line reports bounded NVS readiness, restoration, pending state, verified writes and error. A deferred write runs only after frame/DMA ownership returns.
+
 The status JSON reports scene/seed/ticks/frame count, objective state, projection
 and presentation/raster/DMA-wait time, maximum input-poll gap, queued-input drops,
 dropped simulation ticks, free/minimum heap, largest internal block and worker
@@ -103,7 +105,7 @@ framebuffer. Indexed Aviator imagery is 76,800 bytes.
 
 The exact source tree and dependency identities are in SOURCE.json and each
 build receipt. From that source, install PlatformIO6.1.18 and run `pio run` in
-experiments/voxel-tangents-001. platformio.ini pins espressif32 7.1.3,
+experiments/voxel-expeditions-002. platformio.ini pins espressif32 7.1.3,
 Arduino-ESP32 4.20017.260907+sha.dcc1105b, Xtensa8.4.0+2021r2-patch5,
 esptool4.11.0 package2.41100.260830, SCons4.40801.0, LovyanGFX1.2.32 and the
 recorded XPT2046 commit. The post-build hook writes software-only receipts.

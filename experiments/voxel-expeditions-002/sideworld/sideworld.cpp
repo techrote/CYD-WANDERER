@@ -3,6 +3,9 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#ifndef SIDEWORLD_ROLLING_COVERAGE
+#define SIDEWORLD_ROLLING_COVERAGE 1
+#endif
 
 namespace tangents::sideworld {
 namespace {
@@ -518,14 +521,16 @@ void Sideworld::prepare(float alpha, const RenderSettings& settings) {
     counters_ = {};
     // These are explicit prepared full-frame budgets, not mutable row instrumentation.
     // Four occupancy lookups per pixel conservatively cover front/three extrusion taps.
-    counters_.terrainSamples = (scene_ < 3 ? 4 : 20) * Width * Height;
+    counters_.terrainSamples = scene_ < 3 ? 4 * Width * Height :
+        settings.quality == Quality::Balanced ? (SIDEWORLD_ROLLING_COVERAGE ? 8 * (Width + 1) * Height : 20 * Width * Height) :
+        settings.quality == Quality::Reference ? 16 * Width * Height : 5 * Width * Height;
     counters_.spans = Height; counters_.pixels = Width * Height;
     const int firstX = floorInt(view_.x), firstY = floorInt(view_.y);
     for (int y = firstY; y <= firstY + Height / CellPixels; ++y)
         for (int x = firstX; x <= firstX + Width / CellPixels; ++x) {
-            if (world_.solid(x, y)) {
-                counters_.faces += !world_.solid(x, y - 1);
-                counters_.faces += !world_.solid(x - 1, y);
+            if (solidMaterial(world_.material(x, y))) {
+                counters_.faces += !solidMaterial(world_.material(x, y - 1));
+                counters_.faces += !solidMaterial(world_.material(x - 1, y));
             }
         }
 }
@@ -640,6 +645,35 @@ uint16_t Sideworld::sampleGeometry(int px, int py, uint16_t background) const {
     }
     return background;
 }
+uint32_t Sideworld::coverageSample(int px, int py) const {
+    // Packed exact geometry colour and 0..256 coverage. Reusable across adjacent
+    // output pixels even when each has a different decorative background.
+    constexpr uint32_t Opaque = 256u << 16;
+    if (px < 0 || py < 0) return 0;
+    const int wx = px / CellPixels, wy = py / CellPixels;
+    const int lx = px % CellPixels, ly = py % CellPixels;
+    const uint8_t material = world_.material(wx, wy);
+    if (material == LadderMaterial) {
+        const bool leftRail = world_.material(wx - 1, wy) != LadderMaterial && lx <= 1;
+        const bool rightRail = world_.material(wx + 1, wy) != LadderMaterial && lx >= 6;
+        if (leftRail || rightRail) return Opaque | lightPalette_[6];
+        if (ly == 2 || ly == 3) return Opaque | palette_[6];
+        return 0;
+    }
+    if (material == ShallowWaterMaterial) {
+        if (ly == 0 && world_.material(wx, wy - 1) != ShallowWaterMaterial) return Opaque | lightPalette_[10];
+        return ((122u + unsigned(ly) * 8u) << 16) | palette_[10];
+    }
+    if (solidMaterial(material)) return Opaque | frontColor(wx, wy, lx, ly, material);
+    if (lx >= 3 && ly < CellPixels - 3) return 0;
+    for (int depth = 1; depth <= 3; ++depth) {
+        const int bx = px - depth, by = py + depth;
+        if (bx < 0) continue;
+        const uint8_t behind = world_.material(bx / CellPixels, by / CellPixels);
+        if (solidMaterial(behind)) return Opaque | (by / CellPixels != wy ? lightPalette_[behind] : shadePalette_[behind]);
+    }
+    return 0;
+}
 uint16_t Sideworld::expeditionGeometry(int x, int y, uint16_t background) const {
     const int32_t qx = cameraPixelXQ8_ + x * 256, qy = cameraPixelYQ8_ + y * 256;
     const int px = floorQ8(qx), py = floorQ8(qy);
@@ -713,6 +747,42 @@ uint16_t Sideworld::overlayPixel(int x, int y, uint16_t color) const {
 }
 void Sideworld::renderRow(int y, int x, int count, uint16_t* out) const {
     if (!out || y < 0 || y >= Height || x < 0 || count <= 0 || count > Width || x > Width - count) return;
+    if (scene_ >= 3 && settings_.quality == Quality::Balanced && SIDEWORLD_ROLLING_COVERAGE) {
+        const int32_t qy = cameraPixelYQ8_ + y * 256;
+        const int py = floorQ8(qy), baseX = floorQ8(cameraPixelXQ8_);
+        const unsigned fx = unsigned(cameraPixelXQ8_ - baseX * 256), fy = unsigned(qy - py * 256);
+        uint32_t a = coverageSample(baseX + x, py);
+        uint32_t c = fy ? coverageSample(baseX + x, py + 1) : a;
+        for (int i = 0; i < count; ++i) {
+            const int screenX = x + i, px = baseX + screenX;
+            const uint32_t b = fx ? coverageSample(px + 1, py) : a;
+            const uint32_t d = fy ? (fx ? coverageSample(px + 1, py + 1) : c) : b;
+            const bool opaque = (a >> 16) == 256 && (!fx || (b >> 16) == 256) &&
+                                (!fy || ((c >> 16) == 256 && (!fx || (d >> 16) == 256)));
+            const uint16_t background = opaque ? 0 : backgroundPixel(screenX, y);
+            const auto resolve = [background](uint32_t sample) {
+                const unsigned alpha = sample >> 16;
+                return alpha == 256 ? uint16_t(sample) : alpha == 0 ? background :
+                       blend(background, uint16_t(sample), alpha);
+            };
+            const uint16_t ca = resolve(a), cb = fx ? resolve(b) : ca;
+            const uint16_t top = fx && ca != cb ? blend(ca, cb, fx) : ca;
+            uint16_t color = top;
+            if (fy) {
+                const uint16_t cc = resolve(c), cd = fx ? resolve(d) : cc;
+                const uint16_t bottom = fx && cc != cd ? blend(cc, cd, fx) : cc;
+                if (top != bottom) color = blend(top, bottom, fy);
+            }
+            if (screenX >= overlayLeft_[y] && screenX <= overlayRight_[y])
+                color = overlayPixel(screenX, y, color);
+            out[i] = color;
+            if (i + 1 < count) {
+                a = fx ? b : coverageSample(px + 1, py);
+                c = fy ? (fx ? d : coverageSample(px + 1, py + 1)) : a;
+            }
+        }
+        return;
+    }
     if (scene_ >= 3) {
         const int py = floorQ8(cameraPixelYQ8_ + y * 256);
         const int baseX = floorQ8(cameraPixelXQ8_);

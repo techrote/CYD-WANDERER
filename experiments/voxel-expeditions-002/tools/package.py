@@ -13,7 +13,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
-PREFIX = 'experiments/voxel-tangents-001/'
+PREFIX = 'experiments/voxel-expeditions-002/'
 MODES = ('aviator', 'sideworld', 'isometric')
 BASE = 'c6e517f8e944f3591f6745862ce76149a28e50f5'
 FRAMEWORK = 'platformio/framework-arduinoespressif32@4.20017.260907+sha.dcc1105b'
@@ -36,6 +36,8 @@ def identity():
 def source_target(folder, candidate):
     receipt_path = folder / 'build-receipt.json'
     receipt = json.loads(receipt_path.read_text())
+    if receipt['commit'] != candidate['commit'] or receipt['tree'] != candidate['tree']:
+        raise ValueError('Build receipt is not from this exact candidate commit/tree')
     for name, expected in receipt['inputs'].items():
         path = ROOT / name
         if not path.is_file() or sha(path) != expected:
@@ -138,7 +140,7 @@ def finish(destination, kind, source, output):
 def browser(staging, output, candidate):
     built = ROOT / 'build/web'
     source = source_document(candidate, {'web': source_target(built, candidate)})
-    destination = staging / 'CYD-VOXEL-TANGENTS-001-BROWSER'
+    destination = staging / 'CYD-VOXEL-EXPEDITIONS-002-BROWSER'
     destination.mkdir()
     source['_package_root'] = str(destination)
     receipt = json.loads((built / 'build-receipt.json').read_text())
@@ -148,33 +150,17 @@ def browser(staging, output, candidate):
         shutil.copy2(built / name, path)
     if not (destination / 'START-HERE.html').is_file():
         raise ValueError('Missing offline guide')
-    # These are actual rendered images, separate from the playable core.
-    media = destination / 'media'; media.mkdir()
-    for mode, name in [('aviator', 'aviator-visual-atlas.png'),
-                       ('sideworld', 'sideworld-atlas.png'),
-                       ('isometric', 'isometric-atlas.png')]:
-        copy_committed(mode + '/evidence/' + name, media / name, source)
-    atlas = ROOT / 'evidence/browser-firefox/comparative-atlas.png'
-    if atlas.is_file():
-        copy_committed('evidence/browser-firefox/' + atlas.name, media / atlas.name, source)
-    # Authored render recordings and normal-input traces are inspectable offline.
-    for path in sorted((ROOT / 'media').rglob('*')):
-        if path.is_file():
-            copy_committed(path.relative_to(ROOT).as_posix(),
-                           media / path.relative_to(ROOT / 'media'), source)
-    for path in sorted((ROOT / 'sideworld/evidence').glob('*.gif')):
-        copy_committed(path.relative_to(ROOT).as_posix(), media / 'sideworld' / path.name, source)
-    for mode, pattern in [('aviator', '*-input.csv'), ('sideworld', '*-input.csv'),
-                          ('isometric', '*-input-trace.jsonl')]:
-        for path in sorted((ROOT / mode / 'evidence').glob(pattern)):
-            copy_committed(path.relative_to(ROOT).as_posix(),
-                           destination / 'traces' / mode / path.name, source)
-    for path in sorted((ROOT / 'aviator/evidence').glob('*-video.json')):
-        copy_committed(path.relative_to(ROOT).as_posix(), media / 'aviator' / path.name, source)
-    copy_committed('aviator/evidence/source-receipt.json', media / 'aviator/source-receipt.json', source)
-    copy_committed('sideworld/evidence/MANIFEST.json', media / 'sideworld/MANIFEST.json', source)
-    copy_committed('sideworld/evidence/receipt.json', media / 'sideworld/receipt.json', source)
-    copy_committed('isometric/evidence/qualification-receipt.json', media / 'isometric/qualification-receipt.json', source)
+    # Generated evidence has an exact-source producer receipt, independent of
+    # committed documentation. Every output is copied and later rehashed.
+    media_source = ROOT / 'build/media'
+    source['generated'] = {'media': source_target(media_source, candidate)}
+    media_receipt = json.loads((media_source / 'build-receipt.json').read_text())
+    for name in [*media_receipt['outputs'], 'build-receipt.json']:
+        path = destination / 'media' / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(media_source / name, path)
+    for name in ('OPERATOR-GUIDE.md', 'AUTHORING.md'):
+        copy_committed(name, destination / name, source)
     return finish(destination, 'browser', source, output)
 
 
@@ -195,7 +181,7 @@ def firmware(staging, output, candidate, boot_argument):
     source = source_document(candidate, targets, {'framework_boot_app0': {
         'sha256': sha(boot), 'bytes': boot.stat().st_size, 'framework': FRAMEWORK,
         'source_path': 'tools/partitions/boot_app0.bin'}})
-    destination = staging / 'CYD-VOXEL-TANGENTS-001-FIRMWARE'
+    destination = staging / 'CYD-VOXEL-EXPEDITIONS-002-FIRMWARE'
     destination.mkdir()
     source['_package_root'] = str(destination)
     for mode in MODES:

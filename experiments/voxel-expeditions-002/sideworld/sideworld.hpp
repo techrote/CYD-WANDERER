@@ -111,6 +111,7 @@ private:
     uint16_t geometryPixel(int x, int y, uint16_t background) const;
     uint16_t expeditionGeometry(int x, int y, uint16_t background) const;
     uint16_t sampleGeometry(int px, int py, uint16_t background) const;
+    uint32_t coverageSample(int px, int py) const;
     void updateExpedition(const Input&);
     bool setCheckpoint(float x, float feetY);
     void updateExitGate();

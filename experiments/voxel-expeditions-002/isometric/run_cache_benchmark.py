@@ -17,6 +17,7 @@ paths=["isometric/isometric.hpp","isometric/isometric.cpp","isometric/fixture.hp
        "isometric/expedition_fixture.hpp","isometric/benchmark_cache.cpp","common/contracts.hpp"]
 def digests(base):return {p:hashlib.sha256((base/p).read_bytes()).hexdigest() for p in paths}
 before_sources=digests(ROOT)
+runner_hash=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 for name in paths:
     text=(ROOT/name).read_text()
     if name.endswith("isometric.hpp"):
@@ -64,7 +65,7 @@ for scene in range(4):
                         **{phase:{"p50_us":quant(v,.5),"p95_us":quant(v,.95),"p99_us":quant(v,.99)} for phase,v in phases.items()}}
         item["median_ratio_before_over_after"]=item["before"]["total"]["p50_us"]/item["after"]["total"]["p50_us"]
         summary.append(item)
-if digests(ROOT)!=before_sources:raise RuntimeError("Source changed during benchmark")
+if digests(ROOT)!=before_sources or hashlib.sha256(Path(__file__).read_bytes()).hexdigest()!=runner_hash:raise RuntimeError("Source changed during benchmark")
 patch=""
 for name in ("isometric.hpp","isometric.cpp"):
     a=(baseline/"isometric"/name).read_text().splitlines(True);b=(ROOT/"isometric"/name).read_text().splitlines(True)
@@ -76,7 +77,7 @@ if Path("/proc/cpuinfo").exists():
 report={"scope":"Host computation only, no LCD/DMA/device FPS","cpu":cpu,"platform":platform.platform(),
         "compiler":subprocess.check_output(cxx+["--version"],text=True).splitlines()[0],
         "commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
-        "flags":flags,"commands":commands,"source_inputs":{"before":digests(baseline),"after":before_sources},
+        "flags":flags,"commands":commands,"runner_sha256":runner_hash,"source_inputs":{"before":digests(baseline),"after":before_sources},
         "source_relation":"before reconstructed by removing only the retained120-byte row-range patch; both binaries compiled afresh",
         "sample_order":order,"warmup_frames_per_pose_per_process":8,"retained_frames_per_pose_per_process":args.samples,
         "scene_count":4,"poses_per_scene":3,"seed":103,"alpha":.5,"pixels":[320,240],
@@ -85,3 +86,5 @@ report={"scope":"Host computation only, no LCD/DMA/device FPS","cpu":cpu,"platfo
         "raw_records":len(rows),"results":summary}
 (out/"benchmark.json").write_text(json.dumps(report,indent=2)+"\n")
 print(json.dumps({"result":"PASS","raw_records":len(rows),"exact_poses":len(summary),"report":str(out/"benchmark.json")}))
+
+print("MESA_CACHE_RECEIPT "+json.dumps({"commit":report["commit"],"cpu":cpu,"compiler":report["compiler"],"runner_sha256":runner_hash,"raw_records":len(rows),"results":summary,"scope":report["scope"]}))

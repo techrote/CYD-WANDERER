@@ -56,6 +56,7 @@ public:
     bool contourArmed() const { return traceArmed_; }
     unsigned missionStage() const { return nextGate(); }
     unsigned missionHoldTicks() const { return holdTicks_; }
+    uint32_t contourDistanceQ16() const { return traceDistance_; }
     float selectedSpeed() const { return float(selectedSpeed_) / One; }
     float verticalSpeed() const { return float(pose_.vertical) / One; }
     float yawSpeed() const { return float(pose_.yawRate)*6.283185307179586f/65536; }

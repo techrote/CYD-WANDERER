@@ -1,168 +1,193 @@
-# CYD Expedition Lab — start here
+# CYD Expedition Lab — operator guide
 
-**Voxel Tangents 001 · Experimental / Draft / HOLD**
+**Voxel Expeditions 002 · Experimental / Draft / HOLD**
 
-This folder contains three playable experiments built from the actual shared
-C++17 simulation and render cores. They explore different game architectures
-for the classic ESP32-2432S028R CYD. The browser version uses embedded WebAssembly;
-it is not a JavaScript imitation of the firmware.
+Extract the complete browser ZIP. On Windows, double-click **000PLAY.bat**. On
+other systems open **index.html**. The compiled C++ simulation and renderer are
+embedded in the local JavaScript bundle as WebAssembly. No server, runtime
+network, account or separate asset download is required.
 
-## Open and play
+Choose a game, press **Continue expedition**, and click the image to play.
+The chapter journal follows the new campaign. **Explore any stage** also exposes
+all original and new scenes immediately. Transfers are explicit scene loads,
+with a new entrance; they are not advertised as seamless streamed terrain.
 
-Extract the entire ZIP to a normal folder. On Windows, double-click
-**000PLAY.bat**; on other systems open **index.html** in a current browser.
-Keep the files together. The evaluator runs from a local file without a server,
-CDN, account, installation or runtime network connection. The launcher opens
-only the local page. It does not build or flash firmware.
+## First flight
 
-Click the game tabs to change architecture. Choose a district/stage, then click
-the game image or use its touch controls. Each game remembers its selected
-scene, seed, renderer and presentation settings. Changing game or scene starts
-a fresh expedition. Restart restores the selected scene and seed. Escape or
-the in-canvas MENU opens the pause menu; R restarts and H shows controls.
+Start Voxel Aviator's **Basalt Crown**. Press Space or tap CRUISE to move.
+A/D turn; W/S climb and descend. With one touch, hold inside the world and drag
+sideways to turn or vertically to climb/descend. Release and tap CRUISE to hover.
+The craft retains real position and altitude when stopped.
 
-Focus loss pauses the simulation and cancels active movement, held keys and
-retained tap destinations. Reacquire controls after resuming. Flight remains in
-safe hover after a pause: use CRUISE or Space to start forward travel again.
-All games use a fixed 60 Hz simulation with bounded catch-up; long stalls cannot
-create an unlimited update backlog. A dropped-tick counter is visible.
+Follow the mint navigation cue and read the objective text below the image.
+New flights combine two contour legs, a survey volume, a sustained inspection
+viewpoint and a final landing. A contour leg needs travel along its actual
+corridor with acceptable clearance; merely touching the end is insufficient.
+The inspection needs a stable view for 90 simulation ticks. At the final site,
+hover, descend gently and settle. **LAND / E** confirms only after the craft is
+inside the landing footprint with clearance at most 3.25 world units, horizontal
+speed below 0.5 and sufficiently low vertical speed, held steadily for 45 ticks.
+A proximity pass does not count as a landing.
 
-## Voxel Aviator
-
-Fly through five survey rings in any order. The mint ring and small mint bearing
-arrow suggest the next destination; amber rings are other unvisited objectives.
-Surveyed light volumes disappear. The rings are non-solid survey volumes; the
-landscape is the actual collision terrain. Completion is relaxed and untimed.
-
-| Course | What to explore |
-| --- | --- |
-| Amber Rift Airways | A winding mineral canyon, side ravine, terraces and spires. |
-| Crystal Tidelands | Open water between crystalline islands and changing summit heights. |
-| Foundry Skyline | Industrial terraces, chimneys and passages between solid columns. |
-
-| Action | Keyboard | One pointer / resistive touch |
+| Action | Keyboard | One contact |
 | --- | --- | --- |
-| Turn heading | A/D or left/right | Hold the world and drag sideways. |
-| Climb / descend | W/S or up/down | Drag up/down from the contact point. |
-| Change cruise speed | + / − | Hold FASTER / SLOWER. |
-| Toggle persistent cruise / hover | Space | Tap CRUISE. |
-| Brake while held | Shift | Hold HOVER. |
-| Recenter pitch | C | Release the steering pad to settle the view. |
+| Heading | A/D or left/right | Drag sideways from the initial world contact |
+| Climb / descend | W/S or up/down | Drag upward / downward |
+| Cruise / hover | Space | Tap CRUISE |
+| Brake while held | Shift | Hold HOVER |
+| Throttle setting | + / − | Hold FASTER / SLOWER |
+| Landing confirmation | E | Tap LAND |
+| Settle view | C | Release steering to let pitch settle |
 
-Altitude is real world position, independent of the ground. Climb above a ridge,
-turn into a pass or descend into a valley. The craft has arcade vertical thrust,
-not an aerodynamic stall/lift model. Camera yaw follows flight heading; there is
-no separate sideways free-look. Pitch is a bounded perspective rotation tied to
-climb control. There is no forced roll or bob. The on-screen HDG/ALT/SPD/CLR strip
-reports actual heading in degrees, altitude, forward speed and footprint
-clearance in world units. Heading zero points along world +Z and 90 toward +X.
+The HUD reports heading, altitude, speed and conservative footprint clearance.
+Heading zero points along +Z; 90 degrees points along +X. The survey craft has
+vertical thrust. It has no claimed aerodynamic lift, stall or glide model.
+Pitch rotates the real view within ±14 degrees. There is no forced banking or bob.
 
-A terrain contact stops cruise conservatively before penetration. Climb or turn
-while hovering, then press Space/CRUISE to resume. MENU offers restart or another
-course. Flight worlds are bounded heightfields: there are no caves, arbitrary
-overhangs or bridge undersides. The sun, clouds, reticle and bearing arrow are
-noninteractive presentation. After all rings are surveyed you can keep flying
-within the world bounds or restart.
-
-## Voxel Sideworld
-
-Walk a survey robot through three solid/empty terrain cross-sections. Restore
-three relay capsules by reaching them, then pass the opened exit gate and reach
-the exit mast. Solid cells, visible caves, walls, ceilings, bridges and platforms
-all use the same occupancy data as collision. Decorative distant layers have
-no collision.
-
-| Stage | Route |
+| New course | Physical route and character |
 | --- | --- |
-| Prism Cut | A forgiving mineral-cliff introduction with a real underpass and gap. |
-| Mycelial Vault | Descend into a deep vaulted chamber, then climb terraces out. |
-| Relay Foundry | Traverse gantries and a workshop; a missed upper-route jump leads into a playable lower service tunnel. |
+| Basalt Crown | A deep volcanic cut, stepped ridges and a refuge approach |
+| Lantern Archipelago | Island channels, open water and separated landing terrain |
+| Aurora Escarpment | Tall mineral walls and an elevated inspection |
+| Cinder Transit Works | Industrial terraces, solid towers and a lower transit cut |
+| Summit of Quiet | A large stepped massif, high survey and substantial altitude changes before refuge landing |
 
-| Action | Keyboard | One pointer / resistive touch |
-| --- | --- | --- |
-| Walk | A/D or left/right | Hold LEFT/RIGHT, or the left/right side of the world. |
-| Jump while walking | Space | Keep the contact held and swipe upward by about 18 game pixels. |
-| Rearm the next swipe-jump | Release and press Space again | Return close to the original contact height, then swipe upward again. |
-| Jump from rest | Space | Tap JUMP. |
-| Recover at checkpoint | E | Tap RECOVER. |
+Each new course also has two optional discoverable mineral spires. Their visit
+count belongs to the current visit. It is separate from required campaign progress.
+The original Amber Rift Airways, Crystal Tidelands and Foundry Skyline retain
+their five free-order survey volumes.
 
-The world and directional footer both support repeated jumps with one contact.
-The captured direction stays fixed during the gesture. Returning within six
-pixels of the initial contact rearms a jump; holding the finger high does not
-repeat jump edges. Small ground steps are climbed automatically, and short
-jump-buffer/coyote windows make timing forgiving. Checkpoints preserve restored
-relays. The lower Foundry route is real traversable negative space, with a solid
-ceiling and an exit ramp; recovery or teleportation is not required to finish it.
+A terrain contact stops cruise conservatively. Climb or turn while hovering,
+then deliberately resume. Pause or focus loss returns flight to safe hover.
+Completion leaves free flight available. These are bounded 128×128 heightfields;
+they cannot contain a traversable hollow roof or bridge underside.
 
-Calm presentation removes independently moving distant parallax. The ordinary
-profile uses a smooth following camera and coherent interpolated layers.
-Each terrain cell is one world unit and eight game-image pixels.
+## Sideworld exploration
+
+Continue expedition starts **Glass Strata**. Walk with A/D or the LEFT/RIGHT
+footer. Space jumps. On touch, keep one directional contact held and swipe up
+about 18 game pixels to jump. Return close to the original contact height to rearm
+before the next swipe. Holding high does not repeatedly retrigger jumps.
+
+Ladders are explicitly passable climbing material. At a ladder, hold the climb
+input to ascend; W/S also gives vertical intent. An upward directional touch
+gesture can maintain climbing with the same contact. Use the dedicated jump
+control from rest. **E / RECOVER** returns to a safe checkpoint while preserving
+the current stage's recovered relays and mechanisms. Restart starts the stage
+again.
+
+| New stage | What changes the route |
+| --- | --- |
+| Glass Strata | A long mineral cut, upper switch gallery and backtracking archive |
+| Fungal Aqueduct | Real vaulted ceilings, a tall ladder and passable shallow water |
+| Counterweight Works | A tall shaft, upper machinery deck and alternate ladder |
+| Aurora Causeway | Broken upper crossings with a complete lower service route |
+| Lantern Engine Vault | Two gated mezzanine loops and a final relay chamber |
+
+The new maps are 448–512 cells wide and 96 cells high. They contain 11 required
+relays, five lever circuits and 16 optional archives across the campaign. Read
+the nearby mechanism cues; gates change the same occupancy used by rendering and
+collision. Water and ladders are tested passable classes. Decorative backgrounds
+never affect collision. The game does not implement moving platforms or general
+fluid simulation.
+
+The original Prism Cut, Mycelial Vault and Relay Foundry remain available.
+Foundry's complete lower service tunnel is still a supported ordinary route.
+Small steps, coyote time, buffered jumps and substepped collision soften timing
+without removing real walls, roofs or empty gaps. Calm presentation suppresses
+independent background drift. New stages retain fractional camera and material
+coverage during slow movement.
 
 ## Relay Mesa
 
-Drive an isometric survey rover over a bounded terraced landscape. Restore four
-relays, then return to the launch pad and survey there to finish. Broad ramps
-connect the different heights. Cliffs and the tidal cut block direct shortcuts;
-two solid causeways provide crossings.
+Restore four relays, explore the optional archive sites, then return to camp and
+survey to finish. The original area remains available beside **Copper Delta**,
+**Crown Observatory** and **Signal Foundry**.
 
-| Action | Keyboard | One pointer / resistive touch |
-| --- | --- | --- |
-| Drive relative to the screen | WASD or arrows | Tap a visible ground top to drive directly toward it. |
-| Survey a nearby relay / finish at launch | Space | Tap SURVEY or a nearby visible relay. |
-| Stop and cancel a destination | Shift | Hold STOP. |
-| Return to latest camp / relay | E | Tap CAMP. |
-| Center the camera | C | Tap CENTER. |
+Use WASD/arrows for screen-relative steering. Space surveys; Shift stops;
+E returns to camp; C centers the camera. With touch, tap a visible terrain top
+to set a direct destination, tap SURVEY at a relay, STOP to cancel or CAMP to
+recover. A drag does not become a tap destination.
 
-Tap movement is direct steering, not automatic route finding. If a cliff blocks
-the route, choose a ramp. A drag does not become a destination tap. Foreground
-terrain can genuinely occlude the rover and remote ground; hidden tops are not
-selectable through solid sides. The world is a column heightfield, not a general
-3D occupancy volume. Relay poles are survey markers rather than solid obstacles.
+Tap travel does not automatically find a route around cliffs. Choose ramps and
+causeways. Restored networks open real gates in the new areas. Foreground sides
+can occlude remote terrain, and invisible tops cannot be selected through them.
+The rover's height follows the traversable column surface; this remains an
+oblique column world rather than arbitrary 3D occupancy.
 
-## Renderer and measurement controls
+## Pause, restart and progress
 
-Reference and Balanced retain the same scene, raster size and geometry. Their
-actual pixels are compared in the qualification suite. Aviator uses scalar
-projection versus corrected reciprocal arithmetic; Sideworld uses direct cell
-sampling versus cached spans; Relay Mesa uses per-row projection versus a bounded
-projected-column cache.
+Escape or the image's MENU opens the shared menu. The board's BOOT button has
+that role in firmware. R restarts and H opens controls. Focus loss pauses and
+cancels active inputs. Release and reacquire controls after transitions.
 
-Fast is explicitly mode-specific. Aviator doubles distance sampling steps.
-Sideworld omits some decorative detail. Relay Mesa currently aliases Balanced.
-Fast results must not be presented as equal-quality speedups. All modes remain
-320×240 RGB565 at the shared render boundary.
+The journal records completed chapters, selected scenes/seeds and presentation
+settings. Browser progress uses a bounded, versioned 64-byte C++ payload with
+CRC validation. Use **Export progress** to retain a portable JSON copy and
+**Import progress** to restore it. Imported or reloaded progress starts the chosen
+stage at its entrance; it does not claim a mid-jump or mid-flight resume.
+Within a running stage, recovery checkpoints remain available.
 
-The browser reports CPU render-plus-canvas-upload time and animation-callback
-cadence. These are not physical display measurements. Manual captures do not
-increase the RAF cadence metric. The mode-storage value excludes the browser's
-WebAssembly heap, RGBA presentation image and UI. The browser intentionally has
-host-only conversion storage; that code is excluded from the CYD builds.
+An invalid saved payload is reported and retained for inspection; it is not
+silently replaced. Start/continue an expedition or import a valid record to
+resume saving. Browser storage availability depends on the browser's local-file
+policy, so export is the reliable portable copy.
 
-Capture PNG saves a frame rendered by the actual C++ core. The included traces,
-lossless captures, contact sheets and gameplay videos come from that same code.
-Video cadence is a chosen recording cadence, not board FPS. Build receipts bind
-source inputs and output hashes; native, browser and firmware evidence state
-their own scopes and limitations.
+Firmware uses two alternating bounded records per mode and verifies writes
+before treating them as saved. Software tests cover corruption, fallback and
+mode isolation. Actual flash/NVS power-loss behavior has not been physically
+qualified.
 
-## Firmware and physical evaluation
+## Replays, captures and field recordings
 
-Separate firmware packages are provided for each mode so the small board does
-not need all architectures resident together. They target the classic CYD with
-ILI9341, 4 MB flash, no PSRAM, 240 MHz CPU and 40 MHz LCD SPI. They retain bounded
-stock-lineage presentation with two 5,120-byte DMA strips. Aviator uses a
-76,800-byte indexed source image; no mode allocates a full 153,600-byte device
-RGB565 framebuffer.
+**Capture PNG** saves the actual 320×240 C++ image. **Record route** restarts the
+current stage and records ordinary keyboard/pointer input. Stop & export writes
+a JSON trace. **Load replay** replays that input through the same controller.
+Recordings have a 50,000-event and 216,000-tick bound. Pointer traces also retain
+the displayed interpolation phase because Mesa picking depends on visible
+geometry at the tap.
 
-Firmware packages contain their own instructions, pinned build receipts,
-bootloader/partition/application images, explicit offsets, ELF/map, checksums
-and a deliberate verified-port flash script. **This browser package performs no
-hardware operation.** No board has been accessed or flashed in this campaign.
-COM9/COM13/COM14 are historical names and are not current device identities or
-permission to use a port. Physical LCD orientation/colour, touchscreen
-calibration/release behavior, display cadence, heap, worker stack, input gaps and
-repeat-transition acceptance remain owner evaluation tasks.
+The packaged **Native films & replays** page links the complete route movies,
+lossless atlases, slow-motion/stationary probes, raw evidence and at least
+40 ready-to-load controller traces. Their accelerated automated qualification
+time is distinct from normal 60 Hz replay duration and human play time.
+MP4/GIF are compressed viewing copies. PNG, frame hashes, native raw captures
+and source receipts retain the exact evidence.
 
-These are isolated research prototypes. The archived walker, original VISI0NS,
-Wanderer 004/005/006 evidence and finished CYD-WANDER are preserved. Draft/HOLD
-means the findings do not authorize a merge, baseline promotion or transfer into
-those products.
+A separate roofed-cave recording shows the bounded volumetric research prototype.
+It is native research, not a fourth firmware mode or a promise of general voxel
+terrain destruction.
+
+## Comparative renderer laboratory
+
+Choose Reference, Balanced or Fast. **Compare renderers** samples the same
+frozen scene and output with controlled ABBA/BAAB order, and exports raw phase
+measurements. Reference/Balanced are required to agree in actual RGB565 pixels.
+Fast explicitly changes quality in Aviator and Sideworld; Mesa Fast currently
+aliases Balanced. Do not interpret reduced-quality work as an equal-quality
+speedup.
+
+Live telemetry separates preparation, rows plus browser conversion, simulation,
+work counters and mode storage. Browser timing and RAF cadence are host
+measurements. Mode bytes exclude host-only WebAssembly/RGBA/UI storage. CPU,
+compiler, sample count, warmup and raw timing data accompany native comparisons.
+Do not infer classic ESP32 throughput from a desktop reciprocal benchmark.
+
+## Later physical evaluation
+
+The three firmware candidates are separate images for classic ESP32-2432S028R:
+4 MB flash, no PSRAM, 240 MHz CPU and 40 MHz LCD SPI, using two 5,120-byte DMA
+strips. There is no full on-device RGB565 framebuffer. Aviator retains its
+76,800-byte indexed image after an adversarial compressed-storage experiment
+refused capacity; the smaller unqualified representation was not substituted.
+
+All physical acceptance remains **NOT RUN**: LCD appearance, real touch
+calibration and feel, sustained displayed cadence, runtime free/minimum heap,
+largest allocation block, worker stack high-water, DMA/input timing, transitions
+and power-loss recovery. See the firmware package's PHYSICAL-EVALUATION.md and
+FLASH-GUIDE.md for a later owner-directed evaluation. Historical COM names do not
+identify a current device. This evaluator performs no hardware operation.
+
+The 153,600-byte full-frame payload alone takes 30.72 ms at 40 MHz SPI, about
+32.55 payload-only frames/s before overhead. The fixed 60 Hz simulation is not a
+60 FPS physical-display claim.

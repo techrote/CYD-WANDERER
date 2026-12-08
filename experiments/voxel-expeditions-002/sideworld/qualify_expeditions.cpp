@@ -143,6 +143,29 @@ void rowWitnesses(Sideworld& game) {
     game.renderRow(0,std::numeric_limits<int>::max(),std::numeric_limits<int>::max(),guarded.data());
     require(std::all_of(guarded.begin(),guarded.end(),[](uint16_t p){return p==0xa55a;}),"invalid spans never write");
 }
+void coverageBoundaryWitnesses(const std::filesystem::path& output) {
+    Sideworld game; InputRouter router;
+    auto walkTo = [&game,&router](uint8_t scene,float target) {
+        game.reset(scene,expedition_fixtures::Seed);router = {};router.mode(Mode::Sideworld);
+        router.key(Key::Right,true);
+        for (unsigned tick=0;tick<6000&&game.body().x<target;++tick)game.tick(router.consume());
+        router.key(Key::Right,false);
+    };
+    walkTo(3,231);
+    require(game.body().x>229&&game.body().x<230&&game.switchMask()==0,"unoperated new circuit gate physically blocks ordinary walking");
+    rowWitnesses(game);capture(game,output/"coverage-closed-gate.ppm",false);
+    walkTo(4,114);
+    require(game.wading()&&game.body().y==86,"ordinary input reaches actual passable-water pixels");
+    rowWitnesses(game);capture(game,output/"coverage-water.ppm",false);
+    walkTo(4,147.2f);
+    router.key(Key::Action,true);game.tick(router.consume());router.key(Key::Action,false);
+    for (unsigned tick=0;tick<100;++tick)game.tick(router.consume());
+    require(game.climbing()&&game.body().y<78&&game.body().y>60,"ordinary action reaches interior of real ladder");
+    rowWitnesses(game);capture(game,output/"coverage-ladder-interior.ppm",false);
+    walkTo(6,144);
+    require(game.body().y>60&&game.body().y<84,"ordinary missed jump enters real causeway void");
+    rowWitnesses(game);capture(game,output/"coverage-causeway-void.ppm",false);
+}
 void applyKeys(InputRouter& router,const Input& input){
     router.key(Key::Left,input.x<-.5f);router.key(Key::Right,input.x>.5f);
     router.key(Key::Up,input.y>.5f);router.key(Key::Down,input.y<-.5f);
@@ -186,7 +209,7 @@ RouteResult play(uint8_t scene,bool exploration,bool highRoad,const std::filesys
         pointer.events=&pointerTrace;
         capture(direct,output/(name+"-opening.ppm"),false);
     }
-    float highest=direct.body().y,lowest=highest;unsigned shot=0,movie=0;bool climbed=false;unsigned backward=0;
+    float highest=direct.body().y,lowest=highest;unsigned shot=0,movie=0;bool climbed=false,shaftCaptured=false;unsigned backward=0;
     for(unsigned tick=0;tick<15000&&!direct.status().complete;++tick){
         const unsigned oldStep=pilot.current;const Input input=pilot.next(direct.status());
         applyKeys(keys,input);pointer.tick=tick;pointer.apply(touch,input);
@@ -201,6 +224,9 @@ RouteResult play(uint8_t scene,bool exploration,bool highRoad,const std::filesys
         if(record){
             trace<<tick<<','<<input.x<<','<<input.y<<','<<input.held<<','<<input.pressed<<','<<std::setprecision(9)<<status.x<<','<<status.y<<','<<status.collected<<','<<status.complete<<'\n';
             if(pilot.current!=oldStep){rowWitnesses(direct);capture(direct,output/(name+"-step-"+std::to_string(shot++)+".ppm"),false);}
+            if(scene==5&&!exploration&&!highRoad&&!shaftCaptured&&direct.climbing()&&direct.body().y<52) {
+                capture(direct,output/"scene-5-shaft.ppm",false);shaftCaptured=true;
+            }
             // Actual RGB565 rows captured every five fixed 60 Hz ticks: 12 fps.
             const bool segment=scene==3?(tick>=1450&&tick<=1900):scene==7?(tick>=1140&&tick<=1710):false;
             if(!exploration&&!highRoad&&segment&&tick%5==0){std::ostringstream f;f<<name<<"-motion-"<<std::setfill('0')<<std::setw(4)<<movie++<<".ppm";capture(direct,output/f.str(),false);}
@@ -284,7 +310,9 @@ void benchmark(const std::filesystem::path& output){
 int main(int argc,char** argv){
     const std::filesystem::path output=argc>1?argv[1]:"/tmp/sideworld-expeditions";std::filesystem::create_directories(output);
     const bool quick=argc>2&&std::string(argv[2])=="--quick";
+    if(argc>2&&std::string(argv[2])=="--benchmark-only"){benchmark(output);return 0;}
     geometryWitnesses(output);ladderAndPhysicsWitnesses();lifetimeAndConcurrency();
+    coverageBoundaryWitnesses(output);
     std::ofstream summary(output/"qualification.json");summary<<"{\n\"status\":\"PASS\",\"world_arena_bytes\":"<<World::StorageBytes<<",\"world_object_bytes\":"<<sizeof(World)<<",\"mode_bytes\":"<<sizeof(Sideworld)<<",\"physical_acceptance\":\"NOT RUN\",\"routes\":[\n";
     bool first=true;
     for(uint8_t scene=3;scene<8;++scene)for(int variant=0;variant<(scene==6?3:2);++variant){

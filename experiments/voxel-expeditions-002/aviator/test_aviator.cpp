@@ -182,5 +182,31 @@ int main(int argc,char** argv) {
         std::fprintf(stderr,"recovery fixture contact=(%.3f,%.3f,%.3f), after=(%.3f,%.3f,%.3f), collisions=%u/%u heading=%.4f\n",contact.x,contact.y,contact.z,recovered.x,recovered.y,recovered.z,contact.collisions,recovered.collisions,recovered.heading);
     assert(recovered.x>contact.x+10&&recovered.collisions==contact.collisions&&game->invariant());++checks;
     for(unsigned i=0;i<40;++i) {game->reset(i%3,771);assert(game->invariant());++checks;}
+    // New scene-specific dynamics/objectives also receive long hostile input,
+    // not only the preserved original corridor. No state setter participates.
+    for(unsigned scene=Aviator::OriginalSceneCount;scene<Aviator::SceneCount;++scene) {
+        game->reset(uint8_t(scene),0x9e3779b9u*(scene+1));
+        const auto allocated=allocations;
+        for(unsigned i=0;i<12000;++i) {
+            Input input;
+            input.x=float(int((i/137+scene)%5)-2)/2;
+            input.y=float(int((i/191+scene)%3)-1);
+            input.throttle=i%1300<900?1.f:-1.f;
+            if(i%733==0)input.pressed|=Action;
+            if(i%911==0)input.pressed|=Alternate;
+            if(i%419==0)input.pressed|=Recenter;
+            if(i%83==0)input.held|=Brake;
+            if(i%151==0)input.x=std::numeric_limits<float>::infinity();
+            if(i%997==0)input.y=std::numeric_limits<float>::quiet_NaN();
+            if(i%619==0)input.throttle=-std::numeric_limits<float>::infinity();
+            game->tick(input);assert(game->invariant());++checks;
+            if(i%113==0) {
+                const auto state=game->stateHash();
+                assert(frameHash(*game,Quality::Reference)==frameHash(*game,Quality::Balanced));++checks;
+                assert(game->stateHash()==state&&game->projectionBoundsValid());++checks;
+            }
+        }
+        assert(allocations==allocated);++checks;
+    }
     std::printf("  ],\n  \"assertions\": %u,\n  \"steady_core_allocations\": 0,\n  \"reference_balanced_pixel_parity\": true,\n  \"physical_timing\": false,\n  \"result\": \"PASS\"\n}\n",checks);
 }

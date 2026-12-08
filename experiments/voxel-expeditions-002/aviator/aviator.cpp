@@ -455,7 +455,9 @@ void Aviator::updateChallenges(const Input& input) {
                 if(holdTicks_<65535) ++holdTicks_;
                 // Horizontal traveled distance is bounded by speed/60. This is
                 // real movement, never elapsed time masquerading as route length.
-                traceDistance_+=uint32_t(pose_.speed/60);
+                // Evidence needs at most one segment's traveled distance.
+                // Saturation keeps indefinite in-corridor circling bounded.
+                traceDistance_=std::min(traceDistance_+uint32_t(pose_.speed/60),uint32_t(g.lengthQ8)*256u);
                 const int segmentLength=int(g.lengthQ8)*256;
                 achieved=dot>=int64_t(length2)*256*92/100&&holdTicks_>=120&&traceDistance_>=uint32_t(segmentLength*4/5);
             }

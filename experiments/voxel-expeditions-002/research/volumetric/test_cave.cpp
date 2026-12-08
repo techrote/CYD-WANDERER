@@ -92,13 +92,16 @@ void play(const std::string& directory){
  const auto ticks=game.status().ticks;Input recover;recover.pressed=Alternate;game.tick(recover);check(game.status().x==3.5f&&game.status().z==3.5f&&game.relayMask()==3,"ordinary checkpoint recovery preserves discoveries");
  std::printf("{\"case\":\"ordinary-key-journey\",\"ticks\":%u,\"points\":%u,\"beacons\":2,\"complete\":true,\"collisions\":0}\n",ticks,point);
 }
-void benchmark(){
- Cave game;game.reset();std::array<double,48> preparation{},rows{};uint16_t row[Width];uint32_t observed=0;
+void benchmark(const std::string& directory){
+ std::ofstream raw;if(!directory.empty()){raw.open(directory+"/cave-phase-samples.csv");check(bool(raw),"phase sample file opens");raw<<std::setprecision(17)<<"frame,warmup,prepare_us,rows_us,dda_steps,max_ray_steps,rgb565_fnv32\n";}
+ Cave game;game.reset();std::array<double,48> preparation{},rows{};uint16_t row[Width];uint32_t observed=2166136261u;
  for(unsigned frame=0;frame<56;++frame){
   const auto a=std::chrono::steady_clock::now();game.prepare(1);const auto b=std::chrono::steady_clock::now();
   for(int y=0;y<Height;++y)game.renderRow(y,0,Width,row);
-  const auto c=std::chrono::steady_clock::now();observed^=hash(game);
-  if(frame>=8){preparation[frame-8]=std::chrono::duration<double,std::micro>(b-a).count();rows[frame-8]=std::chrono::duration<double,std::micro>(c-b).count();}
+  const auto c=std::chrono::steady_clock::now();const uint32_t pixels=hash(game);observed=(observed^pixels)*16777619u;
+  const double prep=std::chrono::duration<double,std::micro>(b-a).count(),raster=std::chrono::duration<double,std::micro>(c-b).count();
+  if(raw)raw<<frame<<','<<(frame<8)<<','<<prep<<','<<raster<<','<<game.frameSteps()<<','<<unsigned(game.maxRaySteps())<<','<<pixels<<'\n';
+  if(frame>=8){preparation[frame-8]=prep;rows[frame-8]=raster;}
  }
  std::sort(preparation.begin(),preparation.end());std::sort(rows.begin(),rows.end());
  std::printf("{\"case\":\"bounded-ray-budget\",\"mode_bytes\":%zu,\"occupancy_bytes\":%zu,\"indexed_bytes\":%zu,\"rays_per_frame\":19200,\"dda_steps\":%u,\"max_ray_steps\":%u,\"prepare_us\":{\"p50\":%.3f,\"p95\":%.3f,\"p99\":%.3f},\"rows_us\":{\"p50\":%.3f,\"p95\":%.3f,\"p99\":%.3f},\"guard_hash\":%u,\"scope\":\"host-only-no-LCD\"}\n",sizeof(Cave),Cave::WorldBytes,Cave::ImageBytes,game.frameSteps(),unsigned(game.maxRaySteps()),preparation[24],preparation[45],preparation[47],rows[24],rows[45],rows[47],observed);
@@ -107,4 +110,4 @@ void benchmark(){
 void* operator new(std::size_t bytes){if(noAlloc)std::abort();++allocationCount;if(void* p=std::malloc(bytes))return p;throw std::bad_alloc();}
 void operator delete(void* p)noexcept{std::free(p);}void operator delete(void* p,std::size_t)noexcept{std::free(p);}
 void* operator new[](std::size_t bytes){return ::operator new(bytes);}void operator delete[](void* p)noexcept{std::free(p);}void operator delete[](void* p,std::size_t)noexcept{std::free(p);}
-int main(int argc,char** argv){const std::string directory=argc>1?argv[1]:"";geometry();motionAndInput(directory);play(directory);benchmark();std::printf("{\"result\":\"PASS\",\"checks\":%u,\"physical_acceptance\":\"NOT RUN\"}\n",checks);}
+int main(int argc,char** argv){const std::string directory=argc>1?argv[1]:"";geometry();motionAndInput(directory);play(directory);benchmark(directory);std::printf("{\"result\":\"PASS\",\"checks\":%u,\"physical_acceptance\":\"NOT RUN\"}\n",checks);}

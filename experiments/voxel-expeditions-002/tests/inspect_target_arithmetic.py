@@ -22,6 +22,7 @@ for file in ROOT.rglob("*"):
     if relative.parts[0] not in ("common","aviator","sideworld","isometric","research","vendor"):continue
     if "build" in relative.parts:continue
     inputs[str(relative)]=hashlib.sha256(file.read_bytes()).hexdigest()
+inputs[str(Path(__file__).resolve().relative_to(ROOT))]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 commands=[];objects={}
 for source in sources:
     stem=Path(source).stem
@@ -66,3 +67,5 @@ report={"result":"PASS","compiler":subprocess.check_output([str(compiler),"--ver
         "physical_timing":"NOT RUN","physical_operations":[]}
 (out/"report.json").write_text(json.dumps(report,indent=2)+"\n")
 print(json.dumps({"result":"PASS","cores":len(sources),"report":str(out/"report.json"),"physical_timing":"NOT RUN"}))
+
+print("TARGET_ARITHMETIC_RECEIPT "+json.dumps({"commit":report["commit"],"compiler":report["compiler"],"flight_narrow_product_bound":report["flight_narrow_product_bound"],"functions":{name:{"symbol":value["symbol"],"static_instruction_count":value["static_instruction_count"],"mnemonic_counts":value["mnemonic_counts"]} for name,value in objects["aviator/aviator.cpp"]["arithmetic_functions"].items()},"physical_timing":"NOT RUN"}))

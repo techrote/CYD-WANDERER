@@ -100,11 +100,22 @@ The five new stages interpolate the camera and filter neighboring geometry
 samples. Slowly moving fungal and industrial background silhouettes use coverage
 blending. Stationary scenery does not animate noise or random particles.
 
-Balanced skips hidden background work beneath fully occupied samples and bounds
+Balanced reuses the two overlapping source-row sample pairs as it advances
+across each output row. Samples carry colour and explicit coverage so ladder
+gaps and shallow-water blending keep the correct background. Four small integer
+temporaries replace repeated geometry work; no row cache or mode storage is added.
+It also skips hidden background work beneath fully occupied samples and bounds
 overlay work to prepared ranges. It must reproduce Reference pixels exactly.
 Fast removes that filtering and some decorative work; its timing is not a
 matched-quality speedup. Row workers read frozen prepared state and must be
 joined before any simulation or scene mutation.
+
+The isolated retained-kernel comparison compiles both previous and rolling
+Balanced paths from identical source. Four process ABBA groups retain 256
+samples per variant and stage, with source/binary hashes and explicit CPU
+identity. Every compared frame and the resident mode size must match. Adverse
+timing ratios remain in the report. The comparison macro is an engineering
+witness; ordinary builds use the rolling path.
 
 The phase benchmark retains 64 samples per new stage in ABBA order: 32 Reference
 and 32 Balanced, after eight warmups. Pose, seed, alpha, calm setting, output and
@@ -119,6 +130,7 @@ From the successor experiment directory:
 ```sh
 python3 sideworld/run_qualification.py
 python3 sideworld/run_expeditions.py --output sideworld/evidence/expeditions
+python3 sideworld/compare_coverage.py --output build/benchmarks/sideworld-coverage
 ```
 
 The first command repeats the original Sideworld geometry, physics, route,

@@ -104,6 +104,7 @@ def host(args):
         ('aviator/test_parallel.cpp', ['aviator/aviator.cpp'], [], False),
         ('aviator/inspect_aviator.cpp', ['aviator/aviator.cpp'], [], True),
         ('aviator/test_expedition.cpp', ['common/engine.cpp','aviator/aviator.cpp'], ['-DTANGENT_ONLY=0'], True),
+        ('aviator/test_contour_counters.cpp', ['common/engine.cpp','aviator/aviator.cpp'], ['-DTANGENT_ONLY=0'], False),
         ('aviator/test_discoveries.cpp', ['common/engine.cpp','aviator/aviator.cpp'], ['-DTANGENT_ONLY=0'], True),
         ('aviator/test_touch_expedition.cpp', ['common/engine.cpp','aviator/aviator.cpp'], ['-DTANGENT_ONLY=0'], True),
         ('sideworld/qualify.cpp', ['sideworld/sideworld.cpp'], [], True),
