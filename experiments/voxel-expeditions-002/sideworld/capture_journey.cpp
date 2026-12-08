@@ -28,6 +28,11 @@ struct Row {
     unsigned tick=0,held=0,pressed=0,collected=0,complete=0;
     float x=0,y=0,playerX=0,playerY=0;
 };
+struct FileCloser {
+    void operator()(FILE* file) const noexcept {
+        if(file)(void)std::fclose(file);
+    }
+};
 void need(bool value,const char* message) {
     if(!value)throw std::runtime_error(message);
 }
@@ -93,7 +98,7 @@ int main(int argc,char** argv) {
 #ifdef _WIN32
         need(_setmode(_fileno(stdout),_O_BINARY)!=-1,"cannot select binary stdout");
 #endif
-        std::unique_ptr<FILE,decltype(&std::fclose)> input(std::fopen(argv[2],"rb"),&std::fclose);
+        std::unique_ptr<FILE,FileCloser> input(std::fopen(argv[2],"rb"));
         need(bool(input),"cannot open qualified key trace");
         char line[512];
         need(std::fgets(line,sizeof(line),input.get())!=nullptr,"empty key trace");
