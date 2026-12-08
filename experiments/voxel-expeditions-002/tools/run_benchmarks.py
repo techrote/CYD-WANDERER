@@ -124,7 +124,7 @@ data = json.loads((output / "benchmark.json").read_text())
 summary = [
     "# Interleaved host comparison",
     "",
-    "All seven scenes passed exact Reference/Balanced image and authoritative-state checks on all 128 frames. Isometric Fast also matched Balanced pixels and work on every frame.",
+    "All twenty scenes passed exact Reference/Balanced image and authoritative-state checks on all 128 frames. Isometric Fast also matched Balanced pixels and work on every frame.",
     "",
     "Each quality has 120 retained frames after eight warmups. The execution order rotates every frame, giving each quality 40 runs in each position. Rows timing excludes image hashing and parity work. Tick and scene-reset measurements are separate.",
     "",

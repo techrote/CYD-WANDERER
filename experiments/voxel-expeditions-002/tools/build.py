@@ -104,6 +104,7 @@ def host(args):
         ('aviator/test_parallel.cpp', ['aviator/aviator.cpp'], [], False),
         ('aviator/inspect_aviator.cpp', ['aviator/aviator.cpp'], [], True),
         ('aviator/test_expedition.cpp', ['common/engine.cpp','aviator/aviator.cpp'], ['-DTANGENT_ONLY=0'], True),
+        ('aviator/test_touch_expedition.cpp', ['common/engine.cpp','aviator/aviator.cpp'], ['-DTANGENT_ONLY=0'], True),
         ('sideworld/qualify.cpp', ['sideworld/sideworld.cpp'], [], True),
         ('sideworld/qualify_expeditions.cpp', ['sideworld/sideworld.cpp'], [], True),
         ('isometric/test_isometric.cpp', ['isometric/isometric.cpp'], [], True),
@@ -136,15 +137,18 @@ def host(args):
             capture_dir.mkdir(parents=True, exist_ok=True)
             command.append(capture_dir)
         log_path = out / (name + '.log')
-        with log_path.open('w') as log:
-            run(command, stdout=log, stderr=subprocess.STDOUT, env=environment)
-        print(log_path.read_text()[-2500:])
+        try:
+            with log_path.open('w') as log:
+                run(command, stdout=log, stderr=subprocess.STDOUT, env=environment)
+        finally:
+            print(log_path.read_text()[-8000:], flush=True)
         outputs += [executable, log_path]
     if not args.sanitize:
         executable = out / 'tangent-lab'
         run(cxx + flags + ['platform/native.cpp', *CORE, '-o', executable])
         run([executable, out / 'lab'])
         outputs += [executable, out / 'lab/benchmark.json']
+    outputs += [p for p in out.rglob('*') if p.is_file() and p.name != 'build-receipt.json' and p not in outputs]
     receipt('host', out, initial, outputs, compiler, {
         'sanitizers': ['address', 'undefined', 'float-cast-overflow'] if args.sanitize else [],
         'leak_sanitizer_disabled': args.sanitize and args.no_leak_sanitizer,

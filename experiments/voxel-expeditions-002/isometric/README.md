@@ -1,91 +1,125 @@
-# Voxel Surveyor / Relay Mesa
+# Relay Mesa expeditions
 
-Experimental / Draft / HOLD. The shared C++17 prototype has passed the native
-qualification described below. Actual classic-CYD performance, physical touch
-and panel presentation remain unqualified. The initial source was preserved on
-an isolated branch during a brief execution-environment outage on 8 December
-2026; recovery did not replace implementation or testing.
+**Experimental / Draft / HOLD.** Four authored terraced rover journeys share one
+32×32 column arena. The original Relay Mesa remains scene 0; its geometry,
+route and reference image behavior are protected independently in
+the preserved experiments/voxel-tangents-001 directory. Three new districts develop actual traversal and relay
+mechanisms rather than changing only a palette.
 
-## The game
+| Area | Navigation and goal |
+| --- | --- |
+| Relay Mesa | Original four-relay route, two western causeways, terrace ramps and return pad. |
+| Copper Delta | Three real islands, deep impassable cuts, northern/southern loop choices and a ramp to the high eastern island. |
+| Crown Observatory | Nested solid terraces. Both lower relays open the inner ramp; climb to the crown and return by the authored ramps. |
+| Signal Foundry | Four separated industrial districts. Relay power lowers three solid causeway barriers in sequence; the southern district has an optional raised archive. |
 
-Drive a small survey rover over a solid terraced mesa, restore four relay towers, return to the launch pad, and survey there to complete. The western ochre cliffs, middle basalt terrace and high crystalline mesa have different real elevations. Two solid causeways cross an impassable tidal cut. Broad ramps permit climbing while cliffs and the quarry prevent direct shortcuts.
+Every area requires four relays and a deliberate return-pad survey. Each new
+area also has two optional violet archive crystals. Survey near a crystal to
+record it. Optional archives are in-stage discoveries; the shared versioned
+save keeps completed stages and settings, not a partially explored arena or
+the rover's live position. Resuming a selected stage starts it safely at camp.
 
-Keyboard/pad axes are camera-relative. Action surveys a nearby relay or the return pad; Alternate returns to the most recently restored relay; Brake cancels a target and stops; Recenter centers only the camera. A short world tap selects the visible terrain top and drives directly to that tile. A blocked direct route stops safely and requests a ramp. There is no invisible pathfinder. Tap a nearby relay or use the survey control. Multi-touch is unnecessary. Invalid targets stop previous destination travel. Pause/focus cancellation calls cancelInput(), which clears destination and velocity without advancing simulation. Seeds vary stable material shading; they do not change authored route topology.
+## Ordinary controls and visibility
 
-## Geometry choice
+WASD/arrows drive relative to the screen, Space surveys, Shift stops, E returns
+to the most recently restored relay, and the camera-recenter command moves
+only the camera. A short world tap selects an actually visible terrain top and
+drives directly toward it. It has no hidden pathfinder. A blocked straight line
+stops; select the marked ramp or causeway. Footer STOP, SURVEY, CAMP and CENTER
+all work with one contact. Pausing/focus cancellation discards the persistent
+destination and velocity.
 
-A 32x32 column heightfield uses 1,024 height bytes and 1,024 material bytes. Each column is solid from sea level to its top. Water/zero height is impassable. The rover has a real 0.42-cell footprint, bounded acceleration, two collision substeps per fixed tick, at most one unit of climbing, and no jumping. Footprint corners cannot straddle a two-height cliff or void.
+A tall foreground column may genuinely hide a road cell. Tapping a visible
+road top farther along the same route can traverse behind it; the picker never
+selects a hidden top through an occluding side. The full single-contact witness
+uses exactly that path, with map-assisted public geometry/telemetry to choose
+safe visible targets. This proves input/collision behavior, not unaided human
+discoverability or physical touch acceptance.
 
-A dense 32x32x12 occupancy field was considered: 12,288 bytes at one byte per cell, or 1,536 bit-packed occupancy bytes before materials. It would support caves but complicate picking, hidden-surface extraction and rover support. Relay Mesa does not need caves, so the column representation has the stronger initial implementation/resource tradeoff. This is an explicit restricted geometry choice, not a volumetric-voxel claim.
+The raised amber barriers are solid columns. Opening a barrier lowers it to its
+causeway floor. A locked barrier cannot be climbed or occupied, and openings
+occur away from the activating relay and checkpoint. This is a bounded gate
+mechanism; there is no moving-platform carry or unsupported disappearing floor.
 
-## Projection and rendering
+## Representation, renderer and resources
 
-A fixed axonometric projection uses 10-pixel half-width, 5-pixel half-depth and 7 pixels per height. Terrain tops and two visible solid sides are drawn in world-diagonal order. Relays and rover participate in that order, so foreground columns can occlude them. The camera and player interpolate between fixed ticks. Calm mode has no look-ahead or roll; ordinary mode adds only a small velocity look-ahead.
+The authoritative world contains 1,024 height bytes and 1,024 material bytes.
+Columns are solid from sea level to their tops. Ramps, cliffs, water cuts and
+gate changes use those same arrays for movement, rendering and picking. This
+representation cannot describe roofs, hollow bridges, stacked interiors or
+caves; none are claimed.
 
-There is no device RGB565 framebuffer. The fixed projected-column cache holds at most 1,024 eight-byte entries. Reference mode recalculates projected columns per row; Balanced and Fast reuse exactly those projections, with identical resolution, geometry, palette and view distance. Fast currently aliases Balanced honestly. All per-mode storage is bounded members and no mode code allocates.
+The rover has a 0.42-cell footprint, bounded acceleration, at most one-height
+climbing, two collision substeps per fixed 60 Hz tick, and no jumping. Rendering
+interpolates the fixed-step rover and camera. Calm mode has no banking, bob or
+look-ahead; ordinary mode adds only small velocity look-ahead.
 
-Picking tests top diamonds in reverse paint order; a nearer visible side rejects a top hidden behind it. Small rover/relay marker pixels are not independent pick surfaces. Relay poles are non-solid survey markers, not terrain obstacles. Work counters describe one complete 320x240 frame: terrain column projections (including reference recomputation), projected visible faces, candidate face scanlines and final output pixels. Pixels do not count overdraw. All modes retain a level horizon; no parallax layers move independently.
+There is no device framebuffer. The projected-column cache is 8,192 bytes.
+The new conservative index ranges for 30 eight-row strips cost 120 bytes and
+avoid scanning cached tiles which cannot affect those rows. They include
+terrain sides and the full marker/rover upper extent. Reference recomputes
+columns for each row; Balanced and Fast share the exact cache/range renderer.
+Fast remains an explicitly identical Mesa alias. Native mode sizeof is 10,512
+bytes; the final target ELF descriptor is the authority for the firmware ABI.
 
-## Reproducible qualification entry points
+## Qualification and reproducibility
 
-From the repository root after the shared contract is present:
+From the experiment root:
 
-    g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror experiments/voxel-tangents-001/isometric/isometric.cpp experiments/voxel-tangents-001/isometric/test_isometric.cpp -o isometric-test
-    ./isometric-test
+    g++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off isometric/isometric.cpp isometric/test_expedition.cpp -o mesa-expeditions
+    mkdir -p build/mesa-evidence
+    ./mesa-expeditions build/mesa-evidence
+    python isometric/run_cache_benchmark.py
 
-An optional existing output-directory argument writes actual RGB565-derived PPM frames along the ordinary-control route. The fixture uses only public position telemetry and ordinary input axes/actions; it never teleports or mutates completion flags.
+The first witness covers all four ordinary analog routes, all four complete
+binary-key routes through the real InputRouter, and all four complete
+single-contact visible-top routes through that same router. It verifies every
+gate opening, both optional archives, recovery, deterministic replay, exact
+Reference/Balanced frames, and an independently implemented polygon painter
+against every interactive picking pixel at the opening and each relay state.
+The unchanged original test additionally retains partial spans/guard words,
+hostile input, repeated resets and allocation interception.
 
-The tests cover an independent terrain reachability graph, explicit ramps/causeways/cliffs, full-row/reference/partial-span parity, guard words and invalid bounds, picking and release-tap movement, deterministic replay, a full four-relay and return-pad route, 36,000 long-run ticks, 100 restarts, allocation interception, stationary stability, hostile floating input, world bounds, recovery, and matched host timing distributions. An independently implemented convex-polygon painter verifies all 64,000 interactive picking pixels, including foreground-side occlusion. The two test-only full images are host witnesses, not firmware members.
+Keyboard CSVs are generated in the output directory as
+mesa-0-keyboard.csv through mesa-3-keyboard.csv. Values are actual binary
+directions and key-derived button edges, not pose setters. The original core
+route uses 2,027 ticks; the new analog routes use 3,162 / 4,350 / 2,583 ticks.
+Map-assisted keyboard routes use 2,034 / 3,138 / 4,333 / 2,557 ticks. These are
+fixed simulation ticks, not an elapsed interactive-duration measurement.
+The archive field is a bitmask: 3 means both optional archives were found.
 
-## Actual native checkpoint
+The independent cache benchmark rebuilds a comparator by removing only the
+retained 120-byte range patch, interleaves process order ABBA/BAAB, warms each
+of 12 matched poses, records preparation and complete raster separately, and
+checks every actual frame hash outside the timers. It records median/p95/p99,
+source hashes, compiler/CPU, raw samples and the reversible patch. All timings
+are host computation; they exclude LCD/DMA and do not establish device FPS.
 
-The retained logs in evidence/ record 715 reachable terrain cells, 10,392 bytes
-of mode storage, exact 76,800-pixel scalar/cache parity, exact partial-row
-parity, 273 visible and 94 occluded top-center picking samples, and the
-independent 64,000-pixel picking witness. Ordinary controls restore all four
-relays and return to the launch pad in 2,027 simulation ticks with zero
-collisions. Ten simulated minutes of traversal and 100 restarts perform zero
-intercepted allocations. Idle rendering is stable and pause-like cancellation
-cannot resume a retained target.
+## Actual motion recordings
 
-AddressSanitizer and UndefinedBehaviorSanitizer pass with leak detection off.
-LeakSanitizer could not operate under this environment's ptrace boundary; the
-actual failure is retained separately and is not a passing leak test.
+capture_expedition.cpp replays the binary key CSV through InputRouter again,
+verifies every resulting state, and emits actual RGB565-derived RGB24 rows.
+Example after building the native witness:
 
-For the matched opening view, seed103, 320x240, calm, 80 host frames, Reference
-and Cached both emit 1,577 projected visible faces and 23,023 candidate face
-scanlines. Column projection work is 246,784 versus 1,024. The retained native
-log reports total, preparation and row-raster timing separately; these hosted
-CPU distributions exclude LCD transfer and do not predict board FPS. Host
-contention changes the tails substantially, so there is no board-speed claim.
+    g++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off isometric/isometric.cpp isometric/capture_expedition.cpp -o mesa-capture
+    ./mesa-capture 1 build/mesa-evidence/mesa-1-keyboard.csv build/mesa-evidence/mesa-1-frames.jsonl | ffmpeg -f rawvideo -pixel_format rgb24 -video_size 320x240 -framerate 10 -i - -c:v libx264 -pix_fmt yuv420p mesa-delta.mp4
 
-## Genuine motion and replay
+One frame is sampled every six 60 Hz ticks. The movie is a viewing artifact;
+the trace records native RGB565 hashes. Physical displayed cadence, slow-motion
+comfort, LCD orientation/appearance and touch feel remain NOT RUN.
 
-capture_sequence.cpp drives the actual mode through ordinary Input values and
-streams RGB565-derived RGB24 rows directly to ffmpeg. No prerecorded camera
-path or JavaScript renderer is involved. The route movie contains 340 frames
-at 10Hz sampling, 2,037 simulation ticks, four restored relays and the return
-completion. It has ten additional neutral transition ticks relative to the
-test fixture. Slow and idle movies contain 80 and 20 frames respectively.
+## Retained adverse findings
 
-Each JSONL trace records float-roundtrip input values, post-tick state, capture
-index and actual RGB565 frame hash. replay_trace.cpp replays the recorded values
-without consulting route waypoints and checks exact state and every captured
-frame hash. The MP4 is a viewing artifact; pixel witnesses use the core hashes
-and lossless PNG captures, not the lossy video codec. Media/trace/source hashes
-are in the source-bound receipt generated alongside the movies.
+A one-cell-at-a-time tap pilot correctly failed where a foreground pillar hid
+its next cell. The completed pilot selects a farther actually visible safe
+target; hidden-surface rejection remains unchanged. During development the
+shared scratch disk filled and truncated the final source tail during an
+optional optimization write. The complete tail was restored from the recorded
+implementation and strict compilation plus all routes/picking checks passed.
+A subsequent executor outage required recovery from immutable 001 source and
+recorded edits through Git objects. Final source and packages therefore require
+fresh CI; inaccessible temporary benchmark files are not final delivery evidence.
 
-## Retained negative findings
-
-The first compile rejected three enum/byte conditional warnings under -Werror;
-explicit byte casts corrected them. Static review then found possible speed
-overshoot during diagonal steering changes, which is now capped at 3 cells/s.
-Out-of-range support-height queries now reject before integer subtraction.
-Persistent tap destinations now cancel on invalid target/focus/pause paths.
-Independent common-input review identified coalesced release displacement,
-invalid-acquisition fence loss, changed modal-row activation and stale queued
-commands; those are covered by tests/input_review_test.cpp in the integrated
-evaluator. No failed physical run was replaced by a host claim.
-
-No board was accessed or flashed. Actual ESP32 compile/map/flash/runtime heap, LCD colour/orientation, physical touch, input poll gaps, DMA lifetime and board FPS are independent qualification obligations owned by the integrated evaluator.
-
+No board, serial port, reset, flashing or physical timing operation is performed
+by these tools. The common adapter's separate two-strip DMA/worker ownership
+tests and ELF/map receipts remain independent obligations.

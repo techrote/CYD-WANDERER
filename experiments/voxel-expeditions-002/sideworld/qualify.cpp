@@ -58,7 +58,8 @@ void capture(Sideworld& game, const std::filesystem::path& path, bool calm = tru
 }
 void geometryWitnesses(const std::filesystem::path& output) {
     World world; world.clear();
-    require(sizeof(World) == 6144, "occupancy allocation is exactly 6144 bytes");
+    require(World::StorageBytes == 24576 && sizeof(World) == 24580, "successor arena is exactly 24576 bytes plus four bounded dimension bytes");
+    require(world.width() == 192 && world.height() == 64, "legacy active dimensions preserved");
     const uint32_t clearHash = world.hash();
     for (int x : {-100, -1, WorldWidth, WorldWidth + 100}) { world.set(x, 3, 15); require(world.material(x, 3) == 0, "negative/outside material lookup is empty"); }
     require(world.hash() == clearHash, "outside writes do not touch occupancy");
