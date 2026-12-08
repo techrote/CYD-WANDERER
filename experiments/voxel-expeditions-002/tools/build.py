@@ -110,11 +110,11 @@ def host(args):
         ('sideworld/qualify_expeditions.cpp', ['sideworld/sideworld.cpp'], [], True),
         ('isometric/test_isometric.cpp', ['isometric/isometric.cpp'], [], True),
         ('isometric/test_expedition.cpp', ['isometric/isometric.cpp'], [], True),
-        ('research/volumetric/test_cave.cpp', ['research/volumetric/cave.cpp'], [], True),
         ('tests/test_engine.cpp', CORE + ['vendor/visions/src/pipeline.cpp',
                                        'vendor/visions/src/byte_order.cpp'], [], False),
         ('tests/input_review_test.cpp', [], [], False),
         ('tests/test_progress.cpp', CORE, [], False),
+        ('tests/esp32_progress_modes_test.cpp', CORE, ['-Itests/esp32_review_mocks'], False),
         ('tests/esp32_progress_test.cpp', ['common/engine.cpp','isometric/isometric.cpp'], ['-DTANGENT_ONLY=2','-Itests/esp32_review_mocks'], False),
         ('tests/esp32_review_test.cpp', ['common/engine.cpp', 'aviator/aviator.cpp',
          'vendor/visions/src/pipeline.cpp', 'platform/esp32/resource_descriptor.cpp'],
@@ -122,6 +122,7 @@ def host(args):
           '-DTANGENTS_PARALLEL_ROWS=1', '-Itests/esp32_review_mocks'], False),
         ('tests/sideworld_touch_test.cpp', ['common/engine.cpp', 'sideworld/sideworld.cpp'],
          ['-DTANGENT_ONLY=1'], False),
+        ('research/volumetric/test_cave.cpp', ['research/volumetric/cave.cpp'], [], True),
     ]
     outputs = []
     for test, sources, extra, captures in tests:

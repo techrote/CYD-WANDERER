@@ -64,6 +64,9 @@ void motionAndInput(const std::string& directory){
  game.cancelInput();const auto stopped=game.status();for(unsigned i=0;i<30;++i)game.tick(Input{});check(game.status().x==stopped.x&&game.status().z==stopped.z,"cancel stops without hidden target");
  game.reset();Input look;look.throttle=1;for(unsigned i=0;i<45;++i)game.tick(look);game.prepare(1);check(hash(game)!=original&&game.status().pitch>.3f,"actual pitched voxel view");
  if(!directory.empty())capture(game,directory+"/cave-roof.ppm");
+ game.reset();Input wall;wall.y=-1;for(unsigned i=0;i<180;++i){game.tick(wall);check(game.traversable(game.status().x,game.status().z),"wall sweep never penetrates");}
+ check(game.status().collisions>0&&game.status().x>=1.18f,"ordinary movement stops at actual wall");
+ Input recover;recover.pressed=Alternate;game.tick(recover);check(game.status().x==3.5f&&game.status().z==3.5f,"ordinary recovery from blocked movement");
  const auto state=game.stateHash();for(unsigned i=0;i<20;++i)game.prepare(.5f);check(state==game.stateHash(),"projection never advances authority");
  game.reset();Input malformed;malformed.x=std::numeric_limits<float>::quiet_NaN();malformed.y=std::numeric_limits<float>::infinity();malformed.throttle=std::numeric_limits<float>::quiet_NaN();game.tick(malformed);check(game.status().x==3.5f&&game.status().z==3.5f&&game.status().speed==0,"nonfinite controls sanitized");
  const unsigned prior=allocationCount;noAlloc=true;
@@ -73,13 +76,13 @@ void motionAndInput(const std::string& directory){
 void play(const std::string& directory){
  Cave game,replay;game.reset();replay.reset();InputRouter router;router.mode(Mode::Aviator);
  std::ofstream trace;if(!directory.empty()){trace.open(directory+"/cave-keyboard.csv");trace<<std::setprecision(std::numeric_limits<float>::max_digits10)<<"tick,input_x,input_y,held,pressed,x,z,heading,pitch,speed,relays,complete\n";capture(game,directory+"/cave-entry.ppm");}
- unsigned point=0;
+ unsigned point=0,previousCollisions=0;
  while(point<fixture::RouteCount&&game.status().ticks<20000){
   Input desired;
   if(fixture::arrived(game.status(),fixture::Route[point])){if(fixture::Route[point].inspect)desired.pressed=Action;++point;}
   else desired=fixture::steer(game.status(),fixture::Route[point]);
   const Input input=fixture::routed(router,desired);game.tick(input);replay.tick(input);
-  const auto s=game.status();check(game.traversable(s.x,s.z),"ordinary journey never penetrates");check(game.stateHash()==replay.stateHash(),"exact ordinary-input deterministic replay");
+  const auto s=game.status();if(s.collisions!=previousCollisions){std::fprintf(stderr,"cave route contact tick%u point%u x%.5f z%.5f collisions%u\n",s.ticks,point,s.x,s.z,s.collisions);previousCollisions=s.collisions;}check(game.traversable(s.x,s.z),"ordinary journey never penetrates");check(game.stateHash()==replay.stateHash(),"exact ordinary-input deterministic replay");
   if(trace)trace<<s.ticks<<','<<input.x<<','<<input.y<<','<<input.held<<','<<input.pressed<<','<<s.x<<','<<s.z<<','<<s.heading<<','<<s.pitch<<','<<s.speed<<','<<s.collected<<','<<s.complete<<'\n';
   if(input.pressed&Action){game.prepare(1);if(!directory.empty())capture(game,directory+"/cave-inspect-"+std::to_string(s.collected)+"-"+std::to_string(s.ticks)+".ppm");}
  }

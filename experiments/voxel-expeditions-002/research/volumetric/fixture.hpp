@@ -4,10 +4,12 @@
 #include <cmath>
 namespace tangents::volumetric::fixture {
 struct Waypoint{float x,z;bool inspect;};
+// Stop beyond each solid beacon's radius-expanded corner before turning away.
+// These ordinary control waypoints do not alter geometry or the collision model.
 inline constexpr Waypoint Route[]={
  {8.5f,3.5f,false},{10.5f,3.5f,false},{14.5f,3.5f,false},{14.5f,5.5f,true},
- {15.5f,7.5f,false},{15.5f,13.5f,false},{11.5f,13.5f,false},{11.5f,15.5f,true},
- {8.5f,14.5f,false},{5.5f,14.5f,false},{2.5f,14.5f,false},{2.5f,8.5f,false},
+ {14.5f,6.75f,false},{15.5f,7.5f,false},{15.5f,13.5f,false},{11.5f,13.5f,false},{11.5f,15.5f,true},
+ {11.5f,14.5f,false},{8.5f,14.5f,false},{5.5f,14.5f,false},{2.5f,14.5f,false},{2.5f,8.5f,false},
  {3.5f,5.5f,false},{3.5f,3.5f,true}
 };
 inline constexpr unsigned RouteCount=sizeof(Route)/sizeof(Route[0]);

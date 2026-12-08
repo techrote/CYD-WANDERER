@@ -58,12 +58,29 @@ def visuals(directory):
         # GIF stores centiseconds: a repeating schedule preserves mean 12/30 fps.
         durations = [round((i + 1) * 1000 / fps / 10) * 10 -
                      round(i * 1000 / fps / 10) * 10 for i in range(len(frames))]
-        frames[0].save(directory / (prefix + ".gif"), save_all=True, append_images=frames[1:],
-                       duration=durations, loop=0, optimize=False, disposal=2)
-        for frame in frames:
+        # One palette for the complete sequence; per-frame adaptive palettes can
+        # create recording flicker that is absent from the actual RGB565 renderer.
+        sample_indices = sorted({round(i * (len(frames) - 1) / max(1, min(30, len(frames)) - 1))
+                                 for i in range(min(30, len(frames)))})
+        samples = Image.new("RGB", (320, 240 * len(sample_indices)))
+        for i, source_index in enumerate(sample_indices):
+            samples.paste(frames[source_index], (0, i * 240))
+        palette = samples.quantize(colors=256, method=Image.Quantize.MEDIANCUT,
+                                   dither=Image.Dither.NONE)
+        indexed = [frame.quantize(palette=palette, dither=Image.Dither.NONE) for frame in frames]
+        indexed[0].save(directory / (prefix + ".gif"), save_all=True, append_images=indexed[1:],
+                        duration=durations, loop=0, optimize=False, disposal=2,
+                        palette=palette.getpalette(), include_color_table=False)
+        palette_hash = hashlib.sha256(bytes(palette.getpalette())).hexdigest()
+        for frame in indexed + frames:
             frame.close()
-        item = {"name": prefix, "frames": len(paths), "simulation_capture_fps": fps,
-                "seconds": len(paths) / fps, "source": "actual C++ RGB565 rows"}
+        samples.close()
+        palette.close()
+        item = {"name": prefix, "source_frames": len(paths), "simulation_capture_fps": fps,
+                "seconds": len(paths) / fps, "source": "actual C++ RGB565 rows",
+                "gif_quality": "lossy preview; one global palette; dithering disabled",
+                "global_palette_sha256": palette_hash,
+                "motion_authority": "MP4 when available; exact source frames remain in PPM ZIP"}
         if shutil.which("ffmpeg"):
             output = directory / (prefix + ".mp4")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps),

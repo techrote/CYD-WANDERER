@@ -11,6 +11,7 @@ double simulationUs=0,prepareUs=0,rowsUs=0;
 extern "C" {
 EMSCRIPTEN_KEEPALIVE int lab_init(){engine.restart();return 1;}
 EMSCRIPTEN_KEEPALIVE void lab_advance(int us){const double start=emscripten_get_now();engine.advance(unsigned(tangents::clamp(us,0,10000000)));simulationUs=(emscripten_get_now()-start)*1000;}
+EMSCRIPTEN_KEEPALIVE float lab_alpha(){return engine.alpha();}
 EMSCRIPTEN_KEEPALIVE void lab_key(int key,int down){if(key>=0&&key<int(tangents::Key::Count))engine.key(tangents::Key(key),down!=0);}
 EMSCRIPTEN_KEEPALIVE void lab_pointer(int down,int x,int y,int valid){engine.pointer(down!=0,x,y,valid!=0);}
 EMSCRIPTEN_KEEPALIVE void lab_menu(){engine.menu();}

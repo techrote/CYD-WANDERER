@@ -72,6 +72,12 @@ public:
     uint8_t sourceIndex(int x,int y) const {
         return x>=0&&x<Width&&y>=0&&y<Height?image_[unsigned(y*Width+x)]:0;
     }
+    uint8_t outputIndex(int x,int y) const {
+        if(x<0||x>=Width||y<0||y>=Height)return 0;
+        const auto& row=pitchRows_[unsigned(y)];
+        const int sx=clamp((row.start+x*row.step)/One,0,Width-1);
+        return sourceIndex(sx,row.sourceY);
+    }
     static int divideReference(int numerator, int depth_q8);
     static int divideReciprocal(int numerator, int depth_q8);
 
