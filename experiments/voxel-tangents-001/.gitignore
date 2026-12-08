@@ -1,4 +1,4 @@
 build/
-.pio/
+.pio
 __pycache__/
 *.pyc

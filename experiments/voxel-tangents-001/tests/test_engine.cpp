@@ -2,6 +2,7 @@
 #include "../common/resources.hpp"
 #include "../aviator/fixture.hpp"
 #include "../isometric/fixture.hpp"
+#include "../sideworld/fixtures.hpp"
 #include "visions/display/pipeline.h"
 #include <algorithm>
 #include <array>
@@ -23,10 +24,27 @@ void equalPose(const Status& a,const Status& b){CHECK(a.ticks==b.ticks);CHECK(a.
 void timing(){
  auto a=std::make_unique<Engine>(),b=std::make_unique<Engine>();
  for(unsigned mode=0;mode<3;++mode){a->select(Mode(mode),0,123);b->select(Mode(mode),0,123);const auto before=a->metrics().ticks;
-  for(int i=0;i<1000;++i)a->advance(1000);for(int i=0;i<60;++i)b->step({});equalPose(a->status(),b->status());CHECK(a->metrics().ticks-before==60);
+  for(int i=0;i<1000;++i)a->advance(1000);
+  for(int i=0;i<60;++i)b->step({});
+  equalPose(a->status(),b->status());CHECK(a->metrics().ticks-before==60);
   a->restart();const auto start=a->metrics();a->advance(1000000);CHECK(a->metrics().ticks-start.ticks==8);CHECK(a->metrics().droppedTicks-start.droppedTicks==52);CHECK(a->alpha()==0);
   a->pause(true);const auto ticks=a->status().ticks;a->advance(std::numeric_limits<uint32_t>::max());CHECK(a->status().ticks==ticks);a->pause(false);
  }
+}
+struct ReentrantCompute final:visions::ComputeExecutor {
+ Engine* engine=nullptr;bool called=false;
+ void forRows(unsigned rows,Function function,void* context)override {
+  called=true;const auto before=engine->status();
+  CHECK(engine->frameActive());CHECK(!engine->nextScene());CHECK(!engine->pause(true));
+  engine->advance(100000);engine->step({1,1});equalPose(before,engine->status());
+  function(context,0,rows);
+ }
+};
+void preparationFence(){
+ auto game=std::make_unique<Engine>();ReentrantCompute executor;executor.engine=game.get();
+ game->computeExecutor(&executor);game->quality(Quality::Balanced);
+ CHECK(game->beginFrame(1));CHECK(executor.called);raster(*game);game->endFrame();
+ game->computeExecutor(nullptr);CHECK(game->restart());
 }
 void rowsAndLifecycle(){
  auto game=std::make_unique<Engine>();std::array<uint16_t,Width*Height> whole{};std::array<uint16_t,Width+4> part{};
@@ -68,6 +86,12 @@ void pipeline(){auto game=std::make_unique<Engine>();SceneAdapter scene(*game);v
 void playthroughs(){
  auto game=std::make_unique<Engine>();auto flight=std::make_unique<aviator::Aviator>();
  for(uint8_t scene=0;scene<3;++scene){game->select(Mode::Aviator,scene,aviator::FixtureSeed);flight->reset(scene,aviator::FixtureSeed);unsigned count=0;while(!game->status().complete&&count++<12000){const auto input=aviator::expeditionInput(*flight);game->step(input);flight->tick(input);equalPose(game->status(),flight->status());}CHECK(game->status().complete);CHECK(game->status().collisions==0);std::printf("Integrated flight scene %u complete in %u ticks\n",scene,count);}
+ for(const auto& route:sideworld::fixtures::Routes){
+  game->select(Mode::Sideworld,route.scene,sideworld::fixtures::Seed);
+  for(unsigned tick=0;tick<route.ticks;++tick)game->step(sideworld::fixtures::inputAt(route,tick));
+  CHECK(game->status().complete&&game->status().collected==3);
+  std::printf("Integrated sideworld %s complete in %u ticks\n",route.name,route.ticks);
+ }
  game->select(Mode::Isometric,0,0x12345678);namespace f=isometric::fixture;unsigned ticks=0;
  for(const auto& point:f::Route){unsigned guard=0;while(!f::arrived(game->status(),point)&&guard++<1800){game->step(f::steer(game->status(),point));++ticks;}CHECK(guard<1800);if(point.survey){Input input;input.pressed=Action;game->step(input);++ticks;}}
  CHECK(game->status().complete);std::printf("Integrated rover complete in %u ticks\n",ticks);
@@ -77,6 +101,6 @@ void steadyAllocation(){auto game=std::make_unique<Engine>();uint16_t row[320];c
  watch=false;CHECK(allocations==before);
 }
 }
-void* operator new(std::size_t n){if(watch)++allocations;if(void* p=std::malloc(n))return p;throw std::bad_alloc();}
-void* operator new[](std::size_t n){return ::operator new(n);}void operator delete(void* p)noexcept{std::free(p);}void operator delete[](void* p)noexcept{std::free(p);}void operator delete(void* p,std::size_t)noexcept{std::free(p);}void operator delete[](void* p,std::size_t)noexcept{std::free(p);}
-int main(){timing();rowsAndLifecycle();failures();pipeline();playthroughs();steadyAllocation();std::printf("PASS integrated engine: %u checks; engine=%zu storage=%zu; allocation calls=%zu\n",checks,sizeof(Engine),Engine::storageBytes(),allocations);}
+__attribute__((noinline)) void* operator new(std::size_t n){if(watch)++allocations;if(void* p=std::malloc(n))return p;throw std::bad_alloc();}
+__attribute__((noinline)) void* operator new[](std::size_t n){return ::operator new(n);}__attribute__((noinline)) void operator delete(void* p)noexcept{std::free(p);}__attribute__((noinline)) void operator delete[](void* p)noexcept{std::free(p);}__attribute__((noinline)) void operator delete(void* p,std::size_t)noexcept{std::free(p);}__attribute__((noinline)) void operator delete[](void* p,std::size_t)noexcept{std::free(p);}
+int main(){timing();preparationFence();rowsAndLifecycle();failures();pipeline();playthroughs();steadyAllocation();std::printf("PASS integrated engine: %u checks; engine=%zu storage=%zu; allocation calls=%zu\n",checks,sizeof(Engine),Engine::storageBytes(),allocations);}

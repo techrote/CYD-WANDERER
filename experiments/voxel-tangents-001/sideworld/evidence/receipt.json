@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-12-08T18:51:25Z",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "source_sha256": {
+    "sideworld/sideworld.hpp": "8638e8d75e6902e54d3454395a2c1b840707101e9e4f3e9fb877cb3968152899",
+    "sideworld/sideworld.cpp": "a718e3224a70b4406651ba13f570acac5410cca529bbdb28219ea37c73d24eb0",
+    "sideworld/fixtures.hpp": "4c059f615ce1d7a2ec905454779b305415415c383b66a23a4b03ff0749f43f0b",
+    "sideworld/qualify.cpp": "826acf10d6c2c5534beef7e4ef5bd62a7f7ecf3480d8b88c6726833914b4feb8",
+    "sideworld/run_qualification.py": "8ccfc4f6768866f7a43e9cdabe03dd7189894b63a51bd6d60cb1d94c77e6e14d",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+  },
+  "git_head": "df82bd94e922efc6867ec866b805d634d10dbcb0",
+  "source_binding": "File SHA-256 values bind the tested working tree, which may not yet have been committed.",
+  "native_flags": [
+    "-std=c++17",
+    "-pthread",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror"
+  ],
+  "compile_seconds": 13.462,
+  "native_seconds": 7.091,
+  "sanitizer": {
+    "status": "PASS",
+    "seconds": 28.376,
+    "address": true,
+    "undefined": true,
+    "leak_detection": false,
+    "reason": "LeakSanitizer cannot run under this host ptrace environment; independent C++ allocation witness remains enabled."
+  },
+  "physical": "NOT RUN",
+  "frame_scope": "320x240 RGB565 prepare plus raster; no LCD transport",
+  "negative_evidence": [
+    "The first LeakSanitizer run failed under ptrace; no leak pass is claimed.",
+    "Height-only columns cannot represent the tested cavern and underpass voids.",
+    "An early vertical Foundry revision trapped the robot beneath a hanging housing at an ascending stair. Housing clearance now uses the minimum floor height across its complete footprint; the failing log is retained.",
+    "Fast quality removes decoration and is not a matched-quality speed comparison."
+  ]
+}

@@ -146,5 +146,10 @@
       "sha256": "d2c932f90f9d2d2fd1a5f5568a26c0616c52dc57c6f7fba32499e21949ea6a29",
       "bytes": 88457
     }
+  },
+  "retained_clean_checkout_trace": {
+    "path": "isometric/evidence/route-input-trace.jsonl",
+    "sha256": "ec2f2d7c7671654635be80198d26fae7fc1f748459737ea1bbbcf4e186dc9be5",
+    "bytes": 391412
   }
 }

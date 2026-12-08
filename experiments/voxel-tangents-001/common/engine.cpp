@@ -74,7 +74,7 @@ bool Engine::beginFrame(float a){
  });frameStatus_=status();
  std::snprintf(title_,sizeof(title_),"%s",sceneName(frameStatus_.scene));
  std::snprintf(progress_,sizeof(progress_),"%u/%u",unsigned(frameStatus_.collected),unsigned(frameStatus_.total));
- if(mode_==Mode::Aviator)std::snprintf(detail_,sizeof(detail_),"ALT %.1f SPD %.1f CLR %.1f",double(frameStatus_.y),double(frameStatus_.speed),double(frameStatus_.clearance));
+ if(mode_==Mode::Aviator)std::snprintf(detail_,sizeof(detail_),"HDG %03u ALT %.1f SPD %.1f CLR %.1f",unsigned(frameStatus_.heading*57.295779513f+.5f)%360,double(frameStatus_.y),double(frameStatus_.speed),double(frameStatus_.clearance));
  else std::snprintf(detail_,sizeof(detail_),"%s",frameStatus_.objective);
  ++metrics_.frames;return true;
 }
@@ -86,6 +86,7 @@ void Engine::drawOverlay(int y,int x,int n,uint16_t* out)const{
  using namespace overlay;
  constexpr auto ink=rgb565(220,241,238),muted=rgb565(125,170,179),accent=rgb565(124,238,192),panel=rgb565(7,17,28);
  if(y<16){fill(y,x,n,out,0,0,320,16,panel);text(y,x,n,out,5,4,title_,ink,34);text(y,x,n,out,229,4,progress_,accent,7);text(y,x,n,out,279,4,"MENU",muted);}
+ if(mode_==Mode::Aviator&&y>=203&&y<216){fill(y,x,n,out,0,203,320,13,panel);text(y,x,n,out,7,206,detail_,muted,50);}
  if(y>=216){fill(y,x,n,out,0,216,320,24,panel);const char* labels[4];
  if(mode_==Mode::Aviator){labels[0]="SLOWER";labels[1]="CRUISE";labels[2]="HOVER";labels[3]="FASTER";}
  else if(mode_==Mode::Sideworld){labels[0]="LEFT";labels[1]="JUMP";labels[2]="RECOVER";labels[3]="RIGHT";}

@@ -15,8 +15,9 @@ modify the archived walker, native VISI0NS patches, or CYD-WANDER.
 One cell is one simulation unit and eight screen pixels at the default view.
 Coordinates use positive x right and positive y down. Materials are not separate
 collision geometry: zero is empty and every nonzero cell is solid. The bounded
-world is replaced only on reset/scene selection, outside rendering. No worker
-holds borrowed world data.
+world is replaced on reset/scene selection. The last relay removes real gate
+cells during an authoritative tick. The parent freezes prepared data while row
+workers read it and joins them before mutation or mode replacement.
 
 ## Gameplay and controls
 
@@ -43,7 +44,7 @@ Rendering produces only the requested RGB565 span. There is no device-sized
 framebuffer, per-cell object, per-frame allocation, or hidden collision floor.
 Sprite overlays and relay indicators are bounded analytic shapes.
 
-## Planned independent witnesses
+## Independent witnesses
 
 - Occupancy vs collapsed-heightfield disagreement at real cave/bridge voids.
 - Avatar bounds, grounded/airborne/wall/ceiling contact and collision agreement.
@@ -56,5 +57,5 @@ Sprite overlays and relay indicators are bounded analytic shapes.
 - Native render output, low-speed motion sequences, and scoped timing
   distributions. Host times are not ESP32 frame-rate claims.
 
-This file records the initial design. Measured implementation results and any
-deviations belong in QUALIFICATION.md after execution.
+This file records the representation decision. Executed implementation results,
+vertical route measurements and retained negative evidence are in QUALIFICATION.md.

@@ -52,10 +52,17 @@ class InputRouter {
     lastX_=x;lastY_=y;
     const int mx=x-startX_,my=y-startY_;
     travel_=unsigned(mx*mx+my*my)>travel_?unsigned(mx*mx+my*my):travel_;
-    if(capture_==Capture::World) {
+    const bool walking=mode_==Mode::Sideworld&&
+      (capture_==Capture::World||(capture_==Capture::Footer&&(footer_==0||footer_==3)));
+    if(capture_==Capture::World||walking) {
       dx_=clamp(float(mx)/64.0f,-1.0f,1.0f);
       dy_=clamp(float(-my)/56.0f,-1.0f,1.0f);
-      if(mode_==Mode::Sideworld&&my<=-18&&!jumpGesture_){pressed_|=Action;jumpGesture_=true;}
+      // Return near the original contact to rearm. Hysteresis lets one
+      // resistive contact walk and jump repeatedly without edge chatter.
+      if(walking){
+        if(my>-6)jumpGesture_=false;
+        if(my<=-18&&!jumpGesture_){pressed_|=Action;jumpGesture_=true;}
+      }
     }
   }
   Input consume() {
@@ -76,7 +83,7 @@ class InputRouter {
       }
       if(pointerDown_&&!pointerFence_&&capture_==Capture::Footer) {
         if(mode_==Mode::Aviator){if(footer_==0)i.throttle=-1;if(footer_==3)i.throttle=1;if(footer_==2)i.held|=Brake;}
-        if(mode_==Mode::Sideworld){if(footer_==0)i.x=-1;if(footer_==3)i.x=1;}
+        if(mode_==Mode::Sideworld){if(footer_==0)i.x=-1;if(footer_==3)i.x=1;if((footer_==0||footer_==3)&&dy_>.25f)i.held|=Action;}
         if(mode_==Mode::Isometric&&footer_==0)i.held|=Brake;
       }
       i.pressed=pressed_;i.pointerPressed=pointerTap_;

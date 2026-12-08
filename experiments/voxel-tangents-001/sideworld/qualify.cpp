@@ -1,5 +1,6 @@
 // Native independent witnesses for the real C++ core. No graphics mock-up.
 #include "sideworld.hpp"
+#include "fixtures.hpp"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -55,7 +56,7 @@ void capture(Sideworld& game, const std::filesystem::path& path, bool calm = tru
         }
     }
 }
-void geometryWitnesses() {
+void geometryWitnesses(const std::filesystem::path& output) {
     World world; world.clear();
     require(sizeof(World) == 6144, "occupancy allocation is exactly 6144 bytes");
     const uint32_t clearHash = world.hash();
@@ -79,6 +80,24 @@ void geometryWitnesses() {
         require(first.hash() == second.hash(), "world regeneration deterministic");
         require(first.material(-1, -1) == 0 && first.solid(-1, 1), "world boundary is explicit");
     }
+    std::ofstream comparison(output / "representation-comparison.json");
+    comparison << "{\"dense_material_bytes\":6144,\"height_only_bytes\":192,\"height_plus_top_material_bytes\":384,\"scenes\":[";
+    for (uint8_t scene = 0; scene < 3; ++scene) {
+        world.generate(scene, 0x12345678u);
+        std::array<uint8_t, WorldWidth> heightOnly{};
+        for (int x = 0; x < WorldWidth; ++x) heightOnly[x] = uint8_t(world.surface(x));
+        unsigned falseSolid = 0;
+        std::ofstream occupancy(output / ("world-" + std::to_string(scene) + ".pgm"), std::ios::binary);
+        occupancy << "P5\n192 64\n255\n";
+        for (int y = 0; y < WorldHeight; ++y) for (int x = 0; x < WorldWidth; ++x) {
+            const uint8_t material = world.material(x, y);
+            falseSolid += y >= heightOnly[x] && !material;
+            const char pixel = char(material * 16); occupancy.write(&pixel, 1);
+        }
+        require(falseSolid > 0, "height-only conversion provably destroys intended negative space");
+        comparison << (scene ? "," : "") << "{\"scene\":" << int(scene) << ",\"void_cells_filled_by_heightfield\":" << falseSolid << ",\"world_hash\":" << world.hash() << '}';
+    }
+    comparison << "]}\n";
 }
 void physicsWitnesses() {
     World world; world.clear(); world.rectangle(0, 40, WorldWidth, 64, 1);
@@ -285,6 +304,15 @@ void serviceTunnelWitness(const std::filesystem::path& output) {
     require(underground && game.status().complete && game.recoveries() == 0,
             "missing gantry jump enters traversable lower route and completes through ordinary controls");
 }
+void fixedFixtureWitness() {
+    for (const auto& route : fixtures::Routes) {
+        Sideworld game; game.reset(route.scene, fixtures::Seed);
+        for (uint32_t tick = 0; tick < route.ticks; ++tick) game.tick(fixtures::inputAt(route, tick));
+        require(game.status().complete && game.status().collected == 3 && game.recoveries() == 0,
+                "published fixed-tick fixture completes through the ordinary input contract");
+        if (route.expectedStateHash) require(game.stateHash() == route.expectedStateHash, "published fixture expected authoritative state hash matches");
+    }
+}
 void benchmarks(const std::filesystem::path& output) {
     std::ofstream csv(output / "benchmark.csv");
     csv << "scene,quality,scope,samples,p50_us,p95_us,p99_us,max_us,world_bytes,mode_bytes,terrain_query_budget,pixels\n";
@@ -333,7 +361,7 @@ void slowMotionWitness(const std::filesystem::path& output) {
 int main(int argc, char** argv) {
     const std::filesystem::path output = argc > 1 ? argv[1] : "/tmp/sideworld-evidence";
     std::filesystem::create_directories(output);
-    geometryWitnesses(); physicsWitnesses(); rowWitnesses(); cancellationAndParallelWitnesses(); lifetimeWitnesses();
+    geometryWitnesses(output); physicsWitnesses(); rowWitnesses(); cancellationAndParallelWitnesses(); lifetimeWitnesses();
     std::ofstream result(output / "qualification.json");
     result << "{\n  \"world_bytes\": " << sizeof(World) << ",\n  \"mode_bytes\": " << sizeof(Sideworld) << ",\n  \"source\": \"real shared sideworld.cpp\",\n  \"playthroughs\": [\n";
     for (uint8_t scene = 0; scene < 3; ++scene) {
@@ -341,7 +369,7 @@ int main(int argc, char** argv) {
         require(first.state == second.state && first.pixels == second.pixels, "full-route replay deterministic");
         result << "    {\"scene\": " << int(scene) << ", \"ticks\": " << first.ticks << ", \"jumps\": " << first.jumps << ", \"recoveries\": " << first.recoveries << ", \"highest_ground_y\": " << first.highest << ", \"lowest_ground_y\": " << first.lowest << ", \"vertical_range_cells\": " << first.lowest - first.highest << ", \"state_hash\": " << first.state << ", \"frame_hash\": \"" << std::hex << first.pixels << std::dec << "\"}" << (scene < 2 ? "," : "") << '\n';
     }
-    lockedGateWitness(output); serviceTunnelWitness(output); slowMotionWitness(output); benchmarks(output);
+    lockedGateWitness(output); serviceTunnelWitness(output); fixedFixtureWitness(); slowMotionWitness(output); benchmarks(output);
     result << "  ],\n  \"checks\": " << checks << ",\n  \"status\": \"PASS\",\n  \"physical_acceptance\": \"NOT RUN\"\n}\n";
     std::cout << "PASS " << checks << " checks; Sideworld " << sizeof(Sideworld) << " bytes; actual ordinary-input completions for all 3 scenes. Evidence: " << output << '\n';
 }

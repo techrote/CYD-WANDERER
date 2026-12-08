@@ -2,11 +2,11 @@
 """Build/execute the actual C++ core and package its own render evidence."""
 import argparse
 import hashlib
+import csv
 import json
 import os
 from pathlib import Path
 import platform
-import shutil
 import subprocess
 import time
 
@@ -49,6 +49,27 @@ def visuals(directory):
                            duration=167 if prefix == "descent-ascent" else 83, loop=0, optimize=False)
         for frame in frames:
             frame.close()
+    world_atlas = Image.new("RGB", (800, 900), (12, 17, 28))
+    draw = ImageDraw.Draw(world_atlas)
+    colors = [(12, 17, 28), (58, 68, 92), (138, 178, 177), (78, 107, 123),
+              (74, 76, 104), (132, 218, 195), (211, 153, 119), (175, 114, 80), (241, 148, 122)]
+    for scene, title in enumerate(names):
+        with Image.open(directory / f"world-{scene}.pgm") as source:
+            colored = Image.new("RGB", source.size)
+            for y in range(64):
+                for x in range(192):
+                    index = source.getpixel((x, y)) // 16
+                    colored.putpixel((x, y), colors[index] if index < len(colors) else (255, 255, 255))
+            world_atlas.paste(colored.resize((768, 256), Image.Resampling.NEAREST), (16, scene * 300 + 32))
+        draw.text((16, scene * 300 + 8), title + " / actual initial occupancy + ordinary-input trajectory", fill=(208, 225, 228))
+        rows = list(csv.DictReader((directory / f"scene-{scene}-input.csv").open()))
+        points = [(16 + float(row["player_x"]) * 4, scene * 300 + 32 + (float(row["player_y"]) - .8) * 4) for row in rows]
+        draw.line(points, fill=(248, 232, 130), width=2)
+        if scene == 2:
+            rows = list(csv.DictReader((directory / "foundry-service-tunnel-input.csv").open()))
+            points = [(16 + float(row["player_x"]) * 4, scene * 300 + 32 + (float(row["player_y"]) - .8) * 4) for row in rows]
+            draw.line(points, fill=(109, 236, 235), width=2)
+    world_atlas.save(directory / "world-occupancy-routes.png")
 
 
 def main():
@@ -76,7 +97,7 @@ def main():
         sanitizer = {"status": "PASS", "seconds": seconds, "address": True, "undefined": True,
                      "leak_detection": False, "reason": "LeakSanitizer cannot run under this host ptrace environment; independent C++ allocation witness remains enabled."}
     visuals(BUILD / "evidence")
-    tracked = [ROOT / "sideworld.hpp", ROOT / "sideworld.cpp", ROOT / "qualify.cpp", ROOT / "run_qualification.py", ROOT.parent / "common" / "contracts.hpp"]
+    tracked = [ROOT / "sideworld.hpp", ROOT / "sideworld.cpp", ROOT / "fixtures.hpp", ROOT / "qualify.cpp", ROOT / "run_qualification.py", ROOT.parent / "common" / "contracts.hpp"]
     receipt = {
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "compiler": subprocess.check_output(["g++", "--version"], text=True).splitlines()[0],
@@ -88,6 +109,7 @@ def main():
         "sanitizer": sanitizer, "physical": "NOT RUN", "frame_scope": "320x240 RGB565 prepare plus raster; no LCD transport",
         "negative_evidence": ["The first LeakSanitizer run failed under ptrace; no leak pass is claimed.",
                               "Height-only columns cannot represent the tested cavern and underpass voids.",
+                              "An early vertical Foundry revision trapped the robot beneath a hanging housing at an ascending stair. Housing clearance now uses the minimum floor height across its complete footprint; the failing log is retained.",
                               "Fast quality removes decoration and is not a matched-quality speed comparison."]
     }
     (BUILD / "evidence" / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
