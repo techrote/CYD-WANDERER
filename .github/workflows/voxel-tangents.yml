@@ -1,0 +1,187 @@
+name: Voxel Tangents 001 — software qualification
+
+on:
+  push:
+    branches: [research/voxel-game-tangents-001]
+    paths: ['experiments/voxel-tangents-001/**', '.github/workflows/voxel-tangents.yml']
+  pull_request:
+    paths: ['experiments/voxel-tangents-001/**', '.github/workflows/voxel-tangents.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voxel-tangents-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: experiments/voxel-tangents-001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native witnesses and matched computation fixtures
+        run: python tools/build.py host
+      - name: Address, undefined-behavior and float-cast sanitizers
+        run: python tools/build.py host --sanitize
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voxel-native-${{ github.sha }}
+          path: |
+            experiments/voxel-tangents-001/build/native/**/*.json
+            experiments/voxel-tangents-001/build/native/**/*.log
+            experiments/voxel-tangents-001/build/sanitize/**/*.json
+            experiments/voxel-tangents-001/build/sanitize/**/*.log
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    defaults:
+      run:
+        working-directory: experiments/voxel-tangents-001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Emscripten compiler
+        run: |
+          git clone --depth 1 --branch 3.1.74 https://github.com/emscripten-core/emsdk.git /tmp/voxel-emsdk
+          /tmp/voxel-emsdk/emsdk install 3.1.74
+          /tmp/voxel-emsdk/emsdk activate 3.1.74
+      - name: Build actual shared core as offline embedded WASM
+        run: python tools/build.py web --emxx /tmp/voxel-emsdk/upstream/emscripten/em++
+      - name: Install real browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Offline real-input and complete-route qualification
+        run: python tools/test_browser.py --browser ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voxel-${{ matrix.browser }}-${{ github.sha }}
+          path: |
+            experiments/voxel-tangents-001/build/web
+            experiments/voxel-tangents-001/build/browser-${{ matrix.browser }}
+
+  firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: experiments/voxel-tangents-001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - name: Compile all three pinned classic ESP32 images — no device operations
+        run: pio run
+      - name: Retain pinned framework OTA-selection bytes
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import shutil
+          source=Path.home()/'.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin'
+          for mode in ('aviator','sideworld','isometric'):
+              shutil.copy2(source,Path('.pio/build')/('cyd-'+mode)/'boot_app0.bin')
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voxel-firmware-${{ github.sha }}
+          include-hidden-files: true
+          path: |
+            experiments/voxel-tangents-001/.pio/build/*/*.bin
+            experiments/voxel-tangents-001/.pio/build/*/*.elf
+            experiments/voxel-tangents-001/.pio/build/*/*.map
+            experiments/voxel-tangents-001/.pio/build/*/*.json
+
+
+  packages:
+    needs: [native, browser, firmware]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: experiments/voxel-tangents-001
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: voxel-chromium-${{ github.sha }}
+          path: experiments/voxel-tangents-001/build
+      - uses: actions/download-artifact@v4
+        with:
+          name: voxel-firmware-${{ github.sha }}
+          path: experiments/voxel-tangents-001/.pio/build
+      - name: Package the actually qualified bytes
+        run: python tools/package.py all --boot-app0 .pio/build/cyd-aviator/boot_app0.bin
+      - name: Independent exact-source extraction and image audit
+        run: python tools/verify_packages.py build/distributions/CYD-VOXEL-TANGENTS-001-BROWSER.zip build/distributions/CYD-VOXEL-TANGENTS-001-FIRMWARE.zip --report build/distributions/independent-verification.json
+      - name: Adversarial package and no-device flash-guard tests
+        run: |
+          python tests/test_package_verifier.py
+          python tests/test_flash_guard.py
+          python tests/test_browser_finalization.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voxel-packages-${{ github.sha }}
+          path: |
+            experiments/voxel-tangents-001/build/distributions/*.zip
+            experiments/voxel-tangents-001/build/distributions/*.json
+
+  windows-browser:
+    needs: packages
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: experiments/voxel-tangents-001
+    steps:
+      - name: Preserve exact source bytes on Windows
+        run: git config --global core.autocrlf false
+        working-directory: .
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: voxel-packages-${{ github.sha }}
+          path: experiments/voxel-tangents-001/build/ci-distributions
+      - name: Extract the distributable Windows/browser ZIP
+        run: Expand-Archive -Path build/ci-distributions/CYD-VOXEL-TANGENTS-001-BROWSER.zip -DestinationPath build/windows-package
+      - name: Install real Windows Chromium
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install chromium
+      - name: Qualify actual extracted offline package on Windows
+        run: python tools/test_browser.py --browser chromium --web-dir build/windows-package/CYD-VOXEL-TANGENTS-001-BROWSER --output build/browser-windows-chromium
+      - name: Windows batch launcher smoke test
+        shell: cmd
+        run: call build\windows-package\CYD-VOXEL-TANGENTS-001-BROWSER\000PLAY.bat
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voxel-windows-${{ github.sha }}
+          path: experiments/voxel-tangents-001/build/browser-windows-chromium

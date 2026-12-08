@@ -1,0 +1,10 @@
+2026-12-08 initial sanitizer run, ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+Execution returned status 1:
+==12==LeakSanitizer has encountered a fatal error.
+==12==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==12==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+This is retained as an execution-environment limitation, not a passing leak test.
+AddressSanitizer and UndefinedBehaviorSanitizer are rerun with detect_leaks=0.
+The independent allocation witness still rejects every C++ allocation during
+steady tick/prepare/row traversal and 100 complete resets.

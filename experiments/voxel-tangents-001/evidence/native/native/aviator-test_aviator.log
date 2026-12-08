@@ -1,0 +1,15 @@
+{
+  "object_bytes": 108564,
+  "world_bytes": 24576,
+  "indexed_bytes": 76800,
+  "courses": [
+    {"scene": 0, "name": "AMBER RIFT AIRWAYS", "completion_ticks": 1102, "world_hash": "10f7b9944239cea5", "opening_frame_hash": "724001cb72a0283c", "host_prepare_and_rows_ms_p50": 1.3210, "p95": 8.2672, "p99": 19.4441, "last_terrain_samples": 21514},
+    {"scene": 1, "name": "CRYSTAL TIDELANDS", "completion_ticks": 1330, "world_hash": "ffc32fa795af0918", "opening_frame_hash": "c923411457a9598f", "host_prepare_and_rows_ms_p50": 1.1195, "p95": 9.0338, "p99": 13.8921, "last_terrain_samples": 24226},
+    {"scene": 2, "name": "FOUNDRY SKYLINE", "completion_ticks": 1135, "world_hash": "e24ec3d7134cff37", "opening_frame_hash": "79448e2e3224b88b", "host_prepare_and_rows_ms_p50": 1.2106, "p95": 7.5144, "p99": 17.3468, "last_terrain_samples": 21249}
+  ],
+  "assertions": 259065,
+  "steady_core_allocations": 0,
+  "reference_balanced_pixel_parity": true,
+  "physical_timing": false,
+  "result": "PASS"
+}

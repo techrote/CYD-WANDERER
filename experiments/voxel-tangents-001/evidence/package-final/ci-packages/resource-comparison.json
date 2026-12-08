@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "local_firmware_archive_sha256": "b4344007f3deb95ac25e27d9696daa9658a65ac509710695b81a9f87d2beecdf",
+  "ci_firmware_archive_sha256": "32c8c213c59e1cbb2f74350e14b79981f8214c3e530812d4d88d80fa5a7a8f0c",
+  "same_production_source_sha256": true,
+  "modes": {
+    "aviator": {
+      "application_bytes": {
+        "local": 411520,
+        "ci": 411216
+      },
+      "elf_bytes": {
+        "local": 12902476,
+        "ci": 12885916
+      },
+      "allocated_section_byte_deltas": {
+        ".flash.rodata": -304
+      },
+      "compiler_resource_descriptor_equal": true,
+      "static_dram_and_task_payload_equal": true,
+      "partition_table_equal": true,
+      "local_only_rodata_strings": [
+        "//workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/esp32/include/hal/gpio_ll.h",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-cpu.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c-slave.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-ledc.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-misc.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-uart.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/libraries/Wire/src/Wire.cpp",
+        "?KP@?yx@?yx@?yx@?yx@?yx@?yx@?yx@?yx@?yx@?",
+        "@/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.cpp",
+        "@/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-gpio.c",
+        "@/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/libraries/SPI/src/SPI.cpp",
+        "z@?\"z@?+z@?4z@?=z@?Fz@?Oz@?Xz@?az@?Exception was unhandled.",
+        "{@?:{@?P{@?n{@?",
+        "|@?(|@?0|@?;|@?eu@?eu@?N|@?_|@?u|@?",
+        "|@?eu@?",
+        "|@?eu@?eu@?eu@?",
+        "}@?)}@?eu@?eu@?9}@?@}@?G}@?N}@?U}@?\\}@?c}@?j}@?E (%u) %s: %s(%d): When work in full-duplex mode at frequency > %.1fMHz, device cannot read correct data.",
+        "}@?eu@?"
+      ],
+      "ci_only_rodata_strings": [
+        "//home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/esp32/include/hal/gpio_ll.h",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-cpu.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c-slave.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-ledc.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-misc.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-uart.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src/Wire.cpp",
+        "@/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.cpp",
+        "@/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-gpio.c",
+        "@/home/runner/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src/SPI.cpp",
+        "O@?Mw@?Mw@?Mw@?Mw@?Mw@?Mw@?Mw@?Mw@?Mw@?",
+        "fx@?ox@?xx@?",
+        "y@?#y@?,y@?5y@?Exception was unhandled.",
+        "z@?$z@?Bz@?`z@?",
+        "{@?9t@?",
+        "{@?9t@?9t@?",
+        "{@?9t@?9t@?\"{@?3{@?I{@?[{@?q{@?}{@?",
+        "{@?9t@?9t@?9t@?",
+        "|@?\"|@?)|@?0|@?7|@?>|@?E (%u) %s: %s(%d): When work in full-duplex mode at frequency > %.1fMHz, device cannot read correct data."
+      ],
+      "framework_path_prefix_pairs": 11,
+      "framework_path_raw_byte_delta": -297,
+      "framework_path_four_byte_padded_delta": -300,
+      "initial_interpretation": "Eleven compiled framework __FILE__ paths are shorter by297rawbytes (300bytes if individually aligned to four). Actual .flash.rodata is304bytes smaller; path storage plus layout/padding is a plausible explanation, with4bytes not individually attributed. Identical source/resource requirements do not mean bit-identical firmware.",
+      "resolved_followup": {
+        "evidence": "firmware-context-comparison.json",
+        "sha256": "fccb6fb79e6e8b1ccb8183ae6e800639de4ee1b88f62af674bdc7d638c81a410",
+        "changed_string_sections": 11,
+        "string_pool_bytes_reduced": 297,
+        "linker_fill_bytes_reduced": 7,
+        "rodata_bytes_reduced": 304,
+        "scope": "Exact map/ELF section accounting supersedes the earlier partial alignment inference; no bit-identical firmware claim"
+      }
+    },
+    "sideworld": {
+      "application_bytes": {
+        "local": 408224,
+        "ci": 407920
+      },
+      "elf_bytes": {
+        "local": 12909796,
+        "ci": 12893232
+      },
+      "allocated_section_byte_deltas": {
+        ".flash.rodata": -304
+      },
+      "compiler_resource_descriptor_equal": true,
+      "static_dram_and_task_payload_equal": true,
+      "partition_table_equal": true,
+      "local_only_rodata_strings": [
+        "//workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/esp32/include/hal/gpio_ll.h",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-cpu.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c-slave.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-ledc.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-misc.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-uart.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/libraries/Wire/src/Wire.cpp",
+        "?KK@?ys@?ys@?ys@?ys@?ys@?ys@?ys@?ys@?ys@?",
+        "@/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.cpp",
+        "@/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-gpio.c",
+        "@/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/libraries/SPI/src/SPI.cpp",
+        "u@?\"u@?+u@?4u@?=u@?Fu@?Ou@?Xu@?au@?Exception was unhandled.",
+        "v@?:v@?Pv@?nv@?",
+        "w@?(w@?0w@?;w@?ep@?ep@?Nw@?_w@?uw@?",
+        "w@?ep@?",
+        "w@?ep@?ep@?ep@?",
+        "x@?)x@?ep@?ep@?9x@?@x@?Gx@?Nx@?Ux@?\\x@?cx@?jx@?E (%u) %s: %s(%d): When work in full-duplex mode at frequency > %.1fMHz, device cannot read correct data.",
+        "x@?ep@?"
+      ],
+      "ci_only_rodata_strings": [
+        "//home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/esp32/include/hal/gpio_ll.h",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-cpu.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c-slave.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-ledc.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-misc.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-uart.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src/Wire.cpp",
+        "@/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.cpp",
+        "@/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-gpio.c",
+        "@/home/runner/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src/SPI.cpp",
+        "J@?Mr@?Mr@?Mr@?Mr@?Mr@?Mr@?Mr@?Mr@?Mr@?",
+        "fs@?os@?xs@?",
+        "t@?#t@?,t@?5t@?Exception was unhandled.",
+        "u@?$u@?Bu@?`u@?",
+        "v@?9o@?",
+        "v@?9o@?9o@?",
+        "v@?9o@?9o@?\"v@?3v@?Iv@?[v@?qv@?}v@?",
+        "v@?9o@?9o@?9o@?",
+        "w@?\"w@?)w@?0w@?7w@?>w@?E (%u) %s: %s(%d): When work in full-duplex mode at frequency > %.1fMHz, device cannot read correct data."
+      ],
+      "framework_path_prefix_pairs": 11,
+      "framework_path_raw_byte_delta": -297,
+      "framework_path_four_byte_padded_delta": -300,
+      "initial_interpretation": "Eleven compiled framework __FILE__ paths are shorter by297rawbytes (300bytes if individually aligned to four). Actual .flash.rodata is304bytes smaller; path storage plus layout/padding is a plausible explanation, with4bytes not individually attributed. Identical source/resource requirements do not mean bit-identical firmware.",
+      "resolved_followup": {
+        "evidence": "firmware-context-comparison.json",
+        "sha256": "fccb6fb79e6e8b1ccb8183ae6e800639de4ee1b88f62af674bdc7d638c81a410",
+        "changed_string_sections": 11,
+        "string_pool_bytes_reduced": 297,
+        "linker_fill_bytes_reduced": 7,
+        "rodata_bytes_reduced": 304,
+        "scope": "Exact map/ELF section accounting supersedes the earlier partial alignment inference; no bit-identical firmware claim"
+      }
+    },
+    "isometric": {
+      "application_bytes": {
+        "local": 405024,
+        "ci": 404720
+      },
+      "elf_bytes": {
+        "local": 12793532,
+        "ci": 12776980
+      },
+      "allocated_section_byte_deltas": {
+        ".flash.rodata": -304
+      },
+      "compiler_resource_descriptor_equal": true,
+      "static_dram_and_task_payload_equal": true,
+      "partition_table_equal": true,
+      "local_only_rodata_strings": [
+        "//workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/esp32/include/hal/gpio_ll.h",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-cpu.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c-slave.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-ledc.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-misc.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-uart.c",
+        "/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/libraries/Wire/src/Wire.cpp",
+        "?sK@?",
+        "@/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.cpp",
+        "@/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-gpio.c",
+        "@/workspace/scratch/0dad073861ae/toolchains/pio-core/packages/framework-arduinoespressif32/libraries/SPI/src/SPI.cpp",
+        "p@?Bx@?Qx@?",
+        "p@?ax@?hx@?ox@?vx@?}x@?",
+        "p@?vw@?",
+        "u@?&u@?/u@?8u@?Au@?Ju@?Su@?\\u@?eu@?nu@?wu@?",
+        "u@?Exception was unhandled.",
+        "v@?6v@?Gv@?bv@?xv@?",
+        "w@?%w@?5w@?<w@?Pw@?Xw@?cw@?",
+        "x@?/x@?",
+        "x@?E (%u) %s: %s(%d): When work in full-duplex mode at frequency > %.1fMHz, device cannot read correct data."
+      ],
+      "ci_only_rodata_strings": [
+        "//home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/esp32/include/hal/gpio_ll.h",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-cpu.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c-slave.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-ledc.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-misc.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-uart.c",
+        "/home/runner/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src/Wire.cpp",
+        "?GJ@?ur@?ur@?ur@?ur@?ur@?ur@?ur@?ur@?ur@?",
+        "@/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.cpp",
+        "@/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-gpio.c",
+        "@/home/runner/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src/SPI.cpp",
+        "t@?'t@?0t@?9t@?Bt@?Kt@?Tt@?]t@?Exception was unhandled.",
+        "u@?6u@?Lu@?ju@?",
+        "v@?$v@?,v@?7v@?ao@?ao@?Jv@?[v@?qv@?",
+        "v@?ao@?",
+        "v@?ao@?ao@?ao@?",
+        "w@?%w@?ao@?ao@?5w@?<w@?Cw@?Jw@?Qw@?Xw@?_w@?fw@?E (%u) %s: %s(%d): When work in full-duplex mode at frequency > %.1fMHz, device cannot read correct data.",
+        "w@?ao@?"
+      ],
+      "framework_path_prefix_pairs": 11,
+      "framework_path_raw_byte_delta": -297,
+      "framework_path_four_byte_padded_delta": -300,
+      "initial_interpretation": "Eleven compiled framework __FILE__ paths are shorter by297rawbytes (300bytes if individually aligned to four). Actual .flash.rodata is304bytes smaller; path storage plus layout/padding is a plausible explanation, with4bytes not individually attributed. Identical source/resource requirements do not mean bit-identical firmware.",
+      "resolved_followup": {
+        "evidence": "firmware-context-comparison.json",
+        "sha256": "fccb6fb79e6e8b1ccb8183ae6e800639de4ee1b88f62af674bdc7d638c81a410",
+        "changed_string_sections": 11,
+        "string_pool_bytes_reduced": 297,
+        "linker_fill_bytes_reduced": 7,
+        "rodata_bytes_reduced": 304,
+        "scope": "Exact map/ELF section accounting supersedes the earlier partial alignment inference; no bit-identical firmware claim"
+      }
+    }
+  },
+  "physical_operations": []
+}

@@ -1,0 +1,167 @@
+{
+  "format": 1,
+  "result": "PASS",
+  "source_sha256": {
+    "aviator/aviator.cpp": "89f2dd1d479fba9f6cbda3afdcf364d304c1d244dbb54397bbd034b79a9ebce1",
+    "aviator/aviator.hpp": "2092b1dfcf4a11e07b56b5137ef41f1cd71a47c3e4ee2e175802c5b88f2d44a0",
+    "aviator/control_fixture.hpp": "c4d654b5082038e18b174aa322cc1fe3a6ffbc79f9f7b9cfa6fbce3a1f3fdeea",
+    "aviator/fixture.hpp": "50db71d628f1ab2be9ece6dd48e08c423eb4eee256028b87bfc5af9cc7da3095",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/engine.cpp": "ae4bf10fe63296b03c9efba6c18069b4066fba2a13959b5e7233b1773320110a",
+    "common/engine.hpp": "c532ed3d0453fa6f711649ea957eb3d3f567b54601e8d6dd7b726b3d2ffdce31",
+    "common/input.hpp": "757b2aa6cecb07e81d02fcfd93a1f1f828c5868815ac1d528faf0af3c3573e25",
+    "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+    "common/progress.hpp": "84320f16d0add2967339603d99f5b1fd003986fc206d1b2f9e2bdca4bfb462e5",
+    "common/resources.hpp": "684dce9ceb65e716317ccf7a0156495e66c4655dffa1e517690d276e0ee30c34",
+    "isometric/expedition_fixture.hpp": "e70d96dcc791190ba742cd7625d0c750f66865de4db169c31e533779db9749b3",
+    "isometric/fixture.hpp": "1cc49a9e12c0fecc58f749c61511dd6bf68d276b77d215e6748a9b7850f692fe",
+    "isometric/isometric.cpp": "7564664113898b41bcc80dc81d608827b3535e4e94126245c6ce95b15cbdb15d",
+    "isometric/isometric.hpp": "fbbf00f77e634f5c16f065bf9935c46e636d7a6f4d8f3aab4e43c3fb87fd2607",
+    "sideworld/expedition_fixtures.hpp": "bcf3d6f296b0743af610648672e3038180c22650cae3ba06e7d2b01fda0f96ca",
+    "sideworld/expedition_world.hpp": "03a65c845d8883cc721c58d20c490d1b75a62838571d7b0b4950ae6bea4c3dfe",
+    "sideworld/fixtures.hpp": "4c059f615ce1d7a2ec905454779b305415415c383b66a23a4b03ff0749f43f0b",
+    "sideworld/sideworld.cpp": "c630d1b5806f3725502d8d432ca248265a7ba46228aa69ccb41c6ebc224371ac",
+    "sideworld/sideworld.hpp": "6b753edaa3b53d68bdc00d4b4eea5c8637c92c48556c5b7eee2d89fd372616a5",
+    "tests/run_thread_review.py": "62ae42463cc62d0278ea22740dc51836dbbc81ba6880560b760d6e0e30cc0088",
+    "tests/thread_engine_test.cpp": "973d85d475f243925aafedb7cbf735df0eb00c26188a6b0453d9eaa844aedcd6",
+    "vendor/visions/include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "vendor/visions/include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "vendor/visions/include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "vendor/visions/include/visions/display/esp32.h": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f",
+    "vendor/visions/include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "vendor/visions/include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099"
+  },
+  "commit": "4e01c8f7b9f122315881421e789b7967ebac064b",
+  "tree": "6081156f3715bc3dc68a8b67f2b5eb719464ee40",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "commands": [
+    [
+      "g++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-pthread",
+      "-Ivendor/visions/include",
+      "-O2",
+      "tests/thread_engine_test.cpp",
+      "common/engine.cpp",
+      "aviator/aviator.cpp",
+      "sideworld/sideworld.cpp",
+      "isometric/isometric.cpp",
+      "-o",
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-expeditions-002/build/thread-review/thread-native"
+    ],
+    [
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-expeditions-002/build/thread-review/thread-native"
+    ],
+    [
+      "g++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-pthread",
+      "-Ivendor/visions/include",
+      "-O1",
+      "-g",
+      "-fsanitize=thread",
+      "-fno-omit-frame-pointer",
+      "tests/thread_engine_test.cpp",
+      "common/engine.cpp",
+      "aviator/aviator.cpp",
+      "sideworld/sideworld.cpp",
+      "isometric/isometric.cpp",
+      "-o",
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-expeditions-002/build/thread-review/thread-tsan"
+    ],
+    [
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-expeditions-002/build/thread-review/thread-tsan"
+    ]
+  ],
+  "physical_operations": [],
+  "physical_FreeRTOS_DMA": "NOT RUN",
+  "scope": "Native std::thread concurrency in actual Engine and compiled cores; no claim about physical worker/DMA scheduling",
+  "native_build": {
+    "returncode": 0,
+    "timeout": false,
+    "log": "native-build.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native_run": {
+    "returncode": 0,
+    "timeout": false,
+    "log": "native.log",
+    "log_sha256": "db9ff342b793b02720d3e67af586835f7ae6f4cd9a71ea8a8a7d5b8837af6961",
+    "result": {
+      "result": "PASS",
+      "checks": 5113,
+      "scenes": 20,
+      "frame_pairs": 180,
+      "joined_jobs": 228,
+      "second_thread_jobs": 228,
+      "pixel_hash": 2078800550,
+      "scope": "actual Engine, one persistent native std::thread, joined projection and disjoint row spans",
+      "physical_FreeRTOS_DMA": "NOT RUN"
+    }
+  },
+  "tsan_build": {
+    "returncode": 0,
+    "timeout": false,
+    "log": "tsan-build.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tsan": {
+    "returncode": 0,
+    "timeout": false,
+    "log": "tsan.log",
+    "log_sha256": "db9ff342b793b02720d3e67af586835f7ae6f4cd9a71ea8a8a7d5b8837af6961",
+    "witness_started": true,
+    "witness": {
+      "result": "PASS",
+      "checks": 5113,
+      "scenes": 20,
+      "frame_pairs": 180,
+      "joined_jobs": 228,
+      "second_thread_jobs": 228,
+      "pixel_hash": 2078800550,
+      "scope": "actual Engine, one persistent native std::thread, joined projection and disjoint row spans",
+      "physical_FreeRTOS_DMA": "NOT RUN"
+    },
+    "result": "PASS"
+  },
+  "utc": "2026-12-08T22:33:53Z",
+  "unsupported_runtime_accepted_as_process_exit_only": false,
+  "outputs": {
+    "tsan.log": {
+      "bytes": 284,
+      "sha256": "db9ff342b793b02720d3e67af586835f7ae6f4cd9a71ea8a8a7d5b8837af6961"
+    },
+    "native-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native.log": {
+      "bytes": 284,
+      "sha256": "db9ff342b793b02720d3e67af586835f7ae6f4cd9a71ea8a8a7d5b8837af6961"
+    },
+    "tsan-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "thread-tsan": {
+      "bytes": 898888,
+      "sha256": "afbf4e76937b15e823a3cf8828396653dd479bacd52ddc92511d7b58de40e8f6"
+    },
+    "thread-native": {
+      "bytes": 160264,
+      "sha256": "31aad39d25d9410955ee5fb7990882bf3bcdd185a2985217f0f30cb2900cae80"
+    }
+  }
+}

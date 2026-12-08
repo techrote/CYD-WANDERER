@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "source_commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+  "runtimes": [
+    {
+      "path": "build/extracted-comparisons/expeditions-extracted-ubuntu-24.04-chromium-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+    },
+    {
+      "path": "build/extracted-comparisons/expeditions-extracted-ubuntu-24.04-firefox-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+      "browser": "firefox",
+      "version": "153.0",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0"
+    },
+    {
+      "path": "build/extracted-comparisons/expeditions-extracted-windows-latest-chromium-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+    },
+    {
+      "path": "build/extracted-comparisons/expeditions-extracted-windows-latest-firefox-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+      "browser": "firefox",
+      "version": "153.0",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0"
+    }
+  ],
+  "cross_runtime_exact_frames": 95,
+  "native_browser_exact_openings": 13,
+  "scope": "actual decoded320x240 RGB pixels and deterministic state; not compressed PNG byte identity or device timing"
+}

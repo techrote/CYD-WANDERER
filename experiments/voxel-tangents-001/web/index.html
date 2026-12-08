@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CYD Expedition Lab · Voxel Tangents 001</title><link rel="stylesheet" href="lab.css"></head>
+<body><div class="shell">
+<header><div><span class="eyebrow">CYD-WANDERER / RESEARCH SERIES 001</span><h1>Expedition Lab<span class="dot">.</span></h1></div><span class="badge">EXPERIMENTAL · DRAFT / HOLD</span></header>
+<div class="intro"><p>Three ways to explore a small world.</p><span>Flight · solid terrain cross-sections · isometric traversal</span></div>
+<nav aria-label="Game prototypes"><button class="mode active" data-mode="0"><small>01 / HEIGHTFIELD</small><strong>Voxel Aviator</strong><span>Find a course through the sky</span></button><button class="mode" data-mode="1"><small>02 / SOLID + EMPTY</small><strong>Voxel Sideworld</strong><span>Follow the layers underground</span></button><button class="mode" data-mode="2"><small>03 / ISOMETRIC</small><strong>Relay Mesa</strong><span>Survey the connected terraces</span></button></nav>
+<main><section class="playpanel"><div class="screenhead"><span id="scene-label">Preparing shared C++ core…</span><span class="resolution">320 × 240 · RGB565</span></div>
+<div class="canvaswrap"><canvas id="screen" width="320" height="240" tabindex="0" aria-label="Interactive expedition game; keyboard or single pointer controls"></canvas><div id="loading">Loading the local expedition core…</div></div>
+<div class="toolbar"><button id="pause">Pause</button><button id="restart">Restart</button><button id="help">Controls</button><button id="capture">Capture PNG</button><button id="fullscreen">Full screen</button></div>
+<div class="objective"><span class="eyebrow">YOUR OBJECTIVE</span><p id="objective">Loading…</p><div class="progress"><i id="progress-fill"></i></div><span id="progress-label">0 / 0</span></div>
+</section><aside>
+<section class="card"><h2>Expedition setup</h2><label>District / stage<select id="scene"></select></label><label>World seed<div class="seedrow"><input id="seed" type="number" min="0" max="4294967295" value="1096173889"><button id="apply-seed">Apply</button></div></label><label>Renderer<select id="quality"><option value="0">Reference · scalar</option><option value="1" selected>Balanced · cached</option><option value="2">Fast · mode-specific</option></select></label><label class="check"><input id="calm" type="checkbox" checked> Calm presentation</label><label class="check"><input id="guidance" type="checkbox" checked> Navigation hints</label><p class="hint">Changing game or scene restarts that expedition. Each game remembers its settings.</p></section>
+<section class="card"><h2>At the controls</h2><p id="control-summary"></p><div id="keys"></div><p class="hint">Single contact touch supported. Escape / BOOT opens the menu. Focus loss pauses and cancels movement.</p></section>
+<section class="card telemetry"><h2>Live field notes</h2><dl><div><dt>Render + canvas p50 / p95</dt><dd id="timing">—</dd></div><div><dt>Browser RAF cadence</dt><dd id="cadence">—</dd></div><div><dt>Simulation ticks</dt><dd id="ticks">0</dd></div><div><dt>Mode storage</dt><dd id="memory">—</dd></div><div><dt>Position / altitude</dt><dd id="position">—</dd></div><div><dt>Progress / contacts</dt><dd id="contacts">—</dd></div></dl><p class="hint">CPU render/upload time and animation callback cadence are browser measurements. Physical CYD timing and touchscreen acceptance remain separate.</p></section>
+</aside></main>
+<footer><span>Actual C++17 simulation and renderer, compiled to embedded WebAssembly. Works from this folder without a server or network.</span><a href="START-HERE.html">Evaluator guide</a></footer>
+<div id="error" role="alert" hidden></div>
+</div><script src="tangents.js"></script><script src="lab.js"></script></body></html>

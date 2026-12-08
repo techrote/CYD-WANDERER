@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "utc": "2026-12-08T19:49:32.121689+00:00",
+  "status": "PASS",
+  "scope": "Actual packaged Python helper default CLI, no --write argument; local file validation only",
+  "archive_sha256": "b4344007f3deb95ac25e27d9696daa9658a65ac509710695b81a9f87d2beecdf",
+  "source_commit": "f6bffcf0a5f635e6dd6e3819a9bf587491f6a629",
+  "source_tree": "eda7ee378e5e1bebbce38fc41a8dac0df15f140d",
+  "helper_sha256": "e4284286680473b378b3bb68819ccb461a1a22ac63edc80b2ab237eaf4092689",
+  "verification_receipt_sha256": "61a48419bf6cbcb4f4c65d7fc696cf82e61aaa798fb7b185ab0cc539ccd1c669",
+  "cases": [
+    {
+      "mode": "aviator",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/package-verification/extracted-lcvcdija/CYD-VOXEL-TANGENTS-001-FIRMWARE/flash_verified.py",
+        "--mode",
+        "aviator"
+      ],
+      "exit_code": 0,
+      "stdout": "0x001000  bootloader.bin      17536 bytes  3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8\n0x008000  partitions.bin       3072 bytes  148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1\n0x00e000  boot_app0.bin        8192 bytes  f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0\n0x010000  firmware.bin       411520 bytes  d88ce15972fe25480f454beafb2436ebd871f37c6511e86d3ed88f6995f0b8ed\nSource commit: f6bffcf0a5f635e6dd6e3819a9bf587491f6a629\nDisposition: EXPERIMENTAL / DRAFT / HOLD; physical acceptance is pending.\nLocal validation complete. No port was opened and no hardware operation was attempted.\n",
+      "stderr": ""
+    },
+    {
+      "mode": "sideworld",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/package-verification/extracted-lcvcdija/CYD-VOXEL-TANGENTS-001-FIRMWARE/flash_verified.py",
+        "--mode",
+        "sideworld"
+      ],
+      "exit_code": 0,
+      "stdout": "0x001000  bootloader.bin      17536 bytes  3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8\n0x008000  partitions.bin       3072 bytes  148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1\n0x00e000  boot_app0.bin        8192 bytes  f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0\n0x010000  firmware.bin       408224 bytes  90f18313104db550fade6afeda7fdcafcaf9ca8c0a62ea26331c34efd6401f92\nSource commit: f6bffcf0a5f635e6dd6e3819a9bf587491f6a629\nDisposition: EXPERIMENTAL / DRAFT / HOLD; physical acceptance is pending.\nLocal validation complete. No port was opened and no hardware operation was attempted.\n",
+      "stderr": ""
+    },
+    {
+      "mode": "isometric",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/package-verification/extracted-lcvcdija/CYD-VOXEL-TANGENTS-001-FIRMWARE/flash_verified.py",
+        "--mode",
+        "isometric"
+      ],
+      "exit_code": 0,
+      "stdout": "0x001000  bootloader.bin      17536 bytes  3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8\n0x008000  partitions.bin       3072 bytes  148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1\n0x00e000  boot_app0.bin        8192 bytes  f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0\n0x010000  firmware.bin       405024 bytes  e0fa82d7129e974694005bf8e3ef18e3b2536782867b7318c9d6babc5135954f\nSource commit: f6bffcf0a5f635e6dd6e3819a9bf587491f6a629\nDisposition: EXPERIMENTAL / DRAFT / HOLD; physical acceptance is pending.\nLocal validation complete. No port was opened and no hardware operation was attempted.\n",
+      "stderr": ""
+    }
+  ],
+  "all_package_file_hashes_after_execution": "PASS",
+  "physical_operations": [],
+  "serial_access": false
+}

@@ -1,0 +1,51 @@
+{
+  "source_report_sha256": "3743487b8da5b0e661cbbbc5a44e6c8f3db520cf726c1671c0a25ff87d4df7e1",
+  "frame_csv_sha256": "2b0b6010e8a83b1200b7dde97a43dbfbb3ea164661879042069729d259c4f3ed",
+  "reset_csv_sha256": "e0004983146d59b7d34e42b073ceaa86b428801222815b62020960ad35cf8f13",
+  "independently_recomputed_quantiles": 189,
+  "reset_and_tick_pooling": [
+    {
+      "scene": "AMBER RIFT AIRWAYS",
+      "reset_p95_us": 1089.133,
+      "tick_p95_us": 0.373,
+      "native_mode_bytes": 108564
+    },
+    {
+      "scene": "CRYSTAL TIDELANDS",
+      "reset_p95_us": 1434.952,
+      "tick_p95_us": 0.47,
+      "native_mode_bytes": 108564
+    },
+    {
+      "scene": "FOUNDRY SKYLINE",
+      "reset_p95_us": 944.532,
+      "tick_p95_us": 0.404,
+      "native_mode_bytes": 108564
+    },
+    {
+      "scene": "PRISM CUT",
+      "reset_p95_us": 80.027,
+      "tick_p95_us": 0.791,
+      "native_mode_bytes": 9120
+    },
+    {
+      "scene": "MYCELIAL VAULT",
+      "reset_p95_us": 98.803,
+      "tick_p95_us": 0.918,
+      "native_mode_bytes": 9120
+    },
+    {
+      "scene": "RELAY FOUNDRY",
+      "reset_p95_us": 61.253,
+      "tick_p95_us": 1.003,
+      "native_mode_bytes": 9120
+    },
+    {
+      "scene": "Relay Mesa",
+      "reset_p95_us": 42.723,
+      "tick_p95_us": 0.917,
+      "native_mode_bytes": 10392
+    }
+  ],
+  "native_engine_bytes": 108872
+}

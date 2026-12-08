@@ -1,0 +1,71 @@
+# Physical evaluation matrix — all results pending
+
+**Disposition: Experimental / Draft / HOLD. No physical operation was performed
+in this campaign.** Native tests, browser execution, host peripheral doubles,
+firmware compilation and image parsing are separate software evidence.
+
+## Identity record
+
+Record candidate Git commit/tree, application/ELF SHA256, package SHA256, mode,
+scene, seed, quality, calm/guidance settings, row/projection worker selections,
+board label/photo, classic ESP32 chip/MAC, current verified port, flash size,
+LCD/touch variant, power source and evaluator/date. Historical COM names are not
+current device identity. Preserve an approved recovery image before any later
+owner-directed write. Record the actual CPU/LCD configuration used.
+
+| Acceptance item | Aviator | Sideworld | Relay Mesa |
+| --- | --- | --- | --- |
+| Exact board/MAC/port and image identity | NOT RUN | NOT RUN | NOT RUN |
+| Boot and repeated restart, no watchdog/reset | NOT RUN | NOT RUN | NOT RUN |
+| 320×240 orientation; RGB565 red/green/blue; no tearing/byte swap | NOT RUN | NOT RUN | NOT RUN |
+| Raw touch endpoints, center, drag, release and reacquisition | NOT RUN | NOT RUN | NOT RUN |
+| Single-contact controls, BOOT menu and held-release fences | NOT RUN | NOT RUN | NOT RUN |
+| All stages/objectives completed by physical ordinary controls | NOT RUN | NOT RUN | NOT RUN |
+| Stationary and very slow movement stability | NOT RUN | NOT RUN | NOT RUN |
+| Full-frame displayed cadence and input latency | NOT RUN | NOT RUN | NOT RUN |
+| Prepare/raster/transfer wait p50/p95/p99 with collection scope | NOT RUN | NOT RUN | NOT RUN |
+| Minimum/free heap and largest internal allocation block | NOT RUN | NOT RUN | NOT RUN |
+| Worker stack high-water; zero unsafe borrowed-buffer reuse | NOT RUN | NOT RUN | NOT RUN |
+| Maximum input poll gap, queue drops and fixed-tick catch-up | NOT RUN | NOT RUN | NOT RUN |
+| Twenty restarts / repeated scenario transitions without degradation | NOT RUN | NOT RUN | NOT RUN |
+| Ten-minute traversal and recovery, stable heap and operation | NOT RUN | NOT RUN | NOT RUN |
+
+## Mode-specific probes
+
+Aviator: test all three districts at level, maximum pitch, low clearance, high
+altitude, slow/fast cruise and hover. Turn toward a visible pass, contact a real
+wall, climb while stopped, and resume. Compare row and projection workers
+independently at identical quality/scene/seed/input. Check that menu/focus-like
+cancellation requires deliberate cruise reacquisition. Verify ring occlusion,
+heading/clearance readings, world bounds and horizon stability.
+
+Sideworld: test the ordinary Prism route, deep Vault descent/ascent, Foundry
+upper route and lower service tunnel. Hold a single directional footer contact
+while swipe-jumping and rearming. Check coyote/jump buffering, automatic small
+steps, wall/ceiling collision, gate blockage before the third relay, checkpoint
+recovery and slow parallax. No invisible floor should bridge real negative space.
+
+Relay Mesa: survey all four relays and return to launch. Test camera-relative
+steering, visible-top selection, blocked direct targets, foreground occlusion,
+ramps, causeways, edge stopping, STOP/camp controls and repeated reacquisition.
+
+## Measurement scope
+
+The serial `?` response gives actual last-frame projection/presentation/raster/
+DMA-wait values plus cumulative input-gap/drop/tick counters, free/minimum heap,
+largest internal block and worker high-water. Record how samples are collected.
+Verbose serial traffic can perturb cadence and input gaps; report that overhead.
+Do not infer unobserved percentile tails from a small or sparse sample. Capture
+LCD output independently when qualifying displayed frames or tearing.
+
+The ideal payload wire time for 153,600 RGB565 bytes at40MHz SPI is30.72ms,
+before command, setup and other overhead. That is arithmetic about the payload,
+not a guaranteed achievable frame rate. Fixed60Hz simulation is also not60FPS.
+Report quality changes explicitly: Aviator Fast changes sampling, Sideworld
+Fast omits detail, and Mesa Fast currently aliases Balanced.
+
+Use the actual linked resource files for static allocation accounting. A
+successful compile and a low static-RAM percentage do not establish runtime
+heap margin. A software touch-initialization flag does not establish physical
+touchscreen acceptance. Only an owner-directed measured run can change a
+physical row above from NOT RUN to an evidence-linked result.

@@ -1,0 +1,31 @@
+aviator.cpp:59:5:int tangents::aviator::{anonymous}::centerline(int, int)	48	static
+aviator.cpp:90:13:static const char* tangents::aviator::Aviator::sceneName(uint8_t)	32	static
+aviator.cpp:110:6:void tangents::aviator::Aviator::storeMaterial(unsigned int, unsigned int)	32	static
+aviator.cpp:116:6:void tangents::aviator::Aviator::buildWorld()	272	static
+aviator.cpp:179:5:int tangents::aviator::Aviator::terrainHeight(int, int) const	32	static
+aviator.cpp:183:9:uint8_t tangents::aviator::Aviator::terrainMaterial(int, int) const	32	static
+aviator.cpp:188:5:int tangents::aviator::Aviator::groundFootprint(int32_t, int32_t) const	32	static
+aviator.cpp:196:6:void tangents::aviator::Aviator::tick(const tangents::Input&)	80	static
+aviator.cpp:240:6:void tangents::aviator::Aviator::cancelInput()	32	static
+aviator.cpp:248:6:void tangents::aviator::Aviator::buildPalette()	64	static
+aviator.cpp:264:5:static int tangents::aviator::Aviator::divideReference(int, int)	32	static
+aviator.cpp:267:5:static int tangents::aviator::Aviator::divideReciprocal(int, int)	32	static
+aviator.cpp:307:6:void tangents::aviator::Aviator::buildSky()	48	static
+aviator.cpp:332:6:void tangents::aviator::Aviator::projectGates()	80	static
+aviator.cpp:357:9:uint8_t tangents::aviator::Aviator::materialCode(unsigned int, int, int, int, int, bool) const	32	static
+aviator.cpp:383:6:void tangents::aviator::Aviator::projectColumns(unsigned int, unsigned int)	160	static
+aviator.cpp:364:6:void tangents::aviator::Aviator::projectTerrain(visions::ComputeExecutor*)	32	static
+aviator.cpp:368:77:static void tangents::aviator::Aviator::projectTerrain(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)	32	static
+aviator.cpp:435:6:void tangents::aviator::Aviator::drawGates()	64	static
+aviator.cpp:456:6:void tangents::aviator::Aviator::buildPitchRows()	112	static
+aviator.cpp:282:6:void tangents::aviator::Aviator::prepareParallel(float, const tangents::RenderSettings&, visions::ComputeExecutor*)	48	static
+aviator.cpp:278:6:void tangents::aviator::Aviator::prepare(float, const tangents::RenderSettings&)	32	static
+aviator.cpp:95:6:void tangents::aviator::Aviator::reset(uint8_t, uint32_t)	32	static
+aviator.cpp:483:6:void tangents::aviator::Aviator::drawReticle(int, int, int, uint16_t*) const	48	static
+aviator.cpp:496:6:void tangents::aviator::Aviator::renderRow(int, int, int, uint16_t*) const	48	static
+aviator.cpp:508:10:unsigned int tangents::aviator::Aviator::nextGate() const	32	static
+aviator.cpp:512:8:tangents::Status tangents::aviator::Aviator::status() const	48	static
+aviator.cpp:525:6:bool tangents::aviator::Aviator::invariant() const	32	static
+aviator.cpp:530:6:bool tangents::aviator::Aviator::projectionBoundsValid() const	32	static
+aviator.cpp:537:10:uint64_t tangents::aviator::Aviator::worldHash() const	32	static
+aviator.cpp:543:10:uint64_t tangents::aviator::Aviator::stateHash() const	96	static

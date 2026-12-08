@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "qualification_sha256": "91e98a2b0c1b13c3b486a43a0a5487d91ec2fa9182858d5cf9cb198631b19e48",
+  "source_manifest_sha256": "43a2e11936954f19affc16033a04f2be2973def6173fed8d577673c46ee49f26",
+  "input_frames": {
+    "mode0-scene0-opening-320x240.png": "ffd00f6f2208111816403a435d72d3bb037d87b78cbfc685f7b248236e71b36f",
+    "mode0-scene1-opening-320x240.png": "a00021d9b9cd33d1a0e190b5b16c64ac1aeb32f5b3b14b25b42f2c61e492f282",
+    "mode0-scene2-opening-320x240.png": "2a6a388558dd6bf668de5fa2c53a7b5d1031b8f70f744799988dfc858e7fd010",
+    "mode1-scene0-middle-320x240.png": "f15eb84fa5c948858885d491c19593ca6621cc0e11bb81a22549df7996b3eb37",
+    "mode1-scene1-middle-320x240.png": "16f32ccedf1f9023df6452ee051fdd274824638d1daf6dfd4e4ad5d71856bcb1",
+    "mode1-scene2-service-tunnel-middle-320x240.png": "9832a8c5ca664d49cb9c20516d646aba114d16abf5bf3a7a25578d293f97f978",
+    "mode2-scene0-opening-320x240.png": "a76ec0ca8044db5c732a646312a03744156db76d879f3e7ccfb2cc0a21ef2099"
+  },
+  "atlas_sha256": "b31822eefbb2bf7d38161c4e83cf2f74f0a94a131cc80bb2512e43f40586525b",
+  "atlas_bytes": 106813,
+  "operation": "native-size frame composition with external captions; game pixels unchanged"
+}

@@ -1,0 +1,250 @@
+{
+  "format": 1,
+  "run": {
+    "id": 48139159741,
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48139159741",
+    "head_sha": "ba9fcb8f2466be1a0a30761788c8f627c84e3ec5",
+    "tree": "6c23906ac47ad37df7ea9a7822b9438891e15060",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-08T19:11:46Z",
+    "updated_at": "2026-12-08T19:14:25Z"
+  },
+  "jobs": [
+    {
+      "id": 147735707602,
+      "name": "native",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native witnesses and matched computation fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Address, undefined-behavior and float-cast sanitizers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147735708266,
+      "name": "firmware",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install platformio==6.1.18",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compile all three pinned classic ESP32 images \u2014 no device operations",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147735708359,
+      "name": "browser (firefox)",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Emscripten compiler",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual shared core as offline embedded WASM",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install real browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline real-input and complete-route qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147735708390,
+      "name": "browser (chromium)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Emscripten compiler",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual shared core as offline embedded WASM",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install real browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline real-input and complete-route qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "note": "Run-level API reports completed/success. Some job-level API envelopes retained in_progress/null despite all recorded job steps completed/success. Those envelope fields are preserved as returned; no synthetic job-completion timestamps.",
+  "physical_operations": [],
+  "receipt_written_utc": "2026-12-08T19:44:30.464037+00:00"
+}

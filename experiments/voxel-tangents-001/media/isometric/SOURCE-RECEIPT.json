@@ -1,0 +1,150 @@
+{
+  "disposition": "Experimental / Draft / HOLD",
+  "utc_date": "2026-12-08",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "geometry": "32x32 solid column heightfield; no overhangs",
+  "seed": 103,
+  "native_controls_playthrough_ticks": 2027,
+  "mode_storage_bytes": 10392,
+  "native_pass": true,
+  "address_undefined_sanitizers_pass": true,
+  "leak_sanitizer": "UNAVAILABLE: ptrace environment; negative evidence retained",
+  "physical_hardware": "NOT EXECUTED",
+  "fixed_simulation_hz": 60,
+  "capture_sample_hz": 10,
+  "video_scope": "actual shared C++17 renderer under recorded ordinary Input; lossy viewing artifact, exact core hashes in trace",
+  "traces": {
+    "idle-input-trace.jsonl": {
+      "ticks": 120,
+      "frames": 20,
+      "complete": false,
+      "collected": 0,
+      "unique_pixel_hashes": 1
+    },
+    "route-input-trace.jsonl": {
+      "ticks": 2037,
+      "frames": 340,
+      "complete": true,
+      "collected": 4,
+      "unique_pixel_hashes": 338
+    },
+    "slow-input-trace.jsonl": {
+      "ticks": 480,
+      "frames": 80,
+      "complete": false,
+      "collected": 0,
+      "unique_pixel_hashes": 38
+    }
+  },
+  "files": {
+    "experiments/voxel-tangents-001/isometric/isometric.hpp": {
+      "sha256": "dc6afadcc34517ebca4acce9ffe8d1307053641b1da58360fa513b7ad6811cd7",
+      "bytes": 3363
+    },
+    "experiments/voxel-tangents-001/isometric/isometric.cpp": {
+      "sha256": "d3fc82b7c4fa02b061ae27fb0422768231b391602b14f16705fa0dc0f5bfcd8c",
+      "bytes": 17595
+    },
+    "experiments/voxel-tangents-001/isometric/fixture.hpp": {
+      "sha256": "1cc49a9e12c0fecc58f749c61511dd6bf68d276b77d215e6748a9b7850f692fe",
+      "bytes": 1435
+    },
+    "experiments/voxel-tangents-001/isometric/test_isometric.cpp": {
+      "sha256": "8abc3f18aa73abc857c20997c07efd816abcb48c430f37cbaf6d052841fad3b4",
+      "bytes": 12995
+    },
+    "experiments/voxel-tangents-001/isometric/capture_sequence.cpp": {
+      "sha256": "6e322bf694a96dba34397764240a303f47f0b8f7d0b704622ab08a691ad98d98",
+      "bytes": 2884
+    },
+    "experiments/voxel-tangents-001/isometric/replay_trace.cpp": {
+      "sha256": "769485bece4266d96f9024dadb721c4a0af603322111319dd324911706a73dda",
+      "bytes": 1936
+    },
+    "experiments/voxel-tangents-001/common/contracts.hpp": {
+      "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+      "bytes": 2732
+    },
+    "experiments/voxel-tangents-001/common/input.hpp": {
+      "sha256": "d0b0472e0cbf97a608135d6d1f9c4f23b0207bc8c2386a831d4f54c5de3388fd",
+      "bytes": 5690
+    },
+    "experiments/voxel-tangents-001/tests/input_review_test.cpp": {
+      "sha256": "0a14fc66b241fbb0fd4f539db1dfa95788a92e50ca5220fe998f59a9f7bcb866",
+      "bytes": 3687
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/input-review.log": {
+      "sha256": "c998de380cb8c12c0c7b395ee967a577352f7b884dc06ea97ba63a04f41b45af",
+      "bytes": 30
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/native-tests.log": {
+      "sha256": "a5697acb5f703a97d8089458d19629dc5ef00e904a0ac4ff7fda85998fdfba52",
+      "bytes": 1600
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/sanitizers.log": {
+      "sha256": "11b5c2892e4afef391831349d5379bb1be12a8cf3425e3755fd49877c4aa88a5",
+      "bytes": 1610
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/frames/isometric-00-launch.png": {
+      "sha256": "804be4e3f1976b17e982aff4fbbcaedd4e67298451c1e7a693ca7f2e733834de",
+      "bytes": 11597
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/frames/isometric-1-route.png": {
+      "sha256": "753ddae6f42adbb526fe8e6fb00c630cc5712a1c5f513199fd71ff816bd2b61a",
+      "bytes": 13373
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/frames/isometric-10-route.png": {
+      "sha256": "721bb35760b617c6831d888fe2b866d76c78ac6529b7b38d1f764e356e36e8e8",
+      "bytes": 10660
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/frames/isometric-15-route.png": {
+      "sha256": "0f4958d3716dee64c5dc69135de3881e4a0820835f4fed00ead00c2582788679",
+      "bytes": 11734
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/frames/isometric-3-route.png": {
+      "sha256": "8b2010e0c23a999c2be1b5f4ac66048cc8ecffae47507c4ec72fac729c0596cf",
+      "bytes": 15029
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/frames/isometric-4-route.png": {
+      "sha256": "b0b705c86e008835f07441f140e56b997ff1e5547bcec1687df166a373ca6ecd",
+      "bytes": 17055
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/frames/isometric-6-route.png": {
+      "sha256": "1a34da1d335666844e57f3f2b4541616dc545fc15ea183f1ba079cddfab0a3b7",
+      "bytes": 15082
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/frames/isometric-8-route.png": {
+      "sha256": "77677b662a38f7d0a91824aa8284619d569df4fec6756acceadf61328ecb2ad7",
+      "bytes": 14641
+    },
+    "experiments/voxel-tangents-001/isometric/evidence/isometric-atlas.png": {
+      "sha256": "91966a6f8cd77bee1ca6517efcf58f2b6931dd7a081c23f5cc023c5b8afd90ed",
+      "bytes": 109648
+    },
+    "build/isometric/isometric-idle.mp4": {
+      "sha256": "53f023bff2af32bbec97e444d82e9e3ab3b57508b5301139cda2823bb659dc65",
+      "bytes": 23592
+    },
+    "build/isometric/isometric-route.mp4": {
+      "sha256": "f0c6d629e017de5513c5fd311e9b59d16eaae45390f4111f3cb54cb16ed59cfe",
+      "bytes": 436621
+    },
+    "build/isometric/isometric-slow.mp4": {
+      "sha256": "a4530e3b22ce8bf30fffd6bb17f60b39b7d7227bfaf74a4c7729162b26a9e259",
+      "bytes": 68757
+    },
+    "build/isometric/idle-input-trace.jsonl": {
+      "sha256": "aef5b50c51d30e10e7622ad087161b169e4c458deff500ae74f93d0b860a576e",
+      "bytes": 18802
+    },
+    "build/isometric/route-input-trace.jsonl": {
+      "sha256": "ec2f2d7c7671654635be80198d26fae7fc1f748459737ea1bbbcf4e186dc9be5",
+      "bytes": 391412
+    },
+    "build/isometric/slow-input-trace.jsonl": {
+      "sha256": "d2c932f90f9d2d2fd1a5f5568a26c0616c52dc57c6f7fba32499e21949ea6a29",
+      "bytes": 88457
+    }
+  }
+}

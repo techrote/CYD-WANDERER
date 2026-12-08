@@ -1,0 +1,13 @@
+{
+  "world_bytes": 6144,
+  "mode_bytes": 9120,
+  "source": "real shared sideworld.cpp",
+  "playthroughs": [
+    {"scene": 0, "ticks": 1335, "jumps": 1, "recoveries": 0, "highest_ground_y": 40, "lowest_ground_y": 48, "vertical_range_cells": 8, "state_hash": 2635295010, "frame_hash": "4ba470720f31ae13"},
+    {"scene": 1, "ticks": 1335, "jumps": 1, "recoveries": 0, "highest_ground_y": 30, "lowest_ground_y": 48, "vertical_range_cells": 18, "state_hash": 1520803648, "frame_hash": "aeeb87d889c45f4c"},
+    {"scene": 2, "ticks": 1343, "jumps": 4, "recoveries": 0, "highest_ground_y": 34, "lowest_ground_y": 49, "vertical_range_cells": 15, "state_hash": 3420971057, "frame_hash": "9f8b6220ed269aef"}
+  ],
+  "checks": 83293,
+  "status": "PASS",
+  "physical_acceptance": "NOT RUN"
+}

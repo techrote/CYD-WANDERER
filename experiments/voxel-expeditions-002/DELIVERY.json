@@ -1,0 +1,818 @@
+{
+  "format": 1,
+  "title": "CYD-WANDERER — VOXEL-EXPEDITIONS-RENAISSANCE-002",
+  "disposition": "Experimental / Draft / HOLD",
+  "software_qualification": "PASS",
+  "physical_acceptance": "NOT RUN",
+  "preferred_delivered_source": {
+    "commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+    "tree": "adc38218988eaed51472ffba251e2d080874919b",
+    "branch": "research/voxel-expeditions-002"
+  },
+  "evidence_followup": "This documentation/evidence follow-up does not relabel the preferred source ZIPs as builds of a later head. PR3 links the follow-up head and its own CI.",
+  "review_pr": {
+    "number": 3,
+    "url": "https://github.com/techrote/CYD-WANDERER/pull/3",
+    "draft": true,
+    "merged": false
+  },
+  "successor_ci": {
+    "id": 48186818200,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+    "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200"
+  },
+  "predecessor_regression_ci": {
+    "id": 48186825909,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+    "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186825909"
+  },
+  "preferred_outer_artifact": {
+    "id": 16230625471,
+    "run_id": 48186818200,
+    "name": "expeditions-packages-3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+    "bytes": 46172445,
+    "sha256": "1b015a4c3798ddb0bba333bfac741122604c6400a1b1db82b9aef9931f4c3249",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/artifacts/16230625471",
+    "expires_at": "2027-03-08T23:27:13Z"
+  },
+  "inner_packages": [
+    {
+      "name": "CYD-VOXEL-EXPEDITIONS-002-BROWSER.zip",
+      "kind": "browser",
+      "bytes": 30515879,
+      "sha256": "fc07c0c628381939835ef07467c658b44c19a164b1040a90d833fd9b481f8e6d",
+      "files": 548,
+      "uncompressed_bytes": 48998614,
+      "source": {
+        "git_verified": true,
+        "production_input_inventory_verified": true,
+        "targets": [
+          {
+            "target": "web",
+            "inputs": 34,
+            "bound_outputs": 7,
+            "build_dirty": false,
+            "source_sha256": "469473cedb2386a761dad5973a5062d71b988577983fedcf3014d3ee8dd8a552"
+          }
+        ],
+        "package_sources": {
+          "inputs": 12,
+          "copied_files": 10,
+          "git_verified": true,
+          "generator_bound": true,
+          "donors_match_committed_intake": true,
+          "sha256sums": "PASS"
+        },
+        "generated_media": {
+          "source_exact": true,
+          "inputs": 87,
+          "outputs": 526,
+          "replays": 40,
+          "native_dependency_bound": true,
+          "full_sideworld_journeys": [
+            {
+              "scene": 3,
+              "simulation_ticks": 3768,
+              "recorded_frames": 1885,
+              "simulation_duration_seconds": 62.8,
+              "movie_duration_seconds": 62.833333333333336,
+              "trace_sha256": "761450282713315bd7ef4859e27ed6e63c2d4b6427729e8a6e40c554a5f9affc",
+              "mp4_sha256": "97cc9cc72be9cd911beba31852b3c74ed0990dca13c582b9f5ed7af2cd300e90",
+              "controller": "Engine.key -> shared InputRouter -> Sideworld.tick",
+              "complete": true
+            },
+            {
+              "scene": 7,
+              "simulation_ticks": 4615,
+              "recorded_frames": 2309,
+              "simulation_duration_seconds": 76.91666666666667,
+              "movie_duration_seconds": 76.96666666666667,
+              "trace_sha256": "b989613f62a24dac85a01cb6f5ccdd1f18ad0c287236671e788a57942a06557d",
+              "mp4_sha256": "2017b9326d4c31dc6bc1aa734ca24e299e7cb865f3b7fbcf216194cbe655afcf",
+              "controller": "Engine.key -> shared InputRouter -> Sideworld.tick",
+              "complete": true
+            }
+          ]
+        },
+        "candidate_commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+        "candidate_tree": "adc38218988eaed51472ffba251e2d080874919b"
+      },
+      "embedded_wasm": {
+        "bytes": 156640,
+        "sha256": "755b46cbacebb833d66ae9cf7da74adbe31999091252ec9de80436bcfc067f6c",
+        "function_count": 92,
+        "export_count": 31,
+        "memory": {
+          "initial_pages": 256,
+          "maximum_pages": 256,
+          "shared": false
+        }
+      }
+    },
+    {
+      "name": "CYD-VOXEL-EXPEDITIONS-002-FIRMWARE.zip",
+      "kind": "firmware",
+      "bytes": 16586927,
+      "sha256": "0e7d5443a7c95c6e82998b5e32431bb6623ca5252845e35798d910a93b2c372b",
+      "files": 42,
+      "uncompressed_bytes": 74895286,
+      "source": {
+        "git_verified": true,
+        "production_input_inventory_verified": true,
+        "targets": [
+          {
+            "target": "aviator",
+            "inputs": 38,
+            "bound_outputs": 6,
+            "build_dirty": false,
+            "source_sha256": "e0f5ece5899d33ad2ac4242fe4c75c3d3f4db9bc612eccd14c593c38537a1cad"
+          },
+          {
+            "target": "sideworld",
+            "inputs": 38,
+            "bound_outputs": 6,
+            "build_dirty": false,
+            "source_sha256": "e0f5ece5899d33ad2ac4242fe4c75c3d3f4db9bc612eccd14c593c38537a1cad"
+          },
+          {
+            "target": "isometric",
+            "inputs": 38,
+            "bound_outputs": 6,
+            "build_dirty": false,
+            "source_sha256": "e0f5ece5899d33ad2ac4242fe4c75c3d3f4db9bc612eccd14c593c38537a1cad"
+          }
+        ],
+        "package_sources": {
+          "inputs": 13,
+          "copied_files": 11,
+          "git_verified": true,
+          "generator_bound": true,
+          "donors_match_committed_intake": true,
+          "sha256sums": "PASS"
+        },
+        "generated_media": null,
+        "candidate_commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+        "candidate_tree": "adc38218988eaed51472ffba251e2d080874919b"
+      }
+    }
+  ],
+  "actual_parent_transfer": {
+    "artifact_id": 16230625471,
+    "file_id": "file_00000000510481f48afa9f58333c80cb",
+    "file_name": "CYD-VOXEL-EXPEDITIONS-002-3a851530-packages.zip",
+    "scope": "Actual artifact download; independent extraction, inventory rehash and execution occurred in four fresh CI jobs. No unavailable local executor work claimed."
+  },
+  "execution_organization": {
+    "specialists": [
+      "aviator",
+      "sideworld",
+      "mesa_platform"
+    ],
+    "specialist_count": 3,
+    "parent": "architecture, integration, independent comparison, qualification and publication",
+    "local_executor": "Unavailable; actual CI execution used",
+    "prohibited_actions_performed": []
+  },
+  "native": {
+    "flight_core_assertions": 352341,
+    "flight_parallel_assertions": 4618,
+    "flight_key_assertions": 88384,
+    "flight_pointer_assertions": 17864,
+    "flight_optional_assertions": 24004,
+    "flight_prolonged_contour_assertions": 70000,
+    "sideworld_legacy_checks": 83294,
+    "sideworld_new_checks": 229222,
+    "sideworld_touch_checks": 16220,
+    "sideworld_new_labelled_variants": 11,
+    "sideworld_new_distinct_control_sequences": 10,
+    "mesa_checks": 1975947,
+    "engine_checks": 25003,
+    "hot_path_allocations": 0,
+    "progress_checks": 1811,
+    "progress_bytes": 64,
+    "nvs_engine_checks": 33,
+    "nvs_transport_checks": 38,
+    "target_adapter_checks": 74,
+    "volumetric_checks": 25556
+  },
+  "sanitizers": {
+    "result": "PASS",
+    "enabled": [
+      "address",
+      "undefined",
+      "float-cast-overflow"
+    ],
+    "current_ci_disables_leaks": false,
+    "scope": "Actual Ubuntu24.04 CI run; historical local LeakSanitizer limitations are retained separately."
+  },
+  "concurrency": {
+    "native": {
+      "result": "PASS",
+      "checks": 5113,
+      "scenes": 20,
+      "frame_pairs": 180,
+      "joined_jobs": 228,
+      "second_thread_jobs": 228,
+      "pixel_hash": 810703141,
+      "scope": "actual Engine, one persistent native std::thread, joined projection and disjoint row spans",
+      "physical_FreeRTOS_DMA": "NOT RUN"
+    },
+    "thread_sanitizer": {
+      "result": "PASS",
+      "checks": 5113,
+      "scenes": 20,
+      "frame_pairs": 180,
+      "joined_jobs": 228,
+      "second_thread_jobs": 228,
+      "pixel_hash": 810703141,
+      "scope": "actual Engine, one persistent native std::thread, joined projection and disjoint row spans",
+      "physical_FreeRTOS_DMA": "NOT RUN"
+    },
+    "result": "PASS",
+    "unsupported_runtime_waiver_used": false,
+    "physical_FreeRTOS_DMA": "NOT RUN"
+  },
+  "browser": {
+    "direct": [
+      "chromium",
+      "firefox"
+    ],
+    "extracted_runtimes": [
+      "ubuntu-24.04/chromium",
+      "ubuntu-24.04/firefox",
+      "windows-latest/chromium",
+      "windows-latest/firefox"
+    ],
+    "assertions_per_extracted_runtime": 76,
+    "packaged_replay_files": 40,
+    "runtime_network_requests": 0,
+    "browser_errors": 0,
+    "windows_launcher_smoke": true,
+    "cross_comparison": {
+      "result": "PASS",
+      "source_commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+      "runtimes": [
+        {
+          "path": "build/extracted-comparisons/expeditions-extracted-ubuntu-24.04-chromium-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+          "browser": "chromium",
+          "version": "151.0.7922.34",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+        },
+        {
+          "path": "build/extracted-comparisons/expeditions-extracted-ubuntu-24.04-firefox-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+          "browser": "firefox",
+          "version": "153.0",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0"
+        },
+        {
+          "path": "build/extracted-comparisons/expeditions-extracted-windows-latest-chromium-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+          "browser": "chromium",
+          "version": "151.0.7922.34",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+        },
+        {
+          "path": "build/extracted-comparisons/expeditions-extracted-windows-latest-firefox-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+          "browser": "firefox",
+          "version": "153.0",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0"
+        }
+      ],
+      "cross_runtime_exact_frames": 95,
+      "native_browser_exact_openings": 13,
+      "scope": "actual decoded320x240 RGB pixels and deterministic state; not compressed PNG byte identity or device timing"
+    },
+    "input_scope": {
+      "new_keys": "Registered DOM keyboard events",
+      "full_pointer_routes": "Compiled C++ pointer/InputRouter boundary",
+      "browser_pointer_mapping": "Separate actual scaled mouse/footer/swipe/rearm/menu tests and DOM LAND after full approach",
+      "old_eight_routes": "Predecessor post-routing C++ Input replay",
+      "optional_flight_spires": "Native Engine-key witnesses and raw traces",
+      "sideworld_checkpoint_recovery": "Native ordinary Alternate control and safe grounded checkpoints; not separately claimed as a new-stage browser recovery replay"
+    }
+  },
+  "adversarial": {
+    "package_verifier_cases": 63,
+    "flash_guard_no_device_cases": 24,
+    "measurement_guard_cases": 12,
+    "browser_finalization_cases": 2
+  },
+  "media": {
+    "inputs": 87,
+    "outputs": 526,
+    "movie_files": 17,
+    "packaged_replay_files": 40,
+    "full_sideworld": [
+      {
+        "scene": 3,
+        "simulation_ticks": 3768,
+        "recorded_frames": 1885,
+        "simulation_duration_seconds": 62.8,
+        "movie_duration_seconds": 62.833333333333336,
+        "trace_sha256": "761450282713315bd7ef4859e27ed6e63c2d4b6427729e8a6e40c554a5f9affc",
+        "mp4_sha256": "97cc9cc72be9cd911beba31852b3c74ed0990dca13c582b9f5ed7af2cd300e90",
+        "controller": "Engine.key -> shared InputRouter -> Sideworld.tick",
+        "complete": true
+      },
+      {
+        "scene": 7,
+        "simulation_ticks": 4615,
+        "recorded_frames": 2309,
+        "simulation_duration_seconds": 76.91666666666667,
+        "movie_duration_seconds": 76.96666666666667,
+        "trace_sha256": "b989613f62a24dac85a01cb6f5ccdd1f18ad0c287236671e788a57942a06557d",
+        "mp4_sha256": "2017b9326d4c31dc6bc1aa734ca24e299e7cb865f3b7fbcf216194cbe655afcf",
+        "controller": "Engine.key -> shared InputRouter -> Sideworld.tick",
+        "complete": true
+      }
+    ],
+    "flight_review": "aviator/evidence/3a85153-media-review.json",
+    "sideworld_review": "sideworld/evidence/journey-review-3a85153.json",
+    "human_first_play_duration": "NOT MEASURED",
+    "device_display_cadence": "NOT MEASURED"
+  },
+  "target": {
+    "stock": {
+      "chip": "classic ESP32",
+      "flash_bytes": 4194304,
+      "psram": false,
+      "cpu_mhz": 240,
+      "lcd_spi_mhz": 40,
+      "dma_strip_count": 2,
+      "dma_strip_bytes": 5120,
+      "on_device_full_rgb565_framebuffer": false
+    },
+    "modes": {
+      "aviator": {
+        "application_bytes": 438704,
+        "application_sha256": "d78c56de8d9cb97acb552f81c14818f0ee047a5b708c4381364e8dfb767beeb3",
+        "bootloader_bytes": 17536,
+        "bootloader_sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+        "elf_bytes": 13180996,
+        "elf_sha256": "5d8e7a8086ce7e39da09e28666aa0c10afba9cf1537ae3f944798af911b4950f",
+        "resources": {
+          "format": 1,
+          "elf_sha256": "5d8e7a8086ce7e39da09e28666aa0c10afba9cf1537ae3f944798af911b4950f",
+          "target": "classic ESP32 / Xtensa ELF32",
+          "compiler_sizeof": {
+            "magic": 1413959217,
+            "version": 1,
+            "mode": 0,
+            "engine_bytes": 108992,
+            "mode_storage_bytes": 108624,
+            "dma_strip_bytes": 5120,
+            "dma_strip_count": 2,
+            "worker_stack_bytes": 4096,
+            "loop_stack_bytes": 8192,
+            "touch_queue_bytes": 384,
+            "elf_section": ".flash.rodata",
+            "elf_section_flags": 3,
+            "address": 1061168128
+          },
+          "static_dram_bytes": 25316,
+          "iram_sections_bytes": 62803,
+          "startup_game_allocations_bytes": 119232,
+          "explicit_game_dma_and_task_stack_payload_bytes": 131520,
+          "allocated_sections": {
+            ".rtc_noinit": 16,
+            ".iram0.vectors": 1027,
+            ".iram0.text": 61775,
+            ".dram0.data": 17236,
+            ".dram0.bss": 8080,
+            ".flash.appdesc": 256,
+            ".flash.rodata": 103108,
+            ".flash.text": 255195,
+            ".iram0.text_end": 1
+          },
+          "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+          "additional_runtime_costs": [
+            "RTOS task control blocks and worker semaphore",
+            "Arduino/ESP-IDF and peripheral driver allocations",
+            "LovyanGFX SPI DMA descriptors and driver state",
+            "allocator alignment/metadata and maximum simultaneous temporary storage"
+          ],
+          "physical_operations": []
+        },
+        "partitions": [
+          {
+            "name": "nvs",
+            "type": 1,
+            "subtype": 2,
+            "offset": 36864,
+            "bytes": 20480
+          },
+          {
+            "name": "otadata",
+            "type": 1,
+            "subtype": 0,
+            "offset": 57344,
+            "bytes": 8192
+          },
+          {
+            "name": "app0",
+            "type": 0,
+            "subtype": 16,
+            "offset": 65536,
+            "bytes": 1310720
+          },
+          {
+            "name": "app1",
+            "type": 0,
+            "subtype": 17,
+            "offset": 1376256,
+            "bytes": 1310720
+          },
+          {
+            "name": "spiffs",
+            "type": 1,
+            "subtype": 130,
+            "offset": 2686976,
+            "bytes": 1441792
+          },
+          {
+            "name": "coredump",
+            "type": 1,
+            "subtype": 3,
+            "offset": 4128768,
+            "bytes": 65536
+          }
+        ],
+        "flash_layout": {
+          "4096": "bootloader.bin",
+          "32768": "partitions.bin",
+          "57344": "boot_app0.bin",
+          "65536": "firmware.bin"
+        },
+        "application_partition_free_bytes": 872016
+      },
+      "sideworld": {
+        "application_bytes": 437072,
+        "application_sha256": "d348d3f0208505675f58077a6d3b8a8c672b15feff87ff8d2abfa2206ad5d290",
+        "bootloader_bytes": 17536,
+        "bootloader_sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+        "elf_bytes": 13209644,
+        "elf_sha256": "e815f3e43d43d9687ee12068b4d761d2693e0d598361caa84fbcd50cc6458a65",
+        "resources": {
+          "format": 1,
+          "elf_sha256": "e815f3e43d43d9687ee12068b4d761d2693e0d598361caa84fbcd50cc6458a65",
+          "target": "classic ESP32 / Xtensa ELF32",
+          "compiler_sizeof": {
+            "magic": 1413959217,
+            "version": 1,
+            "mode": 1,
+            "engine_bytes": 27916,
+            "mode_storage_bytes": 27604,
+            "dma_strip_bytes": 5120,
+            "dma_strip_count": 2,
+            "worker_stack_bytes": 4096,
+            "loop_stack_bytes": 8192,
+            "touch_queue_bytes": 384,
+            "elf_section": ".flash.rodata",
+            "elf_section_flags": 3,
+            "address": 1061164892
+          },
+          "static_dram_bytes": 25316,
+          "iram_sections_bytes": 62803,
+          "startup_game_allocations_bytes": 38156,
+          "explicit_game_dma_and_task_stack_payload_bytes": 50444,
+          "allocated_sections": {
+            ".rtc_noinit": 16,
+            ".iram0.vectors": 1027,
+            ".iram0.text": 61775,
+            ".dram0.data": 17236,
+            ".dram0.bss": 8080,
+            ".flash.appdesc": 256,
+            ".flash.rodata": 101724,
+            ".flash.text": 254947,
+            ".iram0.text_end": 1
+          },
+          "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+          "additional_runtime_costs": [
+            "RTOS task control blocks and worker semaphore",
+            "Arduino/ESP-IDF and peripheral driver allocations",
+            "LovyanGFX SPI DMA descriptors and driver state",
+            "allocator alignment/metadata and maximum simultaneous temporary storage"
+          ],
+          "physical_operations": []
+        },
+        "partitions": [
+          {
+            "name": "nvs",
+            "type": 1,
+            "subtype": 2,
+            "offset": 36864,
+            "bytes": 20480
+          },
+          {
+            "name": "otadata",
+            "type": 1,
+            "subtype": 0,
+            "offset": 57344,
+            "bytes": 8192
+          },
+          {
+            "name": "app0",
+            "type": 0,
+            "subtype": 16,
+            "offset": 65536,
+            "bytes": 1310720
+          },
+          {
+            "name": "app1",
+            "type": 0,
+            "subtype": 17,
+            "offset": 1376256,
+            "bytes": 1310720
+          },
+          {
+            "name": "spiffs",
+            "type": 1,
+            "subtype": 130,
+            "offset": 2686976,
+            "bytes": 1441792
+          },
+          {
+            "name": "coredump",
+            "type": 1,
+            "subtype": 3,
+            "offset": 4128768,
+            "bytes": 65536
+          }
+        ],
+        "flash_layout": {
+          "4096": "bootloader.bin",
+          "32768": "partitions.bin",
+          "57344": "boot_app0.bin",
+          "65536": "firmware.bin"
+        },
+        "application_partition_free_bytes": 873648
+      },
+      "isometric": {
+        "application_bytes": 422736,
+        "application_sha256": "154980acf4765df5bde2cbdf5c0c005a2b67bae9db4e4ddaffe80d5c012da744",
+        "bootloader_bytes": 17536,
+        "bootloader_sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+        "elf_bytes": 12981392,
+        "elf_sha256": "91cf53fe4b426ce1d703c379922a5bbcee9495085b09869e2d9f83af5e8bb3aa",
+        "resources": {
+          "format": 1,
+          "elf_sha256": "91cf53fe4b426ce1d703c379922a5bbcee9495085b09869e2d9f83af5e8bb3aa",
+          "target": "classic ESP32 / Xtensa ELF32",
+          "compiler_sizeof": {
+            "magic": 1413959217,
+            "version": 1,
+            "mode": 2,
+            "engine_bytes": 10824,
+            "mode_storage_bytes": 10512,
+            "dma_strip_bytes": 5120,
+            "dma_strip_count": 2,
+            "worker_stack_bytes": 4096,
+            "loop_stack_bytes": 8192,
+            "touch_queue_bytes": 384,
+            "elf_section": ".flash.rodata",
+            "elf_section_flags": 3,
+            "address": 1061165888
+          },
+          "static_dram_bytes": 25316,
+          "iram_sections_bytes": 62803,
+          "startup_game_allocations_bytes": 21064,
+          "explicit_game_dma_and_task_stack_payload_bytes": 33352,
+          "allocated_sections": {
+            ".rtc_noinit": 16,
+            ".iram0.vectors": 1027,
+            ".iram0.text": 61775,
+            ".dram0.data": 17236,
+            ".dram0.bss": 8080,
+            ".flash.appdesc": 256,
+            ".flash.rodata": 100716,
+            ".flash.text": 241619,
+            ".iram0.text_end": 1
+          },
+          "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+          "additional_runtime_costs": [
+            "RTOS task control blocks and worker semaphore",
+            "Arduino/ESP-IDF and peripheral driver allocations",
+            "LovyanGFX SPI DMA descriptors and driver state",
+            "allocator alignment/metadata and maximum simultaneous temporary storage"
+          ],
+          "physical_operations": []
+        },
+        "partitions": [
+          {
+            "name": "nvs",
+            "type": 1,
+            "subtype": 2,
+            "offset": 36864,
+            "bytes": 20480
+          },
+          {
+            "name": "otadata",
+            "type": 1,
+            "subtype": 0,
+            "offset": 57344,
+            "bytes": 8192
+          },
+          {
+            "name": "app0",
+            "type": 0,
+            "subtype": 16,
+            "offset": 65536,
+            "bytes": 1310720
+          },
+          {
+            "name": "app1",
+            "type": 0,
+            "subtype": 17,
+            "offset": 1376256,
+            "bytes": 1310720
+          },
+          {
+            "name": "spiffs",
+            "type": 1,
+            "subtype": 130,
+            "offset": 2686976,
+            "bytes": 1441792
+          },
+          {
+            "name": "coredump",
+            "type": 1,
+            "subtype": 3,
+            "offset": 4128768,
+            "bytes": 65536
+          }
+        ],
+        "flash_layout": {
+          "4096": "bootloader.bin",
+          "32768": "partitions.bin",
+          "57344": "boot_app0.bin",
+          "65536": "firmware.bin"
+        },
+        "application_partition_free_bytes": 887984
+      }
+    }
+  },
+  "predecessor": {
+    "evidence_commit": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+    "evidence_tree": "68c6e747cd3d9a570f9655adc0526e970a73049c",
+    "delivered_commit": "f6bffcf0a5f635e6dd6e3819a9bf587491f6a629",
+    "delivered_tree": "eda7ee378e5e1bebbce38fc41a8dac0df15f140d",
+    "preserved_files": 299,
+    "preserved_bytes": 9465023,
+    "all_blob_modes_and_working_bytes_identical": true,
+    "inventory_sha256": "a31ce48d7018383b0dc3fbf98889470b96d8b387026e5e1758b5e6342cc10b58",
+    "delivery_to_evidence_changed_paths": [
+      "experiments/voxel-tangents-001/DELIVERY.json",
+      "experiments/voxel-tangents-001/DELIVERY.md",
+      "experiments/voxel-tangents-001/README.md",
+      "experiments/voxel-tangents-001/RESEARCH-REPORT.md",
+      "experiments/voxel-tangents-001/evidence/firmware/README.md",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/artifacts.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/aviator/build-receipt.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/aviator/resources.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/isometric/build-receipt.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/isometric/resources.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/sideworld/build-receipt.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/sideworld/resources.json",
+      "experiments/voxel-tangents-001/evidence/package-final/MANIFEST.json",
+      "experiments/voxel-tangents-001/evidence/package-final/README.md",
+      "experiments/voxel-tangents-001/evidence/package-final/browser/executed-package-identity.json",
+      "experiments/voxel-tangents-001/evidence/package-final/browser/qualification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-chromium/ci-identity.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-chromium/qualification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/README.md",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/artifact-identity.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/browser/executed-package-identity.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/browser/qualification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/compare_firmware_context.py",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/default-validation.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/firmware-context-comparison.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/local-ci-content-comparison.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/resource-comparison.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/saved-download-verification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/verification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/default-validation.json",
+      "experiments/voxel-tangents-001/evidence/package-final/saved-download-verification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/verification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/windows/ci-identity.json",
+      "experiments/voxel-tangents-001/evidence/package-final/windows/mode0-scene0-opening-page.png",
+      "experiments/voxel-tangents-001/evidence/package-final/windows/qualification.json"
+    ],
+    "rebuild_of001_performed": false,
+    "archive_custody": {
+      "performed": true,
+      "result": "PASS",
+      "artifact_id": 16209490203,
+      "run_id": 48146207444,
+      "source_commit": "f6bffcf0a5f635e6dd6e3819a9bf587491f6a629",
+      "source_tree": "eda7ee378e5e1bebbce38fc41a8dac0df15f140d",
+      "outer": {
+        "file": "actions-16209490203-original001.zip",
+        "bytes": 21984892,
+        "sha256": "36a4d19c2451d43b0931d10d0e0d094b647137adb38e5d10c5e6b5e93dc2f3d9"
+      },
+      "inner": [
+        {
+          "file": "CYD-VOXEL-TANGENTS-001-BROWSER.zip",
+          "bytes": 5987531,
+          "sha256": "a47d18f068ea409272cc2f93e3df74722985981c67628d4af3d940038dd47004"
+        },
+        {
+          "file": "CYD-VOXEL-TANGENTS-001-FIRMWARE.zip",
+          "bytes": 16180575,
+          "sha256": "32c8c213c59e1cbb2f74350e14b79981f8214c3e530812d4d88d80fa5a7a8f0c"
+        }
+      ],
+      "strict_verifier_sha256": "95705b06729cc5a43dc73a054e7384cb70a15f51cc401306602448627cfe430e",
+      "verification_sha256": "850a46b188d3e9d08cb7f7480085bc93d64b01b5be8f6182e5431a461b93decc",
+      "firmware_executed": false,
+      "serial_access": false
+    },
+    "original004": {
+      "result": "PASS",
+      "donor_unchanged": true,
+      "donor": {
+        "commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+        "tree": "a62b742774930d1bab8452b8bf31e7031a1d53cd",
+        "selected_archive_sha256": "05650f21423df20a1b8e91da680d84ff6f071d68bfb78d72e8eeeb69d8ce9c5e"
+      },
+      "receipt_sha256": "c13d1a68324d06754c78924fee4186061e269dfce0ad53ef39a7c4ed696227e9",
+      "executable_sha256": "2fc2acd7f39fc521951bd5d6a50511ecb2dea860ebbbb678c0712bd5f7028ef6",
+      "witness_log": "PASS: two pixel-identical stock entrances; continuous fixed rate; both arcs; one-shot reverse; reciprocal coordinates; existing App loader increments two generations; menu input isolated from travel; arena unchanged"
+    },
+    "protected_baseline_files": 19,
+    "pr1_custody": {
+      "commit": "32f692c7a0603531149393045bf985794d2f3ec7",
+      "tree": "f2018302eec4bcdc331430c48b094fc3df78bf0a",
+      "stage_subtrees": {
+        "wanderer-005": "8ea7b23be10d2a52fd3ad6e3bd56b31b92fef6b9",
+        "wanderer-006": "eabda2b056037f7f111aa436570ec9aa4acf3ca7",
+        "wanderer-007": "127ae5d7fc5cba2ae66a9bbcb32af0db03c76473",
+        "wanderer-008": "d0b3e9a39ac61b5d8550d54030aefcf4a0bdd546",
+        "wanderer-010": "b84bfcefeb188d2b0ca99e84ebba2c147bfc5e67"
+      },
+      "files": 27,
+      "archive": {
+        "file": "pr1-005-010-custody.tar",
+        "bytes": 1751040,
+        "sha256": "1e47a5a73d365f70e1c3b4dc16b6196f8a10a84bdfc0e92675f05c0490d91147"
+      },
+      "inventory_sha256": "b7fbbeac731d36e25154302678dad0447d4e94526e993ce75d8a79368759e30e",
+      "scope": "Original005/006/007/008/010 files and binaries retained; historical COM evidence is not successor hardware qualification"
+    },
+    "live_refs_start": {
+      "refs/heads/main": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+      "refs/heads/research/voxel-game-tangents-001": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+      "refs/pull/1/head": "32f692c7a0603531149393045bf985794d2f3ec7",
+      "refs/pull/2/head": "bbc8293f35d3035cc28ba1631884af53911c07aa"
+    },
+    "live_refs_end": {
+      "refs/heads/main": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+      "refs/heads/research/voxel-game-tangents-001": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+      "refs/pull/1/head": "32f692c7a0603531149393045bf985794d2f3ec7",
+      "refs/pull/2/head": "bbc8293f35d3035cc28ba1631884af53911c07aa"
+    }
+  },
+  "source_scope": {
+    "base": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+    "head": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+    "ahead_by": 18,
+    "changed_file_count": 163,
+    "all_changes_isolated": true,
+    "all_paths_added": true
+  },
+  "decisions": {
+    "aviator": "GO for Draft software evaluation; five new authored courses, real landing and explicit sector transfers",
+    "sideworld": "GO for Draft software evaluation; five longer stages, real voids, mechanisms and exact rolling coverage",
+    "mesa": "GO for Draft software evaluation; three new areas and exact bounded row cache",
+    "volumetric": "GO for bounded native research only; not a fourth browser or firmware game",
+    "compact_flight_image": "NO-GO: unsafe capacity refusals and slower reads; indexed production image retained",
+    "direct_ray_camera": "Research only: unequal work and 302 classification disagreements; not substituted",
+    "seamless_streaming": "Not selected; explicit authored transfers with one resident world",
+    "physical": "NOT RUN",
+    "merge": "HOLD",
+    "baseline_promotion": "NOT AUTHORIZED",
+    "production_release": "NOT AUTHORIZED"
+  },
+  "failed_checkpoint": {
+    "commit": "32687be0a1d5bf65973ff418a63abec278990962",
+    "run_id": 48186066849,
+    "job_id": 147902443434,
+    "reason": "Strict host full-Sideworld recorder compile rejected attributed FILE function-pointer deleter; corrected with noexcept functor. No new full-film or package pass claimed for failed source."
+  },
+  "receipt_paths": [
+    "evidence/package-verification-3a85153.json",
+    "evidence/lineage-3a85153.json",
+    "evidence/threading-3a85153.json",
+    "evidence/browser-cross-3a85153.json",
+    "evidence/measurement-guard-3a85153.json",
+    "evidence/final/platform-review-3a851530.json",
+    "aviator/evidence/3a85153-media-review.json",
+    "sideworld/evidence/browser-review-3a85153.json",
+    "sideworld/evidence/journey-review-3a85153.json",
+    "evidence/mesa-comparison-3a85153.json",
+    "evidence/source-scope-3a85153.json"
+  ]
+}

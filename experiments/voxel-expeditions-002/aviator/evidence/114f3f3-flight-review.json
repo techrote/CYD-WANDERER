@@ -1,0 +1,972 @@
+{
+  "authority": {
+    "source": "114f3f39f93d109f872b8f114f9944398e1503ed",
+    "run": 48179900408,
+    "native_job": 147879735178,
+    "media_job": 147880981354,
+    "media_artifact_id": 16226646268,
+    "media_artifact_service_bytes": 26668167,
+    "media_artifact_service_sha256": "sha256:d9023082c6c83ca08ea7ba216e86377a1df43b356077f8ceb4291ed963158264",
+    "method": "Independently fetched completed GitHub Actions native/media logs; measurements preserve the compact summary and source-bound opening identities."
+  },
+  "scope": "Aviator software and visual review for this source. This does not replace complete extracted package custody or physical qualification.",
+  "native_check_counts": {
+    "core": 352341,
+    "joined_parallel": 4618,
+    "actual_keys": 88384,
+    "actual_pointer": 17864,
+    "prolonged_contour": 70000,
+    "optional_spires": 24004,
+    "steady_core_allocations": 0
+  },
+  "courses": [
+    {
+      "scene": 0,
+      "name": "AMBER RIFT AIRWAYS",
+      "completion_ticks": 1102,
+      "world_hash": "10f7b9944239cea5",
+      "opening_frame_hash": "724001cb72a0283c",
+      "host_prepare_and_rows_ms_p50": 0.4318,
+      "p95": 0.4562,
+      "p99": 0.4701,
+      "last_terrain_samples": 21514
+    },
+    {
+      "scene": 1,
+      "name": "CRYSTAL TIDELANDS",
+      "completion_ticks": 1330,
+      "world_hash": "ffc32fa795af0918",
+      "opening_frame_hash": "c923411457a9598f",
+      "host_prepare_and_rows_ms_p50": 0.3737,
+      "p95": 0.4,
+      "p99": 0.4091,
+      "last_terrain_samples": 24226
+    },
+    {
+      "scene": 2,
+      "name": "FOUNDRY SKYLINE",
+      "completion_ticks": 1135,
+      "world_hash": "e24ec3d7134cff37",
+      "opening_frame_hash": "79448e2e3224b88b",
+      "host_prepare_and_rows_ms_p50": 0.3564,
+      "p95": 0.3782,
+      "p99": 0.3926,
+      "last_terrain_samples": 21249
+    },
+    {
+      "scene": 3,
+      "name": "BASALT CROWN",
+      "completion_ticks": 2613,
+      "world_hash": "90b4681f18a275e7",
+      "opening_frame_hash": "43902901366b4784",
+      "host_prepare_and_rows_ms_p50": 0.3498,
+      "p95": 0.3642,
+      "p99": 0.3694,
+      "last_terrain_samples": 20132
+    },
+    {
+      "scene": 4,
+      "name": "LANTERN ARCHIPELAGO",
+      "completion_ticks": 3850,
+      "world_hash": "464ae39c2dff6acb",
+      "opening_frame_hash": "c8f8f7e6cb2e7aad",
+      "host_prepare_and_rows_ms_p50": 0.3453,
+      "p95": 0.3611,
+      "p99": 0.3815,
+      "last_terrain_samples": 23070
+    },
+    {
+      "scene": 5,
+      "name": "AURORA ESCARPMENT",
+      "completion_ticks": 3937,
+      "world_hash": "7b84c031a5a56615",
+      "opening_frame_hash": "9c628709951e10aa",
+      "host_prepare_and_rows_ms_p50": 0.3495,
+      "p95": 0.364,
+      "p99": 0.3712,
+      "last_terrain_samples": 17031
+    },
+    {
+      "scene": 6,
+      "name": "CINDER TRANSIT WORKS",
+      "completion_ticks": 3963,
+      "world_hash": "12d4abaee139e9a9",
+      "opening_frame_hash": "93cba47d0a3fbb05",
+      "host_prepare_and_rows_ms_p50": 0.2983,
+      "p95": 0.3152,
+      "p99": 0.3222,
+      "last_terrain_samples": 14781
+    },
+    {
+      "scene": 7,
+      "name": "SUMMIT OF QUIET",
+      "completion_ticks": 3490,
+      "world_hash": "5fc085236facce03",
+      "opening_frame_hash": "77ce7868878b976b",
+      "host_prepare_and_rows_ms_p50": 0.4121,
+      "p95": 0.4297,
+      "p99": 0.4357,
+      "last_terrain_samples": 20658
+    }
+  ],
+  "measurements": {
+    "result": "PASS",
+    "git_head": "114f3f39f93d109f872b8f114f9944398e1503ed",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "storage": {
+      "prototype": "64-run columns and 32 raw-column slots",
+      "scope": "actual indexed source image; bounded host storage experiment only",
+      "indexed_bytes": 76800,
+      "candidate_storage_bytes": 49296,
+      "observed_peak_witness_bytes": 157920,
+      "frames": 480,
+      "capacity_accepted_frames": 462,
+      "refused_column_total": 235,
+      "max_runs_per_column": 84,
+      "max_raw_columns": 62,
+      "exactly_verified_source_pixels": 35481600,
+      "encode_ms_p50": 0.050616,
+      "encode_ms_p95": 0.080482,
+      "indexed_read_ms_p50": 0.07878,
+      "compact_read_ms_p50": 0.376907,
+      "production_selection": "NO-GO: capacity cannot prove arbitrary view safety; random row decode adds CPU and requires fallback ownership change",
+      "physical_timing": false
+    },
+    "camera": {
+      "poses": 24,
+      "stable_pixels": 1687601,
+      "dense_ray_samples": 185995036,
+      "terrain_disagreements": 29,
+      "sky_disagreements": 273,
+      "pose_rows": [
+        {
+          "scene": 0,
+          "pose": 0,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.507091,
+          "direct_ray_kernel_with_clock_ms": 41.993683,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 0
+        },
+        {
+          "scene": 0,
+          "pose": 1,
+          "pitch_degrees": 14.00208,
+          "reference_prepare_rows_hash_ms": 0.407912,
+          "direct_ray_kernel_with_clock_ms": 59.305391,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 0
+        },
+        {
+          "scene": 0,
+          "pose": 2,
+          "pitch_degrees": -14.00208,
+          "reference_prepare_rows_hash_ms": 0.504984,
+          "direct_ray_kernel_with_clock_ms": 41.116375,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 5
+        },
+        {
+          "scene": 0,
+          "pose": 3,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.502599,
+          "direct_ray_kernel_with_clock_ms": 46.451843,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 7
+        },
+        {
+          "scene": 3,
+          "pose": 0,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.428356,
+          "direct_ray_kernel_with_clock_ms": 46.072698,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 0
+        },
+        {
+          "scene": 3,
+          "pose": 1,
+          "pitch_degrees": 14.00208,
+          "reference_prepare_rows_hash_ms": 0.352567,
+          "direct_ray_kernel_with_clock_ms": 58.86707,
+          "terrain_without_ray_hit": 2,
+          "sky_with_eroded_ray_hit": 0
+        },
+        {
+          "scene": 3,
+          "pose": 2,
+          "pitch_degrees": -14.00208,
+          "reference_prepare_rows_hash_ms": 0.455906,
+          "direct_ray_kernel_with_clock_ms": 44.679494,
+          "terrain_without_ray_hit": 1,
+          "sky_with_eroded_ray_hit": 3
+        },
+        {
+          "scene": 3,
+          "pose": 3,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.434788,
+          "direct_ray_kernel_with_clock_ms": 49.949119,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 0
+        },
+        {
+          "scene": 4,
+          "pose": 0,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.421086,
+          "direct_ray_kernel_with_clock_ms": 48.098206,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 4
+        },
+        {
+          "scene": 4,
+          "pose": 1,
+          "pitch_degrees": 14.00208,
+          "reference_prepare_rows_hash_ms": 0.353146,
+          "direct_ray_kernel_with_clock_ms": 57.003206,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 6
+        },
+        {
+          "scene": 4,
+          "pose": 2,
+          "pitch_degrees": -14.00208,
+          "reference_prepare_rows_hash_ms": 0.41531,
+          "direct_ray_kernel_with_clock_ms": 46.015139,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 3
+        },
+        {
+          "scene": 4,
+          "pose": 3,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.400321,
+          "direct_ray_kernel_with_clock_ms": 51.342287,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 6
+        },
+        {
+          "scene": 5,
+          "pose": 0,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.438854,
+          "direct_ray_kernel_with_clock_ms": 43.440905,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 0
+        },
+        {
+          "scene": 5,
+          "pose": 1,
+          "pitch_degrees": 14.00208,
+          "reference_prepare_rows_hash_ms": 0.41165,
+          "direct_ray_kernel_with_clock_ms": 57.396693,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 3
+        },
+        {
+          "scene": 5,
+          "pose": 2,
+          "pitch_degrees": -14.00208,
+          "reference_prepare_rows_hash_ms": 0.428385,
+          "direct_ray_kernel_with_clock_ms": 41.792682,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 28
+        },
+        {
+          "scene": 5,
+          "pose": 3,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.437509,
+          "direct_ray_kernel_with_clock_ms": 47.026006,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 0
+        },
+        {
+          "scene": 6,
+          "pose": 0,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.385541,
+          "direct_ray_kernel_with_clock_ms": 34.350374,
+          "terrain_without_ray_hit": 12,
+          "sky_with_eroded_ray_hit": 35
+        },
+        {
+          "scene": 6,
+          "pose": 1,
+          "pitch_degrees": 14.00208,
+          "reference_prepare_rows_hash_ms": 0.385813,
+          "direct_ray_kernel_with_clock_ms": 46.617483,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 58
+        },
+        {
+          "scene": 6,
+          "pose": 2,
+          "pitch_degrees": -14.00208,
+          "reference_prepare_rows_hash_ms": 0.382276,
+          "direct_ray_kernel_with_clock_ms": 34.103005,
+          "terrain_without_ray_hit": 2,
+          "sky_with_eroded_ray_hit": 51
+        },
+        {
+          "scene": 6,
+          "pose": 3,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.397538,
+          "direct_ray_kernel_with_clock_ms": 37.38408,
+          "terrain_without_ray_hit": 12,
+          "sky_with_eroded_ray_hit": 46
+        },
+        {
+          "scene": 7,
+          "pose": 0,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.514145,
+          "direct_ray_kernel_with_clock_ms": 49.167984,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 18
+        },
+        {
+          "scene": 7,
+          "pose": 1,
+          "pitch_degrees": 14.00208,
+          "reference_prepare_rows_hash_ms": 0.428423,
+          "direct_ray_kernel_with_clock_ms": 61.489607,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 0
+        },
+        {
+          "scene": 7,
+          "pose": 2,
+          "pitch_degrees": -14.00208,
+          "reference_prepare_rows_hash_ms": 0.500686,
+          "direct_ray_kernel_with_clock_ms": 46.840301,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 0
+        },
+        {
+          "scene": 7,
+          "pose": 3,
+          "pitch_degrees": 0,
+          "reference_prepare_rows_hash_ms": 0.487338,
+          "direct_ray_kernel_with_clock_ms": 52.695847,
+          "terrain_without_ray_hit": 0,
+          "sky_with_eroded_ray_hit": 0
+        }
+      ],
+      "scope": "ordinary hover/climb/descent poses; independent dense pinhole rays against actual heightfield; classification margin 1.5 units and 2px silhouette exclusion",
+      "comparison_is_not_like_for_like_speedup": true
+    },
+    "phases": {
+      "raw_records": 3456,
+      "exact_frames": 1216,
+      "fast_changed_frames": 1197,
+      "scenes": [
+        {
+          "scene": 0,
+          "name": "AMBER RIFT AIRWAYS",
+          "qualities": [
+            {
+              "quality": 0,
+              "prepare_us_p50": 191.697,
+              "rows_us_p50": 113.971,
+              "total_us_p50": 305.265,
+              "total_us_p95": 411.219,
+              "total_us_p99": 468.45
+            },
+            {
+              "quality": 1,
+              "prepare_us_p50": 188.684,
+              "rows_us_p50": 113.95,
+              "total_us_p50": 302.571,
+              "total_us_p95": 422.285,
+              "total_us_p99": 480.597
+            },
+            {
+              "quality": 2,
+              "prepare_us_p50": 145.568,
+              "rows_us_p50": 113.961,
+              "total_us_p50": 260.959,
+              "total_us_p95": 333.527,
+              "total_us_p99": 384.809
+            }
+          ]
+        },
+        {
+          "scene": 1,
+          "name": "CRYSTAL TIDELANDS",
+          "qualities": [
+            {
+              "quality": 0,
+              "prepare_us_p50": 146.465,
+              "rows_us_p50": 113.959,
+              "total_us_p50": 262.668,
+              "total_us_p95": 345.476,
+              "total_us_p99": 391.667
+            },
+            {
+              "quality": 1,
+              "prepare_us_p50": 148.114,
+              "rows_us_p50": 113.923,
+              "total_us_p50": 261.764,
+              "total_us_p95": 350.663,
+              "total_us_p99": 386.152
+            },
+            {
+              "quality": 2,
+              "prepare_us_p50": 99.513,
+              "rows_us_p50": 113.941,
+              "total_us_p50": 214.113,
+              "total_us_p95": 289.125,
+              "total_us_p99": 323.464
+            }
+          ]
+        },
+        {
+          "scene": 2,
+          "name": "FOUNDRY SKYLINE",
+          "qualities": [
+            {
+              "quality": 0,
+              "prepare_us_p50": 168.316,
+              "rows_us_p50": 113.986,
+              "total_us_p50": 281.871,
+              "total_us_p95": 367.694,
+              "total_us_p99": 387.099
+            },
+            {
+              "quality": 1,
+              "prepare_us_p50": 167.768,
+              "rows_us_p50": 113.917,
+              "total_us_p50": 282.351,
+              "total_us_p95": 361.04,
+              "total_us_p99": 387.941
+            },
+            {
+              "quality": 2,
+              "prepare_us_p50": 125.74,
+              "rows_us_p50": 113.953,
+              "total_us_p50": 240.944,
+              "total_us_p95": 293.069,
+              "total_us_p99": 334.697
+            }
+          ]
+        },
+        {
+          "scene": 3,
+          "name": "BASALT CROWN",
+          "qualities": [
+            {
+              "quality": 0,
+              "prepare_us_p50": 183.52,
+              "rows_us_p50": 113.93,
+              "total_us_p50": 299.562,
+              "total_us_p95": 349.156,
+              "total_us_p99": 361.762
+            },
+            {
+              "quality": 1,
+              "prepare_us_p50": 180.799,
+              "rows_us_p50": 113.952,
+              "total_us_p50": 293.887,
+              "total_us_p95": 349.248,
+              "total_us_p99": 359.919
+            },
+            {
+              "quality": 2,
+              "prepare_us_p50": 123.277,
+              "rows_us_p50": 113.953,
+              "total_us_p50": 238.8,
+              "total_us_p95": 281.181,
+              "total_us_p99": 288.795
+            }
+          ]
+        },
+        {
+          "scene": 4,
+          "name": "LANTERN ARCHIPELAGO",
+          "qualities": [
+            {
+              "quality": 0,
+              "prepare_us_p50": 195.773,
+              "rows_us_p50": 113.894,
+              "total_us_p50": 311.829,
+              "total_us_p95": 371.776,
+              "total_us_p99": 406.881
+            },
+            {
+              "quality": 1,
+              "prepare_us_p50": 195.659,
+              "rows_us_p50": 113.954,
+              "total_us_p50": 310.452,
+              "total_us_p95": 377.202,
+              "total_us_p99": 392.816
+            },
+            {
+              "quality": 2,
+              "prepare_us_p50": 124.733,
+              "rows_us_p50": 113.961,
+              "total_us_p50": 241.483,
+              "total_us_p95": 274.249,
+              "total_us_p99": 291.241
+            }
+          ]
+        },
+        {
+          "scene": 5,
+          "name": "AURORA ESCARPMENT",
+          "qualities": [
+            {
+              "quality": 0,
+              "prepare_us_p50": 171.085,
+              "rows_us_p50": 113.976,
+              "total_us_p50": 286.581,
+              "total_us_p95": 370.699,
+              "total_us_p99": 390.795
+            },
+            {
+              "quality": 1,
+              "prepare_us_p50": 167.965,
+              "rows_us_p50": 114.003,
+              "total_us_p50": 283.839,
+              "total_us_p95": 371.238,
+              "total_us_p99": 381.451
+            },
+            {
+              "quality": 2,
+              "prepare_us_p50": 124.793,
+              "rows_us_p50": 114.003,
+              "total_us_p50": 241.431,
+              "total_us_p95": 289.888,
+              "total_us_p99": 297.643
+            }
+          ]
+        },
+        {
+          "scene": 6,
+          "name": "CINDER TRANSIT WORKS",
+          "qualities": [
+            {
+              "quality": 0,
+              "prepare_us_p50": 172.298,
+              "rows_us_p50": 113.986,
+              "total_us_p50": 288.585,
+              "total_us_p95": 312.797,
+              "total_us_p99": 335.582
+            },
+            {
+              "quality": 1,
+              "prepare_us_p50": 171.745,
+              "rows_us_p50": 113.924,
+              "total_us_p50": 286.557,
+              "total_us_p95": 315.731,
+              "total_us_p99": 328.425
+            },
+            {
+              "quality": 2,
+              "prepare_us_p50": 116.129,
+              "rows_us_p50": 113.917,
+              "total_us_p50": 231.121,
+              "total_us_p95": 248.19,
+              "total_us_p99": 265.344
+            }
+          ]
+        },
+        {
+          "scene": 7,
+          "name": "SUMMIT OF QUIET",
+          "qualities": [
+            {
+              "quality": 0,
+              "prepare_us_p50": 142.118,
+              "rows_us_p50": 113.92,
+              "total_us_p50": 256.375,
+              "total_us_p95": 347.084,
+              "total_us_p99": 366.984
+            },
+            {
+              "quality": 1,
+              "prepare_us_p50": 141.971,
+              "rows_us_p50": 113.899,
+              "total_us_p50": 256.482,
+              "total_us_p95": 348.555,
+              "total_us_p99": 358.505
+            },
+            {
+              "quality": 2,
+              "prepare_us_p50": 87.302,
+              "rows_us_p50": 113.885,
+              "total_us_p50": 204.616,
+              "total_us_p95": 261.6,
+              "total_us_p99": 263.795
+            }
+          ]
+        }
+      ]
+    },
+    "optional_routes": {
+      "scope": "ordinary Engine.key campaign followed by physical optional survey spires",
+      "routes": [
+        {
+          "scene": 3,
+          "primary_ticks": 2583,
+          "optional_ticks": 937,
+          "discovery_mask": 3,
+          "contacts": 0,
+          "controller": "Engine.key",
+          "trace": "sector-3-optional-keys.csv"
+        },
+        {
+          "scene": 4,
+          "primary_ticks": 3819,
+          "optional_ticks": 1015,
+          "discovery_mask": 3,
+          "contacts": 0,
+          "controller": "Engine.key",
+          "trace": "sector-4-optional-keys.csv"
+        },
+        {
+          "scene": 5,
+          "primary_ticks": 3903,
+          "optional_ticks": 1679,
+          "discovery_mask": 3,
+          "contacts": 0,
+          "controller": "Engine.key",
+          "trace": "sector-5-optional-keys.csv"
+        },
+        {
+          "scene": 6,
+          "primary_ticks": 3844,
+          "optional_ticks": 1064,
+          "discovery_mask": 3,
+          "contacts": 0,
+          "controller": "Engine.key",
+          "trace": "sector-6-optional-keys.csv"
+        },
+        {
+          "scene": 7,
+          "primary_ticks": 3469,
+          "optional_ticks": 1676,
+          "discovery_mask": 3,
+          "contacts": 0,
+          "controller": "Engine.key",
+          "trace": "sector-7-optional-keys.csv"
+        }
+      ],
+      "assertions": 24004,
+      "physical_timing": false,
+      "result": "PASS"
+    },
+    "prolonged_contour": {
+      "scope": "ordinary Engine.key entry, hover throttle reduction, 70000 ticks of real one-cell/s circling, then full campaign completion",
+      "arrival_ticks": 96,
+      "circling_ticks": 70000,
+      "assertions": 70000,
+      "distance_cap_q16": 1528320,
+      "hold_timer_saturated_at": 65535,
+      "maximum_excursion": 1.526438,
+      "remaining_campaign_ticks": 12278,
+      "complete": true,
+      "landed": true,
+      "contacts": 0,
+      "physical_timing": false,
+      "result": "PASS"
+    },
+    "videos": [
+      {
+        "path": "aviator-3-keys.mp4",
+        "bytes": 1597045,
+        "sha256": "c70b17ec7d86c955eac226d8c222279bf0629b8e33c11a721d76ed0e5c15acee",
+        "scene": 3,
+        "seed": 305419896,
+        "mode": "keys",
+        "frames": 1352,
+        "ticks": 2703,
+        "simulation_hz": 60,
+        "recording_fps": 30,
+        "source": "Engine.renderRow RGB565 via ordinary controller events",
+        "sequence_hash": "b37aa1294f02bfa7",
+        "changed_frames_vs_first": 1351,
+        "changed_frames_vs_previous": 1276,
+        "maximum_unchanged_frame_run": 60,
+        "changed_pixel_sum": 9325115,
+        "zero_yaw_steps": 1051,
+        "minimum_abs_yaw_step_radians": 0,
+        "maximum_abs_yaw_step_radians": 0.0437185764,
+        "frame_trace_written": true,
+        "host_previous_frame_bytes": 153600,
+        "complete": true,
+        "collisions": 0,
+        "physical_timing": false,
+        "control_trace": "traces/aviator-3-keys-controls.csv",
+        "frame_trace": "traces/aviator-3-keys-controls.csv.frames.csv",
+        "control_trace_scope": "actual keyboard vectors after known-released scene initialization"
+      },
+      {
+        "path": "aviator-4-keys.mp4",
+        "bytes": 2399124,
+        "sha256": "af30f15dbdb33b957678db76398b7f33ffcb63be0473055292e8b7c4319b1922",
+        "scene": 4,
+        "seed": 305419896,
+        "mode": "keys",
+        "frames": 1970,
+        "ticks": 3939,
+        "simulation_hz": 60,
+        "recording_fps": 30,
+        "source": "Engine.renderRow RGB565 via ordinary controller events",
+        "sequence_hash": "0d53e9b7f262fb8b",
+        "changed_frames_vs_first": 1969,
+        "changed_frames_vs_previous": 1909,
+        "maximum_unchanged_frame_run": 60,
+        "changed_pixel_sum": 10159777,
+        "zero_yaw_steps": 1653,
+        "minimum_abs_yaw_step_radians": 0,
+        "maximum_abs_yaw_step_radians": 0.0437188148,
+        "frame_trace_written": true,
+        "host_previous_frame_bytes": 153600,
+        "complete": true,
+        "collisions": 0,
+        "physical_timing": false,
+        "control_trace": "traces/aviator-4-keys-controls.csv",
+        "frame_trace": "traces/aviator-4-keys-controls.csv.frames.csv",
+        "control_trace_scope": "actual keyboard vectors after known-released scene initialization"
+      },
+      {
+        "path": "aviator-5-keys.mp4",
+        "bytes": 2464466,
+        "sha256": "dc0d186223719fffa90ea44fc9e80fdb3311c3e8606a55ef46dc7cd4cc17f2ef",
+        "scene": 5,
+        "seed": 305419896,
+        "mode": "keys",
+        "frames": 2012,
+        "ticks": 4023,
+        "simulation_hz": 60,
+        "recording_fps": 30,
+        "source": "Engine.renderRow RGB565 via ordinary controller events",
+        "sequence_hash": "1cd0443f1194d5fd",
+        "changed_frames_vs_first": 2011,
+        "changed_frames_vs_previous": 1951,
+        "maximum_unchanged_frame_run": 60,
+        "changed_pixel_sum": 10548078,
+        "zero_yaw_steps": 1612,
+        "minimum_abs_yaw_step_radians": 0,
+        "maximum_abs_yaw_step_radians": 0.0437185764,
+        "frame_trace_written": true,
+        "host_previous_frame_bytes": 153600,
+        "complete": true,
+        "collisions": 0,
+        "physical_timing": false,
+        "control_trace": "traces/aviator-5-keys-controls.csv",
+        "frame_trace": "traces/aviator-5-keys-controls.csv.frames.csv",
+        "control_trace_scope": "actual keyboard vectors after known-released scene initialization"
+      },
+      {
+        "path": "aviator-6-keys.mp4",
+        "bytes": 1969046,
+        "sha256": "6898ff4d64c59f73c4c6de82ebadc466843dfdb4a08c0a1cf2113edb88c21768",
+        "scene": 6,
+        "seed": 305419896,
+        "mode": "keys",
+        "frames": 1982,
+        "ticks": 3964,
+        "simulation_hz": 60,
+        "recording_fps": 30,
+        "source": "Engine.renderRow RGB565 via ordinary controller events",
+        "sequence_hash": "6b087747774a65f0",
+        "changed_frames_vs_first": 1981,
+        "changed_frames_vs_previous": 1827,
+        "maximum_unchanged_frame_run": 59,
+        "changed_pixel_sum": 9454564,
+        "zero_yaw_steps": 1644,
+        "minimum_abs_yaw_step_radians": 0,
+        "maximum_abs_yaw_step_radians": 0.0437188148,
+        "frame_trace_written": true,
+        "host_previous_frame_bytes": 153600,
+        "complete": true,
+        "collisions": 0,
+        "physical_timing": false,
+        "control_trace": "traces/aviator-6-keys-controls.csv",
+        "frame_trace": "traces/aviator-6-keys-controls.csv.frames.csv",
+        "control_trace_scope": "actual keyboard vectors after known-released scene initialization"
+      },
+      {
+        "path": "aviator-7-keys.mp4",
+        "bytes": 1361783,
+        "sha256": "d23160fe4a720c1b8d6c57791c25aa6e6c3e092f8e5f83a8e9f1da7b8118a859",
+        "scene": 7,
+        "seed": 305419896,
+        "mode": "keys",
+        "frames": 1795,
+        "ticks": 3589,
+        "simulation_hz": 60,
+        "recording_fps": 30,
+        "source": "Engine.renderRow RGB565 via ordinary controller events",
+        "sequence_hash": "fa44eb0ee270dc47",
+        "changed_frames_vs_first": 1794,
+        "changed_frames_vs_previous": 1734,
+        "maximum_unchanged_frame_run": 60,
+        "changed_pixel_sum": 7387034,
+        "zero_yaw_steps": 1449,
+        "minimum_abs_yaw_step_radians": 0,
+        "maximum_abs_yaw_step_radians": 0.0437188148,
+        "frame_trace_written": true,
+        "host_previous_frame_bytes": 153600,
+        "complete": true,
+        "collisions": 0,
+        "physical_timing": false,
+        "control_trace": "traces/aviator-7-keys-controls.csv",
+        "frame_trace": "traces/aviator-7-keys-controls.csv.frames.csv",
+        "control_trace_scope": "actual keyboard vectors after known-released scene initialization"
+      },
+      {
+        "path": "aviator-3-pointer.mp4",
+        "bytes": 1659550,
+        "sha256": "62b1b29aaf882819142efb62dc34d2e9249bbbc231638f8ab9e8a6698113a20b",
+        "scene": 3,
+        "seed": 305419896,
+        "mode": "pointer",
+        "frames": 1371,
+        "ticks": 2741,
+        "simulation_hz": 60,
+        "recording_fps": 30,
+        "source": "Engine.renderRow RGB565 via ordinary controller events",
+        "sequence_hash": "f0e75272fc86683f",
+        "changed_frames_vs_first": 1370,
+        "changed_frames_vs_previous": 1309,
+        "maximum_unchanged_frame_run": 60,
+        "changed_pixel_sum": 8708009,
+        "zero_yaw_steps": 752,
+        "minimum_abs_yaw_step_radians": 0,
+        "maximum_abs_yaw_step_radians": 0.0437188148,
+        "frame_trace_written": true,
+        "host_previous_frame_bytes": 153600,
+        "complete": true,
+        "collisions": 0,
+        "physical_timing": false,
+        "control_trace": "traces/aviator-3-pointer-controls.csv",
+        "frame_trace": "traces/aviator-3-pointer-controls.csv.frames.csv",
+        "control_trace_scope": "actual pointer events after known-released scene initialization"
+      },
+      {
+        "path": "aviator-5-slow.mp4",
+        "bytes": 284370,
+        "sha256": "e77712510d69f7e96608a8010b17136d5fcff3501ca626dd4028d92b2c8c6c47",
+        "scene": 5,
+        "seed": 305419896,
+        "mode": "slow",
+        "frames": 720,
+        "ticks": 720,
+        "simulation_hz": 60,
+        "recording_fps": 60,
+        "source": "Engine.renderRow RGB565 via ordinary controller events",
+        "sequence_hash": "050ed29c07a31ae2",
+        "changed_frames_vs_first": 719,
+        "changed_frames_vs_previous": 719,
+        "maximum_unchanged_frame_run": 0,
+        "changed_pixel_sum": 205629,
+        "zero_yaw_steps": 0,
+        "minimum_abs_yaw_step_radians": 0.0002875328,
+        "maximum_abs_yaw_step_radians": 0.0003834963,
+        "frame_trace_written": true,
+        "host_previous_frame_bytes": 153600,
+        "complete": false,
+        "collisions": 0,
+        "physical_timing": false,
+        "control_trace": "traces/aviator-5-slow-controls.csv",
+        "frame_trace": "traces/aviator-5-slow-controls.csv.frames.csv",
+        "control_trace_scope": "decoded ordinary pointer vectors after one cruise-stop key edge and anchor contact"
+      },
+      {
+        "path": "aviator-7-pitch.mp4",
+        "bytes": 603566,
+        "sha256": "b2045dd252885dcc3840cdcffb210c4db1f47c826e9b534334ebee1c878ba256",
+        "scene": 7,
+        "seed": 305419896,
+        "mode": "pitch",
+        "frames": 600,
+        "ticks": 600,
+        "simulation_hz": 60,
+        "recording_fps": 60,
+        "source": "Engine.renderRow RGB565 via ordinary controller events",
+        "sequence_hash": "d7052611ce78fd71",
+        "changed_frames_vs_first": 599,
+        "changed_frames_vs_previous": 507,
+        "maximum_unchanged_frame_run": 91,
+        "changed_pixel_sum": 1706223,
+        "zero_yaw_steps": 599,
+        "minimum_abs_yaw_step_radians": 0,
+        "maximum_abs_yaw_step_radians": 0,
+        "frame_trace_written": true,
+        "host_previous_frame_bytes": 153600,
+        "complete": false,
+        "collisions": 0,
+        "physical_timing": false,
+        "control_trace": "traces/aviator-7-pitch-controls.csv",
+        "frame_trace": "traces/aviator-7-pitch-controls.csv.frames.csv",
+        "control_trace_scope": "decoded ordinary pointer vectors after one cruise-stop key edge and anchor contact"
+      },
+      {
+        "path": "aviator-3-idle.mp4",
+        "bytes": 55916,
+        "sha256": "422b2b01fb115cdbec860623f7dfb1c881556c199f0c20bc89cdbd0774aaced7",
+        "scene": 3,
+        "seed": 305419896,
+        "mode": "idle",
+        "frames": 720,
+        "ticks": 720,
+        "simulation_hz": 60,
+        "recording_fps": 60,
+        "source": "Engine.renderRow RGB565 via ordinary controller events",
+        "sequence_hash": "eb474848da207373",
+        "changed_frames_vs_first": 0,
+        "changed_frames_vs_previous": 0,
+        "maximum_unchanged_frame_run": 719,
+        "changed_pixel_sum": 0,
+        "zero_yaw_steps": 719,
+        "minimum_abs_yaw_step_radians": 0,
+        "maximum_abs_yaw_step_radians": 0,
+        "frame_trace_written": true,
+        "host_previous_frame_bytes": 153600,
+        "complete": false,
+        "collisions": 0,
+        "physical_timing": false,
+        "control_trace": "traces/aviator-3-idle-controls.csv",
+        "frame_trace": "traces/aviator-3-idle-controls.csv.frames.csv",
+        "control_trace_scope": "decoded ordinary pointer vectors after one cruise-stop key edge and anchor contact"
+      }
+    ],
+    "error": null,
+    "physical_acceptance": "NOT RUN"
+  },
+  "selected_native_images": {
+    "before": {
+      "source": "8aa1e16ad5b86ed4f3f6ab8eedfe1a8a188a7eb2",
+      "path": "8aa1e16-basalt-survey-before.png",
+      "git_blob": "6bfd41573d16372ff1c43069aed5bad16908ca69",
+      "bytes": 2219,
+      "sha256": "2462b417016d3a43fca912679e2e852629d42cb9a42bfb014e6ba18d0532c7e0"
+    },
+    "after_survey": {
+      "path": "114f3f3-basalt-survey-after.png",
+      "git_blob": "5a711c2e940ce67c960e0a85ae5a05ca676874f1",
+      "bytes": 2605,
+      "sha256": "4a8ad2938caedf463febbc9fd72e7a7ef83aa11c4950a3be59dfda1f5a4245ff"
+    },
+    "after_contour": {
+      "path": "114f3f3-basalt-contour-exit-after.png",
+      "git_blob": "c3e7e41948ed5abfac7e76bef91deaf0fc6ce817",
+      "bytes": 3553,
+      "sha256": "8619115b74d5eb14c6bed9a12eb8f07c6ce35e19df6c5e5f300f4378a8756d41"
+    }
+  },
+  "limitations": [
+    "Hosted timings do not establish device displayed FPS or input latency.",
+    "Dense-camera classification has retained disagreements and different sampling work.",
+    "The compact-column candidate refuses some actual frames and remains rejected.",
+    "A few close terrain views intentionally fill the screen; heightfield geometry does not provide caves or hollow roofs.",
+    "No physical board, serial, reset or flash operation was performed."
+  ]
+}

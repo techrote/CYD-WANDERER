@@ -1,0 +1,56 @@
+{
+  "browser": {
+    "ci_archive_sha256": "a47d18f068ea409272cc2f93e3df74722985981c67628d4af3d940038dd47004",
+    "ci_archive_bytes": 5987531,
+    "local_archive_sha256": "49179b93cc8e3bd75b13abf9fd74bd885140dd76bbf4efea1c46e425073bca7f",
+    "local_archive_bytes": 5987582,
+    "files_only_in_ci": [],
+    "files_only_in_local": [],
+    "different_files": [
+      "SHA256SUMS.txt",
+      "SOURCE.json",
+      "build-receipt.json",
+      "package-manifest.json"
+    ],
+    "all_seven_runtime_outputs_identical": true
+  },
+  "firmware": {
+    "ci_archive_sha256": "32c8c213c59e1cbb2f74350e14b79981f8214c3e530812d4d88d80fa5a7a8f0c",
+    "ci_archive_bytes": 16180575,
+    "local_archive_sha256": "b4344007f3deb95ac25e27d9696daa9658a65ac509710695b81a9f87d2beecdf",
+    "local_archive_bytes": 16208063,
+    "files_only_in_ci": [],
+    "files_only_in_local": [],
+    "different_files": [
+      "SHA256SUMS.txt",
+      "SOURCE.json",
+      "modes/aviator/build-receipt.json",
+      "modes/aviator/firmware.bin",
+      "modes/aviator/firmware.elf",
+      "modes/aviator/firmware.map",
+      "modes/aviator/resources.json",
+      "modes/isometric/build-receipt.json",
+      "modes/isometric/firmware.bin",
+      "modes/isometric/firmware.elf",
+      "modes/isometric/firmware.map",
+      "modes/isometric/resources.json",
+      "modes/sideworld/build-receipt.json",
+      "modes/sideworld/firmware.bin",
+      "modes/sideworld/firmware.elf",
+      "modes/sideworld/firmware.map",
+      "modes/sideworld/resources.json",
+      "package-manifest.json"
+    ],
+    "firmware_binary_differences": [
+      "modes/aviator/firmware.bin",
+      "modes/aviator/firmware.elf",
+      "modes/aviator/firmware.map",
+      "modes/isometric/firmware.bin",
+      "modes/isometric/firmware.elf",
+      "modes/isometric/firmware.map",
+      "modes/sideworld/firmware.bin",
+      "modes/sideworld/firmware.elf",
+      "modes/sideworld/firmware.map"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "base": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+  "base_tree": "cfc56b7b7d3bf795530629806908d99768811f01",
+  "protected_files": {
+    ".gitignore": "4b8795b1491ba0ed89ab00d643cc2045050c126fb980ea8268a8e295686eeeee",
+    "README.md": "939c178660275655e4e392c67dccf0ea387494740f01d72ebb63288cd7287425",
+    "direct-visions/README.md": "a82ab2aa040b879a603dc9d8a80d948cea3519a6923c2b43c4d2ca92590be6dd",
+    "direct-visions/crystal-direct.patch": "9549ce65baad09698101a8ce16967d113ba9f1cae36b5014eee627185674fdc1",
+    "docs/commission-crystal-001.md": "f7631b16aa5600cf4bf0e8c6ca2b8d381be36b29166574214cf2fa29eb2d329a",
+    "docs/stock-baseline-com14.md": "542c0ec7db38acfd27131dd3a80841ea5fcb91e2722bc7e54b5b0c9f11ab11fc",
+    "platformio.ini": "75684df1dd01d73d969c79f8267e7b9d4fdba37649143779bf124318c7f03246",
+    "src/board.h": "ec16bad5bc7a3296de23233a2fddf071524b6eba6d0d8459352e2d0b4ace55b5",
+    "src/main.cpp": "44045b8fe12b0bbc393b183e4110751c90d05b3231a49815fdedc6f45c53f14a",
+    "src/walk.hpp": "9fbf03c74d595c97e0ed24809b814e7f4a74ccabd29ee42a0a83866638b55b62",
+    "tests/commission.ps1": "c5b9480694e4d8812cfc83f99b05767306cd209e808c7c62e9de5a1588bd4106",
+    "tests/contactsheet.py": "9361ea27e6bc77aa008c56e2e8499cb46365c780de82d4061c49b05a0b15b972",
+    "tests/preview.cpp": "277d0299286f9697e7b109277d76cb4810b77d11ecdc33299c45b4bc6d998edc",
+    "wanderer-003/README.md": "ad6aad4d9a67598164e11772509743ae36c3a155506f7f3d403adc693cd19117",
+    "wanderer-003/host-witness.cpp": "c21bbaa5adcbc555d2c3262bcf673ca703aa5035f648142a775fda46d03a10dc",
+    "wanderer-003/stock-controls-and-transfer.patch": "f33cc342bb2f583293670c7d27437df713caa8101fa22df43d527b10b78d45e6",
+    "wanderer-004/README.md": "98cfb87169273ab6fa8e08ed2404b0eea4a6df3a2b81757b49884f96d2f8594b",
+    "wanderer-004/host-witness.cpp": "eb1d35ab51b641b4f8d0a89a388591cfce35b2f1490986511c749bd15f718c17",
+    "wanderer-004/stock-controls-menu-and-transfer.patch": "1cfcc3a13087d68d8f67fa7006c13c819d97c5a1b18d2b74f767ad8e192d7d03"
+  },
+  "all_original_tracked_files_unchanged": true,
+  "vendor_files_verified": 9,
+  "physical_operations": []
+}

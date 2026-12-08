@@ -1,0 +1,221 @@
+{
+  "scope": "Byte-for-byte evidence copies; original receipts are unmodified; executable binaries and large captures intentionally omitted",
+  "files": [
+    {
+      "source": "build/native/build-receipt.json",
+      "copy": "evidence/native/native/build-receipt.json",
+      "sha256": "716b3bbc8374c1b74d6c6468ba3af976fd2c9dc057b9e4182105b9c3d58f6a9c",
+      "bytes": 14440
+    },
+    {
+      "source": "build/native/aviator-test_aviator.log",
+      "copy": "evidence/native/native/aviator-test_aviator.log",
+      "sha256": "041fa29b9bd0efbc5f0104cdf559abd2cfcb63f878f8e8066164915516c9bbc5",
+      "bytes": 997
+    },
+    {
+      "source": "build/native/aviator-test_parallel.log",
+      "copy": "evidence/native/native/aviator-test_parallel.log",
+      "sha256": "bc576ea4c045832c0329f35b9af0f2fc8c59066b755da5b346597bdaee5d4912",
+      "bytes": 5614
+    },
+    {
+      "source": "build/native/aviator-inspect_aviator.log",
+      "copy": "evidence/native/native/aviator-inspect_aviator.log",
+      "sha256": "e347ce6061d5da5533342c28530d3533c2a22cfdc7682cddd9076412e4f892c4",
+      "bytes": 618
+    },
+    {
+      "source": "build/native/sideworld-qualify.log",
+      "copy": "evidence/native/native/sideworld-qualify.log",
+      "sha256": "4f608d1e9c625eca8c546ff3f996c4a26c9e444f55117bf64a6c58502bafedbd",
+      "bytes": 221
+    },
+    {
+      "source": "build/native/isometric-test_isometric.log",
+      "copy": "evidence/native/native/isometric-test_isometric.log",
+      "sha256": "d67b7240634af1d69bd2d34ee4defde65e8ab2b235e46ecbc193e2748e14bec0",
+      "bytes": 1604
+    },
+    {
+      "source": "build/native/tests-test_engine.log",
+      "copy": "evidence/native/native/tests-test_engine.log",
+      "sha256": "d7914e34e498c0a7cec127bff862199c1c5c833a4a6ad614d33006cb5bd5525b",
+      "bytes": 540
+    },
+    {
+      "source": "build/native/tests-input_review_test.log",
+      "copy": "evidence/native/native/tests-input_review_test.log",
+      "sha256": "c998de380cb8c12c0c7b395ee967a577352f7b884dc06ea97ba63a04f41b45af",
+      "bytes": 30
+    },
+    {
+      "source": "build/native/tests-esp32_review_test.log",
+      "copy": "evidence/native/native/tests-esp32_review_test.log",
+      "sha256": "0ca27ea39c978275c84e7ffdf6521418504dec755078f07c978653644afbcdc1",
+      "bytes": 123
+    },
+    {
+      "source": "build/native/tests-sideworld_touch_test.log",
+      "copy": "evidence/native/native/tests-sideworld_touch_test.log",
+      "sha256": "4350049a2bef4fa8ebd57b6aeb05247698b07e06d6bca98e97e4357a58d34c01",
+      "bytes": 582
+    },
+    {
+      "source": "build/native/lab/benchmark.json",
+      "copy": "evidence/native/native/lab/benchmark.json",
+      "sha256": "f8eefb16df8b6f50ddf4414c5ff337cbc50750e147572f8bc44f97711330e8e9",
+      "bytes": 4952
+    },
+    {
+      "source": "build/sanitize/build-receipt.json",
+      "copy": "evidence/native/sanitize/build-receipt.json",
+      "sha256": "33f259f5652e080119096803d8c23cc11256205ded265249218cbc8e373283b4",
+      "bytes": 14575
+    },
+    {
+      "source": "build/sanitize/aviator-test_aviator.log",
+      "copy": "evidence/native/sanitize/aviator-test_aviator.log",
+      "sha256": "02e23a8fab674fff9e78f66e4602ebc0079cc9dd7956a46fcbcc969ae3a203a0",
+      "bytes": 1002
+    },
+    {
+      "source": "build/sanitize/aviator-test_parallel.log",
+      "copy": "evidence/native/sanitize/aviator-test_parallel.log",
+      "sha256": "0f34e10abd2f633914d72c0dc11cdad31c6a5fd71b6da19e827315f8afe65a2b",
+      "bytes": 5644
+    },
+    {
+      "source": "build/sanitize/aviator-inspect_aviator.log",
+      "copy": "evidence/native/sanitize/aviator-inspect_aviator.log",
+      "sha256": "e347ce6061d5da5533342c28530d3533c2a22cfdc7682cddd9076412e4f892c4",
+      "bytes": 618
+    },
+    {
+      "source": "build/sanitize/sideworld-qualify.log",
+      "copy": "evidence/native/sanitize/sideworld-qualify.log",
+      "sha256": "22aa8c1adea22bc976a445deace55955336585bd886c1a7b747c26648abda95e",
+      "bytes": 223
+    },
+    {
+      "source": "build/sanitize/isometric-test_isometric.log",
+      "copy": "evidence/native/sanitize/isometric-test_isometric.log",
+      "sha256": "f03d4eb3bad95582543106baafaeac844376b3cd463152e22d86c63165e3e95c",
+      "bytes": 1608
+    },
+    {
+      "source": "build/sanitize/tests-test_engine.log",
+      "copy": "evidence/native/sanitize/tests-test_engine.log",
+      "sha256": "d7914e34e498c0a7cec127bff862199c1c5c833a4a6ad614d33006cb5bd5525b",
+      "bytes": 540
+    },
+    {
+      "source": "build/sanitize/tests-input_review_test.log",
+      "copy": "evidence/native/sanitize/tests-input_review_test.log",
+      "sha256": "c998de380cb8c12c0c7b395ee967a577352f7b884dc06ea97ba63a04f41b45af",
+      "bytes": 30
+    },
+    {
+      "source": "build/sanitize/tests-esp32_review_test.log",
+      "copy": "evidence/native/sanitize/tests-esp32_review_test.log",
+      "sha256": "0ca27ea39c978275c84e7ffdf6521418504dec755078f07c978653644afbcdc1",
+      "bytes": 123
+    },
+    {
+      "source": "build/sanitize/tests-sideworld_touch_test.log",
+      "copy": "evidence/native/sanitize/tests-sideworld_touch_test.log",
+      "sha256": "4350049a2bef4fa8ebd57b6aeb05247698b07e06d6bca98e97e4357a58d34c01",
+      "bytes": 582
+    },
+    {
+      "source": "build/esp32-review/native.json",
+      "copy": "evidence/native/esp32-review/native.json",
+      "sha256": "0ca27ea39c978275c84e7ffdf6521418504dec755078f07c978653644afbcdc1",
+      "bytes": 123
+    },
+    {
+      "source": "build/esp32-review/native.stderr",
+      "copy": "evidence/native/esp32-review/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "build/esp32-review/native-receipt.json",
+      "copy": "evidence/native/esp32-review/native-receipt.json",
+      "sha256": "617d021e511be27d165204ee32cbcd47abfe5b719679dc2faa34a13eadcab5d7",
+      "bytes": 7570
+    },
+    {
+      "source": "build/esp32-review/asan.json",
+      "copy": "evidence/native/esp32-review/asan.json",
+      "sha256": "0ca27ea39c978275c84e7ffdf6521418504dec755078f07c978653644afbcdc1",
+      "bytes": 123
+    },
+    {
+      "source": "build/esp32-review/asan.stderr",
+      "copy": "evidence/native/esp32-review/asan.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "build/esp32-review/asan-receipt.json",
+      "copy": "evidence/native/esp32-review/asan-receipt.json",
+      "sha256": "db5de05373a75bd14f3fe14eb4249e728006d35c478a9ab667089209745bc593",
+      "bytes": 4418
+    },
+    {
+      "source": "build/esp32-review/stack/isometric.su",
+      "copy": "evidence/native/esp32-review/stack/isometric.su",
+      "sha256": "775ef1df27fa0f19700871642d4dd1e47692b13054ccf14304745851dbfde744",
+      "bytes": 2798
+    },
+    {
+      "source": "build/esp32-review/stack/sideworld.su",
+      "copy": "evidence/native/esp32-review/stack/sideworld.su",
+      "sha256": "4b62e86e213eadb20d169ce333e4845dd1d8d88fef9b37994a28f409ed479cf3",
+      "bytes": 3035
+    },
+    {
+      "source": "build/esp32-review/stack/aviator.su",
+      "copy": "evidence/native/esp32-review/stack/aviator.su",
+      "sha256": "f58dd663bea32e7b70c373665987ef82634fe2e474ec4955ae8a296daec89f5c",
+      "bytes": 2957
+    },
+    {
+      "source": "build/esp32-review/stack/engine-aviator.su",
+      "copy": "evidence/native/esp32-review/stack/engine-aviator.su",
+      "sha256": "f2252747e9ac453499914e378f3b9c03a22fc3e61e451498fbd848357b4a9975",
+      "bytes": 2109
+    },
+    {
+      "source": "build/esp32-review/stack/engine-sideworld.su",
+      "copy": "evidence/native/esp32-review/stack/engine-sideworld.su",
+      "sha256": "51fba93829845fcfc53fde1c0b4e25558dbc6d5ac6091a464b8eb0a09161dc9f",
+      "bytes": 2109
+    },
+    {
+      "source": "build/esp32-review/stack/engine-isometric.su",
+      "copy": "evidence/native/esp32-review/stack/engine-isometric.su",
+      "sha256": "7cdee886eb412e007a55dd1e8528a2d8d18d28e440e797cb717aff6860e0c2cd",
+      "bytes": 2109
+    },
+    {
+      "source": "build/aviator/parallel-tsan.json",
+      "copy": "evidence/native/aviator-thread-sanitizer/parallel-tsan.json",
+      "sha256": "42b8b0292f201f74a24a99437ced54ca35451e8ef5e52ae1f426050cf576715d",
+      "bytes": 5633
+    },
+    {
+      "source": "build/aviator/parallel-tsan.stderr",
+      "copy": "evidence/native/aviator-thread-sanitizer/parallel-tsan.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "derived_files": {
+    "README.md": {
+      "sha256": "ac2c7908e4ad01c200114f9a4997fa0fe0cf8642e8b31fbb2c36e7c0efabdbfb",
+      "bytes": 3643
+    }
+  }
+}

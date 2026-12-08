@@ -1,0 +1,841 @@
+{
+  "format": 1,
+  "kind": "independent-specialist-platform-acceptance",
+  "evidence_only": true,
+  "reviewed_utc": "2026-12-08 23:46:40 UTC",
+  "status": "SOFTWARE AND PACKAGE GATES PASS; PHYSICAL HOLD",
+  "source": {
+    "commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+    "tree": "adc38218988eaed51472ffba251e2d080874919b",
+    "repository": "techrote/CYD-WANDERER",
+    "branch": "research/voxel-expeditions-002"
+  },
+  "review_method": "Specialist C independently read the named GitHub Actions jobs, their actual parsed verifier receipts and committed verification contracts. Fresh CI jobs performed the archive downloads, extractions and browser execution. This evidence review does not claim a local download or run in the unavailable executor.",
+  "disposition": "Experimental / Draft / HOLD. No merge, baseline promotion, release or physical operation.",
+  "actions": {
+    "run_id": 48186818200,
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200",
+    "all_jobs_success": true,
+    "jobs": [
+      {
+        "id": 147904366910,
+        "name": "lineage",
+        "conclusion": "success"
+      },
+      {
+        "id": 147904367224,
+        "name": "threading",
+        "conclusion": "success"
+      },
+      {
+        "id": 147904367330,
+        "name": "firmware",
+        "conclusion": "success"
+      },
+      {
+        "id": 147904367468,
+        "name": "sanitize",
+        "conclusion": "success"
+      },
+      {
+        "id": 147904367572,
+        "name": "native",
+        "conclusion": "success"
+      },
+      {
+        "id": 147905739211,
+        "name": "media",
+        "conclusion": "success"
+      },
+      {
+        "id": 147905739229,
+        "name": "browser (chromium)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147905739283,
+        "name": "browser (firefox)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147907300094,
+        "name": "packages",
+        "conclusion": "success"
+      },
+      {
+        "id": 147907797146,
+        "name": "extracted-browser (windows-latest, chromium)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147907797150,
+        "name": "extracted-browser (ubuntu-24.04, firefox)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147907797161,
+        "name": "extracted-browser (windows-latest, firefox)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147907797171,
+        "name": "extracted-browser (ubuntu-24.04, chromium)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147910811608,
+        "name": "compare-extracted",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "package_artifact": {
+    "id": 16230625471,
+    "name": "expeditions-packages-3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+    "bytes": 46172445,
+    "sha256": "1b015a4c3798ddb0bba333bfac741122604c6400a1b1db82b9aef9931f4c3249",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/artifacts/16230625471"
+  },
+  "inner_packages": [
+    {
+      "name": "CYD-VOXEL-EXPEDITIONS-002-BROWSER.zip",
+      "kind": "browser",
+      "bytes": 30515879,
+      "sha256": "fc07c0c628381939835ef07467c658b44c19a164b1040a90d833fd9b481f8e6d",
+      "files": 548,
+      "uncompressed_bytes": 48998614
+    },
+    {
+      "name": "CYD-VOXEL-EXPEDITIONS-002-FIRMWARE.zip",
+      "kind": "firmware",
+      "bytes": 16586927,
+      "sha256": "0e7d5443a7c95c6e82998b5e32431bb6623ca5252845e35798d910a93b2c372b",
+      "files": 42,
+      "uncompressed_bytes": 74895286
+    }
+  ],
+  "independent_verifier": {
+    "job_id": 147907300094,
+    "result": "PASS",
+    "receipt_utc": "2026-12-08T23:33:48Z",
+    "verifier_sha256": "3ece40c9af152a752615cae1ddd646df974e8bb9c58f16ea1d767941d060a533",
+    "zip_crc": "PASS",
+    "complete_inventory": "PASS",
+    "extracted_rehash": "PASS",
+    "production_source_inventory": "PASS",
+    "git_commit_and_tree": "PASS",
+    "package_copy_sources_and_donor_notices": "PASS",
+    "package_adversarial_cases": 63,
+    "flash_guard_cases": 24,
+    "runner_source_finalization_cases": 2,
+    "strict_media_contract": "Every selected JSON/CSV/Markdown/log/patch measurement must be present and hash-bound. Native benchmark executables and reconstructed C++ sources may remain in the native artifact. Three deleted-raw-CSV cases and one shortened-film relabel case repair outer inventories before testing rejection.",
+    "map_binding": "Every firmware.map is required, nonempty, hash-bound to its actual build receipt, and checked for linker structure and mode class identity. The resource accounting independently parses ELF rather than inferring memory from map text.",
+    "app_elf_binding": "Each application description embeds the SHA-256 of the packaged ELF; image headers, segment bounds, XOR and appended SHA checksums are parsed and checked.",
+    "stock_layout": "DIO, 40 MHz flash, classic ESP32 chip ID, 4 MiB capacity, stock flash offsets and actual nonoverlapping MD5-checked partitions are independently checked."
+  },
+  "browser": {
+    "wasm": {
+      "bytes": 156640,
+      "sha256": "755b46cbacebb833d66ae9cf7da74adbe31999091252ec9de80436bcfc067f6c",
+      "function_count": 92,
+      "export_count": 31,
+      "memory": {
+        "initial_pages": 256,
+        "maximum_pages": 256,
+        "shared": false
+      }
+    },
+    "media": {
+      "source_exact": true,
+      "inputs": 87,
+      "outputs": 526,
+      "replays": 40,
+      "native_dependency_bound": true,
+      "full_sideworld_journeys": [
+        {
+          "scene": 3,
+          "simulation_ticks": 3768,
+          "recorded_frames": 1885,
+          "simulation_duration_seconds": 62.8,
+          "movie_duration_seconds": 62.833333333333336,
+          "trace_sha256": "761450282713315bd7ef4859e27ed6e63c2d4b6427729e8a6e40c554a5f9affc",
+          "mp4_sha256": "97cc9cc72be9cd911beba31852b3c74ed0990dca13c582b9f5ed7af2cd300e90",
+          "controller": "Engine.key -> shared InputRouter -> Sideworld.tick",
+          "complete": true
+        },
+        {
+          "scene": 7,
+          "simulation_ticks": 4615,
+          "recorded_frames": 2309,
+          "simulation_duration_seconds": 76.91666666666667,
+          "movie_duration_seconds": 76.96666666666667,
+          "trace_sha256": "b989613f62a24dac85a01cb6f5ccdd1f18ad0c287236671e788a57942a06557d",
+          "mp4_sha256": "2017b9326d4c31dc6bc1aa734ca24e299e7cb865f3b7fbcf216194cbe655afcf",
+          "controller": "Engine.key -> shared InputRouter -> Sideworld.tick",
+          "complete": true
+        }
+      ]
+    },
+    "fresh_extracted_runtimes": [
+      {
+        "name": "linux-chromium",
+        "job_id": 147907797171,
+        "artifact_id": 16231135629,
+        "assertions": 76,
+        "package_verification": "PASS",
+        "inner_archive_hashes_match": true,
+        "git_source_and_tree_match": true,
+        "file_scheme": true,
+        "actual_shared_WASM": true,
+        "windows_launcher_smoke": "not applicable",
+        "runtime_network_requests": 0,
+        "browser_errors": 0
+      },
+      {
+        "name": "linux-firefox",
+        "job_id": 147907797150,
+        "artifact_id": 16231160152,
+        "assertions": 76,
+        "package_verification": "PASS",
+        "inner_archive_hashes_match": true,
+        "git_source_and_tree_match": true,
+        "file_scheme": true,
+        "actual_shared_WASM": true,
+        "windows_launcher_smoke": "not applicable",
+        "runtime_network_requests": 0,
+        "browser_errors": 0
+      },
+      {
+        "name": "windows-chromium",
+        "job_id": 147907797146,
+        "artifact_id": 16229997117,
+        "assertions": 76,
+        "package_verification": "PASS",
+        "inner_archive_hashes_match": true,
+        "git_source_and_tree_match": true,
+        "file_scheme": true,
+        "actual_shared_WASM": true,
+        "windows_launcher_smoke": "PASS",
+        "runtime_network_requests": 0,
+        "browser_errors": 0
+      },
+      {
+        "name": "windows-firefox",
+        "job_id": 147907797161,
+        "artifact_id": 16229594362,
+        "assertions": 76,
+        "package_verification": "PASS",
+        "inner_archive_hashes_match": true,
+        "git_source_and_tree_match": true,
+        "file_scheme": true,
+        "actual_shared_WASM": true,
+        "windows_launcher_smoke": "PASS",
+        "runtime_network_requests": 0,
+        "browser_errors": 0
+      }
+    ],
+    "cross_comparison": {
+      "job_id": 147910811608,
+      "result": "PASS",
+      "source_commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+      "runtimes": [
+        {
+          "path": "build/extracted-comparisons/expeditions-extracted-ubuntu-24.04-chromium-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+          "browser": "chromium",
+          "version": "151.0.7922.34",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+        },
+        {
+          "path": "build/extracted-comparisons/expeditions-extracted-ubuntu-24.04-firefox-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+          "browser": "firefox",
+          "version": "153.0",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0"
+        },
+        {
+          "path": "build/extracted-comparisons/expeditions-extracted-windows-latest-chromium-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+          "browser": "chromium",
+          "version": "151.0.7922.34",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+        },
+        {
+          "path": "build/extracted-comparisons/expeditions-extracted-windows-latest-firefox-3a8515308dca8377aa9d3e894c9e65fe1e55ff52/extracted-report",
+          "browser": "firefox",
+          "version": "153.0",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0"
+        }
+      ],
+      "cross_runtime_exact_frames": 95,
+      "native_browser_exact_openings": 13,
+      "scope": "actual decoded320x240 RGB pixels and deterministic state; not compressed PNG byte identity or device timing"
+    }
+  },
+  "firmware": {
+    "aviator": {
+      "application": {
+        "bytes": 438704,
+        "sha256": "d78c56de8d9cb97acb552f81c14818f0ee047a5b708c4381364e8dfb767beeb3",
+        "checksums": "PASS",
+        "embedded_ELF_digest_matches": true
+      },
+      "elf": {
+        "bytes": 13180996,
+        "sha256": "5d8e7a8086ce7e39da09e28666aa0c10afba9cf1537ae3f944798af911b4950f",
+        "machine": "Xtensa",
+        "class_bits": 32
+      },
+      "bootloader": {
+        "bytes": 17536,
+        "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+        "checksums": "PASS"
+      },
+      "app0_free_bytes": 872016,
+      "actual_partitions": [
+        {
+          "name": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": 36864,
+          "bytes": 20480
+        },
+        {
+          "name": "otadata",
+          "type": 1,
+          "subtype": 0,
+          "offset": 57344,
+          "bytes": 8192
+        },
+        {
+          "name": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": 65536,
+          "bytes": 1310720
+        },
+        {
+          "name": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": 1376256,
+          "bytes": 1310720
+        },
+        {
+          "name": "spiffs",
+          "type": 1,
+          "subtype": 130,
+          "offset": 2686976,
+          "bytes": 1441792
+        },
+        {
+          "name": "coredump",
+          "type": 1,
+          "subtype": 3,
+          "offset": 4128768,
+          "bytes": 65536
+        }
+      ],
+      "flash_layout": {
+        "4096": "bootloader.bin",
+        "32768": "partitions.bin",
+        "57344": "boot_app0.bin",
+        "65536": "firmware.bin"
+      },
+      "resources": {
+        "format": 1,
+        "elf_sha256": "5d8e7a8086ce7e39da09e28666aa0c10afba9cf1537ae3f944798af911b4950f",
+        "target": "classic ESP32 / Xtensa ELF32",
+        "compiler_sizeof": {
+          "magic": 1413959217,
+          "version": 1,
+          "mode": 0,
+          "engine_bytes": 108992,
+          "mode_storage_bytes": 108624,
+          "dma_strip_bytes": 5120,
+          "dma_strip_count": 2,
+          "worker_stack_bytes": 4096,
+          "loop_stack_bytes": 8192,
+          "touch_queue_bytes": 384,
+          "elf_section": ".flash.rodata",
+          "elf_section_flags": 3,
+          "address": 1061168128
+        },
+        "static_dram_bytes": 25316,
+        "iram_sections_bytes": 62803,
+        "startup_game_allocations_bytes": 119232,
+        "explicit_game_dma_and_task_stack_payload_bytes": 131520,
+        "allocated_sections": {
+          ".rtc_noinit": 16,
+          ".iram0.vectors": 1027,
+          ".iram0.text": 61775,
+          ".dram0.data": 17236,
+          ".dram0.bss": 8080,
+          ".flash.appdesc": 256,
+          ".flash.rodata": 103108,
+          ".flash.text": 255195,
+          ".iram0.text_end": 1
+        },
+        "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+        "additional_runtime_costs": [
+          "RTOS task control blocks and worker semaphore",
+          "Arduino/ESP-IDF and peripheral driver allocations",
+          "LovyanGFX SPI DMA descriptors and driver state",
+          "allocator alignment/metadata and maximum simultaneous temporary storage"
+        ],
+        "physical_operations": []
+      }
+    },
+    "sideworld": {
+      "application": {
+        "bytes": 437072,
+        "sha256": "d348d3f0208505675f58077a6d3b8a8c672b15feff87ff8d2abfa2206ad5d290",
+        "checksums": "PASS",
+        "embedded_ELF_digest_matches": true
+      },
+      "elf": {
+        "bytes": 13209644,
+        "sha256": "e815f3e43d43d9687ee12068b4d761d2693e0d598361caa84fbcd50cc6458a65",
+        "machine": "Xtensa",
+        "class_bits": 32
+      },
+      "bootloader": {
+        "bytes": 17536,
+        "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+        "checksums": "PASS"
+      },
+      "app0_free_bytes": 873648,
+      "actual_partitions": [
+        {
+          "name": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": 36864,
+          "bytes": 20480
+        },
+        {
+          "name": "otadata",
+          "type": 1,
+          "subtype": 0,
+          "offset": 57344,
+          "bytes": 8192
+        },
+        {
+          "name": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": 65536,
+          "bytes": 1310720
+        },
+        {
+          "name": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": 1376256,
+          "bytes": 1310720
+        },
+        {
+          "name": "spiffs",
+          "type": 1,
+          "subtype": 130,
+          "offset": 2686976,
+          "bytes": 1441792
+        },
+        {
+          "name": "coredump",
+          "type": 1,
+          "subtype": 3,
+          "offset": 4128768,
+          "bytes": 65536
+        }
+      ],
+      "flash_layout": {
+        "4096": "bootloader.bin",
+        "32768": "partitions.bin",
+        "57344": "boot_app0.bin",
+        "65536": "firmware.bin"
+      },
+      "resources": {
+        "format": 1,
+        "elf_sha256": "e815f3e43d43d9687ee12068b4d761d2693e0d598361caa84fbcd50cc6458a65",
+        "target": "classic ESP32 / Xtensa ELF32",
+        "compiler_sizeof": {
+          "magic": 1413959217,
+          "version": 1,
+          "mode": 1,
+          "engine_bytes": 27916,
+          "mode_storage_bytes": 27604,
+          "dma_strip_bytes": 5120,
+          "dma_strip_count": 2,
+          "worker_stack_bytes": 4096,
+          "loop_stack_bytes": 8192,
+          "touch_queue_bytes": 384,
+          "elf_section": ".flash.rodata",
+          "elf_section_flags": 3,
+          "address": 1061164892
+        },
+        "static_dram_bytes": 25316,
+        "iram_sections_bytes": 62803,
+        "startup_game_allocations_bytes": 38156,
+        "explicit_game_dma_and_task_stack_payload_bytes": 50444,
+        "allocated_sections": {
+          ".rtc_noinit": 16,
+          ".iram0.vectors": 1027,
+          ".iram0.text": 61775,
+          ".dram0.data": 17236,
+          ".dram0.bss": 8080,
+          ".flash.appdesc": 256,
+          ".flash.rodata": 101724,
+          ".flash.text": 254947,
+          ".iram0.text_end": 1
+        },
+        "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+        "additional_runtime_costs": [
+          "RTOS task control blocks and worker semaphore",
+          "Arduino/ESP-IDF and peripheral driver allocations",
+          "LovyanGFX SPI DMA descriptors and driver state",
+          "allocator alignment/metadata and maximum simultaneous temporary storage"
+        ],
+        "physical_operations": []
+      }
+    },
+    "isometric": {
+      "application": {
+        "bytes": 422736,
+        "sha256": "154980acf4765df5bde2cbdf5c0c005a2b67bae9db4e4ddaffe80d5c012da744",
+        "checksums": "PASS",
+        "embedded_ELF_digest_matches": true
+      },
+      "elf": {
+        "bytes": 12981392,
+        "sha256": "91cf53fe4b426ce1d703c379922a5bbcee9495085b09869e2d9f83af5e8bb3aa",
+        "machine": "Xtensa",
+        "class_bits": 32
+      },
+      "bootloader": {
+        "bytes": 17536,
+        "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+        "checksums": "PASS"
+      },
+      "app0_free_bytes": 887984,
+      "actual_partitions": [
+        {
+          "name": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": 36864,
+          "bytes": 20480
+        },
+        {
+          "name": "otadata",
+          "type": 1,
+          "subtype": 0,
+          "offset": 57344,
+          "bytes": 8192
+        },
+        {
+          "name": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": 65536,
+          "bytes": 1310720
+        },
+        {
+          "name": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": 1376256,
+          "bytes": 1310720
+        },
+        {
+          "name": "spiffs",
+          "type": 1,
+          "subtype": 130,
+          "offset": 2686976,
+          "bytes": 1441792
+        },
+        {
+          "name": "coredump",
+          "type": 1,
+          "subtype": 3,
+          "offset": 4128768,
+          "bytes": 65536
+        }
+      ],
+      "flash_layout": {
+        "4096": "bootloader.bin",
+        "32768": "partitions.bin",
+        "57344": "boot_app0.bin",
+        "65536": "firmware.bin"
+      },
+      "resources": {
+        "format": 1,
+        "elf_sha256": "91cf53fe4b426ce1d703c379922a5bbcee9495085b09869e2d9f83af5e8bb3aa",
+        "target": "classic ESP32 / Xtensa ELF32",
+        "compiler_sizeof": {
+          "magic": 1413959217,
+          "version": 1,
+          "mode": 2,
+          "engine_bytes": 10824,
+          "mode_storage_bytes": 10512,
+          "dma_strip_bytes": 5120,
+          "dma_strip_count": 2,
+          "worker_stack_bytes": 4096,
+          "loop_stack_bytes": 8192,
+          "touch_queue_bytes": 384,
+          "elf_section": ".flash.rodata",
+          "elf_section_flags": 3,
+          "address": 1061165888
+        },
+        "static_dram_bytes": 25316,
+        "iram_sections_bytes": 62803,
+        "startup_game_allocations_bytes": 21064,
+        "explicit_game_dma_and_task_stack_payload_bytes": 33352,
+        "allocated_sections": {
+          ".rtc_noinit": 16,
+          ".iram0.vectors": 1027,
+          ".iram0.text": 61775,
+          ".dram0.data": 17236,
+          ".dram0.bss": 8080,
+          ".flash.appdesc": 256,
+          ".flash.rodata": 100716,
+          ".flash.text": 241619,
+          ".iram0.text_end": 1
+        },
+        "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+        "additional_runtime_costs": [
+          "RTOS task control blocks and worker semaphore",
+          "Arduino/ESP-IDF and peripheral driver allocations",
+          "LovyanGFX SPI DMA descriptors and driver state",
+          "allocator alignment/metadata and maximum simultaneous temporary storage"
+        ],
+        "physical_operations": []
+      }
+    }
+  },
+  "shared_target": {
+    "separate_firmware_images": 3,
+    "pinned_platformio": "6.1.18",
+    "pinned_emscripten": "3.1.74",
+    "pinned_playwright": "1.62.0",
+    "cpu_build_mhz": 240,
+    "lcd_spi_build_hz": 40000000,
+    "psram_enabled": false,
+    "on_device_full_RGB565_framebuffer": false,
+    "boot_app0": {
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "source": "platformio/framework-arduinoespressif32@4.20017.260907+sha.dcc1105b/tools/partitions/boot_app0.bin",
+      "actual_packaged_bytes_verified": true
+    },
+    "resource_scope": "Compiler-owned sizeof descriptors and actual ELF sections. Explicit Engine + DMA + declared task-stack payload does not include RTOS metadata, drivers, DMA descriptors, allocator alignment/metadata or all transient storage. Runtime free/minimum heap and stack high-water are NOT MEASURED."
+  },
+  "native_and_sanitizer": {
+    "native_job_id": 147904367572,
+    "sanitizer_job_id": 147904367468,
+    "result": "PASS",
+    "sanitizers": [
+      "address",
+      "undefined",
+      "float-cast-overflow"
+    ],
+    "leak_detection_scope": "Current Linux command uses tools/build.py host --sanitize without --no-leak-sanitizer; the historical local LeakSanitizer limitation is not applied to this passing lane.",
+    "common_engine_checks": 25003,
+    "common_engine_hot_allocations": 0,
+    "mesa_expedition_checks": 1975947,
+    "old_sideworld_checks": 83294,
+    "sideworld_expedition_checks": 229222,
+    "sideworld_route_variants": 11,
+    "campaign_progress_checks": 1811,
+    "nvs_transport_double_checks": 38,
+    "nvs_mode_isolation_checks": 33,
+    "actual_target_adapter_double_checks": 74,
+    "sideworld_actual_Engine_touch_checks": 16220,
+    "scope": "Actual C++ cores, shared Engine and target adapter compiled against peripheral doubles; no physical board behavior is established."
+  },
+  "threading": {
+    "job_id": 147904367224,
+    "result": "PASS",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "architecture": "x86_64",
+    "native": {
+      "result": "PASS",
+      "checks": 5113,
+      "scenes": 20,
+      "frame_pairs": 180,
+      "joined_jobs": 228,
+      "second_thread_jobs": 228,
+      "pixel_hash": 810703141,
+      "scope": "actual Engine, one persistent native std::thread, joined projection and disjoint row spans",
+      "physical_FreeRTOS_DMA": "NOT RUN"
+    },
+    "tsan": {
+      "result": "PASS",
+      "checks": 5113,
+      "scenes": 20,
+      "frame_pairs": 180,
+      "joined_jobs": 228,
+      "second_thread_jobs": 228,
+      "pixel_hash": 810703141,
+      "scope": "actual Engine, one persistent native std::thread, joined projection and disjoint row spans",
+      "physical_FreeRTOS_DMA": "NOT RUN"
+    },
+    "tsan_exit_code": 0,
+    "witness_started": true,
+    "unsupported_runtime_accepted_as_process_exit_only": false,
+    "native_binary": {
+      "bytes": 164424,
+      "sha256": "e1f07c39b43d84fd5f7825491294a760f79bdf89a5689dc6c83e156011c5e2b4"
+    },
+    "tsan_binary": {
+      "bytes": 916864,
+      "sha256": "c1f7194c6338f89dd2eb466f58f2e9924e0763dd27a0fc236676d6cef10745ba"
+    },
+    "physical_FreeRTOS_DMA": "NOT RUN"
+  },
+  "benchmarks": {
+    "job_id": 147904367572,
+    "source_bound_raw_outputs_packaged": true,
+    "phase_scope": {
+      "scenes": 20,
+      "frames_per_quality_scene": 128,
+      "warmup_frames": 8,
+      "retained_frames": 120,
+      "quality_order": "rotates every frame; each quality has 40 retained executions per order position",
+      "ticks_per_frame": 2,
+      "alpha": 0.5,
+      "seed": 305419896,
+      "rows_exclude_hashing": true,
+      "tick_and_reset_separate": true,
+      "reference_balanced_exact": true,
+      "mesa_balanced_fast_exact_alias": true,
+      "mesa_balanced_fast_paired_p50_ratio": 1.006795767
+    },
+    "host_cpu": "AMD EPYC 9V74 80-Core Processor",
+    "sideworld_coverage": {
+      "scenes": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "samples_per_variant_scene": 256,
+      "median_baseline_over_candidate_ratios": [
+        1.6687938312227872,
+        1.5296447251440382,
+        1.5544568568438115,
+        1.6370978093445148,
+        1.5543602544488282
+      ],
+      "pixels_equal_all": true,
+      "mode_bytes": 27604
+    },
+    "mesa_cache": {
+      "result": "PASS",
+      "raw_records": 3072,
+      "exact_poses": 12,
+      "statistics_location": "evidence/mesa-comparison-3a85153.json; full source/outputs receipt and raw CSVs in native artifact mesa-cache and packaged measurement records",
+      "median_ratio_before_over_after_range": [
+        1.107534962414506,
+        1.1879892133327328
+      ],
+      "p99_regressions": [
+        {
+          "scene": 2,
+          "pose": 0,
+          "before_us": 1189.703,
+          "after_us": 1368.2459999999999
+        }
+      ],
+      "prepare_median_increases": 12,
+      "before_storage_bytes": 10392,
+      "after_storage_bytes": 10512,
+      "additional_index_bytes": 120,
+      "samples_per_variant_pose": 128,
+      "printed_receipt_matches_durable_copy": true,
+      "summary_evidence_git_blob": "bf4beaf19aa14cdb727d631d12e3f6548de05a93"
+    },
+    "limits": [
+      "Host timings exclude LCD transfer and do not establish device FPS.",
+      "Mesa Balanced/Fast is an exact alias; differences are measurement variation.",
+      "Shared-host scheduling and frequency remain uncontrolled.",
+      "Previously recorded adverse p99 results and rejected reciprocal/storage alternatives remain historical, source-specific evidence.",
+      "Target arithmetic disassembly is feasibility evidence, not a cycle count."
+    ]
+  },
+  "cave": {
+    "disposition": "GO only as a bounded native geometry prototype; no fourth mandatory firmware",
+    "native_and_sanitizer_checks": 25556,
+    "occupancy_dimensions": [
+      20,
+      20,
+      8
+    ],
+    "occupancy_bytes": 1600,
+    "indexed_image_dimensions": [
+      160,
+      120
+    ],
+    "indexed_image_bytes": 19200,
+    "host_mode_bytes": 21368,
+    "ordinary_InputRouter_key_journey": {
+      "ticks": 2307,
+      "waypoints": 16,
+      "beacons": 2,
+      "complete": true,
+      "collisions": 0
+    },
+    "recording": {
+      "frames": 386,
+      "capture_hz": 10
+    },
+    "target_scope": "bounded core compilation only",
+    "physical_acceptance": "NOT RUN"
+  },
+  "lineage": {
+    "job_id": 147904366910,
+    "result": "PASS",
+    "protected_original_files": 19,
+    "original_experiment_files": 299,
+    "original_004_witness": "PASS",
+    "read_only_donors": true,
+    "predecessor_evidence_commit": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+    "predecessor_delivered_source": "f6bffcf0a5f635e6dd6e3819a9bf587491f6a629",
+    "old_package_custody": "Original f6bffcf0 delivered archives preserved separately; they are not claimed as newly rebuilt bbc8293 or successor artifacts."
+  },
+  "adverse_evidence": [
+    {
+      "commit": "32687be0a1d5bf65973ff418a63abec278990962",
+      "run_id": 48186066849,
+      "job_id": 147902443434,
+      "result": "MEDIA FAIL before complete films",
+      "reason": "GCC -Werror=ignored-attributes on unique_ptr<FILE, decltype(&fclose)>",
+      "fix": "3a uses a noexcept FileCloser functor; game and verifier behavior unchanged",
+      "qualification_limit": "326 native/target/browser passes do not qualify its failed media/packages."
+    }
+  ],
+  "physical": {
+    "acceptance": "NOT RUN",
+    "operations": [],
+    "serial_access": false,
+    "board_reset_or_flash": false,
+    "merge_or_release": false,
+    "outstanding": [
+      "LCD appearance and motion feel",
+      "single-contact physical touchscreen usability",
+      "sustained displayed FPS",
+      "runtime free/minimum heap",
+      "stack high-water marks",
+      "real FreeRTOS worker/DMA/input timing",
+      "transitions and recovery on the actual board",
+      "NVS power-loss behavior",
+      "owner playthrough and feel"
+    ]
+  },
+  "claim_limits": [
+    "Aviator retains explicit authored course transfers rather than seamless streamed terrain.",
+    "Ordinary-input fixtures can be map-assisted; they establish controller traversal, not unaided discoverability.",
+    "Recorded simulation duration is distinct from accelerated host capture wall time.",
+    "For full Sideworld films, frames = 1 + ceil(ticks/2); movie duration equals frames/30 and differs slightly from ticks/60 due to initial/final coverage.",
+    "This evidence-only review does not rebuild or relabel delivered artifacts."
+  ]
+}

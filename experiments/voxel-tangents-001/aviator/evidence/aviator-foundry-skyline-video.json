@@ -1,0 +1,20 @@
+{
+  "scene": 2,
+  "seed": 305419896,
+  "name": "FOUNDRY SKYLINE",
+  "frames": 210,
+  "ticks": 1255,
+  "simulated_recording_fps": 10,
+  "simulation_hz": 60,
+  "frame_source": "Aviator::renderRow",
+  "quality": "Balanced",
+  "physical_timing": false,
+  "complete": true,
+  "ffprobe": {
+    "width": 640,
+    "height": 480,
+    "r_frame_rate": "10/1",
+    "duration": "21.000000",
+    "nb_frames": "210"
+  }
+}

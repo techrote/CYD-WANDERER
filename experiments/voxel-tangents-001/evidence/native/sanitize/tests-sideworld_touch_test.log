@@ -1,0 +1,6 @@
+{"routes":[
+{"name":"prism-cut","scene":0,"ticks":1335,"single_contact":true,"upward_swipes":1,"collected":3,"complete":true},
+{"name":"mycelial-vault-descent-ascent","scene":1,"ticks":1335,"single_contact":true,"upward_swipes":1,"collected":3,"complete":true},
+{"name":"relay-foundry-gantry","scene":2,"ticks":1343,"single_contact":true,"upward_swipes":4,"collected":3,"complete":true},
+{"name":"relay-foundry-service-tunnel","scene":2,"ticks":1359,"single_contact":true,"upward_swipes":3,"collected":3,"complete":true}
+],"checks":16220,"status":"PASS","physical_touch":"NOT RUN"}

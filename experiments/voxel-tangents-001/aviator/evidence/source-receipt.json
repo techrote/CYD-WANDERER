@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "scope": "Aviator native/source witness; parent browser/ESP32 qualification separate",
+  "created_utc": "2026-12-08T18:50:53.722522+00:00",
+  "integration_parent_at_receipt": "df82bd94e922efc6867ec866b805d634d10dbcb0",
+  "recovery_checkpoint": "6147023543cf85abecc6f1bccd9b265797e2133e",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_sha256": {
+    "aviator/aviator.cpp": "ee666e796478fa8aa688d3cd38bfa0d1b24c9c1c54a1d84341940572c0804cf9",
+    "aviator/aviator.hpp": "ec4a4011302efc5aa48e6ce75af229fef83d4523a6837d17d9ad78ab0db74d74",
+    "aviator/fixture.hpp": "50f9fdebdc1f61ad0e507ddf3671803f32fc9e102c96f967e4bd051bc96c053d",
+    "aviator/inspect_aviator.cpp": "5a0a6ef52c3ca6372e13c3c9ba35f3303b4105730e804098494eda67c319602d",
+    "aviator/record_aviator.cpp": "9a9910e22e66f7c1e193d4261c9c46f7579d4baf8301d6e740af8cafe239b2f9",
+    "aviator/test_aviator.cpp": "e8b59b7769e5161551604b97ef0edfdf6fc2f5af7a18475b2fe96096e4353948",
+    "aviator/test_parallel.cpp": "1b40afd3a7a4db5162c2111c8eef42ebee75d25abad6d1aa548113c028359976",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "vendor/visions/include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+  },
+  "artifacts": {
+    "native-results.json": {
+      "sha256": "12caecbac2edebb97a9adbecb25a0e116d1fa571e65a6853cc213c97c0068481",
+      "bytes": 994
+    },
+    "sanitizers.json": {
+      "sha256": "ea470b78d81479fe19effa4282ce7792e10930950e1decf074c5dd4d5cee1d3e",
+      "bytes": 998
+    },
+    "sanitizers.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "parallel-results.json": {
+      "sha256": "d68720dee4029d906f21628b0c28045d7e3a49611c131dd97df8ef5fe0a5c33a",
+      "bytes": 5589
+    },
+    "parallel-tsan.json": {
+      "sha256": "42b8b0292f201f74a24a99437ced54ca35451e8ef5e52ae1f426050cf576715d",
+      "bytes": 5633
+    },
+    "parallel-tsan.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "inspection.json": {
+      "sha256": "e347ce6061d5da5533342c28530d3533c2a22cfdc7682cddd9076412e4f892c4",
+      "bytes": 618
+    },
+    "inspection-misses.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "aviator-visual-atlas.png": {
+      "sha256": "6621678bdb9e9d2ee1f3e752e8e8d343674558ca32ca20841f31f6c041a17280",
+      "bytes": 93133
+    },
+    "aviator-amber-rift.mp4": {
+      "sha256": "db5c443669ace0d04113339588476ecf2e57755544b783922fccde3c91f833e9",
+      "bytes": 1490933
+    },
+    "aviator-amber-rift-video.json": {
+      "sha256": "dd833f02713d4b0e7c0cc3513c80b275e8cca8d6bb3dbf66728cbbcdf2604954",
+      "bytes": 410
+    },
+    "aviator-crystal-tidelands.mp4": {
+      "sha256": "519979cbde429fa374ed443acf0436dc9b7fdcdf190d3b887eebd82c443d3522",
+      "bytes": 1300697
+    },
+    "aviator-crystal-tidelands-video.json": {
+      "sha256": "dfdd6c947a8b83ed099c6279d9ab285beed33f44c7fe04cb5a18c8c6ff1ec348",
+      "bytes": 409
+    },
+    "aviator-foundry-skyline.mp4": {
+      "sha256": "2d687a139e358afa60ca793f3fa41a95b23da60e1c62c478043ac86ed5a33191",
+      "bytes": 1088362
+    },
+    "aviator-foundry-skyline-video.json": {
+      "sha256": "9dbef2a159b7180a084157cc312b340d7a927878366956d786c31b258c52800a",
+      "bytes": 407
+    }
+  },
+  "traces": {
+    "aviator-0-input.csv": {
+      "sha256": "c46aeffb8da9739c95ae70c8f42d8a518ba512013461f1e95610aadf4ec4252b",
+      "input_ticks": 1102
+    },
+    "aviator-1-input.csv": {
+      "sha256": "e372abb38fe45f3e34d4892039f3dbb0b88bd40bdd4cf5ab643fb3678b95bf6e",
+      "input_ticks": 1330
+    },
+    "aviator-2-input.csv": {
+      "sha256": "2eb9f8096218b94f787bfa16e84078d16c9e57c3885393d4931091a198476127",
+      "input_ticks": 1135
+    }
+  },
+  "quality": "Reference and Balanced exact; Fast explicit double depth step",
+  "device_claims": {
+    "physical_fps": false,
+    "lcd_acceptance": false,
+    "touch_acceptance": false,
+    "flash_performed": false
+  },
+  "commands": {
+    "native": "g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic aviator.cpp test_aviator.cpp",
+    "asan_ubsan": "g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer aviator.cpp test_aviator.cpp; ASAN_OPTIONS=detect_leaks=0",
+    "parallel": "g++ -std=c++17 -O2 -pthread -Wall -Wextra -Wpedantic aviator.cpp test_parallel.cpp",
+    "tsan": "g++ -std=c++17 -O1 -g -pthread -fsanitize=thread aviator.cpp test_parallel.cpp; TSAN_OPTIONS=halt_on_error=1",
+    "geometry": "g++ -std=c++17 -O2 aviator.cpp inspect_aviator.cpp",
+    "video": "g++ -std=c++17 -O2 aviator.cpp record_aviator.cpp; renderer PPM stdout piped to ffmpeg -framerate 10"
+  }
+}

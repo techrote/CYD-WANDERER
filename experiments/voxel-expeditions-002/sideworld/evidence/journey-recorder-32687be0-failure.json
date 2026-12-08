@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "rejected-host-recorder-build",
+  "source_commit": "32687be0a1d5bf65973ff418a63abec278990962",
+  "source_tree": "026896dfa8c96fad9ce7251adc80153723109855",
+  "workflow_run": 48186066849,
+  "job": 147902443434,
+  "job_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186066849/job/147902443434",
+  "observed_utc": "2026-12-08T23:25:19Z",
+  "file": "sideworld/capture_journey.cpp",
+  "failed_blob": "c7045d4cc89fc4381b0621927f88afa9575bcd9c",
+  "diagnostic": "error: ignoring attributes on template argument 'int (*)(FILE*)' [-Werror=ignored-attributes]",
+  "cause": "The FILE RAII deleter type used decltype(&std::fclose); the runner's GNU libc attributes triggered a strict GCC template-argument warning.",
+  "new_complete_films_produced": false,
+  "preserved_evidence": "Complete compile.log and its bounded Actions log tail were retained; media artifact copy preserved available JSON/log failure evidence.",
+  "correction": {
+    "blob": "4c564960054e494c0c95814e4f9489436106ca86",
+    "description": "Use a local noexcept FileCloser functor as the unique_ptr deleter; retain -Werror and all controller/capture semantics.",
+    "qualification": "Requires a fresh exact-source compile, full Engine-key replay, ffprobe and independent package pass."
+  },
+  "production_geometry_or_physics_changed": false,
+  "physical_timing": "NOT RUN"
+}

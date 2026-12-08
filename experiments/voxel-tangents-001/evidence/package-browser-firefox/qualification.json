@@ -1,0 +1,679 @@
+{
+  "format": 1,
+  "utc_start": "2026-12-08T19:23:52Z",
+  "browser": "firefox",
+  "playwright_version": "1.62.0",
+  "test_script_sha256": "0200674b7f3bb159d8713cf83d56a1c286456654fe8d69b8715649b3d5ac55c3",
+  "executable": "/workspace/scratch/81502ba05abe/browser-runtime/firefox-1538/firefox/firefox",
+  "web_dir": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/package-verification/extracted-1a6f5y2b/CYD-VOXEL-TANGENTS-001-BROWSER",
+  "http_requests": [],
+  "page_errors": [],
+  "console_errors": [],
+  "checks": [
+    {
+      "name": "receipt-bound offline bundle",
+      "passed": true,
+      "details": {
+        "outputs": 7,
+        "current_source": true
+      }
+    },
+    {
+      "name": "file:// startup with actual embedded WebAssembly",
+      "passed": true,
+      "details": {
+        "mode": 0,
+        "scene": 0,
+        "seed": 1096173889,
+        "ticks": 0,
+        "x": 57,
+        "y": 22,
+        "z": 8,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 14,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108564,
+        "engine_bytes": 108856,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 20567,
+        "faces": 0,
+        "hash": 804047859
+      }
+    },
+    {
+      "name": "actual keyboard movement",
+      "passed": true,
+      "details": {
+        "before": 5,
+        "after": 12.066661
+      }
+    },
+    {
+      "name": "held-key transition release fence",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "scaled pointer-to-world picking",
+      "passed": true,
+      "details": {
+        "viewport_widths": [
+          1280,
+          680
+        ]
+      }
+    },
+    {
+      "name": "contained640x360canvas picking and invalid letterbox cancellation",
+      "passed": true,
+      "details": {
+        "bitmap": [
+          480,
+          360
+        ],
+        "sidebars_px": 80
+      }
+    },
+    {
+      "name": "drag versus tap isolation",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "single-contact sideworld jump footer",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "single-contact footer walk, swipe-jump and hysteresis rearm",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "single-contact flight hover and cruise footers",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "single-contact rover stop footer",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "in-canvas menu, pause isolation and resume cancellation",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "browser blur-event cancellation",
+      "passed": true,
+      "details": {
+        "event_method": "DOM blur dispatch through registered browser listener"
+      }
+    },
+    {
+      "name": "scenario, uint32 seed and restart UI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "per-mode quality, calm and guidance persistence",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all seven actual WASM scenes and exact reference/cache pixels",
+      "passed": true,
+      "details": {
+        "hashes": [
+          1077056157,
+          3150304214,
+          4089189106,
+          742895134,
+          3081858852,
+          2911335624,
+          3693664310
+        ]
+      }
+    },
+    {
+      "name": "45 repeated mode/scene replacements",
+      "passed": true,
+      "details": {
+        "switched": 45,
+        "status": {
+          "mode": 2,
+          "scene": 0,
+          "seed": 44,
+          "ticks": 1,
+          "x": 5.5025,
+          "y": 2,
+          "z": 5.4975,
+          "heading": -0.785398,
+          "pitch": 0,
+          "speed": 0.212132,
+          "clearance": 0,
+          "collected": 0,
+          "total": 4,
+          "complete": false,
+          "paused": false,
+          "help": false,
+          "collisions": 0,
+          "arena_bytes": 10392,
+          "engine_bytes": 108856,
+          "dropped_ticks": 0,
+          "quality": 1,
+          "calm": true,
+          "guidance": true,
+          "samples": 1024,
+          "faces": 1577,
+          "hash": 4276643690
+        }
+      }
+    },
+    {
+      "name": "real requestAnimationFrame-driven C++ simulation",
+      "passed": true,
+      "details": {
+        "ticks_in_700ms_window": 41
+      }
+    },
+    {
+      "name": "ordinary-input full playthrough mode0 scene0",
+      "passed": true,
+      "details": {
+        "ticks": 1102,
+        "collected": 5
+      }
+    },
+    {
+      "name": "ordinary-input full playthrough mode0 scene1",
+      "passed": true,
+      "details": {
+        "ticks": 1330,
+        "collected": 5
+      }
+    },
+    {
+      "name": "ordinary-input full playthrough mode0 scene2",
+      "passed": true,
+      "details": {
+        "ticks": 1135,
+        "collected": 5
+      }
+    },
+    {
+      "name": "ordinary-input full playthrough mode1 scene0",
+      "passed": true,
+      "details": {
+        "ticks": 1335,
+        "collected": 3
+      }
+    },
+    {
+      "name": "ordinary-input full playthrough mode1 scene1",
+      "passed": true,
+      "details": {
+        "ticks": 1335,
+        "collected": 3
+      }
+    },
+    {
+      "name": "ordinary-input full playthrough mode1 scene2",
+      "passed": true,
+      "details": {
+        "ticks": 1343,
+        "collected": 3
+      }
+    },
+    {
+      "name": "ordinary-input full playthrough mode1 scene2-service-tunnel",
+      "passed": true,
+      "details": {
+        "ticks": 1359,
+        "collected": 3
+      }
+    },
+    {
+      "name": "ordinary-input full playthrough mode2 scene0",
+      "passed": true,
+      "details": {
+        "ticks": 2037,
+        "collected": 4
+      }
+    },
+    {
+      "name": "native/browser rover end-position agreement",
+      "passed": true,
+      "details": {
+        "tolerance_cells": 0.0001
+      }
+    },
+    {
+      "name": "no runtime network requests or browser errors",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "playthroughs": [
+    {
+      "mode": 0,
+      "scene": 0,
+      "seed": 305419896,
+      "trace": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/aviator/evidence/aviator-0-input.csv",
+      "trace_sha256": "c46aeffb8da9739c95ae70c8f42d8a518ba512013461f1e95610aadf4ec4252b",
+      "input_ticks": 1102,
+      "elapsed_execution_ms": 1202.8263920001336,
+      "input_scope": "ordinary post-routing Input; no pose, world, progress or completion mutation",
+      "result": {
+        "mode": 0,
+        "scene": 0,
+        "seed": 305419896,
+        "ticks": 1102,
+        "x": 73.776505,
+        "y": 27.989151,
+        "z": 104.121994,
+        "heading": 6.155385,
+        "pitch": 0,
+        "speed": 5.499481,
+        "clearance": 19.989151,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108564,
+        "engine_bytes": 108856,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 9491,
+        "faces": 0,
+        "hash": 1810586443
+      }
+    },
+    {
+      "mode": 0,
+      "scene": 1,
+      "seed": 305419896,
+      "trace": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/aviator/evidence/aviator-1-input.csv",
+      "trace_sha256": "e372abb38fe45f3e34d4892039f3dbb0b88bd40bdd4cf5ab643fb3678b95bf6e",
+      "input_ticks": 1330,
+      "elapsed_execution_ms": 1065.480015000503,
+      "input_scope": "ordinary post-routing Input; no pose, world, progress or completion mutation",
+      "result": {
+        "mode": 0,
+        "scene": 1,
+        "seed": 305419896,
+        "ticks": 1330,
+        "x": 68.955856,
+        "y": 30.010986,
+        "z": 105.632202,
+        "heading": 0.743405,
+        "pitch": 0,
+        "speed": 5.499481,
+        "clearance": 19.010986,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108564,
+        "engine_bytes": 108856,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 10590,
+        "faces": 0,
+        "hash": 2390705767
+      }
+    },
+    {
+      "mode": 0,
+      "scene": 2,
+      "seed": 305419896,
+      "trace": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/aviator/evidence/aviator-2-input.csv",
+      "trace_sha256": "2eb9f8096218b94f787bfa16e84078d16c9e57c3885393d4931091a198476127",
+      "input_ticks": 1135,
+      "elapsed_execution_ms": 1593.3804249980312,
+      "input_scope": "ordinary post-routing Input; no pose, world, progress or completion mutation",
+      "result": {
+        "mode": 0,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 1135,
+        "x": 48.456741,
+        "y": 37.011139,
+        "z": 104.251831,
+        "heading": 6.031421,
+        "pitch": 0,
+        "speed": 5.499481,
+        "clearance": 23.011139,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108564,
+        "engine_bytes": 108856,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 9713,
+        "faces": 0,
+        "hash": 3073950740
+      }
+    },
+    {
+      "mode": 1,
+      "scene": 0,
+      "seed": 305419896,
+      "trace": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/sideworld/evidence/scene-0-input.csv",
+      "trace_sha256": "5b20a3afbddc364329e2ceac9e559100b32702026793d9a92c01c6892676f33c",
+      "input_ticks": 1335,
+      "elapsed_execution_ms": 1328.5971810000774,
+      "input_scope": "ordinary post-routing Input; no pose, world, progress or completion mutation",
+      "result": {
+        "mode": 1,
+        "scene": 0,
+        "seed": 305419896,
+        "ticks": 1335,
+        "x": 182.065277,
+        "y": 44,
+        "z": -44,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 9120,
+        "engine_bytes": 108856,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 307200,
+        "faces": 42,
+        "hash": 3747592337
+      }
+    },
+    {
+      "mode": 1,
+      "scene": 1,
+      "seed": 305419896,
+      "trace": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/sideworld/evidence/scene-1-input.csv",
+      "trace_sha256": "6960b39fd84a7872356fe6202c2c5ceeb8ff27186fbb7b3f83de2bafa1281fd3",
+      "input_ticks": 1335,
+      "elapsed_execution_ms": 1929.1783179978665,
+      "input_scope": "ordinary post-routing Input; no pose, world, progress or completion mutation",
+      "result": {
+        "mode": 1,
+        "scene": 1,
+        "seed": 305419896,
+        "ticks": 1335,
+        "x": 182.065277,
+        "y": 34.077782,
+        "z": -34.077782,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 1,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 9120,
+        "engine_bytes": 108856,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 307200,
+        "faces": 71,
+        "hash": 2667530832
+      }
+    },
+    {
+      "mode": 1,
+      "scene": 2,
+      "seed": 305419896,
+      "trace": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/sideworld/evidence/scene-2-input.csv",
+      "trace_sha256": "22ba400eff83c744038769ea4d55c10a92cddd1e63251735576e89426f1068e4",
+      "input_ticks": 1343,
+      "elapsed_execution_ms": 3996.472356000595,
+      "input_scope": "ordinary post-routing Input; no pose, world, progress or completion mutation",
+      "result": {
+        "mode": 1,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 1343,
+        "x": 182.065231,
+        "y": 34,
+        "z": -34,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "paused": false,
+        "help": false,
+        "collisions": 1,
+        "arena_bytes": 9120,
+        "engine_bytes": 108856,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 307200,
+        "faces": 133,
+        "hash": 291029027
+      }
+    },
+    {
+      "mode": 1,
+      "scene": 2,
+      "seed": 305419896,
+      "trace": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/sideworld/evidence/foundry-service-tunnel-input.csv",
+      "trace_sha256": "716214e63e97b4adbb458bfa0dd93278af348241d06ab97e93c7cc1d56024b83",
+      "input_ticks": 1359,
+      "elapsed_execution_ms": 2218.030517000443,
+      "input_scope": "ordinary post-routing Input; no pose, world, progress or completion mutation",
+      "result": {
+        "mode": 1,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 1359,
+        "x": 182.051956,
+        "y": 34,
+        "z": -34,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "paused": false,
+        "help": false,
+        "collisions": 8,
+        "arena_bytes": 9120,
+        "engine_bytes": 108856,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 307200,
+        "faces": 133,
+        "hash": 771944927
+      }
+    },
+    {
+      "mode": 2,
+      "scene": 0,
+      "seed": 103,
+      "trace": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/isometric/evidence/route-input-trace.jsonl",
+      "trace_sha256": "ec2f2d7c7671654635be80198d26fae7fc1f748459737ea1bbbcf4e186dc9be5",
+      "input_ticks": 2037,
+      "elapsed_execution_ms": 2702.4264319989015,
+      "input_scope": "ordinary post-routing Input; no pose, world, progress or completion mutation",
+      "result": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 2037,
+        "x": 5.503714,
+        "y": 2,
+        "z": 5.609988,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 10392,
+        "engine_bytes": 108856,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 1024,
+        "faces": 1580,
+        "hash": 2092060428
+      }
+    }
+  ],
+  "captures": {},
+  "all_passed": true,
+  "physical_hardware": "NOT EXECUTED",
+  "build_receipt_sha256": "12f40431c9c107471610399d4d510fd4e58be7b978e3e764f6f89850b071c04a",
+  "build_receipt": {
+    "format": 1,
+    "target": "web",
+    "commit": "df82bd94e922efc6867ec866b805d634d10dbcb0",
+    "tree": "0d62b3195686564315177b63f46bd404130fe77a",
+    "dirty": true,
+    "source_sha256": "43a2e11936954f19affc16033a04f2be2973def6173fed8d577673c46ee49f26",
+    "inputs": {
+      "aviator/aviator.cpp": "ee666e796478fa8aa688d3cd38bfa0d1b24c9c1c54a1d84341940572c0804cf9",
+      "aviator/aviator.hpp": "ec4a4011302efc5aa48e6ce75af229fef83d4523a6837d17d9ad78ab0db74d74",
+      "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+      "common/engine.cpp": "9016ed2d59abf7e907ce3dc1de841a8b359d9626669839df8ccb5091d8e74c55",
+      "common/engine.hpp": "bc1c607293002defc48e69ee7707bd81a03edd36c886e430c575e79b4cea9f78",
+      "common/input.hpp": "7f29d4d9ca8c50a54173528426f450636ebe7a03001b234be14dd59432d8f1f5",
+      "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+      "common/resources.hpp": "684dce9ceb65e716317ccf7a0156495e66c4655dffa1e517690d276e0ee30c34",
+      "isometric/isometric.cpp": "d3fc82b7c4fa02b061ae27fb0422768231b391602b14f16705fa0dc0f5bfcd8c",
+      "isometric/isometric.hpp": "dc6afadcc34517ebca4acce9ffe8d1307053641b1da58360fa513b7ad6811cd7",
+      "platform/web.cpp": "32654d4490bf96e57b56408e0d8bc7b416f357e5e6ffdb76d665a7425a0d68de",
+      "sideworld/sideworld.cpp": "a718e3224a70b4406651ba13f570acac5410cca529bbdb28219ea37c73d24eb0",
+      "sideworld/sideworld.hpp": "8638e8d75e6902e54d3454395a2c1b840707101e9e4f3e9fb877cb3968152899",
+      "tools/build.py": "718666c8cf1d869ebc68d4cd04efeb2df9423d366c13ea2cf59ec962013aec20",
+      "vendor/visions/include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+      "vendor/visions/include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+      "vendor/visions/include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+      "vendor/visions/include/visions/display/esp32.h": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f",
+      "vendor/visions/include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+      "vendor/visions/include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+      "web/000PLAY.bat": "a993d69a671a085964af6b4b72e368b5c79ee45f28a89c5ac01b308116747d06",
+      "web/START-HERE.html": "ab2ae473ec46a1e9ca7d7e5716f273ebc6312c27a795944af1a19861ba3d3a91",
+      "web/START-HERE.md": "952b0e81ce47a6f46215a9a4b1d038ca48f287b85b92ceb9737b7c9bd9cee1c3",
+      "web/index.html": "113c9fbfed78018ac73b96d7e1803c1baa5c4f3da6b6217c3e5e07e9c816d660",
+      "web/lab.css": "53ad0de8017dea73b8be1ed2ba1e286daeacc741c3c3d798cd2b687f8b73b5e0",
+      "web/lab.js": "598db563adc8104c1a2eb801963e15ac5f1697295c17f93a3e7fef3cc2d0c326"
+    },
+    "outputs": {
+      "START-HERE.md": "952b0e81ce47a6f46215a9a4b1d038ca48f287b85b92ceb9737b7c9bd9cee1c3",
+      "lab.js": "598db563adc8104c1a2eb801963e15ac5f1697295c17f93a3e7fef3cc2d0c326",
+      "START-HERE.html": "ab2ae473ec46a1e9ca7d7e5716f273ebc6312c27a795944af1a19861ba3d3a91",
+      "tangents.js": "eef806efef6b1427590b450187202ff32123bae1ffb8e51736664139312a76bb",
+      "000PLAY.bat": "a993d69a671a085964af6b4b72e368b5c79ee45f28a89c5ac01b308116747d06",
+      "index.html": "113c9fbfed78018ac73b96d7e1803c1baa5c4f3da6b6217c3e5e07e9c816d660",
+      "lab.css": "53ad0de8017dea73b8be1ed2ba1e286daeacc741c3c3d798cd2b687f8b73b5e0"
+    },
+    "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5)",
+    "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "commands": [
+      [
+        "/tmp/cyd-tangents-tools/emsdk/upstream/emscripten/em++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-I.",
+        "-Ivendor/visions/include",
+        "common/engine.cpp",
+        "aviator/aviator.cpp",
+        "sideworld/sideworld.cpp",
+        "isometric/isometric.cpp",
+        "platform/web.cpp",
+        "--no-entry",
+        "-sMODULARIZE=1",
+        "-sEXPORT_NAME=createTangents",
+        "-sENVIRONMENT=web",
+        "-sFILESYSTEM=0",
+        "-sSINGLE_FILE=1",
+        "-sALLOW_MEMORY_GROWTH=0",
+        "-sINITIAL_MEMORY=16777216",
+        "-sSTACK_SIZE=131072",
+        "-sEXPORTED_RUNTIME_METHODS=['cwrap']",
+        "-o",
+        "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/web/tangents.js"
+      ]
+    ],
+    "utc": "2026-12-08T19:05:30Z",
+    "physical_operations": []
+  },
+  "source_mismatches": [],
+  "browser_version": "153.0",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0",
+  "tested_web_files": {
+    "SOURCE.json": "30d2601984cebcc779382bf5bd97a2840cffe38bac88bfda318cd56c4d76da28",
+    "START-HERE.md": "952b0e81ce47a6f46215a9a4b1d038ca48f287b85b92ceb9737b7c9bd9cee1c3",
+    "lab.js": "598db563adc8104c1a2eb801963e15ac5f1697295c17f93a3e7fef3cc2d0c326",
+    "build-receipt.json": "12f40431c9c107471610399d4d510fd4e58be7b978e3e764f6f89850b071c04a",
+    "START-HERE.html": "ab2ae473ec46a1e9ca7d7e5716f273ebc6312c27a795944af1a19861ba3d3a91",
+    "tangents.js": "eef806efef6b1427590b450187202ff32123bae1ffb8e51736664139312a76bb",
+    "package-manifest.json": "a3b7ad3f6a1c3fa47b1d08756b5471e457f1b93a2f91a8b3cb336575410c676b",
+    "SHA256SUMS.txt": "02f32aab7a7ab6e7059310c86eb0937b72c56f77e93a715ed151ead0eeb1faac",
+    "000PLAY.bat": "a993d69a671a085964af6b4b72e368b5c79ee45f28a89c5ac01b308116747d06",
+    "index.html": "113c9fbfed78018ac73b96d7e1803c1baa5c4f3da6b6217c3e5e07e9c816d660",
+    "lab.css": "53ad0de8017dea73b8be1ed2ba1e286daeacc741c3c3d798cd2b687f8b73b5e0"
+  },
+  "source_mismatches_at_end": [],
+  "qualification_scope": "full",
+  "utc_end": "2026-12-08T19:24:30Z",
+  "compact_copy": {
+    "full_report_sha256": "bba202ff2152c8c9e9f24b614bfdee6a85911723db2c8764eac0eb7db32fcb39",
+    "omitted_capture_entries": 49,
+    "reason": "Duplicate images omitted; seven retained raw game frames compared exactly to prior final Firefox evidence. All checks, routes, build/source receipts retained."
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "format": 1,
+  "local_archive_sha256": "b4344007f3deb95ac25e27d9696daa9658a65ac509710695b81a9f87d2beecdf",
+  "ci_archive_sha256": "32c8c213c59e1cbb2f74350e14b79981f8214c3e530812d4d88d80fa5a7a8f0c",
+  "local_framework_prefix": "/workspace/scratch/0dad073861ae/toolchains/pio-core",
+  "ci_framework_prefix": "/home/runner/.platformio",
+  "prefix_length_difference": 27,
+  "witness_script_sha256": "da6844f1bb2ecd48a8b08e29ba9b47332880f1d9b500ca9450b3b990ff476853",
+  "modes": {
+    "aviator": {
+      "local_application_bytes": 411520,
+      "ci_application_bytes": 411216,
+      "local_application_sha256": "d88ce15972fe25480f454beafb2436ebd871f37c6511e86d3ed88f6995f0b8ed",
+      "ci_application_sha256": "065e227d6b0c1ea2da7bd8428ef492e62a350a1293ee69deb58f06f0626ec9e7",
+      "local_elf_sha256": "e0e363ce5af73a67634d74c228acb552fbeb465e301677dcc55b125d9bed3f29",
+      "ci_elf_sha256": "022db84f73afbc1b651174ea17077aabf8fe4e254a1bd1b4ffd87da23cfeb127",
+      "local_map_sha256": "6279db455624122fa8a3fe85dc9e022f2153d9a717f0422c6293572643ad7870",
+      "ci_map_sha256": "d71a915fa845f5aada9e918d3e0fda554447cded66219007455e89a3d3ddb768",
+      "source_manifest_sha256": "cd74cc558fc3ed3721a0bb292a5692956df70380c06e3aac948ccd79f0325779",
+      "production_input_maps_identical": true,
+      "ci_build_clean": true,
+      "local_build_clean": false,
+      "rodata_input_sections_compared": 826,
+      "changed_string_sections": [
+        {
+          "section_object": ".rodata._ZN8SPIClassC2Eh.str1.4 libSPI.a(SPI.cpp.o)",
+          "local_bytes": 169,
+          "ci_bytes": 145,
+          "delta_local_minus_ci": 24,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata._ZN7TwoWire5writeEh.str1.4 libWire.a(Wire.cpp.o)",
+          "local_bytes": 167,
+          "ci_bytes": 139,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata._ZN14HardwareSerialC2Eh.str1.4 libFrameworkArduino.a(HardwareSerial.cpp.o)",
+          "local_bytes": 121,
+          "ci_bytes": 94,
+          "delta_local_minus_ci": 27,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.__pinMode.str1.4 libFrameworkArduino.a(esp32-hal-gpio.c.o)",
+          "local_bytes": 211,
+          "ci_bytes": 183,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.__attachInterruptFunctionalArg.str1.4 libFrameworkArduino.a(esp32-hal-gpio.c.o)",
+          "local_bytes": 391,
+          "ci_bytes": 364,
+          "delta_local_minus_ci": 27,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.i2c_slave_handle_rx_fifo_full.str1.4 libFrameworkArduino.a(esp32-hal-i2c-slave.c.o)",
+          "local_bytes": 165,
+          "ci_bytes": 141,
+          "delta_local_minus_ci": 24,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.i2cInit.str1.4 libFrameworkArduino.a(esp32-hal-i2c.c.o)",
+          "local_bytes": 270,
+          "ci_bytes": 242,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.ledcSetup.str1.4 libFrameworkArduino.a(esp32-hal-ledc.c.o)",
+          "local_bytes": 267,
+          "ci_bytes": 239,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.enableLoopWDT.str1.4 libFrameworkArduino.a(esp32-hal-misc.c.o)",
+          "local_bytes": 175,
+          "ci_bytes": 147,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.uartSetFastReading.str1.4 libFrameworkArduino.a(esp32-hal-uart.c.o)",
+          "local_bytes": 159,
+          "ci_bytes": 132,
+          "delta_local_minus_ci": 27,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.addApbChangeCallback.str1.4 libFrameworkArduino.a(esp32-hal-cpu.c.o)",
+          "local_bytes": 227,
+          "ci_bytes": 199,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        }
+      ],
+      "string_pool_bytes_reduced": 297,
+      "linker_fill_bytes_reduced": 7,
+      "rodata_bytes_reduced": 304,
+      "all_other_allocated_section_sizes_identical": true,
+      "resource_contracts_identical": [
+        "format",
+        "target",
+        "compiler_sizeof",
+        "static_dram_bytes",
+        "iram_sections_bytes",
+        "startup_game_allocations_bytes",
+        "explicit_game_dma_and_task_stack_payload_bytes",
+        "runtime_heap",
+        "additional_runtime_costs",
+        "physical_operations"
+      ],
+      "binary_section_identity": {
+        ".iram0.text": false,
+        ".flash.text": false,
+        ".dram0.data": false,
+        ".flash.rodata": false,
+        ".flash.appdesc": true
+      }
+    },
+    "sideworld": {
+      "local_application_bytes": 408224,
+      "ci_application_bytes": 407920,
+      "local_application_sha256": "90f18313104db550fade6afeda7fdcafcaf9ca8c0a62ea26331c34efd6401f92",
+      "ci_application_sha256": "56aa7b87331299aee7a6466da7a17b74e4d41b39d456103fc4c5f7dd7e3cc1db",
+      "local_elf_sha256": "9a0d6e112fc0e83de9bc89a948c42e283e7988c1cf650391c024388c28f468be",
+      "ci_elf_sha256": "e84dc7582cb7837930608b73192c195e4a4fa9b8d93c8d041dc51b0d001854d0",
+      "local_map_sha256": "fa3c8e2a485490f5e2c7fb432985fc834712ec7cfee1a424324e2c6a0e242cbe",
+      "ci_map_sha256": "658e335f0b58bfd5514bc5466e036d05ef117c7de44b7d9d4d37f3dcde31b844",
+      "source_manifest_sha256": "cd74cc558fc3ed3721a0bb292a5692956df70380c06e3aac948ccd79f0325779",
+      "production_input_maps_identical": true,
+      "ci_build_clean": true,
+      "local_build_clean": false,
+      "rodata_input_sections_compared": 821,
+      "changed_string_sections": [
+        {
+          "section_object": ".rodata._ZN8SPIClassC2Eh.str1.4 libSPI.a(SPI.cpp.o)",
+          "local_bytes": 169,
+          "ci_bytes": 145,
+          "delta_local_minus_ci": 24,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata._ZN7TwoWire5writeEh.str1.4 libWire.a(Wire.cpp.o)",
+          "local_bytes": 167,
+          "ci_bytes": 139,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata._ZN14HardwareSerialC2Eh.str1.4 libFrameworkArduino.a(HardwareSerial.cpp.o)",
+          "local_bytes": 121,
+          "ci_bytes": 94,
+          "delta_local_minus_ci": 27,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.__pinMode.str1.4 libFrameworkArduino.a(esp32-hal-gpio.c.o)",
+          "local_bytes": 211,
+          "ci_bytes": 183,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.__attachInterruptFunctionalArg.str1.4 libFrameworkArduino.a(esp32-hal-gpio.c.o)",
+          "local_bytes": 391,
+          "ci_bytes": 364,
+          "delta_local_minus_ci": 27,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.i2c_slave_handle_rx_fifo_full.str1.4 libFrameworkArduino.a(esp32-hal-i2c-slave.c.o)",
+          "local_bytes": 165,
+          "ci_bytes": 141,
+          "delta_local_minus_ci": 24,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.i2cInit.str1.4 libFrameworkArduino.a(esp32-hal-i2c.c.o)",
+          "local_bytes": 270,
+          "ci_bytes": 242,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.ledcSetup.str1.4 libFrameworkArduino.a(esp32-hal-ledc.c.o)",
+          "local_bytes": 267,
+          "ci_bytes": 239,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.enableLoopWDT.str1.4 libFrameworkArduino.a(esp32-hal-misc.c.o)",
+          "local_bytes": 175,
+          "ci_bytes": 147,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.uartSetFastReading.str1.4 libFrameworkArduino.a(esp32-hal-uart.c.o)",
+          "local_bytes": 159,
+          "ci_bytes": 132,
+          "delta_local_minus_ci": 27,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.addApbChangeCallback.str1.4 libFrameworkArduino.a(esp32-hal-cpu.c.o)",
+          "local_bytes": 227,
+          "ci_bytes": 199,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        }
+      ],
+      "string_pool_bytes_reduced": 297,
+      "linker_fill_bytes_reduced": 7,
+      "rodata_bytes_reduced": 304,
+      "all_other_allocated_section_sizes_identical": true,
+      "resource_contracts_identical": [
+        "format",
+        "target",
+        "compiler_sizeof",
+        "static_dram_bytes",
+        "iram_sections_bytes",
+        "startup_game_allocations_bytes",
+        "explicit_game_dma_and_task_stack_payload_bytes",
+        "runtime_heap",
+        "additional_runtime_costs",
+        "physical_operations"
+      ],
+      "binary_section_identity": {
+        ".iram0.text": false,
+        ".flash.text": false,
+        ".dram0.data": false,
+        ".flash.rodata": false,
+        ".flash.appdesc": true
+      }
+    },
+    "isometric": {
+      "local_application_bytes": 405024,
+      "ci_application_bytes": 404720,
+      "local_application_sha256": "e0fa82d7129e974694005bf8e3ef18e3b2536782867b7318c9d6babc5135954f",
+      "ci_application_sha256": "7290fbf7f3e283b10c57f951e182b64907093e9239684c07dfecc52edfdc9729",
+      "local_elf_sha256": "4cd48d6988c50e4c4d00e52bb15adf753eda6ed8ccacc1ab2608a516b57c282c",
+      "ci_elf_sha256": "4e85b7ce8baef17e34744bdb30acdb87d88acc49d234ffe5f68aba5088eb5839",
+      "local_map_sha256": "e0edaacc6dd07d610e9a4d0814a093e0f6824c7d731b2c45f2f5de2b8465404b",
+      "ci_map_sha256": "900f5ee80d636ffd3ab593e18a91c1bd090e20a2a3b27e873036b2412fe647e1",
+      "source_manifest_sha256": "cd74cc558fc3ed3721a0bb292a5692956df70380c06e3aac948ccd79f0325779",
+      "production_input_maps_identical": true,
+      "ci_build_clean": true,
+      "local_build_clean": false,
+      "rodata_input_sections_compared": 821,
+      "changed_string_sections": [
+        {
+          "section_object": ".rodata._ZN8SPIClassC2Eh.str1.4 libSPI.a(SPI.cpp.o)",
+          "local_bytes": 169,
+          "ci_bytes": 145,
+          "delta_local_minus_ci": 24,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata._ZN7TwoWire5writeEh.str1.4 libWire.a(Wire.cpp.o)",
+          "local_bytes": 167,
+          "ci_bytes": 139,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata._ZN14HardwareSerialC2Eh.str1.4 libFrameworkArduino.a(HardwareSerial.cpp.o)",
+          "local_bytes": 121,
+          "ci_bytes": 94,
+          "delta_local_minus_ci": 27,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.__pinMode.str1.4 libFrameworkArduino.a(esp32-hal-gpio.c.o)",
+          "local_bytes": 211,
+          "ci_bytes": 183,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.__attachInterruptFunctionalArg.str1.4 libFrameworkArduino.a(esp32-hal-gpio.c.o)",
+          "local_bytes": 391,
+          "ci_bytes": 364,
+          "delta_local_minus_ci": 27,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.i2c_slave_handle_rx_fifo_full.str1.4 libFrameworkArduino.a(esp32-hal-i2c-slave.c.o)",
+          "local_bytes": 165,
+          "ci_bytes": 141,
+          "delta_local_minus_ci": 24,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.i2cInit.str1.4 libFrameworkArduino.a(esp32-hal-i2c.c.o)",
+          "local_bytes": 270,
+          "ci_bytes": 242,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.ledcSetup.str1.4 libFrameworkArduino.a(esp32-hal-ledc.c.o)",
+          "local_bytes": 267,
+          "ci_bytes": 239,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.enableLoopWDT.str1.4 libFrameworkArduino.a(esp32-hal-misc.c.o)",
+          "local_bytes": 175,
+          "ci_bytes": 147,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.uartSetFastReading.str1.4 libFrameworkArduino.a(esp32-hal-uart.c.o)",
+          "local_bytes": 159,
+          "ci_bytes": 132,
+          "delta_local_minus_ci": 27,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        },
+        {
+          "section_object": ".rodata.addApbChangeCallback.str1.4 libFrameworkArduino.a(esp32-hal-cpu.c.o)",
+          "local_bytes": 227,
+          "ci_bytes": 199,
+          "delta_local_minus_ci": 28,
+          "strings_identical_after_prefix_normalization_and_null_padding_removal": true
+        }
+      ],
+      "string_pool_bytes_reduced": 297,
+      "linker_fill_bytes_reduced": 7,
+      "rodata_bytes_reduced": 304,
+      "all_other_allocated_section_sizes_identical": true,
+      "resource_contracts_identical": [
+        "format",
+        "target",
+        "compiler_sizeof",
+        "static_dram_bytes",
+        "iram_sections_bytes",
+        "startup_game_allocations_bytes",
+        "explicit_game_dma_and_task_stack_payload_bytes",
+        "runtime_heap",
+        "additional_runtime_costs",
+        "physical_operations"
+      ],
+      "binary_section_identity": {
+        ".iram0.text": false,
+        ".flash.text": false,
+        ".dram0.data": false,
+        ".flash.rodata": false,
+        ".flash.appdesc": true
+      }
+    }
+  },
+  "interpretation": "Framework log/assertion file-path strings and linker fill account exactly for the 304-byte rodata/application size difference. These are separately built, nonidentical firmware binaries; relocated address literals and ELF/debug identities also differ. No bit-identical machine-code or physical-behavior claim."
+}

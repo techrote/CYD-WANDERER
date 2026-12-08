@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "archive": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/distributions/f6bffcf0/CYD-VOXEL-TANGENTS-001-BROWSER.zip",
+  "archive_sha256": "49179b93cc8e3bd75b13abf9fd74bd885140dd76bbf4efea1c46e425073bca7f",
+  "archive_bytes": 5987582,
+  "verifier_receipt": "evidence/package-final/verification.json",
+  "verifier_receipt_sha256": "61a48419bf6cbcb4f4c65d7fc696cf82e61aaa798fb7b185ab0cc539ccd1c669",
+  "verified_source": {
+    "git_verified": true,
+    "production_input_inventory_verified": true,
+    "targets": [
+      {
+        "target": "web",
+        "inputs": 26,
+        "bound_outputs": 7,
+        "build_dirty": true,
+        "source_sha256": "43a2e11936954f19affc16033a04f2be2973def6173fed8d577673c46ee49f26"
+      }
+    ],
+    "package_sources": {
+      "inputs": 45,
+      "copied_files": 43,
+      "git_verified": true,
+      "generator_bound": true,
+      "donors_match_committed_intake": true,
+      "sha256sums": "PASS"
+    },
+    "candidate_commit": "f6bffcf0a5f635e6dd6e3819a9bf587491f6a629",
+    "candidate_tree": "eda7ee378e5e1bebbce38fc41a8dac0df15f140d"
+  },
+  "verified_extracted_root": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/package-verification/extracted-kcqvirby/CYD-VOXEL-TANGENTS-001-BROWSER",
+  "browser_test_script_sha256": "55d3e32732849854aea8673d20448baeca6b3f1d0cc9676d7530498cbbf1686d",
+  "browser_report_sha256": "204fdcef3d0814c3316f87b1a86f8ddb2ccb69d7bcf0a09519e221c77d2cf042",
+  "checks_passed": 28,
+  "complete_routes": 8,
+  "all_route_final_statuses_match_prior_firefox_and_ci_chromium": true,
+  "seven_raw_scene_pngs_identical": {
+    "mode0-scene0-opening-320x240.png": true,
+    "mode0-scene1-opening-320x240.png": true,
+    "mode0-scene2-opening-320x240.png": true,
+    "mode1-scene0-middle-320x240.png": true,
+    "mode1-scene1-middle-320x240.png": true,
+    "mode1-scene2-service-tunnel-middle-320x240.png": true,
+    "mode2-scene0-opening-320x240.png": true
+  },
+  "utc_start": "2026-12-08T19:48:51Z",
+  "utc_end": "2026-12-08T19:49:16Z",
+  "browser_version": "153.0",
+  "source_manifest_sha256": "43a2e11936954f19affc16033a04f2be2973def6173fed8d577673c46ee49f26",
+  "embedded_wasm_wrapper_sha256": "eef806efef6b1427590b450187202ff32123bae1ffb8e51736664139312a76bb",
+  "scope": "Actual complete suite executed from final independently verified extracted ZIP using updated source-drift-failing runner; no runtime/source changes during execution."
+}
