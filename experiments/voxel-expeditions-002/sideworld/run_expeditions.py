@@ -131,6 +131,8 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT.parent / "build" / "sideworld-expeditions" / "evidence")
     parser.add_argument("--build-dir", type=Path, default=ROOT.parent / "build" / "sideworld-expeditions")
     parser.add_argument("--skip-sanitizer", action="store_true")
+    parser.add_argument("--keep-raw", action="store_true", help="Keep raw PPM/PGM outputs (the default; preserves caller receipts).")
+    parser.add_argument("--remove-raw", action="store_true", help="Remove raw files only after archiving; do not use with caller receipts.")
     parser.add_argument("--existing", action="store_true",
                         help="Package caller-generated evidence; caller's build receipt binds its executable.")
     args = parser.parse_args()
@@ -179,8 +181,9 @@ def main():
         if archive.testzip() is not None or set(archive.namelist()) != set(raw_hashes):
             raise RuntimeError("Raw capture archive inventory/CRC failure")
     # Keep complete raw captures in the verified ZIP, with independent SHA-256s.
-    for path in raw:
-        path.unlink()
+    if args.remove_raw and not args.keep_raw:
+        for path in raw:
+            path.unlink()
     receipt = {"timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                "git_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip(),

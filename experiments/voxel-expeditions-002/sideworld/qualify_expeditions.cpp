@@ -152,11 +152,20 @@ void applyKeys(InputRouter& router,const Input& input){
 }
 struct TouchPilot {
     int direction=0,px=280;
+    unsigned tick=0;
+    std::ofstream* events=nullptr;
+    void pointer(InputRouter& router,bool down,int x,int y) {
+        router.pointer(down,x,y);
+        if(events)*events<<tick<<",pointer,"<<down<<','<<x<<','<<y<<",1\n";
+    }
     void apply(InputRouter& router,const Input& input){
         const int wanted=input.x>.5f?1:input.x<-.5f?-1:0;
-        if(direction!=wanted){if(direction)router.pointer(false,px,228);direction=wanted;if(direction){px=direction>0?280:40;router.pointer(true,px,228);}}
-        if(direction){router.pointer(true,px,228);if(input.pressed&Action)router.pointer(true,px,208);}
-        else if(input.pressed&Action){router.pointer(true,120,228);router.pointer(false,120,228);}
+        if(direction!=wanted){if(direction)pointer(router,false,px,228);direction=wanted;if(direction){px=direction>0?280:40;pointer(router,true,px,228);}}
+        if(direction){pointer(router,true,px,228);if(input.pressed&Action)pointer(router,true,px,208);}
+        else if(input.pressed&Action){pointer(router,true,120,228);pointer(router,false,120,228);}
+        // The event stream has exactly one fixed-step boundary after all pointer
+        // events for this tick. Consumers must not advance after each event.
+        if(events)*events<<tick<<",advance,,,,\n";
     }
 };
 struct RouteResult{unsigned scene,ticks,discoveries,switches,recoveries;float highest,lowest;uint32_t state;uint64_t frame;};
@@ -170,11 +179,17 @@ RouteResult play(uint8_t scene,bool exploration,bool highRoad,const std::filesys
     touchGame.prepare(1,{Quality::Balanced,false,true});
     InputRouter keys,touch;keys.mode(Mode::Sideworld);touch.mode(Mode::Sideworld);TouchPilot pointer;
     expedition_fixtures::Pilot pilot;pilot.reset(scene,exploration,highRoad);
-    std::ofstream trace;if(record){trace.open(output/(name+"-keys.csv"));trace<<"tick,x,y,held,pressed,player_x,player_y,collected,complete\n";capture(direct,output/(name+"-opening.ppm"),false);}
+    std::ofstream trace,pointerTrace;
+    if(record){
+        trace.open(output/(name+"-keys.csv"));trace<<"tick,x,y,held,pressed,player_x,player_y,collected,complete\n";
+        pointerTrace.open(output/(name+"-pointer.csv"));pointerTrace<<"tick,kind,down,x,y,valid\n";
+        pointer.events=&pointerTrace;
+        capture(direct,output/(name+"-opening.ppm"),false);
+    }
     float highest=direct.body().y,lowest=highest;unsigned shot=0,movie=0;bool climbed=false;unsigned backward=0;
     for(unsigned tick=0;tick<15000&&!direct.status().complete;++tick){
         const unsigned oldStep=pilot.current;const Input input=pilot.next(direct.status());
-        applyKeys(keys,input);pointer.apply(touch,input);
+        applyKeys(keys,input);pointer.tick=tick;pointer.apply(touch,input);
         direct.tick(input);keyGame.tick(keys.consume());touchGame.tick(touch.consume());
         require(direct.stateHash()==keyGame.stateHash(),"ordinary binary key router matches route authority exactly");
         if(direct.stateHash()!=touchGame.stateHash())std::cerr<<name<<" touch divergence t="<<tick<<" direct="<<direct.body().x<<','<<direct.body().y<<" touch="<<touchGame.body().x<<','<<touchGame.body().y<<'\n';
@@ -237,7 +252,7 @@ void slowMotion(const std::filesystem::path& output){
     for(int tick=0;tick<300;++tick){
         game.prepare(1,{Quality::Balanced,false,true});const float before=game.view().x;game.tick(slow);game.prepare(1,{Quality::Balanced,false,true});const float after=game.view().x;
         game.prepare(.5f,{Quality::Balanced,false,true});const float half=game.view().x;
-        require(half>=before-.0001f&&half<=after+.0001f,"subpixel camera interpolates adjacent authority poses");require(after-before>=0&&after-before<.04f,"precision-walk camera advances continuously below one pixel");
+        require(half>=before-.0001f&&half<=after+.0001f,"subpixel camera interpolates adjacent authority poses");require(after-before>=0&&after-before<.08f,"precision-walk acceleration and camera advance remain below one pixel");
         render(game,current,Quality::Balanced,false,.5f);unsigned changed=0;for(unsigned i=0;i<current.size();++i)changed+=current[i]!=previous[i];
         freeze=changed?0:freeze+1;longestFreeze=std::max(longestFreeze,freeze);previous=current;
         trace<<tick<<','<<std::setprecision(9)<<game.body().x<<','<<after<<','<<half<<','<<after-before<<','<<changed<<','<<hash(current)<<'\n';

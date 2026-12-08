@@ -48,7 +48,7 @@ def source_inputs(target):
         paths += list((ROOT / 'platform/esp32').glob('*'))
     if target == 'host':
         paths += [ROOT / 'platform/native.cpp']
-        for folder in ('aviator', 'sideworld', 'isometric', 'tests'):
+        for folder in ('aviator', 'sideworld', 'isometric', 'tests', 'research'):
             paths += [p for p in (ROOT / folder).rglob('*')
                       if p.suffix in ('.cpp', '.hpp', '.h')]
     if target == 'firmware':
@@ -104,11 +104,13 @@ def host(args):
         ('aviator/test_parallel.cpp', ['aviator/aviator.cpp'], [], False),
         ('aviator/inspect_aviator.cpp', ['aviator/aviator.cpp'], [], True),
         ('aviator/test_expedition.cpp', ['common/engine.cpp','aviator/aviator.cpp'], ['-DTANGENT_ONLY=0'], True),
+        ('aviator/test_discoveries.cpp', ['common/engine.cpp','aviator/aviator.cpp'], ['-DTANGENT_ONLY=0'], True),
         ('aviator/test_touch_expedition.cpp', ['common/engine.cpp','aviator/aviator.cpp'], ['-DTANGENT_ONLY=0'], True),
         ('sideworld/qualify.cpp', ['sideworld/sideworld.cpp'], [], True),
         ('sideworld/qualify_expeditions.cpp', ['sideworld/sideworld.cpp'], [], True),
         ('isometric/test_isometric.cpp', ['isometric/isometric.cpp'], [], True),
         ('isometric/test_expedition.cpp', ['isometric/isometric.cpp'], [], True),
+        ('research/volumetric/test_cave.cpp', ['research/volumetric/cave.cpp'], [], True),
         ('tests/test_engine.cpp', CORE + ['vendor/visions/src/pipeline.cpp',
                                        'vendor/visions/src/byte_order.cpp'], [], False),
         ('tests/input_review_test.cpp', [], [], False),

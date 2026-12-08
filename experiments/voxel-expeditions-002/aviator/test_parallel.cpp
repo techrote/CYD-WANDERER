@@ -84,7 +84,7 @@ int main() {
     unsigned checks=0;
     std::printf("{\n  \"object_bytes\": %zu,\n  \"worker\": \"one persistent native std::thread, synchronous join\",\n  \"scope\": \"projection preparation only; rows measured separately; no LCD\",\n  \"fixtures\": [\n",sizeof(Aviator));
     unsigned fixture=0;
-    for(unsigned scene=0;scene<3;++scene) for(unsigned checkpoint: {240u,720u}) {
+    for(unsigned scene=0;scene<Aviator::SceneCount;++scene) for(unsigned checkpoint: {240u,720u}) {
         game->reset(scene,tangents::aviator::FixtureSeed);
         for(unsigned tick=0;tick<checkpoint;++tick) game->tick(tangents::aviator::expeditionInput(*game));
         const uint64_t state=game->stateHash();
@@ -116,13 +116,13 @@ int main() {
             std::printf("    {\"scene\": %u, \"tick\": %u, \"quality\": %u, \"state_hash\": \"%016llx\", \"frame_hash\": \"%016llx\", \"samples\": %u, \"sequential_ms\": {\"p50\": %.5f, \"p95\": %.5f, \"p99\": %.5f}, \"joined_ms\": {\"p50\": %.5f, \"p95\": %.5f, \"p99\": %.5f}, \"rows_and_hash_ms_p50\": %.5f}%s\n",
                 scene,checkpoint,quality,(unsigned long long)state,(unsigned long long)expected,work.terrainSamples,
                 percentile(sequential,.50),percentile(sequential,.95),percentile(sequential,.99),
-                percentile(parallel,.50),percentile(parallel,.95),percentile(parallel,.99),percentile(rowTimes,.5),++fixture==18?"":",");
+                percentile(parallel,.50),percentile(parallel,.95),percentile(parallel,.99),percentile(rowTimes,.5),++fixture==Aviator::SceneCount*2*3?"":",");
         }
         // The join has completed before scene storage is regenerated.
-        assert(!executor.working);game->reset((scene+1)%3,91);++checks;
+        assert(!executor.working);game->reset((scene+1)%Aviator::SceneCount,91);++checks;
     }
     for(unsigned i=0;i<90;++i) {
-        game->reset(i%3,i+1);game->prepareParallel(float(i%3)/2,{},&executor);
+        game->reset(i%Aviator::SceneCount,i+1);game->prepareParallel(float(i%3)/2,{},&executor);
         assert(!executor.working&&game->invariant());++checks;
         game->cancelInput();
     }

@@ -37,6 +37,12 @@ jobs:
           python-version: '3.12'
       - name: Native campaigns, original routes, and actual adapter witnesses
         run: python tools/build.py host
+      - name: Install native visual review dependency
+        if: always()
+        run: python -m pip install Pillow==11.3.0
+      - name: Actual native RGB565 visual review
+        if: always()
+        run: python tools/preview_native.py
       - name: Matched twenty-scene phase benchmarks
         run: python tools/run_benchmarks.py --output build/benchmarks
       - name: Independent Mesa row-cache comparison
@@ -48,6 +54,7 @@ jobs:
           path: |
             experiments/voxel-expeditions-002/build/native
             experiments/voxel-expeditions-002/build/benchmarks
+            experiments/voxel-expeditions-002/build/visual-review
             experiments/voxel-expeditions-002/isometric/evidence/cache
 
   sanitize:

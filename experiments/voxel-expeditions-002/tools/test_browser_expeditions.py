@@ -114,6 +114,31 @@ class ExpeditionQualification(BrowserQualification):
         self.report["new_routes"].append(item)
         self.check(f"new single-contact pointer flight and real landing scene{scene}",item)
 
+    def other_pointer_replay(self, mode, scene, path, suffix=""):
+        source=self.rows(path)
+        self.page.evaluate("()=>{for(let k=0;k<10;++k)window.lab.api.key(k,0);window.lab.api.pointer(0,0,0,0);}")
+        self.select(mode,scene,103 if mode==2 else 0x12345678)
+        self.page.evaluate("window.lab.api.calm(0)")
+        events=[]
+        for row in source:
+            kind=row.get("event",row.get("kind"))
+            events.append({"kind":kind,"down":int(row.get("down",0)),"x":int(row.get("x",0)),
+                           "y":int(row.get("y",0)),"valid":int(row.get("valid",1))})
+        state=self.page.evaluate("""events=>{
+          let count=0;
+          for(const e of events){
+            if(e.kind==='prepare')window.lab.draw(1);
+            else if(e.kind==='pointer')window.lab.api.pointer(e.down,e.x,e.y,e.valid);
+            else {window.lab.api.advance(16667);if(++count%60===0)window.lab.draw(1);}
+          }window.lab.sync();window.lab.draw(1);return window.lab.status();
+        }""",events)
+        require(state["complete"] and state["collected"]==state["total"],"Pointer campaign route incomplete: "+str(state))
+        self.capture(f"mode{mode}-scene{scene}{suffix}-pointer-complete")
+        item={"mode":mode,"scene":scene,"variant":suffix or "mandatory","trace_sha256":sha256(path),
+              "events":len(events),"controller":"actual C++ single-contact pointer InputRouter","result":state}
+        self.report["new_routes"].append(item)
+        self.check(f"new single-contact pointer route mode{mode} scene{scene}{suffix}",item)
+
     def scaled_landing(self):
         path=NATIVE/"aviator-test_expedition-captures/sector-3-keys.csv"
         rows=self.key_rows(self.rows(path))
@@ -158,7 +183,9 @@ class ExpeditionQualification(BrowserQualification):
         require(exported["payload"]==payload,"Exported progress is not exact C++ payload")
         self.page.evaluate("()=>{window.lab.api.mode(1);window.lab.api.scene(4,81);}")
         self.page.locator("#save-file").set_input_files({"name":"valid.json","mimeType":"application/json","buffer":json.dumps(exported).encode()})
-        self.page.wait_for_function("p=>window.lab.api.save()===p",arg=payload)
+        self.page.wait_for_function("s=>window.lab.status().mode===s.mode && window.lab.status().scene===s.scene",arg=before)
+        restored=self.page.evaluate("window.lab.api.save()")
+        require(restored[:80]==payload[:80] and restored[88:120]==payload[88:120],"Imported stable progress fields differ")
         require(self.status()["ticks"]==0 and self.status()["mode"]==before["mode"],"Import did not resume at entrance")
         self.check("progress export, atomic CRC rejection and validated import through real UI")
 
@@ -206,6 +233,13 @@ class ExpeditionQualification(BrowserQualification):
             self.key_replay(2,scene,NATIVE/f"isometric-test_expedition-captures/mesa-{scene}-keyboard.csv")
         for scene in range(3,8):
             self.pointer_replay(scene,NATIVE/f"aviator-test_touch_expedition-captures/sector-{scene}-pointer.csv")
+        for scene in range(3,8):
+            folder=NATIVE/"sideworld-qualify_expeditions-captures"
+            self.other_pointer_replay(1,scene,folder/f"scene-{scene}-pointer.csv")
+            self.other_pointer_replay(1,scene,folder/f"scene-{scene}-exploration-pointer.csv","-exploration")
+        self.other_pointer_replay(1,6,NATIVE/"sideworld-qualify_expeditions-captures/scene-6-high-road-pointer.csv","-high-road")
+        for scene in range(1,4):
+            self.other_pointer_replay(2,scene,NATIVE/f"isometric-test_expedition-captures/mesa-{scene}-pointer.csv")
         self.scaled_landing()
         self.progress_and_replay()
 

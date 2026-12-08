@@ -43,6 +43,28 @@ unsigned Engine::expeditionCompleted()const{
  for(unsigned s=first;s<sceneCount();++s)if(completed_[unsigned(mode_)]&(1u<<s))++count;
  return count;
 }
+unsigned Engine::optionalCount()const{
+ unsigned mask=0;
+ switch(mode_){
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 0
+ case Mode::Aviator:mask=storage_.aviator.optionalDiscoveries();break;
+#endif
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 1
+ case Mode::Sideworld:mask=storage_.sideworld.discoveryMask();break;
+#endif
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 2
+ case Mode::Isometric:mask=storage_.isometric.discoveryMask();break;
+#endif
+ default:break;}
+ unsigned count=0;for(;mask;mask>>=1)count+=mask&1u;return count;
+}
+unsigned Engine::optionalTotal()const{
+ const auto s=status();if(s.scene<firstExpeditionScene(mode_))return 0;
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 1
+ if(mode_==Mode::Sideworld)return sideworld::expeditionLayout(s.scene).archiveCount;
+#endif
+ return 2;
+}
 bool Engine::continueExpedition(){
  if(!mutableNow())return false;
  unsigned first=firstExpeditionScene(mode_);if(first>=sceneCount())first=0;

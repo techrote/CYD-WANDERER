@@ -47,6 +47,7 @@ class Engine {
   uint32_t progressRevision()const{return progressRevision_;}
   unsigned expeditionCompleted()const;
   unsigned expeditionTotal()const;
+  unsigned optionalCount()const;unsigned optionalTotal()const;
   static uint8_t firstExpeditionScene(Mode m){return m==Mode::Isometric?1:3;}
   void menu();void help();void focusLost();void key(Key,bool down);
   void pointer(bool down,int x,int y,bool valid=true);

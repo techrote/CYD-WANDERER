@@ -103,13 +103,20 @@ void keyboard(unsigned scene,const std::string& directory){
   check(game.status().complete&&game.discoveryMask()==(scene?3:0));
   std::printf("keyboard_router_scene=%u ticks=%u complete=1 archives=%u collisions=%u\n",scene,game.status().ticks,unsigned(game.discoveryMask()),game.status().collisions);
 }
-void touch(unsigned scene){
+void touch(unsigned scene,const std::string& directory){
   Isometric game;game.reset(scene,103);InputRouter router;router.mode(Mode::Isometric);
+  std::ofstream trace;
+  if(!directory.empty()){trace.open(directory+"/mesa-"+std::to_string(scene)+"-pointer.csv");check(bool(trace));trace<<std::setprecision(std::numeric_limits<float>::max_digits10)<<"event,down,x,y,valid,ticks,state_x,state_z,height,relays,archives,gates,complete\n";}
+  const auto record=[&](const char* event,bool down=false,int x=0,int y=0){
+    if(trace){const auto s=game.status();trace<<event<<','<<int(down)<<','<<x<<','<<y<<",1,"<<s.ticks<<','<<s.x<<','<<s.z<<','<<s.y<<','<<s.collected<<','<<unsigned(game.discoveryMask())<<','<<unsigned(game.openGateMask())<<','<<s.complete<<'\n';}
+  };
+  const auto pointer=[&](bool down,int x,int y){router.pointer(down,x,y);record("pointer",down,x,y);};
+  const auto advance=[&](){game.tick(router.consume());record("tick");};
   const auto path=fixture::route(scene);unsigned taps=0;
   for(unsigned point=0;point<path.count;++point){const auto target=path.points[point];unsigned hops=0;
     while(!fixture::arrived(game.status(),target)&&++hops<150){
       const auto s=game.status();const float dx=target.x-s.x,dz=target.z-s.z;
-      game.prepare(1,RenderSettings{});int sx=0,sy=0,cx=0,cz=0;bool visible=false;
+      game.prepare(1,RenderSettings{});record("prepare");int sx=0,sy=0,cx=0,cz=0;bool visible=false;
       const float distance=std::sqrt(dx*dx+dz*dz);
       // A tall foreground column can hide a road cell. Select a farther visible
       // top on the same safe line instead of selecting invisible terrain.
@@ -125,17 +132,17 @@ void touch(unsigned scene){
           if(y>=16&&y<216&&game.pick(x,y,pickX,pickZ)&&pickX==cx&&pickZ==cz){sx=x;sy=y;visible=true;break;}}
       }
       if(!visible){std::fprintf(stderr,"TOUCH scene%u point%u no safe visible target at %.2f %.2f goal %.2f %.2f\n",scene,point,s.x,s.z,target.x,target.z);std::abort();}
-      router.pointer(true,sx,sy);router.pointer(false,sx,sy);game.tick(router.consume());++taps;
-      unsigned ticks=0;while(game.targetActive()&&++ticks<240)game.tick(router.consume());
+      pointer(true,sx,sy);pointer(false,sx,sy);advance();++taps;
+      unsigned ticks=0;while(game.targetActive()&&++ticks<240)advance();
       if(ticks>=240||game.targetBlocked()){auto st=game.status();std::fprintf(stderr,"TOUCH scene%u point%u blocked next%d %d at%.2f %.2f\n",scene,point,cx,cz,st.x,st.z);std::abort();}
       // Arrival uses gentle deceleration after the persistent target clears.
-      for(unsigned settle=0;settle<24;++settle)game.tick(router.consume());
+      for(unsigned settle=0;settle<24;++settle)advance();
     }
     if(hops>=150){std::fprintf(stderr,"TOUCH scene%u point%u repeated hops\n",scene,point);std::abort();}
-    if(target.survey){router.pointer(true,120,228);router.pointer(false,120,228);game.tick(router.consume());}
+    if(target.survey){pointer(true,120,228);pointer(false,120,228);advance();}
   }
   check(game.status().complete&&game.discoveryMask()==(scene?3:0)&&game.status().collisions==0);
   std::printf("single_contact_router_scene=%u ticks=%u visible_top_taps=%u complete=1 archives=%u collisions=0\n",scene,game.status().ticks,taps,unsigned(game.discoveryMask()));
 }
 }
-int main(int argc,char** argv){gates();for(unsigned s=0;s<Isometric::SceneCount;++s){route(s,argc>1?argv[1]:"");keyboard(s,argc>1?argv[1]:"");touch(s);}std::printf("MESA EXPEDITIONS PASS checks=%llu\n",static_cast<unsigned long long>(checks));}
+int main(int argc,char** argv){gates();for(unsigned s=0;s<Isometric::SceneCount;++s){route(s,argc>1?argv[1]:"");keyboard(s,argc>1?argv[1]:"");touch(s,argc>1?argv[1]:"");}std::printf("MESA EXPEDITIONS PASS checks=%llu\n",static_cast<unsigned long long>(checks));}

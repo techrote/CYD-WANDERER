@@ -105,6 +105,10 @@ struct SectorPlan {
     int16_t landmarkX,landmarkZ;
 };
 using Challenge=Aviator::Challenge;
+constexpr int16_t DiscoverySites[5][2][2]={
+    {{42,67},{83,17}}, {{16,57},{76,15}}, {{24,61},{72,16}},
+    {{64,73},{116,52}}, {{22,50},{90,107}}
+};
 constexpr SectorPlan Sectors[5] = {
     {25,14, {{37,44,8,5,Challenge::Contour,25,24,0},
              {91,43,24,6,Challenge::Survey,0,0,0},
@@ -157,8 +161,8 @@ const char* Aviator::sceneBrief(uint8_t scene) {
         "Survey five heights among solid foundry towers.",
         "Trace a lava-cut ravine, inspect the caldera and land at West Camp.",
         "Skim two sea channels, observe the island crown and land at Lantern Quay.",
-        "Follow the low passes, study the mineral citadel and land on the west mesa.",
-        "Trace the supply cuts, inspect the north stacks and settle at Service Camp.",
+        "Cross the high southeast mesa, trace the west cut and land on the northern terrace.",
+        "Fly the eastbound supply cut, climb the south stacks and return to Service Camp.",
         "Climb from the south pass, cross the summit, trace the east ridge and land at the high refuge."
     };
     return briefs[scene%SceneCount];
@@ -352,6 +356,23 @@ void Aviator::buildExpeditionWorld() {
         const unsigned index=unsigned(z*MapSide+x);
         heights_[index]=uint8_t(clamp(h,0,96));storeMaterial(index,unsigned(mat));
     }
+    // Optional archaeology is represented by visible, collision-authoritative
+    // three-cell signal spires off the required routes. The checkerboard foot
+    // and gold cap can be approached from above; no invisible trigger is the
+    // only indication that something is there.
+    for(unsigned beacon=0;beacon<DiscoveryCount;++beacon) {
+        const int cx=DiscoverySites[sector][beacon][0],cz=DiscoverySites[sector][beacon][1];
+        int floor=0;
+        for(int dz=-1;dz<=1;++dz)for(int dx=-1;dx<=1;++dx)
+            floor=std::max(floor,terrainHeight(cx+dx,cz+dz));
+        floor=std::min(floor,88);
+        for(int dz=-1;dz<=1;++dz)for(int dx=-1;dx<=1;++dx) {
+            const unsigned index=unsigned((cz+dz)*MapSide+cx+dx);
+            const bool core=dx==0&&dz==0;
+            heights_[index]=uint8_t(floor+(core?8:2));
+            storeMaterial(index,core?4:7);
+        }
+    }
     for(unsigned i=0;i<GateCount;++i) {
         gates_[i]=plan.objectives[i];
         gates_[i].altitude=int16_t(terrainHeight(gates_[i].x,gates_[i].z)+gates_[i].altitude);
@@ -368,9 +389,9 @@ void Aviator::buildExpeditionWorld() {
 
 Aviator::Gate Aviator::discovery(unsigned index) const {
     if(scene_<OriginalSceneCount) return {};
-    const int x=index%DiscoveryCount?78:35;
-    const int z=index%DiscoveryCount?16:69;
-    return {int16_t(x),int16_t(z),int16_t(terrainHeight(x,z)+13),5};
+    const int x=DiscoverySites[scene_-OriginalSceneCount][index%DiscoveryCount][0];
+    const int z=DiscoverySites[scene_-OriginalSceneCount][index%DiscoveryCount][1];
+    return {int16_t(x),int16_t(z),int16_t(terrainHeight(x,z)+13),6};
 }
 
 Aviator::Gate Aviator::displayGate(unsigned index) const {
@@ -406,7 +427,7 @@ void Aviator::updateChallenges(const Input& input) {
         const auto d=discovery(i);
         const int64_t dx=(int64_t(pose_.x)-d.x*Q)/256,dz=(int64_t(pose_.z)-d.z*Q)/256;
         const int64_t dy=(int64_t(pose_.altitude)-d.altitude*Q)/256;
-        if(dx*dx+dz*dz+dy*dy<=int64_t(6*256)*int64_t(6*256)) discovered_|=uint16_t(1u<<i);
+        if(dx*dx+dz*dz+dy*dy<=int64_t(d.radius*256)*int64_t(d.radius*256)) discovered_|=uint16_t(1u<<i);
     }
     if(visited_==AllGates) return;
     const unsigned current=nextGate();const Gate& g=gates_[current];
