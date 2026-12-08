@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Create source-bound recordings, native atlases and usable input replays.
+
+Every image originates from the C++ RGB565 renderer. Desktop-only conversion,
+video encoding and staging allocations are excluded from firmware.
+"""
+from __future__ import annotations
+import base64
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+from PIL import Image, ImageDraw
+from build import source_inputs, git_value, digest
+
+ROOT=Path(__file__).resolve().parents[1]
+NATIVE=ROOT/"build/native"
+OUT=ROOT/"build/media"
+COMMANDS=[]
+
+def run(command, **kwargs):
+    command=list(map(str,command));COMMANDS.append(command)
+    print("+ "+" ".join(command),flush=True)
+    subprocess.run(command,cwd=ROOT,check=True,**kwargs)
+
+def copy(source,destination):
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(source,destination)
+
+def sources():
+    result=source_inputs("host")
+    for name in ("tools/build_media.py","sideworld/run_expeditions.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py"):
+        result[name]=digest(ROOT/name)
+    return result
+
+def native_dependency():
+    path=NATIVE/"build-receipt.json"
+    receipt=json.loads(path.read_text())
+    if receipt["commit"]!=git_value("rev-parse","HEAD") or receipt["target"]!="host":
+        raise ValueError("Native evidence is not from this exact source commit")
+    for name,sha in receipt["inputs"].items():
+        if digest(ROOT/name)!=sha:raise ValueError("Native source changed: "+name)
+    for name,sha in receipt["outputs"].items():
+        if digest(NATIVE/name)!=sha:raise ValueError("Native output changed: "+name)
+    copy(path,OUT/"evidence/native-build-receipt.json")
+    return {"receipt_sha256":digest(path),"commit":receipt["commit"],"tree":receipt["tree"],
+            "verified_outputs":len(receipt["outputs"])}
+
+def encode(command,video,fps,input_kind,log):
+    video.parent.mkdir(parents=True,exist_ok=True)
+    encoder=["ffmpeg","-y","-loglevel","error"]
+    if input_kind=="ppm":
+        encoder+=["-f","image2pipe","-framerate",str(fps),"-vcodec","ppm","-i","pipe:0"]
+    else:
+        encoder+=["-f","rawvideo","-pixel_format","rgb24","-video_size","320x240","-framerate",str(fps),"-i","pipe:0"]
+    encoder+=["-an","-c:v","libx264","-preset","medium","-crf","16","-pix_fmt","yuv420p",str(video)]
+    COMMANDS.extend([list(map(str,command)),encoder])
+    with log.open("w") as stderr,video.with_suffix(".encoder.log").open("w") as encoding:
+        producer=subprocess.Popen(list(map(str,command)),cwd=ROOT,stdout=subprocess.PIPE,stderr=stderr)
+        consumer=subprocess.Popen(encoder,stdin=producer.stdout,stdout=subprocess.DEVNULL,stderr=encoding)
+        producer.stdout.close()
+        result=consumer.wait()
+        if result:producer.terminate()
+        produced=producer.wait()
+    if result or produced:raise RuntimeError("Actual recording/encoder failed: "+str(log))
+    if video.stat().st_size==0:raise ValueError("Empty recording")
+    info=subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries",
+          "stream=width,height,nb_frames,r_frame_rate,duration","-of","json",str(video)],text=True)
+    details=json.loads(info)
+    if any(s["width"]!=320 or s["height"]!=240 for s in details["streams"]):raise ValueError("Recording size changed")
+    video.with_suffix(".video.json").write_text(json.dumps({"source":"actual C++ RGB565 rows",
+          "encoding":"H.264 yuv420p lossy display copy; PNG and frame hashes retain source evidence",
+          "simulation_hz":60,"capture_fps":fps,"stream":details,"producer_log":log.name},indent=2)+"\n")
+
+def png(source,destination):
+    with Image.open(source) as frame:
+        if frame.size!=(320,240):raise ValueError("Non-native frame dimensions")
+        destination.parent.mkdir(parents=True,exist_ok=True);frame.save(destination)
+
+def atlas():
+    frames=[]
+    for mode,count in ((0,8),(1,8),(2,4)):
+        for scene in range(count):
+            source=NATIVE/"lab"/f"mode{mode}-scene{scene}.ppm"
+            png(source,OUT/"atlas"/(source.stem+".png"))
+            frames.append((f"MODE {mode} / SCENE {scene}",source))
+    sheet=Image.new("RGB",(1280,260*5),(8,17,28));draw=ImageDraw.Draw(sheet)
+    for i,(label,path) in enumerate(frames):
+        x=(i%4)*320;y=(i//4)*260
+        with Image.open(path) as frame:sheet.paste(frame,(x,y+20))
+        draw.text((x+6,y+5),label,fill=(220,238,232))
+    sheet.save(OUT/"atlas/native-atlas.png")
+    for mode in (0,1,2):
+        selected=[p for label,p in frames if p.name.startswith(f"mode{mode}-")]
+        rows=(len(selected)+2)//3
+        sheet=Image.new("RGB",(960,260*rows),(8,17,28));draw=ImageDraw.Draw(sheet)
+        for i,path in enumerate(selected):
+            x=(i%3)*320;y=(i//3)*260
+            with Image.open(path) as frame:sheet.paste(frame,(x,y+20))
+            draw.text((x+6,y+5),path.stem,fill=(220,238,232))
+        sheet.save(OUT/"atlas"/f"mode{mode}-atlas.png")
+
+def input_json(path,mode,scene,kind):
+    with path.open(newline="") as stream:rows=list(csv.DictReader(stream))
+    events=[];ticks=0;previous=[False]*10
+    if kind=="keys":
+        for ticks,row in enumerate(rows):
+            x=float(row.get("input_x",row.get("x",0)));y=float(row.get("input_y",row.get("y",0)))
+            throttle=float(row.get("throttle",0));held=int(row["held"]);pressed=int(row["pressed"]);bits=held|pressed
+            next_keys=[x<0,x>0,y>0,y<0,bool(bits&1),bool(bits&2),bool(held&4),bool(bits&8),throttle>0,throttle<0]
+            for key,down in enumerate(next_keys):
+                if down!=previous[key]:events.append({"at":ticks,"type":"key","key":key,"down":int(down)})
+            previous=next_keys
+        ticks=len(rows)
+    else:
+        for row in rows:
+            event=row.get("event",row.get("kind"))
+            if event=="prepare":events.append({"at":ticks,"type":"frame","alpha":1})
+            elif event in ("advance","tick") or ("down" in row and int(row["down"])<0):ticks+=1
+            else:
+                events.append({"at":ticks,"type":"pointer","down":int(row["down"]),
+                               "x":int(row["x"]),"y":int(row["y"]),"valid":int(row.get("valid",1))})
+    if ticks<1 or ticks>216000 or len(events)>50000:raise ValueError("Replay exceeds evaluator capacity")
+    data={"format":"CYD-VOXEL-EXPEDITIONS-002-INPUT","version":1,"mode":mode,"scene":scene,
+          "seed":103 if mode==2 else 0x12345678,"quality":1,"calm":False,"guidance":True,
+          "events":events,"ticks":ticks,"source_trace_sha256":digest(path),
+          "scope":"ordinary control events; no pose/progress setter; accelerated witness timing is not human play duration"}
+    if kind=="keys" and mode in (1,2):
+        last=rows[-1]
+        data["final"]={"x":round(float(last["player_x"] if mode==1 else last["x"]),6),
+                       "y":round(float(last["player_y"] if mode==1 else last["height"]),6),
+                       "z":0 if mode==1 else round(float(last["z"]),6),
+                       "ticks":ticks,"collected":int(last["collected"] if mode==1 else last["relays"]),
+                       "complete":bool(int(last["complete"]))}
+    target=OUT/"replays"/f"mode{mode}-{path.stem}.json";target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(json.dumps(data,separators=(",",":"))+"\n")
+    return {"file":str(target.relative_to(OUT)),"mode":mode,"scene":scene,"ticks":ticks,"events":len(events)}
+
+def main():
+    if OUT.exists():raise SystemExit("Use a fresh build/media directory; previous evidence is not overwritten")
+    OUT.mkdir(parents=True)
+    initial=sources()
+    dependency=native_dependency()
+    atlas()
+    # Exact witness outputs and raw inputs remain separately inspectable.
+    for folder in sorted(NATIVE.glob("*-captures")):
+        for path in sorted(folder.glob("*")):
+            if path.suffix in (".json",".csv",".jsonl"):
+                copy(path,OUT/"evidence"/folder.name/path.name)
+    for path in sorted(NATIVE.glob("*.log")):copy(path,OUT/"evidence/native-logs"/path.name)
+    for path in sorted((ROOT/"build/benchmarks").glob("*")):
+        if path.suffix in (".json",".csv",".md",".log"):copy(path,OUT/"evidence/benchmarks"/path.name)
+    for path in sorted((ROOT/"build/mesa-cache").rglob("*")):
+        if path.is_file() and path.suffix in (".json",".csv",".md",".log",".patch"):copy(path,OUT/"evidence/mesa-cache"/path.name)
+    # Sideworld keeps raw PPMs, so the original native receipt still verifies.
+    side=NATIVE/"sideworld-qualify_expeditions-captures"
+    run([sys.executable,"sideworld/run_expeditions.py","--existing","--keep-raw","--output",side])
+    for path in sorted(side.iterdir()):
+        if path.is_file() and path.suffix in (".png",".gif",".mp4",".json",".csv",".zip"):
+            copy(path,OUT/"sideworld"/path.name)
+    flight=OUT/"flight"
+    run([sys.executable,"aviator/run_expedition_evidence.py","--output",flight,"--emit-previews"])
+    # Research executables are build intermediates; their compiled inputs and
+    # command lines remain in the producer receipt and native artifact.
+    shutil.rmtree(flight/"bin")
+    for scene in (3,7):
+        run(["ffmpeg","-y","-loglevel","error","-sseof","-10","-i",flight/f"aviator-{scene}-keys.mp4",
+             "-filter_complex","fps=15,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=none",
+             "-loop","0",flight/f"aviator-{scene}-approach.gif"])
+    mesa=OUT/"mesa";mesa.mkdir()
+    executable=ROOT/"build/record-mesa"
+    run(["g++","-std=c++17","-O2","-fno-fast-math","-ffp-contract=off",
+         "isometric/capture_expedition.cpp","isometric/isometric.cpp","-o",executable])
+    for scene in (1,3):
+        trace=NATIVE/f"isometric-test_expedition-captures/mesa-{scene}-keyboard.csv"
+        encode([executable,scene,trace,mesa/f"mesa-{scene}-frames.jsonl"],
+               mesa/f"mesa-{scene}.mp4",10,"rgb",mesa/f"mesa-{scene}.log")
+    replays=[]
+    for scene in range(3,8):
+        replays.append(input_json(NATIVE/f"aviator-test_expedition-captures/sector-{scene}-keys.csv",0,scene,"keys"))
+        replays.append(input_json(NATIVE/f"aviator-test_touch_expedition-captures/sector-{scene}-pointer.csv",0,scene,"pointer"))
+        for variant in ("","-exploration"):
+            replays.append(input_json(side/f"scene-{scene}{variant}-keys.csv",1,scene,"keys"))
+            replays.append(input_json(side/f"scene-{scene}{variant}-pointer.csv",1,scene,"pointer"))
+    for kind in ("keys","pointer"):replays.append(input_json(side/f"scene-6-high-road-{kind}.csv",1,6,kind))
+    for scene in range(4):
+        for kind in ("keyboard","pointer"):
+            replays.append(input_json(NATIVE/f"isometric-test_expedition-captures/mesa-{scene}-{kind}.csv",2,scene,"keys" if kind=="keyboard" else kind))
+    (OUT/"replays/INDEX.json").write_text(json.dumps(replays,indent=2)+"\n")
+    # The packaged gallery uses PNG/MP4; raw source frames are in native artifact.
+    for path in flight.glob("*.ppm"):path.unlink()
+    if sources()!=initial:raise ValueError("Source changed during evidence generation")
+    outputs={p.relative_to(OUT).as_posix():digest(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
+    receipt={"format":1,"target":"media","commit":git_value("rev-parse","HEAD"),"tree":git_value("rev-parse","HEAD^{tree}"),
+        "dirty":bool(git_value("status","--porcelain","--",".")),"inputs":initial,
+        "source_sha256":hashlib.sha256(json.dumps(initial,sort_keys=True).encode()).hexdigest(),"outputs":outputs,
+        "compiler":subprocess.check_output(["g++","--version"],text=True).splitlines()[0],"commands":COMMANDS,
+        "dependency":dependency,"utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"physical_operations":[]}
+    (OUT/"build-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+    print(json.dumps({"source":receipt["commit"],"files":len(outputs),"replays":len(replays),
+         "videos":len(list(OUT.rglob("*.mp4"))),"source_bound":True,"physical":"NOT RUN"}))
+
+if __name__=="__main__":main()

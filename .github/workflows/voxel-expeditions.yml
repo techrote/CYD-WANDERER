@@ -53,7 +53,7 @@ jobs:
             experiments/voxel-expeditions-002/build/native
             experiments/voxel-expeditions-002/build/benchmarks
             experiments/voxel-expeditions-002/build/visual-review
-            experiments/voxel-expeditions-002/isometric/evidence/cache
+            experiments/voxel-expeditions-002/build/mesa-cache
 
   sanitize:
     runs-on: ubuntu-24.04
@@ -171,3 +171,34 @@ jobs:
           path: |
             experiments/voxel-expeditions-002/build/web
             experiments/voxel-expeditions-002/build/browser-${{ matrix.browser }}
+
+  media:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: experiments/voxel-expeditions-002
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: expeditions-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: experiments/voxel-expeditions-002
+      - name: Native image and movie tools
+        run: |
+          python -m pip install Pillow==11.3.0
+          ffmpeg -version
+      - name: Actual ordinary-input films, camera comparisons and source-bound media
+        run: python tools/build_media.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expeditions-media-${{ github.event.pull_request.head.sha || github.sha }}
+          path: experiments/voxel-expeditions-002/build/media

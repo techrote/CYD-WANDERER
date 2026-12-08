@@ -13,7 +13,7 @@ chosen=[]
 for mode in range(3):
     for scene in range(1 if mode==2 else 3,4 if mode==2 else 8):
         candidates=[native/"lab"/f"mode{mode}-scene{scene}.ppm"]
-        if mode==0:candidates+=list((native/"aviator-test_aviator-captures").glob(f"*{scene}*.ppm"))
+        if mode==0:candidates+=[native/"aviator-test_aviator-captures"/f"aviator-{scene}-opening.ppm"]
         if mode==1:candidates+=[native/"sideworld-qualify_expeditions-captures"/f"scene-{scene}-opening.ppm"]
         if mode==2:candidates+=[native/"isometric-test_expedition-captures"/f"mesa-{scene}-start.ppm"]
         path=next((p for p in candidates if p.is_file()),None)
