@@ -1,0 +1,825 @@
+{
+  "base": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+  "head": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+  "status": "ahead",
+  "ahead_by": 18,
+  "total_commits": 18,
+  "files": [
+    {
+      "path": ".github/workflows/voxel-expeditions.yml",
+      "status": "added",
+      "sha": "420d80121a3164474e949fed836400a116336c82"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/.gitignore",
+      "status": "added",
+      "sha": "e632972a3c558a0337067fc7c5b7589c8b108714"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/AUTHORING.md",
+      "status": "added",
+      "sha": "594d5efe032603dd7c7a4350018deb84701e3a83"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/DELIVERY.md",
+      "status": "added",
+      "sha": "ee06d989263ddb54441aaf85abf91c62906aa2aa"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/OPERATOR-GUIDE.md",
+      "status": "added",
+      "sha": "2339d81690ec4fbad371eb2040693012765554e7"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/README.md",
+      "status": "added",
+      "sha": "9ffb843f0c1699811e91f57ba502bbd86ffce607"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/RECOVERY.md",
+      "status": "added",
+      "sha": "0769288b70c6cc69062fb0a3f247672e0aec2c5a"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/RESEARCH-REPORT.md",
+      "status": "added",
+      "sha": "12ba9c2f70ec15188652f41bd680defebafc6c6f"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/AUTHORING.md",
+      "status": "added",
+      "sha": "a54ba7089f5799e9aa8f46cb6575b15225b46d31"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/NOTICE.md",
+      "status": "added",
+      "sha": "f04bbb49c3d0d6806bf601e1ad80c30e0ef7d1fc"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/README.md",
+      "status": "added",
+      "sha": "7de8078c69f8dc331c8460004e67bdcb3798c9aa"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/aviator.cpp",
+      "status": "added",
+      "sha": "3f1456e04c84429a07a6d3804a0890d21b721ede"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/aviator.hpp",
+      "status": "added",
+      "sha": "64471d58c7126c6cd06613001ea68adf77fabdb8"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/bench_expedition.cpp",
+      "status": "added",
+      "sha": "4568948c7fb104cd4a9f44afc358d7349aa639f6"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/control_fixture.hpp",
+      "status": "added",
+      "sha": "6a23d9647e65ed9595c2923361e0919ca045721a"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/evidence/114f3f3-basalt-contour-exit-after.png",
+      "status": "added",
+      "sha": "c3e7e41948ed5abfac7e76bef91deaf0fc6ce817"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/evidence/114f3f3-basalt-survey-after.png",
+      "status": "added",
+      "sha": "5a711c2e940ce67c960e0a85ae5a05ca676874f1"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/evidence/114f3f3-flight-review.json",
+      "status": "added",
+      "sha": "d6f7e053f4b58ee11cc75642117643e0415db2ef"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/evidence/114f3f3-flight-review.md",
+      "status": "added",
+      "sha": "0681ee0f3dd605621349197f0ceed5920d616984"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/evidence/8aa1e16-basalt-survey-before.png",
+      "status": "added",
+      "sha": "6bfd41573d16372ff1c43069aed5bad16908ca69"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/evidence/8aa1e16-research-review.md",
+      "status": "added",
+      "sha": "96194ea566638f6a81c24b65aafc31197e90219c"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/evidence/8aa1e16-research-summary.json",
+      "status": "added",
+      "sha": "88fe251291ee82fdf3c55b47e4cc3005d759b40e"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/evidence/recording-boundary-review.md",
+      "status": "added",
+      "sha": "468b55accf85d67732681b4185ee1f497ba491ef"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/fixture.hpp",
+      "status": "added",
+      "sha": "aae06fb8a8be99a19367b4e05db15c9483000a6e"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/inspect_aviator.cpp",
+      "status": "added",
+      "sha": "a93eb71f1640bde330d8804d9b5aca147ca8fbba"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/inspect_camera.cpp",
+      "status": "added",
+      "sha": "b9a0b4dfd3aab97bb473352a16e31327346c8736"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/inspect_storage.cpp",
+      "status": "added",
+      "sha": "f125ec376f741a8075ac3f266dc575d460f455bf"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/record_aviator.cpp",
+      "status": "added",
+      "sha": "d4efd9ed3c7393bbe5b68307d0efd978a5e3a948"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/record_expedition.cpp",
+      "status": "added",
+      "sha": "270855effd27224568848f9ddd204d8d78935262"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/run_expedition_evidence.py",
+      "status": "added",
+      "sha": "d0c2a7d00c09a287aa9ccda32c074f73618c5a38"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/test_aviator.cpp",
+      "status": "added",
+      "sha": "560f48c73e0172745fcb4dd9f0a6ba56eb4261b8"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/test_contour_counters.cpp",
+      "status": "added",
+      "sha": "6109f1cc9cc683a276fd078e80cd16070ce0f11a"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/test_discoveries.cpp",
+      "status": "added",
+      "sha": "7cbb593c3de67aace062cfb630a804c552440ea8"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/test_expedition.cpp",
+      "status": "added",
+      "sha": "1e59c85ab360b657f70fc8207162cc5e75930157"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/test_parallel.cpp",
+      "status": "added",
+      "sha": "f73c30b94e2287e171f0a81f2015cc9842c666f2"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/aviator/test_touch_expedition.cpp",
+      "status": "added",
+      "sha": "4fcffe58cc6687b896e2e66a75ea84e015594902"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/common/contracts.hpp",
+      "status": "added",
+      "sha": "b15c955f569f3249e403ebbecb3b0435e1847f23"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/common/engine.cpp",
+      "status": "added",
+      "sha": "e7a878f29a06ebdcbee62ff882d45b4a0b1d5744"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/common/engine.hpp",
+      "status": "added",
+      "sha": "df7144303d63da33efba03f3e0563993e47bf315"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/common/input.hpp",
+      "status": "added",
+      "sha": "064470d7cbcd6afb0233e61a0e3a4a87a03a2164"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/common/overlay.hpp",
+      "status": "added",
+      "sha": "8d30a075bfb75f79f126464707b345502e9f309e"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/common/progress.hpp",
+      "status": "added",
+      "sha": "517995a0dd42adb69fd8ca6bbd59f691419fd92a"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/common/resources.hpp",
+      "status": "added",
+      "sha": "2d8d93509a2952c1a9deb442c32f02ae74999a0f"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/distribution/FLASH-GUIDE.md",
+      "status": "added",
+      "sha": "79d768660e530f34f3a108cd9c7d71590ee12ca8"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/distribution/PHYSICAL-EVALUATION.md",
+      "status": "added",
+      "sha": "44c6ee5ddb42c259d76e683bcb516073c3ac0984"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/distribution/flash_verified.py",
+      "status": "added",
+      "sha": "8e88a3e3cf5a9d43acd0d4738411896090d9cab2"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/evidence/FAILURES.md",
+      "status": "added",
+      "sha": "3e05c36f15771e40dc7981e794b7718e5fec4a6d"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/evidence/checkpoints/flight-8aa1e16.json",
+      "status": "added",
+      "sha": "32790e065d66766288bb5c0fb2c73f9e8780d1cf"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/evidence/checkpoints/lineage-8aa1e16.json",
+      "status": "added",
+      "sha": "3a88874c63305d5c780d07f763b73bacbc947813"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/evidence/checkpoints/review-114f3f39.json",
+      "status": "added",
+      "sha": "171da3ee4e603ff410f59a3dfc49fff7d7a856ef"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/evidence/checkpoints/threading-4e01c8f7.json",
+      "status": "added",
+      "sha": "32ec5cf8c4dc1e5181a4abc16afb75db2235ed29"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/evidence/intake/source-identities.json",
+      "status": "added",
+      "sha": "721e33b5d4b6cb0e0809cbf058895085f952e510"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/README.md",
+      "status": "added",
+      "sha": "5846a3f0fb0734a93f9db2929fcee9ef507e2ce4"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/benchmark_cache.cpp",
+      "status": "added",
+      "sha": "fcf51a247c27f776ce819c65e95fe574be8a0288"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/capture_expedition.cpp",
+      "status": "added",
+      "sha": "70069e65dcc0ba091c20e38fc935a206605e8420"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/capture_sequence.cpp",
+      "status": "added",
+      "sha": "bdf8d60a1c13d45a8cc17e3e7c063ffcdd92a2d4"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/expedition_fixture.hpp",
+      "status": "added",
+      "sha": "2de2c98355967f7ee2cecc0c4aae65526097bb26"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/fixture.hpp",
+      "status": "added",
+      "sha": "fed66efeb1797cbfeae945e3c7641d00bb70b500"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/isometric.cpp",
+      "status": "added",
+      "sha": "d7c6a6f8963ae8dc1f4c10f3dbccf5cedbba2568"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/isometric.hpp",
+      "status": "added",
+      "sha": "9aa490d872578457d61f03104bf5ff939fce0533"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/replay_trace.cpp",
+      "status": "added",
+      "sha": "9c3f403e8291c233d76925e66281774df3aae807"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/run_cache_benchmark.py",
+      "status": "added",
+      "sha": "fd28fac4b1070d86873f94fc6007fd39cad0d606"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/test_expedition.cpp",
+      "status": "added",
+      "sha": "3c4122c4d62093061a458696ead973bf649023d8"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/isometric/test_isometric.cpp",
+      "status": "added",
+      "sha": "557fc1d40e10105abefb288536f26029efa28187"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/platform/esp32/board.hpp",
+      "status": "added",
+      "sha": "448dff6c73c4434de2884073d530b980bed4874d"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/platform/esp32/main.cpp",
+      "status": "added",
+      "sha": "9f107d5696c603f455b4b34eed3facdf871a65f4"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/platform/esp32/progress_store.hpp",
+      "status": "added",
+      "sha": "3167379926832e4f51f878a220dc2259b83f6a2a"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/platform/esp32/resource_descriptor.cpp",
+      "status": "added",
+      "sha": "9a3a4dc814d06a409de03e8eeb49de2b4098c8f7"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/platform/esp32/resource_descriptor.hpp",
+      "status": "added",
+      "sha": "693ce3b5f1075bfc76733d2d79de2aa072971445"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/platform/native.cpp",
+      "status": "added",
+      "sha": "d7d9c09667201090ed4fe0d9fdf740503049441d"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/platform/web.cpp",
+      "status": "added",
+      "sha": "ad4651a1964402920bec17ee4bc7266e03b01a12"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/platformio.ini",
+      "status": "added",
+      "sha": "4fee3fd666661ba131e23bcf34cdc1bc54a68c0e"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/research/platform-comparison-8aa1e16.json",
+      "status": "added",
+      "sha": "a6a6205c7bdfb5a3d9ca67ea7c9c39eecd078391"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/research/platform-review.md",
+      "status": "added",
+      "sha": "a3d855606f1d067ec34d9b870253e4a0832a0f84"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/research/volumetric/README.md",
+      "status": "added",
+      "sha": "345165dfa105580e0a8879b17bde3abcd53ab7e6"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/research/volumetric/capture_cave.cpp",
+      "status": "added",
+      "sha": "16751eac3d12be21545fe596ea3c880bb7f8d7c4"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/research/volumetric/cave.cpp",
+      "status": "added",
+      "sha": "3a169ab31967e629062663201e724d5aa486fa8a"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/research/volumetric/cave.hpp",
+      "status": "added",
+      "sha": "86fd3c8939f1f215bf67742e64159ee94cb7a8bc"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/research/volumetric/fixture.hpp",
+      "status": "added",
+      "sha": "f4d050bb064952e26b8a7c018e7e0ec270107c7d"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/research/volumetric/render_review.py",
+      "status": "added",
+      "sha": "28b9cef65312a2904a21dd5cadf58d20ded61eeb"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/research/volumetric/test_cave.cpp",
+      "status": "added",
+      "sha": "5658655e9e4662dee9cc6b48963c581b640d775e"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/AUTHORING.md",
+      "status": "added",
+      "sha": "a140667876bd39dd6c3e2d980907a49bf4f3805d"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/README.md",
+      "status": "added",
+      "sha": "a2f0129f51f1e9b0b6255faa04503a3f4c5b9ae7"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/RENDERING-COMPARISON.md",
+      "status": "added",
+      "sha": "ade297ed943212c0dfdfec20c0975d4bc4d37f29"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/VISUAL-REVIEW.md",
+      "status": "added",
+      "sha": "aabbf251a6233cfc985b38cb3677e3440a392254"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/capture_journey.cpp",
+      "status": "added",
+      "sha": "4c564960054e494c0c95814e4f9489436106ca86"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/compare_coverage.py",
+      "status": "added",
+      "sha": "c689e9dec343ed4bc5920dc4461153d540d84710"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/evidence/review-114f3f/MANIFEST.json",
+      "status": "added",
+      "sha": "e03e236ca6bc611b8455907f71542a9b52ebd540"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/evidence/review-114f3f/scene-3-landmark-0.png",
+      "status": "added",
+      "sha": "8a4a90c64afb43b8fb86776bf2372ea94a374976"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/evidence/review-114f3f/scene-5-shaft.png",
+      "status": "added",
+      "sha": "4ffd7a2770062b58a5646f2260841762c0b41609"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/evidence/review-114f3f/scene-7-landmark-2.png",
+      "status": "added",
+      "sha": "29e4293f4c6c0fde0e7ef1d03815a155b2a20c49"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/expedition_fixtures.hpp",
+      "status": "added",
+      "sha": "95ecd984f0f5931c64ed246ea98f93120930f055"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/expedition_world.hpp",
+      "status": "added",
+      "sha": "502a2258073e6dd3bc092c75699ccf08b78b0cae"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/fixtures.hpp",
+      "status": "added",
+      "sha": "dc80a64e095dde09947f69c0572bfd63e6c992b1"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/qualify.cpp",
+      "status": "added",
+      "sha": "8220848ac0bd992108c386ae53cead1d196c74a9"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/qualify_expeditions.cpp",
+      "status": "added",
+      "sha": "cc0615a12990e5804f3313ba83ef9d6f50051b6e"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/record_journeys.py",
+      "status": "added",
+      "sha": "eac0f68f0aa2ae10a07928c47aa4a99e465855a0"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/run_expeditions.py",
+      "status": "added",
+      "sha": "5054aecc64f7c0ded914148a7ff35855d6c2aeaa"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/run_qualification.py",
+      "status": "added",
+      "sha": "9b0569d15cd5e62ce67396ffe6ed7897694581b2"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/sideworld.cpp",
+      "status": "added",
+      "sha": "9bf0dcdac7737e2e8c1a3860babe06637ae47847"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/sideworld/sideworld.hpp",
+      "status": "added",
+      "sha": "61b6e68860beae9e7ffea30de9c3b5bc7a5aea75"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/ESP32-REVIEW.md",
+      "status": "added",
+      "sha": "2dbcbcd27e3d22b7a306abf985b5fa6ec2047e81"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_progress_modes_test.cpp",
+      "status": "added",
+      "sha": "8561f7f0adc8dfb6114b18d10e36d604abca1299"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_progress_test.cpp",
+      "status": "added",
+      "sha": "2ba03266780330c775696a2e8f3c8de83f7cb2dd"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_review_mocks/Arduino.h",
+      "status": "added",
+      "sha": "b997229801dfe16b690cca8948c399275bcb36c3"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_review_mocks/LovyanGFX.hpp",
+      "status": "added",
+      "sha": "f3f5dc2b020abc9250912c38b77ad8a82e5c8758"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_review_mocks/Preferences.h",
+      "status": "added",
+      "sha": "d97bbaf543d2f3a7e798e115c15d068fd6de8ce9"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_review_mocks/SPI.h",
+      "status": "added",
+      "sha": "940a62e91c20512391bb1b8c165bbc67021797c5"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_review_mocks/XPT2046_Touchscreen.h",
+      "status": "added",
+      "sha": "d2029d1c7a02d26e2501b628fb361a46e3a779cd"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_review_mocks/esp_heap_caps.h",
+      "status": "added",
+      "sha": "cd752a61e379ef3df50cc8c801a3bc8246770ad5"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_review_mocks/esp_timer.h",
+      "status": "added",
+      "sha": "da153111904a3916eb1339dcb528f9944dc26564"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_review_mocks/visions/display/esp32.h",
+      "status": "added",
+      "sha": "152ef80daa6da4a78c5babe7f7fa258c9416f51c"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/esp32_review_test.cpp",
+      "status": "added",
+      "sha": "eb5f71bde283dea637d936ccc6a8edbe0256dbc9"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/input_review_test.cpp",
+      "status": "added",
+      "sha": "3017180bfae48ab76afab25056bd705d33acb20b"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/inspect_target_arithmetic.py",
+      "status": "added",
+      "sha": "3270a5458bb39eb202920f743a9c12f065230057"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/run_esp32_review.py",
+      "status": "added",
+      "sha": "b137e2ea09b404cbd291daa5c493601958026e81"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/run_thread_review.py",
+      "status": "added",
+      "sha": "5e616b5c5ddae6b475380010fcd34ab152fe7b25"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/sideworld_touch_test.cpp",
+      "status": "added",
+      "sha": "fea6296f263443cac3c0fda2500ef8e3a4058335"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/test_browser_finalization.py",
+      "status": "added",
+      "sha": "935cd7d5041d7e1e70f787a21da9f8f881200ac5"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/test_engine.cpp",
+      "status": "added",
+      "sha": "f94c3e08be80088c85743a153751ca96826cad52"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/test_flash_guard.py",
+      "status": "added",
+      "sha": "567f8838e61cf81d6dbf320bb31e065bc0782d77"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/test_media_dependencies.py",
+      "status": "added",
+      "sha": "6a838def071c103357a47e6bd1e86654414a1922"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/test_package_verifier.py",
+      "status": "added",
+      "sha": "bf22fd2a7de24bf9f93ede123994ec7040c508bd"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/test_progress.cpp",
+      "status": "added",
+      "sha": "e104c73e64b2052bc860f09db4c3a56522b61f59"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tests/thread_engine_test.cpp",
+      "status": "added",
+      "sha": "caeee3d83bbeafa5d392aac8f3d90fd8048536c7"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/audit_lineage.py",
+      "status": "added",
+      "sha": "1f9a5d05d008fe1cf6cfa3a335e361b5ebad0791"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/benchmark_interleaved.cpp",
+      "status": "added",
+      "sha": "5c272d7be3b3878fecd6e5da2c6341c801beeb72"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/build.py",
+      "status": "added",
+      "sha": "5bfba17818a522f37ab672a57039506389eec88f"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/build_media.py",
+      "status": "added",
+      "sha": "e1062e125465a54e5e2775f6c8f3446364970753"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/comparative_atlas.py",
+      "status": "added",
+      "sha": "ebc992c001440e45cd9a270a5c826e8a7e9deab7"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/compare_browsers.py",
+      "status": "added",
+      "sha": "22d590f5dedbe67dca8479dc1e116d8993eab501"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/elf_resources.py",
+      "status": "added",
+      "sha": "164f9eb153b5544d8a975b205a8a6df589cc9d7e"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/package.py",
+      "status": "added",
+      "sha": "bee67ad3390fda08a145ddffc738bb57d4ea0c53"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/pio_receipt.py",
+      "status": "added",
+      "sha": "450b5c3692643f3e699f01d5e82e57d365e1a4cd"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/preview_native.py",
+      "status": "added",
+      "sha": "23bcf6d04491c01164107b69a6260a39af4e790c"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/qualify_baseline.py",
+      "status": "added",
+      "sha": "5562d8829c64604f607e62137a7284ecbafca040"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/render_guide.py",
+      "status": "added",
+      "sha": "615c720065b9dde2fdaa99a73e865a7dc01066e2"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/run_benchmarks.py",
+      "status": "added",
+      "sha": "7239bfd141d87ea679e7e7abf2b00949b6c1a0f9"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/test_browser.py",
+      "status": "added",
+      "sha": "75d3d502e08b21ac7dc1db725c6d70bb7a34da8c"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/test_browser_expeditions.py",
+      "status": "added",
+      "sha": "cfd5bbc30611cee8d9854d32697345f6bbf58994"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/tools/verify_packages.py",
+      "status": "added",
+      "sha": "f6917e40f23e87c4e744dff5685b5af7aea3e92a"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/SOURCES.json",
+      "status": "added",
+      "sha": "be693e5bf44c11e91ff0de50af3a3a24264cac5d"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/notices/Apache-2.0.txt",
+      "status": "added",
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/notices/Diviner-MIT.txt",
+      "status": "added",
+      "sha": "dea4dc6f6ebd4579d1caae5bd061e68498547fb1"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/notices/Emscripten-3.1.74.txt",
+      "status": "added",
+      "sha": "70cabe388d27da221bd769c50b427a35354f4f1d"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/notices/LGPL-2.1.txt",
+      "status": "added",
+      "sha": "f6683e74e0f0130f246dbf7054f4cacc88ca84b0"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/notices/LovyanGFX-1.2.32.txt",
+      "status": "added",
+      "sha": "5d70e99cfe1762f911db00f73d195a2cc6141fee"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/notices/XPT2046-v1.4.txt",
+      "status": "added",
+      "sha": "809ececb51065e31cee6a35e18c2834ad19b697e"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/visions/include/visions/build.h",
+      "status": "added",
+      "sha": "2a907b605d060900a7c20c4b5226cc48f87964d2"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/visions/include/visions/compute.h",
+      "status": "added",
+      "sha": "98df30acaa3c33c7331f6cc144c89cbb55ec6071"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/visions/include/visions/display/byte_order.h",
+      "status": "added",
+      "sha": "7f552a3b8f525467b5e1897da54cbdfb00b385b4"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/visions/include/visions/display/esp32.h",
+      "status": "added",
+      "sha": "a9283dcf62caf4c7ced1beaed60316f951957712"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/visions/include/visions/display/pipeline.h",
+      "status": "added",
+      "sha": "eb604ae6d3d7a01e7dfc4c53d86bb325ecd695f3"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/visions/include/visions/scene.h",
+      "status": "added",
+      "sha": "07f03a5159ec67f680080cd3035fd7dcae5dd498"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/visions/src/byte_order.cpp",
+      "status": "added",
+      "sha": "94df5ad84ab846b4da54b223b7b6f7ad6cba6eb1"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/visions/src/esp32.cpp",
+      "status": "added",
+      "sha": "0786d01de0df142bab53d351ff7821a9e23991bc"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/vendor/visions/src/pipeline.cpp",
+      "status": "added",
+      "sha": "60a0478eef937112a903ce3e920f0b662e44324f"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/web/000PLAY.bat",
+      "status": "added",
+      "sha": "a1cc002f35868ab325ad82de8356d398c43560d9"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/web/START-HERE.html",
+      "status": "added",
+      "sha": "665757724121e9ab6b5a3024da835a1b889f0fb2"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/web/START-HERE.md",
+      "status": "added",
+      "sha": "2339d81690ec4fbad371eb2040693012765554e7"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/web/index.html",
+      "status": "added",
+      "sha": "b86dbc47853b54ad981d8d11f0690ad3c6011000"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/web/lab.css",
+      "status": "added",
+      "sha": "b86b35823b6e2fbc25dbc092ee0a251f6c79ee5d"
+    },
+    {
+      "path": "experiments/voxel-expeditions-002/web/lab.js",
+      "status": "added",
+      "sha": "452a34da84fc5d85c22d1649900b8f8f18471095"
+    }
+  ],
+  "unexpected": []
+}

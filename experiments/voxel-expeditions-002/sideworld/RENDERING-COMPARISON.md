@@ -88,3 +88,34 @@ The matched comparison again used 256 Balanced samples per variant and stage, wi
 | Lantern Engine Vault | 2.72700 | 1.74239 | 1.77011 | 1.80249 | 1.565 |
 
 All paired groups again favor rolling. Counterweight's retained maximum of 3.20190 ms and rolling maximum of 2.02410 ms remain in the raw samples. The renderer is retained for exact pixels and repeatable host work reduction; its physical ESP32 timing remains NOT RUN.
+
+## Complete-journey source requalification on EPYC
+
+The repaired full-journey source `3a8515308dca8377aa9d3e894c9e65fe1e55ff52`
+leaves the composed game geometry and rendering unchanged. Its
+[native job 147904367572](https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/job/147904367572)
+again passes 83,294 preserved and 229,222 successor Sideworld checks, with the
+same 27,604-byte mode. It repeats the complete matched coverage comparison on
+an AMD EPYC 9V74 80-Core Processor, pinned to available CPU 0. Four process
+ABBA groups provide 256 Balanced samples per variant and stage.
+
+| Stage | Previous Balanced median ms | Rolling median ms | Rolling p95 ms | Rolling p99 ms | Previous / rolling |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Glass Strata | 3.01254 | 1.80522 | 1.82680 | 1.89572 | 1.669 |
+| Fungal Aqueduct | 3.97443 | 2.59827 | 2.63692 | 2.68216 | 1.530 |
+| Counterweight Works | 3.81686 | 2.45543 | 2.49914 | 2.57322 | 1.554 |
+| Aurora Causeway | 3.06098 | 1.86976 | 1.91640 | 1.95283 | 1.637 |
+| Lantern Engine Vault | 3.86072 | 2.48380 | 2.54349 | 2.59205 | 1.554 |
+
+Every Reference/retained/rolling frame hash agrees, including the same five
+composed-world frame identities. All twenty paired process-group ratios favor
+rolling. Long tails remain: Fungal Aqueduct's retained maximum is 5.42682 ms
+and rolling maximum is 3.84704 ms; Counterweight's rolling maximum is
+3.56476 ms against its 2.45543 ms median. No observation was removed for being
+unfavorable.
+
+These are within-source, within-host comparisons. Their absolute timings
+cannot be compared with the earlier Xeon or EPYC 9V45 runs to infer a change
+in the renderer; the machines differ. The separate full-film lane verifies
+the ordinary Engine-key journey and decoded movie cadence. Neither benchmark
+nor recording cadence establishes physical CYD display performance.

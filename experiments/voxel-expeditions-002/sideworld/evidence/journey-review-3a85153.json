@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "independent-review-of-emitted-complete-journey-results",
+  "source_commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+  "source_tree": "adc38218988eaed51472ffba251e2d080874919b",
+  "run_id": 48186818200,
+  "job_id": 147905739211,
+  "job_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/job/147905739211",
+  "recorder_blob": "4c564960054e494c0c95814e4f9489436106ca86",
+  "producer_blob": "eac0f68f0aa2ae10a07928c47aa4a99e465855a0",
+  "evidence_scope": "These selected fields were parsed from the actual successful media job log. The packaged scene-N-journey.json and journey-receipts directory contain the complete native, binary, command and dependency bindings; this review does not replace those receipts.",
+  "source_custody": "The recorder build at 32687be0 failed separately. Source 3a85153 passed a new strict compile, complete Engine-key replay and real ffprobe decode/count.",
+  "sampling_contract": {
+    "simulation_hz": 60,
+    "capture_hz": 30,
+    "initial_frame_tick": 0,
+    "step_stride": 2,
+    "completion_included": true,
+    "frame_formula": "1 + ceil(simulation_ticks / 2)"
+  },
+  "films": [
+    {
+      "scene": 3,
+      "source_commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+      "trace_file": "scene-3-keys.csv",
+      "trace_sha256": "761450282713315bd7ef4859e27ed6e63c2d4b6427729e8a6e40c554a5f9affc",
+      "trace_rows": 3768,
+      "trace_last_tick": 3767,
+      "simulation_ticks": 3768,
+      "simulation_duration_seconds": 62.8,
+      "recorded_frames": 1885,
+      "capture_hz": 30,
+      "final": {
+        "ticks": 3768,
+        "x": 470.062103271,
+        "y": 66,
+        "z": -66,
+        "collected": 3,
+        "total": 3,
+        "complete": true
+      },
+      "mp4_file": "scene-3-journey.mp4",
+      "mp4_bytes": 1452570,
+      "mp4_sha256": "97cc9cc72be9cd911beba31852b3c74ed0990dca13c582b9f5ed7af2cd300e90",
+      "ffprobe": {
+        "width": 320,
+        "height": 240,
+        "frames": 1885,
+        "rate_num": 30,
+        "rate_den": 1,
+        "nominal_rate_num": 30,
+        "nominal_rate_den": 1,
+        "duration_seconds": 62.833333
+      },
+      "capture_and_encode_wall_seconds": 5.881133349999999
+    },
+    {
+      "scene": 7,
+      "source_commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+      "trace_file": "scene-7-keys.csv",
+      "trace_sha256": "b989613f62a24dac85a01cb6f5ccdd1f18ad0c287236671e788a57942a06557d",
+      "trace_rows": 4615,
+      "trace_last_tick": 4614,
+      "simulation_ticks": 4615,
+      "simulation_duration_seconds": 76.9166666667,
+      "recorded_frames": 2309,
+      "capture_hz": 30,
+      "final": {
+        "ticks": 4615,
+        "x": 502.119903564,
+        "y": 70,
+        "z": -70,
+        "collected": 3,
+        "total": 3,
+        "complete": true
+      },
+      "mp4_file": "scene-7-journey.mp4",
+      "mp4_bytes": 1652215,
+      "mp4_sha256": "2017b9326d4c31dc6bc1aa734ca24e299e7cb865f3b7fbcf216194cbe655afcf",
+      "ffprobe": {
+        "width": 320,
+        "height": 240,
+        "frames": 2309,
+        "rate_num": 30,
+        "rate_den": 1,
+        "nominal_rate_num": 30,
+        "nominal_rate_den": 1,
+        "duration_seconds": 76.966667
+      },
+      "capture_and_encode_wall_seconds": 8.33850692899999
+    }
+  ],
+  "review": {
+    "frame_formula_matches": true,
+    "trace_rows_match": true,
+    "decoded_native_dimensions_and_rate": true,
+    "final_objectives_complete": true,
+    "scope": "Two complete fresh-stage keyboard journeys, not one combined whole-campaign film. Existing .motion files remain excerpts. Composition review used actual native selected frames and shorter sequences; no physical or unaided human usability pass is inferred.",
+    "physical_timing": "NOT RUN"
+  }
+}

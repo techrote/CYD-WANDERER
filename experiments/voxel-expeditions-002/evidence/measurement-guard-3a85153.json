@@ -1,0 +1,68 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "exact actual native measurement dependencies",
+      "passed": true
+    },
+    {
+      "name": "stale phase benchmark commit",
+      "rejected": true,
+      "reason": "phases benchmark is not from this exact source"
+    },
+    {
+      "name": "false phase benchmark tree",
+      "rejected": true,
+      "reason": "phases benchmark is not from this exact source"
+    },
+    {
+      "name": "failed producer",
+      "rejected": true,
+      "reason": "phases benchmark did not pass"
+    },
+    {
+      "name": "omitted compiled benchmark dependency",
+      "rejected": true,
+      "reason": "Phase benchmark omitted its compiled measurement source"
+    },
+    {
+      "name": "stale Sideworld comparison",
+      "rejected": true,
+      "reason": "sideworld benchmark is not from this exact source"
+    },
+    {
+      "name": "stale Sideworld source bytes",
+      "rejected": true,
+      "reason": "sideworld benchmark source changed: sideworld/sideworld.cpp"
+    },
+    {
+      "name": "stale Mesa comparison runner",
+      "rejected": true,
+      "reason": "Mesa benchmark runner differs"
+    },
+    {
+      "name": "unstable producer source",
+      "rejected": true,
+      "reason": "mesa benchmark scope or source-stability claim differs"
+    },
+    {
+      "name": "changed phase raw measurement",
+      "rejected": true,
+      "reason": "phases benchmark output changed: frame-samples.csv"
+    },
+    {
+      "name": "changed Sideworld raw measurement",
+      "rejected": true,
+      "reason": "sideworld benchmark output changed: all-raw-samples.csv"
+    },
+    {
+      "name": "changed Mesa raw measurement",
+      "rejected": true,
+      "reason": "mesa benchmark output changed: frame-samples.csv"
+    }
+  ],
+  "source_commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+  "test_sha256": "dd341d2b931140baa27302ae2cef04b459c05b10f0ef00a78e3d8e3b4104b714",
+  "scope": "actual fresh measurement receipts and files, corrupted only in disposable copies",
+  "physical_operations": []
+}

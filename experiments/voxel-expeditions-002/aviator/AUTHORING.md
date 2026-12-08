@@ -94,12 +94,19 @@ optional survey sphere with ordinary controls.
 
 ### Contour
 
-The first entry is an actual horizontal disc around the authored entry x/z,
-with a clearance between five and thirteen cells. Once entered, the craft
-must remain within a five-cell capsule around the segment. Dropping below the
-minimum clearance, climbing above its maximum, or leaving the corridor restarts
-the attempt. Completion also needs 120 ticks, actual forward travel equivalent
-to at least 80% of the segment length and projection beyond 92% of the segment.
+The first entry is an actual four-cell horizontal disc around the authored
+entry x/z, with a clearance between five and thirteen cells. Once entered, the
+craft must remain inside a corridor with lateral half-width five cells and
+longitudinal allowance four cells beyond each endpoint. This is a rectangular
+admission test, not a rounded capsule. Dropping below the minimum clearance,
+climbing above its maximum, or leaving the corridor restarts the attempt.
+
+Completion also needs 120 ticks, a speed-integrated travel budget of at least
+80% of the segment length and actual projection to at least 92% of the segment.
+The budget accumulates forward speed/60 per tick and saturates at one segment
+length. It is not exact Euclidean displacement and does not require monotonic
+progress: backtracking or circling can add to the budget, while the independent
+projected-position requirement still forces arrival near the endpoint.
 
 The marker changes from the entrance to the segment's end after arming. Keep
 both ends visually readable and leave enough room for the required turn. Long
@@ -120,7 +127,8 @@ landmark from the inspection position, with both Reference and Balanced.
 ### Landing
 
 The craft must hover inside the three-cell pad disc, at clearance no greater
-than 3.25, with horizontal and vertical speed below 0.5 cells/s. After 45 stable
+than 3.25, with horizontal speed below 0.5 cells/s and absolute vertical speed
+at most 0.5 cells/s. After 45 stable
 ticks, LAND/E confirms it. Terrain contact, braking and the confirmation are
 separate operations. A rejected confirmation may establish hover but cannot
 move the craft or award the objective.

@@ -36,12 +36,14 @@ The required new-sector route has five stages, with these substantive families:
 
 - **Contour trace:** enter the marked beginning, remain within a five-cell
   corridor and maintain five to thirteen cells of conservative terrain
-  clearance. Continue for at least 120 fixed ticks, travel at least 80% of the
-  segment length, and reach at least 92% of its projected extent. Leaving the
-  clearance band or corridor restarts that trace. Time spent hovering elsewhere
-  cannot substitute for the flight. The travel accumulator saturates at one
-  segment length and the hold timer saturates at 65,535 ticks; extended circling
-  cannot wrap either counter or replace the endpoint requirement.
+  clearance. Continue for at least 120 fixed ticks, accumulate a travel budget
+  of at least 80% of the segment length by integrating forward speed, and reach
+  at least 92% of the actual projected extent. The budget is speed/60 per tick;
+  it is not an exact Euclidean displacement measurement. Backtracking or circling
+  can add to it but cannot replace the endpoint requirement. Leaving the clearance
+  band or corridor restarts the trace. The budget saturates at one segment length
+  and the hold timer saturates at 65,535 ticks; extended circling cannot wrap either
+  counter. Time spent hovering elsewhere cannot substitute for the flight.
 - **High survey:** cross a genuine three-dimensional survey volume. Its
   altitude is authored relative to the actual map, including the summit climb.
 - **Viewpoint inspection:** reach the five-cell inspection sphere, hover below
@@ -49,7 +51,8 @@ The required new-sector route has five stages, with these substantive families:
   within approximately 25 degrees for 90 consecutive ticks.
 - **Landing:** approach a visible level pad, stop within its three-cell landing
   disc, reduce terrain clearance to at most 3.25 cells, and remain below
-  0.5 cells/s horizontal and vertical speed in persistent hover for 45 ticks.
+  0.5 cells/s horizontal speed with absolute vertical speed at most 0.5 cells/s
+  in persistent hover for 45 ticks.
   Confirm with LAND/E. A fast fly-through or proximity at altitude cannot
   complete it.
 

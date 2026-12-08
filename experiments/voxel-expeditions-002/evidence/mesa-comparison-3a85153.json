@@ -1,0 +1,538 @@
+{
+  "commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "runner_sha256": "862accf6161dc22fed7c95ab79b799ee91e6e36b01fd7147d381178799b5f163",
+  "raw_records": 3072,
+  "results": [
+    {
+      "scene": 0,
+      "pose": 0,
+      "exact_rgb565_fnv32": "3131255678",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 16.004,
+          "p95_us": 19.028,
+          "p99_us": 26.299
+        },
+        "raster": {
+          "p50_us": 906.316,
+          "p95_us": 930.472,
+          "p99_us": 994.286
+        },
+        "total": {
+          "p50_us": 922.931,
+          "p95_us": 948.759,
+          "p99_us": 1009.8989999999999
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 23.575,
+          "p95_us": 25.678,
+          "p99_us": 31.406
+        },
+        "raster": {
+          "p50_us": 753.38,
+          "p95_us": 766.63,
+          "p99_us": 805.598
+        },
+        "total": {
+          "p50_us": 776.885,
+          "p95_us": 791.016,
+          "p99_us": 830.935
+        }
+      },
+      "median_ratio_before_over_after": 1.1879892133327328
+    },
+    {
+      "scene": 0,
+      "pose": 1,
+      "exact_rgb565_fnv32": "232318325",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 17.526,
+          "p95_us": 19.028,
+          "p99_us": 19.739
+        },
+        "raster": {
+          "p50_us": 1491.719,
+          "p95_us": 1507.692,
+          "p99_us": 1542.073
+        },
+        "total": {
+          "p50_us": 1508.774,
+          "p95_us": 1526.289,
+          "p99_us": 1559.789
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 28.702,
+          "p95_us": 29.714,
+          "p99_us": 38.466
+        },
+        "raster": {
+          "p50_us": 1315.859,
+          "p95_us": 1334.527,
+          "p99_us": 1349.188
+        },
+        "total": {
+          "p50_us": 1344.883,
+          "p95_us": 1364.7920000000001,
+          "p99_us": 1377.76
+        }
+      },
+      "median_ratio_before_over_after": 1.1218626453007434
+    },
+    {
+      "scene": 0,
+      "pose": 2,
+      "exact_rgb565_fnv32": "2501413661",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 14.952,
+          "p95_us": 17.065,
+          "p99_us": 23.925
+        },
+        "raster": {
+          "p50_us": 819.588,
+          "p95_us": 837.224,
+          "p99_us": 859.357
+        },
+        "total": {
+          "p50_us": 834.89,
+          "p95_us": 852.287,
+          "p99_us": 874.549
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 22.263,
+          "p95_us": 23.305,
+          "p99_us": 29.994
+        },
+        "raster": {
+          "p50_us": 702.245,
+          "p95_us": 711.158,
+          "p99_us": 725.65
+        },
+        "total": {
+          "p50_us": 724.4079999999999,
+          "p95_us": 733.441,
+          "p99_us": 748.073
+        }
+      },
+      "median_ratio_before_over_after": 1.1525135006791754
+    },
+    {
+      "scene": 1,
+      "pose": 0,
+      "exact_rgb565_fnv32": "3672513283",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 16.123,
+          "p95_us": 19.138,
+          "p99_us": 25.027
+        },
+        "raster": {
+          "p50_us": 856.973,
+          "p95_us": 878.204,
+          "p99_us": 893.808
+        },
+        "total": {
+          "p50_us": 873.7470000000001,
+          "p95_us": 897.4530000000001,
+          "p99_us": 913.266
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 22.563,
+          "p95_us": 26.029,
+          "p99_us": 34.511
+        },
+        "raster": {
+          "p50_us": 717.207,
+          "p95_us": 740.171,
+          "p99_us": 758.998
+        },
+        "total": {
+          "p50_us": 739.6899999999999,
+          "p95_us": 763.7660000000001,
+          "p99_us": 782.2030000000001
+        }
+      },
+      "median_ratio_before_over_after": 1.181234030472225
+    },
+    {
+      "scene": 1,
+      "pose": 1,
+      "exact_rgb565_fnv32": "834502295",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 16.144,
+          "p95_us": 19.138,
+          "p99_us": 22.352
+        },
+        "raster": {
+          "p50_us": 1062.185,
+          "p95_us": 1080.433,
+          "p99_us": 1111.338
+        },
+        "total": {
+          "p50_us": 1078.79,
+          "p95_us": 1097.057,
+          "p99_us": 1126.911
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 23.395,
+          "p95_us": 25.537,
+          "p99_us": 30.836
+        },
+        "raster": {
+          "p50_us": 950.581,
+          "p95_us": 957.761,
+          "p99_us": 987.255
+        },
+        "total": {
+          "p50_us": 974.0459999999999,
+          "p95_us": 982.137,
+          "p99_us": 1012.792
+        }
+      },
+      "median_ratio_before_over_after": 1.107534962414506
+    },
+    {
+      "scene": 1,
+      "pose": 2,
+      "exact_rgb565_fnv32": "3351619616",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 16.725,
+          "p95_us": 20.37,
+          "p99_us": 24.786
+        },
+        "raster": {
+          "p50_us": 1201.591,
+          "p95_us": 1223.763,
+          "p99_us": 1245.816
+        },
+        "total": {
+          "p50_us": 1219.197,
+          "p95_us": 1240.4879999999998,
+          "p99_us": 1265.405
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 25.868,
+          "p95_us": 29.904,
+          "p99_us": 34.421
+        },
+        "raster": {
+          "p50_us": 1043.218,
+          "p95_us": 1070.067,
+          "p99_us": 1103.196
+        },
+        "total": {
+          "p50_us": 1069.567,
+          "p95_us": 1096.466,
+          "p99_us": 1131.588
+        }
+      },
+      "median_ratio_before_over_after": 1.1398977343167842
+    },
+    {
+      "scene": 2,
+      "pose": 0,
+      "exact_rgb565_fnv32": "747127890",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 15.893,
+          "p95_us": 17.525,
+          "p99_us": 24.557
+        },
+        "raster": {
+          "p50_us": 1101.314,
+          "p95_us": 1130.626,
+          "p99_us": 1173.219
+        },
+        "total": {
+          "p50_us": 1117.337,
+          "p95_us": 1146.34,
+          "p99_us": 1189.703
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 24.586,
+          "p95_us": 28.272,
+          "p99_us": 31.797
+        },
+        "raster": {
+          "p50_us": 968.737,
+          "p95_us": 987.425,
+          "p99_us": 1344.04
+        },
+        "total": {
+          "p50_us": 993.515,
+          "p95_us": 1013.093,
+          "p99_us": 1368.2459999999999
+        }
+      },
+      "median_ratio_before_over_after": 1.1246302270222392
+    },
+    {
+      "scene": 2,
+      "pose": 1,
+      "exact_rgb565_fnv32": "4179767494",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 17.475,
+          "p95_us": 19.128,
+          "p99_us": 27.921
+        },
+        "raster": {
+          "p50_us": 1640.558,
+          "p95_us": 1672.785,
+          "p99_us": 2132.744
+        },
+        "total": {
+          "p50_us": 1658.354,
+          "p95_us": 1697.5210000000002,
+          "p99_us": 2150.029
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 30.144,
+          "p95_us": 31.797,
+          "p99_us": 39.859
+        },
+        "raster": {
+          "p50_us": 1464.688,
+          "p95_us": 1485.479,
+          "p99_us": 1496.285
+        },
+        "total": {
+          "p50_us": 1495.454,
+          "p95_us": 1515.784,
+          "p99_us": 1527.601
+        }
+      },
+      "median_ratio_before_over_after": 1.1089301309167652
+    },
+    {
+      "scene": 2,
+      "pose": 2,
+      "exact_rgb565_fnv32": "2218841992",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 17.396,
+          "p95_us": 18.567,
+          "p99_us": 19.168
+        },
+        "raster": {
+          "p50_us": 1654.809,
+          "p95_us": 1670.963,
+          "p99_us": 1681.959
+        },
+        "total": {
+          "p50_us": 1672.395,
+          "p95_us": 1687.9279999999999,
+          "p99_us": 1700.717
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 30.605,
+          "p95_us": 38.417,
+          "p99_us": 40.86
+        },
+        "raster": {
+          "p50_us": 1477.457,
+          "p95_us": 1499.901,
+          "p99_us": 1540.47
+        },
+        "total": {
+          "p50_us": 1509.8860000000002,
+          "p95_us": 1532.4089999999999,
+          "p99_us": 1570.2440000000001
+        }
+      },
+      "median_ratio_before_over_after": 1.1076299800117357
+    },
+    {
+      "scene": 3,
+      "pose": 0,
+      "exact_rgb565_fnv32": "2358766298",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 16.404,
+          "p95_us": 19.879,
+          "p99_us": 25.017
+        },
+        "raster": {
+          "p50_us": 883.873,
+          "p95_us": 901.759,
+          "p99_us": 959.765
+        },
+        "total": {
+          "p50_us": 900.828,
+          "p95_us": 919.7860000000001,
+          "p99_us": 975.608
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 22.694,
+          "p95_us": 25.748,
+          "p99_us": 27.961
+        },
+        "raster": {
+          "p50_us": 752.599,
+          "p95_us": 761.532,
+          "p99_us": 768.703
+        },
+        "total": {
+          "p50_us": 775.473,
+          "p95_us": 786.79,
+          "p99_us": 791.547
+        }
+      },
+      "median_ratio_before_over_after": 1.161649728617244
+    },
+    {
+      "scene": 3,
+      "pose": 1,
+      "exact_rgb565_fnv32": "159842110",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 16.915,
+          "p95_us": 18.748,
+          "p99_us": 26.098
+        },
+        "raster": {
+          "p50_us": 1256.211,
+          "p95_us": 1269.331,
+          "p99_us": 1278.684
+        },
+        "total": {
+          "p50_us": 1273.537,
+          "p95_us": 1286.486,
+          "p99_us": 1296.5
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 25.257,
+          "p95_us": 27.641,
+          "p99_us": 28.562
+        },
+        "raster": {
+          "p50_us": 1105.179,
+          "p95_us": 1123.166,
+          "p99_us": 1153.451
+        },
+        "total": {
+          "p50_us": 1130.767,
+          "p95_us": 1148.233,
+          "p99_us": 1179.409
+        }
+      },
+      "median_ratio_before_over_after": 1.1262594327567041
+    },
+    {
+      "scene": 3,
+      "pose": 2,
+      "exact_rgb565_fnv32": "1020304486",
+      "before": {
+        "samples": 128,
+        "storage_bytes": 10392,
+        "prepare": {
+          "p50_us": 15.663,
+          "p95_us": 18.097,
+          "p99_us": 24.016
+        },
+        "raster": {
+          "p50_us": 956.78,
+          "p95_us": 973.796,
+          "p99_us": 1005.282
+        },
+        "total": {
+          "p50_us": 973.525,
+          "p95_us": 989.028,
+          "p99_us": 1022.2270000000001
+        }
+      },
+      "after": {
+        "samples": 128,
+        "storage_bytes": 10512,
+        "prepare": {
+          "p50_us": 23.074,
+          "p95_us": 25.738,
+          "p99_us": 32.267
+        },
+        "raster": {
+          "p50_us": 837.515,
+          "p95_us": 851.325,
+          "p99_us": 881.859
+        },
+        "total": {
+          "p50_us": 861.4390000000001,
+          "p95_us": 877.0630000000001,
+          "p99_us": 905.464
+        }
+      },
+      "median_ratio_before_over_after": 1.1301148427224676
+    }
+  ],
+  "scope": "Host computation only, no LCD/DMA/device FPS"
+}

@@ -71,6 +71,14 @@ than a death plane. The lower route has its own discoveries and completes all
 required objectives. Glass Strata, Fungal Aqueduct, Counterweight Works and the
 final vault place optional archives behind upper-route backtracking.
 
+The evidence has **11 labelled route variants and 10 distinct new control
+sequences**. Aurora's mandatory lower-way route already visits all three
+archives, so its `scene-6-exploration` file repeats that same lower-way sequence.
+The separate `scene-6-high-road` file is the distinct four-jump alternative.
+The other four exploration variants add real backtracking and collect their
+stages' full archive sets. Labels and replay-file counts do not add world size
+or imply additional distinct routes.
+
 Required relays and operated levers establish a checkpoint only at an
 unoccupied, supported body position. Manual recovery preserves switches,
 restored relays and archive discoveries in the current resident stage. Restart
@@ -194,8 +202,9 @@ by a new player.
 
 Generated output includes:
 
-- Complete key and pointer event CSVs for five mandatory routes, five exploration
-  variants and the alternative Aurora high road.
+- Complete key and pointer event CSVs for 11 labelled variants: five mandatory
+  routes, four distinct archive-backtracking variants, an explicitly repeated
+  Aurora lower-way exploration label, and the alternative Aurora high road.
 - Exact Reference/Balanced comparisons, arbitrary split spans and guard checks.
 - Capacity refusals, passable-material checks, safe checkpoints, real ladder
   ceilings, bounded high-speed sweeps, invalid inputs and long traversal.
@@ -241,9 +250,27 @@ The compiled helper stays in the host build directory as a declared intermediate
 `journey-receipts/` preserves its compile log, both recorder and encoder logs,
 raw native results and a SHA-256 manifest. Source and trace identity are checked
 before and after recording; existing movie evidence is not silently overwritten.
-A fresh media and independent package run must pass for a new source before
-these files can be called qualified. The earlier source 114f3f motion evidence
-describes only the short excerpts.
+The strict compile, full replay and decoded-movie checks pass at source
+`3a8515308dca8377aa9d3e894c9e65fe1e55ff52` in
+[media job 147905739211](https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/job/147905739211).
+Glass Strata records 3,768 ticks and 1,885 frames: 62.8 simulated seconds and
+62.833333 encoded seconds. The final Vault records 4,615 ticks and 2,309 frames:
+76.916667 simulated seconds and 76.966667 encoded seconds. Both finish 3/3
+required objectives. Their capture/encode runtimes were 5.88 and 8.34 seconds,
+separate from both game time and movie duration.
+
+The source-bound [journey review](evidence/journey-review-3a85153.json) records
+the exact MP4 byte counts, hashes and final states. Independent downloaded-package
+qualification is a separate gate reported with the root delivery receipts; a
+successful producer is not a substitute for that check. The earlier source
+114f3f motion evidence describes only the short excerpts.
+
+The first recorder attempt at source `32687be0` failed strict compilation because
+GNU libc attributes on a `decltype(&std::fclose)` deleter triggered
+`-Werror=ignored-attributes`. A local noexcept deleter functor repaired that
+host-only lifetime wrapper while retaining `-Werror`. No full film was produced
+by the failed attempt. Its [failure record](evidence/journey-recorder-32687be0-failure.json)
+and compile log remain separate from the successful `3a85153` results.
 
 Pointer CSVs contain `tick,kind,down,x,y,valid`. Apply every `pointer` row in
 order and advance the game once at the following `advance` row. Coordinates
@@ -258,10 +285,28 @@ The cumulative recovered source adds complete ladder bounds and feedback timing
 to its new-scene state hash, and repairs a capture-harness calm-setting mismatch.
 The exact composition source `114f3f39f93d109f872b8f114f9944398e1503ed`
 subsequently passes 229,222 successor checks in both native and sanitizer lanes,
-alongside 83,294 preserved Sideworld checks. Its eleven new keyboard and
-single-contact routes also complete in real Chromium and Firefox. Historical
+alongside 83,294 preserved Sideworld checks. Its 11 labelled new keyboard and
+single-contact variants also complete in real Chromium and Firefox. Historical
 local counts are not substituted for this result; the linked review binds its
 claims and selected PNGs to the actual source and Actions jobs.
+
+Source `3a8515308dca8377aa9d3e894c9e65fe1e55ff52` repeats the same native counts
+and all route families in direct Chromium/Firefox builds and extracted packages
+on Linux and Windows. Complete new keyboard routes use registered DOM keyboard
+listeners. Complete pointer routes invoke the actual compiled C++ single-contact
+InputRouter from the browser; separate real scaled mouse tests exercise canvas
+mapping, footer walking, swipe-jump and rearm. The preserved old browser traces
+remain ordinary post-routing C++ Input replays. The
+[browser boundary review](evidence/browser-review-3a85153.json) records those
+different scopes, the four-platform replay results and the 10-distinct-sequence
+count.
+
+Every reached checkpoint and manual recovery after each route are validated in
+the native witness. Browser journal tests retain campaign completion, reject a
+corrupt CRC without mutation, and import valid progress at a stage entrance.
+Within-stage switch/archive checkpoints are deliberately not persistent saves.
+Human play duration and unaided discovery remain unmeasured; the 62.8- and
+76.9-second full films are compact, route-assisted stage completions.
 
 The first full local capture attempt correctly failed because only one compared
 model switched to parallax/camera look-ahead. The recovered witness configures

@@ -41,7 +41,10 @@ calm motion, chapter journal, bounded progress export/import, real keyboard and
 one-contact controls, PNG capture, input recording/replay and a matched renderer
 laboratory. The packaged gallery contains actual native films, lossless atlases,
 slow-motion/stationary probes and 40 loadable route files. The films are renderer
-output, not concept art.
+output, not concept art. The accepted package contains 17 movie files, including full
+Glass Strata and final-vault journeys; short motion excerpts stay labelled. Sideworld's
+11 qualified new route labels represent ten distinct control sequences because Aurora's
+exploration label reuses its archive-complete lower route.
 
 A separate [roofed voxel prototype](research/volumetric/README.md) demonstrates
 a small true 3D occupancy cave with a turn, occluding surfaces, two beacons and

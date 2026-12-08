@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "kind": "source-and-log-reviewed-browser-boundaries",
+  "source_commit": "3a8515308dca8377aa9d3e894c9e65fe1e55ff52",
+  "source_tree": "adc38218988eaed51472ffba251e2d080874919b",
+  "workflow_run": 48186818200,
+  "review_method": "Read the actual successful job logs and the exact-source browser/route/native witness implementations; classify each controller boundary rather than inferring it from a generic PASS label.",
+  "witness_paths": [
+    "tools/test_browser.py",
+    "tools/test_browser_expeditions.py",
+    "sideworld/qualify_expeditions.cpp",
+    "sideworld/expedition_fixtures.hpp",
+    "tests/test_progress.cpp",
+    "tests/sideworld_touch_test.cpp"
+  ],
+  "lanes": [
+    {
+      "kind": "direct",
+      "os": "linux",
+      "browser": "chromium",
+      "job": 147905739229,
+      "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/job/147905739229",
+      "result": "PASS",
+      "legacy_sideworld_playthroughs": 4,
+      "new_sideworld_keyboard_variants": 11,
+      "new_sideworld_pointer_variants": 11,
+      "actual_scaled_mouse_swipe_rearm": true,
+      "campaign_journal_export_crc_import": true,
+      "no_runtime_network_or_browser_errors": true,
+      "packaged_replay_files_completed": null
+    },
+    {
+      "kind": "direct",
+      "os": "linux",
+      "browser": "firefox",
+      "job": 147905739283,
+      "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/job/147905739283",
+      "result": "PASS",
+      "legacy_sideworld_playthroughs": 4,
+      "new_sideworld_keyboard_variants": 11,
+      "new_sideworld_pointer_variants": 11,
+      "actual_scaled_mouse_swipe_rearm": true,
+      "campaign_journal_export_crc_import": true,
+      "no_runtime_network_or_browser_errors": true,
+      "packaged_replay_files_completed": null
+    },
+    {
+      "kind": "extracted",
+      "os": "linux",
+      "browser": "chromium",
+      "job": 147907797171,
+      "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/job/147907797171",
+      "result": "PASS",
+      "legacy_sideworld_playthroughs": 4,
+      "new_sideworld_keyboard_variants": 11,
+      "new_sideworld_pointer_variants": 11,
+      "actual_scaled_mouse_swipe_rearm": true,
+      "campaign_journal_export_crc_import": true,
+      "no_runtime_network_or_browser_errors": true,
+      "packaged_replay_files_completed": 40
+    },
+    {
+      "kind": "extracted",
+      "os": "linux",
+      "browser": "firefox",
+      "job": 147907797150,
+      "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/job/147907797150",
+      "result": "PASS",
+      "legacy_sideworld_playthroughs": 4,
+      "new_sideworld_keyboard_variants": 11,
+      "new_sideworld_pointer_variants": 11,
+      "actual_scaled_mouse_swipe_rearm": true,
+      "campaign_journal_export_crc_import": true,
+      "no_runtime_network_or_browser_errors": true,
+      "packaged_replay_files_completed": 40
+    },
+    {
+      "kind": "extracted",
+      "os": "windows",
+      "browser": "chromium",
+      "job": 147907797146,
+      "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/job/147907797146",
+      "result": "PASS",
+      "legacy_sideworld_playthroughs": 4,
+      "new_sideworld_keyboard_variants": 11,
+      "new_sideworld_pointer_variants": 11,
+      "actual_scaled_mouse_swipe_rearm": true,
+      "campaign_journal_export_crc_import": true,
+      "no_runtime_network_or_browser_errors": true,
+      "packaged_replay_files_completed": 40
+    },
+    {
+      "kind": "extracted",
+      "os": "windows",
+      "browser": "firefox",
+      "job": 147907797161,
+      "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48186818200/job/147907797161",
+      "result": "PASS",
+      "legacy_sideworld_playthroughs": 4,
+      "new_sideworld_keyboard_variants": 11,
+      "new_sideworld_pointer_variants": 11,
+      "actual_scaled_mouse_swipe_rearm": true,
+      "campaign_journal_export_crc_import": true,
+      "no_runtime_network_or_browser_errors": true,
+      "packaged_replay_files_completed": 40
+    }
+  ],
+  "route_counts": {
+    "labelled_new_variants": 11,
+    "distinct_new_control_sequences": 10,
+    "legacy_sideworld_routes": 4,
+    "legacy_names": [
+      "Prism Cut",
+      "Mycelial Vault",
+      "Relay Foundry",
+      "Foundry service tunnel"
+    ],
+    "alias": {
+      "label": "scene-6-exploration",
+      "same_controls_as": "scene-6",
+      "reason": "The ordinary Aurora lower-way journey already collects all three archives; only scene-6-high-road is a separate alternative for that stage."
+    },
+    "distinct_exploration_backtracking_scenes": [
+      3,
+      4,
+      5,
+      7
+    ],
+    "global_packaged_replay_files": 40,
+    "global_count_scope": "Files, not distinct routes"
+  },
+  "controller_scopes": {
+    "legacy_playthroughs": "Preserved ordinary post-routing C++ Input replay through window.lab.step; no pose or progress setters.",
+    "new_keyboard": "Complete sequences dispatch DOM KeyboardEvents to the registered browser listeners, then advance the actual C++ Engine/InputRouter.",
+    "new_pointer": "Complete sequences call window.lab.api.pointer into the actual compiled C++ single-contact InputRouter. They do not dispatch every event through the DOM pointer listener.",
+    "real_browser_mouse": "Separate scaled Playwright mouse events test canvas mapping, footer jump, held-contact walk/swipe/rearm, menu isolation and focus cancellation.",
+    "packaged_replays": "First route is loaded through the actual file input; subsequent files invoke the same bounded startReplay controller. Every final state is compared with declared source state."
+  },
+  "checkpoint_and_save": {
+    "native_job": 147904367572,
+    "native_checks": 229222,
+    "checkpoint_scope": "Every reached checkpoint must remain supported and unoccupied. Ordinary Alternate recovery after each route must preserve circuit and archive progress and leave a grounded non-overlapping body.",
+    "browser_scope": "All new campaign completion bits and replay-at-entrance semantics, exported payload equality, invalid CRC rejection without mutation, and valid import through real UI.",
+    "within_stage_persistence": "Resident checkpoint/switch/archive recovery only; imported durable progress resumes at a stage entrance.",
+    "browser_new_stage_recovery_journey": "Not separately exercised by this browser suite."
+  },
+  "cross_runtime": {
+    "job": 147910811608,
+    "result": "PASS",
+    "decoded_exact_frames": 95,
+    "native_browser_exact_openings": 13,
+    "scope": "Actual decoded 320x240 RGB pixels and deterministic state; no compressed PNG byte-identity claim."
+  },
+  "full_movies": {
+    "review": "journey-review-3a85153.json",
+    "controller": "Engine.key -> shared InputRouter -> Sideworld.tick",
+    "fresh_stage_zero_recovery": true,
+    "scenes": [
+      {
+        "scene": 3,
+        "ticks": 3768,
+        "simulation_seconds": 62.8,
+        "frames": 1885
+      },
+      {
+        "scene": 7,
+        "ticks": 4615,
+        "simulation_seconds": 76.9166666667,
+        "frames": 2309
+      }
+    ]
+  },
+  "pacing_and_limits": [
+    "The mandatory full films demonstrate compact route-assisted stages. Long horizontal walking, ladder galleries and circuit actions form the main route; four archive routes add backtracking and Aurora adds the high-road choice.",
+    "Unaided discovery, human play duration, resistive-touch comfort and physical LCD legibility are unmeasured.",
+    "Whole-frame slow-motion parity does not establish uniform movement in each individual background layer or subjective comfort."
+  ],
+  "material_source_blocker_found": false,
+  "documentation_corrections": [
+    "Replace the overbroad full-DOM-pointer description with the actual compiled-InputRouter boundary and separate real mouse tests.",
+    "State 11 labelled variants / 10 distinct control sequences, with Aurora lower-way alias explicit; 40 replay files is a file count."
+  ],
+  "physical_acceptance": "NOT RUN"
+}

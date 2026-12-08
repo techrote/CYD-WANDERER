@@ -1,5 +1,7 @@
 # Voxel Expeditions 002 — engineering and selection report
 
+> Final software delivery: source `3a8515308dca8377aa9d3e894c9e65fe1e55ff52` is qualified by all 14 successor jobs and the preserved001 regression workflow. [DELIVERY.md](DELIVERY.md) is the authoritative final archive, current-host measurement and acceptance record. Historical measurements below remain attributed to their own sources and hosts; this evidence follow-up does not relabel their artifacts.
+
 **Experimental / Draft / HOLD.** This report explains the implemented games,
 representation decisions, measured research and remaining gates. Exact accepted
 archive/source identities belong to [DELIVERY.md](DELIVERY.md). Results below
