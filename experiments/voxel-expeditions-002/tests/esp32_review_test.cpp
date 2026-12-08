@@ -35,6 +35,8 @@ int main(){
  // Real startup requests two DMA strips and an internal mode arena. No PSRAM.
  esp32_review::clockUs=100000;raw(false);reviewed_setup();
  CHECK(ready&&game&&touchReady);CHECK(resources.bytes()==sizeof(tangents::Engine)+10240);
+ // This retained 001 input/ownership witness deliberately selects its original course.
+ CHECK(game->select(tangents::Mode::Aviator,0,0x41564941u));
  CHECK(esp32_review::allocations.size()==3);
  CHECK(esp32_review::allocations[0].bytes==5120&&esp32_review::allocations[1].bytes==5120);
  CHECK(esp32_review::allocations[0].caps==(MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA));

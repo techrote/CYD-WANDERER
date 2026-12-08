@@ -56,7 +56,7 @@ int main(int argc,char** argv) {
     auto game=std::make_unique<Aviator>();
     auto replay=std::make_unique<Aviator>();
     unsigned checks=0;
-    uint64_t worlds[3]={},frames[3]={};
+    uint64_t worlds[Aviator::SceneCount]={},frames[Aviator::SceneCount]={};
     std::printf("{\n  \"object_bytes\": %zu,\n  \"world_bytes\": %d,\n  \"indexed_bytes\": %d,\n",sizeof(Aviator),Aviator::WorldBytes,Aviator::IndexedBytes);
     std::printf("  \"courses\": [\n");
     for(unsigned scene=0;scene<Aviator::SceneCount;++scene) {

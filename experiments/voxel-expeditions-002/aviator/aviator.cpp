@@ -63,17 +63,27 @@ int centerline(int scene, int z) {
     return 64 + sine(uint16_t(z * 300 + 14000)) * 18 / 32768;
 }
 struct Color { unsigned r, g, b; };
-constexpr Color MaterialColors[3][8] = {
+constexpr Color MaterialColors[Aviator::SceneCount][8] = {
     {{30,107,143},{141,83,51},{107,62,69},{72,118,105},
      {255,192,100},{180,101,66},{104,111,132},{236,153,87}},
     {{20,84,124},{55,140,151},{65,110,140},{70,164,135},
      {146,236,251},{92,167,185},{123,163,185},{199,240,202}},
     {{28,59,78},{82,79,99},{68,77,100},{74,114,108},
-     {160,215,176},{136,115,101},{166,128,77},{231,185,94}}
+     {160,215,176},{136,115,101},{166,128,77},{231,185,94}},
+    {{86,34,33},{58,48,64},{83,58,69},{111,81,94},
+     {255,181,74},{131,61,51},{184,111,75},{255,224,155}},
+    {{18,92,133},{60,163,166},{46,110,133},{97,183,145},
+     {212,245,202},{127,195,190},{210,174,112},{247,233,172}},
+    {{43,61,87},{166,110,79},{105,83,112},{91,133,124},
+     {148,216,231},{190,140,91},{113,148,169},{239,203,149}},
+    {{24,43,61},{64,88,105},{51,65,88},{81,141,133},
+     {131,237,204},{149,112,78},{192,159,93},{255,216,127}},
+    {{32,72,104},{94,128,149},{62,91,129},{114,163,168},
+     {225,242,238},{145,165,188},{162,195,201},{255,228,193}}
 };
-constexpr Color FogColors[3] = {{68,60,96},{50,98,131},{80,94,121}};
-constexpr Color SkyTop[3] = {{14,19,44},{13,31,62},{20,25,44}};
-constexpr Color SkyHorizon[3] = {{139,95,111},{128,180,195},{157,148,132}};
+constexpr Color FogColors[Aviator::SceneCount] = {{68,60,96},{50,98,131},{80,94,121},{86,57,83},{65,136,156},{92,96,137},{62,88,108},{99,135,166}};
+constexpr Color SkyTop[Aviator::SceneCount] = {{14,19,44},{13,31,62},{20,25,44},{18,16,37},{13,45,77},{22,24,63},{12,26,43},{18,40,75}};
+constexpr Color SkyHorizon[Aviator::SceneCount] = {{139,95,111},{128,180,195},{157,148,132},{198,118,100},{151,213,207},{202,153,152},{164,161,137},{206,228,226}};
 Color blend(Color a, Color b, unsigned t) {
     return {(a.r * (255-t) + b.r*t)/255, (a.g*(255-t)+b.g*t)/255,
             (a.b * (255-t) + b.b*t)/255};
@@ -85,11 +95,73 @@ constexpr std::array<uint32_t,193> reciprocals() {
     return result;
 }
 constexpr auto DepthReciprocal = reciprocals();
+
+// Authoring data lives in read-only program storage. Only one 128-square
+// height/material arena is generated. Sector changes are deliberate transfers;
+// there is no invisible wrap, streaming cache, or second resident map.
+struct SectorPlan {
+    int16_t startX,startZ;
+    Aviator::Gate objectives[Aviator::GateCount];
+    int16_t landmarkX,landmarkZ;
+};
+using Challenge=Aviator::Challenge;
+constexpr SectorPlan Sectors[5] = {
+    {25,14, {{37,44,8,5,Challenge::Contour,25,24,0},
+             {91,43,24,6,Challenge::Survey,0,0,0},
+             {84,94,9,5,Challenge::Contour,100,65,0},
+             {48,106,20,5,Challenge::Viewpoint,0,0,16384},
+             {23,85,3,4,Challenge::Landing,0,0,0}}, 64,72},
+    {18,18, {{49,30,8,5,Challenge::Contour,25,18,0},
+             {91,93,32,6,Challenge::Survey,0,0,0},
+             {32,97,9,5,Challenge::Contour,65,108,0},
+             {88,27,24,5,Challenge::Viewpoint,0,0,32768},
+             {26,72,3,4,Challenge::Landing,0,0,0}}, 65,62},
+    {18,20, {{47,34,8,5,Challenge::Contour,23,24,0},
+             {100,100,65,6,Challenge::Survey,0,0,0},
+             {30,98,8,5,Challenge::Contour,52,74,0},
+             {106,32,39,5,Challenge::Viewpoint,0,0,32768},
+             {86,16,3,4,Challenge::Landing,0,0,0}}, 68,66},
+    {17,25, {{100,28,8,5,Challenge::Contour,31,25,0},
+             {100,103,55,6,Challenge::Survey,0,0,0},
+             {31,91,9,5,Challenge::Contour,93,92,0},
+             {22,56,26,5,Challenge::Viewpoint,0,0,16384},
+             {91,57,3,4,Challenge::Landing,0,0,0}}, 66,63},
+    {20,112, {{44,72,8,5,Challenge::Contour,26,99,0},
+             {65,65,20,6,Challenge::Survey,0,0,0},
+             {105,39,9,5,Challenge::Contour,93,82,0},
+             {38,24,65,5,Challenge::Viewpoint,0,0,16384},
+             {67,70,3,4,Challenge::Landing,0,0,0}}, 65,69}
+};
+// Conservative integer distance to a line segment, used for authored terrain
+// corridors only. It never substitutes a second collision representation.
+int segmentDistanceSquared(int x,int z,int ax,int az,int bx,int bz) {
+    const int dx=bx-ax,dz=bz-az,len=dx*dx+dz*dz;
+    if(!len) return (x-ax)*(x-ax)+(z-az)*(z-az);
+    const int t=clamp(((x-ax)*dx+(z-az)*dz)*256/len,0,256);
+    const int ex=x*256-(ax*256+dx*t),ez=z*256-(az*256+dz*t);
+    return (ex*ex+ez*ez)/(256*256);
+}
 } // namespace
 
 const char* Aviator::sceneName(uint8_t scene) {
-    static const char* names[SceneCount] = {"AMBER RIFT AIRWAYS", "CRYSTAL TIDELANDS", "FOUNDRY SKYLINE"};
+    static const char* names[SceneCount] = {"AMBER RIFT AIRWAYS", "CRYSTAL TIDELANDS", "FOUNDRY SKYLINE",
+        "BASALT CROWN", "LANTERN ARCHIPELAGO", "AURORA ESCARPMENT",
+        "CINDER TRANSIT WORKS", "SUMMIT OF QUIET"};
     return names[scene % SceneCount];
+}
+
+const char* Aviator::sceneBrief(uint8_t scene) {
+    static const char* briefs[SceneCount]={
+        "Five survey volumes along the amber fault.",
+        "Survey island summits above the crystal sea.",
+        "Survey five heights among solid foundry towers.",
+        "Trace a lava-cut ravine, inspect the caldera and land at West Camp.",
+        "Skim two sea channels, observe the island crown and land at Lantern Quay.",
+        "Follow the low passes, study the mineral citadel and land on the west mesa.",
+        "Trace the supply cuts, inspect the north stacks and settle at Service Camp.",
+        "Climb from the south pass, cross the summit, trace the east ridge and land at the high refuge."
+    };
+    return briefs[scene%SceneCount];
 }
 
 void Aviator::reset(uint8_t scene, uint32_t seed) {
@@ -97,12 +169,23 @@ void Aviator::reset(uint8_t scene, uint32_t seed) {
     seed_ = seed ? seed : DefaultSeed;
     ticks_ = contactUntil_ = 0; visited_ = 0; collisions_ = 0;
     selectedSpeed_ = 6 * Q; cruise_ = true;
+    traceArmed_=landed_=false;holdTicks_=discovered_=0;traceDistance_=0;
+    actionMessageUntil_=0;landingRefused_=false;headingRemainder_=0;
     work_ = {}; settings_ = {};
     buildWorld(); buildPalette();
     pose_ = {};
     pose_.x = centerline(scene_,8) * Q;
     pose_.z = 8 * Q;
     pose_.altitude = (groundFootprint(pose_.x, pose_.z) + 14) * Q;
+    if(scene_>=OriginalSceneCount) {
+        const auto& plan=Sectors[scene_-OriginalSceneCount];
+        pose_.x=plan.startX*Q;pose_.z=plan.startZ*Q;
+        pose_.altitude=(groundFootprint(pose_.x,pose_.z)+10)*Q;
+        // A stable departure heading points along the first visible channel.
+        const auto& entry=gates_[0];
+        const double angle=std::atan2(double(entry.entryX-plan.startX),double(entry.entryZ-plan.startZ));
+        pose_.heading=uint16_t(int(angle*65536/6.283185307179586));
+    }
     previous_ = frame_ = pose_;
     prepare(1.0f, settings_);
 }
@@ -115,6 +198,7 @@ void Aviator::storeMaterial(unsigned cell, unsigned material) {
 
 void Aviator::buildWorld() {
     materials_.fill(0);
+    if(scene_>=OriginalSceneCount) {buildExpeditionWorld();return;}
     for (int z=0;z<MapSide;++z) for(int x=0;x<MapSide;++x) {
         const uint32_t n = mix(seed_ ^ uint32_t(x*733+z*3599));
         const uint32_t broad = mix(seed_ ^ uint32_t((x/8)*1543+(z/8)*3191));
@@ -176,6 +260,204 @@ void Aviator::buildWorld() {
     }
 }
 
+void Aviator::buildExpeditionWorld() {
+    const unsigned sector=scene_-OriginalSceneCount;
+    const auto& plan=Sectors[sector];
+    const int base=sector==1?3:sector==2?12:sector==4?18:8;
+    for(int z=0;z<MapSide;++z) for(int x=0;x<MapSide;++x) {
+        const uint32_t noise=mix(seed_^uint32_t(x*733+z*3599));
+        const uint32_t broad=mix(seed_^uint32_t((x/7)*1543+(z/7)*3191));
+        int h=base,mat=1;
+        const int dx=x-plan.landmarkX,dz=z-plan.landmarkZ;
+        const int oct=std::max(absInt(dx),absInt(dz))+std::min(absInt(dx),absInt(dz))/2;
+        if(sector==0) {
+            // Two stepped volcanic crowns enclose a real branching low ravine.
+            const int crater=absInt(oct-19);
+            h=base+std::max(0,37-crater*3);
+            if(oct<11) {h=5+oct;mat=0;}
+            else {h+=((x/9+z/11)&1)*4;mat=crater<6?5:2;}
+            const int north=std::max(absInt(x-90),absInt(z-20));
+            if(north<19) {h=std::max(h,15+(19-north)*3);mat=5;}
+            if(h>42) mat=7;
+        } else if(sector==1) {
+            // Open sea is actual low terrain; eight separate raised islands.
+            h=3;mat=0;
+            constexpr int islands[][4]={{65,61,23,65},{21,58,14,27},
+                {91,18,18,38},{109,96,13,31},{47,110,15,29},
+                {45,49,11,22},{88,76,11,28},{21,91,12,14}};
+            for(const auto& island:islands) {
+                const int ix=absInt(x-island[0]),iz=absInt(z-island[1]);
+                const int d=std::max(ix,iz)+std::min(ix,iz)/2;
+                const int rise=d<island[2]?(island[2]-d)*island[3]/island[2]:0;
+                if(rise+3>h) {h=3+(rise/3)*3;mat=rise<9?1:3;}
+            }
+            if(h>48) mat=4;
+        } else if(sector==2) {
+            // Long rectangular mesas, mineral scarps and two narrow floor cuts.
+            const int ridge=absInt(x-(63+sine(uint16_t(z*455))*9/32768));
+            h=base+(std::max(0,34-ridge)/5)*8;
+            h+=((z/17)&1)*4;
+            mat=h>39?5:2;
+            if(oct<13) {h=70-(oct/4)*6;mat=4;}
+            if(x<35&&z>55&&z<112) {h=26;mat=6;}
+            if((x/8+z/9)%11==0&&ridge>20) {h+=12;mat=7;}
+        } else if(sector==3) {
+            // A legible grid of solid warehouses, stepped substations and
+            // chimneys. Every roof is solid down to the terrain floor.
+            h=base;mat=1;
+            const int cellX=x%21,cellZ=z%25;
+            if(cellX>3&&cellX<17&&cellZ>4&&cellZ<20) {
+                h=24+int((broad>>6)%6u)*5;mat=6;
+                if(cellX>7&&cellX<13&&cellZ>9&&cellZ<16) {h+=10;mat=7;}
+            }
+            if(x>40&&x<65&&z>113) {h=54+((x/4)&3)*8;mat=5;}
+            if(x>52&&x<76&&z>55&&z<79) {h=49+((z/5)&1)*7;mat=3;}
+        } else {
+            // A high stepped massif, not a height-painted illustration.
+            h=base+std::max(0,72-oct*2);
+            h=(h/3)*3;
+            const int spur=absInt(x-(66+(z-65)/2));
+            if(spur<9&&z>24&&z<99) h=std::max(h,52-spur*2);
+            mat=h>55?4:h>35?6:2;
+            if(h<34) h+=int((noise>>11)&1u);
+        }
+        // Authored route cuts have real depth. Main transit lanes give both
+        // approaches between the challenges and optional high ridge alternatives.
+        int nearest=100000;
+        int ax=plan.startX,az=plan.startZ;
+        for(const auto& objective:plan.objectives) {
+            if(objective.kind==Challenge::Contour) {
+                if(sector!=4||ax==plan.startX)
+                    nearest=std::min(nearest,segmentDistanceSquared(x,z,ax,az,objective.entryX,objective.entryZ));
+                ax=objective.entryX;az=objective.entryZ;
+                nearest=std::min(nearest,segmentDistanceSquared(x,z,ax,az,objective.x,objective.z));
+            } else if(sector!=4) {
+                nearest=std::min(nearest,segmentDistanceSquared(x,z,ax,az,objective.x,objective.z));
+            }
+            ax=objective.x;az=objective.z;
+        }
+        if(nearest<49) {h=base;mat=sector==1?0:sector==3?1:sector==4?3:1;}
+        else if(nearest<144) {
+            const int cap=base+(int(std::sqrt(double(nearest)))-6)*5;
+            h=std::min(h,cap);
+        }
+        // Broad, visible landing island/platform, built into the authoritative
+        // map. Its level footprint is large enough for the conservative craft.
+        const auto& pad=plan.objectives[GateCount-1];
+        const int pd=std::max(absInt(x-pad.x),absInt(z-pad.z));
+        const int padHeight=sector==4?78:sector==2?30:sector==1?6:base;
+        if(pd<=6) {h=padHeight;mat=pd==6?7:6;}
+        if(pd<=3) {h=padHeight;mat=(x==pad.x||z==pad.z)?4:6;}
+        if(x<3||x>124||z<3||z>124) {h=sector==4?96:76;mat=2;}
+        const unsigned index=unsigned(z*MapSide+x);
+        heights_[index]=uint8_t(clamp(h,0,96));storeMaterial(index,unsigned(mat));
+    }
+    for(unsigned i=0;i<GateCount;++i) {
+        gates_[i]=plan.objectives[i];
+        gates_[i].altitude=int16_t(terrainHeight(gates_[i].x,gates_[i].z)+gates_[i].altitude);
+        if(gates_[i].kind==Challenge::Contour) {
+            const int dx=gates_[i].x-gates_[i].entryX,dz=gates_[i].z-gates_[i].entryZ;
+            gates_[i].lengthQ8=uint16_t(std::sqrt(double(dx*dx+dz*dz))*256);
+        }
+        if(gates_[i].kind==Challenge::Viewpoint) {
+            const double angle=std::atan2(double(plan.landmarkX-gates_[i].x),double(plan.landmarkZ-gates_[i].z));
+            gates_[i].heading=uint16_t(int(angle*65536/6.283185307179586));
+        }
+    }
+}
+
+Aviator::Gate Aviator::discovery(unsigned index) const {
+    if(scene_<OriginalSceneCount) return {};
+    const int x=index%DiscoveryCount?78:35;
+    const int z=index%DiscoveryCount?16:69;
+    return {int16_t(x),int16_t(z),int16_t(terrainHeight(x,z)+13),5};
+}
+
+Aviator::Gate Aviator::displayGate(unsigned index) const {
+    Gate g=gates_[index%GateCount];
+    if(scene_>=OriginalSceneCount&&g.kind==Challenge::Contour&&!traceArmed_) {
+        g.x=g.entryX;g.z=g.entryZ;g.altitude=int16_t(terrainHeight(g.x,g.z)+8);
+    }
+    return g;
+}
+
+Aviator::Guidance Aviator::guidance() const {
+    const Gate g=displayGate(nextGate());
+    Guidance result;
+    result.x=float(g.x);result.z=float(g.z);result.altitude=float(g.altitude);
+    result.heading=float(g.heading)*6.283185307179586f/65536;
+    result.kind=g.kind;result.holdTicks=holdTicks_;
+    result.requiredTicks=g.kind==Challenge::Viewpoint?90:g.kind==Challenge::Landing?45:g.kind==Challenge::Contour?120:0;
+    result.entry=g.kind==Challenge::Contour&&!traceArmed_;
+    result.ready=g.kind==Challenge::Landing&&holdTicks_>=45;
+    return result;
+}
+
+bool Aviator::landingFootprint(int32_t x,int32_t z) const {
+    if(scene_<OriginalSceneCount) return false;
+    const auto& pad=gates_[GateCount-1];
+    const int64_t dx=(int64_t(x)-pad.x*Q)/256,dz=(int64_t(z)-pad.z*Q)/256;
+    return dx*dx+dz*dz<=int64_t(3*256)*int64_t(3*256);
+}
+
+void Aviator::updateChallenges(const Input& input) {
+    if(scene_<OriginalSceneCount) return;
+    for(unsigned i=0;i<DiscoveryCount;++i) {
+        const auto d=discovery(i);
+        const int64_t dx=(int64_t(pose_.x)-d.x*Q)/256,dz=(int64_t(pose_.z)-d.z*Q)/256;
+        const int64_t dy=(int64_t(pose_.altitude)-d.altitude*Q)/256;
+        if(dx*dx+dz*dz+dy*dy<=int64_t(6*256)*int64_t(6*256)) discovered_|=uint16_t(1u<<i);
+    }
+    if(visited_==AllGates) return;
+    const unsigned current=nextGate();const Gate& g=gates_[current];
+    const int64_t dx=(int64_t(pose_.x)-g.x*Q)/256,dz=(int64_t(pose_.z)-g.z*Q)/256;
+    const int64_t dy=(int64_t(pose_.altitude)-g.altitude*Q)/256;
+    bool achieved=false;
+    const int clearance=pose_.altitude-groundFootprint(pose_.x,pose_.z)*Q;
+    if(g.kind==Challenge::Survey) {
+        achieved=dx*dx+dz*dz+dy*dy<=int64_t(g.radius*256)*int64_t(g.radius*256);
+    } else if(g.kind==Challenge::Contour) {
+        const int64_t ex=(int64_t(pose_.x)-g.entryX*Q)/256;
+        const int64_t ez=(int64_t(pose_.z)-g.entryZ*Q)/256;
+        const int sx=g.x-g.entryX,sz=g.z-g.entryZ,length2=sx*sx+sz*sz;
+        const int64_t dot=ex*sx+ez*sz,cross=ex*sz-ez*sx;
+        const bool clearanceValid=clearance>=5*Q&&clearance<=13*Q;
+        if(!traceArmed_) {
+            if(ex*ex+ez*ez<=int64_t(4*256)*int64_t(4*256)&&clearanceValid) {
+                traceArmed_=true;holdTicks_=0;traceDistance_=0;
+            }
+        } else {
+            const bool corridor=cross*cross<=int64_t(5*256)*int64_t(5*256)*length2&&
+                dot>=-int64_t(4*g.lengthQ8)&&dot<=int64_t(length2)*256+4*g.lengthQ8;
+            if(!clearanceValid||!corridor) {traceArmed_=false;holdTicks_=0;traceDistance_=0;}
+            else {
+                if(holdTicks_<65535) ++holdTicks_;
+                // Horizontal traveled distance is bounded by speed/60. This is
+                // real movement, never elapsed time masquerading as route length.
+                traceDistance_+=uint32_t(pose_.speed/60);
+                const int segmentLength=int(g.lengthQ8)*256;
+                achieved=dot>=int64_t(length2)*256*92/100&&holdTicks_>=120&&traceDistance_>=uint32_t(segmentLength*4/5);
+            }
+        }
+    } else if(g.kind==Challenge::Viewpoint) {
+        const int angle=absInt(int(int16_t(uint16_t(pose_.heading-g.heading))));
+        const bool inside=dx*dx+dz*dz+dy*dy<=int64_t(g.radius*256)*int64_t(g.radius*256);
+        const bool settled=pose_.speed<Q/2&&absInt(pose_.vertical)<Q/2&&angle<4551;
+        if(inside&&settled) {if(holdTicks_<90) ++holdTicks_;}else holdTicks_=0;
+        achieved=holdTicks_>=90;
+    } else {
+        const bool settled=landingFootprint(pose_.x,pose_.z)&&clearance<=Q*13/4&&
+            pose_.speed<Q/2&&absInt(pose_.vertical)<=Q/2&&!cruise_;
+        if(settled) {if(holdTicks_<45)++holdTicks_;}else holdTicks_=0;
+        if(input.pressed&Alternate) {
+            achieved=holdTicks_>=45;
+            if(!achieved) {landingRefused_=true;actionMessageUntil_=ticks_+150;}
+        }
+        if(achieved) {landed_=true;pose_.speed=pose_.vertical=0;cruise_=false;}
+    }
+    if(achieved) {visited_|=uint8_t(1u<<current);traceArmed_=false;holdTicks_=0;traceDistance_=0;landingRefused_=false;}
+}
+
 int Aviator::terrainHeight(int x, int z) const {
     if(x<0||z<0||x>=MapSide||z>=MapSide) return 96;
     return heights_[unsigned(z*MapSide+x)];
@@ -195,15 +477,32 @@ int Aviator::groundFootprint(int32_t x,int32_t z) const {
 
 void Aviator::tick(const Input& input) {
     previous_=pose_; ++ticks_;
-    if(input.pressed & Action) cruise_=!cruise_;
     const int yaw=inputQ(input.x), lift=inputQ(input.y), throttle=inputQ(input.throttle);
-    selectedSpeed_=clamp(selectedSpeed_+throttle*(Q/256)/30,2*Q,12*Q);
-    const int targetSpeed=(cruise_&&!(input.held&Brake))?selectedSpeed_:0;
-    pose_.speed=approach(pose_.speed,targetSpeed,Q/10); // 6 cells/s².
+    if(landed_&&(input.pressed&(Action|Alternate)||lift>0)) {
+        landed_=false;
+        if(input.pressed&Alternate) pose_.vertical=Q;
+    }
+    if(input.pressed & Action) cruise_=!cruise_;
+    if(scene_>=OriginalSceneCount&&(input.pressed&Alternate)&&!status().complete) {
+        // The same one-contact action can establish hover before the pilot
+        // moves that contact to the descent drag. It never moves the craft.
+        cruise_=false;
+    }
+    selectedSpeed_=clamp(selectedSpeed_+throttle*(Q/256)/30,scene_<OriginalSceneCount?2*Q:Q,12*Q);
+    const int targetSpeed=(cruise_&&!(input.held&Brake)&&!landed_)?selectedSpeed_:0;
+    const int acceleration=scene_<OriginalSceneCount?Q/10:targetSpeed<pose_.speed?Q/5:Q/12;
+    pose_.speed=approach(pose_.speed,targetSpeed,acceleration);
     // About 75 deg/s at full yaw; rate eases over 0.2s and release holds course.
     pose_.yawRate=approach(pose_.yawRate,yaw*13653/256,1138);
-    pose_.heading=uint16_t(int(pose_.heading)+pose_.yawRate/60);
-    pose_.vertical=approach(pose_.vertical,lift*10*Q/256,Q/3);
+    if(scene_<OriginalSceneCount) pose_.heading=uint16_t(int(pose_.heading)+pose_.yawRate/60);
+    else {
+        // Carry the sub-turn remainder so very slow steering cannot fall into
+        // yawRate/60's old integer dead band. Rendering still interpolates it.
+        headingRemainder_+=pose_.yawRate;
+        pose_.heading=uint16_t(int(pose_.heading)+headingRemainder_/60);
+        headingRemainder_%=60;
+    }
+    pose_.vertical=approach(pose_.vertical,landed_?0:lift*10*Q/256,Q/3);
     pose_.pitch=approach(pose_.pitch,lift*MaxPitch/256,MaxPitch/12+1);
     if(input.pressed & Recenter) pose_.pitch=0;
 
@@ -218,7 +517,8 @@ void Aviator::tick(const Input& input) {
     // proposed footprints, so a discontinuous terrain wall cannot be skipped.
     const int ground=std::max(groundFootprint((pose_.x+nx)/2,(pose_.z+nz)/2),groundFootprint(nx,nz));
     if(altitude<(ground+3)*Q) {
-        contact=true;
+        const bool softPad=landingFootprint(nx,nz)&&pose_.speed<Q*6/5&&pose_.vertical>=-2*Q;
+        contact=!softPad;
         if(pose_.altitude<(ground+3)*Q) { nx=pose_.x; nz=pose_.z; }
         altitude=std::max(altitude,(groundFootprint(nx,nz)+3)*Q);
         pose_.vertical=std::max(0,pose_.vertical);
@@ -228,13 +528,14 @@ void Aviator::tick(const Input& input) {
         if(ticks_>=contactUntil_) { if(collisions_<65535) ++collisions_; contactUntil_=ticks_+90; }
     }
     pose_.x=nx; pose_.z=nz; pose_.altitude=altitude;
-    for(unsigned i=0;i<GateCount;++i) {
+    if(scene_<OriginalSceneCount) for(unsigned i=0;i<GateCount;++i) {
         const int64_t dx=(int64_t(pose_.x)-int64_t(gates_[i].x)*Q)/256;
         const int64_t dz=(int64_t(pose_.z)-int64_t(gates_[i].z)*Q)/256;
         const int64_t dy=(int64_t(pose_.altitude)-int64_t(gates_[i].altitude)*Q)/256;
         const int64_t radius=int64_t(gates_[i].radius)*256;
         if(dx*dx+dz*dz+dy*dy<=radius*radius) visited_|=uint8_t(1u<<i);
     }
+    updateChallenges(input);
 }
 
 void Aviator::cancelInput() {
@@ -242,6 +543,7 @@ void Aviator::cancelInput() {
     // control-state operation, not a simulation tick or position correction.
     cruise_=false;
     pose_.speed=pose_.vertical=pose_.yawRate=pose_.pitch=0;
+    headingRemainder_=0;
     previous_=frame_=pose_;
 }
 
@@ -292,7 +594,7 @@ void Aviator::prepareParallel(float alpha,const RenderSettings& settings,
     frame_.pitch=interpolated(previous_.pitch,pose_.pitch,a);
     buildPitchRows(); buildSky(); projectGates(); projectTerrain(executor); drawGates();
     // Cache once per frame; no trigonometry or wide division in row delivery.
-    const Gate& goal=gates_[nextGate()];
+    const Gate goal=displayGate(nextGate());
     const int dx=goal.x*Q-frame_.x,dz=goal.z*Q-frame_.z;
     const int s=sine(frame_.heading),c=cosine(frame_.heading);
     const int64_t side=int64_t(dx)*c-int64_t(dz)*s;
@@ -302,6 +604,11 @@ void Aviator::prepareParallel(float alpha,const RenderSettings& settings,
         ? int(clamp<int64_t>(side/(forward/100+1),-120,120))
         : direction*128;
     guidanceX_=int16_t(Width/2+offset);
+    if(scene_>=OriginalSceneCount&&goal.kind==Challenge::Viewpoint&&
+       int64_t(dx)*dx+int64_t(dz)*dz<int64_t(8*Q)*int64_t(8*Q)) {
+        const int delta=int(int16_t(uint16_t(goal.heading-frame_.heading)));
+        guidanceX_=int16_t(Width/2+clamp(delta/100,-128,128));
+    }
 }
 
 void Aviator::buildSky() {
@@ -337,15 +644,21 @@ void Aviator::projectGates() {
         // Surveyed light volumes dissolve. A near completed billboard otherwise
         // becomes an enormous screen-covering band that hides the next relay.
         if(visited_&(1u<<i)) continue;
-        const int64_t dx=int64_t(gates_[i].x)*Q-frame_.x;
-        const int64_t dz=int64_t(gates_[i].z)*Q-frame_.z;
+        if(scene_>=OriginalSceneCount&&i!=nextGate()) continue;
+        const Gate marker=displayGate(i);
+        const int64_t dx=int64_t(marker.x)*Q-frame_.x;
+        const int64_t dz=int64_t(marker.z)*Q-frame_.z;
         const int depth=int((dx*s+dz*c)/(32768ll*256)); // Q8 forward depth.
         if(depth<128||depth>DepthMax) continue;
         const int lateral=int((dx*c-dz*s)/(32768ll*256));
         p.depth=depth;
         p.x=int16_t(clamp(Width/2+roundProjection(lateral*frameFocal_,depth),-2048,2048));
-        p.y=int16_t(clamp(frameHorizon_+roundProjection((frame_.altitude/256-gates_[i].altitude*256)*frameFocal_,depth),-2048,2048));
-        p.radius=int16_t(clamp(gates_[i].radius*256*frameFocal_/depth,2,1024));
+        p.y=int16_t(clamp(frameHorizon_+roundProjection((frame_.altitude/256-marker.altitude*256)*frameFocal_,depth),-2048,2048));
+        p.radius=int16_t(clamp(marker.radius*256*frameFocal_/depth,2,1024));
+        // New navigational glyphs indicate their exact world-space centers;
+        // unlike the original survey volumes their footprint is deliberately
+        // capped to keep the terrain legible on close approach.
+        if(scene_>=OriginalSceneCount)p.radius=std::min<int16_t>(p.radius,42);
         p.visible=p.x+p.radius>=0&&p.x-p.radius<Width&&p.y+p.radius>=0&&p.y-p.radius<Height;
         if(p.visible) activeGates_[activeGateCount_++]=uint8_t(i);
     }
@@ -394,6 +707,7 @@ void Aviator::projectColumns(unsigned begin,unsigned end) {
         const int rayX=s+int(int64_t(c)*screen/32768);
         const int rayZ=c-int(int64_t(s)*screen/32768);
         int ceiling=Height;
+        int priorHeight=-1;
         unsigned waiting=0;
         for(int depth=fast?256:128;depth<=DepthMax;){
             // Active depths are sorted once per frame. Each column records
@@ -402,19 +716,27 @@ void Aviator::projectColumns(unsigned begin,unsigned end) {
                 gateCeiling_[activeGates_[waiting++]][x]=uint8_t(ceiling);
             }
             if(ceiling==0) break;
-            const int wx=cameraX+int(int64_t(rayX)*depth/32768);
-            const int wz=cameraZ+int(int64_t(rayZ)*depth/32768);
+            // At the minimum admitted source focal length (128), |ray| is
+            // <= 32768+40960. With depth <=24576 the product is <=1811939328,
+            // below INT32_MAX. Keep the wide reference; the admitted variant
+            // avoids wide multiply/shift sequences on classic Xtensa.
+            const int wx=cameraX+(reference?int(int64_t(rayX)*depth/32768):(rayX*depth)/32768);
+            const int wz=cameraZ+(reference?int(int64_t(rayZ)*depth/32768):(rayZ*depth)/32768);
             const int ix=wx>=0?wx/256:-((-wx+255)/256);
             const int iz=wz>=0?wz/256:-((-wz+255)/256);
             ++columnWork.samples;
             if(ix<0||iz<0||ix>=MapSide||iz>=MapSide) break;
             const int h=terrainHeight(ix,iz);
+            const bool realLip=scene_<OriginalSceneCount||priorHeight<0||h>priorHeight;
+            priorHeight=h;
             const int numerator=(eye-h*256)*frameFocal_;
-            const int top=clamp(frameHorizon_+(reference?divideReference(numerator,depth):divideReciprocal(numerator,depth)),0,Height);
+            // The target has direct signed divide. Corrected reciprocal remains
+            // an explicit measured research comparator, not a presumed win.
+            const int top=clamp(frameHorizon_+divideReference(numerator,depth),0,Height);
             if(top<ceiling) {
                 const unsigned material=terrainMaterial(ix,iz);
                 const uint8_t body=materialCode(material,h,ix,iz,depth,false);
-                const uint8_t lip=materialCode(material,h,ix,iz,depth,true);
+                const uint8_t lip=materialCode(material,h,ix,iz,depth,realLip);
                 const uint8_t stripe=materialCode(material,h-2,ix,iz,depth,false);
                 for(int y=top;y<ceiling;++y) {
                     uint8_t code=y==top?lip:body;
@@ -444,7 +766,17 @@ void Aviator::drawGates() {
             const int last=std::min(int(gateCeiling_[o][x]),std::min(Height,int(p.y)+outer+1));
             for(int y=std::max(0,int(p.y)-outer);y<last;++y) {
                 const int d=(x-p.x)*(x-p.x)+(y-p.y)*(y-p.y);
-                if(d<=outer2&&d>=inner2) image_[y*Width+x]=o==nextGate()?227:229;
+                bool mark=d<=outer2&&d>=inner2;
+                if(scene_>=OriginalSceneCount) {
+                    const auto kind=gates_[o].kind;
+                    const int xx=absInt(x-p.x),yy=absInt(y-p.y),thickness=std::max(1,outer/10);
+                    if(kind==Challenge::Contour) mark=xx<=outer&&yy<=outer&&
+                        ((xx>=outer-thickness&&yy<outer*3/4)||(yy>=outer-thickness&&xx<outer/2));
+                    if(kind==Challenge::Viewpoint) mark=xx+yy<=outer&&xx+yy>=outer-thickness;
+                    if(kind==Challenge::Landing) mark=(xx<=outer&&yy<=thickness)||
+                        (yy<=outer/2&&xx<=thickness)||(xx>=outer-thickness&&xx<=outer&&yy<=outer/2);
+                }
+                if(mark) image_[y*Width+x]=o==nextGate()?227:229;
             }
             // Four-point tips make small distant gates readable.
             if(outer<7&&p.y>=0&&p.y<last&&absInt(x-p.x)<=1)
@@ -512,6 +844,18 @@ unsigned Aviator::nextGate() const {
 Status Aviator::status() const {
     Status s;
     s.title=sceneName(scene_); s.objective=visited_==AllGates?"ALL RELAYS SURVEYED - FREE FLIGHT":"FLY THROUGH THE FIVE SURVEY RINGS";
+    if(scene_>=OriginalSceneCount) {
+        if(visited_==AllGates) s.objective=landed_?"SECTOR SECURED - NEXT SECTOR OR FREE FLIGHT":"SECTOR SECURED - FREE FLIGHT";
+        else {
+            switch(gates_[nextGate()].kind) {
+                case Challenge::Survey:s.objective="SURVEY: CROSS THE HIGH SIGNAL";break;
+                case Challenge::Contour:s.objective=traceArmed_?"TRACE THE CHANNEL AT 5-13 CLEARANCE":"ENTER THE LOW CONTOUR BRACKETS";break;
+                case Challenge::Viewpoint:s.objective="INSPECT: HOVER AND FACE THE COMPASS";break;
+                case Challenge::Landing:s.objective=holdTicks_>=45?"STABLE ON PAD - TAP LAND OR E":"LAND: HOVER, DESCEND, TAP LAND OR E";break;
+            }
+            if(landingRefused_&&ticks_<actionMessageUntil_)s.objective="LAND REQUIRES PAD, HOVER AND LOW CLEARANCE";
+        }
+    }
     s.ticks=ticks_; s.seed=seed_; s.scene=scene_; s.total=GateCount; s.collisions=collisions_;
     for(unsigned i=0;i<GateCount;++i) s.collected+=uint16_t((visited_>>i)&1u);
     s.complete=visited_==AllGates;
@@ -546,6 +890,12 @@ uint64_t Aviator::stateHash() const {
         pose_.yawRate,pose_.pitch,int32_t(pose_.heading),int32_t(ticks_),int32_t(seed_),
         int32_t(scene_),int32_t(visited_),int32_t(collisions_),selectedSpeed_,int32_t(cruise_),int32_t(contactUntil_)};
     for(int32_t value:words) h=hashWord(h,uint32_t(value));
+    if(scene_>=OriginalSceneCount) {
+        const int32_t extra[]={int32_t(traceArmed_),int32_t(landed_),int32_t(holdTicks_),
+            int32_t(discovered_),int32_t(traceDistance_),int32_t(actionMessageUntil_),
+            int32_t(landingRefused_),headingRemainder_};
+        for(int32_t value:extra)h=hashWord(h,uint32_t(value));
+    }
     return h;
 }
 

@@ -1,5 +1,6 @@
 #include "board.hpp"
 #include "resource_descriptor.hpp"
+#include "progress_store.hpp"
 #include "../../common/engine.hpp"
 #include "../../common/resources.hpp"
 #include "visions/display/esp32.h"
@@ -13,6 +14,7 @@ visions::display::SerialRows serialRows;visions::display::Esp32Rows worker;
 visions::display::FrameStats stats;visions::Palette palette{};
 uint16_t* strips[2]={nullptr,nullptr};constexpr unsigned StripRows=8;
 tangents::StartupResources resources;
+tangents::board::ProgressStore progressStore;
 void* allocateResource(size_t bytes,bool dma,void*){return heap_caps_malloc(bytes,MALLOC_CAP_INTERNAL|(dma?MALLOC_CAP_DMA:MALLOC_CAP_8BIT));}
 void releaseResource(void* p,void*){heap_caps_free(p);}
 bool ready=false,touchReady=false,overflow=false,parallelRows=true,parallelProjection=false;uint32_t frames=0,lastUs=0,lastTouchMs=0,maxTouchGap=0,inputDrops=0,projectionUs=0;
@@ -24,7 +26,7 @@ struct Scene final:visions::Scene {
  void renderSpan(int x,int y,int count,uint16_t* out,const visions::RenderContext&)const override{game->renderRow(y,x,count,out);}
  uint64_t stateHash()const override{return game?game->status().ticks:0;}
 } scene;
-void fail(const char* message){ready=false;worker.end();if(game){game->~Engine();game=nullptr;}resources.reset();strips[0]=strips[1]=nullptr;Serial.printf("CYD-TANGENTS ERROR: %s\n",message);lcd.fillScreen(TFT_BLACK);lcd.setTextColor(TFT_ORANGE);lcd.setTextSize(1);lcd.setCursor(12,24);lcd.println("CYD EXPEDITION LAB");lcd.println(message);lcd.println("Details on serial at 115200.");ledcWrite(0,180);}
+void fail(const char* message){ready=false;progressStore.end();worker.end();if(game){game->~Engine();game=nullptr;}resources.reset();strips[0]=strips[1]=nullptr;Serial.printf("CYD-TANGENTS ERROR: %s\n",message);lcd.fillScreen(TFT_BLACK);lcd.setTextColor(TFT_ORANGE);lcd.setTextSize(1);lcd.setCursor(12,24);lcd.println("CYD EXPEDITION LAB");lcd.println(message);lcd.println("Details on serial at 115200.");ledcWrite(0,180);}
 // Display-service hooks acquire and enqueue only. State changes happen after
 // present() has joined row work and released both borrowed DMA strips.
 void poll(void*){const uint32_t now=millis();if(now-lastTouchMs<8)return;if(lastTouchMs){const uint32_t gap=now-lastTouchMs;if(gap>maxTouchGap)maxTouchGap=gap;}lastTouchMs=now;if(!touchReady)return;const auto s=touch.sample();const uint8_t next=uint8_t((wr+1)%tangents::board::TouchQueueCapacity);if(next==rd){++inputDrops;overflow=true;return;}queue[wr]=s;wr=next;}
@@ -41,8 +43,13 @@ void setup(){
 #if TANGENTS_PARALLEL_ROWS
  worker.begin(tangent_resource_descriptor.worker_stack_bytes,1,0); // One persistent worker; sequential fallback remains valid.
 #endif
- touchReady=touch.begin();if(!touchReady){fail("Touch controller initialization failed");return;}ready=true;lastUs=micros();ledcWrite(0,200);
- Serial.println("CYD-WANDERER VOXEL TANGENTS 001 / EXPERIMENTAL DRAFT HOLD");Serial.printf("resource_schema=%u engine=%u mode=%u loop_stack=%u worker_stack=%u\n",unsigned(tangent_resource_descriptor.version),unsigned(tangent_resource_descriptor.engine_bytes),unsigned(tangent_resource_descriptor.mode_storage_bytes),unsigned(tangent_resource_descriptor.loop_stack_bytes),unsigned(tangent_resource_descriptor.worker_stack_bytes));Serial.println("? status | p pause | r restart | n next scene | q quality | c calm | h help | t row worker | v projection worker");status();
+ touchReady=touch.begin();if(!touchReady){fail("Touch controller initialization failed");return;}
+ if(!progressStore.begin(*game,millis()))Serial.println("Progress NVS unavailable; play remains available without durable save.");
+ else if(progressStore.error()!=tangents::board::ProgressStore::Error::None)Serial.println("Progress record rejected; starting safely with defaults.");
+ else if(progressStore.restored())Serial.println("Verified expedition progress restored; selected stage restarts at camp.");
+ if(!progressStore.restored())game->continueExpedition();
+ ready=true;lastUs=micros();ledcWrite(0,200);
+ Serial.println("CYD-WANDERER VOXEL EXPEDITIONS 002 / EXPERIMENTAL DRAFT HOLD");Serial.printf("resource_schema=%u engine=%u mode=%u loop_stack=%u worker_stack=%u\n",unsigned(tangent_resource_descriptor.version),unsigned(tangent_resource_descriptor.engine_bytes),unsigned(tangent_resource_descriptor.mode_storage_bytes),unsigned(tangent_resource_descriptor.loop_stack_bytes),unsigned(tangent_resource_descriptor.worker_stack_bytes));Serial.println("? status | p pause | r restart | n next scene | q quality | c calm | h help | t row worker | v projection worker");status();
 }
 void loop(){
  if(!ready){delay(20);return;}poll(nullptr);dispatch();
@@ -52,5 +59,13 @@ void loop(){
  const uint32_t start=micros();if(!game->beginFrame()){fail("Frame lifecycle rejected entry");return;}projectionUs=micros()-start;
  auto& rows=parallelRows&&worker.ready()?static_cast<visions::display::RowExecutor&>(worker):static_cast<visions::display::RowExecutor&>(serialRows);
  const bool ok=pipeline.present(scene,{palette,{},-1},sink,rows,stats,{visions::display::esp32Micros,nullptr},nullptr,{poll,nullptr});game->endFrame();
- if(!ok){fail("Display transfer stopped safely");return;}++frames;delay(1);
+ if(!ok){fail("Display transfer stopped safely");return;}++frames;
+ // This is after present(), worker joins, both DMA strips return, and endFrame.
+ // A two-second quiet period and five-second failed-write retry bound wear and
+ // avoid NVS work inside projection, row rendering, DMA or touch acquisition.
+ const auto previousSaveError=progressStore.error();
+ const bool saved=progressStore.service(*game,millis());
+ if(saved)Serial.println("Expedition progress saved and read back.");
+ else if(progressStore.error()!=previousSaveError)Serial.printf("Progress save failed (%u); previous valid record retained.\n",unsigned(progressStore.error()));
+ delay(1);
 }

@@ -17,12 +17,32 @@ int floorCell(float value) { return static_cast<int>(std::floor(value)); }
 float squared(float x,float z) { return x*x+z*z; }
 }
 
-void Isometric::reset(uint8_t, uint32_t seed) {
+const char* Isometric::sceneName(uint8_t scene) {
+  constexpr const char* names[]={"Relay Mesa","Copper Delta","Crown Observatory","Signal Foundry"};
+  return names[scene%SceneCount];
+}
+uint8_t Isometric::openGateMask() const {
+  if(scene_==2)return (relayMask_&3)==3?1:0;
+  if(scene_==3)return relayMask_&7;
+  return 0;
+}
+bool Isometric::relayLocation(unsigned index,float& x,float& z) const {
+  if(index>=4)return false;
+  x=Relays[scene_][index].x;z=Relays[scene_][index].z;return true;
+}
+bool Isometric::discoveryLocation(unsigned index,float& x,float& z) const {
+  if(!scene_||index>=2)return false;
+  x=Discoveries[scene_-1][index].x;z=Discoveries[scene_-1][index].z;return true;
+}
+void Isometric::reset(uint8_t scene, uint32_t seed) {
   seed_=seed;ticks_=0;collisions_=0;relayMask_=0;complete_=false;
+  scene_=scene%SceneCount;discoveryMask_=0;
   targetActive_=targetBlocked_=collisionLastTick_=false;
   checkpointX_=LaunchX;checkpointZ_=LaunchZ;
   state_=State{};previous_=state_;
   buildWorld();
+  state_.ground=state_.visualHeight=state_.cameraHeight=float(supportHeight(state_.x,state_.z));
+  previous_=state_;
   prepare(1.0f,RenderSettings{});
 }
 
@@ -38,6 +58,9 @@ bool Isometric::isRoad(int x,int z) const {
 }
 
 void Isometric::buildWorld() {
+  if(scene_==1){buildDelta();return;}
+  if(scene_==2){buildCrown();return;}
+  if(scene_==3){buildFoundry();return;}
   for(int z=0;z<WorldSize;++z)for(int x=0;x<WorldSize;++x) {
     const int i=z*WorldSize+x;
     int h=x>=23?7:(x>=13?4:2);
@@ -71,6 +94,90 @@ void Isometric::buildWorld() {
     heights_[i]=static_cast<uint8_t>(h);
     materials_[i]=h?material:static_cast<uint8_t>(Water);
   }
+}
+
+// Every course replaces the same bounded column arena; there is no resident
+// second sector. Transfers are deliberate scene changes, never disguised
+// streaming or continuous motion across an unloaded boundary.
+void Isometric::setColumn(int x,int z,int height,Material material) {
+  if(x<0||z<0||x>=WorldSize||z>=WorldSize)return;
+  heights_[z*WorldSize+x]=static_cast<uint8_t>(clamp(height,0,15));
+  materials_[z*WorldSize+x]=height?static_cast<uint8_t>(material):static_cast<uint8_t>(Water);
+}
+void Isometric::markRoad(int x0,int z0,int x1,int z1) {
+  for(int z=z0;z<=z1;++z)for(int x=x0;x<=x1;++x)
+    if(heightAt(x,z))materials_[z*WorldSize+x]=Road;
+}
+void Isometric::buildDelta() {
+  // Three genuine islands and north/south crossings form a navigable loop.
+  // Water cuts cannot be driven through; solid causeways have no fake voids.
+  for(int z=0;z<WorldSize;++z)for(int x=0;x<WorldSize;++x) {
+    int h=x<12?2:(x<24?3:6);
+    Material material=x<12?Copper:(x<24?Moss:Crystal);
+    if(x<2||z<2||x>29||z>29|| (x>=9&&x<=11)||
+       (x>=22&&x<=23)||(z>=16&&z<=18))h=0;
+    if(x>=9&&x<=11&&((z>=6&&z<=7)||(z>=24&&z<=25)))h=2;
+    if(z>=16&&z<=18) {
+      if(x>=6&&x<=7)h=2;
+      if(x>=15&&x<=16)h=3;
+      if(x>=26&&x<=27)h=6;
+    }
+    if(z>=10&&z<=11&&x>=21&&x<=24)h=x-18;
+    if((x==4&&z==9)||(x==19&&z==13)||(x==28&&z==22))h+=3;
+    setColumn(x,z,h,material);
+  }
+  markRoad(5,6,18,7);markRoad(6,6,7,26);markRoad(6,24,17,25);
+  markRoad(15,6,16,27);markRoad(16,10,28,11);markRoad(26,10,27,27);
+  for(int z=4;z<=6;++z)for(int x=4;x<=6;++x)setColumn(x,z,2,Launch);
+}
+void Isometric::buildCrown() {
+  // Nested terraces are real solid strata. One-unit broad ramps replace
+  // selected cliff segments; every other two-unit rim remains impassable.
+  for(int z=0;z<WorldSize;++z)for(int x=0;x<WorldSize;++x) {
+    int h=2;Material m=Slate;
+    if(x>=7&&x<=24&&z>=7&&z<=24){h=4;m=Basalt;}
+    if(x>=11&&x<=20&&z>=11&&z<=20){h=6;m=Crystal;}
+    if(x>=14&&x<=17&&z>=14&&z<=17){h=8;m=Steel;}
+    if(x<2||z<2||x>29||z>29)h=0;
+    if(z>=22&&z<=23&&x==6)h=3;
+    if(x>=16&&x<=17&&z==21)h=(relayMask_&3)==3?5:10;
+    if(z>=15&&z<=16&&x==18)h=7;
+    if((x==27&&z==24)||(x==25&&z==8)||(x==9&&z==18))h+=3;
+    setColumn(x,z,h,m);
+  }
+  markRoad(5,5,6,25);markRoad(5,5,27,6);markRoad(8,8,9,23);
+  markRoad(5,22,23,23);markRoad(21,8,22,23);
+  markRoad(16,19,17,23);markRoad(12,12,13,19);
+  markRoad(12,12,19,13);markRoad(15,15,19,16);
+  // Locked terrace's bright cap explains which real geometry blocks ascent.
+  if((relayMask_&3)!=3)for(int z=21;z<=21;++z)for(int x=16;x<=17;++x)
+    setColumn(x,z,10,Ember);
+  for(int z=4;z<=6;++z)for(int x=4;x<=6;++x)setColumn(x,z,2,Launch);
+}
+void Isometric::buildFoundry() {
+  // Four physically separated works districts. Relay energy lowers three
+  // raised solid barriers to the causeway floor. Barriers can only open, so
+  // no occupied support is removed, no moving platform carry is implied.
+  for(int z=0;z<WorldSize;++z)for(int x=0;x<WorldSize;++x) {
+    int h=z<13?(x<13?2:4):(x<13?3:5);
+    Material m=z<13?(x<13?Copper:Steel):(x<13?Moss:Ember);
+    if(x<2||z<2||x>29||z>29||(x>=13&&x<=16)||(z>=13&&z<=16))h=0;
+    if(z>=7&&z<=8&&x>=12&&x<=17)h=x<=12?2:(x==13?3:4);
+    if(x>=7&&x<=8&&z>=12&&z<=17)h=z<=12?2:3;
+    if(x>=24&&x<=25&&z>=12&&z<=17)h=z<=12?4:5;
+    if(z>=24&&z<=25&&x>=12&&x<=17)h=x<=12?3:(x==13?4:5);
+    // Optional high archive has its own two-column access ramp.
+    if(x>=21&&x<=23&&z>=20&&z<=23)h=7;
+    if(x==20&&z>=21&&z<=22)h=6;
+    if((x==5&&z==7)||(x==21&&z==4)||(x==28&&z==20)||(x==10&&z==22)){h+=5;m=Steel;}
+    setColumn(x,z,h,m);
+  }
+  markRoad(7,7,25,8);markRoad(7,8,8,26);
+  markRoad(24,7,25,25);markRoad(7,24,25,25);markRoad(19,21,22,22);
+  if(!(relayMask_&1))for(int z=7;z<=8;++z)setColumn(14,z,10,Ember);
+  if(!(relayMask_&2))for(int x=24;x<=25;++x)setColumn(x,14,10,Ember);
+  if(!(relayMask_&4))for(int z=24;z<=25;++z)setColumn(14,z,10,Ember);
+  for(int z=4;z<=6;++z)for(int x=4;x<=6;++x)setColumn(x,z,2,Launch);
 }
 
 uint8_t Isometric::heightAt(int x,int z) const {
@@ -113,11 +220,19 @@ void Isometric::restoreCheckpoint() {
 
 void Isometric::survey() {
   for(unsigned i=0;i<4;++i) {
-    if(!(relayMask_&(1u<<i))&&std::abs(state_.ground-heightAt(floorCell(Relays[i].x),floorCell(Relays[i].z)))<=1&&
-       squared(state_.x-Relays[i].x,state_.z-Relays[i].z)<1.35f*1.35f) {
+    if(!(relayMask_&(1u<<i))&&std::abs(state_.ground-heightAt(floorCell(Relays[scene_][i].x),floorCell(Relays[scene_][i].z)))<=1&&
+       squared(state_.x-Relays[scene_][i].x,state_.z-Relays[scene_][i].z)<1.35f*1.35f) {
       relayMask_|=static_cast<uint8_t>(1u<<i);
-      checkpointX_=Relays[i].x;checkpointZ_=Relays[i].z;
+      checkpointX_=Relays[scene_][i].x;checkpointZ_=Relays[scene_][i].z;
+      if(scene_>=2)buildWorld(); // openings only; the rover cannot stand on a locked barrier
       return;
+    }
+  }
+  if(scene_)for(unsigned i=0;i<2;++i) {
+    const Relay& archive=Discoveries[scene_-1][i];
+    if(!(discoveryMask_&(1u<<i))&&std::abs(state_.ground-heightAt(floorCell(archive.x),floorCell(archive.z)))<=1&&
+       squared(state_.x-archive.x,state_.z-archive.z)<1.35f*1.35f) {
+      discoveryMask_|=static_cast<uint8_t>(1u<<i);return;
     }
   }
   if(relayMask_==15&&squared(state_.x-LaunchX,state_.z-LaunchZ)<1.35f*1.35f)
@@ -225,13 +340,21 @@ void Isometric::prepare(float alpha,const RenderSettings& settings) {
   // ordinary mode adds only a very small velocity look-ahead, never banking.
   if(!settings.calm) {frameCameraX_+=state_.vx*0.15f;frameCameraZ_+=state_.vz*0.15f;}
   tileCount_=0;work_={};
+  for(auto& range:rowRanges_)range=RowRange{};
   for(int depth=0;depth<2*WorldSize-1;++depth)for(int x=0;x<WorldSize;++x) {
     const int z=depth-x;if(z<0||z>=WorldSize)continue;
     ++work_.terrainSamples;
     const Tile tile=projectTile(x,z);
     // Include marker height above a terrain top in the visibility bound.
     if(tile.x+HalfWidth<0||tile.x-HalfWidth>=Width||tile.y+HalfDepth+tile.height*HeightScale<0||tile.y-24>=Height)continue;
+    const uint16_t index=tileCount_;
     tiles_[tileCount_++]=tile;
+    const int first=std::max(0,int(tile.y)-24)/8;
+    const int last=std::min(Height-1,int(tile.y)+HalfDepth+tile.height*HeightScale)/8;
+    for(int bucket=first;bucket<=last;++bucket) {
+      rowRanges_[bucket].begin=std::min(rowRanges_[bucket].begin,index);
+      rowRanges_[bucket].end=tileCount_;
+    }
     work_.faces+=tile.height?3:1;
     work_.spans+=static_cast<uint32_t>(std::max(0,std::min(Height-1,int(tile.y)+HalfDepth)-std::max(0,int(tile.y)-HalfDepth)+1));
     if(tile.height)work_.spans+=2u*static_cast<uint32_t>(std::max(0,std::min(Height-1,int(tile.y)+HalfDepth+tile.height*HeightScale)-std::max(0,int(tile.y))+1));
@@ -270,8 +393,9 @@ uint16_t Isometric::shade(uint16_t color,unsigned factor) {
 }
 uint16_t Isometric::topColor(uint8_t material,int x,int z,uint32_t seed) {
   constexpr uint16_t palette[]={rgb565(20,65,93),rgb565(181,126,76),rgb565(75,139,100),
-      rgb565(102,123,151),rgb565(97,196,199),rgb565(205,195,148),rgb565(101,163,179)};
-  const uint16_t base=palette[material<=Launch?material:static_cast<uint8_t>(Water)];
+      rgb565(102,123,151),rgb565(97,196,199),rgb565(205,195,148),rgb565(101,163,179),
+      rgb565(198,126,70),rgb565(89,101,143),rgb565(175,80,64),rgb565(117,156,171)};
+  const uint16_t base=palette[material<=Steel?material:static_cast<uint8_t>(Water)];
   return shade(base,238+(hash(seed^static_cast<uint32_t>(x*193+z*997))&15));
 }
 void Isometric::span(int begin,int end,int,int rowX,int count,uint16_t color,uint16_t* out) {
@@ -315,7 +439,7 @@ void Isometric::drawTileRow(const Tile& tile,int y,int x,int count,uint16_t* out
 
 void Isometric::drawObjectsRow(const Tile& tile,int y,int x,int count,uint16_t* out) const {
   for(unsigned i=0;i<4;++i) {
-    if(floorCell(Relays[i].x)!=tile.cellX||floorCell(Relays[i].z)!=tile.cellZ)continue;
+    if(floorCell(Relays[scene_][i].x)!=tile.cellX||floorCell(Relays[scene_][i].z)!=tile.cellZ)continue;
     const bool lit=(relayMask_&(1u<<i))!=0;
     const int base=tile.y-2,head=base-15;
     if(y>=head&&y<=base)span(tile.x-1,tile.x+1,y,x,count,rgb565(49,65,77),out);
@@ -325,6 +449,16 @@ void Isometric::drawObjectsRow(const Tile& tile,int y,int x,int count,uint16_t* 
       span(tile.x-radius,tile.x+radius,y,x,count,lit?rgb565(121,255,187):rgb565(255,176,79),out);
     }
     if(y==base)span(tile.x-4,tile.x+4,y,x,count,lit?rgb565(88,216,158):rgb565(150,99,60),out);
+  }
+  if(scene_)for(unsigned i=0;i<2;++i) {
+    const Relay& archive=Discoveries[scene_-1][i];
+    if(tile.cellX!=floorCell(archive.x)||tile.cellZ!=floorCell(archive.z))continue;
+    const int dy=std::abs(y-(tile.y-4));
+    if(dy<=3) {
+      const uint16_t color=(discoveryMask_&(1u<<i))?rgb565(113,174,157):rgb565(226,170,253);
+      span(tile.x-(3-dy),tile.x+(3-dy),y,x,count,color,out);
+      if(dy==0)span(tile.x,tile.x,y,x,count,rgb565(252,240,255),out);
+    }
   }
   if(tile.cellX==floorCell(LaunchX)&&tile.cellZ==floorCell(LaunchZ)) {
     const int dy=std::abs(y-tile.y);
@@ -353,7 +487,10 @@ void Isometric::drawObjectsRow(const Tile& tile,int y,int x,int count,uint16_t* 
 
 void Isometric::renderRow(int y,int x,int count,uint16_t* out) const {
   if(!out||count<=0||x<0||y<0||y>=Height||x>=Width||count>Width-x)return;
-  const uint16_t sky=rgb565(10+static_cast<unsigned>(y/30),21+static_cast<unsigned>(y/20),39+static_cast<unsigned>(y/12));
+  const uint16_t sky=scene_==1?rgb565(15+unsigned(y/24),31+unsigned(y/18),41+unsigned(y/12)):
+      scene_==2?rgb565(18+unsigned(y/24),19+unsigned(y/24),42+unsigned(y/12)):
+      scene_==3?rgb565(27+unsigned(y/24),24+unsigned(y/24),31+unsigned(y/18)):
+      rgb565(10+static_cast<unsigned>(y/30),21+static_cast<unsigned>(y/20),39+static_cast<unsigned>(y/12));
   std::fill(out,out+count,sky);
   if(settings_.quality==Quality::Reference) {
     // Scalar reference computes every projected column again for this row.
@@ -366,7 +503,8 @@ void Isometric::renderRow(int y,int x,int count,uint16_t* out) const {
       drawTileRow(tile,y,x,count,out);
     }
   } else {
-    for(unsigned i=0;i<tileCount_;++i) {
+    const RowRange range=rowRanges_[y/8];
+    for(unsigned i=range.begin;i<range.end;++i) {
       const Tile& tile=tiles_[i];
       if(tile.x+HalfWidth<x||tile.x-HalfWidth>=x+count||tile.y+HalfDepth+tile.height*HeightScale<y||tile.y-24>y)continue;
       drawTileRow(tile,y,x,count,out);
@@ -375,7 +513,7 @@ void Isometric::renderRow(int y,int x,int count,uint16_t* out) const {
 }
 
 Status Isometric::status() const {
-  Status result;result.title="Voxel Surveyor";result.seed=seed_;result.ticks=ticks_;
+  Status result;result.title="Voxel Surveyor";result.seed=seed_;result.ticks=ticks_;result.scene=scene_;
   result.total=4;result.collected=static_cast<uint16_t>((relayMask_&1)+((relayMask_>>1)&1)+((relayMask_>>2)&1)+((relayMask_>>3)&1));
   result.complete=complete_;result.collisions=collisions_;result.grounded=true;
   result.x=state_.x;result.y=state_.ground;result.z=state_.z;
@@ -385,6 +523,14 @@ Status Isometric::status() const {
       targetBlocked_?"Route blocked - choose solid ground or a ramp":
       relayMask_==15?"Return to the launch pad and survey":
       "Restore 4 relay towers - survey nearby";
+  if(scene_) {
+    if(complete_)result.objective=discoveryMask_==3?"Expedition linked - both archives found":"Expedition linked - 2 optional archives";
+    else if(targetBlocked_)result.objective="Use marked ramps; amber barriers need relays";
+    else if(relayMask_==15)result.objective="All relays linked - return to the launch pad";
+    else if(scene_==2&&(relayMask_&3)!=3)result.objective="Link both lower relays to open crown ramp";
+    else if(scene_==3)result.objective="Link relays to lower the amber causeway gates";
+    else result.objective="Link 4 relays; survey violet archive crystals";
+  }
   return result;
 }
 
