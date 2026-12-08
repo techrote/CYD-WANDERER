@@ -56,6 +56,15 @@ explicitly extended and tested.
 
 Keep authored coordinates inside the conservative world limits, x/z 4…123,
 with extra room for turns, a one-third-cell craft footprint and safe recovery.
+Basalt alone uses a low stepped outer rim after an actual survey-view review
+found that its former flat height-76 curtain hid all skyline relief. That rim
+changes only cells x<3, x>124, z<3 or z>124, uses two-cell height steps in 24..42,
+and remains in the same authoritative height/material field. Its regression
+reconstructs the former rim in a read-only hash calculation, proving every
+interior cell is unchanged, and independently freezes the other seven worlds.
+Do not copy a uniform tall border into a new course without viewing it from
+its actual objective altitudes.
+
 The rendered perimeter and world-boundary stop are deliberate sector limits;
 there is no coordinate wrap.
 

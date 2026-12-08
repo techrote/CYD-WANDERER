@@ -11,7 +11,7 @@ import hashlib
 import html
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import sys
@@ -35,7 +35,7 @@ def copy(source,destination):
 
 def sources():
     result=source_inputs("host")
-    for name in ("tools/build_media.py","tools/run_benchmarks.py","sideworld/run_expeditions.py","sideworld/compare_coverage.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py","research/volumetric/render_review.py"):
+    for name in ("tools/build_media.py","tools/run_benchmarks.py","tools/benchmark_interleaved.cpp","sideworld/run_expeditions.py","sideworld/compare_coverage.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py","research/volumetric/render_review.py"):
         result[name]=digest(ROOT/name)
     return result
 
@@ -51,6 +51,46 @@ def native_dependency():
     copy(path,OUT/"evidence/native-build-receipt.json")
     return {"receipt_sha256":digest(path),"commit":receipt["commit"],"tree":receipt["tree"],
             "verified_outputs":len(receipt["outputs"])}
+
+def verify_hash_map(values,base,label):
+    if not isinstance(values,dict) or not values:raise ValueError(label+" has no bound files")
+    for name,record in values.items():
+        relative=PurePosixPath(name)
+        if not name or chr(92) in name or ":" in name or relative.is_absolute() or ".." in relative.parts or relative.as_posix()!=name:
+            raise ValueError(label+" contains unsafe path")
+        path=base.joinpath(*relative.parts)
+        expected=record.get("sha256") if isinstance(record,dict) else record
+        if not path.is_file() or path.is_symlink() or digest(path)!=expected:
+            raise ValueError(label+" changed: "+name)
+        if isinstance(record,dict) and record.get("bytes")!=path.stat().st_size:
+            raise ValueError(label+" byte count changed: "+name)
+    return len(values)
+
+def benchmark_dependencies(bench=ROOT/"build/benchmarks",mesa=ROOT/"build/mesa-cache"):
+    """Reject a stale reused measurement directory before giving it new custody."""
+    head=git_value("rev-parse","HEAD");tree=git_value("rev-parse","HEAD^{tree}")
+    result={}
+    cases=[
+      ("phases",bench/"receipt.json","evidence/benchmarks/receipt.json","commit","source_sha256","result"),
+      ("sideworld",bench/"sideworld-coverage/comparison.json","evidence/benchmarks/sideworld-coverage/comparison.json","git_head","source_sha256","status"),
+      ("mesa",mesa/"benchmark.json","evidence/mesa-cache/benchmark.json","commit",None,"result")]
+    for label,path,packaged,commit_key,source_key,status_key in cases:
+        value=json.loads(path.read_text())
+        if value.get(commit_key)!=head or value.get("tree")!=tree:
+            raise ValueError(label+" benchmark is not from this exact source")
+        if status_key and value.get(status_key)!="PASS":raise ValueError(label+" benchmark did not pass")
+        if value.get("sources_unchanged") is not True or value.get("physical_operations")!=[]:
+            raise ValueError(label+" benchmark scope or source-stability claim differs")
+        sources=value.get(source_key) if source_key else value.get("source_inputs",{}).get("after")
+        if label=="phases" and "tools/benchmark_interleaved.cpp" not in (sources or {}):
+            raise ValueError("Phase benchmark omitted its compiled measurement source")
+        inputs=verify_hash_map(sources,ROOT,label+" benchmark source")
+        if label=="mesa" and value.get("runner_sha256")!=digest(ROOT/"isometric/run_cache_benchmark.py"):
+            raise ValueError("Mesa benchmark runner differs")
+        outputs=verify_hash_map(value.get("outputs"),path.parent,label+" benchmark output")
+        result[label]={"path":packaged,"receipt_sha256":digest(path),"commit":head,"tree":tree,
+                       "verified_inputs":inputs,"verified_outputs":outputs}
+    return result
 
 def encode(command,video,fps,input_kind,log):
     video.parent.mkdir(parents=True,exist_ok=True)
@@ -169,6 +209,7 @@ def main():
     OUT.mkdir(parents=True)
     initial=sources()
     dependency=native_dependency()
+    measurements=benchmark_dependencies()
     atlas()
     # Exact witness outputs and raw inputs remain separately inspectable.
     for folder in sorted(NATIVE.glob("*-captures")):
@@ -193,7 +234,7 @@ def main():
     shutil.rmtree(flight/"bin")
     for scene in (3,7):
         run(["ffmpeg","-y","-loglevel","error","-sseof","-10","-i",flight/f"aviator-{scene}-keys.mp4",
-             "-filter_complex","fps=15,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=none",
+             "-filter_complex","fps=30,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=none",
              "-loop","0",flight/f"aviator-{scene}-approach.gif"])
     mesa=OUT/"mesa";mesa.mkdir()
     executable=ROOT/"build/record-mesa"
@@ -225,7 +266,7 @@ def main():
         "dirty":bool(git_value("status","--porcelain","--",".")),"inputs":initial,
         "source_sha256":hashlib.sha256(json.dumps(initial,sort_keys=True).encode()).hexdigest(),"outputs":outputs,
         "compiler":subprocess.check_output(["g++","--version"],text=True).splitlines()[0],"commands":COMMANDS,
-        "dependency":dependency,"utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"physical_operations":[]}
+        "dependency":dependency,"benchmark_dependencies":measurements,"utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"physical_operations":[]}
     (OUT/"build-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print(json.dumps({"source":receipt["commit"],"files":len(outputs),"replays":len(replays),
          "videos":len(list(OUT.rglob("*.mp4"))),"source_bound":True,"physical":"NOT RUN"}))

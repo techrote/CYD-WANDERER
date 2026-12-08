@@ -82,7 +82,7 @@ int main(int argc,char**argv) {
     auto priorFrame=std::make_unique<Frame>();
     Status priorState{};
     const unsigned limit=journey?18000u:mode=="pitch"?600u:720u;
-    const unsigned stride=journey?4u:1u; // 15 fps journeys, full 60 Hz calm-motion probes.
+    const unsigned stride=journey?2u:1u; // Actual 30 fps journeys, full 60 Hz calm-motion probes.
     for(;tick<limit;++tick) {
         Input delivered;
         if(journey&&engine->status().complete) {

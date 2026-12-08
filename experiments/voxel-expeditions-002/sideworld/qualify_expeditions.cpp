@@ -97,6 +97,66 @@ void geometryWitnesses(const std::filesystem::path& output) {
         if(scene==4)require(water==68,"aqueduct shallow-water cells are bounded and explicit");
     }
 }
+void compositionWitnesses() {
+    World world;
+    auto generate = [&world](uint8_t scene) { world.generate(scene,expedition_fixtures::Seed); };
+    auto safeFloor = [&world](float x,float feet) {
+        require(!overlapsSolid(world,x,feet)&&overlapsSolid(world,x,feet+.04f),
+                "composed corridor retains a clear supported ordinary walking body");
+        require(!overlapsSolid(world,x,feet-4.0f),
+                "composed ordinary corridor keeps conservative four-cell jump clearance");
+    };
+    generate(3);
+    require(world.solid(104,52)&&!world.solid(104,57),"Glass low mineral roof and real passage both exist");
+    safeFloor(104.5f,62);
+    require(world.solid(310,55)&&!world.solid(310,61),"later mineral canopy has occupied thickness above its void");
+    safeFloor(310.5f,66);
+    generate(4);
+    require(world.solid(164,34)&&!world.solid(164,42),"high fungal gallery now has an actual visible ceiling");
+    safeFloor(164.5f,48);
+    require(world.solid(114,76)&&world.material(114,85)==ShallowWaterMaterial,
+            "low fungal vault and shallow passable pool share the same occupancy");
+    safeFloor(114.5f,86);
+    require(world.solid(382,71)&&!world.solid(382,79),"second fungal chamber contains a real higher central arch");
+    safeFloor(382.5f,86);
+    generate(5);
+    require(world.solid(119,60)&&world.solid(127,60)&&world.climbable(123,60),
+            "Counterweight shaft has occupied retaining walls around the real ladder");
+    require(!overlapsSolid(world,123.5f,60)&&!world.solid(119,85),
+            "shaft interior and lower service clearance remain real voids");
+    safeFloor(119.5f,88);
+    require(!world.solid(104,21)&&world.solid(104,25),
+            "upper machine bus inspection window is actual empty occupancy");
+    safeFloor(104.5f,40);
+    generate(6);
+    require(world.solid(156,74)&&world.solid(165,69)&&!world.solid(156,80),
+            "first causeway underside arch keeps a traversable lower passage");
+    require(world.solid(331,74)&&!world.solid(333,80),"second causeway arch has a distinct empty lower route");
+    safeFloor(156.5f,84);safeFloor(333.5f,84);
+    require(!world.solid(142,65)&&!world.solid(313,55),
+            "authored arches do not fill either principal fall corridor");
+    generate(7);
+    require(world.solid(164,31)&&world.solid(389,27),
+            "both mezzanines have real visible roofs with distinct heights");
+    safeFloor(164.5f,46);safeFloor(389.5f,38);
+    const auto& layout=expeditionLayout(7);
+    for(unsigned i=0;i<layout.mechanismCount;++i) {
+        const auto& gate=layout.mechanisms[i];
+        require(world.material(gate.gateX,gate.gateY)==8&&world.solid(gate.gateX,gate.gateY-1),
+                "closed circuit gate meets an occupied lintel");
+        require(world.solid(gate.gateX,gate.gateY+gate.gateHeight),
+                "circuit gate stops precisely at actual floor support");
+        world.rectangle(gate.gateX,gate.gateY,gate.gateX+gate.gateWidth,
+                        gate.gateY+gate.gateHeight,0);
+        require(world.solid(gate.gateX,gate.gateY-1)&&
+                world.solid(gate.gateX,gate.gateY+gate.gateHeight),
+                "opening only gate cells preserves the lintel and floor");
+        safeFloor(float(gate.gateX)+.5f,80);
+    }
+    require(world.solid(490,61)&&!world.solid(490,66),
+            "final mineral crown is real occupied geometry above the core route");
+    safeFloor(490.5f,70);
+}
 void ladderAndPhysicsWitnesses() {
     World w; w.configure(512,96);w.rectangle(0,80,512,96,1);w.rectangle(18,40,44,42,6);w.rectangle(24,38,27,80,9);
     Body body;body.x=25.5f;body.y=80;body.grounded=true;
@@ -236,13 +296,14 @@ RouteResult play(uint8_t scene,bool exploration,bool highRoad,const std::filesys
                                std::array<float,3>{70,278,483};
                 for(unsigned landmark=0;landmark<landmarkX.size();++landmark)
                     if(!landmarkCaptured[landmark]&&direct.body().x>=landmarkX[landmark]) {
+                        rowWitnesses(direct);
                         capture(direct,output/(name+"-landmark-"+std::to_string(landmark)+".ppm"),false);
                         landmarkCaptured[landmark]=true;
                     }
             }
-            // Actual RGB565 rows captured every five fixed 60 Hz ticks: 12 fps.
+            // Actual RGB565 rows captured every two fixed 60 Hz ticks: 30 fps.
             const bool segment=scene==3?(tick>=1450&&tick<=1900):scene==7?(tick>=1140&&tick<=1710):false;
-            if(!exploration&&!highRoad&&segment&&tick%5==0){std::ostringstream f;f<<name<<"-motion-"<<std::setfill('0')<<std::setw(4)<<movie++<<".ppm";capture(direct,output/f.str(),false);}
+            if(!exploration&&!highRoad&&segment&&tick%2==0){std::ostringstream f;f<<name<<"-motion-"<<std::setfill('0')<<std::setw(4)<<movie++<<".ppm";capture(direct,output/f.str(),false);}
         }
     }
     const auto status=direct.status();
@@ -324,7 +385,7 @@ int main(int argc,char** argv){
     const std::filesystem::path output=argc>1?argv[1]:"/tmp/sideworld-expeditions";std::filesystem::create_directories(output);
     const bool quick=argc>2&&std::string(argv[2])=="--quick";
     if(argc>2&&std::string(argv[2])=="--benchmark-only"){benchmark(output);return 0;}
-    geometryWitnesses(output);ladderAndPhysicsWitnesses();lifetimeAndConcurrency();
+    geometryWitnesses(output);compositionWitnesses();ladderAndPhysicsWitnesses();lifetimeAndConcurrency();
     coverageBoundaryWitnesses(output);
     std::ofstream summary(output/"qualification.json");summary<<"{\n\"status\":\"PASS\",\"world_arena_bytes\":"<<World::StorageBytes<<",\"world_object_bytes\":"<<sizeof(World)<<",\"mode_bytes\":"<<sizeof(Sideworld)<<",\"physical_acceptance\":\"NOT RUN\",\"routes\":[\n";
     bool first=true;

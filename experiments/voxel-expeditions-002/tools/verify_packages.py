@@ -261,7 +261,7 @@ def media_inputs_from_tree(paths):
     """Independently enumerate the native producer dependency contract."""
     expected = production_inputs_from_tree(paths, "firmware")
     expected.difference_update({"platformio.ini", "tools/pio_receipt.py", "tools/elf_resources.py"})
-    expected.update({"platform/native.cpp", "tools/build_media.py", "tools/run_benchmarks.py",
+    expected.update({"platform/native.cpp", "tools/build_media.py", "tools/run_benchmarks.py", "tools/benchmark_interleaved.cpp",
                      "sideworld/run_expeditions.py", "sideworld/compare_coverage.py",
                      "isometric/run_cache_benchmark.py", "aviator/run_expedition_evidence.py",
                      "research/volumetric/render_review.py"})
@@ -320,6 +320,37 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
     require(input_digest(native.get("inputs")) == native.get("source_sha256"), "Native dependency aggregate mismatch")
     require(all(inputs.get(name) == digest for name, digest in native["inputs"].items()),
             "Native and media producer source dependencies differ")
+    measurements=receipt.get("benchmark_dependencies")
+    require(isinstance(measurements,dict) and set(measurements)=={"phases","sideworld","mesa"},
+            "Generated media lacks its measurement dependency bindings")
+    specs=(("phases","evidence/benchmarks/receipt.json","commit","source_sha256"),
+           ("sideworld","evidence/benchmarks/sideworld-coverage/comparison.json","git_head","source_sha256"),
+           ("mesa","evidence/mesa-cache/benchmark.json","commit",None))
+    for label,name,commit_key,source_key in specs:
+        binding=measurements[label];producer_path=folder/name;producer=json_document(producer_path)
+        require(binding.get("path")==name and binding.get("receipt_sha256")==sha(producer_path.read_bytes()) and
+                binding.get("commit")==producer.get(commit_key)==source["commit"] and
+                binding.get("tree")==producer.get("tree")==source["tree"],
+                "Stale or unbound benchmark producer: "+label)
+        require(producer.get("status" if label=="sideworld" else "result")=="PASS" and
+                producer.get("sources_unchanged") is True and producer.get("physical_operations")==[],
+                "Unqualified benchmark producer scope: "+label)
+        dependencies=producer.get(source_key) if source_key else producer.get("source_inputs",{}).get("after")
+        if label=="phases":require("tools/benchmark_interleaved.cpp" in (dependencies or {}),"Phase producer omitted compiled benchmark source")
+        input_digest(dependencies)
+        require(all(inputs.get(key)==value for key,value in dependencies.items()),
+                "Benchmark producer inputs differ from packaged source: "+label)
+        if label=="mesa":
+            require(producer.get("runner_sha256")==inputs["isometric/run_cache_benchmark.py"],"Mesa runner source differs")
+        generated_outputs=producer.get("outputs")
+        require(isinstance(generated_outputs,dict) and generated_outputs and
+                binding.get("verified_inputs")==len(dependencies) and
+                binding.get("verified_outputs")==len(generated_outputs),"Incomplete benchmark output binding")
+        for relative,item in generated_outputs.items():
+            target=producer_path.parent.joinpath(*safe_relative(relative).parts)
+            if target.is_file():
+                require(item.get("sha256")==sha(target.read_bytes()) and item.get("bytes")==target.stat().st_size,
+                        "Packaged measurement differs from its producer: "+label+"/"+relative)
     index = json_document(folder / "replays/INDEX.json", object_required=False)
     require(isinstance(index, list) and len(index) >= 40, "Replay inventory is incomplete")
     for item in index:
@@ -699,8 +730,12 @@ def verify_firmware(root, source):
         directory = root / "modes" / mode
         required = ("bootloader.bin", "partitions.bin", "boot_app0.bin", "firmware.bin", "firmware.elf", "firmware.map", "build-receipt.json", "resources.json", "flash-layout.json")
         for name in required: require((directory / name).is_file(), f"Missing firmware artifact: {mode}/{name}")
-        layout_doc = json_document(directory / "flash-layout.json", object_required=False)
-        layout = layout_doc if isinstance(layout_doc, list) else layout_doc.get("images", layout_doc.get("entries", layout_doc.get("layout"))) if isinstance(layout_doc, dict) else None
+        layout_doc = json_document(directory / "flash-layout.json")
+        require(type(layout_doc.get("format")) is int and layout_doc["format"] == 1 and
+                layout_doc.get("chip") == "esp32" and layout_doc.get("flash_size_bytes") == FLASH_BYTES and
+                layout_doc.get("flash_mode") == "dio" and layout_doc.get("flash_frequency_hz") == 40000000,
+                "Flash-layout target metadata differs from stock: " + mode)
+        layout = layout_doc.get("images")
         require(isinstance(layout, list) and len(layout) == 4, f"Expected four explicit flash-layout images: {mode}")
         expected = {0x1000: "bootloader.bin", 0x8000: "partitions.bin", 0xe000: "boot_app0.bin", 0x10000: "firmware.bin"}
         actual, ranges = {}, []

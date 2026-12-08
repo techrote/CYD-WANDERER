@@ -43,19 +43,23 @@ def visuals(directory):
         choices = [directory / f"scene-{scene}-opening.ppm",
                    directory / f"scene-{scene}-landmark-0.ppm", steps[0],
                    directory / f"scene-{scene}-landmark-1.ppm",
-                   steps[-1], directory / f"scene-{scene}-final.ppm"]
+                   directory / f"scene-{scene}-landmark-2.ppm",
+                   directory / f"scene-{scene}-final.ppm"]
         for col, path in enumerate(choices):
             with Image.open(path) as frame:
                 atlas.paste(frame, (col * 320, row * 270 + 30))
                 frame.save(directory / (path.stem + ".png"))
             draw.text((col * 320 + 8, row * 270 + 9),
-                      f"{name} / {['opening', 'route structure', 'upper route', 'interior', 'last mechanism', 'complete'][col]}",
+                      f"{name} / {['opening', 'route structure', 'upper route', 'interior', 'late route', 'complete'][col]}",
                       fill=(213, 229, 229))
     atlas.save(directory / "sideworld-expeditions-atlas.png")
     shaft = directory / "scene-5-shaft.ppm"
     if shaft.exists():
         with Image.open(shaft) as frame:
             frame.save(directory / "scene-5-shaft.png")
+    for raw_landmark in sorted(directory.glob("scene-*-landmark-*.ppm")):
+        with Image.open(raw_landmark) as frame:
+            frame.save(directory / (raw_landmark.stem + ".png"))
     # Source pixel previews for independent review when a local executor is absent.
     def emit_preview(path):
         if path.exists():
@@ -66,11 +70,12 @@ def visuals(directory):
                   "png_base64": base64.b64encode(path.read_bytes()).decode("ascii")}))
     for name in ["scene-3-step-0.png", "scene-3-landmark-0.png",
                  "scene-4-step-0.png", "scene-4-landmark-1.png", "scene-5-shaft.png",
+                 "scene-5-landmark-1.png",
                  "scene-6-step-0.png", "scene-6-landmark-0.png",
-                 "scene-7-step-0.png", "scene-7-landmark-1.png"]:
+                 "scene-7-step-0.png", "scene-7-landmark-1.png", "scene-7-landmark-2.png"]:
         emit_preview(directory / name)
     movies = []
-    for prefix, fps in [("scene-3-motion", 12), ("scene-7-motion", 12), ("slow-motion", 30)]:
+    for prefix, fps in [("scene-3-motion", 30), ("scene-7-motion", 30), ("slow-motion", 30)]:
         paths = sorted(directory.glob(prefix + "-*.ppm"))
         if not paths:
             raise RuntimeError(f"Missing implementation motion frames: {prefix}")
@@ -87,7 +92,7 @@ def visuals(directory):
             sheet.save(directory / "slow-motion-contact-sheet.png")
             emit_preview(directory / "slow-motion-contact-sheet.png")
             sheet.close()
-        # GIF stores centiseconds: a repeating schedule preserves mean 12/30 fps.
+        # GIF stores centiseconds: a repeating schedule preserves mean 30 fps.
         durations = [round((i + 1) * 1000 / fps / 10) * 10 -
                      round(i * 1000 / fps / 10) * 10 for i in range(len(frames))]
         # One palette for the complete sequence; per-frame adaptive palettes can

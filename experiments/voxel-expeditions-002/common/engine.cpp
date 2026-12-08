@@ -152,7 +152,7 @@ bool Engine::beginFrame(float a){
   const float dx=g.x-frameStatus_.x,dz=g.z-frameStatus_.z;
   const unsigned distance=unsigned(std::sqrt(dx*dx+dz*dz)+.5f);
   using Challenge=aviator::Aviator::Challenge;
-  if(frameStatus_.complete)std::snprintf(navigation_,sizeof(navigation_),"%s",frameStatus_.objective);
+  if(storage_.aviator.recentContact()||frameStatus_.complete)std::snprintf(navigation_,sizeof(navigation_),"%s",frameStatus_.objective);
   else if(g.kind==Challenge::Contour)std::snprintf(navigation_,sizeof(navigation_),"TRACE %u/5 %s CLR5-13 RANGE%u",stage,g.entry?"ENTER":"FOLLOW",distance);
   else if(g.kind==Challenge::Survey)std::snprintf(navigation_,sizeof(navigation_),"SURVEY %u/5 ALT%.0f RANGE%u",stage,double(g.altitude),distance);
   else if(g.kind==Challenge::Viewpoint)std::snprintf(navigation_,sizeof(navigation_),"INSPECT %u/5 ALT%.0f HOLD%u/90",stage,double(g.altitude),unsigned(g.holdTicks));

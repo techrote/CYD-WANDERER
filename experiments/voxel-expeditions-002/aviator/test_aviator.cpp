@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <limits>
 #include <memory>
@@ -124,6 +125,40 @@ int main(int argc,char** argv) {
         std::printf("    {\"scene\": %u, \"name\": \"%s\", \"completion_ticks\": %u, \"world_hash\": \"%016llx\", \"opening_frame_hash\": \"%016llx\", \"host_prepare_and_rows_ms_p50\": %.4f, \"p95\": %.4f, \"p99\": %.4f, \"last_terrain_samples\": %u}%s\n",
             scene,Aviator::sceneName(uint8_t(scene)),completionTick,(unsigned long long)worlds[scene],(unsigned long long)frames[scene],durations[45],durations[85],durations[89],game->counters().terrainSamples,scene+1<Aviator::SceneCount?",":"");
     }
+    // Exact source-bound pre-contrast references from qualified run48175865742.
+    // Only new Basalt may change; the other seven maps and opening mode frames
+    // must remain byte-identical, including all three protected 001 courses.
+    constexpr uint64_t retainedWorlds[Aviator::SceneCount]={
+        0x10f7b9944239cea5ull,0xffc32fa795af0918ull,0xe24ec3d7134cff37ull,0,
+        0x464ae39c2dff6acbull,0x7b84c031a5a56615ull,0x12d4abaee139e9a9ull,0x5fc085236facce03ull};
+    constexpr uint64_t retainedFrames[Aviator::SceneCount]={
+        0x724001cb72a0283cull,0xc923411457a9598full,0x79448e2e3224b88bull,0,
+        0xc8f8f7e6cb2e7aadull,0x9c628709951e10aaull,0x93cba47d0a3fbb05ull,0x77ce7868878b976bull};
+    for(unsigned scene=0;scene<Aviator::SceneCount;++scene)if(scene!=3){
+        assert(worlds[scene]==retainedWorlds[scene]&&frames[scene]==retainedFrames[scene]);checks+=2;
+    }
+    // Restore only the former exterior rim in a read-only hash calculation.
+    // Exact agreement proves that every interior height/material cell remains
+    // the same as8aa1e16; this does not write either map or pose.
+    game->reset(3,aviator::FixtureSeed);
+    auto exterior=[](int x,int z){return x<3||x>124||z<3||z>124;};
+    uint64_t oldRimHash=1469598103934665603ull;
+    unsigned rimCells=0;int rimMin=96,rimMax=0;
+    for(int z=0;z<128;++z)for(int x=0;x<128;++x){
+        const int height=game->terrainHeight(x,z);
+        if(exterior(x,z)){
+            assert(height>=24&&height<=42&&(height&1)==0);++checks;++rimCells;
+            rimMin=std::min(rimMin,height);rimMax=std::max(rimMax,height);
+        }
+        oldRimHash^=uint8_t(exterior(x,z)?76:height);oldRimHash*=1099511628211ull;
+    }
+    for(int cell=0;cell<128*128;cell+=2){
+        const int x=cell%128,z=cell/128;
+        const unsigned a=exterior(x,z)?2:game->terrainMaterial(x,z);
+        const unsigned b=exterior(x+1,z)?2:game->terrainMaterial(x+1,z);
+        oldRimHash^=uint8_t(a|(b<<4));oldRimHash*=1099511628211ull;
+    }
+    assert(oldRimHash==0x541d44cc934dfb63ull&&rimCells==1500&&rimMax-rimMin>=12);++checks;
     assert(worlds[0]!=worlds[1]&&worlds[1]!=worlds[2]);++checks;
     assert(frames[0]!=frames[1]&&frames[1]!=frames[2]);++checks;
     for(int depth=128;depth<=96*256;depth+=128) for(int numerator=-4000000;numerator<=4000000;numerator+=7919) {
@@ -173,6 +208,7 @@ int main(int argc,char** argv) {
     for(int i=0;i<600&&game->status().collisions==0;++i) game->tick({});
     const auto contact=game->status();
     assert(contact.collisions>0&&contact.speed==0&&!game->cruiseEnabled()&&game->invariant());++checks;
+    assert(!game->recentContact()&&std::strcmp(contact.objective,"FLY THROUGH THE FIVE SURVEY RINGS")==0);++checks;
     Input climb;climb.y=1;
     for(int i=0;i<360;++i) game->tick(climb);
     game->cancelInput();game->tick(resume);
@@ -208,5 +244,68 @@ int main(int argc,char** argv) {
         }
         assert(allocations==allocated);++checks;
     }
+    // Explicit new-rim boundary approaches through ordinary full-scale control
+    // inputs. No position setter or map patch stages the four cardinal cases.
+    for(unsigned side=0;side<4;++side) {
+        game->reset(3,aviator::FixtureSeed);
+        Input hover;hover.pressed=Action;game->tick(hover);
+        Input climb;climb.y=1;climb.throttle=1;
+        for(unsigned i=0;i<800;++i){game->tick(climb);assert(game->invariant());++checks;}
+        for(unsigned i=0;i<60;++i)game->tick({});
+        constexpr float Pi=3.14159265358979323846f;
+        const float goal=float(side)*Pi/2;
+        bool facing=false;
+        for(unsigned i=0;i<600;++i){
+            float error=goal-game->status().heading;
+            while(error>Pi)error-=2*Pi;
+            while(error<-Pi)error+=2*Pi;
+            const float omega=game->yawSpeed();
+            if(std::fabs(error)<.022f&&std::fabs(omega)<.03f){facing=true;break;}
+            const float predicted=error-omega*std::fabs(omega)/13.1f;
+            Input turn;turn.x=predicted>.012f?1.f:predicted<-.012f?-1.f:0.f;
+            game->tick(turn);assert(game->invariant());++checks;
+        }
+        assert(facing&&game->status().y>111.f&&game->selectedSpeed()==12.f);++checks;
+        Input resume;resume.pressed=Action;resume.throttle=1;game->tick(resume);resume.pressed=0;
+        for(unsigned i=0;i<1000&&game->status().collisions==0;++i){
+            game->tick(resume);assert(game->invariant());++checks;
+        }
+        const auto boundary=game->status();
+        const bool reached=side==0?boundary.z>122.999f:side==1?boundary.x>122.999f:
+            side==2?boundary.z<4.001f:boundary.x<4.001f;
+        assert(reached&&boundary.collisions>0&&boundary.speed==0&&!game->cruiseEnabled());++checks;
+        assert(game->recentContact()&&std::strcmp(boundary.objective,"SECTOR LIMIT: TURN OR SELECT NEXT")==0);++checks;
+        for(unsigned i=0;i<89;++i){game->tick({});assert(game->recentContact());++checks;}
+        game->tick({});
+        assert(!game->recentContact()&&std::strcmp(game->status().objective,"SECTOR LIMIT: TURN OR SELECT NEXT")!=0);++checks;
+        for(unsigned i=0;i<1200;++i){
+            const auto prior=game->status();
+            Input hostile;hostile.y=i<600?-1.f:1.f;hostile.throttle=1;
+            if(i%120==0)hostile.pressed=Action;
+            game->tick(hostile);
+            const auto after=game->status();
+            assert(game->invariant()&&std::fabs(after.x-prior.x)<=.201f&&std::fabs(after.z-prior.z)<=.201f);++checks;
+            if(i%120==0){assert(frameHash(*game,Quality::Reference)==frameHash(*game,Quality::Balanced));++checks;}
+        }
+    }
+    // A real interior northern-crown contact has a distinct recovery cue.
+    // Ordinary hover/turn/cruise/climb inputs produce and recover this encounter.
+    game->reset(3,aviator::FixtureSeed);
+    Input stopNew;stopNew.pressed=Action;game->tick(stopNew);
+    Input turnNew;turnNew.x=1;
+    for(unsigned i=0;i<65;++i)game->tick(turnNew);
+    for(unsigned i=0;i<20;++i)game->tick({});
+    Input goNew;goNew.pressed=Action;game->tick(goNew);
+    for(unsigned i=0;i<800&&game->status().collisions==0;++i){game->tick({});assert(game->invariant());++checks;}
+    const auto rockContact=game->status();
+    assert(rockContact.collisions>0&&rockContact.x>4.f&&rockContact.x<123.f&&rockContact.z>4.f&&rockContact.z<123.f);++checks;
+    assert(game->recentContact()&&std::strcmp(rockContact.objective,"TERRAIN CONTACT: HOVER THEN CLIMB")==0);++checks;
+    Input rise;rise.y=1;
+    for(unsigned i=0;i<360;++i){game->tick(rise);assert(game->invariant());++checks;}
+    for(unsigned i=0;i<30;++i)game->tick({});
+    assert(!game->recentContact());++checks;
+    game->tick(goNew);
+    for(unsigned i=0;i<210;++i){game->tick({});assert(game->invariant());++checks;}
+    assert(game->status().x>rockContact.x+10&&game->status().collisions==rockContact.collisions);++checks;
     std::printf("  ],\n  \"assertions\": %u,\n  \"steady_core_allocations\": 0,\n  \"reference_balanced_pixel_parity\": true,\n  \"physical_timing\": false,\n  \"result\": \"PASS\"\n}\n",checks);
 }

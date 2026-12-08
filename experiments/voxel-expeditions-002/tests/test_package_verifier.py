@@ -114,6 +114,24 @@ def main():
     wasm = base64.b64decode(payload, validate=True); verifier.inspect_wasm(wasm)
     rejects("WASM bad magic", lambda: verifier.inspect_wasm(b"xxxx" + wasm[4:]))
     rejects("WASM truncated body", lambda: verifier.inspect_wasm(wasm[:-100]))
+    # Independently accepted stock layout metadata must also match the
+    # shipped no-device flasher contract, beyond image offset agreement.
+    firmware_result=verifier.verify_package(ROOT/"build/distributions/CYD-VOXEL-EXPEDITIONS-002-FIRMWARE.zip",
+        Namespace(extract_parent=work/"firmware-extracted",repo=ROOT.parents[1],
+                  source_prefix="experiments/voxel-expeditions-002",no_git=False))
+    firmware_root=Path(firmware_result["extracted_root"])
+    firmware_source=verifier.json_document(firmware_root/"SOURCE.json")
+    layout_path=firmware_root/"modes/aviator/flash-layout.json"
+    layout_bytes=layout_path.read_bytes();layout_original=json.loads(layout_bytes)
+    for field,value in (("format",2),("chip","esp32s3"),("flash_size_bytes",8388608),
+                        ("flash_mode","qio"),("flash_frequency_hz",80000000)):
+        changed_layout=dict(layout_original);changed_layout[field]=value
+        layout_path.write_text(json.dumps(changed_layout))
+        rejects("non-stock flash-layout metadata "+field,lambda:verifier.verify_firmware(firmware_root,firmware_source))
+        layout_path.write_bytes(layout_bytes)
+    layout_path.write_text(json.dumps(layout_original["images"]))
+    rejects("layout missing target metadata",lambda:verifier.verify_firmware(firmware_root,firmware_source))
+    layout_path.write_bytes(layout_bytes)
     # Exercise the actually delivered archive after fresh independent extraction.
     # No synthetic Git identity is substituted for the candidate source.
     repository = ROOT.parents[1]
@@ -202,6 +220,18 @@ def main():
     source["generated"]["media"].update(build_commit=media["commit"],
         build_receipt_sha256=verifier.sha((bound / "media/build-receipt.json").read_bytes()))
     check_rejection("generated media from a different source commit"); reset()
+    media = json.loads(original_media_receipt)
+    del media["inputs"]["tools/benchmark_interleaved.cpp"]
+    media["source_sha256"] = verifier.input_digest(media["inputs"])
+    (bound/"media/build-receipt.json").write_text(json.dumps(media,indent=2)+"\n")
+    source["generated"]["media"].update(inputs=media["inputs"],source_sha256=media["source_sha256"],
+        build_receipt_sha256=verifier.sha((bound/"media/build-receipt.json").read_bytes()))
+    check_rejection("coherent media receipt omits compiled phase benchmark source");reset()
+    media=json.loads(original_media_receipt)
+    media["benchmark_dependencies"]["phases"]["commit"]=source["base"]
+    (bound/"media/build-receipt.json").write_text(json.dumps(media,indent=2)+"\n")
+    source["generated"]["media"]["build_receipt_sha256"]=verifier.sha((bound/"media/build-receipt.json").read_bytes())
+    check_rejection("coherent outer receipt relabels stale benchmark dependency");reset()
     source["tree"] = "0" * 40
     check_rejection("false Git commit/tree relationship"); reset()
     result = {"status": "PASS", "checks": len(checks), "cases": checks, "firmware_executed": False, "serial_access": False,

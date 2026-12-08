@@ -56,3 +56,19 @@ python3 sideworld/compare_coverage.py --output build/benchmarks/sideworld-covera
 ```
 
 The runner requires exact output equality and unchanged mode size, retains unfavorable ratios, and records the source, binaries, host and flags. No general Xtensa speedup is claimed from x86 measurements. The classic ESP32 target must still be evaluated at its stock CPU and SPI clocks using the published physical-evaluation procedure; no board access was authorized or performed here.
+
+## Framing follow-up on a second host
+
+Source `8aa1e16ad5b86ed4f3f6ab8eedfe1a8a188a7eb2` deliberately changes only the new scenes' vertical camera framing, with new landmark captures and a shared contextual HUD. Its image hashes therefore differ from the earlier framing. Within this new source, retained Balanced, rolling Balanced and Reference still agree exactly. The unchanged 27,604-byte mode and both 83,294 legacy / 227,838 successor native checks passed again.
+
+[Native job 147865586253 in run 48175865742](https://github.com/techrote/CYD-WANDERER/actions/runs/48175865742/job/147865586253) repeated the same 256-sample-per-variant ABBA design on an AMD EPYC 9V45 host, pinned to available CPU 0. Absolute times must not be compared with the preceding Xeon run to infer an effect of the camera change; CPU and visible work changed. The comparisons below remain paired within this one source and host.
+
+| Stage | Previous Balanced median ms | Rolling median ms | Rolling p95 ms | Rolling p99 ms | Previous / rolling |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Glass Strata | 1.72775 | 1.00349 | 1.04191 | 1.07368 | 1.722 |
+| Fungal Aqueduct | 2.29965 | 1.51754 | 1.56370 | 1.62868 | 1.515 |
+| Counterweight Works | 2.22847 | 1.43026 | 1.47421 | 1.52461 | 1.558 |
+| Aurora Causeway | 1.78577 | 1.07690 | 1.10850 | 1.12542 | 1.658 |
+| Lantern Engine Vault | 2.29954 | 1.49513 | 1.54457 | 1.59690 | 1.538 |
+
+All twenty paired process-group ratios favored rolling. Raw adverse tails remain visible: the rolling Fungal Aqueduct maximum was 2.49429 ms, and Glass Strata's maximum was 1.74123 ms despite a 1.00349 ms median. The result supports retaining the reuse optimization under the new framing; it remains host evidence, with no Xtensa cycle or physical displayed-FPS conclusion.

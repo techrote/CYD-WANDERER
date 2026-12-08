@@ -1,0 +1,152 @@
+{
+  "result": "PASS",
+  "candidate": {
+    "commit": "8aa1e16ad5b86ed4f3f6ab8eedfe1a8a188a7eb2",
+    "tree": "e48c2f5ce0c82e0a6f7b9c5fb481730a90370965"
+  },
+  "protected_baseline": {
+    "files": 19,
+    "sha256": {
+      ".gitignore": "4b8795b1491ba0ed89ab00d643cc2045050c126fb980ea8268a8e295686eeeee",
+      "README.md": "939c178660275655e4e392c67dccf0ea387494740f01d72ebb63288cd7287425",
+      "direct-visions/README.md": "a82ab2aa040b879a603dc9d8a80d948cea3519a6923c2b43c4d2ca92590be6dd",
+      "direct-visions/crystal-direct.patch": "9549ce65baad09698101a8ce16967d113ba9f1cae36b5014eee627185674fdc1",
+      "docs/commission-crystal-001.md": "f7631b16aa5600cf4bf0e8c6ca2b8d381be36b29166574214cf2fa29eb2d329a",
+      "docs/stock-baseline-com14.md": "542c0ec7db38acfd27131dd3a80841ea5fcb91e2722bc7e54b5b0c9f11ab11fc",
+      "platformio.ini": "75684df1dd01d73d969c79f8267e7b9d4fdba37649143779bf124318c7f03246",
+      "src/board.h": "ec16bad5bc7a3296de23233a2fddf071524b6eba6d0d8459352e2d0b4ace55b5",
+      "src/main.cpp": "44045b8fe12b0bbc393b183e4110751c90d05b3231a49815fdedc6f45c53f14a",
+      "src/walk.hpp": "9fbf03c74d595c97e0ed24809b814e7f4a74ccabd29ee42a0a83866638b55b62",
+      "tests/commission.ps1": "c5b9480694e4d8812cfc83f99b05767306cd209e808c7c62e9de5a1588bd4106",
+      "tests/contactsheet.py": "9361ea27e6bc77aa008c56e2e8499cb46365c780de82d4061c49b05a0b15b972",
+      "tests/preview.cpp": "277d0299286f9697e7b109277d76cb4810b77d11ecdc33299c45b4bc6d998edc",
+      "wanderer-003/README.md": "ad6aad4d9a67598164e11772509743ae36c3a155506f7f3d403adc693cd19117",
+      "wanderer-003/host-witness.cpp": "c21bbaa5adcbc555d2c3262bcf673ca703aa5035f648142a775fda46d03a10dc",
+      "wanderer-003/stock-controls-and-transfer.patch": "f33cc342bb2f583293670c7d27437df713caa8101fa22df43d527b10b78d45e6",
+      "wanderer-004/README.md": "98cfb87169273ab6fa8e08ed2404b0eea4a6df3a2b81757b49884f96d2f8594b",
+      "wanderer-004/host-witness.cpp": "eb1d35ab51b641b4f8d0a89a388591cfce35b2f1490986511c749bd15f718c17",
+      "wanderer-004/stock-controls-menu-and-transfer.patch": "1cfcc3a13087d68d8f67fa7006c13c819d97c5a1b18d2b74f767ad8e192d7d03"
+    },
+    "result": "PASS"
+  },
+  "predecessor": {
+    "evidence_commit": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+    "evidence_tree": "68c6e747cd3d9a570f9655adc0526e970a73049c",
+    "delivered_commit": "f6bffcf0a5f635e6dd6e3819a9bf587491f6a629",
+    "delivered_tree": "eda7ee378e5e1bebbce38fc41a8dac0df15f140d",
+    "preserved_files": 299,
+    "preserved_bytes": 9465023,
+    "all_blob_modes_and_working_bytes_identical": true,
+    "inventory_sha256": "a31ce48d7018383b0dc3fbf98889470b96d8b387026e5e1758b5e6342cc10b58",
+    "delivery_to_evidence_changed_paths": [
+      "experiments/voxel-tangents-001/DELIVERY.json",
+      "experiments/voxel-tangents-001/DELIVERY.md",
+      "experiments/voxel-tangents-001/README.md",
+      "experiments/voxel-tangents-001/RESEARCH-REPORT.md",
+      "experiments/voxel-tangents-001/evidence/firmware/README.md",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/artifacts.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/aviator/build-receipt.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/aviator/resources.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/isometric/build-receipt.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/isometric/resources.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/sideworld/build-receipt.json",
+      "experiments/voxel-tangents-001/evidence/firmware/ci/sideworld/resources.json",
+      "experiments/voxel-tangents-001/evidence/package-final/MANIFEST.json",
+      "experiments/voxel-tangents-001/evidence/package-final/README.md",
+      "experiments/voxel-tangents-001/evidence/package-final/browser/executed-package-identity.json",
+      "experiments/voxel-tangents-001/evidence/package-final/browser/qualification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-chromium/ci-identity.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-chromium/qualification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/README.md",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/artifact-identity.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/browser/executed-package-identity.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/browser/qualification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/compare_firmware_context.py",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/default-validation.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/firmware-context-comparison.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/local-ci-content-comparison.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/resource-comparison.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/saved-download-verification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/ci-packages/verification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/default-validation.json",
+      "experiments/voxel-tangents-001/evidence/package-final/saved-download-verification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/verification.json",
+      "experiments/voxel-tangents-001/evidence/package-final/windows/ci-identity.json",
+      "experiments/voxel-tangents-001/evidence/package-final/windows/mode0-scene0-opening-page.png",
+      "experiments/voxel-tangents-001/evidence/package-final/windows/qualification.json"
+    ],
+    "rebuild_of001_performed": false
+  },
+  "pr1_custody": {
+    "commit": "32f692c7a0603531149393045bf985794d2f3ec7",
+    "tree": "f2018302eec4bcdc331430c48b094fc3df78bf0a",
+    "stage_subtrees": {
+      "wanderer-005": "8ea7b23be10d2a52fd3ad6e3bd56b31b92fef6b9",
+      "wanderer-006": "eabda2b056037f7f111aa436570ec9aa4acf3ca7",
+      "wanderer-007": "127ae5d7fc5cba2ae66a9bbcb32af0db03c76473",
+      "wanderer-008": "d0b3e9a39ac61b5d8550d54030aefcf4a0bdd546",
+      "wanderer-010": "b84bfcefeb188d2b0ca99e84ebba2c147bfc5e67"
+    },
+    "files": 27,
+    "archive": {
+      "file": "pr1-005-010-custody.tar",
+      "bytes": 1751040,
+      "sha256": "1e47a5a73d365f70e1c3b4dc16b6196f8a10a84bdfc0e92675f05c0490d91147"
+    },
+    "inventory_sha256": "b7fbbeac731d36e25154302678dad0447d4e94526e993ce75d8a79368759e30e",
+    "scope": "Original005/006/007/008/010 files and binaries retained; historical COM evidence is not successor hardware qualification"
+  },
+  "live_refs_start": {
+    "refs/heads/main": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+    "refs/heads/research/voxel-game-tangents-001": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+    "refs/pull/1/head": "32f692c7a0603531149393045bf985794d2f3ec7",
+    "refs/pull/2/head": "bbc8293f35d3035cc28ba1631884af53911c07aa"
+  },
+  "live_refs_end": {
+    "refs/heads/main": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+    "refs/heads/research/voxel-game-tangents-001": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+    "refs/pull/1/head": "32f692c7a0603531149393045bf985794d2f3ec7",
+    "refs/pull/2/head": "bbc8293f35d3035cc28ba1631884af53911c07aa"
+  },
+  "original004": {
+    "result": "PASS",
+    "donor_unchanged": true,
+    "donor": {
+      "commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+      "tree": "a62b742774930d1bab8452b8bf31e7031a1d53cd",
+      "selected_archive_sha256": "05650f21423df20a1b8e91da680d84ff6f071d68bfb78d72e8eeeb69d8ce9c5e"
+    },
+    "receipt_sha256": "f78cfca5fe2a19aac9e37857ee926c1540173ba2054106dbf677d71a6a18fde3",
+    "executable_sha256": "2fc2acd7f39fc521951bd5d6a50511ecb2dea860ebbbb678c0712bd5f7028ef6",
+    "witness_log": "PASS: two pixel-identical stock entrances; continuous fixed rate; both arcs; one-shot reverse; reciprocal coordinates; existing App loader increments two generations; menu input isolated from travel; arena unchanged"
+  },
+  "predecessor_archive_custody": {
+    "performed": true,
+    "result": "PASS",
+    "artifact_id": 16209490203,
+    "run_id": 48146207444,
+    "source_commit": "f6bffcf0a5f635e6dd6e3819a9bf587491f6a629",
+    "source_tree": "eda7ee378e5e1bebbce38fc41a8dac0df15f140d",
+    "outer": {
+      "file": "actions-16209490203-original001.zip",
+      "bytes": 21984892,
+      "sha256": "36a4d19c2451d43b0931d10d0e0d094b647137adb38e5d10c5e6b5e93dc2f3d9"
+    },
+    "inner": [
+      {
+        "file": "CYD-VOXEL-TANGENTS-001-BROWSER.zip",
+        "bytes": 5987531,
+        "sha256": "a47d18f068ea409272cc2f93e3df74722985981c67628d4af3d940038dd47004"
+      },
+      {
+        "file": "CYD-VOXEL-TANGENTS-001-FIRMWARE.zip",
+        "bytes": 16180575,
+        "sha256": "32c8c213c59e1cbb2f74350e14b79981f8214c3e530812d4d88d80fa5a7a8f0c"
+      }
+    ],
+    "strict_verifier_sha256": "95705b06729cc5a43dc73a054e7384cb70a15f51cc401306602448627cfe430e",
+    "verification_sha256": "8ad76da13bfbeaaa66c912aa094f9078bb6b43c7894a82d451280da22d449d1e",
+    "firmware_executed": false,
+    "serial_access": false
+  }
+}

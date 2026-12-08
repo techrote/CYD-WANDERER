@@ -25,12 +25,26 @@ def quantile(values, probability):
     return ordered[max(0, math.ceil(probability * len(ordered)) - 1)]
 
 
+def git_identity():
+    return {key: subprocess.check_output(["git", "rev-parse", value], cwd=ROOT, text=True).strip()
+            for key, value in (("commit", "HEAD"), ("tree", "HEAD^{tree}"))}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT.parent / "build" / "benchmarks" / "sideworld-coverage")
     args = parser.parse_args()
     output = args.output.resolve()
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise SystemExit("Output must be empty; preserve previous comparison evidence")
     output.mkdir(parents=True, exist_ok=True)
+    owned = [ROOT / p for p in ["sideworld.cpp", "sideworld.hpp", "expedition_world.hpp",
+                               "expedition_fixtures.hpp", "qualify_expeditions.cpp", "compare_coverage.py"]]
+    owned += [ROOT.parent / "common" / p for p in ["contracts.hpp", "input.hpp"]]
+    def sources():
+        return {p.relative_to(ROOT.parent).as_posix(): sha(p) for p in sorted(owned)}
+    initial_sources = sources()
+    initial_git = git_identity()
     flags = ["g++", "-std=c++17", "-O2", "-pthread", "-Wall", "-Wextra", "-Wpedantic",
              "-fno-fast-math", "-ffp-contract=off"]
     source_files = [ROOT / "sideworld.cpp", ROOT / "qualify_expeditions.cpp"]
@@ -56,8 +70,9 @@ def main():
             if cpu is not None:
                 command = ["taskset", "-c", str(cpu)] + command
             started = time.monotonic()
-            result = subprocess.run(command, check=True, cwd=ROOT, capture_output=True, text=True)
+            result = subprocess.run(command, check=False, cwd=ROOT, capture_output=True, text=True)
             (output / f"run-{group}-{position}.log").write_text("Command: " + " ".join(command) + "\n" + result.stdout + result.stderr)
+            result.check_returncode()
             run_details.append({"group": group, "order": position, "variant": variant,
                                 "elapsed_seconds": time.monotonic() - started})
             with (directory / "benchmark-raw.csv").open(newline="") as handle:
@@ -104,23 +119,20 @@ def main():
     if cpu_info.exists():
         cpu_name = next((line.split(":",1)[1].strip() for line in cpu_info.read_text().splitlines()
                          if line.startswith("model name")), cpu_name)
-    owned = [ROOT / p for p in ["sideworld.cpp", "sideworld.hpp", "expedition_world.hpp",
-                               "expedition_fixtures.hpp", "qualify_expeditions.cpp", "compare_coverage.py"]]
-    owned += [ROOT.parent / "common" / p for p in ["contracts.hpp", "input.hpp"]]
-    receipt = {"status": "PASS", "scope": "host prepare+raster, no LCD or physical frame-rate inference",
+    receipt = {"format": 1, "status": "PASS", "commit": initial_git["commit"], "tree": initial_git["tree"],
+               "sources_unchanged": True, "physical_operations": [], "scope": "host prepare+raster, no LCD or physical frame-rate inference",
                "method": "retained previous Balanced path versus rolling coverage; same source, flags, scene, input-derived pose, 320x240, quality and pixels",
                "ordering": "four process ABBA groups; each process has eight warmups then internal Reference/Balanced ABBA",
                "percentile": "nearest rank; 256 Balanced samples per variant per scene",
                "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-               "git_head": subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
+               "git_head": initial_git["commit"],
                "host": platform.platform(), "machine": platform.machine(), "cpu": cpu_name,
                "affinity_cpu": cpu, "allowed_cpu_count": len(allowed),
                "compiler": subprocess.check_output(["g++","--version"],text=True).splitlines()[0],
-               "flags": flags, "source_sha256": {str(p.relative_to(ROOT.parent)): sha(p) for p in owned},
+               "flags": flags, "source_sha256": initial_sources,
                "binary_sha256": {k: sha(v) for k,v in executables.items()},
                "runs": run_details, "scenes": summaries,
                "selection": "No favorable sample filtering; negative ratios remain visible; exactness is independent of timing."}
-    (output / "comparison.json").write_text(json.dumps(receipt,indent=2)+"\n")
     lines = ["# Sideworld coverage reuse comparison", "",
              "Exact Reference pixels and mode storage are required independently of timing. Host prepare plus raster; no LCD/SPI transport.",
              "", "| Scene | Retained p50 ms | Rolling p50 ms | Retained / rolling | Rolling p95 ms | Rolling p99 ms |",
@@ -131,6 +143,14 @@ def main():
               "A ratio below one is an adverse timing result and is not discarded.",
               "The retained path is selected only for this comparison with SIDEWORLD_ROLLING_COVERAGE=0; ordinary builds use the rolling path."]
     (output / "COMPARISON.md").write_text("\n".join(lines)+"\n")
+    receipt["outputs"] = {
+        p.relative_to(output).as_posix(): {"sha256": sha(p), "bytes": p.stat().st_size}
+        for p in sorted(output.rglob("*"))
+        if p.is_file() and p != output / "comparison.json"
+    }
+    if sources() != initial_sources or git_identity() != initial_git:
+        raise RuntimeError("Source or Git identity changed during comparison; raw evidence retained")
+    (output / "comparison.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print("SIDEWORLD_COVERAGE_COMPARISON " + json.dumps({"cpu": cpu_name, "affinity_cpu": cpu, "scenes": summaries}))
 
 

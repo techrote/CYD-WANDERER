@@ -113,8 +113,8 @@ def main():
         videos = []
         if not args.no_video:
             report["ffmpeg"] = subprocess.check_output(["ffmpeg", "-version"], text=True).splitlines()[0]
-            requests = [(scene, "keys", 15) for scene in range(3, 8)]
-            requests += [(3, "pointer", 15), (5, "slow", 60), (7, "pitch", 60), (3, "idle", 60)]
+            requests = [(scene, "keys", 30) for scene in range(3, 8)]
+            requests += [(3, "pointer", 30), (5, "slow", 60), (7, "pitch", 60), (3, "idle", 60)]
             for scene, kind, rate in requests:
                 stem = f"aviator-{scene}-{kind}"
                 movie = output / (stem + ".mp4")

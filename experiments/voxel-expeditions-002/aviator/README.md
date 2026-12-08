@@ -53,6 +53,11 @@ The required new-sector route has five stages, with these substantive families:
   Confirm with LAND/E. A fast fly-through or proximity at altitude cannot
   complete it.
 
+New-course instruments show the required contour clearance or target altitude,
+range where relevant, and inspection/landing hold progress. The objective strip
+sits below the compass; it does not cover the direction cue. After taking off
+from a completed pad, the large completion banner clears for free flight.
+
 The craft eye is three cells above its ground contact datum. Thus a stable
 touchdown normally reports clearance 3, not clearance 0.
 
@@ -221,7 +226,8 @@ contour-counter witness, the compact-column study, the independent camera study
 and the matched eight-scene phase experiment. It records
 five full keyboard journeys, a full single-contact journey, and sixty-frame/s
 slow-yaw, pitch and idle probes directly from Engine RGB565 rows. Journey videos
-are sampled at fifteen frames/s from the sixty-Hz simulation. Neither recording
+are rendered every two fixed ticks at thirty frames/s from the sixty-Hz
+simulation, with actual intermediate frames rather than frame duplication. Neither recording
 cadence measures device refresh or elapsed human play.
 
 Every film has a companion controls CSV and a .frames.csv trace. The frame trace
@@ -260,6 +266,17 @@ and high summit-refuge sequence now in source. The first close markers were
 also too large; they were bounded without hiding the world target. Both findings
 are retained as development decisions rather than claims that the first visual
 draft was final.
+
+Source-bound review then identified a specific Basalt defect: its uniform
+height-76 exterior wall filled the high-survey view as a nearly featureless
+purple curtain. The new Basalt rim uses real two-cell terraces between heights
+24 and 42, with cooler basalt lanes, warmer rock faces and clearer fog separation.
+Only exterior cells outside the conservative craft footprint domain change;
+the route interior remains identical. The other seven maps and opening mode
+frames are frozen by hashes. The ordinary-input boundary tests still enforce
+the explicit 4..123 sector coordinate limit. This is an authored bounded sector,
+not a seamless flight window. The adverse frame and measured comparisons are
+preserved in [the 8aa1e16 research checkpoint](evidence/8aa1e16-research-review.md).
 
 Native mode size, hosted timing, WASM execution and peripheral doubles do not
 establish physical free/minimum heap, displayed FPS, LCD color, touch feel,

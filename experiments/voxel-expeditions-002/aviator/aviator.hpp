@@ -54,6 +54,10 @@ public:
     Guidance guidance() const;
     bool landed() const { return landed_; }
     bool contourArmed() const { return traceArmed_; }
+    bool recentContact() const {
+        const uint32_t remaining=contactUntil_-ticks_;
+        return scene_>=OriginalSceneCount&&collisions_>0&&remaining>0&&remaining<=90;
+    }
     unsigned missionStage() const { return nextGate(); }
     unsigned missionHoldTicks() const { return holdTicks_; }
     uint32_t contourDistanceQ16() const { return traceDistance_; }

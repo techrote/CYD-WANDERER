@@ -9,7 +9,14 @@ parser.add_argument("--samples",type=int,default=32)
 parser.add_argument("--cxx",default=os.environ.get("CXX","g++"))
 args=parser.parse_args()
 if args.samples<8:raise SystemExit("At least8 retained samples are required")
-out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
+out=args.output.resolve()
+if out.exists() and (not out.is_dir() or any(out.iterdir())):
+    raise SystemExit("Output must be empty; preserve previous comparison evidence")
+out.mkdir(parents=True,exist_ok=True)
+def git_identity():
+    return {key:subprocess.check_output(["git","rev-parse",value],cwd=ROOT,text=True).strip()
+            for key,value in (("commit","HEAD"),("tree","HEAD^{tree}"))}
+initial_git=git_identity()
 baseline=out/"baseline"
 (baseline/"isometric").mkdir(parents=True,exist_ok=True)
 (baseline/"common").mkdir(parents=True,exist_ok=True)
@@ -40,13 +47,20 @@ flags=["-std=c++17","-O2","-fno-fast-math","-ffp-contract=off"]
 commands=[]
 for label,base in [("before",baseline),("after",ROOT)]:
     command=cxx+flags+[str(base/"isometric/isometric.cpp"),str(base/"isometric/benchmark_cache.cpp"),"-o",str(out/label)]
-    subprocess.run(command,check=True);commands.append(command)
+    commands.append(command)
+    with (out/(label+"-compile.log")).open("w") as log:
+        log.write("Command: "+shlex.join(command)+"\n");log.flush()
+        subprocess.run(command,check=True,stdout=log,stderr=subprocess.STDOUT)
 order=["before","after","after","before","after","before","before","after"]
 rows=[]
 for run,mode in enumerate(order):
     command=[str(out/mode),str(args.samples)];commands.append(command)
-    data=subprocess.check_output(command,text=True)
-    for row in csv.DictReader(io.StringIO(data)):rows.append({"run":run,"variant":mode,**row})
+    executed=subprocess.run(command,text=True,capture_output=True,check=False)
+    (out/f"run-{run:02d}-{mode}.csv").write_text(executed.stdout)
+    (out/f"run-{run:02d}-{mode}.log").write_text(
+        "Command: "+shlex.join(command)+"\nReturn code: "+str(executed.returncode)+"\n"+executed.stderr)
+    executed.check_returncode()
+    for row in csv.DictReader(io.StringIO(executed.stdout)):rows.append({"run":run,"variant":mode,**row})
 with (out/"frame-samples.csv").open("w",newline="") as f:
     writer=csv.DictWriter(f,rows[0].keys());writer.writeheader();writer.writerows(rows)
 def quant(values,p):
@@ -65,7 +79,6 @@ for scene in range(4):
                         **{phase:{"p50_us":quant(v,.5),"p95_us":quant(v,.95),"p99_us":quant(v,.99)} for phase,v in phases.items()}}
         item["median_ratio_before_over_after"]=item["before"]["total"]["p50_us"]/item["after"]["total"]["p50_us"]
         summary.append(item)
-if digests(ROOT)!=before_sources or hashlib.sha256(Path(__file__).read_bytes()).hexdigest()!=runner_hash:raise RuntimeError("Source changed during benchmark")
 patch=""
 for name in ("isometric.hpp","isometric.cpp"):
     a=(baseline/"isometric"/name).read_text().splitlines(True);b=(ROOT/"isometric"/name).read_text().splitlines(True)
@@ -74,9 +87,10 @@ for name in ("isometric.hpp","isometric.cpp"):
 cpu=platform.processor()
 if Path("/proc/cpuinfo").exists():
     cpu=next((line.split(":",1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("model name")),cpu)
-report={"scope":"Host computation only, no LCD/DMA/device FPS","cpu":cpu,"platform":platform.platform(),
+report={"format":1,"result":"PASS","sources_unchanged":True,"physical_operations":[],
+        "scope":"Host computation only, no LCD/DMA/device FPS","cpu":cpu,"platform":platform.platform(),
         "compiler":subprocess.check_output(cxx+["--version"],text=True).splitlines()[0],
-        "commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
+        "commit":initial_git["commit"],"tree":initial_git["tree"],
         "flags":flags,"commands":commands,"runner_sha256":runner_hash,"source_inputs":{"before":digests(baseline),"after":before_sources},
         "source_relation":"before reconstructed by removing only the retained120-byte row-range patch; both binaries compiled afresh",
         "sample_order":order,"warmup_frames_per_pose_per_process":8,"retained_frames_per_pose_per_process":args.samples,
@@ -84,6 +98,12 @@ report={"scope":"Host computation only, no LCD/DMA/device FPS","cpu":cpu,"platfo
         "hash_scope":"full actual RGB565 frame after timers, exact all matched poses",
         "timing_scope":"prepare and240 full-width rows; excludes tick/hash/process launch/file IO/LCD/pacing",
         "raw_records":len(rows),"results":summary}
+report["outputs"]={
+    p.relative_to(out).as_posix():{"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"bytes":p.stat().st_size}
+    for p in sorted(out.rglob("*")) if p.is_file() and p!=out/"benchmark.json"}
+if (digests(ROOT)!=before_sources or
+        hashlib.sha256(Path(__file__).read_bytes()).hexdigest()!=runner_hash or git_identity()!=initial_git):
+    raise RuntimeError("Source or Git identity changed during benchmark; raw evidence retained")
 (out/"benchmark.json").write_text(json.dumps(report,indent=2)+"\n")
 print(json.dumps({"result":"PASS","raw_records":len(rows),"exact_poses":len(summary),"report":str(out/"benchmark.json")}))
 

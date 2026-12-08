@@ -70,7 +70,7 @@ constexpr Color MaterialColors[Aviator::SceneCount][8] = {
      {146,236,251},{92,167,185},{123,163,185},{199,240,202}},
     {{28,59,78},{82,79,99},{68,77,100},{74,114,108},
      {160,215,176},{136,115,101},{166,128,77},{231,185,94}},
-    {{86,34,33},{58,48,64},{83,58,69},{111,81,94},
+    {{86,34,33},{74,88,105},{126,82,72},{111,81,94},
      {255,181,74},{131,61,51},{184,111,75},{255,224,155}},
     {{18,92,133},{60,163,166},{46,110,133},{97,183,145},
      {212,245,202},{127,195,190},{210,174,112},{247,233,172}},
@@ -81,7 +81,7 @@ constexpr Color MaterialColors[Aviator::SceneCount][8] = {
     {{32,72,104},{94,128,149},{62,91,129},{114,163,168},
      {225,242,238},{145,165,188},{162,195,201},{255,228,193}}
 };
-constexpr Color FogColors[Aviator::SceneCount] = {{68,60,96},{50,98,131},{80,94,121},{86,57,83},{65,136,156},{92,96,137},{62,88,108},{99,135,166}};
+constexpr Color FogColors[Aviator::SceneCount] = {{68,60,96},{50,98,131},{80,94,121},{133,116,147},{65,136,156},{92,96,137},{62,88,108},{99,135,166}};
 constexpr Color SkyTop[Aviator::SceneCount] = {{14,19,44},{13,31,62},{20,25,44},{18,16,37},{13,45,77},{22,24,63},{12,26,43},{18,40,75}};
 constexpr Color SkyHorizon[Aviator::SceneCount] = {{139,95,111},{128,180,195},{157,148,132},{198,118,100},{151,213,207},{202,153,152},{164,161,137},{206,228,226}};
 Color blend(Color a, Color b, unsigned t) {
@@ -352,7 +352,20 @@ void Aviator::buildExpeditionWorld() {
         const int padHeight=sector==4?78:sector==2?30:sector==1?6:base;
         if(pd<=6) {h=padHeight;mat=pd==6?7:6;}
         if(pd<=3) {h=padHeight;mat=(x==pad.x||z==pad.z)?4:6;}
-        if(x<3||x>124||z<3||z>124) {h=sector==4?96:76;mat=2;}
+        if(x<3||x>124||z<3||z>124) {
+            h=sector==4?96:76;mat=2;
+            if(sector==0) {
+                // Basalt's former flat height-76 perimeter projected as a
+                // featureless curtain from its survey altitude. This authored
+                // stepped outer rim restores real skyline relief. All cells
+                // in the craft's conservative footprint domain stay untouched;
+                // sector transfers and the 4..123 coordinate limit are explicit.
+                const int profile=32+sine(uint16_t(x*271+z*419+3400))*7/32768+
+                    sine(uint16_t(x*977-z*353))*4/32768;
+                h=clamp(profile,24,42)&~1;
+                mat=h>=36?5:2;
+            }
+        }
         const unsigned index=unsigned(z*MapSide+x);
         heights_[index]=uint8_t(clamp(h,0,96));storeMaterial(index,unsigned(mat));
     }
@@ -885,6 +898,10 @@ Status Aviator::status() const {
             }
             if(landingRefused_&&ticks_<actionMessageUntil_)s.objective="LAND REQUIRES PAD, HOVER AND LOW CLEARANCE";
         }
+    }
+    if(recentContact()) {
+        const bool boundary=pose_.x==4*Q||pose_.z==4*Q||pose_.x==123*Q||pose_.z==123*Q;
+        s.objective=boundary?"SECTOR LIMIT: TURN OR SELECT NEXT":"TERRAIN CONTACT: HOVER THEN CLIMB";
     }
     s.ticks=ticks_; s.seed=seed_; s.scene=scene_; s.total=GateCount; s.collisions=collisions_;
     for(unsigned i=0;i<GateCount;++i) s.collected+=uint16_t((visited_>>i)&1u);
