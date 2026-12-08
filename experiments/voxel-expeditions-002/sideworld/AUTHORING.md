@@ -34,6 +34,37 @@ gaps need their own ordinary-input route; a straight-line distance calculation
 does not qualify a platform jump. The lower route must retain its real floor,
 ladder returns, all required relays and recovery-free completion.
 
+## Composed spaces and safe routes
+
+The new recipes use floor-following canopies for sheltered cuts and fungal or
+machine chambers. Every canopy is solid occupancy with a genuine empty corridor
+below it. Keep the narrowest walking and jumping clearances in the authority
+grid; a darker background or painted doorway does not create traversable space.
+The selected composition probes include supported body poses and a conservative
+four-cell upward excursion below representative low roofs.
+
+Machine shaft walls stop above the lower service floor, leaving the approach
+physically open, and stay outside the ladder's full body footprint. Inspection
+windows in the overhead bus are actual empty cells. Causeway arches begin beyond
+the normal fall corridors; neither main broken span is filled by an underside
+brace. Both the upper skill route and the lower way must remain independently
+complete.
+
+A door's mutable rectangle starts below its occupied lintel and ends immediately
+above its floor support. The Fungal drain gate spans y=37..78 inclusive, beneath
+the ceiling ending at y=36 and above the local floor at y=79. The two Vault doors
+span y=70..79, below their lintel at y=69 and above floor y=80. Do not extend a
+gate rectangle into a roof merely to make the closed door look tall. The Vault
+door witness opens the declared door cells and checks that lintel and floor
+survive.
+
+After authoring, inspect the same ordinary route landmarks at native scale.
+Required relays, levers and the robot must contrast against the new foreground;
+roof mass should create readable rooms without concealing the path. Preserve
+adverse captures when a pass produces sparse or confusing spaces. The
+[114f3f review](VISUAL-REVIEW.md) records the framing and composition corrections
+and their actual source-bound evidence.
+
 ## Ladders and mechanisms
 
 The ladder helper writes a three-cell-wide passable opening from two cells above
@@ -117,10 +148,17 @@ controller comparison even if body positions still match. Precision-walk
 qualification retains fractional camera coordinates and actual changed-pixel
 traces, including initial acceleration rather than discarding it.
 
+The two route recordings and the precision-walk recording sample every other
+fixed 60 Hz update, producing 30 fps source sequences. Do not lower the movie
+rate and then interpret the resulting undersampling as game-motion stutter.
+Recordings do not measure physical display cadence.
+
 GIFs are lossy previews with one global palette for the whole sequence and no
 dithering. Use MP4 for motion review when available, and native PNG/PPM pixels
 for exact visual comparisons. Do not interpret recording palette artifacts as
-renderer behaviour.
+renderer behaviour. A whole-frame changed-pixel trace can reject complete frozen
+frames, but cannot prove uniformity in each individual parallax layer or user
+comfort.
 
 ## Qualification and delivery
 

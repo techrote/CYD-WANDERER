@@ -12,9 +12,11 @@ import argparse
 import ast
 import base64
 import binascii
+import csv
 import hashlib
 from html.parser import HTMLParser
 import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 import stat
@@ -262,7 +264,7 @@ def media_inputs_from_tree(paths):
     expected = production_inputs_from_tree(paths, "firmware")
     expected.difference_update({"platformio.ini", "tools/pio_receipt.py", "tools/elf_resources.py"})
     expected.update({"platform/native.cpp", "tools/build_media.py", "tools/run_benchmarks.py", "tools/benchmark_interleaved.cpp",
-                     "sideworld/run_expeditions.py", "sideworld/compare_coverage.py",
+                     "sideworld/run_expeditions.py", "sideworld/record_journeys.py", "sideworld/compare_coverage.py",
                      "isometric/run_cache_benchmark.py", "aviator/run_expedition_evidence.py",
                      "research/volumetric/render_review.py"})
     for name in paths:
@@ -272,6 +274,144 @@ def media_inputs_from_tree(paths):
     require(expected <= set(paths), "Media source tree omits a required producer")
     return expected
 
+
+
+def verify_sideworld_journey(folder, outputs, source, inputs, scene):
+    """Bind a full movie to every qualified ordinary-keyboard trace row."""
+    base = folder / "sideworld"
+    stem = f"scene-{scene}-journey"
+    metadata_name = f"sideworld/{stem}.json"
+    movie_name = f"sideworld/{stem}.mp4"
+    trace_name = f"scene-{scene}-keys.csv"
+    require({metadata_name, movie_name, "sideworld/" + trace_name} <= set(outputs),
+            "Missing full Sideworld journey, metadata or qualified trace")
+    metadata = json_document(base / (stem + ".json"))
+    require(type(metadata.get("schema")) is int and metadata["schema"] == 1 and
+            metadata.get("kind") == "complete-stage-keyboard-journey" and metadata.get("scene") == scene and
+            metadata.get("seed") == 0x12345678 and
+            metadata.get("controller") == "Engine.key -> shared InputRouter -> Sideworld.tick" and
+            metadata.get("quality") == "Balanced" and metadata.get("calm") is False and
+            metadata.get("guidance") is True and metadata.get("trace_matches_every_tick") is True,
+            "Sideworld full-journey controller/settings scope differs")
+    require(metadata.get("source_commit") == source["commit"] and metadata.get("source_tree") == source["tree"],
+            "Sideworld journey is not from the packaged source")
+    dependencies = metadata.get("source_sha256")
+    input_digest(dependencies)
+    expected_dependencies = {
+        "common/engine.cpp", "common/engine.hpp", "common/contracts.hpp",
+        "common/input.hpp", "common/progress.hpp", "common/overlay.hpp",
+        "sideworld/capture_journey.cpp", "sideworld/sideworld.cpp",
+        "sideworld/sideworld.hpp", "sideworld/expedition_world.hpp",
+        "sideworld/expedition_fixtures.hpp", "sideworld/record_journeys.py",
+        "sideworld/run_expeditions.py", "vendor/visions/include/visions/compute.h",
+    }
+    require(set(dependencies) == expected_dependencies and
+            {"sideworld/capture_journey.cpp", "sideworld/record_journeys.py"} <= set(dependencies) and
+            all(inputs.get(name) == digest for name, digest in dependencies.items()),
+            "Sideworld journey recorder dependencies differ from packaged source")
+    require(HEX64.fullmatch(str(metadata.get("recorder_binary_sha256", ""))) and
+            metadata.get("recorder_binary_role") == "host build intermediate; not packaged",
+            "Sideworld journey lacks its compiled recorder identity or scope")
+    trace = base / trace_name
+    require(metadata.get("trace_file") == trace_name and metadata.get("trace_sha256") == sha(trace.read_bytes()),
+            "Sideworld journey trace identity differs")
+    expected_fields = ["tick", "x", "y", "held", "pressed", "player_x", "player_y", "collected", "complete"]
+    count, last = 0, None
+    try:
+        with trace.open(encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle)
+            require(reader.fieldnames == expected_fields, "Sideworld journey trace schema differs")
+            for row in reader:
+                require(count < 15000 and int(row["tick"]) == count,
+                        "Sideworld journey trace tick sequence is discontinuous or oversized")
+                require(last is None or int(last["complete"]) == 0,
+                        "Sideworld journey trace continues after completion")
+                require(all(math.isfinite(float(row[key])) for key in ("x", "y", "player_x", "player_y")),
+                        "Sideworld journey trace contains non-finite coordinates")
+                count += 1
+                last = row
+    except (csv.Error, UnicodeError, ValueError, TypeError) as error:
+        raise VerificationError("Invalid Sideworld journey control trace: " + str(error)) from error
+    require(count > 0 and last is not None and int(last["complete"]) == 1,
+            "Sideworld journey trace does not end at completion")
+    integer_fields = {
+        "simulation_hz": 60, "capture_hz": 30, "step_stride": 2,
+        "simulation_ticks": count, "trace_rows": count, "trace_first_tick": 0, "trace_last_tick": count - 1,
+        "recorded_frames": 1 + (count + 1) // 2, "initial_frame_tick": 0, "last_frame_tick": count,
+        "max_simulation_ticks": 15000, "max_recorded_frames": 7501,
+        "dropped_ticks": 0, "rejected_mutations": 0,
+    }
+    frames = integer_fields["recorded_frames"]
+    integer_fields["stream_bytes"] = frames * 320 * 240 * 3
+    require(all(type(metadata.get(name)) is int and metadata[name] == value for name, value in integer_fields.items()) and
+            metadata.get("initial_included") is True and metadata.get("completion_included") is True,
+            "Sideworld journey does not cover its whole qualified trace")
+    require(metadata.get("physical_timing") == "NOT RUN",
+            "Sideworld host recording must not claim physical timing")
+    work = base / "journey-receipts"
+    manifest = json_document(work / "MANIFEST.json")
+    require(manifest.get("source_commit") == source["commit"] and manifest.get("source_tree") == source["tree"] and
+            manifest.get("physical_timing") == "NOT RUN", "Sideworld native recorder receipt source differs")
+    binary = manifest.get("recorder_binary")
+    require(isinstance(binary, dict) and binary.get("build_file") == "capture-journey-native" and
+            binary.get("sha256") == metadata["recorder_binary_sha256"] and
+            binary.get("role") == metadata["recorder_binary_role"],
+            "Sideworld recorder identity differs between its receipts")
+    native_files = manifest.get("files")
+    required_native = {"journey-receipts/compile.log"}
+    required_native.update(f"journey-receipts/scene-{number}-{suffix}" for number in (3,7)
+                           for suffix in ("native.json", "ffmpeg.log", "recorder.log"))
+    actual_native = {path.relative_to(base).as_posix() for path in work.rglob("*")
+                     if path.is_file() and path != work / "MANIFEST.json"}
+    require(isinstance(native_files, dict) and required_native <= set(native_files) and
+            set(native_files) == actual_native, "Sideworld native recorder evidence inventory differs")
+    for name, detail in native_files.items():
+        relative = safe_relative(name)
+        require(relative.parts[0] == "journey-receipts", "Sideworld native receipt escapes its evidence directory")
+        path = base.joinpath(*relative.parts)
+        require("sideworld/" + name in outputs and isinstance(detail, dict) and
+                type(detail.get("bytes")) is int and detail["bytes"] == path.stat().st_size and
+                detail.get("sha256") == sha(path.read_bytes()), "Sideworld native recorder evidence changed: " + name)
+    raw = json_document(work / f"scene-{scene}-native.json")
+    require(raw and all(metadata.get(name) == value for name, value in raw.items()),
+            "Sideworld normalized journey differs from the native recorder result")
+    require(all(type(metadata.get(name)) in (int, float) and math.isfinite(metadata[name]) and
+                0 <= metadata[name] <= 1e-5 for name in ("max_abs_x_error", "max_abs_y_error")),
+            "Sideworld journey exceeded its per-tick trace agreement")
+    final = metadata.get("final")
+    require(isinstance(final, dict) and final.get("complete") is True and
+            type(final.get("ticks")) is int and final["ticks"] == count and
+            type(final.get("collected")) is int and final["collected"] == int(last["collected"]) and
+            type(final.get("total")) is int and 0 < final["total"] == final["collected"],
+            "Sideworld full journey lacks its completed final objectives")
+    require(all(type(final.get(name)) in (int, float) and math.isfinite(final[name]) for name in ("x", "y", "z")) and
+            abs(final["x"] - float(last["player_x"])) <= 1e-5 and
+            abs(final["y"] - float(last["player_y"])) <= 1e-5 and abs(final["z"] + final["y"]) <= 1e-5,
+            "Sideworld full-journey endpoint differs from its qualified trace")
+    simulation_seconds, movie_seconds = count / 60, frames / 30
+    for name, expected in (("simulation_duration_seconds", simulation_seconds),
+                           ("nominal_recording_duration_seconds", movie_seconds)):
+        value = metadata.get(name)
+        require(type(value) in (int, float) and math.isfinite(value) and abs(value - expected) <= 1e-5,
+                "Sideworld journey duration does not match its declared scope: " + name)
+    probe = metadata.get("ffprobe")
+    probe_fields = {"width": 320, "height": 240, "frames": frames,
+                    "rate_num": 30, "rate_den": 1, "nominal_rate_num": 30, "nominal_rate_den": 1}
+    require(isinstance(probe, dict) and
+            all(type(probe.get(name)) is int and probe[name] == value for name, value in probe_fields.items()),
+            "Sideworld encoded movie dimensions, frame count or cadence differ")
+    duration = probe.get("duration_seconds")
+    require(type(duration) in (int, float) and math.isfinite(duration) and abs(duration - movie_seconds) <= .01,
+            "Sideworld encoded movie duration differs from complete frame coverage")
+    movie = base / (stem + ".mp4")
+    require(metadata.get("mp4_file") == movie.name and type(metadata.get("mp4_bytes")) is int and
+            metadata["mp4_bytes"] > 0 and metadata["mp4_bytes"] == movie.stat().st_size and
+            metadata.get("mp4_sha256") == sha(movie.read_bytes()),
+            "Sideworld whole-journey MP4 identity differs")
+    return {"scene": scene, "simulation_ticks": count, "recorded_frames": frames,
+            "simulation_duration_seconds": simulation_seconds, "movie_duration_seconds": movie_seconds,
+            "trace_sha256": metadata["trace_sha256"], "mp4_sha256": metadata["mp4_sha256"],
+            "controller": metadata["controller"], "complete": True}
 
 def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
     generated = source.get("generated")
@@ -302,6 +442,7 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
                 "evidence/native-build-receipt.json", "flight/receipt.json", "sideworld/receipt.json",
                 "mesa/mesa-1.mp4", "mesa/mesa-3.mp4", "cave/research-receipt.json"}
     required.update(f"flight/aviator-{scene}-keys.mp4" for scene in range(3,8))
+    required.update(f"sideworld/scene-{scene}-journey.{extension}" for scene in (3,7) for extension in ("mp4","json"))
     require(required <= set(outputs), "Missing complete campaigns, research, atlas or replay evidence")
     actual = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}
     require(actual == set(outputs) | {"build-receipt.json"}, "Generated media has missing/unbound files")
@@ -347,10 +488,17 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
                 binding.get("verified_inputs")==len(dependencies) and
                 binding.get("verified_outputs")==len(generated_outputs),"Incomplete benchmark output binding")
         for relative,item in generated_outputs.items():
-            target=producer_path.parent.joinpath(*safe_relative(relative).parts)
+            parsed=safe_relative(relative)
+            target=producer_path.parent.joinpath(*parsed.parts)
+            # The media builder selects every raw measurement/report/log/patch.
+            # Native binaries and reconstructed .cpp/.hpp comparator sources
+            # remain in the native artifact and may be absent from the browser ZIP.
+            if parsed.suffix in (".json",".csv",".md",".log",".patch"):
+                require(target.is_file(),"Missing required packaged measurement: "+label+"/"+relative)
             if target.is_file():
                 require(item.get("sha256")==sha(target.read_bytes()) and item.get("bytes")==target.stat().st_size,
                         "Packaged measurement differs from its producer: "+label+"/"+relative)
+    sideworld_journeys = [verify_sideworld_journey(folder, outputs, source, inputs, scene) for scene in (3,7)]
     index = json_document(folder / "replays/INDEX.json", object_required=False)
     require(isinstance(index, list) and len(index) >= 40, "Replay inventory is incomplete")
     for item in index:
@@ -363,7 +511,8 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
                 "Invalid bounded ordinary-input replay")
     bound = {"media/" + name for name in outputs} | {"media/build-receipt.json"}
     return bound, {"source_exact": not no_git, "inputs": len(inputs), "outputs": len(outputs),
-                   "replays": len(index), "native_dependency_bound": True}
+                   "replays": len(index), "native_dependency_bound": True,
+                   "full_sideworld_journeys": sideworld_journeys}
 
 
 def verify_source(root, manifest, repo, prefix, no_git):
@@ -632,7 +781,7 @@ def inspect_image(data, label):
     require(data[checksum_at] == checksum, f"ESP XOR checksum mismatch: {label}")
     require(data[checksum_at + 1:] == hashlib.sha256(data[:checksum_at + 1]).digest(), f"ESP appended SHA256 mismatch: {label}")
     require(any(item["address"] <= entry < item["address"] + item["bytes"] and 0x40000000 <= entry < 0x50000000 for item in segments), f"Entry point is not in an executable loaded segment: {label}")
-    return {"bytes": len(data), "chip_id": 0, "flash_mode": "dio", "flash_mhz": 40, "flash_bytes": FLASH_BYTES, "entry": entry, "segments": segments, "checksums": "PASS"}
+    return {"bytes": len(data), "sha256": sha(data), "chip_id": 0, "flash_mode": "dio", "flash_mhz": 40, "flash_bytes": FLASH_BYTES, "entry": entry, "segments": segments, "checksums": "PASS"}
 
 
 def inspect_partitions(data):

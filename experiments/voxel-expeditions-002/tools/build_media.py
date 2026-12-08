@@ -35,7 +35,7 @@ def copy(source,destination):
 
 def sources():
     result=source_inputs("host")
-    for name in ("tools/build_media.py","tools/run_benchmarks.py","tools/benchmark_interleaved.cpp","sideworld/run_expeditions.py","sideworld/compare_coverage.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py","research/volumetric/render_review.py"):
+    for name in ("tools/build_media.py","tools/run_benchmarks.py","tools/benchmark_interleaved.cpp","sideworld/run_expeditions.py","sideworld/record_journeys.py","sideworld/compare_coverage.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py","research/volumetric/render_review.py"):
         result[name]=digest(ROOT/name)
     return result
 
@@ -185,13 +185,38 @@ def input_json(path,mode,scene,kind):
     return {"file":str(target.relative_to(OUT)),"mode":mode,"scene":scene,"ticks":ticks,"events":len(events)}
 
 
+def recording_title(folder,path):
+    """Readable product captions distinguish complete journeys from excerpts."""
+    names={
+      "flight":{"3":"Basalt Crown","4":"Lantern Archipelago","5":"Aurora Escarpment","6":"Cinder Transit Works","7":"Summit of Quiet"},
+      "sideworld":{"3":"Glass Strata","7":"Lantern Engine Vault"},
+      "mesa":{"1":"Copper Delta","3":"Signal Foundry"}}
+    stem=path.stem
+    if folder=="flight" and stem.startswith("aviator-"):
+        _,scene,kind=stem.split("-",2)
+        label={"keys":"complete keyboard flight","pointer":"complete single-contact flight",
+               "slow":"slow-turn probe","pitch":"pitch probe","idle":"stationary hover probe"}.get(kind,kind)
+        return names[folder].get(scene,scene)+" — "+label
+    if folder=="sideworld":
+        if stem=="slow-motion":return "Precision walking — five-second camera probe"
+        if stem.startswith("scene-"):
+            _,scene,kind=stem.split("-",2)
+            label={"journey":"complete keyboard journey","motion":"traversal excerpt"}.get(kind,kind)
+            return names[folder].get(scene,scene)+" — "+label
+    if folder=="mesa" and stem.startswith("mesa-"):
+        scene=stem.split("-",1)[1]
+        return names[folder].get(scene,scene)+" — rover route"
+    if folder=="cave":return "Roofed cave — bounded native research journey"
+    return stem.replace("-"," ")
+
+
 def gallery(replays):
     parts=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expedition field recordings</title><style>body{max-width:1080px;margin:auto;padding:24px;background:#0b1620;color:#dcebe8;font:16px/1.6 system-ui}a{color:#8ee7ca}h2{margin-top:3rem}img{max-width:100%;height:auto;image-rendering:pixelated}video{width:640px;max-width:100%;background:#000}figure{margin:24px 0;padding:16px;border:1px solid #29424b}small{color:#a2b6bb}li{margin:.5rem 0}</style><body><a href="../index.html">Return to Expedition Lab</a><h1>Field recordings &amp; route library</h1><p>Every frame below comes from the actual C++ RGB565 renderer. Complete journeys use ordinary keyboard or single-contact input. These native recordings run at a declared capture cadence; they do not measure physical CYD display performance.</p><p>PNG atlases preserve native pixels. MP4 and GIF copies are compressed previews. Exact source, frame hashes, raw control traces and producer commands accompany each set.</p><h2>Twenty authored scenes</h2><a href="atlas/native-atlas.png"><img src="atlas/native-atlas.png" alt="Native 320 by 240 opening captures of all twenty scenes"></a>']
-    for folder,title,scope in [("flight","Voxel Aviator","Five full flights, optional single-contact run, stationary and slow-motion probes."),("sideworld","Voxel Sideworld","Long exploration routes, actual ceilings and shafts, plus slow camera/parallax probes."),("mesa","Relay Mesa","Connected terrace expeditions and visible-top navigation."),("cave","Roofed voxel research","Bounded native geometry prototype. Separate from the three firmware games; target and physical acceptance remain unqualified.")]:
+    for folder,title,scope in [("flight","Voxel Aviator","Five full flights, optional single-contact run, stationary and slow-motion probes."),("sideworld","Voxel Sideworld","Two complete journeys, shorter traversal excerpts, actual ceilings and shafts, and a slow camera/parallax probe. The captions distinguish each recording."),("mesa","Relay Mesa","Connected terrace expeditions and visible-top navigation."),("cave","Roofed voxel research","Bounded native geometry prototype. Separate from the three firmware games; target and physical acceptance remain unqualified.")]:
         parts.append("<h2>"+title+"</h2><p>"+scope+"</p>")
         for path in sorted((OUT/folder).rglob("*.mp4")):
             rel=html.escape(path.relative_to(OUT).as_posix(),quote=True)
-            parts.append('<figure><figcaption>'+html.escape(path.stem.replace("-"," "))+'</figcaption><video controls preload="none" src="'+rel+'"></video><p><a href="'+rel+'">Open recording</a></p></figure>')
+            parts.append('<figure><figcaption>'+html.escape(recording_title(folder,path))+'</figcaption><video controls preload="none" src="'+rel+'"></video><p><a href="'+rel+'">Open recording</a></p></figure>')
         atlases=[p for p in (OUT/folder).rglob("*.png") if "atlas" in p.name or "contact" in p.name]
         for path in sorted(atlases):
             rel=html.escape(path.relative_to(OUT).as_posix(),quote=True)
@@ -223,10 +248,14 @@ def main():
         if path.is_file() and path.suffix in (".json",".csv",".md",".log",".patch"):copy(path,OUT/"evidence/mesa-cache"/path.name)
     # Sideworld keeps raw PPMs, so the original native receipt still verifies.
     side=NATIVE/"sideworld-qualify_expeditions-captures"
-    run([sys.executable,"sideworld/run_expeditions.py","--existing","--keep-raw","--output",side])
-    for path in sorted(side.iterdir()):
-        if path.is_file() and path.suffix in (".png",".gif",".mp4",".json",".csv",".zip"):
-            copy(path,OUT/"sideworld"/path.name)
+    try:
+        run([sys.executable,"sideworld/run_expeditions.py","--existing","--keep-raw","--output",side])
+    finally:
+        # Preserve complete-journey producer receipts and diagnostic logs even
+        # when generation fails. No successful media receipt is written on failure.
+        for path in sorted(side.rglob("*")):
+            if path.is_file() and path.suffix in (".png",".gif",".mp4",".json",".csv",".zip",".log"):
+                copy(path,OUT/"sideworld"/path.relative_to(side))
     flight=OUT/"flight"
     run([sys.executable,"aviator/run_expedition_evidence.py","--output",flight,"--emit-previews"])
     # Research executables are build intermediates; their compiled inputs and

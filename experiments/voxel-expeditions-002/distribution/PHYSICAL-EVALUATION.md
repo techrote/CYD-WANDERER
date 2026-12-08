@@ -58,9 +58,9 @@ Verbose serial traffic can perturb cadence and input gaps; report that overhead.
 Do not infer unobserved percentile tails from a small or sparse sample. Capture
 LCD output independently when qualifying displayed frames or tearing.
 
-The ideal payload wire time for 153,600 RGB565 bytes at40MHz SPI is30.72ms,
+The ideal payload wire time for 153,600 RGB565 bytes at 40 MHz SPI is 30.72 ms,
 before command, setup and other overhead. That is arithmetic about the payload,
-not a guaranteed achievable frame rate. Fixed60Hz simulation is also not60FPS.
+not a guaranteed achievable frame rate. Fixed 60 Hz simulation is also not 60FPS.
 Report quality changes explicitly: Aviator Fast changes sampling, Sideworld
 Fast omits detail, and Mesa Fast currently aliases Balanced.
 

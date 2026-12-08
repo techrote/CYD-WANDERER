@@ -1,0 +1,289 @@
+{
+  "format": 1,
+  "source_commit": "114f3f39f93d109f872b8f114f9944398e1503ed",
+  "source_tree": "a173be27ae4b2f02db7b81c3d392a1eef1d68888",
+  "qualified_utc": "2026-12-08 22:58 UTC",
+  "runs": [
+    {
+      "id": 48179910927,
+      "name": "Voxel Tangents 001 — software qualification",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "114f3f39f93d109f872b8f114f9944398e1503ed",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48179910927"
+    },
+    {
+      "id": 48179900408,
+      "name": "Voxel Expeditions 002 — exact-source qualification",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "114f3f39f93d109f872b8f114f9944398e1503ed",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48179900408"
+    }
+  ],
+  "review_scope": "Parent independently read actual native, sanitizer, firmware, media, package and cross-runtime logs and viewed actual RGB565-derived PNGs. Selected source-derived PNGs and specialist reviews are retained separately in Git.",
+  "jobs": {
+    "native": 147879735178,
+    "sanitize": 147879735248,
+    "firmware": 147879734687,
+    "lineage": 147879734930,
+    "threading": 147879735227,
+    "media": 147880981354,
+    "chromium": 147880981370,
+    "firefox": 147880981390,
+    "packages": 147882573485,
+    "extracted_linux_chromium": 147882956585,
+    "extracted_linux_firefox": 147882956592,
+    "extracted_windows_chromium": 147882956607,
+    "extracted_windows_firefox": 147882956692,
+    "cross_runtime": 147885638949
+  },
+  "all_14_success": true,
+  "native_checks": {
+    "flight_core": 352341,
+    "flight_parallel": 4618,
+    "flight_keys": 88384,
+    "flight_pointer": 17864,
+    "flight_optional": 24004,
+    "flight_contour_long": 70000,
+    "sideworld_legacy": 83294,
+    "sideworld_new": 229222,
+    "mesa_new": 1975947,
+    "engine": 25003,
+    "engine_hot_allocations": 0,
+    "progress": 1811,
+    "progress_transport": 38,
+    "progress_three_mode": 33,
+    "actual_adapter_with_peripheral_doubles": 74,
+    "sideworld_touch": 16220,
+    "cave": 25556
+  },
+  "concurrency": {
+    "compiler": "GCC13.3",
+    "native_and_tsan_executed": true,
+    "checks": 5113,
+    "scenes": 20,
+    "exact_frame_pairs": 180,
+    "joined_second_thread_jobs": 228,
+    "pixel_hash": 810703141,
+    "unsupported_runtime_waiver": false,
+    "physical_freertos_dma_qualification": false
+  },
+  "sanitizers": {
+    "flags": [
+      "address",
+      "undefined",
+      "float-cast-overflow"
+    ],
+    "no_leak_sanitizer_flag_used": false,
+    "historical_local_limitation_not_attributed_to_this_lane": true
+  },
+  "cross_runtime": {
+    "chromium": "151.0.7922.34",
+    "firefox": "153.0",
+    "playwright": "1.62.0",
+    "platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "exact_frames_and_states": 95,
+    "native_browser_exact_openings": 13,
+    "all_40_packaged_replays_per_runtime": true,
+    "runtime_network_and_page_errors": 0,
+    "windows_000PLAY_smoke": true
+  },
+  "source_and_packages": {
+    "browser_files": 517,
+    "firmware_files": 42,
+    "media_inputs": 85,
+    "media_outputs": 495,
+    "loadable_replays": 40,
+    "package_adversarial_cases": 59,
+    "flash_guard_cases": 24,
+    "measurement_guard_cases": 12,
+    "full_flight_films_at_30fps": 6,
+    "sideworld_current_movies_are_excerpts": true,
+    "sideworld_excerpt_durations_seconds": [
+      7.533,
+      9.533
+    ],
+    "all_mode_software_acceptance": "PASS"
+  },
+  "resources": {
+    "aviator": {
+      "mode": 108624,
+      "engine": 108992,
+      "engine_dma": 119232,
+      "engine_dma_declared_stacks": 131520,
+      "application_bin": 438704,
+      "application_slot_free": 872016,
+      "elf_bytes": 13180996,
+      "elf_sha256": "5d8e7a8086ce7e39da09e28666aa0c10afba9cf1537ae3f944798af911b4950f"
+    },
+    "sideworld": {
+      "mode": 27604,
+      "engine": 27916,
+      "engine_dma": 38156,
+      "engine_dma_declared_stacks": 50444,
+      "application_bin": 437072,
+      "application_slot_free": 873648,
+      "elf_bytes": 13209644,
+      "elf_sha256": "e815f3e43d43d9687ee12068b4d761d2693e0d598361caa84fbcd50cc6458a65"
+    },
+    "mesa": {
+      "mode": 10512,
+      "engine": 10824,
+      "engine_dma": 21064,
+      "engine_dma_declared_stacks": 33352,
+      "application_bin": 422736,
+      "application_slot_free": 887984,
+      "elf_bytes": 12981392,
+      "elf_sha256": "91cf53fe4b426ce1d703c379922a5bbcee9495085b09869e2d9f83af5e8bb3aa"
+    },
+    "common": {
+      "dma_strips": 2,
+      "dma_strip_bytes": 5120,
+      "worker_stack": 4096,
+      "loop_stack": 8192,
+      "static_dram": 25316,
+      "iram_sections": 62803,
+      "touch_queue_in_static_dram": 384,
+      "application_slot": 1310720,
+      "bootloader_bin": 17536,
+      "boot_app0": 8192,
+      "flash_offsets": [
+        "0x1000",
+        "0x8000",
+        "0xe000",
+        "0x10000"
+      ],
+      "runtime_heap_or_stack_high_water": "NOT RUN"
+    }
+  },
+  "sideworld_comparison": {
+    "cpu": "Intel Xeon6975P-C",
+    "compiler": "g++13.3",
+    "affinity_cpu": 0,
+    "samples_per_variant_per_scene": 256,
+    "process_order": "four ABBA groups",
+    "pixels_exact": true,
+    "mode_bytes": 27604,
+    "scenes": [
+      {
+        "scene": 3,
+        "baseline_p50_us": 2166.43,
+        "rolling_p50_us": 1241.25,
+        "baseline_p99_us": 2213.46,
+        "rolling_p99_us": 1287.45
+      },
+      {
+        "scene": 4,
+        "baseline_p50_us": 2764.46,
+        "rolling_p50_us": 1746.13,
+        "baseline_p99_us": 2828.15,
+        "rolling_p99_us": 1835.76
+      },
+      {
+        "scene": 5,
+        "baseline_p50_us": 2682.06,
+        "rolling_p50_us": 1703.3,
+        "baseline_p99_us": 2747.47,
+        "rolling_p99_us": 1757.59
+      },
+      {
+        "scene": 6,
+        "baseline_p50_us": 2213.58,
+        "rolling_p50_us": 1312.88,
+        "baseline_p99_us": 2249.62,
+        "rolling_p99_us": 1360.33
+      },
+      {
+        "scene": 7,
+        "baseline_p50_us": 2727,
+        "rolling_p50_us": 1742.39,
+        "baseline_p99_us": 2884.06,
+        "rolling_p99_us": 1802.49
+      }
+    ],
+    "slow_trace": {
+      "samples": 300,
+      "hz": 60,
+      "cells_per_second": 1.2,
+      "camera_pixels_per_tick": [
+        0.1599731448,
+        0.4225463864
+      ],
+      "changed_pixels_per_frame": [
+        288,
+        1736
+      ],
+      "identical_complete_consecutive_frames": 0,
+      "per_layer_uniformity_and_physical_comfort": "NOT ESTABLISHED"
+    }
+  },
+  "mesa_comparison": {
+    "raw_records": 3072,
+    "exact_poses": 12,
+    "median_ratios_range": [
+      1.0924405467,
+      1.1708599605
+    ],
+    "adverse_p99": {
+      "scene": 2,
+      "pose": 2,
+      "before_us": 1091.353,
+      "after_us": 1114.262
+    },
+    "older_adverse_tails_retained": true
+  },
+  "flight_research": {
+    "phase_records": 3456,
+    "reference_balanced_exact_frames": 1216,
+    "fast_changed_frames": 1197,
+    "dense_ray": {
+      "stable_pixels": 1687601,
+      "samples": 185995036,
+      "terrain_disagreements": 29,
+      "sky_disagreements": 273,
+      "same_work_speed_comparison": false
+    },
+    "compact_storage": {
+      "bytes": 49296,
+      "indexed_bytes": 76800,
+      "frames": 480,
+      "refused": 18,
+      "max_runs": 84,
+      "max_raw_columns": 62,
+      "refused_columns": 235,
+      "accepted_source_pixels_exact": 35481600,
+      "indexed_read_p50_ms": 0.07878,
+      "compact_read_p50_ms": 0.376907,
+      "encode_p50_ms": 0.050616,
+      "disposition": "NO-GO for production"
+    },
+    "complete_key_ticks": [
+      2703,
+      3939,
+      4023,
+      3964,
+      3589
+    ],
+    "complete_films_contacts": 0
+  },
+  "artifact_checkpoint": {
+    "id": 16225833569,
+    "name": "expeditions-packages-114f3f39f93d109f872b8f114f9944398e1503ed",
+    "bytes": 42527897,
+    "sha256": "9043a5c881c91e75dc0ef28b4418b6a6dbfb8b7c0a2de321352ac23660abd0ee",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48179900408/artifacts/16225833569",
+    "inner_sha256": {
+      "browser": "544b3f707c554a646cb2c7f872c33f00db2ae45a8ed09a917ed99c3c7c8b8208",
+      "firmware": "aabb3f076f9700988825e0746dbea080c4fb00d50152e3a7eb9b0406fb7e461e"
+    }
+  },
+  "physical_operations": [],
+  "physical_acceptance": "NOT RUN",
+  "disposition": "Qualified software checkpoint; accepted final source and exact archives belong to DELIVERY.md"
+}

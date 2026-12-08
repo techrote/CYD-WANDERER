@@ -3,8 +3,10 @@
 from __future__ import annotations
 import argparse
 import base64
+import csv
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -54,7 +56,7 @@ def main():
     output = args.output.resolve()
     if output.exists() and any(output.iterdir()):
         parser.error("evidence output must be empty; choose a fresh directory to preserve source custody")
-    for name in ("bin", "stills", "camera", "traces"):
+    for name in ("bin", "stills", "camera", "traces", "motion"):
         (output / name).mkdir(parents=True, exist_ok=True)
     report = {
         "scope": "Shared C++ core and actual Engine controllers; native captures, not device timing",
@@ -155,8 +157,112 @@ def main():
                     assert metadata["complete"]
                 if kind == "idle":
                     assert metadata["changed_frames_vs_first"] == 0
+                # Check every captured frame's simulation tick and native hash,
+                # independently of encoder settings or the recorder's row count.
+                stride = 60 // rate
+                assert metadata["simulation_end_tick"] - metadata["simulation_start_tick"] == metadata["ticks"]
+                assert metadata["first_frame_tick"] == metadata["simulation_start_tick"] + 1
+                assert 0 <= metadata["simulation_end_tick"] - metadata["last_frame_tick"] < stride
+                assert metadata["frames"] == (metadata["ticks"] + stride - 1) // stride
+                assert metadata["finish_hold_ticks"] == (120 if kind in {"keys", "pointer"} else 0)
+                sequence_hash, rows = 1469598103934665603, 0
+                schema = ["frame", "tick", "x", "altitude", "z", "heading_radians",
+                          "pitch_radians", "speed", "clearance", "vertical_speed", "yaw_speed",
+                          "stage", "frame_hash", "changed_pixels", "heading_delta_radians",
+                          "horizontal_displacement", "unchanged_frame_run"]
+                with (output / metadata["frame_trace"]).open(newline="") as frame_csv:
+                    reader = csv.DictReader(frame_csv)
+                    assert reader.fieldnames == schema
+                    for row in reader:
+                        assert int(row["frame"]) == rows
+                        assert int(row["tick"]) == metadata["first_frame_tick"] + rows * stride
+                        assert all(math.isfinite(float(row[key])) for key in schema)
+                        frame_hash = int(row["frame_hash"])
+                        assert 0 <= frame_hash <= 0xffffffffffffffff
+                        sequence_hash = ((sequence_hash ^ frame_hash) * 1099511628211) & 0xffffffffffffffff
+                        rows += 1
+                assert rows == metadata["frames"]
+                assert metadata["last_frame_tick"] == metadata["first_frame_tick"] + (rows - 1) * stride
+                assert f"{sequence_hash:016x}" == metadata["sequence_hash"]
+                metadata["frame_csv_verified"] = True
+                metadata["sampling_contract"] = "first post-update frame, then every simulation stride; at most stride-1 unsampled final ticks"
+                # Independently read the actual MP4 track, including frame count
+                # and cadence; encoder arguments alone are not the container receipt.
+                probe_path = output / (stem + "-container.json")
+                with probe_path.open("wb") as probe:
+                    run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                         "stream=codec_name,width,height,avg_frame_rate,nb_frames,duration",
+                         "-of", "json", movie], stdout=probe)
+                stream = json.loads(probe_path.read_text())["streams"][0]
+                numerator, denominator = map(int, stream["avg_frame_rate"].split("/"))
+                assert stream["codec_name"] == "h264" and (stream["width"], stream["height"]) == (320, 240)
+                assert numerator == rate * denominator and int(stream["nb_frames"]) == metadata["frames"]
+                duration = float(stream["duration"])
+                assert abs(duration - metadata["frames"] / rate) < .001
+                assert abs(duration - metadata["ticks"] / 60) <= 1 / rate + .001
+                metadata["container"] = {
+                    "codec": stream["codec_name"], "width": stream["width"], "height": stream["height"],
+                    "fps": stream["avg_frame_rate"], "frames": int(stream["nb_frames"]),
+                    "duration_seconds": duration,
+                    "simulation_seconds": metadata["ticks"] / 60,
+                    "probe": probe_path.name,
+                }
                 videos.append({"path": movie.name, "bytes": movie.stat().st_size, "sha256": sha(movie), **metadata})
         report["videos"] = videos
+        if videos:
+            # A chronological sheet from the real encoded Basalt landing approach.
+            # Native frame CSVs choose the interval; decoded H.264 pixels are
+            # explicitly labelled lossy and are not used for exactness assertions.
+            baseline = next(video for video in videos if video["path"] == "aviator-3-keys.mp4")
+            with (output / baseline["frame_trace"]).open(newline="") as trace:
+                records = list(csv.DictReader(trace))
+            assert len(records) == baseline["frames"]
+            completed_tick = baseline["simulation_end_tick"] - baseline["finish_hold_ticks"]
+            landing_frames = [int(row["frame"]) for row in records
+                              if int(row["stage"]) == 4 and int(row["tick"]) <= completed_tick]
+            assert len(landing_frames) >= 8
+            rate = baseline["recording_fps"]
+            first = max(0, landing_frames[0] - rate)
+            last = max(first + 7, landing_frames[-1] - rate // 2)
+            selected = [round(first + (last - first) * sample / 7) for sample in range(8)]
+            assert len(set(selected)) == 8 and selected[-1] < len(records)
+            select = "select=" + "+".join(f"eq(n\\,{frame})" for frame in selected)
+            pattern = output / "motion" / "basalt-landing-%02d.ppm"
+            run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i",
+                 output / baseline["path"], "-vf", select, "-vsync", "0",
+                 "-frames:v", "8", pattern])
+            width, height, gap = 1300, 492, 4
+            sheet = bytearray(bytes((7, 17, 28)) * width * height)
+            selected_records = []
+            for index, frame in enumerate(selected):
+                path = output / "motion" / f"basalt-landing-{index + 1:02d}.ppm"
+                fw, fh, pixels = read_ppm(path)
+                assert (fw, fh) == (320, 240)
+                left, top = gap + index % 4 * (320 + gap), gap + index // 4 * (240 + gap)
+                for y in range(240):
+                    start = ((top + y) * width + left) * 3
+                    sheet[start:start + 320 * 3] = pixels[y * 320 * 3:(y + 1) * 320 * 3]
+                png(path.with_suffix(".png"), fw, fh, pixels)
+                path.unlink()
+                row = records[frame]
+                selected_records.append({
+                    "frame": frame, "video_time_seconds": frame / rate,
+                    "simulation_tick": int(row["tick"]), "stage": int(row["stage"]),
+                    "x": float(row["x"]), "altitude": float(row["altitude"]), "z": float(row["z"]),
+                    "heading_radians": float(row["heading_radians"]),
+                    "pitch_radians": float(row["pitch_radians"]),
+                    "native_rgb565_frame_hash": row["frame_hash"],
+                })
+            sheet_path = output / "flight-basalt-landing-motion.png"
+            png(sheet_path, width, height, sheet)
+            report["motion_sheet"] = {
+                "path": sheet_path.name, "source_movie": baseline["path"],
+                "source_movie_sha256": baseline["sha256"], "layout": "four columns, two rows, chronological row order",
+                "pixel_source": "FFmpeg-decoded H.264 from actual Engine RGB565 output; codec pixels are lossy",
+                "native_size_per_frame": [320, 240], "frame_authority": baseline["frame_trace"],
+                "frames": selected_records,
+            }
+            (output / "motion-sheet.json").write_text(json.dumps(report["motion_sheet"], indent=2) + "\n")
         # Lossless conversion preserves native pixels. Engine captures already
         # carry their actual course title and UI; the atlas does not rescale.
         atlas_frames = []
@@ -178,7 +284,7 @@ def main():
             report["atlas"] = {"path": "flight-campaign-atlas.png",
                                "rows": ["BASALT CROWN", "LANTERN ARCHIPELAGO", "AURORA ESCARPMENT",
                                         "CINDER TRANSIT WORKS", "SUMMIT OF QUIET"],
-                               "columns": ["departure", "first contour completed", "viewpoint approach", "landed finish"],
+                               "columns": ["departure", "high survey completed", "second contour completed", "landed finish"],
                                "native_size_per_frame": [320, 240]}
         for directory in (output / "stills", output / "camera"):
             for path in directory.glob("*.ppm"):
@@ -201,6 +307,9 @@ def main():
                     if path.is_file():
                         print("AVIATOR_PREVIEW_BASE64", path.name, base64.b64encode(path.read_bytes()).decode("ascii"), flush=True)
             path = output / "flight-campaign-atlas.png"
+            if path.is_file():
+                print("AVIATOR_PREVIEW_BASE64", path.name, base64.b64encode(path.read_bytes()).decode("ascii"), flush=True)
+            path = output / "flight-basalt-landing-motion.png"
             if path.is_file():
                 print("AVIATOR_PREVIEW_BASE64", path.name, base64.b64encode(path.read_bytes()).decode("ascii"), flush=True)
     except Exception as error:
@@ -244,7 +353,8 @@ def main():
         },
         "optional_routes": studies.get("test-discoveries"),
         "prolonged_contour": studies.get("test-contour-counters"),
-        "videos": report.get("videos", []), "error": report.get("error"),
+        "videos": report.get("videos", []), "motion_sheet": report.get("motion_sheet"),
+        "error": report.get("error"),
         "physical_acceptance": "NOT RUN",
     }
     print("AVIATOR_EVIDENCE_SUMMARY", json.dumps(summary, separators=(",", ":")), flush=True)

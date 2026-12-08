@@ -14,7 +14,8 @@ static Input discoveryKeys(const Aviator& game,const Aviator::Gate& target) {
     const float dx=target.x-state.x,dz=target.z-state.z;
     const float distance=std::sqrt(dx*dx+dz*dz),heading=std::atan2(dx,dz);
     float turn=heading-state.heading;
-    while(turn>Pi)turn-=2*Pi;while(turn<-Pi)turn+=2*Pi;
+    while(turn>Pi)turn-=2*Pi;
+    while(turn<-Pi)turn+=2*Pi;
     int highest=0;
     const int lookahead=std::min(9,std::max(0,int(distance)));
     for(int i=0;i<=lookahead;++i) {

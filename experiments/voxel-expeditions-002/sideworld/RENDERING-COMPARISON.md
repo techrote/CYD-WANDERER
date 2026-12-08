@@ -72,3 +72,19 @@ Source `8aa1e16ad5b86ed4f3f6ab8eedfe1a8a188a7eb2` deliberately changes only the 
 | Lantern Engine Vault | 2.29954 | 1.49513 | 1.54457 | 1.59690 | 1.538 |
 
 All twenty paired process-group ratios favored rolling. Raw adverse tails remain visible: the rolling Fungal Aqueduct maximum was 2.49429 ms, and Glass Strata's maximum was 1.74123 ms despite a 1.00349 ms median. The result supports retaining the reuse optimization under the new framing; it remains host evidence, with no Xtensa cycle or physical displayed-FPS conclusion.
+
+## Composed-world qualification at 114f3f
+
+Source `114f3f39f93d109f872b8f114f9944398e1503ed` adds actual foreground occupancy, including canopies, shaft walls, arches and vault structures. The [native job 147879735178](https://github.com/techrote/CYD-WANDERER/actions/runs/48179900408/job/147879735178) passes 229,222 successor checks, including exact pixels at every ordinary route landmark, alongside 83,294 preserved checks. The mode remains 27,604 bytes. This source also includes the independent comparison-runner provenance hardening: initially empty output, before/after source and Git identity checks, complete output hashes and retained failed-process logs.
+
+The matched comparison again used 256 Balanced samples per variant and stage, with four process ABBA groups on an Intel Xeon 6975P-C pinned to available CPU 0. Every Reference/retained/rolling frame hash agreed. Visible work changed with the composition, so these rows are a within-source comparison and do not establish a timing effect of the artwork relative to the earlier sources.
+
+| Stage | Previous Balanced median ms | Rolling median ms | Rolling p95 ms | Rolling p99 ms | Previous / rolling |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Glass Strata | 2.16643 | 1.24125 | 1.26829 | 1.28745 | 1.745 |
+| Fungal Aqueduct | 2.76446 | 1.74613 | 1.77351 | 1.83576 | 1.583 |
+| Counterweight Works | 2.68206 | 1.70330 | 1.72786 | 1.75759 | 1.575 |
+| Aurora Causeway | 2.21358 | 1.31288 | 1.34793 | 1.36033 | 1.686 |
+| Lantern Engine Vault | 2.72700 | 1.74239 | 1.77011 | 1.80249 | 1.565 |
+
+All paired groups again favor rolling. Counterweight's retained maximum of 3.20190 ms and rolling maximum of 2.02410 ms remain in the raw samples. The renderer is retained for exact pixels and repeatable host work reduction; its physical ESP32 timing remains NOT RUN.

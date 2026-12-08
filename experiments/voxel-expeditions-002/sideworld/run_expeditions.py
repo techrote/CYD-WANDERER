@@ -14,6 +14,8 @@ import subprocess
 import time
 import zipfile
 
+from record_journeys import record_journeys
+
 ROOT = Path(__file__).resolve().parent
 NAMES = {3: "GLASS STRATA", 4: "FUNGAL AQUEDUCT", 5: "COUNTERWEIGHT WORKS",
          6: "AURORA CAUSEWAY", 7: "LANTERN ENGINE VAULT"}
@@ -113,7 +115,9 @@ def visuals(directory):
             frame.close()
         samples.close()
         palette.close()
-        item = {"name": prefix, "source_frames": len(paths), "simulation_capture_fps": fps,
+        item = {"name": prefix, "complete_journey": False,
+                "scope": "precision-walk study" if prefix == "slow-motion" else "short ordinary-route excerpt",
+                "source_frames": len(paths), "simulation_capture_fps": fps,
                 "seconds": len(paths) / fps, "source": "actual C++ RGB565 rows",
                 "gif_quality": "lossy preview; one global palette; dithering disabled",
                 "global_palette_sha256": palette_hash,
@@ -243,10 +247,12 @@ def main():
     if qualification["status"] != "PASS" or len(qualification["routes"]) != 11:
         raise RuntimeError("Incomplete native campaign evidence")
     movies = visuals(output)
+    complete_journeys = record_journeys(output, build)
     benchmark_summary(output)
     slow_motion_summary(output)
     sources = [ROOT / x for x in ["sideworld.cpp", "sideworld.hpp", "expedition_world.hpp",
-                                  "expedition_fixtures.hpp", "qualify_expeditions.cpp", "run_expeditions.py"]]
+                                  "expedition_fixtures.hpp", "qualify_expeditions.cpp", "run_expeditions.py",
+                                  "capture_journey.cpp", "record_journeys.py"]]
     sources += [ROOT.parent / "common" / x for x in ["contracts.hpp", "input.hpp"]]
     raw = sorted(list(output.glob("*.ppm")) + list(output.glob("*.pgm")))
     raw_hashes = {p.name: sha(p) for p in raw}
@@ -267,6 +273,11 @@ def main():
                "compiler": subprocess.check_output(["g++", "--version"], text=True).splitlines()[0],
                "host": platform.platform(), "machine": platform.machine(), "processor": platform.processor(),
                "qualification": qualification, "runs": runs, "movies": movies,
+               "complete_journeys": [{"scene": j["scene"], "metadata": f'scene-{j["scene"]}-journey.json',
+                   "metadata_sha256": sha(output / f'scene-{j["scene"]}-journey.json'),
+                   "mp4": j["mp4_file"], "mp4_sha256": j["mp4_sha256"],
+                   "simulation_ticks": j["simulation_ticks"], "recorded_frames": j["recorded_frames"],
+                   "capture_hz": j["capture_hz"]} for j in complete_journeys],
                "binding_scope": "caller build receipt required for executable" if args.existing else "compiled from the enumerated source in this invocation",
                "raw_frame_sha256": raw_hashes,
                "raw_archive_sha256": sha(output / "native-raw-frames.zip"),
@@ -278,8 +289,8 @@ def main():
                    "No LCD, touchscreen ergonomics, physical FPS, heap/stack high water or owner comfort pass is established."
                ]}
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    inventory = {p.name: {"bytes": p.stat().st_size, "sha256": sha(p)}
-                 for p in sorted(output.iterdir()) if p.is_file() and p.name != "MANIFEST.json"}
+    inventory = {p.relative_to(output).as_posix(): {"bytes": p.stat().st_size, "sha256": sha(p)}
+                 for p in sorted(output.rglob("*")) if p.is_file() and p != output / "MANIFEST.json"}
     (output / "MANIFEST.json").write_text(json.dumps(inventory, indent=2) + "\n")
     print(json.dumps({"status": "PASS", "output": str(output), "routes": 11,
                       "checks": qualification["checks"], "physical": "NOT RUN"}))

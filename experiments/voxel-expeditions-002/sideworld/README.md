@@ -6,7 +6,10 @@ authored stages. Restore the abandoned Lantern Engine network by exploring the
 mineral pass, underground aqueduct, machine shafts and suspended causeways.
 
 This is a real side-on occupancy game. Empty caves, occupied ceilings, platforms,
-ladders, water, gates and collision all read the same packed material grid. The
+ladders, water, gates and collision all read the same packed material grid.
+Selected exact native frames and the source-bound motion findings are in
+[VISUAL-REVIEW.md](VISUAL-REVIEW.md); matched rendering timings are in
+[RENDERING-COMPARISON.md](RENDERING-COMPARISON.md). The
 shallow oblique faces add presentation depth; this mode does not claim to be a
 general three-dimensional voxel volume.
 
@@ -50,11 +53,11 @@ nearest samples and intentionally changes quality.
 | 0 | Prism Cut | Preserved mineral terraces, underpasses and broken span |
 | 1 | Mycelial Vault | Preserved deep cavern descent and ascent |
 | 2 | Relay Foundry | Preserved gantry and complete alternative service tunnel |
-| 3 | Glass Strata | 480 × 96 cells; hanging mineral roofs, a high switch gallery, backtracking to its archive, then terraced needle formations |
-| 4 | Fungal Aqueduct | 512 × 96 cells; occupied vaulted ceiling, a high spore relay, shallow wading chambers and a drain lever |
-| 5 | Counterweight Works | 448 × 96 cells; a 48-cell shaft, upper machine bus, ladder openings, lower inspection route and a gate operated from the upper deck |
-| 6 | Aurora Causeway | 512 × 96 cells; a complete high road and a complete lower route, with two ladder returns and optional archives below the broken spans |
-| 7 | Lantern Engine Vault | 512 × 96 cells; two independently gated mezzanines, upper exploration detours and the final Lantern Engine core |
+| 3 | Glass Strata | 480 × 96 cells; low glowing mineral canopies, sheltered cuts, a high switch gallery, archive backtracking and terraced needle formations |
+| 4 | Fungal Aqueduct | 512 × 96 cells; a visibly roofed spore gallery, hanging fungal vaults over shallow wading chambers, and a drain lever |
+| 5 | Counterweight Works | 448 × 96 cells; a real walled 48-cell shaft, upper machine bus with empty inspection windows, ladder openings, lower service route and an upper lever |
+| 6 | Aurora Causeway | 512 × 96 cells; complete high-road and lower-route journeys, connected underside arches, two ladder returns and archives below the broken spans |
+| 7 | Lantern Engine Vault | 512 × 96 cells; two roofed mezzanines, circuit doors beneath real lintels, upper exploration detours and the suspended mineral crown above the final core |
 
 The five new stages have eleven required relay nodes, five lever circuits and
 sixteen optional archives. Their principal authored journeys take roughly one
@@ -175,8 +178,12 @@ render and allocation witnesses against the successor. The second compiles the
 new witness, executes all eleven route variants through three independent
 controller instances, runs ASan/UBSan/float-cast checks, and packages the resulting
 native evidence. Pillow assembles actual RGB565-derived frames into the atlas,
-GIFs and occupancy/route diagrams. If ffmpeg is installed, it additionally
-creates MP4 versions. It does not manufacture scene content.
+GIFs and occupancy/route diagrams. The complete media lane requires ffmpeg and
+ffprobe: it encodes native motion and independently counts the decoded movie
+frames. It does not manufacture scene content. A host-only recorder additionally
+replays each complete Glass Strata and final Vault key trace through
+`Engine.key` and `Engine.advance`, including the integrated title, objective
+line and footer.
 
 The full new witness verifies each route through direct binary Input, the actual
 InputRouter key boundary, and an actual single-contact footer/swipe boundary.
@@ -193,8 +200,50 @@ Generated output includes:
 - Capacity refusals, passable-material checks, safe checkpoints, real ladder
   ceilings, bounded high-speed sweeps, invalid inputs and long traversal.
 - Zero hot-path allocations and actual joined native-thread row equality.
-- Two native climb/approach recordings and a five-second precision-walk sequence.
+- Two short native climb/approach excerpts and a five-second precision-walk
+  sequence, captured at 30 fps from the fixed 60 Hz simulation. The excerpts
+  retain the names `scene-3-motion.mp4` and `scene-7-motion.mp4`; they do not cover
+  the complete journeys.
+- Complete fresh-stage `scene-3-journey.mp4` and `scene-7-journey.mp4` recordings,
+  each with a source/trace-bound JSON receipt and decoded frame-count check.
+  These cover the complete selected stages, not a single combined campaign run.
+- A thirty-frame native atlas, occupied-map/ordinary-route diagram and selected
+  exact PNGs retained in Git independently of Actions artifact retention.
 - Raw ABBA phase timings, source hashes, raw-frame hashes and archive inventory.
+
+### Complete journey recording contract
+
+The full-journey recorder consumes the qualified `scene-N-keys.csv` rows once,
+in order, through the shared keyboard controller. Every simulated tick must
+match the trace's authoritative position and objective state. The recorder
+selects the stage normally, enables Balanced rendering and guidance, disables
+calm for the optional parallax presentation, and never changes player position,
+geometry, checkpoint or progress directly. The routes remain authored-route
+assisted; their successful playback is not evidence of unaided discovery.
+
+Frames include the initial state, every second fixed tick, and the completion
+state when the last tick is odd. For `N` simulated ticks, the movie therefore
+contains `1 + ceil(N / 2)` frames at 30 fps. The JSON keeps simulated duration
+(`N / 60`) separate from encoded duration (frame count divided by 30). Initial
+and final boundary samples add 1/30 second for even `N`, or 0.05 second for odd
+`N`; no extra game time is simulated to pad the movie.
+
+RGB565 rows from the actual Engine, including its HUD, become RGB24 rows in a
+bounded pipe to ffmpeg. Two row arrays hold 640 and 960 bytes; no full movie or
+full-journey PPM set accumulates. The recorder refuses more than 15,000 ticks or
+7,501 frames. The Python producer binds the source commit/tree, actual compiled
+and transitive inputs, native executable, qualified input trace and MP4 hashes.
+It checks the stream byte count and uses ffprobe to verify 320 × 240, both
+30/1 frame rates, decoded frame count and encoded duration. These are host movie
+properties, not physical display timing.
+
+The compiled helper stays in the host build directory as a declared intermediate.
+`journey-receipts/` preserves its compile log, both recorder and encoder logs,
+raw native results and a SHA-256 manifest. Source and trace identity are checked
+before and after recording; existing movie evidence is not silently overwritten.
+A fresh media and independent package run must pass for a new source before
+these files can be called qualified. The earlier source 114f3f motion evidence
+describes only the short excerpts.
 
 Pointer CSVs contain `tick,kind,down,x,y,valid`. Apply every `pointer` row in
 order and advance the game once at the following `advance` row. Coordinates
@@ -207,8 +256,12 @@ The initial local successor ran 225,126 checks, including all eleven routes and
 exact keyboard/touch parity, before its execution environment became unavailable.
 The cumulative recovered source adds complete ladder bounds and feedback timing
 to its new-scene state hash, and repairs a capture-harness calm-setting mismatch.
-Those changes require qualification on the exact recovered Actions commit;
-historical local results are not substituted for that result.
+The exact composition source `114f3f39f93d109f872b8f114f9944398e1503ed`
+subsequently passes 229,222 successor checks in both native and sanitizer lanes,
+alongside 83,294 preserved Sideworld checks. Its eleven new keyboard and
+single-contact routes also complete in real Chromium and Firefox. Historical
+local counts are not substituted for this result; the linked review binds its
+claims and selected PNGs to the actual source and Actions jobs.
 
 The first full local capture attempt correctly failed because only one compared
 model switched to parallax/camera look-ahead. The recovered witness configures

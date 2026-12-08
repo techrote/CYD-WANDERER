@@ -232,6 +232,60 @@ def main():
     (bound/"media/build-receipt.json").write_text(json.dumps(media,indent=2)+"\n")
     source["generated"]["media"]["build_receipt_sha256"]=verifier.sha((bound/"media/build-receipt.json").read_bytes())
     check_rejection("coherent outer receipt relabels stale benchmark dependency");reset()
+    # Delete an actual raw output from each producer while repairing every outer
+    # inventory and media receipt hash. The nested producer receipt is unchanged,
+    # so only its mandatory selected-output contract can reject the omission.
+    for label in ("phases","sideworld","mesa"):
+        media=json.loads(original_media_receipt)
+        producer_path=bound/"media"/media["benchmark_dependencies"][label]["path"]
+        producer=json.loads(producer_path.read_bytes())
+        relative=next(name for name in producer["outputs"] if name.endswith(".csv"))
+        raw=producer_path.parent.joinpath(*verifier.safe_relative(relative).parts)
+        original_raw=raw.read_bytes()
+        media_name=raw.relative_to(bound/"media").as_posix()
+        raw.unlink()
+        del media["outputs"][media_name]
+        (bound/"media/build-receipt.json").write_text(json.dumps(media,indent=2)+"\n")
+        source["generated"]["media"]["build_receipt_sha256"]=verifier.sha((bound/"media/build-receipt.json").read_bytes())
+        def missing_selected_output():
+            try:
+                verifier.verify_source(bound,manifest,repository,prefix,False)
+            except verifier.VerificationError as error:
+                assert str(error).startswith("Missing required packaged measurement:"),str(error)
+                raise
+        try:
+            rebind()
+            rejects("deleted "+label+" raw measurement with coherent outer inventories",missing_selected_output)
+        finally:
+            raw.write_bytes(original_raw)
+            reset()
+    # A short excerpt cannot be relabelled as the complete qualified journey
+    # merely by repairing the metadata and all outer content hashes.
+    journey_path=bound/"media/sideworld/scene-3-journey.json"
+    original_journey=journey_path.read_bytes()
+    journey=json.loads(original_journey)
+    journey["recorded_frames"]=2
+    journey["stream_bytes"]=2*320*240*3
+    journey["nominal_recording_duration_seconds"]=2/30
+    journey["ffprobe"]["frames"]=2
+    journey["ffprobe"]["duration_seconds"]=2/30
+    journey_path.write_text(json.dumps(journey,indent=2)+"\n")
+    media=json.loads(original_media_receipt)
+    media["outputs"]["sideworld/scene-3-journey.json"]=verifier.sha(journey_path.read_bytes())
+    (bound/"media/build-receipt.json").write_text(json.dumps(media,indent=2)+"\n")
+    source["generated"]["media"]["build_receipt_sha256"]=verifier.sha((bound/"media/build-receipt.json").read_bytes())
+    def excerpt_is_not_a_journey():
+        try:
+            verifier.verify_source(bound,manifest,repository,prefix,False)
+        except verifier.VerificationError as error:
+            assert str(error)=="Sideworld journey does not cover its whole qualified trace",str(error)
+            raise
+    try:
+        rebind()
+        rejects("short recording metadata relabelled as a full Sideworld journey",excerpt_is_not_a_journey)
+    finally:
+        journey_path.write_bytes(original_journey)
+        reset()
     source["tree"] = "0" * 40
     check_rejection("false Git commit/tree relationship"); reset()
     result = {"status": "PASS", "checks": len(checks), "cases": checks, "firmware_executed": False, "serial_access": False,

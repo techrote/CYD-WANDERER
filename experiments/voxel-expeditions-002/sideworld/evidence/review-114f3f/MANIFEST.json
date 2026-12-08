@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "source_commit": "114f3f39f93d109f872b8f114f9944398e1503ed",
+  "seed": "0x12345678",
+  "actions_run": 48179900408,
+  "native_job": 147879735178,
+  "media_job": 147880981354,
+  "origin": "Actual C++ Sideworld renderRow RGB565 -> native PPM -> lossless PNG; ordinary-input route landmarks.",
+  "capture_scope": "Mode renderer, without the shared Engine HUD overlay; integrated HUD was reviewed separately.",
+  "byte_verification": "Decoded Actions preview bytes independently SHA-256 checked against emitted hashes before unchanged Git blob upload.",
+  "images": [
+    {
+      "file": "scene-3-landmark-0.png",
+      "bytes": 3752,
+      "width": 320,
+      "height": 240,
+      "sha256": "639b24c7312fb94e0234b406ff443120b6046d6578851d741cfed098ff7e72fe",
+      "git_blob": "8a4a90c64afb43b8fb86776bf2372ea94a374976"
+    },
+    {
+      "file": "scene-5-shaft.png",
+      "bytes": 3705,
+      "width": 320,
+      "height": 240,
+      "sha256": "8e58d43a668bf4fdb49ad32f6b91f8493a7de3e04735798b2b9dc2584b1ebec7",
+      "git_blob": "4ffd7a2770062b58a5646f2260841762c0b41609"
+    },
+    {
+      "file": "scene-7-landmark-2.png",
+      "bytes": 4161,
+      "width": 320,
+      "height": 240,
+      "sha256": "359fb3db4bec241e172107340637e7c75a62dff0b080621c719f80e196e7e513",
+      "git_blob": "29e4293f4c6c0fde0e7ef1d03815a155b2a20c49"
+    }
+  ],
+  "motion": {
+    "fixed_hz": 60,
+    "capture_fps": 30,
+    "clips": [
+      {
+        "file": "scene-3-motion.mp4",
+        "frames": 226,
+        "simulation_ticks_inclusive": [
+          1451,
+          1901
+        ],
+        "duration_seconds": 7.533333333333333
+      },
+      {
+        "file": "scene-7-motion.mp4",
+        "frames": 286,
+        "simulation_ticks_inclusive": [
+          1141,
+          1711
+        ],
+        "duration_seconds": 9.533333333333333
+      },
+      {
+        "file": "slow-motion.mp4",
+        "frames": 150,
+        "sequence_steps": 300,
+        "duration_seconds": 5
+      }
+    ],
+    "count_basis": "Deterministic successful capture-loop ranges; complete movie receipt and source frames are in the media package.",
+    "gif": "One global palette per sequence, no dithering; lossy preview.",
+    "exact_pixels": "Raw PPMs and PNGs are retained; MP4 is lossy motion delivery."
+  },
+  "slow_camera": {
+    "samples": 300,
+    "fixed_hz": 60,
+    "walk_cells_per_second": 1.2,
+    "camera_pixels_per_step_min": 0.1599731448,
+    "camera_pixels_per_step_max": 0.4225463864,
+    "changed_pixels_min": 288,
+    "changed_pixels_max": 1736,
+    "longest_identical_frame_run_ticks": 0,
+    "limit": "Whole-frame equality and camera-position check for this sequence, not per-layer uniformity, displayed FPS, physical LCD response or user comfort."
+  },
+  "qualification": {
+    "legacy_native_checks": 83294,
+    "successor_native_checks": 229222,
+    "successor_sanitizer_checks": 229222,
+    "ordinary_route_variants": 11,
+    "route_authority": "actual binary input, InputRouter keys and one-contact pointer; exact state each tick",
+    "physical": "NOT RUN"
+  }
+}
