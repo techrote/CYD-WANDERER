@@ -1,0 +1,411 @@
+Processing cyd-aviator (platform: espressif32 @ 7.1.3; board: esp32dev; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (7.1.3) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 4.20017.260907+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - tool-scons @ 4.40801.0 (4.8.1) 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 35 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- LovyanGFX @ 1.2.32
+|-- XPT2046_Touchscreen @ 0.0.0+sha.d57f64c
+|-- SPI @ 2.0.0
+|-- Wire @ 2.0.0
+Building in release mode
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/Fonts/IPA/lgfx_font_japan.c.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_cn.c.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_ja.c.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_kr.c.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_tw.c.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/utility/lgfx_miniz.c.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/utility/lgfx_pngle.c.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/utility/lgfx_qoi.c.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/utility/lgfx_qrcode.c.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/utility/lgfx_tjpgd.c.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/v1/LGFXBase.cpp.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/v1/lgfx_fonts.cpp.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/v1/lgfx_v1.cpp.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/v1/lgfx_v1_panel.cpp.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/v1/lgfx_v1_platforms.cpp.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/v1/lgfx_v1_touch.cpp.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/v1/panel/Panel_M5HDMI.cpp.o
+Compiling .pio/build/cyd-aviator/liba6a/LovyanGFX/lgfx/v1/touch/Touch_GSLx680.cpp.o
+Compiling .pio/build/cyd-aviator/src/aviator/aviator.cpp.o
+Compiling .pio/build/cyd-aviator/src/common/engine.cpp.o
+Compiling .pio/build/cyd-aviator/src/platform/esp32/main.cpp.o
+Compiling .pio/build/cyd-aviator/src/platform/esp32/resource_descriptor.cpp.o
+Compiling .pio/build/cyd-aviator/src/vendor/visions/src/byte_order.cpp.o
+Compiling .pio/build/cyd-aviator/src/vendor/visions/src/esp32.cpp.o
+Compiling .pio/build/cyd-aviator/src/vendor/visions/src/pipeline.cpp.o
+Building .pio/build/cyd-aviator/bootloader.bin
+Generating partitions .pio/build/cyd-aviator/partitions.bin
+esptool.py v4.11.0
+Creating esp32 image...
+Merged 1 ELF section
+Successfully created esp32 image.
+Compiling .pio/build/cyd-aviator/libe6d/SPI/SPI.cpp.o
+Compiling .pio/build/cyd-aviator/lib289/Wire/Wire.cpp.o
+Compiling .pio/build/cyd-aviator/lib084/XPT2046_Touchscreen/XPT2046_Touchscreen.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/Esp.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/FirmwareMSC.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/FunctionalInterrupt.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/HWCDC.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/HardwareSerial.cpp.o
+Archiving .pio/build/cyd-aviator/libe6d/libSPI.a
+Indexing .pio/build/cyd-aviator/libe6d/libSPI.a
+Compiling .pio/build/cyd-aviator/FrameworkArduino/IPAddress.cpp.o
+Archiving .pio/build/cyd-aviator/lib084/libXPT2046_Touchscreen.a
+Indexing .pio/build/cyd-aviator/lib084/libXPT2046_Touchscreen.a
+Compiling .pio/build/cyd-aviator/FrameworkArduino/IPv6Address.cpp.o
+Archiving .pio/build/cyd-aviator/lib289/libWire.a
+Indexing .pio/build/cyd-aviator/lib289/libWire.a
+Compiling .pio/build/cyd-aviator/FrameworkArduino/MD5Builder.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/Print.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/Stream.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/StreamString.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/Tone.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/USB.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/USBCDC.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/USBMSC.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/WMath.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/WString.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/base64.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/cbuf.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-adc.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-bt.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-cpu.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-dac.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-gpio.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-i2c-slave.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-i2c.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-ledc.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-matrix.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-misc.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-psram.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-rgb-led.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-rmt.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-sigmadelta.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-spi.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-time.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-timer.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-tinyusb.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-touch.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/esp32-hal-uart.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/firmware_msc_fat.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/libb64/cdecode.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/libb64/cencode.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/main.cpp.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/stdlib_noniso.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/wiring_pulse.c.o
+Compiling .pio/build/cyd-aviator/FrameworkArduino/wiring_shift.c.o
+Archiving .pio/build/cyd-aviator/libFrameworkArduino.a
+Indexing .pio/build/cyd-aviator/libFrameworkArduino.a
+Linking .pio/build/cyd-aviator/firmware.elf
+Retrieving maximum program size .pio/build/cyd-aviator/firmware.elf
+Checking size .pio/build/cyd-aviator/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   7.7% (used 25176 bytes from 327680 bytes)
+Flash: [===       ]  31.4% (used 411161 bytes from 1310720 bytes)
+Building .pio/build/cyd-aviator/firmware.bin
+esptool.py v4.11.0
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+completed([".pio/build/cyd-aviator/firmware.bin"], [".pio/build/cyd-aviator/firmware.elf"])
+*** [.pio/build/cyd-aviator/firmware.bin] ValueError : Resource descriptor must have the expected size in read-only storage
+Traceback (most recent call last):
+  File "/dev/shm/cyd-tangents-001-pio-core/packages/tool-scons/scons-local-4.8.1/SCons/Action.py", line 1441, in execute
+    result = self.execfunction(target=target, source=rsources, env=env)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/tools/pio_receipt.py", line 21, in completed
+    resource_path.write_text(json.dumps(inspect_elf(out / 'firmware.elf'), indent=2) + '\n')
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/tools/elf_resources.py", line 54, in inspect_elf
+    raise ValueError('Resource descriptor must have the expected size in read-only storage')
+ValueError: Resource descriptor must have the expected size in read-only storage
+========================= [FAILED] Took 41.67 seconds =========================
+
+Processing cyd-sideworld (platform: espressif32 @ 7.1.3; board: esp32dev; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (7.1.3) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 4.20017.260907+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - tool-scons @ 4.40801.0 (4.8.1) 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 35 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- LovyanGFX @ 1.2.32
+|-- XPT2046_Touchscreen @ 0.0.0+sha.d57f64c
+|-- SPI @ 2.0.0
+|-- Wire @ 2.0.0
+Building in release mode
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/Fonts/IPA/lgfx_font_japan.c.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_cn.c.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_ja.c.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_kr.c.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_tw.c.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/utility/lgfx_miniz.c.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/utility/lgfx_pngle.c.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/utility/lgfx_qoi.c.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/utility/lgfx_qrcode.c.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/utility/lgfx_tjpgd.c.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/v1/LGFXBase.cpp.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/v1/lgfx_fonts.cpp.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/v1/lgfx_v1.cpp.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/v1/lgfx_v1_panel.cpp.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/v1/lgfx_v1_platforms.cpp.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/v1/lgfx_v1_touch.cpp.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/v1/panel/Panel_M5HDMI.cpp.o
+Compiling .pio/build/cyd-sideworld/lib5ec/LovyanGFX/lgfx/v1/touch/Touch_GSLx680.cpp.o
+Compiling .pio/build/cyd-sideworld/src/common/engine.cpp.o
+Compiling .pio/build/cyd-sideworld/src/platform/esp32/main.cpp.o
+Compiling .pio/build/cyd-sideworld/src/platform/esp32/resource_descriptor.cpp.o
+Compiling .pio/build/cyd-sideworld/src/sideworld/sideworld.cpp.o
+Compiling .pio/build/cyd-sideworld/src/vendor/visions/src/byte_order.cpp.o
+Compiling .pio/build/cyd-sideworld/src/vendor/visions/src/esp32.cpp.o
+Compiling .pio/build/cyd-sideworld/src/vendor/visions/src/pipeline.cpp.o
+Building .pio/build/cyd-sideworld/bootloader.bin
+esptool.py v4.11.0
+Creating esp32 image...
+Merged 1 ELF section
+Successfully created esp32 image.
+Generating partitions .pio/build/cyd-sideworld/partitions.bin
+Compiling .pio/build/cyd-sideworld/libe6d/SPI/SPI.cpp.o
+Compiling .pio/build/cyd-sideworld/lib289/Wire/Wire.cpp.o
+Compiling .pio/build/cyd-sideworld/lib45e/XPT2046_Touchscreen/XPT2046_Touchscreen.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/Esp.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/FirmwareMSC.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/FunctionalInterrupt.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/HWCDC.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/HardwareSerial.cpp.o
+Archiving .pio/build/cyd-sideworld/lib289/libWire.a
+Indexing .pio/build/cyd-sideworld/lib289/libWire.a
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/IPAddress.cpp.o
+Archiving .pio/build/cyd-sideworld/libe6d/libSPI.a
+Indexing .pio/build/cyd-sideworld/libe6d/libSPI.a
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/IPv6Address.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/MD5Builder.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/Print.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/Stream.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/StreamString.cpp.o
+Archiving .pio/build/cyd-sideworld/lib45e/libXPT2046_Touchscreen.a
+Indexing .pio/build/cyd-sideworld/lib45e/libXPT2046_Touchscreen.a
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/Tone.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/USB.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/USBCDC.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/USBMSC.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/WMath.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/WString.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/base64.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/cbuf.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-adc.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-bt.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-cpu.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-dac.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-gpio.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-i2c-slave.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-i2c.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-ledc.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-matrix.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-misc.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-psram.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-rgb-led.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-rmt.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-sigmadelta.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-spi.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-time.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-timer.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-tinyusb.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-touch.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/esp32-hal-uart.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/firmware_msc_fat.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/libb64/cdecode.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/libb64/cencode.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/main.cpp.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/stdlib_noniso.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/wiring_pulse.c.o
+Compiling .pio/build/cyd-sideworld/FrameworkArduino/wiring_shift.c.o
+Archiving .pio/build/cyd-sideworld/libFrameworkArduino.a
+Indexing .pio/build/cyd-sideworld/libFrameworkArduino.a
+Linking .pio/build/cyd-sideworld/firmware.elf
+Retrieving maximum program size .pio/build/cyd-sideworld/firmware.elf
+Checking size .pio/build/cyd-sideworld/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   7.7% (used 25176 bytes from 327680 bytes)
+Flash: [===       ]  31.1% (used 407865 bytes from 1310720 bytes)
+Building .pio/build/cyd-sideworld/firmware.bin
+esptool.py v4.11.0
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+completed([".pio/build/cyd-sideworld/firmware.bin"], [".pio/build/cyd-sideworld/firmware.elf"])
+*** [.pio/build/cyd-sideworld/firmware.bin] ValueError : Resource descriptor must have the expected size in read-only storage
+Traceback (most recent call last):
+  File "/dev/shm/cyd-tangents-001-pio-core/packages/tool-scons/scons-local-4.8.1/SCons/Action.py", line 1441, in execute
+    result = self.execfunction(target=target, source=rsources, env=env)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/tools/pio_receipt.py", line 21, in completed
+    resource_path.write_text(json.dumps(inspect_elf(out / 'firmware.elf'), indent=2) + '\n')
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/tools/elf_resources.py", line 54, in inspect_elf
+    raise ValueError('Resource descriptor must have the expected size in read-only storage')
+ValueError: Resource descriptor must have the expected size in read-only storage
+========================= [FAILED] Took 81.94 seconds =========================
+
+Processing cyd-isometric (platform: espressif32 @ 7.1.3; board: esp32dev; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (7.1.3) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 4.20017.260907+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - tool-scons @ 4.40801.0 (4.8.1) 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 35 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- LovyanGFX @ 1.2.32
+|-- XPT2046_Touchscreen @ 0.0.0+sha.d57f64c
+|-- SPI @ 2.0.0
+|-- Wire @ 2.0.0
+Building in release mode
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/Fonts/IPA/lgfx_font_japan.c.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_cn.c.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_ja.c.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_kr.c.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_tw.c.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/utility/lgfx_miniz.c.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/utility/lgfx_pngle.c.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/utility/lgfx_qoi.c.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/utility/lgfx_qrcode.c.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/utility/lgfx_tjpgd.c.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/v1/LGFXBase.cpp.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/v1/lgfx_fonts.cpp.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/v1/lgfx_v1.cpp.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/v1/lgfx_v1_panel.cpp.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/v1/lgfx_v1_platforms.cpp.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/v1/lgfx_v1_touch.cpp.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/v1/panel/Panel_M5HDMI.cpp.o
+Compiling .pio/build/cyd-isometric/libb99/LovyanGFX/lgfx/v1/touch/Touch_GSLx680.cpp.o
+Compiling .pio/build/cyd-isometric/src/common/engine.cpp.o
+Compiling .pio/build/cyd-isometric/src/isometric/isometric.cpp.o
+Compiling .pio/build/cyd-isometric/src/platform/esp32/main.cpp.o
+Compiling .pio/build/cyd-isometric/src/platform/esp32/resource_descriptor.cpp.o
+Compiling .pio/build/cyd-isometric/src/vendor/visions/src/byte_order.cpp.o
+Compiling .pio/build/cyd-isometric/src/vendor/visions/src/esp32.cpp.o
+Compiling .pio/build/cyd-isometric/src/vendor/visions/src/pipeline.cpp.o
+Building .pio/build/cyd-isometric/bootloader.bin
+Generating partitions .pio/build/cyd-isometric/partitions.bin
+Compiling .pio/build/cyd-isometric/libe6d/SPI/SPI.cpp.o
+esptool.py v4.11.0
+Creating esp32 image...
+Merged 1 ELF section
+Successfully created esp32 image.
+Compiling .pio/build/cyd-isometric/lib289/Wire/Wire.cpp.o
+Compiling .pio/build/cyd-isometric/lib513/XPT2046_Touchscreen/XPT2046_Touchscreen.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/Esp.cpp.o
+Archiving .pio/build/cyd-isometric/libe6d/libSPI.a
+Indexing .pio/build/cyd-isometric/libe6d/libSPI.a
+Compiling .pio/build/cyd-isometric/FrameworkArduino/FirmwareMSC.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/FunctionalInterrupt.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/HWCDC.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/HardwareSerial.cpp.o
+Archiving .pio/build/cyd-isometric/lib513/libXPT2046_Touchscreen.a
+Compiling .pio/build/cyd-isometric/FrameworkArduino/IPAddress.cpp.o
+Indexing .pio/build/cyd-isometric/lib513/libXPT2046_Touchscreen.a
+Compiling .pio/build/cyd-isometric/FrameworkArduino/IPv6Address.cpp.o
+Archiving .pio/build/cyd-isometric/lib289/libWire.a
+Compiling .pio/build/cyd-isometric/FrameworkArduino/MD5Builder.cpp.o
+Indexing .pio/build/cyd-isometric/lib289/libWire.a
+Compiling .pio/build/cyd-isometric/FrameworkArduino/Print.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/Stream.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/StreamString.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/Tone.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/USB.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/USBCDC.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/USBMSC.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/WMath.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/WString.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/base64.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/cbuf.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-adc.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-bt.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-cpu.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-dac.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-gpio.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-i2c-slave.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-i2c.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-ledc.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-matrix.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-misc.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-psram.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-rgb-led.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-rmt.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-sigmadelta.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-spi.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-time.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-timer.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-tinyusb.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-touch.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/esp32-hal-uart.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/firmware_msc_fat.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/libb64/cdecode.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/libb64/cencode.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/main.cpp.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/stdlib_noniso.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/wiring_pulse.c.o
+Compiling .pio/build/cyd-isometric/FrameworkArduino/wiring_shift.c.o
+Archiving .pio/build/cyd-isometric/libFrameworkArduino.a
+Indexing .pio/build/cyd-isometric/libFrameworkArduino.a
+Linking .pio/build/cyd-isometric/firmware.elf
+Retrieving maximum program size .pio/build/cyd-isometric/firmware.elf
+Checking size .pio/build/cyd-isometric/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   7.7% (used 25180 bytes from 327680 bytes)
+Flash: [===       ]  30.9% (used 404657 bytes from 1310720 bytes)
+Building .pio/build/cyd-isometric/firmware.bin
+esptool.py v4.11.0
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+completed([".pio/build/cyd-isometric/firmware.bin"], [".pio/build/cyd-isometric/firmware.elf"])
+*** [.pio/build/cyd-isometric/firmware.bin] ValueError : Resource descriptor must have the expected size in read-only storage
+Traceback (most recent call last):
+  File "/dev/shm/cyd-tangents-001-pio-core/packages/tool-scons/scons-local-4.8.1/SCons/Action.py", line 1441, in execute
+    result = self.execfunction(target=target, source=rsources, env=env)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/tools/pio_receipt.py", line 21, in completed
+    resource_path.write_text(json.dumps(inspect_elf(out / 'firmware.elf'), indent=2) + '\n')
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/tools/elf_resources.py", line 54, in inspect_elf
+    raise ValueError('Resource descriptor must have the expected size in read-only storage')
+ValueError: Resource descriptor must have the expected size in read-only storage
+========================= [FAILED] Took 47.00 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+cyd-aviator    FAILED    00:00:41.665
+cyd-sideworld  FAILED    00:01:21.939
+cyd-isometric  FAILED    00:00:46.998
+==================== 3 failed, 0 succeeded in 00:02:50.602 ====================

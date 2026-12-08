@@ -1,0 +1,128 @@
+{
+  "format": 1,
+  "repository": "techrote/CYD-WANDERER",
+  "commit": "ba9fcb8f2466be1a0a30761788c8f627c84e3ec5",
+  "tree": "6c23906ac47ad37df7ea9a7822b9438891e15060",
+  "source_manifest_sha256": "43a2e11936954f19affc16033a04f2be2973def6173fed8d577673c46ee49f26",
+  "workflow_run_id": 48139159741,
+  "job_id": 147735708390,
+  "artifact_id": 16202583338,
+  "workflow_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48139159741",
+  "job_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48139159741/job/147735708390",
+  "artifact_name": "voxel-chromium-ba9fcb8f2466be1a0a30761788c8f627c84e3ec5",
+  "artifact_server_digest": "sha256:1cad02a5235035309c5d00098f8d86d09da47ef921ed380096cf400b3373869f",
+  "artifact_download_sha256": "1cad02a5235035309c5d00098f8d86d09da47ef921ed380096cf400b3373869f",
+  "artifact_bytes": 921912,
+  "independent_server_metadata_verified": true,
+  "independent_job_steps_all_success": true,
+  "zip_crc_and_extracted_file_equality": true,
+  "qualified_source_inputs_match_workspace": 26,
+  "test_script_sha256": "0200674b7f3bb159d8713cf83d56a1c286456654fe8d69b8715649b3d5ac55c3",
+  "ci_report_sha256": "6ff745e090d9c8a0cb19a4788b4e2626a0ae2f3653daa2dc018f6ea6be8a9b16",
+  "outputs": {
+    "START-HERE.md": {
+      "sha256": "952b0e81ce47a6f46215a9a4b1d038ca48f287b85b92ceb9737b7c9bd9cee1c3",
+      "bytes": 9363,
+      "identical_to_local_firefox_bundle": true
+    },
+    "index.html": {
+      "sha256": "113c9fbfed78018ac73b96d7e1803c1baa5c4f3da6b6217c3e5e07e9c816d660",
+      "bytes": 3876,
+      "identical_to_local_firefox_bundle": true
+    },
+    "START-HERE.html": {
+      "sha256": "ab2ae473ec46a1e9ca7d7e5716f273ebc6312c27a795944af1a19861ba3d3a91",
+      "bytes": 11249,
+      "identical_to_local_firefox_bundle": true
+    },
+    "000PLAY.bat": {
+      "sha256": "a993d69a671a085964af6b4b72e368b5c79ee45f28a89c5ac01b308116747d06",
+      "bytes": 55,
+      "identical_to_local_firefox_bundle": true
+    },
+    "lab.js": {
+      "sha256": "598db563adc8104c1a2eb801963e15ac5f1697295c17f93a3e7fef3cc2d0c326",
+      "bytes": 8539,
+      "identical_to_local_firefox_bundle": true
+    },
+    "lab.css": {
+      "sha256": "53ad0de8017dea73b8be1ed2ba1e286daeacc741c3c3d798cd2b687f8b73b5e0",
+      "bytes": 5353,
+      "identical_to_local_firefox_bundle": true
+    },
+    "tangents.js": {
+      "sha256": "eef806efef6b1427590b450187202ff32123bae1ffb8e51736664139312a76bb",
+      "bytes": 111711,
+      "identical_to_local_firefox_bundle": true
+    }
+  },
+  "ordinary_routes": [
+    {
+      "mode": 0,
+      "scene": 0,
+      "ticks": 1102,
+      "trace": "aviator/evidence/aviator-0-input.csv",
+      "trace_sha256": "c46aeffb8da9739c95ae70c8f42d8a518ba512013461f1e95610aadf4ec4252b",
+      "final_status_identical_to_local_firefox": true
+    },
+    {
+      "mode": 0,
+      "scene": 1,
+      "ticks": 1330,
+      "trace": "aviator/evidence/aviator-1-input.csv",
+      "trace_sha256": "e372abb38fe45f3e34d4892039f3dbb0b88bd40bdd4cf5ab643fb3678b95bf6e",
+      "final_status_identical_to_local_firefox": true
+    },
+    {
+      "mode": 0,
+      "scene": 2,
+      "ticks": 1135,
+      "trace": "aviator/evidence/aviator-2-input.csv",
+      "trace_sha256": "2eb9f8096218b94f787bfa16e84078d16c9e57c3885393d4931091a198476127",
+      "final_status_identical_to_local_firefox": true
+    },
+    {
+      "mode": 1,
+      "scene": 0,
+      "ticks": 1335,
+      "trace": "sideworld/evidence/scene-0-input.csv",
+      "trace_sha256": "5b20a3afbddc364329e2ceac9e559100b32702026793d9a92c01c6892676f33c",
+      "final_status_identical_to_local_firefox": true
+    },
+    {
+      "mode": 1,
+      "scene": 1,
+      "ticks": 1335,
+      "trace": "sideworld/evidence/scene-1-input.csv",
+      "trace_sha256": "6960b39fd84a7872356fe6202c2c5ceeb8ff27186fbb7b3f83de2bafa1281fd3",
+      "final_status_identical_to_local_firefox": true
+    },
+    {
+      "mode": 1,
+      "scene": 2,
+      "ticks": 1343,
+      "trace": "sideworld/evidence/scene-2-input.csv",
+      "trace_sha256": "22ba400eff83c744038769ea4d55c10a92cddd1e63251735576e89426f1068e4",
+      "final_status_identical_to_local_firefox": true
+    },
+    {
+      "mode": 1,
+      "scene": 2,
+      "ticks": 1359,
+      "trace": "sideworld/evidence/foundry-service-tunnel-input.csv",
+      "trace_sha256": "716214e63e97b4adbb458bfa0dd93278af348241d06ab97e93c7cc1d56024b83",
+      "final_status_identical_to_local_firefox": true
+    },
+    {
+      "mode": 2,
+      "scene": 0,
+      "ticks": 2037,
+      "trace": "isometric/evidence/route-input-trace.jsonl",
+      "trace_sha256": "ec2f2d7c7671654635be80198d26fae7fc1f748459737ea1bbbcf4e186dc9be5",
+      "final_status_identical_to_local_firefox": true
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "playwright": "1.62.0",
+  "verification_scope": "Independently read GitHub artifact metadata/job steps, hashed downloaded ZIP, compared extracted report/build outputs/current source/trace files and complete final statuses against local Firefox. No local Chromium execution claim."
+}

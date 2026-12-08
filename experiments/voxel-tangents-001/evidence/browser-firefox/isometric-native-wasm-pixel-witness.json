@@ -1,0 +1,18 @@
+{
+  "scope": "320x200 game pixels excluding shared evaluator header/footer",
+  "native_png": "experiments/voxel-tangents-001/isometric/evidence/frames/isometric-00-launch.png",
+  "native_sha256": "804be4e3f1976b17e982aff4fbbcaedd4e67298451c1e7a693ca7f2e733834de",
+  "browser_png": "experiments/voxel-tangents-001/evidence/browser-firefox/mode2-scene0-opening-320x240.png",
+  "browser_sha256": "a76ec0ca8044db5c732a646312a03744156db76d879f3e7ccfb2cc0a21ef2099",
+  "pixels": 64000,
+  "max_rgb_channel_difference": [
+    1,
+    1,
+    1
+  ],
+  "pixels_with_difference_above_one": 0,
+  "conversion_difference": "native RGB565->RGB888 floors; browser RGB565->RGB888 rounds to nearest",
+  "passed": true,
+  "recovered_rgb565_mismatched_pixels": 0,
+  "rgb565_recovery": "(r >> 3) << 11 | (g >> 2) << 5 | (b >> 3), for each retained RGB888 pixel"
+}

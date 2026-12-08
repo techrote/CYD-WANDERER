@@ -1,0 +1,11 @@
+{
+  "status": "ADDITIONAL NEGATIVE FIXTURE ABORTED",
+  "reason": "ENOSPC during fresh extraction for optional old-helper counterexample; no claim of execution",
+  "completed_gates_unaffected": [
+    "41 package verifier checks PASS",
+    "both ba9fcb8 distribution ZIPs PASS",
+    "24 fixed-helper injected checks PASS"
+  ],
+  "cleanup": "Only disposable selftest-* / flash-guard-* and incomplete extracted-v5oj0xxa fixtures removed; receipt JSON and qualified extracted roots retained",
+  "physical_operations": []
+}

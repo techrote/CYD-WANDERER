@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "archive_sha256": "a47d18f068ea409272cc2f93e3df74722985981c67628d4af3d940038dd47004",
+  "archive_bytes": 5987531,
+  "verification_receipt": "evidence/package-final/ci-packages/verification.json",
+  "verification_receipt_sha256": "aad8a4711a8ad3f6dabd75f2d3bd423c3e913fd6da80b60273fc635f2e2411d7",
+  "browser_report_sha256": "406cfbe3ad6732036f21907a8de1ee714c9b8ac80da3ec6d953093b5b0fe2348",
+  "test_script_sha256": "55d3e32732849854aea8673d20448baeca6b3f1d0cc9676d7530498cbbf1686d",
+  "browser_version": "153.0",
+  "utc_start": "2026-12-08T19:53:03Z",
+  "utc_end": "2026-12-08T19:53:30Z",
+  "exact_downloaded_ci_package_executed": true,
+  "same_archive_as_windows_ci": true,
+  "all_checks_passed": 28,
+  "complete_routes": 8,
+  "all_route_final_statuses_identical_to_windows_ci": true,
+  "source_manifest_sha256": "43a2e11936954f19affc16033a04f2be2973def6173fed8d577673c46ee49f26",
+  "source_commit": "f6bffcf0a5f635e6dd6e3819a9bf587491f6a629",
+  "source_tree": "eda7ee378e5e1bebbce38fc41a8dac0df15f140d",
+  "source_build_clean": true,
+  "scope": "Actual full Firefox execution of the independently extracted and strictly verified downloaded CI browser ZIP. Same exact archive was executed on Windows CI."
+}

@@ -1,0 +1,6 @@
+{
+  "path": "build/native/lab/benchmark.json",
+  "sha256": "f8eefb16df8b6f50ddf4414c5ff337cbc50750e147572f8bc44f97711330e8e9",
+  "mtime_ns": 1796756940414739363,
+  "scope": "Preserved before interleaved experiment; original timing included pixel hashing in raster scope."
+}

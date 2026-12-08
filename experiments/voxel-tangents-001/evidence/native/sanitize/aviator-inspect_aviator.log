@@ -1,0 +1,15 @@
+{
+  "scope": "ordinary-input courses, independent collision and camera witnesses",
+  "courses": [
+    {"scene": 0, "ticks": 1102, "collisions": 0, "trace": "aviator-0-input.csv"},
+    {"scene": 1, "ticks": 1330, "collisions": 0, "trace": "aviator-1-input.csv"},
+    {"scene": 2, "ticks": 1135, "collisions": 0, "trace": "aviator-2-input.csv"}
+  ],
+  "collision_assertions": 3567,
+  "actual_frames": 120,
+  "visible_ring_points": 1237,
+  "visible_ring_misses_with_4px_tolerance": 0,
+  "terrain_occlusion_checks": 38526,
+  "terrain_occlusion_leaks_with_1_5_unit_margin": 0,
+  "frame_sequence_hash": "22b101611b776503"
+}

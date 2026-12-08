@@ -1,0 +1,21 @@
+geometry_reachable_cells=715 storage_bytes=10392 projected_tiles=599
+row_reference_parity=76800 partial_span_parity=76800 independent_pick_pixels=64000 pick_visible=273 pick_occluded=94 cancellation=pass
+route_00_ticks=90 x=6.467 z=8.399 h=2.0 relays=1 complete=0
+route_01_ticks=187 x=14.393 z=8.499 h=4.0 relays=1 complete=0
+route_02_ticks=89 x=17.390 z=8.500 h=4.0 relays=2 complete=0
+route_03_ticks=286 x=17.499 z=21.391 h=4.0 relays=2 complete=0
+route_04_ticks=86 x=20.390 z=21.496 h=4.0 relays=2 complete=0
+route_05_ticks=149 x=26.390 z=21.500 h=7.0 relays=3 complete=0
+route_06_ticks=204 x=17.608 z=21.500 h=4.0 relays=3 complete=0
+route_07_ticks=106 x=17.503 z=25.391 h=4.0 relays=3 complete=0
+route_08_ticks=166 x=10.610 z=25.498 h=2.0 relays=3 complete=0
+route_09_ticks=89 x=7.610 z=25.500 h=2.0 relays=4 complete=0
+route_10_ticks=126 x=7.502 z=20.609 h=2.0 relays=4 complete=0
+route_11_ticks=188 x=7.500 z=12.610 h=2.0 relays=4 complete=0
+route_12_ticks=108 x=7.500 z=8.610 h=2.0 relays=4 complete=0
+route_13_ticks=66 x=5.609 z=8.505 h=2.0 relays=4 complete=0
+route_14_ticks=87 x=5.504 z=5.610 h=2.0 relays=4 complete=1
+playthrough_ticks=2027 long_run_ticks=36000 restarts=100 steady_allocations=0
+benchmark_quality=reference frames=80 p50_us=10904.92 p95_us=26223.55 p99_us=31175.44 prepare_p50_us=30.90 raster_p50_us=10873.37 hash=0000d9cc terrain_projections=246784 faces=1577 spans=23023
+benchmark_quality=balanced frames=80 p50_us=1751.16 p95_us=4793.52 p99_us=8735.76 prepare_p50_us=30.11 raster_p50_us=1726.13 hash=0000d9cc terrain_projections=1024 faces=1577 spans=23023
+ISOMETRIC PASS

@@ -1,0 +1,20 @@
+{
+  "scene": 1,
+  "seed": 305419896,
+  "name": "CRYSTAL TIDELANDS",
+  "frames": 242,
+  "ticks": 1450,
+  "simulated_recording_fps": 10,
+  "simulation_hz": 60,
+  "frame_source": "Aviator::renderRow",
+  "quality": "Balanced",
+  "physical_timing": false,
+  "complete": true,
+  "ffprobe": {
+    "width": 640,
+    "height": 480,
+    "r_frame_rate": "10/1",
+    "duration": "24.200000",
+    "nb_frames": "242"
+  }
+}

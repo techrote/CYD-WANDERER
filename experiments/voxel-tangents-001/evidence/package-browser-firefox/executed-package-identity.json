@@ -1,0 +1,42 @@
+{
+  "archive_sha256": "076b4a4136f553b860c675f8aa86266fffe75e7353d83398c1e48dca47d11fc6",
+  "archive_bytes": 430185,
+  "archive_verifier_receipt": "build/package-verification/distributions-ba9fcb8.json",
+  "archive_verifier_receipt_sha256": "d34236ed5ef5a206bbd624c59783a06e3bc8ddd9b75c3b2108ba30997b76f485",
+  "verified_source": {
+    "git_verified": true,
+    "production_input_inventory_verified": true,
+    "targets": [
+      {
+        "target": "web",
+        "inputs": 26,
+        "bound_outputs": 7,
+        "build_dirty": true,
+        "source_sha256": "43a2e11936954f19affc16033a04f2be2973def6173fed8d577673c46ee49f26"
+      }
+    ],
+    "candidate_commit": "ba9fcb8f2466be1a0a30761788c8f627c84e3ec5",
+    "candidate_tree": "6c23906ac47ad37df7ea9a7822b9438891e15060"
+  },
+  "verified_extracted_root": "/workspace/scratch/0dad073861ae/CYD-WANDERER/experiments/voxel-tangents-001/build/package-verification/extracted-1a6f5y2b/CYD-VOXEL-TANGENTS-001-BROWSER",
+  "archived_input_copy": "executed-browser-archive.zip",
+  "browser_report_sha256": "bba202ff2152c8c9e9f24b614bfdee6a85911723db2c8764eac0eb7db32fcb39",
+  "checks_passed": 28,
+  "complete_routes": 8,
+  "all_route_final_statuses_match_prior_firefox_and_ci_chromium": true,
+  "retained_seven_raw_scene_pixels_identical": {
+    "mode0-scene0-opening-320x240.png": true,
+    "mode0-scene1-opening-320x240.png": true,
+    "mode0-scene2-opening-320x240.png": true,
+    "mode1-scene0-middle-320x240.png": true,
+    "mode1-scene1-middle-320x240.png": true,
+    "mode1-scene2-service-tunnel-middle-320x240.png": true,
+    "mode2-scene0-opening-320x240.png": true
+  },
+  "utc_start": "2026-12-08T19:23:52Z",
+  "utc_end": "2026-12-08T19:24:30Z",
+  "browser": "153.0",
+  "source_manifest_sha256": "43a2e11936954f19affc16033a04f2be2973def6173fed8d577673c46ee49f26",
+  "embedded_wasm_wrapper_sha256": "eef806efef6b1427590b450187202ff32123bae1ffb8e51736664139312a76bb",
+  "scope": "Full unchanged browser suite executed from independently verified extracted ZIP; no source or web changes. Archive digest identifies the actual executed package, separate from later metadata-only repackaging."
+}

@@ -1,0 +1,98 @@
+{
+  "benchmark.csv": {
+    "bytes": 946,
+    "sha256": "723f2f2e3f0a13e93c829a3d2b26faa4eb2a4744de19979cd2a2b644de02e989"
+  },
+  "descent-ascent.gif": {
+    "bytes": 564890,
+    "sha256": "87c4f0b26b2af63be15dc5a2d87802748b2174f69f5f3865b06aa903497c47a0"
+  },
+  "foundry-service-tunnel-input.csv": {
+    "bytes": 43286,
+    "sha256": "716214e63e97b4adbb458bfa0dd93278af348241d06ab97e93c7cc1d56024b83"
+  },
+  "foundry-service-tunnel.png": {
+    "bytes": 3436,
+    "sha256": "d3837c544529877c1c2a840ffffadcd7de425e8851d83903e4df5c2e2d1259ab"
+  },
+  "locked-gate.png": {
+    "bytes": 3219,
+    "sha256": "54f154aa53a2edec6ed8f00a35d007bc248341e070af365c7facc92fde263245"
+  },
+  "motion-0.gif": {
+    "bytes": 106802,
+    "sha256": "dbaf93d314ba7b5db3035429cfc28bf84fe7252458817dbb2065570765eb8cd7"
+  },
+  "motion-1.gif": {
+    "bytes": 101895,
+    "sha256": "97463685e8839c51a1df29355154090af023a81ed7747b9943d8cc4711df00a3"
+  },
+  "motion-2.gif": {
+    "bytes": 228649,
+    "sha256": "bd366c588ec30c5335b7006033aa52d82d756645ae77589d28348776ef4cb1cd"
+  },
+  "native.log": {
+    "bytes": 426,
+    "sha256": "e619924aac54f4a5c036144188a0d70bec2a898f9ceeda7993512258ea15b2f4"
+  },
+  "qualification.json": {
+    "bytes": 778,
+    "sha256": "0d46406b967532b9266670c549d7d9b3cde1c6505199d94c61987bf82c6e0caf"
+  },
+  "receipt.json": {
+    "bytes": 2008,
+    "sha256": "6e06ddd92feb8c567f5a80f4c0402974cf121dd40fd4c8a2acc22e3b19ea9645"
+  },
+  "rejected-vertical-housing-clearance.log": {
+    "bytes": 336,
+    "sha256": "1bfde433905fc55dc18bdb5d4422d1826a0d883ec5349930ca2f484699ab8b58"
+  },
+  "representation-comparison.json": {
+    "bytes": 327,
+    "sha256": "5def5a6d01aaa210f3321c9736699761b65d51623321d49c33112267e4075406"
+  },
+  "sanitizer.log": {
+    "bytes": 447,
+    "sha256": "3680059be2e3418c65744c6d080a311b4759b1aff3f30c0b24be912310bd1dc5"
+  },
+  "scene-0-input.csv": {
+    "bytes": 41972,
+    "sha256": "5b20a3afbddc364329e2ceac9e559100b32702026793d9a92c01c6892676f33c"
+  },
+  "scene-1-input.csv": {
+    "bytes": 42762,
+    "sha256": "6960b39fd84a7872356fe6202c2c5ceeb8ff27186fbb7b3f83de2bafa1281fd3"
+  },
+  "scene-2-input.csv": {
+    "bytes": 43455,
+    "sha256": "22ba400eff83c744038769ea4d55c10a92cddd1e63251735576e89426f1068e4"
+  },
+  "sideworld-atlas.png": {
+    "bytes": 43174,
+    "sha256": "75972542a3c9335d9041da34c34eed1fbdce48a6a06f4657bdeef2807232106f"
+  },
+  "slow-camera.csv": {
+    "bytes": 15126,
+    "sha256": "d052cc3161832026d977629a9e5dc75d5300ed1abd70a713403c61fe55bc7928"
+  },
+  "slow.gif": {
+    "bytes": 127994,
+    "sha256": "c4fbde2e3f9cbf60d878f792be06e9ee46b39ff7f406052832bafa9e68f8f49a"
+  },
+  "touch-native.json": {
+    "bytes": 582,
+    "sha256": "4350049a2bef4fa8ebd57b6aeb05247698b07e06d6bca98e97e4357a58d34c01"
+  },
+  "touch-receipt.json": {
+    "bytes": 4294,
+    "sha256": "cc83464f7b43fe4024ab3b77f3df1980bbb0c19795b0a93da2cf6d2a4eb9d2c5"
+  },
+  "touch-sanitizer.json": {
+    "bytes": 582,
+    "sha256": "4350049a2bef4fa8ebd57b6aeb05247698b07e06d6bca98e97e4357a58d34c01"
+  },
+  "world-occupancy-routes.png": {
+    "bytes": 19399,
+    "sha256": "3b79793c22853732d2e0a60618273c526968d6c211ea54dc193254e6f74ae32d"
+  }
+}
