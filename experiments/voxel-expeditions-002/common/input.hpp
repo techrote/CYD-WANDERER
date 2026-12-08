@@ -12,6 +12,7 @@ enum class UiCommand : uint8_t { None, Menu, Resume, Restart, NextScene, Quality
 class InputRouter {
  public:
   void mode(Mode mode) { mode_=mode; fence(); }
+  void expeditionActions(bool value){expeditionActions_=value;fence();}
   void modal(bool value) { modal_=value; fence(); }
   void fence() {
     blockedKeys_|=keys_; pressed_=0; pointerTap_=false;
@@ -46,6 +47,7 @@ class InputRouter {
       if(modal_){capture_=Capture::Modal;modalRow_=(x>=30&&x<290&&y>=32&&y<224)?(y-32)/32:-1;}
       else if(y<16&&x>=272)capture_=Capture::Menu;
       else if(y>=216){capture_=Capture::Footer;footer_=x/80;}
+      else if(mode_==Mode::Aviator&&expeditionActions_&&x>=264&&y>=176&&y<203)capture_=Capture::Secondary;
       else if(y>=16){capture_=Capture::World;}
       return;
     }
@@ -79,11 +81,11 @@ class InputRouter {
       if(held(Key::Recenter))i.held|=Recenter;
       if(pointerDown_&&!pointerFence_&&capture_==Capture::World) {
         if(mode_==Mode::Aviator){i.x=dx_;i.y=dy_;}
-        if(mode_==Mode::Sideworld){i.x=startX_<145?-1.f:(startX_>175?1.f:0.f);if(dy_>.25f)i.held|=Action;}
+        if(mode_==Mode::Sideworld){i.x=startX_<145?-1.f:(startX_>175?1.f:0.f);i.y=dy_;if(dy_>.25f)i.held|=Action;}
       }
       if(pointerDown_&&!pointerFence_&&capture_==Capture::Footer) {
         if(mode_==Mode::Aviator){if(footer_==0)i.throttle=-1;if(footer_==3)i.throttle=1;if(footer_==2)i.held|=Brake;}
-        if(mode_==Mode::Sideworld){if(footer_==0)i.x=-1;if(footer_==3)i.x=1;if((footer_==0||footer_==3)&&dy_>.25f)i.held|=Action;}
+        if(mode_==Mode::Sideworld){if(footer_==0)i.x=-1;if(footer_==3)i.x=1;if(footer_==0||footer_==3)i.y=dy_;if((footer_==0||footer_==3)&&dy_>.25f)i.held|=Action;}
         if(mode_==Mode::Isometric&&footer_==0)i.held|=Brake;
       }
       i.pressed=pressed_;i.pointerPressed=pointerTap_;
@@ -95,9 +97,10 @@ class InputRouter {
   UiCommand command(){const auto c=command_;command_=UiCommand::None;return c;}
   bool fenced() const{return pointerFence_||blockedKeys_;}
  private:
-  enum class Capture:uint8_t{None,World,Footer,Menu,Modal};
+  enum class Capture:uint8_t{None,World,Footer,Menu,Modal,Secondary};
   void release(int x,int y) {
     jumpGesture_=false;
+    if(capture_==Capture::Secondary&&x>=264&&y>=176&&y<203){pressed_|=Alternate;return;}
     if(capture_==Capture::Menu&&y<16&&x>=272){command_=UiCommand::Menu;return;}
     if(capture_==Capture::Modal) {
       if(x<30||x>=290||y<32||y>=224)return;
@@ -122,6 +125,7 @@ class InputRouter {
   uint32_t keys_=0,blockedKeys_=0,pressed_=0;
   bool modal_=false,pointerDown_=false,pointerFence_=false,pointerTap_=false,jumpGesture_=false;
   int startX_=0,startY_=0,lastX_=0,lastY_=0,tapX_=0,tapY_=0,footer_=0,modalRow_=-1;
+  bool expeditionActions_=false;
   unsigned travel_=0;
   float dx_=0,dy_=0;
 };

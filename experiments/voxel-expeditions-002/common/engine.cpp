@@ -19,11 +19,58 @@ case Mode::Isometric:new(&storage_.isometric)isometric::Isometric;break;
 default:break;}}
 void Engine::destroy(){visit([](auto& m){using M=std::remove_reference_t<decltype(m)>;m.~M();});}
 const char* Engine::modeName(Mode m){switch(m){case Mode::Aviator:return "VOXEL AVIATOR";case Mode::Sideworld:return "VOXEL SIDEWORLD";case Mode::Isometric:return "RELAY MESA";}return "UNKNOWN";}
+uint8_t Engine::sceneCountFor(Mode m){switch(m){
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 0
+case Mode::Aviator:return aviator::Aviator::SceneCount;
+#endif
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 1
+case Mode::Sideworld:return sideworld::Sideworld::SceneCount;
+#endif
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 2
+case Mode::Isometric:return isometric::Isometric::SceneCount;
+#endif
+default:return 0;}}
+void Engine::observeCompletion(){
+ const auto s=status();if(!s.complete||s.scene>=32)return;
+ const uint32_t bit=1u<<s.scene;auto& mask=completed_[unsigned(mode_)];
+ if(!(mask&bit)){mask|=bit;++progressRevision_;}
+}
+unsigned Engine::expeditionTotal()const{
+ const unsigned first=firstExpeditionScene(mode_),count=sceneCount();return count>first?count-first:count;
+}
+unsigned Engine::expeditionCompleted()const{
+ unsigned count=0,first=firstExpeditionScene(mode_);if(first>=sceneCount())first=0;
+ for(unsigned s=first;s<sceneCount();++s)if(completed_[unsigned(mode_)]&(1u<<s))++count;
+ return count;
+}
+bool Engine::continueExpedition(){
+ if(!mutableNow())return false;
+ unsigned first=firstExpeditionScene(mode_);if(first>=sceneCount())first=0;
+ for(unsigned s=first;s<sceneCount();++s)if(!(completed_[unsigned(mode_)]&(1u<<s)))
+  return select(mode_,uint8_t(s),seeds_[unsigned(mode_)]);
+ return select(mode_,uint8_t(first),seeds_[unsigned(mode_)]);
+}
+bool Engine::exportProgress(uint8_t* out,size_t size)const{
+ CampaignProgress p;p.mode=uint8_t(mode_);p.revision=progressRevision_;
+ for(unsigned i=0;i<3;++i){p.scenes[i]=scenes_[i];p.seeds[i]=seeds_[i];p.completed[i]=completed_[i];
+  p.settings[i]=uint8_t(unsigned(settings_[i].quality)|(settings_[i].calm?4:0)|(settings_[i].guidance?8:0));}
+ return p.encode(out,size);
+}
+bool Engine::importProgress(const uint8_t* data,size_t size){
+ if(!mutableNow())return false;
+ CampaignProgress p;if(!CampaignProgress::decode(data,size,p)||!supported(Mode(p.mode)))return false;
+ for(unsigned i=0;i<3;++i){const unsigned count=sceneCountFor(Mode(i));if(!count)continue;
+  if(p.scenes[i]>=count||(count<32&&(p.completed[i]>>count)))return false;}
+ if(!select(Mode(p.mode),p.scenes[p.mode],p.seeds[p.mode]))return false;
+ for(unsigned i=0;i<3;++i){scenes_[i]=p.scenes[i];seeds_[i]=p.seeds[i];completed_[i]=p.completed[i];
+  settings_[i].quality=Quality(p.settings[i]&3);settings_[i].calm=(p.settings[i]&4)!=0;settings_[i].guidance=(p.settings[i]&8)!=0;}
+ progressRevision_=p.revision+1;return true;
+}
 bool Engine::select(Mode m,uint8_t scene,uint32_t seed){
  if(!supported(m)||!mutableNow())return false;
  if(m!=mode_){destroy();mode_=m;construct();}
  scene=uint8_t(scene%sceneCount());scenes_[unsigned(mode_)]=scene;seeds_[unsigned(mode_)]=seed;
- visit([&](auto& v){v.reset(scene,seed);});paused_=help_=false;phase_=0;input_.mode(mode_);input_.modal(false);++metrics_.transitions;return true;
+ visit([&](auto& v){v.reset(scene,seed);});paused_=help_=false;phase_=0;input_.mode(mode_);input_.expeditionActions(mode_==Mode::Aviator&&scene>=3);input_.modal(false);++metrics_.transitions;++progressRevision_;return true;
 }
 bool Engine::selectMode(Mode m){if(!supported(m))return false;return select(m,scenes_[unsigned(m)],seeds_[unsigned(m)]);}
 bool Engine::restart(){return select(mode_,scenes_[unsigned(mode_)],seeds_[unsigned(mode_)]);}
@@ -41,18 +88,18 @@ void Engine::command(UiCommand c){
  case UiCommand::Quality:quality(Quality((unsigned(settings().quality)+1)%3));break;
  case UiCommand::Calm:calm(!settings().calm);break;case UiCommand::Help:help();break;default:break;}
 }
-void Engine::quality(Quality q){if(!mutableNow())return;settings_[unsigned(mode_)].quality=Quality(unsigned(q)%3);input_.fence();}
-void Engine::calm(bool v){if(!mutableNow())return;settings_[unsigned(mode_)].calm=v;input_.fence();}
-void Engine::guidance(bool v){if(mutableNow())settings_[unsigned(mode_)].guidance=v;}
+void Engine::quality(Quality q){if(!mutableNow())return;settings_[unsigned(mode_)].quality=Quality(unsigned(q)%3);input_.fence();++progressRevision_;}
+void Engine::calm(bool v){if(!mutableNow())return;settings_[unsigned(mode_)].calm=v;input_.fence();++progressRevision_;}
+void Engine::guidance(bool v){if(mutableNow()){settings_[unsigned(mode_)].guidance=v;++progressRevision_;}}
 void Engine::advance(uint32_t elapsed){
  if(!mutableNow())return;
  if(paused_){phase_=0;return;}
  const uint64_t elapsedPhase=uint64_t(phase_)+uint64_t(elapsed)*60u;
  const uint32_t due=uint32_t(elapsedPhase/1000000u),steps=clamp(due,0u,8u);
  phase_=uint32_t(elapsedPhase%1000000u);metrics_.droppedTicks+=due-steps;
- for(uint32_t tick=0;tick<steps;++tick){const Input i=input_.consume();visit([&](auto& m){m.tick(i);});++metrics_.ticks;}
+ for(uint32_t tick=0;tick<steps;++tick){const Input i=input_.consume();visit([&](auto& m){m.tick(i);});++metrics_.ticks;observeCompletion();}
 }
-void Engine::step(const Input& i){if(!mutableNow()||paused_)return;visit([&](auto& m){m.tick(i);});++metrics_.ticks;phase_=0;}
+void Engine::step(const Input& i){if(!mutableNow()||paused_)return;visit([&](auto& m){m.tick(i);});++metrics_.ticks;observeCompletion();phase_=0;}
 Status Engine::status()const{return visit([](const auto& m){return m.status();});}
 WorkCounters Engine::counters()const{return visit([](const auto& m){return m.counters();});}
 size_t Engine::arenaBytes()const{return visit([](const auto& m){return sizeof(m);});}
@@ -87,17 +134,18 @@ void Engine::drawOverlay(int y,int x,int n,uint16_t* out)const{
  constexpr auto ink=rgb565(220,241,238),muted=rgb565(125,170,179),accent=rgb565(124,238,192),panel=rgb565(7,17,28);
  if(y<16){fill(y,x,n,out,0,0,320,16,panel);text(y,x,n,out,5,4,title_,ink,34);text(y,x,n,out,229,4,progress_,accent,7);text(y,x,n,out,279,4,"MENU",muted);}
  if(mode_==Mode::Aviator&&y>=203&&y<216){fill(y,x,n,out,0,203,320,13,panel);text(y,x,n,out,7,206,detail_,muted,50);}
+ if(mode_==Mode::Aviator&&frameStatus_.scene>=3&&y>=176&&y<202){fill(y,x,n,out,264,176,56,26,panel);text(y,x,n,out,272,185,"LAND",accent);}
  if(y>=216){fill(y,x,n,out,0,216,320,24,panel);const char* labels[4];
  if(mode_==Mode::Aviator){labels[0]="SLOWER";labels[1]="CRUISE";labels[2]="HOVER";labels[3]="FASTER";}
  else if(mode_==Mode::Sideworld){labels[0]="LEFT";labels[1]="JUMP";labels[2]="RECOVER";labels[3]="RIGHT";}
  else{labels[0]="STOP";labels[1]="SURVEY";labels[2]="CAMP";labels[3]="CENTER";}
  for(int b=0;b<4;++b){fill(y,x,n,out,b*80,216,1,24,rgb565(33,54,65));text(y,x,n,out,b*80+9,225,labels[b],ink);}}
- if(frameStatus_.complete&&!paused_){fill(y,x,n,out,38,82,244,52,panel);text(y,x,n,out,62,94,"EXPEDITION COMPLETE",accent);text(y,x,n,out,50,113,"MENU: REPLAY OR NEXT SCENE",ink);}
+ if(frameStatus_.complete&&!paused_){fill(y,x,n,out,38,82,244,52,panel);text(y,x,n,out,62,94,expeditionCompleted()==expeditionTotal()?"EXPEDITION COMPLETE":"STAGE COMPLETE",accent);text(y,x,n,out,50,113,"MENU: REPLAY OR NEXT SCENE",ink);}
  if(!paused_)return;
  for(int i=0;i<n;++i)out[i]=dim(out[i]);
  if(help_){fill(y,x,n,out,12,24,296,184,panel);text(y,x,n,out,24,34,modeName(mode_),accent);const char* rows[8];
- if(mode_==Mode::Aviator){rows[0]="DRAG WORLD: TURN AND CLIMB";rows[1]="W/S CLIMB   A/D TURN";rows[2]="PLUS/MINUS CHANGE SPEED";rows[3]="SPACE CRUISE   SHIFT HOVER";rows[4]="C CENTER CAMERA";rows[5]="FLY THROUGH THE SIGNAL GATES";rows[6]="HEIGHTFIELD: NO OVERHANGS";rows[7]="BOOT OR ESC: BACK";}
- else if(mode_==Mode::Sideworld){rows[0]="HOLD LEFT/RIGHT: WALK";rows[1]="SWIPE UP WHILE WALKING: JUMP";rows[2]="A/D WALK   SPACE JUMP";rows[3]="E: RECOVER AT CHECKPOINT";rows[4]="COLLISION USES VISIBLE CELLS";rows[5]="RESTORE RELAYS AND FIND EXIT";rows[6]="CAVES AND PLATFORMS ARE SOLID";rows[7]="BOOT OR ESC: BACK";}
+ if(mode_==Mode::Aviator){rows[0]="DRAG WORLD: TURN AND CLIMB";rows[1]="W/S CLIMB   A/D TURN";rows[2]="PLUS/MINUS CHANGE SPEED";rows[3]="SPACE CRUISE   SHIFT HOVER";rows[4]="LAND PAD / E: LANDING ACTION";rows[5]="C: CENTER VIEW; FOLLOW BEACONS";rows[6]="HEIGHTFIELD: NO OVERHANGS";rows[7]="BOOT OR ESC: BACK";}
+ else if(mode_==Mode::Sideworld){rows[0]="HOLD LEFT/RIGHT: WALK";rows[1]="SWIPE UP WHILE WALKING: JUMP";rows[2]="A/D WALK   SPACE JUMP";rows[3]="W/S OR DRAG: CLIMB LADDERS";rows[4]="E: RECOVER AT CHECKPOINT";rows[5]="RESTORE RELAYS AND FIND EXIT";rows[6]="EXPLORE SIDE ROUTES FOR ARCHIVES";rows[7]="BOOT OR ESC: BACK";}
  else{rows[0]="TAP VISIBLE GROUND: DRIVE";rows[1]="WASD: SCREEN-RELATIVE DRIVE";rows[2]="SPACE: SURVEY NEARBY RELAY";rows[3]="SHIFT: STOP   E: RETURN CAMP";rows[4]="RAMPS CONNECT THE TERRACES";rows[5]="SURVEY RELAYS THEN RETURN";rows[6]="CLIFFS BLOCK DIRECT ROUTES";rows[7]="BOOT OR ESC: BACK";}
  for(int i=0;i<8;++i)text(y,x,n,out,24,55+i*17,rows[i],ink,45);
  return;}

@@ -1,6 +1,7 @@
 #pragma once
 #include "contracts.hpp"
 #include "input.hpp"
+#include "progress.hpp"
 #ifndef TANGENT_ONLY
 #define TANGENT_ONLY -1
 #endif
@@ -39,6 +40,14 @@ class Engine {
   Engine(const Engine&)=delete;Engine& operator=(const Engine&)=delete;
   bool select(Mode mode,uint8_t scene,uint32_t seed);
   bool selectMode(Mode mode);bool restart();bool nextScene();bool pause(bool value);
+  bool continueExpedition();
+  bool exportProgress(uint8_t*,size_t)const;
+  bool importProgress(const uint8_t*,size_t);
+  uint32_t completedScenes(Mode m)const{return unsigned(m)<3?completed_[unsigned(m)]:0;}
+  uint32_t progressRevision()const{return progressRevision_;}
+  unsigned expeditionCompleted()const;
+  unsigned expeditionTotal()const;
+  static uint8_t firstExpeditionScene(Mode m){return m==Mode::Isometric?1:3;}
   void menu();void help();void focusLost();void key(Key,bool down);
   void pointer(bool down,int x,int y,bool valid=true);
   void quality(Quality);void calm(bool);void guidance(bool);
@@ -56,6 +65,7 @@ class Engine {
   size_t arenaBytes()const;
   static constexpr size_t storageBytes(){return sizeof(ModeStorage);}
   uint8_t sceneCount()const;const char* sceneName(uint8_t)const;
+  static uint8_t sceneCountFor(Mode);
   static bool supported(Mode m){
 #if TANGENT_ONLY < 0
     return unsigned(m)<3;
@@ -92,9 +102,11 @@ class Engine {
   void construct();void destroy();void command(UiCommand);
   bool mutableNow(){if(frameActive_){++metrics_.rejectedMutations;return false;}return true;}
   void drawOverlay(int y,int x,int count,uint16_t* out)const;
+  void observeCompletion();
   ModeStorage storage_;Mode mode_=DefaultMode;InputRouter input_;
   RenderSettings settings_[3]{};uint8_t scenes_[3]{};
   uint32_t seeds_[3]{0x41564941u,0x53494445u,0x524f5645u};uint32_t phase_=0;
+  uint32_t completed_[3]{},progressRevision_=0;
   Metrics metrics_;bool paused_=false,help_=false,frameActive_=false;
   Status frameStatus_{};char title_[44]{},progress_[16]{},detail_[48]{};
   visions::ComputeExecutor* compute_=nullptr; // borrowed only during joined prepare
