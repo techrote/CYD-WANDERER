@@ -1,0 +1,29 @@
+{
+  "object_bytes": 108564,
+  "worker": "one persistent native std::thread, synchronous join",
+  "scope": "projection preparation only; rows measured separately; no LCD",
+  "fixtures": [
+    {"scene": 0, "tick": 240, "quality": 0, "state_hash": "f4fe19f194abbf69", "frame_hash": "9a5e7d8511c5d3fc", "samples": 24468, "sequential_ms": {"p50": 0.71167, "p95": 1.13472, "p99": 2.48639}, "joined_ms": {"p50": 0.46806, "p95": 2.47669, "p99": 6.55967}, "rows_and_hash_ms_p50": 0.47835},
+    {"scene": 0, "tick": 240, "quality": 1, "state_hash": "f4fe19f194abbf69", "frame_hash": "9a5e7d8511c5d3fc", "samples": 24468, "sequential_ms": {"p50": 0.81682, "p95": 1.44736, "p99": 6.55778}, "joined_ms": {"p50": 0.49360, "p95": 1.50677, "p99": 10.48152}, "rows_and_hash_ms_p50": 0.43987},
+    {"scene": 0, "tick": 240, "quality": 2, "state_hash": "f4fe19f194abbf69", "frame_hash": "21f364c5040f18fe", "samples": 12276, "sequential_ms": {"p50": 0.50488, "p95": 0.75449, "p99": 2.09388}, "joined_ms": {"p50": 0.35673, "p95": 1.31276, "p99": 8.25642}, "rows_and_hash_ms_p50": 0.47377},
+    {"scene": 0, "tick": 720, "quality": 0, "state_hash": "3f051677702a5347", "frame_hash": "8f84bc14984ee767", "samples": 17604, "sequential_ms": {"p50": 0.56495, "p95": 1.01824, "p99": 1.27133}, "joined_ms": {"p50": 0.37280, "p95": 0.92933, "p99": 1.37021}, "rows_and_hash_ms_p50": 0.45769},
+    {"scene": 0, "tick": 720, "quality": 1, "state_hash": "3f051677702a5347", "frame_hash": "8f84bc14984ee767", "samples": 17604, "sequential_ms": {"p50": 0.68798, "p95": 3.16519, "p99": 8.23456}, "joined_ms": {"p50": 0.87796, "p95": 6.45934, "p99": 18.20557}, "rows_and_hash_ms_p50": 0.46545},
+    {"scene": 0, "tick": 720, "quality": 2, "state_hash": "3f051677702a5347", "frame_hash": "e3c6ed8708a5632a", "samples": 8877, "sequential_ms": {"p50": 0.50576, "p95": 2.22567, "p99": 6.36986}, "joined_ms": {"p50": 0.57833, "p95": 5.14657, "p99": 11.50280}, "rows_and_hash_ms_p50": 0.47301},
+    {"scene": 1, "tick": 240, "quality": 0, "state_hash": "6259917d8c6a3a91", "frame_hash": "b9030b5133df5f9e", "samples": 22816, "sequential_ms": {"p50": 0.49422, "p95": 1.90603, "p99": 2.90396}, "joined_ms": {"p50": 0.42867, "p95": 2.16307, "p99": 4.33364}, "rows_and_hash_ms_p50": 0.50474},
+    {"scene": 1, "tick": 240, "quality": 1, "state_hash": "6259917d8c6a3a91", "frame_hash": "b9030b5133df5f9e", "samples": 22816, "sequential_ms": {"p50": 0.65990, "p95": 2.51588, "p99": 9.09076}, "joined_ms": {"p50": 0.51835, "p95": 1.85772, "p99": 7.39510}, "rows_and_hash_ms_p50": 0.54913},
+    {"scene": 1, "tick": 240, "quality": 2, "state_hash": "6259917d8c6a3a91", "frame_hash": "b0d72c6577b66c7c", "samples": 11464, "sequential_ms": {"p50": 0.33607, "p95": 2.25358, "p99": 4.69431}, "joined_ms": {"p50": 0.37294, "p95": 4.16592, "p99": 9.88290}, "rows_and_hash_ms_p50": 0.48600},
+    {"scene": 1, "tick": 720, "quality": 0, "state_hash": "8de4cbd1a96222f1", "frame_hash": "704b67f72e5c3d35", "samples": 19251, "sequential_ms": {"p50": 0.68959, "p95": 2.47249, "p99": 6.11010}, "joined_ms": {"p50": 0.76242, "p95": 5.10785, "p99": 20.64289}, "rows_and_hash_ms_p50": 0.49042},
+    {"scene": 1, "tick": 720, "quality": 1, "state_hash": "8de4cbd1a96222f1", "frame_hash": "704b67f72e5c3d35", "samples": 19251, "sequential_ms": {"p50": 0.76626, "p95": 2.02651, "p99": 6.58929}, "joined_ms": {"p50": 0.79134, "p95": 2.32250, "p99": 5.80059}, "rows_and_hash_ms_p50": 0.47190},
+    {"scene": 1, "tick": 720, "quality": 2, "state_hash": "8de4cbd1a96222f1", "frame_hash": "7930b4cc0ec5e131", "samples": 9719, "sequential_ms": {"p50": 0.46995, "p95": 1.32001, "p99": 1.80060}, "joined_ms": {"p50": 0.55015, "p95": 6.06001, "p99": 13.60317}, "rows_and_hash_ms_p50": 0.43323},
+    {"scene": 2, "tick": 240, "quality": 0, "state_hash": "cd9d20359faaa9bb", "frame_hash": "758d21b35b5c5a6a", "samples": 23772, "sequential_ms": {"p50": 0.53587, "p95": 1.27608, "p99": 1.68824}, "joined_ms": {"p50": 0.55272, "p95": 1.30264, "p99": 6.86784}, "rows_and_hash_ms_p50": 0.42893},
+    {"scene": 2, "tick": 240, "quality": 1, "state_hash": "cd9d20359faaa9bb", "frame_hash": "758d21b35b5c5a6a", "samples": 23772, "sequential_ms": {"p50": 0.63518, "p95": 1.19907, "p99": 1.81164}, "joined_ms": {"p50": 0.66486, "p95": 1.65683, "p99": 6.86769}, "rows_and_hash_ms_p50": 0.43577},
+    {"scene": 2, "tick": 240, "quality": 2, "state_hash": "cd9d20359faaa9bb", "frame_hash": "c29878895dfbd20c", "samples": 12176, "sequential_ms": {"p50": 0.42994, "p95": 1.36343, "p99": 3.99564}, "joined_ms": {"p50": 0.64686, "p95": 5.58709, "p99": 9.63960}, "rows_and_hash_ms_p50": 0.46839},
+    {"scene": 2, "tick": 720, "quality": 0, "state_hash": "9b058e5cd94535b0", "frame_hash": "5bc9b78789e3426c", "samples": 18954, "sequential_ms": {"p50": 0.33656, "p95": 0.85687, "p99": 3.66117}, "joined_ms": {"p50": 0.34499, "p95": 3.57804, "p99": 7.60672}, "rows_and_hash_ms_p50": 0.42340},
+    {"scene": 2, "tick": 720, "quality": 1, "state_hash": "9b058e5cd94535b0", "frame_hash": "5bc9b78789e3426c", "samples": 18954, "sequential_ms": {"p50": 0.41238, "p95": 0.78392, "p99": 1.16375}, "joined_ms": {"p50": 0.41208, "p95": 3.82908, "p99": 6.90787}, "rows_and_hash_ms_p50": 0.39424},
+    {"scene": 2, "tick": 720, "quality": 2, "state_hash": "9b058e5cd94535b0", "frame_hash": "4bb3e10253b08b0f", "samples": 9756, "sequential_ms": {"p50": 0.24115, "p95": 0.37088, "p99": 0.42825}, "joined_ms": {"p50": 0.23175, "p95": 0.75955, "p99": 3.40456}, "rows_and_hash_ms_p50": 0.40902}
+  ],
+  "assertions": 1788,
+  "joined_jobs": 1728,
+  "pixel_counter_state_parity": true,
+  "result": "PASS"
+}

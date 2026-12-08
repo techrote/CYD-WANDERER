@@ -49,6 +49,7 @@ template <typename T> constexpr T clamp(T value, T low, T high) {
 // Class contract (duck-typed to keep embedded builds small):
 //   void reset(uint8_t scene, uint32_t seed);
 //   void tick(const Input&);             exactly one 1/60s authoritative step
+//   void cancelInput();                  cancel persistent goals/cruise, no tick
 //   void prepare(float alpha, const RenderSettings&); alpha in [0,1]
 //   void renderRow(int y, int x, int count, uint16_t* out) const;
 //   Status status() const;

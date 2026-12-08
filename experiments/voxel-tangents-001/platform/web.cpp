@@ -1,0 +1,45 @@
+#include "../common/engine.hpp"
+#include <emscripten/emscripten.h>
+#include <cstdio>
+namespace {
+tangents::Engine engine;
+// Host/browser-only presentation conversion. Never linked into ESP32 firmware.
+uint8_t rgba[320*240*4];uint16_t row[320];char status[768];uint32_t pixelHash=0;
+}
+extern "C" {
+EMSCRIPTEN_KEEPALIVE int lab_init(){engine.restart();return 1;}
+EMSCRIPTEN_KEEPALIVE void lab_advance(int us){engine.advance(unsigned(tangents::clamp(us,0,10000000)));}
+EMSCRIPTEN_KEEPALIVE void lab_key(int key,int down){if(key>=0&&key<int(tangents::Key::Count))engine.key(tangents::Key(key),down!=0);}
+EMSCRIPTEN_KEEPALIVE void lab_pointer(int down,int x,int y,int valid){engine.pointer(down!=0,x,y,valid!=0);}
+EMSCRIPTEN_KEEPALIVE void lab_menu(){engine.menu();}
+EMSCRIPTEN_KEEPALIVE void lab_help(){engine.help();}
+EMSCRIPTEN_KEEPALIVE void lab_focus_lost(){engine.focusLost();}
+EMSCRIPTEN_KEEPALIVE int lab_pause(int paused){return engine.pause(paused!=0);}
+EMSCRIPTEN_KEEPALIVE int lab_mode(int mode){return mode>=0&&mode<3&&engine.selectMode(tangents::Mode(mode));}
+EMSCRIPTEN_KEEPALIVE int lab_scene(int scene,unsigned seed){return scene>=0&&engine.select(engine.mode(),uint8_t(scene),seed);}
+EMSCRIPTEN_KEEPALIVE int lab_scene_count(){return engine.sceneCount();}
+EMSCRIPTEN_KEEPALIVE const char* lab_scene_name(int scene){return engine.sceneName(uint8_t(scene));}
+EMSCRIPTEN_KEEPALIVE void lab_restart(){engine.restart();}
+EMSCRIPTEN_KEEPALIVE void lab_quality(int q){engine.quality(tangents::Quality(tangents::clamp(q,0,2)));}
+EMSCRIPTEN_KEEPALIVE void lab_calm(int value){engine.calm(value!=0);}
+EMSCRIPTEN_KEEPALIVE void lab_guidance(int value){engine.guidance(value!=0);}
+// Replay is the ordinary post-routing input contract. It cannot set pose,
+// progress, terrain or completion flags and is shared with native witnesses.
+EMSCRIPTEN_KEEPALIVE void lab_step(float x,float y,float throttle,unsigned held,unsigned pressed){
+ tangents::Input input;input.x=x;input.y=y;input.throttle=throttle;input.held=held;input.pressed=pressed;engine.step(input);
+}
+EMSCRIPTEN_KEEPALIVE const uint8_t* lab_frame(float alpha){
+ if(!engine.beginFrame(alpha))return rgba;
+ uint32_t hash=2166136261u;
+ for(int y=0;y<240;++y){engine.renderRow(y,0,320,row);for(int x=0;x<320;++x){
+ const uint16_t p=row[x];hash=(hash^uint8_t(p))*16777619u;hash=(hash^uint8_t(p>>8))*16777619u;
+ const int i=(y*320+x)*4;rgba[i]=uint8_t(((p>>11)*255+15)/31);rgba[i+1]=uint8_t((((p>>5)&63)*255+31)/63);rgba[i+2]=uint8_t(((p&31)*255+15)/31);rgba[i+3]=255;
+ }}engine.endFrame();pixelHash=hash;return rgba;
+}
+EMSCRIPTEN_KEEPALIVE const char* lab_status(){
+ const auto s=engine.status();const auto m=engine.metrics();const auto w=engine.counters();
+ std::snprintf(status,sizeof(status),"{\"mode\":%u,\"scene\":%u,\"seed\":%u,\"ticks\":%u,\"x\":%.6f,\"y\":%.6f,\"z\":%.6f,\"heading\":%.6f,\"pitch\":%.6f,\"speed\":%.6f,\"clearance\":%.6f,\"collected\":%u,\"total\":%u,\"complete\":%s,\"paused\":%s,\"help\":%s,\"collisions\":%u,\"arena_bytes\":%u,\"engine_bytes\":%u,\"dropped_ticks\":%u,\"quality\":%u,\"calm\":%s,\"guidance\":%s,\"samples\":%u,\"faces\":%u,\"hash\":%u}",
+ unsigned(engine.mode()),unsigned(s.scene),unsigned(s.seed),unsigned(s.ticks),double(s.x),double(s.y),double(s.z),double(s.heading),double(s.pitch),double(s.speed),double(s.clearance),unsigned(s.collected),unsigned(s.total),s.complete?"true":"false",engine.paused()?"true":"false",engine.helpVisible()?"true":"false",unsigned(s.collisions),unsigned(engine.arenaBytes()),unsigned(sizeof(engine)),unsigned(m.droppedTicks),unsigned(engine.settings().quality),engine.settings().calm?"true":"false",engine.settings().guidance?"true":"false",unsigned(w.terrainSamples),unsigned(w.faces),unsigned(pixelHash));return status;
+}
+EMSCRIPTEN_KEEPALIVE const char* lab_objective(){return engine.status().objective;}
+}

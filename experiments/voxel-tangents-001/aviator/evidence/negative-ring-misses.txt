@@ -1,0 +1,16 @@
+ring miss scene=0 tick=210 gate=1 angle=1 pixel=193,106 pose=64.502,25.010,23.714 heading=0.2526 pitch=0.1813
+ring miss scene=0 tick=210 gate=1 angle=2 pixel=176,90 pose=64.502,25.010,23.714 heading=0.2526 pitch=0.1813
+ring miss scene=0 tick=210 gate=1 angle=3 pixel=153,84 pose=64.502,25.010,23.714 heading=0.2526 pitch=0.1813
+ring miss scene=0 tick=210 gate=1 angle=4 pixel=129,90 pose=64.502,25.010,23.714 heading=0.2526 pitch=0.1813
+ring miss scene=0 tick=210 gate=1 angle=5 pixel=111,106 pose=64.502,25.010,23.714 heading=0.2526 pitch=0.1813
+ring miss scene=0 tick=210 gate=1 angle=6 pixel=104,130 pose=64.502,25.010,23.714 heading=0.2526 pitch=0.1813
+ring miss scene=1 tick=240 gate=1 angle=0 pixel=194,110 pose=70.218,24.905,23.543 heading=5.5334 pitch=0.2444
+ring miss scene=1 tick=240 gate=1 angle=1 pixel=188,94 pose=70.218,24.905,23.543 heading=5.5334 pitch=0.2444
+ring miss scene=1 tick=240 gate=1 angle=2 pixel=176,82 pose=70.218,24.905,23.543 heading=5.5334 pitch=0.2444
+ring miss scene=1 tick=240 gate=1 angle=3 pixel=159,78 pose=70.218,24.905,23.543 heading=5.5334 pitch=0.2444
+ring miss scene=1 tick=240 gate=1 angle=4 pixel=142,82 pose=70.218,24.905,23.543 heading=5.5334 pitch=0.2444
+ring miss scene=1 tick=240 gate=1 angle=5 pixel=130,94 pose=70.218,24.905,23.543 heading=5.5334 pitch=0.2444
+ring miss scene=1 tick=240 gate=1 angle=6 pixel=124,110 pose=70.218,24.905,23.543 heading=5.5334 pitch=0.2444
+ring miss scene=1 tick=540 gate=2 angle=9 pixel=168,132 pose=51.915,28.240,43.924 heading=5.7912 pitch=-0.2444
+ring miss scene=1 tick=540 gate=2 angle=10 pixel=188,127 pose=51.915,28.240,43.924 heading=5.7912 pitch=-0.2444
+ring miss scene=1 tick=540 gate=2 angle=11 pixel=203,113 pose=51.915,28.240,43.924 heading=5.7912 pitch=-0.2444

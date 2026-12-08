@@ -15,12 +15,12 @@ class InputRouter {
   void modal(bool value) { modal_=value; fence(); }
   void fence() {
     blockedKeys_|=keys_; pressed_=0; pointerTap_=false;
-    capture_=Capture::None; pointerFence_=pointerDown_; dx_=dy_=0;
+    capture_=Capture::None; pointerFence_=pointerFence_||pointerDown_; dx_=dy_=0;
     command_=UiCommand::None;
   }
   void cancel() {
     blockedKeys_|=keys_; pressed_=0; pointerTap_=false;
-    pointerFence_=true; capture_=Capture::None; dx_=dy_=0;
+    pointerFence_=true; capture_=Capture::None; dx_=dy_=0;command_=UiCommand::None;
   }
   void key(Key key, bool down) {
     const unsigned index=unsigned(key); if(index>=unsigned(Key::Count))return;
@@ -36,13 +36,14 @@ class InputRouter {
   void pointer(bool down,int x,int y,bool valid=true) {
     if(!valid||x<0||x>=Width||y<0||y>=Height){cancel();return;}
     if(!down) {
+      if(pointerDown_){const int mx=x-startX_,my=y-startY_;const unsigned finalTravel=unsigned(mx*mx+my*my);if(finalTravel>travel_)travel_=finalTravel;}
       if(pointerDown_&&!pointerFence_&&capture_!=Capture::None&&travel_<=64)release(x,y);
       pointerDown_=false;pointerFence_=false;capture_=Capture::None;jumpGesture_=false;dx_=dy_=0;return;
     }
     if(pointerFence_){pointerDown_=true;return;}
     if(!pointerDown_) {
       pointerDown_=true;startX_=lastX_=x;startY_=lastY_=y;travel_=0;jumpGesture_=false;
-      if(modal_)capture_=Capture::Modal;
+      if(modal_){capture_=Capture::Modal;modalRow_=(x>=30&&x<290&&y>=32&&y<224)?(y-32)/32:-1;}
       else if(y<16&&x>=272)capture_=Capture::Menu;
       else if(y>=216){capture_=Capture::Footer;footer_=x/80;}
       else if(y>=16){capture_=Capture::World;}
@@ -93,7 +94,7 @@ class InputRouter {
     if(capture_==Capture::Menu&&y<16&&x>=272){command_=UiCommand::Menu;return;}
     if(capture_==Capture::Modal) {
       if(x<30||x>=290||y<32||y>=224)return;
-      const int row=(y-32)/32;
+      const int row=(y-32)/32;if(row!=modalRow_)return;
       constexpr UiCommand commands[]={UiCommand::Resume,UiCommand::NextScene,UiCommand::Restart,UiCommand::Quality,UiCommand::Calm,UiCommand::Help};
       command_=commands[row];return;
     }
@@ -113,7 +114,7 @@ class InputRouter {
   UiCommand command_=UiCommand::None;
   uint32_t keys_=0,blockedKeys_=0,pressed_=0;
   bool modal_=false,pointerDown_=false,pointerFence_=false,pointerTap_=false,jumpGesture_=false;
-  int startX_=0,startY_=0,lastX_=0,lastY_=0,tapX_=0,tapY_=0,footer_=0;
+  int startX_=0,startY_=0,lastX_=0,lastY_=0,tapX_=0,tapY_=0,footer_=0,modalRow_=-1;
   unsigned travel_=0;
   float dx_=0,dy_=0;
 };
