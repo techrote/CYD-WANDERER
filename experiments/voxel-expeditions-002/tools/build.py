@@ -35,8 +35,10 @@ def source_inputs(target):
     """Hash production dependencies; host fixtures are not web/firmware inputs."""
     paths = [ROOT / name for name in CORE]
     paths += list((ROOT / 'common').glob('*.hpp'))
-    paths += [ROOT / name for name in ('aviator/aviator.hpp',
-              'sideworld/sideworld.hpp', 'isometric/isometric.hpp')]
+    # Include authored world recipes and bounded auxiliary headers.
+    for folder in ('aviator', 'sideworld', 'isometric'):
+        paths += list((ROOT / folder).glob('*.hpp'))
+        paths += list((ROOT / folder).glob('*.h'))
     paths += list((ROOT / 'vendor/visions/include').rglob('*.h'))
     paths += [Path(__file__)]
     if target == 'web':
@@ -101,11 +103,16 @@ def host(args):
         ('aviator/test_aviator.cpp', ['aviator/aviator.cpp'], [], True),
         ('aviator/test_parallel.cpp', ['aviator/aviator.cpp'], [], False),
         ('aviator/inspect_aviator.cpp', ['aviator/aviator.cpp'], [], True),
+        ('aviator/test_expedition.cpp', ['common/engine.cpp','aviator/aviator.cpp'], ['-DTANGENT_ONLY=0'], True),
         ('sideworld/qualify.cpp', ['sideworld/sideworld.cpp'], [], True),
+        ('sideworld/qualify_expeditions.cpp', ['sideworld/sideworld.cpp'], [], True),
         ('isometric/test_isometric.cpp', ['isometric/isometric.cpp'], [], True),
+        ('isometric/test_expedition.cpp', ['isometric/isometric.cpp'], [], True),
         ('tests/test_engine.cpp', CORE + ['vendor/visions/src/pipeline.cpp',
                                        'vendor/visions/src/byte_order.cpp'], [], False),
         ('tests/input_review_test.cpp', [], [], False),
+        ('tests/test_progress.cpp', CORE, [], False),
+        ('tests/esp32_progress_test.cpp', ['common/engine.cpp','isometric/isometric.cpp'], ['-DTANGENT_ONLY=2','-Itests/esp32_review_mocks'], False),
         ('tests/esp32_review_test.cpp', ['common/engine.cpp', 'aviator/aviator.cpp',
          'vendor/visions/src/pipeline.cpp', 'platform/esp32/resource_descriptor.cpp'],
          ['-DTANGENT_ONLY=0', '-DTANGENTS_LCD_HZ=40000000',

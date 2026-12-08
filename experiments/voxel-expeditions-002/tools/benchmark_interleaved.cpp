@@ -124,9 +124,9 @@ int main(int argc, char** argv) try {
     std::vector<CaseResult> cases;
     std::vector<Sample> raw;
     std::vector<ResetSample> resets;
-    cases.reserve(7); raw.reserve(7 * Frames * 3); resets.reserve(7 * Frames * 3);
+    cases.reserve(20); raw.reserve(20 * Frames * 3); resets.reserve(20 * Frames * 3);
     for (unsigned mode = 0; mode < 3; ++mode) {
-        const unsigned sceneCount = mode == 2 ? 1 : 3;
+        const unsigned sceneCount = Engine::sceneCountFor(Mode(mode));
         for (unsigned scene = 0; scene < sceneCount; ++scene) {
             CaseResult result; result.mode = mode; result.scene = scene;
             std::array<std::unique_ptr<Engine>, 3> engines;

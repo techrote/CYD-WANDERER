@@ -23,7 +23,8 @@ def sha(path):
 def sources():
     paths = [ROOT / name for name in CORE + ["tools/benchmark_interleaved.cpp", "tools/run_benchmarks.py"]]
     paths += list((ROOT / "common").glob("*.hpp"))
-    paths += [ROOT / mode / (mode + ".hpp") for mode in ("aviator", "sideworld", "isometric")]
+    for mode in ("aviator", "sideworld", "isometric"):
+        paths += list((ROOT / mode).glob("*.hpp"))
     paths += list((ROOT / "vendor/visions/include").rglob("*.h"))
     return {str(path.relative_to(ROOT)): sha(path) for path in sorted(set(paths))}
 
