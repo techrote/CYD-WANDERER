@@ -210,6 +210,7 @@ RouteResult play(uint8_t scene,bool exploration,bool highRoad,const std::filesys
         capture(direct,output/(name+"-opening.ppm"),false);
     }
     float highest=direct.body().y,lowest=highest;unsigned shot=0,movie=0;bool climbed=false,shaftCaptured=false;unsigned backward=0;
+    std::array<bool,3> landmarkCaptured{};
     for(unsigned tick=0;tick<15000&&!direct.status().complete;++tick){
         const unsigned oldStep=pilot.current;const Input input=pilot.next(direct.status());
         applyKeys(keys,input);pointer.tick=tick;pointer.apply(touch,input);
@@ -226,6 +227,18 @@ RouteResult play(uint8_t scene,bool exploration,bool highRoad,const std::filesys
             if(pilot.current!=oldStep){rowWitnesses(direct);capture(direct,output/(name+"-step-"+std::to_string(shot++)+".ppm"),false);}
             if(scene==5&&!exploration&&!highRoad&&!shaftCaptured&&direct.climbing()&&direct.body().y<52) {
                 capture(direct,output/"scene-5-shaft.ppm",false);shaftCaptured=true;
+            }
+            if(!exploration&&!highRoad) {
+                const std::array<float,3> landmarkX = scene==3 ? std::array<float,3>{104,288,402} :
+                    scene==4 ? std::array<float,3>{94,114,382} :
+                    scene==5 ? std::array<float,3>{55,181,310} :
+                    scene==6 ? std::array<float,3>{160,333,399} :
+                               std::array<float,3>{70,278,483};
+                for(unsigned landmark=0;landmark<landmarkX.size();++landmark)
+                    if(!landmarkCaptured[landmark]&&direct.body().x>=landmarkX[landmark]) {
+                        capture(direct,output/(name+"-landmark-"+std::to_string(landmark)+".ppm"),false);
+                        landmarkCaptured[landmark]=true;
+                    }
             }
             // Actual RGB565 rows captured every five fixed 60 Hz ticks: 12 fps.
             const bool segment=scene==3?(tick>=1450&&tick<=1900):scene==7?(tick>=1140&&tick<=1710):false;

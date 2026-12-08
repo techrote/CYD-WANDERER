@@ -40,12 +40,22 @@ void completion(){
  CHECK(b->completedScenes(Mode::Sideworld)==1u);CHECK(b->status().ticks==0&&!b->status().complete);
  CHECK(b->continueExpedition());CHECK(b->status().scene==3&&b->expeditionTotal()==5);CHECK(b->completedScenes(Mode::Sideworld)==1u);
 }
+void visibleCompass(){
+ auto e=std::make_unique<Engine>();auto flight=std::make_unique<aviator::Aviator>();
+ CHECK(e->select(Mode::Aviator,3,0x12345678));flight->reset(3,0x12345678);
+ flight->prepare(1,e->settings());CHECK(e->beginFrame(1));
+ std::array<uint16_t,Width> raw{},hud{};
+ for(int y=22;y<=26;++y){flight->renderRow(y,0,Width,raw.data());e->renderRow(y,0,Width,hud.data());CHECK(raw==hud);}
+ e->endFrame();
+}
 void controls(){
- InputRouter r;r.mode(Mode::Aviator);r.expeditionActions(true);r.pointer(true,285,185);CHECK(r.consume().pressed==0);r.pointer(false,285,185);CHECK(r.consume().pressed==Alternate);CHECK(r.consume().pressed==0);
+ InputRouter r;
+ for(Mode m:{Mode::Aviator,Mode::Sideworld,Mode::Isometric}){r.mode(m);r.expeditionActions(true);r.pointer(false,160,100);r.pointer(true,120,20);r.pointer(true,220,20);auto reserved=r.consume();CHECK(reserved.x==0&&reserved.y==0&&!reserved.pointerDown&&!reserved.pointerPressed&&reserved.pressed==0);r.pointer(false,220,20);CHECK(!r.consume().pointerPressed);}
+ r.mode(Mode::Aviator);r.expeditionActions(true);r.pointer(false,160,100);r.pointer(true,120,32);r.pointer(true,220,32);CHECK(r.consume().x==0);r.pointer(false,220,32);r.pointer(true,285,185);CHECK(r.consume().pressed==0);r.pointer(false,285,185);CHECK(r.consume().pressed==Alternate);CHECK(r.consume().pressed==0);
  r.pointer(true,285,185);r.pointer(true,250,185);r.pointer(false,250,185);CHECK(r.consume().pressed==0);
  r.pointer(true,285,185);r.modal(true);r.pointer(false,285,185);CHECK(r.consume().pressed==0);r.modal(false);
  r.mode(Mode::Sideworld);r.pointer(true,160,160);r.pointer(true,160,100);auto i=r.consume();CHECK(i.y==1&&i.x==0&&(i.pressed&Action));
  r.pointer(true,160,160);CHECK(r.consume().pressed==0);r.pointer(true,160,100);CHECK(r.consume().pressed&Action);r.pointer(false,160,100);
 }
 }
-int main(){roundtrip();corruption();completion();controls();std::printf("PASS campaign progress: %u checks; serialized=%zu bytes; physical NVS NOT RUN\n",checks,CampaignProgress::Bytes);}
+int main(){roundtrip();corruption();completion();controls();visibleCompass();std::printf("PASS campaign progress: %u checks; serialized=%zu bytes; physical NVS NOT RUN\n",checks,CampaignProgress::Bytes);}

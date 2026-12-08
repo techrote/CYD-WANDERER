@@ -1,5 +1,7 @@
 #include "control_fixture.hpp"
+#include <algorithm>
 #include <array>
+#include <cmath>
 #include <cassert>
 #include <cstdio>
 #include <cstdlib>
@@ -8,17 +10,20 @@
 #include <string>
 using namespace tangents;
 using aviator::Aviator;
+using Frame = std::array<uint16_t,Width*Height>;
 
-static uint64_t emitFrame(Engine& engine,FILE* output) {
+static uint64_t emitFrame(Engine& engine,FILE* output,Frame* previous=nullptr,unsigned* changed=nullptr) {
     assert(engine.beginFrame(1.f));
     std::array<uint16_t,Width> row{};
     std::array<unsigned char,Width*3> rgb{};
     uint64_t hash=1469598103934665603ull;
+    unsigned changedPixels=0;
     if(std::fprintf(output,"P6\n320 240\n255\n")<0)std::abort();
     for(int y=0;y<Height;++y) {
         engine.renderRow(y,0,Width,row.data());
         for(unsigned x=0;x<Width;++x) {
             const auto p=row[x];
+            if(previous){auto& old=(*previous)[unsigned(y)*Width+x];changedPixels+=old!=p;old=p;}
             hash^=p;hash*=1099511628211ull;
             rgb[x*3]=uint8_t((p>>11)*255/31);
             rgb[x*3+1]=uint8_t(((p>>5)&63)*255/63);
@@ -26,7 +31,7 @@ static uint64_t emitFrame(Engine& engine,FILE* output) {
         }
         if(std::fwrite(rgb.data(),1,rgb.size(),output)!=rgb.size())std::abort();
     }
-    engine.endFrame();return hash;
+    engine.endFrame();if(changed)*changed=changedPixels;return hash;
 }
 static void still(Engine& engine,const std::string& directory,unsigned scene,const std::string& label) {
     if(directory.empty())return;
@@ -51,10 +56,14 @@ int main(int argc,char**argv) {
     for(unsigned key=0;key<unsigned(Key::Count);++key)engine->key(Key(key),false);
     engine->pointer(false,160,100,true);
     aviator::KeyboardPilot keys;aviator::PointerPilot pointer;
-    std::ofstream trace;
+    std::ofstream trace,poses;
+    std::string posePath;
     if(argc>4) {
         trace.open(argv[4]);assert(trace.good());
         trace<<(mode=="pointer"?"tick,order,down,x,y,advance_us\n":"tick,x,y,throttle,held,pressed\n");
+        posePath=std::string(argv[4])+".frames.csv";
+        poses.open(posePath);assert(poses.good());poses.precision(10);
+        poses<<"frame,tick,x,altitude,z,heading_radians,pitch_radians,speed,clearance,vertical_speed,yaw_speed,stage,frame_hash,changed_pixels,heading_delta_radians,horizontal_displacement,unchanged_frame_run\n";
     }
     still(*engine,directory,scene,mode+"-opening");
     if(!journey) {
@@ -67,7 +76,11 @@ int main(int argc,char**argv) {
     }
     unsigned frames=0,tick=0,finished=0,stage=cue->missionStage();
     uint64_t sequenceHash=1469598103934665603ull,firstHash=0;
-    unsigned changedFrames=0;
+    unsigned changedFrames=0,changedSincePrevious=0,unchangedRun=0,maximumUnchangedRun=0,zeroYawSteps=0;
+    uint64_t totalChangedPixels=0;
+    float minimumYawStep=1000,maximumYawStep=0;
+    auto priorFrame=std::make_unique<Frame>();
+    Status priorState{};
     const unsigned limit=journey?18000u:mode=="pitch"?600u:720u;
     const unsigned stride=journey?4u:1u; // 15 fps journeys, full 60 Hz calm-motion probes.
     for(;tick<limit;++tick) {
@@ -106,8 +119,26 @@ int main(int argc,char**argv) {
         if(mode=="pitch"&&(tick==120||tick==360||tick==599))
             still(*engine,directory,scene,"pitch-"+std::to_string(tick));
         if(tick%stride==0){
-            const uint64_t hash=emitFrame(*engine,stdout);
-            if(frames==0)firstHash=hash;else if(hash!=firstHash)++changedFrames;
+            unsigned changedPixels=0;
+            const uint64_t hash=emitFrame(*engine,stdout,priorFrame.get(),&changedPixels);
+            const auto state=engine->status();float yawStep=0,displacement=0;
+            if(frames==0){firstHash=hash;changedPixels=0;}
+            else {
+                if(hash!=firstHash)++changedFrames;
+                if(changedPixels){++changedSincePrevious;unchangedRun=0;}else ++unchangedRun;
+                maximumUnchangedRun=std::max(maximumUnchangedRun,unchangedRun);
+                totalChangedPixels+=changedPixels;
+                yawStep=state.heading-priorState.heading;
+                constexpr float Pi=3.14159265358979323846f;
+                while(yawStep>Pi)yawStep-=2*Pi;while(yawStep<-Pi)yawStep+=2*Pi;
+                const float dx=state.x-priorState.x,dz=state.z-priorState.z;
+                displacement=std::sqrt(dx*dx+dz*dz);
+                minimumYawStep=std::min(minimumYawStep,std::fabs(yawStep));
+                maximumYawStep=std::max(maximumYawStep,std::fabs(yawStep));
+                zeroYawSteps+=yawStep==0;
+            }
+            if(poses.is_open())poses<<frames<<','<<state.ticks<<','<<state.x<<','<<state.y<<','<<state.z<<','<<state.heading<<','<<state.pitch<<','<<state.speed<<','<<state.clearance<<','<<cue->verticalSpeed()<<','<<cue->yawSpeed()<<','<<cue->missionStage()<<','<<hash<<','<<changedPixels<<','<<yawStep<<','<<displacement<<','<<unchangedRun<<'\n';
+            priorState=state;
             sequenceHash^=hash;sequenceHash*=1099511628211ull;++frames;
         }
     }
@@ -117,5 +148,8 @@ int main(int argc,char**argv) {
     still(*engine,directory,scene,mode+"-final");
     if(std::fflush(stdout)!=0)return 5;
     const auto state=engine->status();
-    std::fprintf(stderr,"{\"scene\":%u,\"seed\":%u,\"mode\":\"%s\",\"frames\":%u,\"ticks\":%u,\"simulation_hz\":60,\"recording_fps\":%u,\"source\":\"Engine.renderRow RGB565 via ordinary controller events\",\"sequence_hash\":\"%016llx\",\"changed_frames_vs_first\":%u,\"complete\":%s,\"collisions\":%u,\"physical_timing\":false}\n",scene,aviator::FixtureSeed,mode.c_str(),frames,tick,60/stride,(unsigned long long)sequenceHash,changedFrames,state.complete?"true":"false",state.collisions);
+    if(mode=="slow"&&scene>=Aviator::OriginalSceneCount)assert(frames>1&&zeroYawSteps==0);
+    if(poses.is_open()){poses.flush();assert(poses.good());}
+    if(trace.is_open()){trace.flush();assert(trace.good());}
+    std::fprintf(stderr,"{\"scene\":%u,\"seed\":%u,\"mode\":\"%s\",\"frames\":%u,\"ticks\":%u,\"simulation_hz\":60,\"recording_fps\":%u,\"source\":\"Engine.renderRow RGB565 via ordinary controller events\",\"sequence_hash\":\"%016llx\",\"changed_frames_vs_first\":%u,\"changed_frames_vs_previous\":%u,\"maximum_unchanged_frame_run\":%u,\"changed_pixel_sum\":%llu,\"zero_yaw_steps\":%u,\"minimum_abs_yaw_step_radians\":%.10f,\"maximum_abs_yaw_step_radians\":%.10f,\"frame_trace_written\":%s,\"host_previous_frame_bytes\":%zu,\"complete\":%s,\"collisions\":%u,\"physical_timing\":false}\n",scene,aviator::FixtureSeed,mode.c_str(),frames,tick,60/stride,(unsigned long long)sequenceHash,changedFrames,changedSincePrevious,maximumUnchangedRun,(unsigned long long)totalChangedPixels,zeroYawSteps,frames>1?minimumYawStep:0,maximumYawStep,poses.is_open()?"true":"false",sizeof(Frame),state.complete?"true":"false",state.collisions);
 }

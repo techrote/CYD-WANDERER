@@ -105,6 +105,10 @@ void keyboard(unsigned scene,const std::string& directory){
 }
 void touch(unsigned scene,const std::string& directory){
   Isometric game;game.reset(scene,103);InputRouter router;router.mode(Mode::Isometric);
+  router.expeditionActions(scene!=0);
+  // New scenes reserve y16..27 for the shared objective hint. Picking remains
+  // against the actual visible world; original scene0 retains its old bounds.
+  const int worldTop=scene?28:16;
   std::ofstream trace;
   if(!directory.empty()){trace.open(directory+"/mesa-"+std::to_string(scene)+"-pointer.csv");check(bool(trace));trace<<std::setprecision(std::numeric_limits<float>::max_digits10)<<"event,down,x,y,valid,ticks,state_x,state_z,height,relays,archives,gates,complete\n";}
   const auto record=[&](const char* event,bool down=false,int x=0,int y=0){
@@ -129,7 +133,7 @@ void touch(unsigned scene,const std::string& directory){
         int centerX=0,centerY=0;game.project(goalX,goalZ,game.heightAt(cx,cz),centerX,centerY);
         int pickX=0,pickZ=0;
         for(int y=centerY-5;y<=centerY+5&&!visible;++y)for(int x=centerX-10;x<=centerX+10;++x){
-          if(y>=16&&y<216&&game.pick(x,y,pickX,pickZ)&&pickX==cx&&pickZ==cz){sx=x;sy=y;visible=true;break;}}
+          if(y>=worldTop&&y<216&&game.pick(x,y,pickX,pickZ)&&pickX==cx&&pickZ==cz){sx=x;sy=y;visible=true;break;}}
       }
       if(!visible){std::fprintf(stderr,"TOUCH scene%u point%u no safe visible target at %.2f %.2f goal %.2f %.2f\n",scene,point,s.x,s.z,target.x,target.z);std::abort();}
       pointer(true,sx,sy);pointer(false,sx,sy);advance();++taps;

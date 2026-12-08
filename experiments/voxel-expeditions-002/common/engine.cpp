@@ -92,7 +92,7 @@ bool Engine::select(Mode m,uint8_t scene,uint32_t seed){
  if(!supported(m)||!mutableNow())return false;
  if(m!=mode_){destroy();mode_=m;construct();}
  scene=uint8_t(scene%sceneCount());scenes_[unsigned(mode_)]=scene;seeds_[unsigned(mode_)]=seed;
- visit([&](auto& v){v.reset(scene,seed);});paused_=help_=false;phase_=0;input_.mode(mode_);input_.expeditionActions(mode_==Mode::Aviator&&scene>=3);input_.modal(false);++metrics_.transitions;++progressRevision_;return true;
+ visit([&](auto& v){v.reset(scene,seed);});paused_=help_=false;phase_=0;input_.mode(mode_);input_.expeditionActions(scene>=(mode_==Mode::Isometric?1:3));input_.modal(false);++metrics_.transitions;++progressRevision_;return true;
 }
 bool Engine::selectMode(Mode m){if(!supported(m))return false;return select(m,scenes_[unsigned(m)],seeds_[unsigned(m)]);}
 bool Engine::restart(){return select(mode_,scenes_[unsigned(mode_)],seeds_[unsigned(mode_)]);}
@@ -145,6 +145,20 @@ bool Engine::beginFrame(float a){
  std::snprintf(progress_,sizeof(progress_),"%u/%u",unsigned(frameStatus_.collected),unsigned(frameStatus_.total));
  if(mode_==Mode::Aviator)std::snprintf(detail_,sizeof(detail_),"HDG %03u ALT %.1f SPD %.1f CLR %.1f",unsigned(frameStatus_.heading*57.295779513f+.5f)%360,double(frameStatus_.y),double(frameStatus_.speed),double(frameStatus_.clearance));
  else std::snprintf(detail_,sizeof(detail_),"%s",frameStatus_.objective);
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 0
+ if(mode_==Mode::Aviator&&frameStatus_.scene>=3){
+  const auto g=storage_.aviator.guidance();
+  const unsigned stage=unsigned(frameStatus_.collected)+1;
+  const float dx=g.x-frameStatus_.x,dz=g.z-frameStatus_.z;
+  const unsigned distance=unsigned(std::sqrt(dx*dx+dz*dz)+.5f);
+  using Challenge=aviator::Aviator::Challenge;
+  if(frameStatus_.complete)std::snprintf(navigation_,sizeof(navigation_),"%s",frameStatus_.objective);
+  else if(g.kind==Challenge::Contour)std::snprintf(navigation_,sizeof(navigation_),"TRACE %u/5 %s CLR5-13 RANGE%u",stage,g.entry?"ENTER":"FOLLOW",distance);
+  else if(g.kind==Challenge::Survey)std::snprintf(navigation_,sizeof(navigation_),"SURVEY %u/5 ALT%.0f RANGE%u",stage,double(g.altitude),distance);
+  else if(g.kind==Challenge::Viewpoint)std::snprintf(navigation_,sizeof(navigation_),"INSPECT %u/5 ALT%.0f HOLD%u/90",stage,double(g.altitude),unsigned(g.holdTicks));
+  else std::snprintf(navigation_,sizeof(navigation_),"LAND %u/5 ALT%.0f HOLD%u/45 %s",stage,double(g.altitude),unsigned(g.holdTicks),g.ready?"TAP LAND":"HOVER");
+ }
+#endif
  ++metrics_.frames;return true;
 }
 void Engine::renderRow(int y,int x,int n,uint16_t* out)const{
@@ -155,14 +169,22 @@ void Engine::drawOverlay(int y,int x,int n,uint16_t* out)const{
  using namespace overlay;
  constexpr auto ink=rgb565(220,241,238),muted=rgb565(125,170,179),accent=rgb565(124,238,192),panel=rgb565(7,17,28);
  if(y<16){fill(y,x,n,out,0,0,320,16,panel);text(y,x,n,out,5,4,title_,ink,34);text(y,x,n,out,229,4,progress_,accent,7);text(y,x,n,out,279,4,"MENU",muted);}
+ if(frameStatus_.scene>=(mode_==Mode::Isometric?1:3)){
+  const int objectiveY=mode_==Mode::Aviator?28:16;
+  const char* objective=frameStatus_.objective;
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 0
+  if(mode_==Mode::Aviator)objective=navigation_;
+#endif
+  if(y>=objectiveY&&y<objectiveY+12){fill(y,x,n,out,0,objectiveY,320,12,panel);text(y,x,n,out,5,objectiveY+3,objective,accent,51);}
+ }
  if(mode_==Mode::Aviator&&y>=203&&y<216){fill(y,x,n,out,0,203,320,13,panel);text(y,x,n,out,7,206,detail_,muted,50);}
  if(mode_==Mode::Aviator&&frameStatus_.scene>=3&&y>=176&&y<202){fill(y,x,n,out,264,176,56,26,panel);text(y,x,n,out,272,185,"LAND",accent);}
  if(y>=216){fill(y,x,n,out,0,216,320,24,panel);const char* labels[4];
  if(mode_==Mode::Aviator){labels[0]="SLOWER";labels[1]="CRUISE";labels[2]="HOVER";labels[3]="FASTER";}
- else if(mode_==Mode::Sideworld){labels[0]="LEFT";labels[1]="JUMP";labels[2]="RECOVER";labels[3]="RIGHT";}
+ else if(mode_==Mode::Sideworld){labels[0]="LEFT";labels[1]=frameStatus_.scene>=3?"ACT/JUMP":"JUMP";labels[2]="RECOVER";labels[3]="RIGHT";}
  else{labels[0]="STOP";labels[1]="SURVEY";labels[2]="CAMP";labels[3]="CENTER";}
  for(int b=0;b<4;++b){fill(y,x,n,out,b*80,216,1,24,rgb565(33,54,65));text(y,x,n,out,b*80+9,225,labels[b],ink);}}
- if(frameStatus_.complete&&!paused_){fill(y,x,n,out,38,82,244,52,panel);text(y,x,n,out,62,94,expeditionCompleted()==expeditionTotal()?"EXPEDITION COMPLETE":"STAGE COMPLETE",accent);text(y,x,n,out,50,113,"MENU: REPLAY OR NEXT SCENE",ink);}
+ if(frameStatus_.complete&&!paused_&&(mode_!=Mode::Aviator||frameStatus_.scene<3||frameStatus_.grounded)){fill(y,x,n,out,38,82,244,52,panel);text(y,x,n,out,62,94,expeditionCompleted()==expeditionTotal()?"EXPEDITION COMPLETE":"STAGE COMPLETE",accent);text(y,x,n,out,50,113,"MENU: REPLAY OR NEXT SCENE",ink);}
  if(!paused_)return;
  for(int i=0;i<n;++i)out[i]=dim(out[i]);
  if(help_){fill(y,x,n,out,12,24,296,184,panel);text(y,x,n,out,24,34,modeName(mode_),accent);const char* rows[8];

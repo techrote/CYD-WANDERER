@@ -1,0 +1,58 @@
+# Sideworld rolling coverage — measured selection
+
+**Experimental / Draft / HOLD.** Retain the rolling coverage implementation as the ordinary Balanced renderer for the five successor stages. It reproduces the retained previous Balanced path and Reference pixels, uses the same 27,604-byte mode object, and reduces measured host preparation plus raster time in every tested scene and process group. Physical ESP32 timing remains NOT RUN.
+
+## Exact source and evidence
+
+This result belongs to source commit `cdc8403a8d6ea447ba04b97158aef240cfff8c2f`, not to a later documentation commit or the predecessor's archived binaries.
+
+- [Exact-source Actions run 48173646975](https://github.com/techrote/CYD-WANDERER/actions/runs/48173646975).
+- [Native job 147857815918](https://github.com/techrote/CYD-WANDERER/actions/runs/48173646975/job/147857815918), successful on 2026-12-08.
+- [Native evidence artifact 16223153272](https://github.com/techrote/CYD-WANDERER/actions/runs/48173646975/artifacts/16223153272), named `expeditions-native-cdc8403a8d6ea447ba04b97158aef240cfff8c2f`.
+- The native job generates `build/benchmarks/sideworld-coverage/comparison.json`, `all-raw-samples.csv`, per-process raw CSVs and logs, both executable hashes, compiler flags and source hashes. The workflow uploads the native, benchmark and visual-review directories; extraction must verify the resulting inventory.
+
+The Actions artifact listing reported 6,356,443 bytes and SHA-256 `9ab5686658e5cf546e1197e3516c29658e87fb501e60bad2c867ce4f3e7d38a1`. That listing is metadata; it is not a substitute for the parent delivery's independent download, extraction and inventory verification.
+
+## What changed
+
+The previous new-stage Balanced path sampled neighboring geometry independently for each output pixel. The rolling path carries the overlapping left/right source samples forward across the row. Each source sample packs RGB565 colour and an explicit coverage value from zero to 256. Coverage is necessary because the same ladder hole or translucent water sample can lie over different decorative backgrounds at adjacent output pixels.
+
+Four small integer sample values replace repeated source work. There is no image, row cache, second world, heap allocation or additional mode field. Frozen prepared state remains read-only while joined workers render separate rows. Arbitrary valid spans have their own initial samples and reproduce the full-row output.
+
+Reference remains the independent unoptimized path. `SIDEWORLD_ROLLING_COVERAGE=0` selects the retained previous Balanced path solely for the engineering comparison; ordinary builds use one. Fast remains a distinct nearest-sampled quality and is not used to establish a matched-quality speedup.
+
+Conservative full-frame occupancy-query budgets are 1,536,000 for the retained Balanced path, 616,320 for rolling Balanced, and 1,228,800 for Reference. These are source-owned bounds, not instrumented counts or measured CPU cycles.
+
+## Matched measurement
+
+Both binaries were compiled from identical source with C++17, O2, pthreads, no fast-math and disabled floating-point contraction; only the comparison macro differed. Each scene pose came from 1,550 ordinary fixed-step route inputs at seed `0x12345678`. Output was 320 by 240, alpha 0.37, optional parallax enabled, and identical guidance. Neither variant edits game state to choose a view.
+
+The host was an Intel Xeon 6975P-C; the process was pinned to available CPU 0. Four process groups used retained/rolling/rolling/retained order. Each process warmed eight frames, then used 64 internal Reference/Balanced/Balanced/Reference samples per scene. This produced 256 Balanced observations for each variant and scene, with 5,120 complete raw quality samples overall. Hashing happened outside the measured prepare/raster interval. All frame hashes, including Reference, had to agree before a timing result could be admitted.
+
+The table reports milliseconds. Percentiles use nearest rank. Every observation, including long tails, remains in the raw data. These are warm host measurements on a shared runner; cold startup, LCD transport, touch servicing, physical concurrency and sustained displayed FPS are outside this interval.
+
+| Stage | Previous Balanced median | Rolling median | Median time reduction | Rolling p95 | Rolling p99 | Previous / rolling |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Glass Strata | 2.13997 | 1.19875 | 43.98% | 1.22139 | 1.23308 | 1.785 |
+| Fungal Aqueduct | 2.79155 | 1.76972 | 36.60% | 1.78983 | 1.83244 | 1.577 |
+| Counterweight Works | 2.70633 | 1.77233 | 34.51% | 1.79956 | 1.84168 | 1.527 |
+| Aurora Causeway | 2.22432 | 1.34375 | 39.59% | 1.37609 | 1.40913 | 1.655 |
+| Lantern Engine Vault | 2.75995 | 1.81369 | 34.29% | 1.84250 | 1.95996 | 1.522 |
+
+All four paired process groups favored rolling in every stage. This does not erase variation: Fungal Aqueduct's longest rolling sample was 2.24095 ms and the final vault's was 2.17030 ms. The JSON retains both variants' minima, maxima and paired group ratios.
+
+## Correctness independent of timing
+
+The same exact-source native lane passed 83,294 preserved Sideworld checks and 227,838 successor checks. The successor witness completed eleven routes through direct binary Input, actual InputRouter keyboard events and one-contact footer/swipe events with identical authority on every tick. New focused snapshots exercise a physically closed gate, real passable shallow water, a ladder interior and a missed causeway jump into the lower void. Reference and Balanced pixels match at those views and at ordinary route transitions; arbitrary split spans and guard words are also checked.
+
+The source includes actual joined native-thread row comparison and zero hot-path allocation checks. These do not qualify physical FreeRTOS, DMA or touchscreen timing. The earlier 227,678-check run belongs to the source before the four additional coverage snapshots; the later count is not a replacement label for that earlier source.
+
+## Reproduce and limits
+
+From the successor experiment directory:
+
+```sh
+python3 sideworld/compare_coverage.py --output build/benchmarks/sideworld-coverage
+```
+
+The runner requires exact output equality and unchanged mode size, retains unfavorable ratios, and records the source, binaries, host and flags. No general Xtensa speedup is claimed from x86 measurements. The classic ESP32 target must still be evaluated at its stock CPU and SPI clocks using the published physical-evaluation procedure; no board access was authorized or performed here.

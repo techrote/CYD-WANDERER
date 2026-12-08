@@ -36,18 +36,20 @@ def execute(command, log, env=None):
 
 def visuals(directory):
     from PIL import Image, ImageDraw
-    atlas = Image.new("RGB", (1280, 5 * 270), (10, 17, 28))
+    atlas = Image.new("RGB", (1920, 5 * 270), (10, 17, 28))
     draw = ImageDraw.Draw(atlas)
     for row, (scene, name) in enumerate(NAMES.items()):
         steps = sorted(directory.glob(f"scene-{scene}-step-*.ppm"))
-        choices = [directory / f"scene-{scene}-opening.ppm", steps[0],
+        choices = [directory / f"scene-{scene}-opening.ppm",
+                   directory / f"scene-{scene}-landmark-0.ppm", steps[0],
+                   directory / f"scene-{scene}-landmark-1.ppm",
                    steps[-1], directory / f"scene-{scene}-final.ppm"]
         for col, path in enumerate(choices):
             with Image.open(path) as frame:
                 atlas.paste(frame, (col * 320, row * 270 + 30))
                 frame.save(directory / (path.stem + ".png"))
             draw.text((col * 320 + 8, row * 270 + 9),
-                      f"{name} / {['opening', 'upper route', 'last mechanism', 'complete'][col]}",
+                      f"{name} / {['opening', 'route structure', 'upper route', 'interior', 'last mechanism', 'complete'][col]}",
                       fill=(213, 229, 229))
     atlas.save(directory / "sideworld-expeditions-atlas.png")
     shaft = directory / "scene-5-shaft.ppm"
@@ -55,19 +57,36 @@ def visuals(directory):
         with Image.open(shaft) as frame:
             frame.save(directory / "scene-5-shaft.png")
     # Source pixel previews for independent review when a local executor is absent.
-    for name in ["scene-3-step-0.png", "scene-4-step-0.png", "scene-5-shaft.png",
-                 "scene-6-step-0.png", "scene-7-step-0.png"]:
-        path = directory / name
+    def emit_preview(path):
         if path.exists():
-            print("SIDEWORLD_VISUAL_PREVIEW " + json.dumps({"file": name, "width": 320,
-                  "height": 240, "sha256": sha(path),
+            with Image.open(path) as picture:
+                width, height = picture.size
+            print("SIDEWORLD_VISUAL_PREVIEW " + json.dumps({"file": path.name, "width": width,
+                  "height": height, "sha256": sha(path),
                   "png_base64": base64.b64encode(path.read_bytes()).decode("ascii")}))
+    for name in ["scene-3-step-0.png", "scene-3-landmark-0.png",
+                 "scene-4-step-0.png", "scene-4-landmark-1.png", "scene-5-shaft.png",
+                 "scene-6-step-0.png", "scene-6-landmark-0.png",
+                 "scene-7-step-0.png", "scene-7-landmark-1.png"]:
+        emit_preview(directory / name)
     movies = []
     for prefix, fps in [("scene-3-motion", 12), ("scene-7-motion", 12), ("slow-motion", 30)]:
         paths = sorted(directory.glob(prefix + "-*.ppm"))
         if not paths:
             raise RuntimeError(f"Missing implementation motion frames: {prefix}")
         frames = [Image.open(path).convert("RGB") for path in paths]
+        if prefix == "slow-motion":
+            sheet = Image.new("RGB", (960, 520), (10, 17, 28))
+            notes = ImageDraw.Draw(sheet)
+            for slot in range(6):
+                frame_index = round(slot * (len(frames) - 1) / 5)
+                ox, oy = (slot % 3) * 320, (slot // 3) * 260
+                sheet.paste(frames[frame_index], (ox, oy + 20))
+                notes.text((ox + 6, oy + 5), f"Actual native frame {frame_index} / {frame_index / fps:.3f} s",
+                           fill=(213, 229, 229))
+            sheet.save(directory / "slow-motion-contact-sheet.png")
+            emit_preview(directory / "slow-motion-contact-sheet.png")
+            sheet.close()
         # GIF stores centiseconds: a repeating schedule preserves mean 12/30 fps.
         durations = [round((i + 1) * 1000 / fps / 10) * 10 -
                      round(i * 1000 / fps / 10) * 10 for i in range(len(frames))]
@@ -156,6 +175,27 @@ def benchmark_summary(directory):
     return data
 
 
+def slow_motion_summary(directory):
+    with (directory / "slow-camera.csv").open(newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    deltas = [float(row["delta_camera"]) * 8 for row in rows]
+    changed = [int(row["changed_pixels"]) for row in rows]
+    longest = run = 0
+    for count in changed:
+        run = 0 if count else run + 1
+        longest = max(longest, run)
+    summary = {"samples": len(rows), "fixed_hz": 60,
+               "precision_walk_cells_per_second": 1.2,
+               "camera_delta_pixels_min": min(deltas), "camera_delta_pixels_max": max(deltas),
+               "changed_pixels_min": min(changed), "changed_pixels_max": max(changed),
+               "longest_identical_frame_run_ticks": longest,
+               "source": "actual fixed-step positions and RGB565 frame comparison",
+               "physical_motion_feel": "NOT RUN"}
+    (directory / "slow-camera-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print("SIDEWORLD_SLOW_CAMERA_SUMMARY " + json.dumps(summary))
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT.parent / "build" / "sideworld-expeditions" / "evidence")
@@ -199,6 +239,7 @@ def main():
         raise RuntimeError("Incomplete native campaign evidence")
     movies = visuals(output)
     benchmark_summary(output)
+    slow_motion_summary(output)
     sources = [ROOT / x for x in ["sideworld.cpp", "sideworld.hpp", "expedition_world.hpp",
                                   "expedition_fixtures.hpp", "qualify_expeditions.cpp", "run_expeditions.py"]]
     sources += [ROOT.parent / "common" / x for x in ["contracts.hpp", "input.hpp"]]

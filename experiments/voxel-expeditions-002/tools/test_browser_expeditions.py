@@ -29,7 +29,7 @@ class ExpeditionQualification(BrowserQualification):
         values = []
         for mode, count in enumerate(expected):
             for scene in range(1 if mode == 2 else 3, count):
-                self.select(mode, scene, 103 if mode == 2 else 0x12345678)
+                self.select(mode, scene, 0x12345678)
                 pair = self.page.evaluate("""() => {
                     const a=window.lab.api;a.quality(0);window.lab.draw(1);const reference=window.lab.status().hash;
                     a.quality(1);window.lab.draw(1);return {reference,balanced:window.lab.status().hash};
@@ -123,8 +123,8 @@ class ExpeditionQualification(BrowserQualification):
         events=[]
         for row in source:
             kind=row.get("event",row.get("kind"))
-            events.append({"kind":kind,"down":int(row.get("down",0)),"x":int(row.get("x",0)),
-                           "y":int(row.get("y",0)),"valid":int(row.get("valid",1))})
+            events.append({"kind":kind,"down":int(row.get("down") or 0),"x":int(row.get("x") or 0),
+                           "y":int(row.get("y") or 0),"valid":int(row.get("valid") or 1)})
         state=self.page.evaluate("""events=>{
           let count=0;
           for(const e of events){
@@ -252,6 +252,31 @@ class ExpeditionQualification(BrowserQualification):
         self.check("interactive matched renderer laboratory and raw phase export",
                    {"raw_rows":len(comparison["raw"]),"reference_balanced_exact":True,"scope":comparison["scope"]})
 
+
+    def packaged_replays(self):
+        index_path=self.web/"media/replays/INDEX.json"
+        if not index_path.is_file():return
+        index=json.loads(index_path.read_text())
+        require(len(index)>=40,"Packaged replay library incomplete")
+        results=[]
+        for number,item in enumerate(index):
+            path=self.web/"media"/item["file"]
+            trace=json.loads(path.read_text())
+            if number==0:
+                self.page.locator("#replay-file").set_input_files({"name":path.name,"mimeType":"application/json","buffer":path.read_bytes()})
+                self.page.wait_for_function("!document.getElementById('replay-stop').hidden")
+            else:self.page.evaluate("v=>window.lab.startReplay(v)",trace)
+            final=self.page.evaluate("n=>window.lab.replayTicks(n+1)",trace["ticks"])
+            require(final["ticks"]==trace["ticks"] and final["complete"] and final["collected"]==final["total"],
+                    "Packaged ordinary-input replay incomplete: "+str(item)+" "+str(final))
+            if trace.get("final"):
+                require(all(final[k]==trace["final"][k] for k in ("x","y","z","ticks","collected","complete")),
+                        "Packaged replay final state differs: "+path.name)
+            results.append({"file":item["file"],"sha256":sha256(path),"final":final})
+        (self.output/"packaged-replays.json").write_text(json.dumps(results,indent=2)+"\n")
+        self.check("all forty packaged route files play through actual controller and bounded replay UI",
+                   {"routes":len(results),"scope":"accelerated fixed ticks through ordinary input, no state setters"})
+
     def playthroughs(self):
         super().playthroughs()
         for scene in range(3,8):
@@ -274,9 +299,11 @@ class ExpeditionQualification(BrowserQualification):
             self.other_pointer_replay(2,scene,NATIVE/f"isometric-test_expedition-captures/mesa-{scene}-pointer.csv")
         self.scaled_landing()
         self.progress_and_replay()
+        self.packaged_replays()
 
 if __name__=="__main__":
     args=arguments()
+    if (args.web_dir/"media/evidence").is_dir():NATIVE=args.web_dir/"media/evidence"
     legacy=ROOT.parent/"voxel-tangents-001"
     # The qualified predecessor traces remain immutable and separately named.
     if args.flight_traces==ROOT/"aviator/evidence":args.flight_traces=legacy/"aviator/evidence"

@@ -17,7 +17,7 @@ general three-dimensional voxel volume.
 | A/D or Left/Right; hold either scene half or footer LEFT/RIGHT | Walk with acceleration and braking |
 | Space / Action; upward steering swipe | Jump, begin a ladder climb, or operate a nearby unrestored lever |
 | Up/Down while at a ladder | Climb upward or reverse downward |
-| Shared Brake key while walking | Precision walking at 1.2 cells per second |
+| Shift while walking | Precision walking at 1.2 cells per second |
 | E / Recover footer | Return to the last safe relay or lever checkpoint |
 | C | Center the camera without changing world position |
 | Parent menu / Escape / BOOT after startup | Pause, controls, quality and scenario selection |

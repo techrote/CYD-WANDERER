@@ -627,10 +627,17 @@ void Aviator::prepareParallel(float alpha,const RenderSettings& settings,
         ? int(clamp<int64_t>(side/(forward/100+1),-120,120))
         : direction*128;
     guidanceX_=int16_t(Width/2+offset);
-    if(scene_>=OriginalSceneCount&&goal.kind==Challenge::Viewpoint&&
-       int64_t(dx)*dx+int64_t(dz)*dz<int64_t(8*Q)*int64_t(8*Q)) {
-        const int delta=int(int16_t(uint16_t(goal.heading-frame_.heading)));
-        guidanceX_=int16_t(Width/2+clamp(delta/100,-128,128));
+    if(scene_>=OriginalSceneCount&&goal.kind==Challenge::Viewpoint) {
+        // Keep directing the pilot to the actual inspection volume until the
+        // rendered craft is inside it. Switching to landmark heading at eight
+        // horizontal cells could strand a human outside the five-cell sphere.
+        const int64_t gx=dx/256,gz=dz/256;
+        const int64_t gy=(int64_t(goal.altitude)*Q-frame_.altitude)/256;
+        const int64_t radius=int64_t(goal.radius)*256;
+        if(gx*gx+gz*gz+gy*gy<=radius*radius) {
+            const int delta=int(int16_t(uint16_t(goal.heading-frame_.heading)));
+            guidanceX_=int16_t(Width/2+clamp(delta/100,-128,128));
+        }
     }
 }
 

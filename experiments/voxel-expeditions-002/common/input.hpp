@@ -48,6 +48,7 @@ class InputRouter {
       else if(y<16&&x>=272)capture_=Capture::Menu;
       else if(y>=216){capture_=Capture::Footer;footer_=x/80;}
       else if(mode_==Mode::Aviator&&expeditionActions_&&x>=264&&y>=176&&y<203)capture_=Capture::Secondary;
+      else if(expeditionActions_&&y<(mode_==Mode::Aviator?40:28)){capture_=Capture::None;} // new-chapter objective strip is UI, never terrain picking
       else if(y>=16){capture_=Capture::World;}
       return;
     }

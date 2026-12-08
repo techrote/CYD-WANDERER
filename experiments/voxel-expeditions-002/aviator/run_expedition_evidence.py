@@ -49,7 +49,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "build/aviator-expedition-evidence")
     parser.add_argument("--cxx", default=os.environ.get("CXX", "g++"))
     parser.add_argument("--no-video", action="store_true", help="Explicitly omit movies; never label that scope as recorded")
-    parser.add_argument("--emit-previews", action="store_true", help="Print five small real-frame PNGs for remote visual review")
+    parser.add_argument("--emit-previews", action="store_true", help="Print high-survey and close-exit frames plus the native-size atlas for remote visual review")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists() and any(output.iterdir()):
@@ -62,6 +62,7 @@ def main():
         "cpu": platform.processor(), "machine": platform.machine(), "platform": platform.platform(),
         "python": platform.python_version(), "videos_requested": not args.no_video,
     }
+    studies = {}
     try:
         report["git_head"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         report["git_tree"] = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip()
@@ -77,6 +78,11 @@ def main():
             report["commands"].append({"argv": [str(v) for v in command], "returncode": result.returncode,
                                        "elapsed_seconds": time.monotonic() - started})
             if result.returncode:
+                if stderr is not None and hasattr(stderr, "name"):
+                    stderr.flush()
+                    failure = Path(stderr.name).read_text(errors="replace")[-16000:]
+                    if failure:
+                        print("AVIATOR_FAILURE_STDERR", Path(stderr.name).name, failure, flush=True)
                 raise RuntimeError(f"command failed ({result.returncode}): {command[0]}")
         compiler = shlex.split(args.cxx)
         flags = ["-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-fno-fast-math",
@@ -87,6 +93,7 @@ def main():
             "inspect-camera": ("aviator/inspect_camera.cpp", False),
             "bench-expedition": ("aviator/bench_expedition.cpp", False),
             "test-discoveries": ("aviator/test_discoveries.cpp", True),
+            "test-contour-counters": ("aviator/test_contour_counters.cpp", True),
         }
         for name, (source, engine) in programs.items():
             command = compiler + flags + (["-DTANGENT_ONLY=0"] if engine else [])
@@ -97,11 +104,12 @@ def main():
             ("inspect-camera", [output / "camera"], "camera-study.json"),
             ("bench-expedition", [output / "flight-phase-samples.csv"], "flight-phase-summary.json"),
             ("test-discoveries", [output / "traces"], "optional-routes.json"),
+            ("test-contour-counters", [], "contour-counters.json"),
         ]
         for name, arguments, filename in jobs:
             with (output / filename).open("wb") as out, (output / (name + ".stderr.txt")).open("wb") as err:
                 run([output / "bin" / name, *arguments], stdout=out, stderr=err)
-            json.loads((output / filename).read_text())
+            studies[name] = json.loads((output / filename).read_text())
         videos = []
         if not args.no_video:
             report["ffmpeg"] = subprocess.check_output(["ffmpeg", "-version"], text=True).splitlines()[0]
@@ -110,9 +118,11 @@ def main():
             for scene, kind, rate in requests:
                 stem = f"aviator-{scene}-{kind}"
                 movie = output / (stem + ".mp4")
-                recorder = [output / "bin/record-expedition", str(scene), kind, output / "stills"]
-                # Full-key traces and pointer traces come from their dedicated
-                # qualification witnesses; a movie never substitutes for them.
+                controls = output / "traces" / (stem + "-controls.csv")
+                recorder = [output / "bin/record-expedition", str(scene), kind, output / "stills", controls]
+                # Dedicated key/pointer witnesses remain the complete browser
+                # replay qualification. Motion probes additionally record their
+                # decoded controls and actual pose/pixel changes at every frame.
                 encode = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe",
                           "-vcodec", "ppm", "-framerate", str(rate), "-i", "-", "-an",
                           "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
@@ -129,9 +139,18 @@ def main():
                                            "producer_returncode": producer_status, "encoder_returncode": encode_status,
                                            "elapsed_seconds": time.monotonic() - started})
                 if producer_status or encode_status:
+                    for suffix in ("-recording.json", "-encode.stderr.txt"):
+                        detail = (output / (stem + suffix)).read_text(errors="replace")
+                        print("AVIATOR_MOVIE_FAILURE", stem + suffix, detail[-12000:], flush=True)
                     raise RuntimeError(f"movie failed: {stem}: producer {producer_status}, encoder {encode_status}")
                 metadata = json.loads((output / (stem + "-recording.json")).read_text())
-                assert metadata["frames"] > 0
+                assert metadata["frames"] > 0 and metadata["frame_trace_written"]
+                metadata["control_trace"] = str(controls.relative_to(output))
+                metadata["frame_trace"] = str(Path(str(controls) + ".frames.csv").relative_to(output))
+                metadata["control_trace_scope"] = (
+                    "actual pointer events after known-released scene initialization" if kind == "pointer" else
+                    "actual keyboard vectors after known-released scene initialization" if kind == "keys" else
+                    "decoded ordinary pointer vectors after one cruise-stop key edge and anchor contact")
                 if kind in {"keys", "pointer"}:
                     assert metadata["complete"]
                 if kind == "idle":
@@ -142,7 +161,7 @@ def main():
         # carry their actual course title and UI; the atlas does not rescale.
         atlas_frames = []
         for scene in range(3, 8):
-            for label in ("keys-opening", "keys-stage-1", "keys-stage-3", "keys-final"):
+            for label in ("keys-opening", "keys-stage-2", "keys-stage-3", "keys-final"):
                 path = output / "stills" / f"aviator-{scene}-{label}.ppm"
                 if path.exists():
                     atlas_frames.append((scene, label, read_ppm(path)[2]))
@@ -177,13 +196,58 @@ def main():
         report["result"] = "PASS"
         if args.emit_previews:
             for scene in range(3, 8):
-                path = output / "stills" / f"aviator-{scene}-keys-stage-3.png"
-                if path.exists():
-                    print("AVIATOR_PREVIEW_BASE64", path.name, base64.b64encode(path.read_bytes()).decode("ascii"), flush=True)
+                for label in ("keys-stage-2", "keys-stage-3"):
+                    path = output / "stills" / f"aviator-{scene}-{label}.png"
+                    if path.is_file():
+                        print("AVIATOR_PREVIEW_BASE64", path.name, base64.b64encode(path.read_bytes()).decode("ascii"), flush=True)
+            path = output / "flight-campaign-atlas.png"
+            if path.is_file():
+                print("AVIATOR_PREVIEW_BASE64", path.name, base64.b64encode(path.read_bytes()).decode("ascii"), flush=True)
     except Exception as error:
         report["result"] = "FAIL"
         report["error"] = f"{type(error).__name__}: {error}"
     (output / "receipt.json").write_text(json.dumps(report, indent=2) + "\n")
+    camera = studies.get("inspect-camera", {})
+    phases = studies.get("bench-expedition", {})
+    summary = {
+        "result": report["result"], "git_head": report.get("git_head"),
+        "cpu": report.get("cpu"), "compiler": report.get("compiler"),
+        "storage": studies.get("inspect-storage"),
+        "camera": {
+            "poses": camera.get("pose_count"),
+            "stable_pixels": camera.get("stable_pixel_comparisons"),
+            "dense_ray_samples": camera.get("dense_ray_samples"),
+            "terrain_disagreements": camera.get("terrain_disagreements"),
+            "sky_disagreements": camera.get("sky_disagreements"),
+            "pose_rows": [
+                {key: pose.get(key) for key in ("scene", "pose", "pitch_degrees",
+                    "reference_prepare_rows_hash_ms", "direct_ray_kernel_with_clock_ms",
+                    "terrain_without_ray_hit", "sky_with_eroded_ray_hit")}
+                for pose in camera.get("poses", [])
+            ],
+            "scope": camera.get("scope"),
+            "comparison_is_not_like_for_like_speedup": True,
+        },
+        "phases": {
+            "raw_records": phases.get("raw_records"),
+            "exact_frames": phases.get("reference_balanced_exact_frames"),
+            "fast_changed_frames": phases.get("fast_changed_frames_including_warmup"),
+            "scenes": [
+                {"scene": scene["scene"], "name": scene["name"],
+                 "qualities": [
+                    {key: quality[key] for key in ("quality", "prepare_us_p50",
+                        "rows_us_p50", "total_us_p50", "total_us_p95", "total_us_p99")}
+                    for quality in scene["qualities"]
+                 ]}
+                for scene in phases.get("scenes", [])
+            ],
+        },
+        "optional_routes": studies.get("test-discoveries"),
+        "prolonged_contour": studies.get("test-contour-counters"),
+        "videos": report.get("videos", []), "error": report.get("error"),
+        "physical_acceptance": "NOT RUN",
+    }
+    print("AVIATOR_EVIDENCE_SUMMARY", json.dumps(summary, separators=(",", ":")), flush=True)
     print(json.dumps({"result": report["result"], "output": str(output), "error": report.get("error")}))
     return 0 if report["result"] == "PASS" else 1
 

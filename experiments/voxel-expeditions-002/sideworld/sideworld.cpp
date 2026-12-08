@@ -395,14 +395,14 @@ void Sideworld::reset(uint8_t scene, uint32_t seed) {
     body_.grounded = true;
     previous_ = body_; checkpointX_ = body_.x; checkpointY_ = body_.y;
     cameraX_ = previousCameraX_ = 0;
-    cameraY_ = previousCameraY_ = clamp(body_.y - 17.5f, 0.0f, float(world_.height() - Height / CellPixels));
+    cameraY_ = previousCameraY_ = clamp(body_.y - (scene_ < 3 ? 17.5f : 22.0f), 0.0f, float(world_.height() - Height / CellPixels));
     prepare(1.0f, RenderSettings{});
 }
 void Sideworld::recover() {
     body_.x = checkpointX_; body_.y = checkpointY_; body_.vx = body_.vy = 0;
     body_.grounded = true; body_.coyote = body_.jumpBuffer = 0; body_.climbing = false; body_.climbCooldown = 0; previous_ = body_;
     cameraX_ = previousCameraX_ = clamp(body_.x - 15.0f, 0.0f, float(world_.width() - Width / CellPixels));
-    cameraY_ = previousCameraY_ = clamp(body_.y - 17.5f, 0.0f, float(world_.height() - Height / CellPixels));
+    cameraY_ = previousCameraY_ = clamp(body_.y - (scene_ < 3 ? 17.5f : 22.0f), 0.0f, float(world_.height() - Height / CellPixels));
     if (recoveries_ != 65535u) ++recoveries_;
 }
 void Sideworld::cancelInput() {
@@ -469,7 +469,9 @@ void Sideworld::tick(const Input& input) {
         std::abs(body_.y - exitY_) < 2.5f) complete_ = true;
     const float lookAhead = settings_.calm ? 0.0f : body_.vx * 0.34f;
     const float desiredX = clamp(body_.x - 16.0f + lookAhead, 0.0f, float(world_.width() - Width / CellPixels));
-    const float desiredY = clamp(body_.y - 17.5f, 0.0f, float(world_.height() - Height / CellPixels));
+    // New expeditions show more overhead route structure while keeping the feet
+    // above the shared footer. Legacy scenes keep their original framing.
+    const float desiredY = clamp(body_.y - (scene_ < 3 ? 17.5f : 22.0f), 0.0f, float(world_.height() - Height / CellPixels));
     cameraX_ += (desiredX - cameraX_) * 0.14f;
     cameraY_ += (desiredY - cameraY_) * 0.10f;
     if (input.pressed & Recenter) { cameraX_ = desiredX; cameraY_ = desiredY; }
