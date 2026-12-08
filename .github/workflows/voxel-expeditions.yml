@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: voxel-expeditions-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   PLATFORMIO_SETTING_ENABLE_TELEMETRY: 'no'
@@ -112,3 +112,47 @@ jobs:
             experiments/voxel-expeditions-002/.pio/build/*/*.elf
             experiments/voxel-expeditions-002/.pio/build/*/*.map
             experiments/voxel-expeditions-002/.pio/build/*/*.json
+
+
+  browser:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    defaults:
+      run:
+        working-directory: experiments/voxel-expeditions-002
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: expeditions-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: experiments/voxel-expeditions-002
+      - name: Install pinned Emscripten
+        run: |
+          git clone --depth 1 --branch 3.1.74 https://github.com/emscripten-core/emsdk.git /tmp/expeditions-emsdk
+          /tmp/expeditions-emsdk/emsdk install 3.1.74
+          /tmp/expeditions-emsdk/emsdk activate 3.1.74
+      - name: Build shared C++ core as offline embedded WASM
+        run: python tools/build.py web --emxx /tmp/expeditions-emsdk/upstream/emscripten/em++
+      - name: Install real browser and pinned driver
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Qualify original routes and new ordinary-control campaigns
+        run: python tools/test_browser_expeditions.py --browser ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expeditions-${{ matrix.browser }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            experiments/voxel-expeditions-002/build/web
+            experiments/voxel-expeditions-002/build/browser-${{ matrix.browser }}

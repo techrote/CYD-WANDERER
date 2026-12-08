@@ -1,0 +1,121 @@
+#include "control_fixture.hpp"
+#include <array>
+#include <cassert>
+#include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <memory>
+#include <string>
+using namespace tangents;
+using aviator::Aviator;
+
+static uint64_t emitFrame(Engine& engine,FILE* output) {
+    assert(engine.beginFrame(1.f));
+    std::array<uint16_t,Width> row{};
+    std::array<unsigned char,Width*3> rgb{};
+    uint64_t hash=1469598103934665603ull;
+    if(std::fprintf(output,"P6\n320 240\n255\n")<0)std::abort();
+    for(int y=0;y<Height;++y) {
+        engine.renderRow(y,0,Width,row.data());
+        for(unsigned x=0;x<Width;++x) {
+            const auto p=row[x];
+            hash^=p;hash*=1099511628211ull;
+            rgb[x*3]=uint8_t((p>>11)*255/31);
+            rgb[x*3+1]=uint8_t(((p>>5)&63)*255/63);
+            rgb[x*3+2]=uint8_t((p&31)*255/31);
+        }
+        if(std::fwrite(rgb.data(),1,rgb.size(),output)!=rgb.size())std::abort();
+    }
+    engine.endFrame();return hash;
+}
+static void still(Engine& engine,const std::string& directory,unsigned scene,const std::string& label) {
+    if(directory.empty())return;
+    const auto path=directory+"/aviator-"+std::to_string(scene)+"-"+label+".ppm";
+    FILE* file=std::fopen(path.c_str(),"wb");assert(file);
+    emitFrame(engine,file);assert(std::fclose(file)==0);
+}
+int main(int argc,char**argv) {
+    if(argc<3||argc>5) {
+        std::fprintf(stderr,"usage: record-expedition SCENE keys|pointer|slow|pitch|idle [STILLS_DIRECTORY] [TRACE_CSV]\n");
+        return 2;
+    }
+    const unsigned scene=unsigned(std::strtoul(argv[1],nullptr,10));
+    const std::string mode=argv[2],directory=argc>3?argv[3]:"";
+    if(scene>=Aviator::SceneCount||
+       (mode!="keys"&&mode!="pointer"&&mode!="slow"&&mode!="pitch"&&mode!="idle"))return 2;
+    const bool journey=mode=="keys"||mode=="pointer";
+    if(mode=="pointer"&&scene<Aviator::OriginalSceneCount)return 2;
+    auto engine=std::make_unique<Engine>();auto cue=std::make_unique<Aviator>();
+    assert(engine->select(Mode::Aviator,uint8_t(scene),aviator::FixtureSeed));
+    cue->reset(uint8_t(scene),aviator::FixtureSeed);
+    for(unsigned key=0;key<unsigned(Key::Count);++key)engine->key(Key(key),false);
+    engine->pointer(false,160,100,true);
+    aviator::KeyboardPilot keys;aviator::PointerPilot pointer;
+    std::ofstream trace;
+    if(argc>4) {
+        trace.open(argv[4]);assert(trace.good());
+        trace<<(mode=="pointer"?"tick,order,down,x,y,advance_us\n":"tick,x,y,throttle,held,pressed\n");
+    }
+    still(*engine,directory,scene,mode+"-opening");
+    if(!journey) {
+        // Stop using the ordinary cruise button, then retain the actual world
+        // position. Neither pause cancellation nor a state setter stages poses.
+        Input stop;stop.pressed=Action;
+        aviator::deliverKeys(*engine,stop);engine->advance(16667);cue->tick(stop);
+        aviator::deliverKeys(*engine,{});
+        engine->pointer(true,160,100,true);
+    }
+    unsigned frames=0,tick=0,finished=0,stage=cue->missionStage();
+    uint64_t sequenceHash=1469598103934665603ull,firstHash=0;
+    unsigned changedFrames=0;
+    const unsigned limit=journey?18000u:mode=="pitch"?600u:720u;
+    const unsigned stride=journey?4u:1u; // 15 fps journeys, full 60 Hz calm-motion probes.
+    for(;tick<limit;++tick) {
+        Input delivered;
+        if(journey&&engine->status().complete) {
+            if(mode=="pointer")pointer.finish(*engine,cue->status().ticks);
+            aviator::deliverKeys(*engine,{});
+            engine->advance(16667);cue->tick({});
+            if(++finished>120)break;
+        } else if(mode=="keys") {
+            delivered=keys.next(*cue);
+            aviator::deliverKeys(*engine,delivered);engine->advance(16667);cue->tick(delivered);
+        } else if(mode=="pointer") {
+            delivered=pointer.step(*engine,*cue,trace.is_open()?&trace:nullptr);
+        } else {
+            int x=160,y=100;
+            if(mode=="slow") {x=161;delivered.x=1.f/64;}
+            if(mode=="pitch") {
+                delivered.y=tick<240?1.f:tick<480?-1.f:0.f;
+                y=100-int(delivered.y*56);
+            }
+            engine->pointer(true,x,y,true);
+            engine->advance(16667);cue->tick(delivered);
+        }
+        if(!aviator::sameFlight(engine->status(),cue->status())){
+            std::fprintf(stderr,"recording controller mismatch scene=%u mode=%s tick=%u\n",scene,mode.c_str(),tick);return 3;
+        }
+        assert(cue->invariant());
+        if(trace.is_open()&&mode!="pointer")
+            trace<<tick<<','<<delivered.x<<','<<delivered.y<<','<<delivered.throttle<<','<<delivered.held<<','<<delivered.pressed<<'\n';
+        if(cue->missionStage()!=stage){
+            stage=cue->missionStage();
+            still(*engine,directory,scene,mode+"-stage-"+std::to_string(stage));
+        }
+        if(tick&&tick%720==0)still(*engine,directory,scene,mode+"-tick-"+std::to_string(tick));
+        if(mode=="pitch"&&(tick==120||tick==360||tick==599))
+            still(*engine,directory,scene,"pitch-"+std::to_string(tick));
+        if(tick%stride==0){
+            const uint64_t hash=emitFrame(*engine,stdout);
+            if(frames==0)firstHash=hash;else if(hash!=firstHash)++changedFrames;
+            sequenceHash^=hash;sequenceHash*=1099511628211ull;++frames;
+        }
+    }
+    if(journey&&!engine->status().complete){
+        std::fprintf(stderr,"recording route incomplete scene=%u mode=%s ticks=%u\n",scene,mode.c_str(),tick);return 4;
+    }
+    still(*engine,directory,scene,mode+"-final");
+    if(std::fflush(stdout)!=0)return 5;
+    const auto state=engine->status();
+    std::fprintf(stderr,"{\"scene\":%u,\"seed\":%u,\"mode\":\"%s\",\"frames\":%u,\"ticks\":%u,\"simulation_hz\":60,\"recording_fps\":%u,\"source\":\"Engine.renderRow RGB565 via ordinary controller events\",\"sequence_hash\":\"%016llx\",\"changed_frames_vs_first\":%u,\"complete\":%s,\"collisions\":%u,\"physical_timing\":false}\n",scene,aviator::FixtureSeed,mode.c_str(),frames,tick,60/stride,(unsigned long long)sequenceHash,changedFrames,state.complete?"true":"false",state.collisions);
+}

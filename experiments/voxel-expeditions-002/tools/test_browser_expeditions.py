@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Qualify new expeditions through the actual offline WASM InputRouter.
+
+Legacy eight-route checks remain in test_browser.py. New CSV routes drive
+registered DOM keyboard listeners or the C++ pointer boundary, never lab_step.
+Accelerated fixed-tick replay is explicitly distinct from elapsed human play.
+"""
+from __future__ import annotations
+import base64
+import csv
+import json
+import time
+from pathlib import Path
+from test_browser import BrowserQualification, arguments, require, sha256, ROOT
+
+NATIVE = ROOT / "build/native"
+
+class ExpeditionQualification(BrowserQualification):
+    def __init__(self, args):
+        super().__init__(args)
+        self.report["successor_test_script_sha256"] = sha256(Path(__file__))
+        self.report["new_routes"] = []
+
+    def renderer_and_lifecycle(self):
+        super().renderer_and_lifecycle()
+        expected = [8, 8, 4]
+        counts = self.page.evaluate("[0,1,2].map(m=>window.lab.api.modeScenes(m))")
+        require(counts == expected, "Unexpected public campaign scene inventory")
+        values = []
+        for mode, count in enumerate(expected):
+            for scene in range(1 if mode == 2 else 3, count):
+                self.select(mode, scene, 103 if mode == 2 else 0x12345678)
+                pair = self.page.evaluate("""() => {
+                    const a=window.lab.api;a.quality(0);window.lab.draw(1);const reference=window.lab.status().hash;
+                    a.quality(1);window.lab.draw(1);return {reference,balanced:window.lab.status().hash};
+                }""")
+                require(pair["reference"] == pair["balanced"], "New scene Reference/Balanced pixels differ")
+                values.append({"mode": mode, "scene": scene, **pair})
+                self.capture(f"mode{mode}-scene{scene}-opening")
+        require(len({v["balanced"] for v in values}) == 13, "New scenes should have distinct rendered geometry")
+        self.check("all thirteen new authored scenes, exact Reference/Balanced pixels", values)
+
+    @staticmethod
+    def rows(path):
+        require(path.is_file(), "Missing source-bound native control trace: " + str(path))
+        with path.open(newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    @staticmethod
+    def key_rows(rows):
+        return [{"x": float(r.get("input_x", r.get("x", 0))),
+                 "y": float(r.get("input_y", r.get("y", 0))),
+                 "throttle": float(r.get("throttle", 0)),
+                 "held": int(r["held"]), "pressed": int(r["pressed"])} for r in rows]
+
+    def key_replay(self, mode, scene, path, suffix=""):
+        source = self.rows(path)
+        rows = self.key_rows(source)
+        self.page.evaluate("""()=>{for(let k=0;k<10;++k)window.lab.api.key(k,0);window.lab.api.pointer(0,0,0,0);}""")
+        self.select(mode, scene, 103 if mode == 2 else 0x12345678)
+        self.page.evaluate("""()=>{window.lab.api.calm(0);window.lab._routeKeys=Array(10).fill(false);}""")
+        started = time.perf_counter()
+        middle = len(rows)//2
+        for part, inputs in (("middle",rows[:middle]),("complete",rows[middle:])):
+            state = self.dom_keys(inputs)
+            self.capture(f"mode{mode}-scene{scene}{suffix}-keyboard-{part}")
+        require(state["ticks"] == len(rows), "New keyboard replay fixed tick count differs")
+        require(state["complete"] and state["collected"] == state["total"], "New keyboard route incomplete: " + str(state))
+        last=source[-1]
+        if mode == 1:
+            require(abs(state["x"]-float(last["player_x"]))<.0001 and abs(state["y"]-float(last["player_y"]))<.0001,
+                    "Sideworld native/DOM-keyboard final position differs")
+        if mode == 2:
+            require(abs(state["x"]-float(last["x"]))<.0001 and abs(state["z"]-float(last["z"]))<.0001,
+                    "Mesa native/DOM-keyboard final position differs")
+        item={"mode":mode,"scene":scene,"variant":suffix or "mandatory","trace":str(path),
+              "trace_sha256":sha256(path),"input_ticks":len(rows),"result":state,
+              "elapsed_execution_ms":(time.perf_counter()-started)*1000,
+              "controller":"DOM KeyboardEvent through actual registered listener and C++ InputRouter",
+              "clock":"accelerated fixed 60 Hz; not human play duration"}
+        self.report["new_routes"].append(item)
+        self.check(f"new ordinary DOM-keyboard route mode{mode} scene{scene}{suffix}",item)
+        return state
+
+    def dom_keys(self, rows):
+        return self.page.evaluate("""rows=>{
+            const codes=['KeyA','KeyD','KeyW','KeyS','Space','KeyE','ShiftLeft','KeyC','Equal','Minus'];
+            let previous=window.lab._routeKeys||Array(10).fill(false);
+            for(let n=0;n<rows.length;++n){const r=rows[n],bits=r.held|r.pressed;
+                const next=[r.x<0,r.x>0,r.y>0,r.y<0,!!(bits&1),!!(bits&2),!!(r.held&4),!!(bits&8),r.throttle>0,r.throttle<0];
+                for(let k=0;k<10;++k)if(next[k]!==previous[k])window.dispatchEvent(new KeyboardEvent(next[k]?'keydown':'keyup',{code:codes[k],bubbles:true,cancelable:true}));
+                previous=next;window.lab.api.advance(16667);if(n%60===0)window.lab.draw(1);
+            }window.lab._routeKeys=previous;window.lab.sync();window.lab.draw(1);return window.lab.status();
+        }""",rows)
+
+    def pointer_replay(self, scene, path):
+        rows=self.rows(path)
+        self.page.evaluate("()=>{for(let k=0;k<10;++k)window.lab.api.key(k,0);window.lab.api.pointer(0,0,0,0);}")
+        self.select(0,scene)
+        events=[{k:int(row[k]) for k in ("down","x","y","advance_us")} for row in rows]
+        state=self.page.evaluate("""events=>{
+            let ticks=0;
+            for(const e of events){if(e.down<0){window.lab.api.advance(e.advance_us);if(++ticks%60===0)window.lab.draw(1);}
+              else window.lab.api.pointer(e.down,e.x,e.y,1);}
+            window.lab.sync();window.lab.draw(1);return window.lab.status();
+        }""",events)
+        expected=sum(1 for e in events if e["down"]<0)
+        require(state["ticks"]==expected and state["complete"] and state["collisions"]==0,
+                "Single-contact flight pointer route did not complete cleanly")
+        require(state["clearance"]<=3.25 and state["speed"]<.5,"Flight completion is not a settled landing")
+        self.capture(f"mode0-scene{scene}-pointer-landed")
+        item={"mode":0,"scene":scene,"trace_sha256":sha256(path),"events":len(events),"input_ticks":expected,
+              "controller":"actual C++ InputRouter pointer boundary; one contact; no pose setters","result":state}
+        self.report["new_routes"].append(item)
+        self.check(f"new single-contact pointer flight and real landing scene{scene}",item)
+
+    def scaled_landing(self):
+        path=NATIVE/"aviator-test_expedition-captures/sector-3-keys.csv"
+        rows=self.key_rows(self.rows(path))
+        require(rows[-1]["pressed"]&2,"Expected final landing confirmation control")
+        for width in (1280,680):
+            self.page.set_viewport_size({"width":width,"height":1000})
+            self.page.evaluate("()=>{for(let k=0;k<10;++k)window.lab.api.key(k,0);}")
+            self.select(0,3)
+            self.page.evaluate("window.lab._routeKeys=Array(10).fill(false)")
+            before=self.dom_keys(rows[:-1])
+            require(not before["complete"] and before["speed"]<.5 and before["clearance"]<=3.25,
+                    "Ordinary approach did not reach the landing confirmation fixture")
+            self.pointer_click(288,190)
+            after=self.advance(1)
+            require(after["complete"],"Actual scaled LAND tap failed")
+        self.page.set_viewport_size({"width":1280,"height":1000})
+        self.check("actual scaled browser LAND control after full ordinary approach",{"widths":[1280,680]})
+
+    def progress_and_replay(self):
+        for mode,total in ((0,5),(1,5),(2,3)):
+            self.page.evaluate("m=>window.lab.api.mode(m)",mode)
+            s=self.status()
+            require(s["campaign_done"]==total,"Campaign completion bits missing")
+            self.page.locator("#campaign").click()
+            s=self.status()
+            require(s["scene"]==(1 if mode==2 else 3) and s["campaign_done"]==total and s["ticks"]==0,
+                    "Completed expedition replay did not retain journal/reset entrance")
+        self.check("all new campaigns complete and replayable with retained chapter journal")
+
+        payload=self.page.evaluate("window.lab.api.save()")
+        before=self.status()
+        wrong=payload[:12]+("0" if payload[12]!="0" else "1")+payload[13:]
+        require(not self.page.evaluate("p=>window.lab.api.load(p)",wrong),"Corrupt progress accepted")
+        require(self.page.evaluate("window.lab.api.save()")==payload,"Corrupt progress altered retained state")
+        invalid={"format":"CYD-VOXEL-EXPEDITIONS-002-PROGRESS","version":1,"payload":wrong}
+        self.page.locator("#save-file").set_input_files({"name":"invalid.json","mimeType":"application/json","buffer":json.dumps(invalid).encode()})
+        self.page.wait_for_function("document.getElementById('save-state').textContent.includes('validation failed')")
+        require(self.page.evaluate("window.lab.api.save()")==payload,"Invalid UI import changed progress")
+        with self.page.expect_download() as download:
+            self.page.locator("#export-save").click()
+        exported=json.loads(Path(download.value.path()).read_text())
+        require(exported["payload"]==payload,"Exported progress is not exact C++ payload")
+        self.page.evaluate("()=>{window.lab.api.mode(1);window.lab.api.scene(4,81);}")
+        self.page.locator("#save-file").set_input_files({"name":"valid.json","mimeType":"application/json","buffer":json.dumps(exported).encode()})
+        self.page.wait_for_function("p=>window.lab.api.save()===p",arg=payload)
+        require(self.status()["ticks"]==0 and self.status()["mode"]==before["mode"],"Import did not resume at entrance")
+        self.check("progress export, atomic CRC rejection and validated import through real UI")
+
+        self.select(1,3)
+        self.page.locator("#record").click()
+        self.page.locator("#screen").focus()
+        self.page.keyboard.down("d")
+        self.advance(45)
+        self.page.keyboard.press("Space")
+        self.advance(25)
+        self.page.keyboard.up("d")
+        self.advance(30)
+        recorded=self.status()
+        with self.page.expect_download() as download:
+            self.page.locator("#record").click()
+        trace=json.loads(Path(download.value.path()).read_text())
+        require(trace["ticks"]==recorded["ticks"] and len(trace["events"])>=4,"UI recording omitted ordinary controls")
+        self.page.locator("#replay-file").set_input_files({"name":"route.json","mimeType":"application/json","buffer":json.dumps(trace).encode()})
+        self.page.wait_for_function("!document.getElementById('replay-stop').hidden")
+        final=self.page.evaluate("n=>window.lab.replayTicks(n+1)",trace["ticks"])
+        require(all(final[k]==recorded[k] for k in ("x","y","z","ticks","collected","complete")),"UI replay state differs")
+        rejected=self.page.evaluate("""()=>{const before=window.lab.api.save();try{window.lab.startReplay({format:'bad'});}catch(e){return window.lab.api.save()===before;}return false;}""")
+        require(rejected,"Malformed replay changed game")
+        self.check("actual UI keyboard recording, bounded replay validation and exact end-state replay",
+                   {"events":len(trace["events"]),"ticks":trace["ticks"]})
+
+        self.select(0,3)
+        comparison=self.page.evaluate("()=>window.lab.benchmark({downloadResult:false})")
+        require(comparison["reference_balanced_exact"],"Interactive renderer comparison found unequal pixels")
+        require([q["draw_ms"]["n"] for q in comparison["qualities"]]==[64,64,32],"ABBA/BAAB sample counts changed")
+        (self.output/"interactive-benchmark.json").write_text(json.dumps(comparison,indent=2)+"\n")
+        self.check("interactive matched renderer laboratory and raw phase export",
+                   {"raw_rows":len(comparison["raw"]),"reference_balanced_exact":True,"scope":comparison["scope"]})
+
+    def playthroughs(self):
+        super().playthroughs()
+        for scene in range(3,8):
+            self.key_replay(0,scene,NATIVE/f"aviator-test_expedition-captures/sector-{scene}-keys.csv")
+        for scene in range(3,8):
+            folder=NATIVE/"sideworld-qualify_expeditions-captures"
+            self.key_replay(1,scene,folder/f"scene-{scene}-keys.csv")
+            self.key_replay(1,scene,folder/f"scene-{scene}-exploration-keys.csv","-exploration")
+        self.key_replay(1,6,NATIVE/"sideworld-qualify_expeditions-captures/scene-6-high-road-keys.csv","-high-road")
+        for scene in range(4):
+            self.key_replay(2,scene,NATIVE/f"isometric-test_expedition-captures/mesa-{scene}-keyboard.csv")
+        for scene in range(3,8):
+            self.pointer_replay(scene,NATIVE/f"aviator-test_touch_expedition-captures/sector-{scene}-pointer.csv")
+        self.scaled_landing()
+        self.progress_and_replay()
+
+if __name__=="__main__":
+    args=arguments()
+    legacy=ROOT.parent/"voxel-tangents-001"
+    # The qualified predecessor traces remain immutable and separately named.
+    if args.flight_traces==ROOT/"aviator/evidence":args.flight_traces=legacy/"aviator/evidence"
+    if args.sideworld_traces==ROOT/"sideworld/evidence":args.sideworld_traces=legacy/"sideworld/evidence"
+    if args.isometric_trace==ROOT/"isometric/evidence/route-input-trace.jsonl":args.isometric_trace=legacy/"isometric/evidence/route-input-trace.jsonl"
+    raise SystemExit(ExpeditionQualification(args).run())
