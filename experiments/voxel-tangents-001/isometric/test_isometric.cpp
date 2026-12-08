@@ -53,6 +53,8 @@ void geometry() {
   assert(!game.traversable(14.5f,12.5f,2));
   assert(!game.traversable(std::numeric_limits<float>::infinity(),0,0));
   assert(!game.traversable(std::numeric_limits<float>::quiet_NaN(),0,0));
+  assert(!game.traversable(5.5f,5.5f,INT_MIN));
+  assert(!game.traversable(5.5f,5.5f,INT_MAX));
   assert(game.traversable(12.5f,8.5f,2));
   assert(game.traversable(13.5f,8.5f,3));
   // Independent graph witness reads only actual terrain samples.
@@ -106,13 +108,54 @@ void rowsAndPicking() {
     else ++occludedCenters;
   }
   assert(visibleCenters>80&&occludedCenters>0);
+  // Independent convex-polygon painter witness, separate from the renderer's
+  // span equations and the picker's diamond/side equations. It identifies the
+  // final visible terrain face at every interactive screen pixel.
+  std::array<int16_t,Width*Height> owner;owner.fill(-1);
+  const auto polygonContains=[](const std::array<std::array<int,2>,4>& vertices,int px,int py) {
+    int sign=0;
+    for(unsigned i=0;i<4;++i) {
+      const auto& a=vertices[i];const auto& b=vertices[(i+1)%4];
+      const int cross=(b[0]-a[0])*(py-a[1])-(b[1]-a[1])*(px-a[0]);
+      if(cross==0)continue;
+      const int next=cross>0?1:-1;if(sign&&sign!=next)return false;sign=next;
+    }
+    return true;
+  };
+  for(int depth=0;depth<63;++depth)for(int cx=0;cx<32;++cx) {
+    const int cz=depth-cx;if(cz<0||cz>=32)continue;
+    const int h=game.heightAt(cx,cz);int px=0,py=0;
+    game.project(cx+0.5f,cz+0.5f,h,px,py);
+    const int d=h*Isometric::HeightScale;
+    const std::array<std::array<int,2>,4> top={{{px,py-5},{px+10,py},{px,py+5},{px-10,py}}};
+    const std::array<std::array<int,2>,4> left={{{px-10,py},{px,py+5},{px,py+5+d},{px-10,py+d}}};
+    const std::array<std::array<int,2>,4> right={{{px,py+5},{px+10,py},{px+10,py+d},{px,py+5+d}}};
+    for(int yy=std::max(0,py-5);yy<=std::min(Height-1,py+5+d);++yy)
+      for(int xx=std::max(0,px-10);xx<=std::min(Width-1,px+10);++xx) {
+        if(h&&(polygonContains(left,xx,yy)||polygonContains(right,xx,yy)))owner[yy*Width+xx]=-1;
+        if(polygonContains(top,xx,yy))owner[yy*Width+xx]=static_cast<int16_t>(cz*32+cx);
+      }
+  }
+  for(int yy=16;yy<216;++yy)for(int xx=0;xx<Width;++xx) {
+    int cx=0,cz=0;const bool selected=game.pick(xx,yy,cx,cz);
+    const int expected=owner[yy*Width+xx];
+    assert(selected==(expected>=0));
+    if(selected)assert(cz*32+cx==expected);
+  }
   int sx=0,sy=0;game.project(6.5f,5.5f,2,sx,sy);
   assert(game.pick(sx,sy,x,z)&&x==6&&z==5);
   Input tap;tap.pointerPressed=true;tap.pointerX=sx;tap.pointerY=sy;
   game.tick(tap);assert(game.targetActive());
   for(int tick=0;tick<180;++tick)game.tick(Input{});
   assert(std::abs(game.status().x-6.5f)<0.2f&&!game.targetActive());
-  std::printf("row_reference_parity=76800 partial_span_parity=76800 pick_visible=%d pick_occluded=%d\n",visibleCenters,occludedCenters);
+  game.prepare(1,RenderSettings{});game.project(8.5f,5.5f,2,sx,sy);
+  tap.pointerX=sx;tap.pointerY=sy;game.tick(tap);
+  assert(game.targetActive());
+  const auto beforeCancel=game.status();game.cancelInput();
+  assert(game.status().ticks==beforeCancel.ticks&&!game.targetActive()&&game.status().speed==0);
+  for(int tick=0;tick<120;++tick)game.tick(Input{});
+  assert(game.status().x==beforeCancel.x&&game.status().z==beforeCancel.z);
+  std::printf("row_reference_parity=76800 partial_span_parity=76800 independent_pick_pixels=64000 pick_visible=%d pick_occluded=%d cancellation=pass\n",visibleCenters,occludedCenters);
 }
 void playthrough(const std::string& captures) {
   Isometric game,replay;game.reset(0,103);replay.reset(0,103);
@@ -141,6 +184,7 @@ void playthrough(const std::string& captures) {
     lastTick=game.status().ticks;++route;
   }
   assert(game.status().complete&&game.status().collected==4&&game.relayMask()==15);
+  assert(game.status().collisions==0);
   assert(game.status().ticks<20000);
   const auto ticks=game.status().ticks;
   const auto allocations=allocationCount;
@@ -152,6 +196,7 @@ void playthrough(const std::string& captures) {
     if(i%100==0) {game.prepare(0.7f,RenderSettings{});game.renderRow(i%Height,0,Width,row);}
     const auto status=game.status();assert(std::isfinite(status.x)&&std::isfinite(status.z));
     assert(status.x>=2&&status.x<30&&status.z>=2&&status.z<30&&status.grounded);
+    assert(status.speed<=3.0001f);
   }
   for(unsigned i=0;i<100;++i) {game.reset(0,i);game.prepare(0.1f,RenderSettings{});game.renderRow(i%Height,0,Width,row);}
   forbidAllocations=false;assert(allocations==allocationCount);
@@ -176,15 +221,20 @@ void benchmark() {
   uint16_t row[Width];
   for(Quality quality:{Quality::Reference,Quality::Balanced}) {
     RenderSettings settings;settings.quality=quality;
-    std::vector<double> times;times.reserve(80);uint32_t hash=0;
+    std::vector<double> times,prepareTimes,renderTimes;
+    times.reserve(80);prepareTimes.reserve(80);renderTimes.reserve(80);uint32_t hash=0;
     for(int frame=0;frame<80;++frame) {
       const auto begin=std::chrono::steady_clock::now();game.prepare(1,settings);
+      const auto prepared=std::chrono::steady_clock::now();
       for(int y=0;y<Height;++y) {game.renderRow(y,0,Width,row);hash^=row[(frame+y)%Width];}
       const auto end=std::chrono::steady_clock::now();
       times.push_back(std::chrono::duration<double,std::micro>(end-begin).count());
+      prepareTimes.push_back(std::chrono::duration<double,std::micro>(prepared-begin).count());
+      renderTimes.push_back(std::chrono::duration<double,std::micro>(end-prepared).count());
     }
     std::sort(times.begin(),times.end());
-    std::printf("benchmark_quality=%s frames=80 p50_us=%.2f p95_us=%.2f p99_us=%.2f hash=%08x faces=%u spans=%u\n",quality==Quality::Reference?"reference":"balanced",times[40],times[76],times[79],hash,game.counters().faces,game.counters().spans);
+    std::sort(prepareTimes.begin(),prepareTimes.end());std::sort(renderTimes.begin(),renderTimes.end());
+    std::printf("benchmark_quality=%s frames=80 p50_us=%.2f p95_us=%.2f p99_us=%.2f prepare_p50_us=%.2f raster_p50_us=%.2f hash=%08x terrain_projections=%u faces=%u spans=%u\n",quality==Quality::Reference?"reference":"balanced",times[40],times[76],times[79],prepareTimes[40],renderTimes[40],hash,game.counters().terrainSamples,game.counters().faces,game.counters().spans);
   }
 }
 }
@@ -203,3 +253,4 @@ int main(int argc,char** argv) {
   geometry();rowsAndPicking();playthrough(argc>1?argv[1]:"");hostileControls();benchmark();
   std::puts("ISOMETRIC PASS");return 0;
 }
+

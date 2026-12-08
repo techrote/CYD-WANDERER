@@ -5,16 +5,18 @@
 
 namespace tangents::isometric {
 
-// A bounded column heightfield, solid from sea level to each terrain top.
-// Neither renderer nor collision claims this representation can contain caves.
+// A real bounded column heightfield. A column is solid from sea level to its
+// top; neither the renderer nor collision pretends this can contain caves.
 class Isometric {
  public:
   static constexpr uint8_t SceneCount = 1;
   static constexpr int WorldSize = 32;
   static constexpr int HalfWidth = 10, HalfDepth = 5, HeightScale = 7;
   static constexpr float RoverRadius = 0.21f;
+
   void reset(uint8_t scene, uint32_t seed);
   void tick(const Input&);
+  void cancelInput(); // pause/focus/invalid-touch fence; never advances a tick
   void prepare(float alpha, const RenderSettings&);
   void renderRow(int y, int x, int count, uint16_t* out) const;
   Status status() const;
@@ -46,6 +48,7 @@ class Isometric {
   struct Relay { float x,z; };
   static constexpr Relay Relays[4] = {{6.5f,8.5f},{17.5f,8.5f},{26.5f,21.5f},{7.5f,25.5f}};
   static constexpr float LaunchX=5.5f,LaunchZ=5.5f;
+
   uint8_t heights_[WorldSize*WorldSize]{};
   uint8_t materials_[WorldSize*WorldSize]{};
   Tile tiles_[WorldSize*WorldSize]{};
@@ -76,4 +79,5 @@ class Isometric {
   static uint16_t shade(uint16_t color,unsigned factor);
   static uint16_t topColor(uint8_t material,int x,int z,uint32_t seed);
 };
+
 } // namespace tangents::isometric

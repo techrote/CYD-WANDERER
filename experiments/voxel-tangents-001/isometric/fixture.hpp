@@ -29,3 +29,4 @@ inline bool arrived(const Status& state,const Waypoint& waypoint) {
   return dx*dx+dz*dz<0.15f*0.15f&&state.speed<0.12f;
 }
 } // namespace tangents::isometric::fixture
+

@@ -27,7 +27,8 @@ void Isometric::reset(uint8_t, uint32_t seed) {
 }
 
 bool Isometric::isRoad(int x,int z) const {
-  // Both crossings are solid causeways, not bridges with invented space below.
+  // All road columns are solid. The two river crossings are causeways, not
+  // bridges with invented empty space under a heightfield surface.
   return ((z==8||z==9)&&x>=5&&x<=18)
       || ((x==17||x==16)&&z>=8&&z<=26)
       || ((z==21||z==22)&&x>=16&&x<=27)
@@ -42,27 +43,27 @@ void Isometric::buildWorld() {
     int h=x>=23?7:(x>=13?4:2);
     uint8_t material=x>=23?Crystal:(x>=13?Basalt:(z>=19?Moss:Ochre));
     if(x<2||z<2||x>29||z>29) h=0;
-    // Broad, explicit one-height steps connect lower and middle mesas.
+    // Two broad, explicit one-height steps connect the lower and middle mesa.
     if((z>=6&&z<=11)||(z>=23&&z<=28)) {
       if(x==12)h=3;
       if(x==13)h=4;
     }
-    // Eastern high mesa is accessible along its three-column ramp.
+    // The eastern high mesa is only accessible along its three-column ramp.
     if(z>=19&&z<=24) {
       if(x==21)h=4;
       if(x==22)h=5;
       if(x==23)h=6;
       if(x==24)h=7;
     }
-    // An impassable tidal cut separates the western districts.
+    // A real impassable tidal cut separates the two western districts.
     if(z>=15&&z<=17&&x>=2&&x<=20) {
       h=0;
       if(x==7||x==8)h=2;
       if(x==16||x==17)h=4;
     }
-    // The quarry is solid to its lower floor; there is no hidden cave.
+    // A deep quarry is solid to its lower floor; there are no hidden caves.
     if(x>=26&&x<=28&&z>=5&&z<=10) {h=2;material=Basalt;}
-    // Rock columns stay away from through routes and relay approaches.
+    // Authored rock columns, away from every through route and relay approach.
     if((x==4&&z==12)||(x==10&&z==4)||(x==19&&z==12)) {h+=3;material=Basalt;}
     if((x==27&&z==16)||(x==28&&z==26)||(x==25&&z==27)) {h+=2;material=Crystal;}
     if(isRoad(x,z)&&h>0)material=Road;
@@ -78,6 +79,7 @@ uint8_t Isometric::heightAt(int x,int z) const {
 uint8_t Isometric::materialAt(int x,int z) const {
   return x>=0&&z>=0&&x<WorldSize&&z<WorldSize?materials_[z*WorldSize+x]:static_cast<uint8_t>(Water);
 }
+
 int Isometric::supportHeight(float x,float z) const {
   if(!std::isfinite(x)||!std::isfinite(z)||x<RoverRadius||z<RoverRadius||
      x>WorldSize-RoverRadius||z>WorldSize-RoverRadius) return -1;
@@ -90,9 +92,17 @@ int Isometric::supportHeight(float x,float z) const {
   return high-low<=1?high:-1;
 }
 bool Isometric::traversable(float x,float z,int fromHeight) const {
+  if(fromHeight<0||fromHeight>255)return false;
   const int support=supportHeight(x,z);
   return support>0&&std::abs(support-fromHeight)<=1;
 }
+
+void Isometric::cancelInput() {
+  targetActive_=false;
+  state_.vx=state_.vz=0;
+  previous_=state_;
+}
+
 void Isometric::restoreCheckpoint() {
   state_.x=checkpointX_;state_.z=checkpointZ_;
   state_.ground=state_.visualHeight=static_cast<float>(supportHeight(state_.x,state_.z));
@@ -100,9 +110,11 @@ void Isometric::restoreCheckpoint() {
   state_.vx=state_.vz=0;targetActive_=targetBlocked_=false;
   previous_=state_;
 }
+
 void Isometric::survey() {
   for(unsigned i=0;i<4;++i) {
-    if(!(relayMask_&(1u<<i))&&squared(state_.x-Relays[i].x,state_.z-Relays[i].z)<1.35f*1.35f) {
+    if(!(relayMask_&(1u<<i))&&std::abs(state_.ground-heightAt(floorCell(Relays[i].x),floorCell(Relays[i].z)))<=1&&
+       squared(state_.x-Relays[i].x,state_.z-Relays[i].z)<1.35f*1.35f) {
       relayMask_|=static_cast<uint8_t>(1u<<i);
       checkpointX_=Relays[i].x;checkpointZ_=Relays[i].z;
       return;
@@ -123,17 +135,20 @@ void Isometric::tick(const Input& input) {
   if(input.pressed&Action)survey();
   if(input.pointerPressed&&input.pointerY>=16&&input.pointerY<216) {
     int x=0,z=0;
+    targetActive_=false;
     if(pick(input.pointerX,input.pointerY,x,z)&&heightAt(x,z)>0) {
       targetX_=x+0.5f;targetZ_=z+0.5f;
       targetActive_=true;targetBlocked_=false;
       if(squared(state_.x-targetX_,state_.z-targetZ_)<1.35f*1.35f)survey();
+    } else {
+      state_.vx=state_.vz=0;targetBlocked_=true;
     }
   }
   float sx=std::isfinite(input.x)?clamp(input.x,-1.0f,1.0f):0;
   float sy=std::isfinite(input.y)?clamp(input.y,-1.0f,1.0f):0;
   float dx=0,dz=0;
   if(sx!=0||sy!=0) {
-    // Screen-relative keyboard/pad: up heads away from the camera.
+    // Keyboard arrows are screen-relative. Up heads away from the camera.
     dx=sx-sy;dz=-sx-sy;targetActive_=targetBlocked_=false;
   } else if(targetActive_) {
     dx=targetX_-state_.x;dz=targetZ_-state_.z;
@@ -142,15 +157,22 @@ void Isometric::tick(const Input& input) {
     else if(distance<0.55f) {dx*=distance/0.55f;dz*=distance/0.55f;}
   }
   const float length=std::sqrt(squared(dx,dz));
+  // Pointer targets slow smoothly near arrival; keyboard diagonals retain the
+  // same world speed as cardinal movement.
   float magnitude=std::min(1.0f,std::sqrt(squared(sx,sy)));
   if(targetActive_)magnitude=std::min(1.0f,length*2.0f);
   if(length>0) {dx=dx/length*Speed*magnitude;dz=dz/length*Speed*magnitude;}
   if(input.held&Brake) {dx=dz=0;targetActive_=false;}
   state_.vx=approach(state_.vx,dx,Acceleration*TickSeconds);
   state_.vz=approach(state_.vz,dz,Acceleration*TickSeconds);
+  const float speedSquared=squared(state_.vx,state_.vz);
+  if(speedSquared>Speed*Speed) {
+    const float scale=Speed/std::sqrt(speedSquared);
+    state_.vx*=scale;state_.vz*=scale;
+  }
   bool hit=false;
-  // Two sweeps bound each move to 0.025 cells. Axis separation gives a
-  // forgiving slide along cliff faces without permitting terrain tunnelling.
+  // Two sweeps cap each move below 0.025 cells, far smaller than a column or
+  // rover radius. Axis separation permits a forgiving slide along cliff faces.
   for(int step=0;step<2;++step) {
     const float nx=state_.x+state_.vx*TickSeconds*0.5f;
     if(traversable(nx,state_.z,static_cast<int>(state_.ground))) {
@@ -199,21 +221,23 @@ void Isometric::prepare(float alpha,const RenderSettings& settings) {
   frameCameraX_=mix(previous_.cameraX,state_.cameraX,alpha);
   frameCameraZ_=mix(previous_.cameraZ,state_.cameraZ,alpha);
   frameCameraHeight_=mix(previous_.cameraHeight,state_.cameraHeight,alpha);
-  // Ordinary mode adds only gentle velocity look-ahead, never camera roll.
+  // Calm and ordinary modes share the same level orthographic projection. The
+  // ordinary mode adds only a very small velocity look-ahead, never banking.
   if(!settings.calm) {frameCameraX_+=state_.vx*0.15f;frameCameraZ_+=state_.vz*0.15f;}
   tileCount_=0;work_={};
   for(int depth=0;depth<2*WorldSize-1;++depth)for(int x=0;x<WorldSize;++x) {
     const int z=depth-x;if(z<0||z>=WorldSize)continue;
     ++work_.terrainSamples;
     const Tile tile=projectTile(x,z);
-    // Marker height is included in the visibility bound.
+    // Include marker height above a terrain top in the visibility bound.
     if(tile.x+HalfWidth<0||tile.x-HalfWidth>=Width||tile.y+HalfDepth+tile.height*HeightScale<0||tile.y-24>=Height)continue;
     tiles_[tileCount_++]=tile;
     work_.faces+=tile.height?3:1;
     work_.spans+=static_cast<uint32_t>(std::max(0,std::min(Height-1,int(tile.y)+HalfDepth)-std::max(0,int(tile.y)-HalfDepth)+1));
     if(tile.height)work_.spans+=2u*static_cast<uint32_t>(std::max(0,std::min(Height-1,int(tile.y)+HalfDepth+tile.height*HeightScale)-std::max(0,int(tile.y))+1));
   }
-  work_.pixels=Width*Height; // final output pixels, not total overdraw writes
+  if(settings.quality==Quality::Reference)work_.terrainSamples+=Height*WorldSize*WorldSize;
+  work_.pixels=Width*Height; // final output pixels; overdraw is not hidden here.
 }
 
 bool Isometric::topContains(const Tile& tile,int x,int y) {
@@ -277,6 +301,8 @@ void Isometric::drawTileRow(const Tile& tile,int y,int x,int count,uint16_t* out
     const uint16_t edge=shade(top,205);
     span(tile.x-half,tile.x-half,y,x,count,edge,out);
     span(tile.x+half,tile.x+half,y,x,count,edge,out);
+    // A quiet center rivet belongs to the actual road top, with no scrolling
+    // decorative layer that can diverge from the collision geometry.
     if(tile.material==Road&&q==0)span(tile.x-1,tile.x+1,y,x,count,rgb565(239,223,169),out);
     if(targetActive_&&floorCell(targetX_)==tile.cellX&&floorCell(targetZ_)==tile.cellZ&&dy<=3) {
       const int halfTarget=6-dy*2;
@@ -286,6 +312,7 @@ void Isometric::drawTileRow(const Tile& tile,int y,int x,int count,uint16_t* out
   }
   drawObjectsRow(tile,y,x,count,out);
 }
+
 void Isometric::drawObjectsRow(const Tile& tile,int y,int x,int count,uint16_t* out) const {
   for(unsigned i=0;i<4;++i) {
     if(floorCell(Relays[i].x)!=tile.cellX||floorCell(Relays[i].z)!=tile.cellZ)continue;
@@ -323,13 +350,15 @@ void Isometric::drawObjectsRow(const Tile& tile,int y,int x,int count,uint16_t* 
     }
   }
 }
+
 void Isometric::renderRow(int y,int x,int count,uint16_t* out) const {
   if(!out||count<=0||x<0||y<0||y>=Height||x>=Width||count>Width-x)return;
   const uint16_t sky=rgb565(10+static_cast<unsigned>(y/30),21+static_cast<unsigned>(y/20),39+static_cast<unsigned>(y/12));
   std::fill(out,out+count,sky);
   if(settings_.quality==Quality::Reference) {
-    // Scalar reference recalculates each column. Cache variants retain exact
-    // world size, resolution, detail, visibility and material sampling.
+    // Scalar reference computes every projected column again for this row.
+    // Balanced/Fast reuse the same exact projected columns, without reducing
+    // world size, resolution, terrain detail, visibility or material quality.
     for(int depth=0;depth<2*WorldSize-1;++depth)for(int cx=0;cx<WorldSize;++cx) {
       const int cz=depth-cx;if(cz<0||cz>=WorldSize)continue;
       const Tile tile=projectTile(cx,cz);
@@ -344,6 +373,7 @@ void Isometric::renderRow(int y,int x,int count,uint16_t* out) const {
     }
   }
 }
+
 Status Isometric::status() const {
   Status result;result.title="Voxel Surveyor";result.seed=seed_;result.ticks=ticks_;
   result.total=4;result.collected=static_cast<uint16_t>((relayMask_&1)+((relayMask_>>1)&1)+((relayMask_>>2)&1)+((relayMask_>>3)&1));
@@ -352,9 +382,10 @@ Status Isometric::status() const {
   result.speed=std::sqrt(squared(state_.vx,state_.vz));result.clearance=0;
   result.heading=result.speed>0.01f?std::atan2(state_.vz,state_.vx):0;
   result.objective=complete_?"Mesa surveyed - restart or keep exploring":
-      targetBlocked_?"Cliff blocks that route - choose a ramp":
+      targetBlocked_?"Route blocked - choose solid ground or a ramp":
       relayMask_==15?"Return to the launch pad and survey":
       "Restore 4 relay towers - survey nearby";
   return result;
 }
+
 } // namespace tangents::isometric
