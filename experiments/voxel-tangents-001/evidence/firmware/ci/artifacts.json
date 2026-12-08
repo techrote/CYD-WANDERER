@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "source_commit": "f6bffcf0a5f635e6dd6e3819a9bf587491f6a629",
+  "source_tree": "eda7ee378e5e1bebbce38fc41a8dac0df15f140d",
+  "package_sha256": "32c8c213c59e1cbb2f74350e14b79981f8214c3e530812d4d88d80fa5a7a8f0c",
+  "ci_run": 48146207444,
+  "physical_operations": [],
+  "modes": {
+    "aviator": {
+      "bootloader.bin": {
+        "bytes": 17536,
+        "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+      },
+      "partitions.bin": {
+        "bytes": 3072,
+        "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      },
+      "boot_app0.bin": {
+        "bytes": 8192,
+        "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+      },
+      "firmware.bin": {
+        "bytes": 411216,
+        "sha256": "065e227d6b0c1ea2da7bd8428ef492e62a350a1293ee69deb58f06f0626ec9e7"
+      },
+      "firmware.elf": {
+        "bytes": 12885916,
+        "sha256": "022db84f73afbc1b651174ea17077aabf8fe4e254a1bd1b4ffd87da23cfeb127"
+      },
+      "firmware.map": {
+        "bytes": 11254168,
+        "sha256": "d71a915fa845f5aada9e918d3e0fda554447cded66219007455e89a3d3ddb768"
+      }
+    },
+    "sideworld": {
+      "bootloader.bin": {
+        "bytes": 17536,
+        "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+      },
+      "partitions.bin": {
+        "bytes": 3072,
+        "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      },
+      "boot_app0.bin": {
+        "bytes": 8192,
+        "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+      },
+      "firmware.bin": {
+        "bytes": 407920,
+        "sha256": "56aa7b87331299aee7a6466da7a17b74e4d41b39d456103fc4c5f7dd7e3cc1db"
+      },
+      "firmware.elf": {
+        "bytes": 12893232,
+        "sha256": "e84dc7582cb7837930608b73192c195e4a4fa9b8d93c8d041dc51b0d001854d0"
+      },
+      "firmware.map": {
+        "bytes": 11281154,
+        "sha256": "658e335f0b58bfd5514bc5466e036d05ef117c7de44b7d9d4d37f3dcde31b844"
+      }
+    },
+    "isometric": {
+      "bootloader.bin": {
+        "bytes": 17536,
+        "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+      },
+      "partitions.bin": {
+        "bytes": 3072,
+        "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      },
+      "boot_app0.bin": {
+        "bytes": 8192,
+        "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+      },
+      "firmware.bin": {
+        "bytes": 404720,
+        "sha256": "7290fbf7f3e283b10c57f951e182b64907093e9239684c07dfecc52edfdc9729"
+      },
+      "firmware.elf": {
+        "bytes": 12776980,
+        "sha256": "4e85b7ce8baef17e34744bdb30acdb87d88acc49d234ffe5f68aba5088eb5839"
+      },
+      "firmware.map": {
+        "bytes": 11276139,
+        "sha256": "900f5ee80d636ffd3ab593e18a91c1bd090e20a2a3b27e873036b2412fe647e1"
+      }
+    }
+  }
+}

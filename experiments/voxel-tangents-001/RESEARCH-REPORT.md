@@ -38,6 +38,17 @@ candidate and each compiled target's full input map. Original build contexts and
 dirty flags remain honest. The packager verifies those input bytes against the
 claimed delivery commit rather than rewriting earlier receipts.
 
+The preferred delivery is the clean f6bffcf0 build from successful
+[run48146207444](https://github.com/techrote/CYD-WANDERER/actions/runs/48146207444).
+That workflow passed native/sanitizer, Linux Firefox/Chromium, all three firmware,
+strict packaging and Windows jobs. The exact delivered browser ZIP passed all
+28 checks and 8 routes in Windows Chromium 151 and in Firefox 153 after download
+and independent extraction. Its seven raw canvas scenes are pixel-identical
+between the two browsers and all eight final route states agree. The batch
+launcher success is command-dispatch smoke evidence, distinct from actual
+browser gameplay qualification. [DELIVERY.md](DELIVERY.md) binds the selected
+ZIP hashes, source tree, readback verification and final evidence.
+
 ## Intake, donors and preservation
 
 The protected base is CYD-WANDERER
@@ -334,7 +345,8 @@ Row computation can use the joined worker or sequential fallback. Aviator's
 projection worker is independently selectable; sequential projection is default
 and Reference forces scalar projection.
 
-The following numbers come from the actual linked Xtensa ELF and binary files:
+The following numbers come from the preferred clean-CI delivery's actual linked
+Xtensa ELF and binary files. The earlier local build is retained separately:
 
 | Resource, bytes | Aviator | Sideworld | Relay Mesa |
 | --- | ---: | ---: | ---: |
@@ -345,7 +357,8 @@ The following numbers come from the actual linked Xtensa ELF and binary files:
 | Engine + DMA + explicit 4,096 worker and 8,192 loop stacks |131,384 |31,940 |33,212 |
 | Static DRAM sections |25,176 |25,176 |25,180 |
 | IRAM sections |62,803 |62,803 |62,803 |
-| Application binary |411,520 |408,224 |405,024 |
+| Delivered application binary |411,216 |407,920 |404,720 |
+| Earlier local application binary, retained separately |411,520 |408,224 |405,024 |
 | First OTA application slot |1,310,720 |1,310,720 |1,310,720 |
 
 These are categorized values, not a claimed total remaining heap. Static
@@ -355,6 +368,16 @@ alignment and runtime transients need physical measurement. The native
 multi-mode Engine size is 108,872 bytes; the WASM build reports 108,856 bytes.
 Target single-mode Engine sizes above are decoded from an ELF-embedded compiler descriptor rather than inferred from
 the host ABI.
+
+The CI applications are 304 bytes smaller than the local builds despite identical
+production input maps. Actual ELF/map comparison identifies eleven changed
+framework string pools: the CI build-path prefix is 27 bytes shorter, totaling
+297 bytes, plus seven bytes less linker fill. Extracted nonempty string sequences
+match after that prefix substitution. All other allocated-section sizes and the
+RAM/resource contracts match. These are distinct firmware binaries, with distinct
+ELF/application digests and address literals; no machine-code identity is claimed.
+The [complete comparison and reproducer](evidence/package-final/ci-packages/firmware-context-comparison.json)
+retain both contexts and account for the full delta.
 
 Target stack-usage files bound the game's own row path, with deepest inspected
 call payload around 352 bytes excluding RTOS/library spills; this is not a

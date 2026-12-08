@@ -10,6 +10,7 @@ Three separate firmware candidates keep only the selected architecture resident.
 
 [Draft PR #2](https://github.com/techrote/CYD-WANDERER/pull/2) ·
 [Start here / controls](web/START-HERE.md) ·
+[Exact delivered artifacts](DELIVERY.md) ·
 [Research and qualification report](RESEARCH-REPORT.md) ·
 [Physical evaluation matrix](distribution/PHYSICAL-EVALUATION.md)
 
@@ -69,6 +70,13 @@ The first complete CI qualification is
 [run 48139159741](https://github.com/techrote/CYD-WANDERER/actions/runs/48139159741),
 at the frozen core checkpoint `ba9fcb8f2466be1a0a30761788c8f627c84e3ec5`.
 Later delivery receipts identify their own exact source tree and package bytes.
+The preferred delivery comes from clean commit
+`f6bffcf0a5f635e6dd6e3819a9bf587491f6a629` and successful
+[run48146207444](https://github.com/techrote/CYD-WANDERER/actions/runs/48146207444).
+Its exact browser ZIP passed all 28 checks and 8 routes on Windows Chromium 151
+and, after independent download/extraction, Firefox 153. The Windows batch
+launcher smoke step also passed. Both selected downloads were retrieved again
+and passed the complete independent extraction/source/image audit.
 See [the report](RESEARCH-REPORT.md) and [browser evidence](evidence/browser-firefox/README.md)
 for test scope, limitations and retained failed attempts.
 
@@ -144,14 +152,14 @@ status are retained in [NOTICE](aviator/NOTICE.md) and [SOURCES.json](vendor/SOU
 All 19 original tracked files remain byte-identical. A fresh disposable copy of
 the exact VISI0NS donor plus the original complete 004 patch passes its original
 host witness, including both stock entrance pixel comparisons. Reproduce with
-`tools/qualify_baseline.py --donor /path/to/read-only/CYD-VISI0NS`; the donor is
+`tools/qualify_baseline.py --donor /path/to/read-only/CYD-VISI 0NS`; the donor is
 never modified. See [baseline evidence](evidence/baseline/README.md).
 
 | Evidence | Location |
 | --- | --- |
 | Exact intake, protected-file hashes | `evidence/intake/` |
 | Per-game geometry, tests, route CSV/JSONL, captures and negative findings | `aviator/evidence/`, `sideworld/evidence/`, `isometric/evidence/` |
-| Common/native/sanitizer and actual-adapter-with-doubles results | `evidence/native/`, `tests/esp32_review_evidence/` |
+| Common/native/sanitizer and actual-adapter-with-doubles results | `evidence/native/`, `tests/esp 32_review_evidence/` |
 | Matched interleaved samples and preserved misleading first benchmark | `evidence/benchmarks/` |
 | Genuine browser execution and actual frame atlas | `evidence/browser-firefox/`, `evidence/browser-chromium/` |
 | Target ELF-derived resources and image identities | `evidence/firmware/` |
@@ -162,4 +170,4 @@ The recommendation is to develop Sideworld first for content and memory headroom
 keep Aviator as the strongest visual flight direction subject to physical timing
 and RAM acceptance, and retain Relay Mesa as a compact calm exploration option.
 No finding authorizes merging, baseline promotion or transfer into the completed
-CYD-WANDER game or original CYD-VISI0NS.
+CYD-WANDER game or original CYD-VISI 0NS.

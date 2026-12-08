@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "disposition": "Experimental / Draft / HOLD",
+  "repository": "https://github.com/techrote/CYD-WANDERER",
+  "source_commit": "f6bffcf0a5f635e6dd6e3819a9bf587491f6a629",
+  "source_tree": "eda7ee378e5e1bebbce38fc41a8dac0df15f140d",
+  "ci_run": 48146207444,
+  "packages": [
+    {
+      "file_name": "CYD-VOXEL-TANGENTS-001-BROWSER.zip",
+      "bytes": 5987531,
+      "sha256": "a47d18f068ea409272cc2f93e3df74722985981c67628d4af3d940038dd47004",
+      "kind": "browser",
+      "files": 54,
+      "uncompressed_bytes": 7273088
+    },
+    {
+      "file_name": "CYD-VOXEL-TANGENTS-001-FIRMWARE.zip",
+      "bytes": 16180575,
+      "sha256": "32c8c213c59e1cbb2f74350e14b79981f8214c3e530812d4d88d80fa5a7a8f0c",
+      "kind": "firmware",
+      "files": 42,
+      "uncompressed_bytes": 73797856
+    }
+  ],
+  "exact_browser_archive_windows_and_firefox": true,
+  "saved_download_verification": "evidence/package-final/ci-packages/saved-download-verification.json",
+  "physical_operations": []
+}

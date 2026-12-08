@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "scope": "Final local and downloaded CI package audit evidence; excludes this manifest",
+  "files": {
+    "README.md": {
+      "sha256": "9b474407f0bdcdef05d97d7eb852f10425607a9b54a2d91674c3f1808a7c7107",
+      "bytes": 7433
+    },
+    "saved-download-verification.json": {
+      "sha256": "39f1067a00db0dfd129677a846552450842da7e54c508da051faddc20b48110e",
+      "bytes": 31133
+    },
+    "verification.json": {
+      "sha256": "61a48419bf6cbcb4f4c65d7fc696cf82e61aaa798fb7b185ab0cc539ccd1c669",
+      "bytes": 31195
+    },
+    "default-validation.json": {
+      "sha256": "3cc2476d4fcbe34742a13f444364b97c14b7520f36f05fffdf9443d70b6474bd",
+      "bytes": 3982
+    },
+    "windows/mode0-scene0-opening-page.png": {
+      "sha256": "464da5ab6994bd257f53500ffac084f4aee7b4dcf489cf6382a4b57ebad8e563",
+      "bytes": 106506
+    },
+    "windows/ci-identity.json": {
+      "sha256": "005c3ee3594b14e2492e1943db4eb93b7ce1c80050282c2bdf32c53b1022bc13",
+      "bytes": 2030
+    },
+    "windows/qualification.json": {
+      "sha256": "a443e2dfb3c542465b6bf4931a3b508f77eef359495bbe4399d903aa6b9d2ec5",
+      "bytes": 22453
+    },
+    "ci-chromium/ci-identity.json": {
+      "sha256": "985f5946c267cb08239b217c3e51faf01dcbf328edf7feabed45e5d1ad192dc5",
+      "bytes": 1305
+    },
+    "ci-chromium/qualification.json": {
+      "sha256": "37dd6316a1720b33e7b22efa31b1d7102156cdb74d83e27ec2ff155790a7d231",
+      "bytes": 21278
+    },
+    "ci-packages/README.md": {
+      "sha256": "61fd4216626c1047eb7b51260afda3fe807ed96e1875aea07adb5d0be3b146f7",
+      "bytes": 3630
+    },
+    "ci-packages/artifact-identity.json": {
+      "sha256": "fda98a6bee12ddf4e234f35ac5498bc1687e4cc0f49204badf04a4503adc2ee9",
+      "bytes": 4620
+    },
+    "ci-packages/compare_firmware_context.py": {
+      "sha256": "da6844f1bb2ecd48a8b08e29ba9b47332880f1d9b500ca9450b3b990ff476853",
+      "bytes": 7378
+    },
+    "ci-packages/firmware-context-comparison.json": {
+      "sha256": "fccb6fb79e6e8b1ccb8183ae6e800639de4ee1b88f62af674bdc7d638c81a410",
+      "bytes": 16065
+    },
+    "ci-packages/saved-download-verification.json": {
+      "sha256": "ae568733a4d92749a96fd5b7a3c1a684bc32feba283f9395f8ac5b9f65b80332",
+      "bytes": 31149
+    },
+    "ci-packages/resource-comparison.json": {
+      "sha256": "2fafeef3ffb351aac76952f96543fc83db10efd7fdfa0bcfe371a28e1935fe79",
+      "bytes": 15115
+    },
+    "ci-packages/local-ci-content-comparison.json": {
+      "sha256": "cd01b727be823cecefe61da602b3878d9e38a099fb8f1f5b1596f29af5152f79",
+      "bytes": 1932
+    },
+    "ci-packages/verification.json": {
+      "sha256": "aad8a4711a8ad3f6dabd75f2d3bd423c3e913fd6da80b60273fc635f2e2411d7",
+      "bytes": 31215
+    },
+    "ci-packages/default-validation.json": {
+      "sha256": "0f95b09d582dddb4fe11b3b9b94ca4417cb345303281ecb4c1f3b221182bb546",
+      "bytes": 3930
+    },
+    "browser/executed-package-identity.json": {
+      "sha256": "a753f19c79c8ed60da471afd2cd3b4ec8467c3f51c647a73a2596bf2a21412c0",
+      "bytes": 2493
+    },
+    "browser/qualification.json": {
+      "sha256": "dd6d4ccd08f19036b1bac84ec5cc7bcc72fdcae07f1617b2931aa47ae8228701",
+      "bytes": 21738
+    },
+    "ci-packages/browser/executed-package-identity.json": {
+      "sha256": "87f3c37ab7d7af14b06b0b797e356bca1f7eee2d0e661fef51a6a7094a1b00b4",
+      "bytes": 1228
+    },
+    "ci-packages/browser/qualification.json": {
+      "sha256": "01420c58c8ccece041a98bdadf025efab8545c9273cab7421bfe63153c409bed",
+      "bytes": 21659
+    }
+  },
+  "physical_operations": []
+}
