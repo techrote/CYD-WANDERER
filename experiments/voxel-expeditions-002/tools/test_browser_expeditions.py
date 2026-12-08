@@ -244,6 +244,27 @@ class ExpeditionQualification(BrowserQualification):
         self.check("actual Mesa pointer recording retains displayed-view picking across replay cadence",
                    {"ticks":ticks,"events":len(trace["events"]),"final":final})
 
+        # An idle recording must stop at the same bound as an event-heavy one.
+        # Use the live elapsed-time path, including fractional fixed-step phase.
+        self.select(1,3)
+        self.page.locator("#record").click()
+        with self.page.expect_download() as bounded_download:
+            end=self.page.evaluate("""()=>{
+              for(let i=0;i<27001&&window.lab.status().ticks<216000;++i)window.lab.advanceLive(133334);
+              return window.lab.status();
+            }""")
+        bounded=json.loads(Path(bounded_download.value.path()).read_text())
+        require(end["ticks"]==216000 and bounded["ticks"]==216000,
+                "Idle recording escaped its fixed-tick limit")
+        require(self.page.evaluate("v=>window.lab.validateReplay(v).ticks",bounded)==216000,
+                "The recorder exported an invalid boundary trace")
+        self.page.evaluate("v=>window.lab.startReplay(v)",bounded)
+        end_replay=self.page.evaluate("window.lab.replayTicks(216001)")
+        require(all(end_replay[k]==end[k] for k in ("x","y","z","ticks","collected","complete")),
+                "Long bounded replay changed fixed-step state")
+        self.check("idle recording auto-stops at216000 ticks and long replay retains exact fixed-step state",
+                   {"ticks":bounded["ticks"],"events":len(bounded["events"])})
+
         self.select(0,3)
         comparison=self.page.evaluate("()=>window.lab.benchmark({downloadResult:false})")
         require(comparison["reference_balanced_exact"],"Interactive renderer comparison found unequal pixels")
@@ -271,7 +292,7 @@ class ExpeditionQualification(BrowserQualification):
                     "Packaged ordinary-input replay incomplete: "+str(item)+" "+str(final))
             if trace.get("final"):
                 require(all(final[k]==trace["final"][k] for k in ("x","y","z","ticks","collected","complete")),
-                        "Packaged replay final state differs: "+path.name)
+                        "Packaged replay final state differs: "+path.name+" expected="+str(trace["final"])+" actual="+str({k:final[k] for k in trace["final"]}))
             results.append({"file":item["file"],"sha256":sha256(path),"final":final})
         (self.output/"packaged-replays.json").write_text(json.dumps(results,indent=2)+"\n")
         self.check("all forty packaged route files play through actual controller and bounded replay UI",

@@ -16,7 +16,7 @@ general three-dimensional voxel volume.
 | --- | --- |
 | A/D or Left/Right; hold either scene half or footer LEFT/RIGHT | Walk with acceleration and braking |
 | Space / Action; upward steering swipe | Jump, begin a ladder climb, or operate a nearby unrestored lever |
-| Up/Down while at a ladder | Climb upward or reverse downward |
+| W/S or Up/Down while at a ladder | Begin climbing upward or reverse downward |
 | Shift while walking | Precision walking at 1.2 cells per second |
 | E / Recover footer | Return to the last safe relay or lever checkpoint |
 | C | Center the camera without changing world position |
@@ -27,7 +27,10 @@ display pixels, then return within six pixels of the original contact to rearm
 the next swipe. A ladder swipe starts a collision-checked climb. Keep the walking
 direction held to leave the opening at its upper deck. Begin a contact in the
 world above the footer and drag downward to reverse a climb; the keyboard Down
-control has the same role. No simultaneous touch is required.
+control has the same role. No simultaneous touch is required. The climb remains latched while you travel up
+or down; you do not need repeated taps. To reverse from a footer hold, release
+that contact first, start the next contact in the world with room below it, and
+drag downward. This avoids trying to drag beyond the bottom of the screen.
 
 The action is contextual: near an unrestored lever it opens that lever's actual
 solid gate; elsewhere it jumps or starts a ladder climb. A restored lever cannot
@@ -71,6 +74,40 @@ restored relays and archive discoveries in the current resident stage. Restart
 or scenario replacement starts that stage again. Shared campaign persistence
 belongs to the parent Engine; this mode does not serialize an unbounded mutable
 world or claim persistent within-level inventories.
+
+## Finding your way
+
+The short context line under the title explains a nearby ladder or lever.
+The required counter combines relay beacons and lever circuits. Walk beside a
+diamond-topped relay to restore it automatically. A lever has a raised handle;
+tap ACT/JUMP or press Space nearby to operate it. Small glowing striped archive
+boxes are optional: walking beside one dims it, and it does not advance the
+required counter. The exit is the taller mast at the far right.
+
+| Stage | Main journey | Optional exploration |
+| --- | --- | --- |
+| Glass Strata | Follow the rising mineral path and pass the first beacon below the hanging roof. The next long ladder reaches a narrow upper gallery. Leave it to the right and operate the lever; its gate opens the mineral pass farther right. Continue over the stepped ridges to the second beacon and exit. | At the gallery top, walk left to the bright archive. Jump across the ladder opening when returning right. More archives lie along the later ridges. |
+| Fungal Aqueduct | Follow the ground down through the first shallow pool. Climb the ladder immediately beyond it and follow the upper fungal deck right to the high beacon. Walk off the right end to regain the lower floor. Operate the floor lever farther right, then continue through the second damp chamber and up the final slope. | The raised deck extends left of its ladder. Its archive rewards turning left before crossing back; the later pool and final rise have further discoveries. |
+| Counterweight Works | Restore the first floor beacon, descend into the machine well, then climb the tall central ladder. Follow the upper bus right past its beacon to the lever. A second ladder opening lies just beyond: jump it to continue along the deck, or descend and follow the lower floor. The opened gate leads to the stepped foundry and final beacon. | Turn left on the upper bus to inspect the old cabinet, then jump back over the ladder opening. The approach below the deck and the later stepped machinery have additional archives. |
+| Aurora Causeway | Restore the first upper beacon. Choose the high road by jumping the broken spans and ladder apertures, or walk through the principal breaks to reach the safe lower floor. Each lower section has a ladder returning to the upper route before the next required beacon. Finish along the right-hand causeway. | The complete lower route reaches the archives below both principal spans. A third discovery lies beside the later upper terraces. Falling from the high road remains a route choice rather than a lost life. |
+| Lantern Engine Vault | Climb the first mezzanine and operate its right-hand lever. Return to the lower floor and continue through the opened barrier. Climb the next tall ladder, operate the second lever, then continue right through its barrier to the Lantern Core beacon and exit mast. | Both mezzanines extend left of their ladder and contain side archives. Inspect both sides of each upper deck; jumping the ladder aperture makes the return straightforward. |
+
+The normal one-cell terraces can be walked. Jumping is useful for the causeway
+gaps and the openings cut through raised ladder decks. Hold your travel
+direction throughout the jump. For repeated touch jumps, bring the contact back
+near its original height before swiping again.
+
+If a tall striped barrier blocks the route, look back for the preceding ladder
+gallery or lever. Recovery returns to the most recently restored supported
+relay or lever, so it can also provide a calm way back to a known platform.
+Restart deliberately clears the current stage's switches and discoveries.
+Completion of the stage and shared campaign selection are separate from this
+temporary within-stage state.
+
+The five new stages frame the robot lower in the view than the original scenes,
+with a target foot position of 176 native pixels before world-boundary clamps.
+This leaves more room for overhead route structure. The original scenes retain
+their earlier framing; neither setting changes collision or jump reach.
 
 ## Representation and resource envelope
 

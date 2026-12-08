@@ -39,7 +39,9 @@ The required new-sector route has five stages, with these substantive families:
   clearance. Continue for at least 120 fixed ticks, travel at least 80% of the
   segment length, and reach at least 92% of its projected extent. Leaving the
   clearance band or corridor restarts that trace. Time spent hovering elsewhere
-  cannot substitute for the flight.
+  cannot substitute for the flight. The travel accumulator saturates at one
+  segment length and the hold timer saturates at 65,535 ticks; extended circling
+  cannot wrap either counter or replace the endpoint requirement.
 - **High survey:** cross a genuine three-dimensional survey volume. Its
   altitude is authored relative to the actual map, including the summit climb.
 - **Viewpoint inspection:** reach the five-cell inspection sphere, hover below
@@ -61,6 +63,11 @@ a temporary brake, and +/- changes selected speed. New sectors support selected
 speeds down to one cell/s. C recenters the view; it does not move the craft.
 There is no roll, bob or camera shake by default.
 
+Each scene starts with cruise selected and zero initial speed, then accelerates
+gently along its departure heading. Space switches that cruise to hover; it is
+not required to start the flight. After a pause or focus cancellation, the craft
+resumes in hover, and a normal cruise toggle starts forward movement again.
+
 With one touchscreen contact:
 
 1. Drag the world left/right to turn and up/down to climb or descend.
@@ -72,7 +79,8 @@ With one touchscreen contact:
 5. After establishing hover, use the same contact for descent. No second touch
    or simultaneous footer press is needed.
 6. At an inspection, hold position and turn toward the compass cue until the
-   progress advances.
+   progress advances. The compass continues to point into the real inspection
+   sphere until the craft enters it, then changes to the landmark heading.
 
 A rejected landing action leaves the craft where normal dynamics put it and
 shows the landing conditions. The action never snaps to a pad. Gentle descent
@@ -197,6 +205,9 @@ Pointer CSV files are sector-3-pointer.csv through sector-7-pointer.csv, with
 columns tick,order,down,x,y,advance_us. Pointer rows with down 0/1 call the real
 pointer entry point; down -1 advances the fixed clock by the recorded
 microseconds. These traces replay through the browser controller boundary.
+Initialize a selected scene with all keys released and one valid released pointer
+sample before replaying: this matches the native witness and preserves the
+normal scene-change release fence.
 
 Generate the complete scoped native evidence, real films and atlas with:
 
@@ -205,18 +216,35 @@ Generate the complete scoped native evidence, real films and atlas with:
 
 Use a fresh empty output directory. The runner needs a C++17 compiler and
 ffmpeg/libx264; PNG conversion and atlas assembly use Python's standard library.
-It runs the optional-spire controller witness, the compact-column study, the
-independent camera study and the matched eight-scene phase experiment. It records
+It runs the optional-spire controller witness, a prolonged real-controller
+contour-counter witness, the compact-column study, the independent camera study
+and the matched eight-scene phase experiment. It records
 five full keyboard journeys, a full single-contact journey, and sixty-frame/s
 slow-yaw, pitch and idle probes directly from Engine RGB565 rows. Journey videos
 are sampled at fifteen frames/s from the sixty-Hz simulation. Neither recording
 cadence measures device refresh or elapsed human play.
 
+Every film has a companion controls CSV and a .frames.csv trace. The frame trace
+records actual position, altitude, heading, pitch, speed, clearance, yaw delta,
+horizontal displacement, RGB565 frame hash and changed-pixel count. The summary
+also reports repeated-frame runs. The one-pixel slow-turn probe checks that the
+fixed-step heading keeps advancing; expected pixel quantization is measured,
+not described as subpixel display output. The comparison buffer is a 153,600-byte
+host-only recording allocation, never part of firmware.
+
+The twenty-view atlas preserves native 320×240 pixels for each sector's opening,
+high-survey pose, close contour exit and completed landing. Tight exit views
+remain in the evidence even when nearby terrain fills most of the screen.
+The remote preview log includes both broad survey and tight exit views.
+
 The receipt binds Git head/tree, input hashes before and after execution,
 compiler/host information, command results, output inventories and SHA-256s.
 Write failures, encoder failures, incomplete routes and source drift fail the
 runner. A movie is an illustration of the implementation; exact numerical and
-pixel checks remain in the associated native witnesses.
+pixel checks remain in the associated native witnesses. AVIATOR_EVIDENCE_SUMMARY
+prints a compact source-bound receipt for the storage/camera/phase studies,
+optional and prolonged routes, and movie metadata. Probe control-vector traces
+are labelled separately from the complete keyboard/pointer replay witnesses.
 
 ## Evidence scope and disposition
 

@@ -542,7 +542,7 @@ def verify_browser(root):
     resource_count = documentation_links = 0
     for path in root.rglob("*"):
         if not path.is_file(): continue
-        owner = str(path.relative_to(root))
+        owner = path.relative_to(root).as_posix()
         if path.suffix.lower() == ".html":
             parser = ResourceHTML(); parser.feed(path.read_text(encoding="utf-8")); documentation_links += parser.documentation_links
             for value in parser.resources: check_resource(root, owner, value); resource_count += 1
@@ -747,7 +747,7 @@ def verify_package(path, args):
     extracted = {}
     for member in root.rglob("*"):
         require(not member.is_symlink(), "Extracted package contains a symbolic link")
-        if member.is_file(): extracted[str(member.relative_to(root))] = {"sha256": sha(member.read_bytes()), "bytes": member.stat().st_size}
+        if member.is_file(): extracted[member.relative_to(root).as_posix()] = {"sha256": sha(member.read_bytes()), "bytes": member.stat().st_size}
     require(extracted == inventory, "Fresh extracted files changed or differ from the verified archive stream")
     return {"archive": str(path.resolve()), "sha256": archive_sha, "kind": manifest["kind"], "status": "PARTIAL" if args.no_git else "PASS",
             "extracted_root": str(root.resolve()), "files": len(inventory), "uncompressed_bytes": total,

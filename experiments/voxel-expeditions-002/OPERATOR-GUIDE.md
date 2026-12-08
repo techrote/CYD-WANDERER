@@ -14,14 +14,17 @@ with a new entrance; they are not advertised as seamless streamed terrain.
 
 ## First flight
 
-Start Voxel Aviator's **Basalt Crown**. Press Space or tap CRUISE to move.
-A/D turn; W/S climb and descend. With one touch, hold inside the world and drag
+Start Voxel Aviator's **Basalt Crown**. A newly loaded course departs in gentle
+cruise. Press Space or tap CRUISE to hover while you read the route; press again
+to resume. A/D turn; W/S climb and descend. With one touch, hold inside the world and drag
 sideways to turn or vertically to climb/descend. Release and tap CRUISE to hover.
 The craft retains real position and altitude when stopped.
 
-Follow the mint navigation cue and read the objective text below the image.
-New flights combine two contour legs, a survey volume, a sustained inspection
-viewpoint and a final landing. A contour leg needs travel along its actual
+Follow the mint navigation cue and the objective line inside the image. The
+flight line reports target altitude, contour clearance/range, or inspection and
+landing hold time; the compass remains separately visible above it.
+New flights combine a contour leg, a high survey volume, a second contour leg,
+a sustained inspection viewpoint and a final landing. A contour leg needs travel along its actual
 corridor with acceptable clearance; merely touching the end is insufficient.
 The inspection needs a stable view for 90 simulation ticks. At the final site,
 hover, descend gently and settle. **LAND / E** confirms only after the craft is
@@ -65,7 +68,8 @@ they cannot contain a traversable hollow roof or bridge underside.
 ## Sideworld exploration
 
 Continue expedition starts **Glass Strata**. Walk with A/D or the LEFT/RIGHT
-footer. Space jumps. On touch, keep one directional contact held and swipe up
+footer. Space jumps or operates a nearby unrestored lever; the new footer reads
+ACT/JUMP. Shift gives precision walking. On touch, keep one directional contact held and swipe up
 about 18 game pixels to jump. Return close to the original contact height to rearm
 before the next swipe. Holding high does not repeatedly retrigger jumps.
 
@@ -88,8 +92,8 @@ The new maps are 448–512 cells wide and 96 cells high. They contain 11 require
 relays, five lever circuits and 16 optional archives across the campaign. Read
 the nearby mechanism cues; gates change the same occupancy used by rendering and
 collision. Water and ladders are tested passable classes. Decorative backgrounds
-never affect collision. The game does not implement moving platforms or general
-fluid simulation.
+never affect collision. The top objective line provides nearby ladder, relay and lever cues. The game
+does not implement moving platforms or general fluid simulation.
 
 The original Prism Cut, Mycelial Vault and Relay Foundry remain available.
 Foundry's complete lower service tunnel is still a supported ordinary route.

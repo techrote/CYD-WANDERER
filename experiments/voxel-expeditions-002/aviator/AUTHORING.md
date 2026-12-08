@@ -35,6 +35,12 @@ The Aviator source keeps the following small constants:
 | buildExpeditionWorld | Real geometry for each new sector and controlled route cuts |
 | sceneName and sceneBrief | Visible titles and concise operator direction |
 
+Reset selects cruise with zero initial speed. The new craft accelerates along
+the authored departure heading immediately when fixed updates begin. Do not
+write an operator instruction to press Space to start: Space initially switches
+to hover. Scene entry and pause-resume are different contracts; cancellation
+resumes in hover.
+
 A sector plan contains a start x/z and five Gate records. Each record has x/z,
 an altitude offset initially relative to its local terrain, marker radius,
 challenge kind, optional contour-entry x/z and an inspection heading. Generation

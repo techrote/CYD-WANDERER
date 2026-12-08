@@ -77,7 +77,30 @@ the pilot: visible ladder rails, a lever indicator, gate colour/state, contextua
 objective text and a readable exit mast. Inspect captured geometry at 320 × 240.
 An archive may reward exploration, but required progression must remain visible.
 
+Required progression must be understandable on the standalone display. A hint
+shown only in browser HTML is insufficient: the shared Engine displays the
+new-stage contextual objective immediately below the title, and its ACT/JUMP
+footer invokes the same contextual action. Keep lever, ladder and completion
+messages short enough to read at 320 by 240. Use the README's landmark-based
+journeys as a human navigation check; they should not require the pilot's cell
+coordinates.
+
+The ladder ascent is latched. One Action edge or an upward steering intent
+starts it; neutral input continues the climb. A downward world drag or S/Down
+reverses it. A held direction controls the small ordinary dismount at the top.
+Do not require dragging below a footer contact near the physical bottom edge.
+For descent, the player can release and start a world contact with room below
+it. Focus or menu cancellation clears the latch, so climbing must be started
+again after resuming.
+
 ## Rendering and calm motion
+
+The new-stage vertical camera target is 22 cells above the robot's feet
+(176 native pixels); legacy scenes retain 17.5 cells. World-boundary clamps can
+change the actual on-screen location. Review ceilings, hanging caps and high
+deck approaches against that visible window, including the shared title/context
+overlay and footer. More abstract map height does not guarantee more visible
+structure.
 
 The legacy renderer retains the predecessor's exact output. The new stages use
 fractional geometry filtering in Reference and Balanced. Both paths must remain

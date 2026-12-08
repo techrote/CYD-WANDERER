@@ -208,7 +208,7 @@ jobs:
           path: experiments/voxel-expeditions-002/build/media
 
   packages:
-    needs: [native, sanitize, firmware, browser, media, lineage]
+    needs: [native, sanitize, firmware, browser, media, lineage, threading]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     defaults:
@@ -363,3 +363,36 @@ jobs:
         with:
           name: expeditions-lineage-${{ github.sha }}
           path: experiments/voxel-expeditions-002/build/lineage-audit
+
+  threading:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: experiments/voxel-expeditions-002
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Actual concurrent Engine projection and row spans, plus ThreadSanitizer
+        run: python tests/run_thread_review.py --allow-unsupported
+      - name: Independent Clang runtime when GCC TSan cannot start
+        run: |
+          python - <<'PYCODE'
+          import json,shutil,subprocess,sys
+          from pathlib import Path
+          report=json.loads(Path('build/thread-review/receipt.json').read_text())
+          compiler=shutil.which('clang++-18')
+          if report['result']=='INCONCLUSIVE' and compiler:
+              subprocess.run([sys.executable,'tests/run_thread_review.py','--cxx',compiler,'--output','build/thread-review/clang18','--allow-unsupported'],check=True)
+          else:
+              print('Conditional Clang runtime not required or unavailable; GCC receipt remains authoritative for its scope.')
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expeditions-threading-${{ github.sha }}
+          path: experiments/voxel-expeditions-002/build/thread-review

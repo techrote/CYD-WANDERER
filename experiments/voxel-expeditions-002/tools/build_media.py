@@ -131,11 +131,13 @@ def input_json(path,mode,scene,kind):
           "seed":103 if mode==2 else 0x12345678,"quality":1,"calm":False,"guidance":True,
           "events":events,"ticks":ticks,"source_trace_sha256":digest(path),
           "scope":"ordinary control events; no pose/progress setter; accelerated witness timing is not human play duration"}
+    # Sideworld Status exposes its side-on vertical coordinate as z=-y.
+    # Preserve that actual status contract; a fabricated z=0 breaks exact replay.
     if kind=="keys" and mode in (1,2):
         last=rows[-1]
         data["final"]={"x":round(float(last["player_x"] if mode==1 else last["x"]),6),
                        "y":round(float(last["player_y"] if mode==1 else last["height"]),6),
-                       "z":0 if mode==1 else round(float(last["z"]),6),
+                       "z":round(-float(last["player_y"]),6) if mode==1 else round(float(last["z"]),6),
                        "ticks":ticks,"collected":int(last["collected"] if mode==1 else last["relays"]),
                        "complete":bool(int(last["complete"]))}
     target=OUT/"replays"/f"mode{mode}-{path.stem}.json";target.parent.mkdir(parents=True,exist_ok=True)
