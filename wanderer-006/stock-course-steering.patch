@@ -1,0 +1,381 @@
+diff --git a/include/visions/app.h b/include/visions/app.h
+index fd6005a..241c574 100644
+--- a/include/visions/app.h
++++ b/include/visions/app.h
+@@ -39,7 +39,12 @@ class App {
+   void setParameters(float x, float y);
+   bool setHorizonRow(int row);
+   void setPaused(bool paused) { paused_ = paused; }
+-  void setHud(bool visible) { hud_ = visible; }
++  void setHud(bool visible) {
++    if(hud_==visible)return;
++    if(scene_)scene_->travelInput(0,false);
++    cancelInput();
++    hud_=visible;
++  }
+   void setPalette(unsigned index);
+   void setComputeExecutor(ComputeExecutor* executor){compute_=executor;}
+   Scene* scene() { return scene_; }
+diff --git a/include/visions/scene.h b/include/visions/scene.h
+index 07f03a5..1fc8c04 100644
+--- a/include/visions/scene.h
++++ b/include/visions/scene.h
+@@ -90,6 +90,11 @@ class Scene {
+   // changes. Most scenes intentionally retain the default full-frame path.
+   virtual bool contentBounds(ContentBounds&) const { return false; }
+   virtual bool supportsParallelUpdate() const { return false; }
++  // Wanderer is an opt-in camera/transition mode; the other scenes have no
++  // travel hooks. This does not participate in render or strip ownership.
++  virtual bool beginTravel() { return false; }
++  virtual bool travelInput(int, bool) { return false; }
++  virtual int takeTravelExit() { return -1; }
+ };
+ inline uint32_t random32(uint32_t& state) {
+   if (!state) state = 0x6d2b79f5u;
+diff --git a/platformio.ini b/platformio.ini
+index c2eaab0..9467a36 100644
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -64,3 +64,9 @@ build_flags =
+   ${env:cyd-serial-ota-experimental.build_flags}
+   -DVISIONS_OTA_QUALIFICATION_REJECT=1
+ 
++
++[env:cyd-wanderer]
++extends = env:cyd
++build_flags =
++  ${env:cyd.build_flags}
++  -DVISIONS_WANDERER=1
+diff --git a/src/app/app.cpp b/src/app/app.cpp
+index 65453eb..27bd276 100644
+--- a/src/app/app.cpp
++++ b/src/app/app.cpp
+@@ -64,7 +64,7 @@ bool App::action(Action a) {
+     case Action::Palette: setPalette(palette_index_+1); return true;
+     case Action::Pause: paused_=!paused_; return true;
+     case Action::Reset: return select(index_,preset_,seed_,model_);
+-    case Action::Hud: hud_=!hud_; return true;
++    case Action::Hud: setHud(!hud_); return true;
+     case Action::Model: {
+       if(!scene_)return false;
+       const bool chemistry=std::strcmp(scene_->info().id,"morphogen")==0;
+@@ -98,6 +98,7 @@ void App::step() {
+ }
+ void App::input(const InputSample& s) {
+   if(!s.valid) return; // Invalid acquisition is not a release.
++  if (!hud_ && scene_ && scene_->travelInput(s.x,s.down)) return;
+   const int x=std::clamp(s.x,0,kWidth-1), y=std::clamp(s.y,0,kHeight-1);
+   if(s.down) {
+     if(!touch_down_) { touch_down_=true; touch_drag_=false; touch_start_x_=x; touch_start_y_=y; touch_start_ms_=s.time_ms; }
+@@ -111,7 +112,7 @@ void App::input(const InputSample& s) {
+   touch_down_=false;
+   if(touch_drag_) return;
+   if(s.time_ms-touch_start_ms_>=650) { action(Action::Pause); return; }
+-  if(!hud_) { hud_=true; return; }
++  if(!hud_) { setHud(true); return; }
+   if(touch_start_y_<34) {
+     if(touch_start_x_<48) action(Action::Previous);
+     else if(touch_start_x_>=kWidth-48) action(Action::Next);
+@@ -119,6 +120,6 @@ void App::input(const InputSample& s) {
+   } else if(touch_start_y_>=kHeight-30) {
+     const int button=touch_start_x_/80;
+     action(button==0?Action::Palette:button==1?Action::Pause:button==2?Action::Reset:Action::Hud);
+-  } else hud_=false;
++  } else setHud(false);
+ }
+ } // namespace visions
+diff --git a/src/platform/esp32/main.cpp b/src/platform/esp32/main.cpp
+index eee12bf..7a6cf41 100644
+--- a/src/platform/esp32/main.cpp
++++ b/src/platform/esp32/main.cpp
+@@ -56,6 +56,11 @@ uint64_t previous_loop_us=0,accumulator_us=0,last_present_us=0,last_touch_us=0;
+ uint32_t dropped_steps=0,transition_us=0,input_drops=0;
+ uint32_t touch_gap_us_max=0,touch_acquire_us_max=0,touch_event_delay_ms_max=0,touch_queue_high_water=0;
+ uint64_t clamped_simulation_us=0;
++#if defined(VISIONS_WANDERER)
++constexpr unsigned kWandererRevision=6;
++uint64_t wander_last_completion=0,wander_interval_sum=0;
++uint32_t wander_intervals=0,wander_longest_interval=0;
++#endif
+ uint32_t request_id=0;
+ bool touch_needs_release=false;
+ InputSample input_queue[24];unsigned input_head=0,input_tail=0;
+@@ -84,6 +89,9 @@ uint32_t bench_request_id=0;
+ uint32_t bench_external_commands=0;
+ uint64_t bench_previous_us=0;
+ bool bench_previous_pause=false;
++#if defined(VISIONS_WANDERER)
++unsigned bench_previous_palette=0;
++#endif
+ bool bench_hash_ready=false;
+ uint64_t bench_frame_hash=0;
+ board::CpuTicks bench_cpu_begin{},bench_cpu_end{};
+@@ -173,6 +181,12 @@ void status() {
+     parallel_rows.stackHighWaterBytes(),parallel?"true":"false",compute_enabled?"true":"false",pipeline.config().strip_rows,stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,touch_ready?"true":"false",
+     dropped_steps,static_cast<unsigned long long>(clamped_simulation_us),input_drops,telemetry.dropped(),transition_us,
+     cpu_sampler?"true":"false",cpu.total[0],cpu.busy[0],cpu.total[1],cpu.busy[1]);
++#if defined(VISIONS_WANDERER)
++  telemetry.line("{\"type\":\"wander_perf\",\"request_id\":%u,\"revision\":%u,\"generation\":%u,\"interval_count\":%u,\"interval_sum_us\":%llu,\"max_interval_us\":%u}",
++    request_id,kWandererRevision,app?app->generation():0,wander_intervals,
++    static_cast<unsigned long long>(wander_interval_sum),wander_longest_interval);
++  wander_intervals=0;wander_interval_sum=0;wander_longest_interval=0;wander_last_completion=0;
++#endif
+   telemetry.line("{\"type\":\"touch_status\",\"request_id\":%u,\"poll_gap_us_max\":%u,\"acquisition_us_max\":%u,\"event_dispatch_ms_max\":%u,\"queue_high_water\":%u,\"input_drops\":%u,\"scope\":\"software-interactive-lifetime; physical-contact-latency-NOT-RUN\"}",
+     request_id,touch_gap_us_max,touch_acquire_us_max,touch_event_delay_ms_max,touch_queue_high_water,input_drops);
+   telemetry.line("{\"type\":\"resource_status\",\"request_id\":%u,\"scene\":\"%s\",\"scene_object_heap_bytes\":%u,\"app_object_heap_bytes\":%u,\"arena_heap_bytes\":%u,\"strip_heap_bytes\":[%u,%u],\"benchmark_static_bytes\":%u,\"uart_driver_tx_bytes\":0,\"compute_supported\":%s,\"scope\":\"live-allocator-block-sizes; driver-RTOS-overhead-additional\"}",
+@@ -226,9 +240,16 @@ bool configurePipeline(unsigned rows,bool damage) {
+   if(!pipeline.configure(config,strips[0],strips[1],kWidth*kMaxRows)){fail("Pipeline configuration failed");return false;}
+   invalidateDisplay();return true;
+ }
+-bool select(size_t index,unsigned preset,uint32_t seed=0,SceneModel model=SceneModel::Default) {
++bool select(size_t index,unsigned preset,uint32_t seed=0,SceneModel model=SceneModel::Default, bool travel=true) {
+   cancelGestures();
+   const uint64_t start=esp_timer_get_time();const bool ok=app->select(index,preset,seed,model);
++#if defined(VISIONS_WANDERER)
++  if(ok && travel && app->scene()->beginTravel()) {
++    app->setPalette(preset==0 ? 2 : 6);
++  }
++#else
++  (void)travel;
++#endif
+   transition_us=static_cast<uint32_t>(esp_timer_get_time()-start);invalidateDisplay();
+   accumulator_us=0;previous_loop_us=esp_timer_get_time();
+   if(!ok)telemetry.line("{\"type\":\"error\",\"message\":\"%s\"}",app->error());
+@@ -238,7 +259,10 @@ void startBench(unsigned count) {
+   if(count<1||count>kBenchMax){telemetry.line("{\"type\":\"error\",\"message\":\"bench count must be 1..128\"}");return;}
+   if(telemetry.free()<1600){telemetry.line("{\"type\":\"busy\",\"message\":\"wait for queued telemetry to drain\"}");return;}
+   const auto params=app->parameters();bench_previous_pause=app->paused();
+-  if(!select(app->index(),app->preset(),app->seed(),app->model()))return;
++#if defined(VISIONS_WANDERER)
++  bench_previous_palette=app->paletteIndex();
++#endif
++  if(!select(app->index(),app->preset(),app->seed(),app->model(),false))return;
+   app->setParameters(params.x,params.y);app->setPaused(false);
+   bench_requested=count;bench_count=0;bench_warmup=30;bench_dump=0;bench_previous_us=0;bench_hash_ready=false;
+   bench_request_id=request_id;
+@@ -424,7 +448,16 @@ void dumpBench() {
+       bench_request_id,bench_count,static_cast<unsigned long long>(app->scene()->stateHash()),static_cast<unsigned long long>(bench_frame_hash),telemetry.dropped(),bench_external_commands,cpu_sampler?"true":"false",
+       bench_cpu_begin.total[0],bench_cpu_begin.busy[0],bench_cpu_begin.total[1],bench_cpu_begin.busy[1],
+       bench_cpu_end.total[0],bench_cpu_end.busy[0],bench_cpu_end.total[1],bench_cpu_end.busy[1]);
+-    bench=BenchState::Idle;app->setPaused(bench_previous_pause);cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();request_id=bench_request_id;status();
++    bench=BenchState::Idle;
++#if defined(VISIONS_WANDERER)
++    // The benchmark ran a stock autopilot clone. Restore a fresh travel
++    // entrance, retaining the user-visible parameters and pause state.
++    const auto saved_params=app->parameters();
++    if(!select(app->index(),app->preset(),app->seed(),app->model())){fail("Benchmark scene restoration failed");return;}
++    app->setParameters(saved_params.x,saved_params.y);
++    app->setPalette(bench_previous_palette);
++#endif
++    app->setPaused(bench_previous_pause);cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();request_id=bench_request_id;status();
+   }
+ }
+ } // namespace
+@@ -455,9 +488,28 @@ void setup() {
+   if(!app){fail("Application allocation failed");return;}
+   display::Config cfg;cfg.strip_rows=VISIONS_DEFAULT_STRIP_ROWS;
+   if(!pipeline.configure(cfg,strips[0],strips[1],kWidth*kMaxRows)){fail("Pipeline initialization failed");return;}
++#if defined(VISIONS_WANDERER)
++  const int initial=findScene("renaissance");
++#else
+   const int initial=findScene("gate");
++#endif
+   if(!select(initial>=0?static_cast<size_t>(initial):0,0)){fail("Initial scene failed");return;}
+-  app->setHud(true);ready=true;previous_loop_us=esp_timer_get_time();
++#if defined(VISIONS_WANDERER)
++  app->setHud(false);
++  // Measured on COM9 with both original Renaissance renderers. Keep the
++  // stock window/serial profile if the worker cannot be allocated.
++  if(parallel_rows.begin()) {
++    if(!configurePipeline(16,false))return;
++    stream_transport=true;
++    parallel=true;
++    compute_enabled=true;
++    app->setComputeExecutor(&parallel_rows);
++  }
++  Serial.printf("CYD-WANDERER stock-port-%03u\n",kWandererRevision);
++#else
++  app->setHud(true);
++#endif
++  ready=true;previous_loop_us=esp_timer_get_time();
+ #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+   telemetry.line("{\"type\":\"build_marker\",\"value\":\"%s\"}",kFirmwareBuildMarker);
+ #endif
+@@ -495,17 +547,35 @@ void loop() {
+     if(bench==BenchState::Idle) {
+       touch_event_delay_ms_max=std::max(touch_event_delay_ms_max,static_cast<uint32_t>(millis()-input.time_ms));
+       const auto generation=app->generation();const uint64_t began=esp_timer_get_time();
++#if defined(VISIONS_WANDERER)
++      const bool was_hud=app->hud();
++#endif
+       app->input(input);
+       if(app->generation()!=generation) {
++#if defined(VISIONS_WANDERER)
++        if(app->scene()&&app->scene()->beginTravel()) app->setPalette(app->preset()==0?2:6);
++#endif
+         transition_us=static_cast<uint32_t>(esp_timer_get_time()-began);accumulator_us=0;previous_loop_us=esp_timer_get_time();invalidateDisplay();cancelGestures();
+       }
++#if defined(VISIONS_WANDERER)
++      if(was_hud!=app->hud())cancelGestures();
++#endif
+       if(!app->scene()){fail("Touch scene transition failed");return;}
+     }
+   }
+   static bool boot_raw=false,boot_stable=false;static uint32_t boot_changed_ms=0;
+   const bool boot=digitalRead(0)==LOW;
+   if(boot!=boot_raw){boot_raw=boot;boot_changed_ms=millis();}
+-  if(boot_stable!=boot_raw&&millis()-boot_changed_ms>=30){boot_stable=boot_raw;if(boot_stable&&bench==BenchState::Idle)app->action(Action::Hud);}
++  if(boot_stable!=boot_raw&&millis()-boot_changed_ms>=30){
++    boot_stable=boot_raw;
++    if(boot_stable&&bench==BenchState::Idle){
++      app->action(Action::Hud);
++#if defined(VISIONS_WANDERER)
++      cancelGestures();
++      telemetry.line("{\"type\":\"wander_menu\",\"open\":%s}",app->hud()?"true":"false");
++#endif
++    }
++  }
+   const uint64_t now=esp_timer_get_time();
+   const uint64_t elapsed=now-previous_loop_us;previous_loop_us=now;
+   if(bench==BenchState::Idle){accumulator_us+=std::min<uint64_t>(elapsed,100000);if(elapsed>100000)clamped_simulation_us+=elapsed-100000;}
+@@ -513,7 +583,19 @@ void loop() {
+   const uint64_t sim_start=esp_timer_get_time();unsigned steps=0;
+   if(bench!=BenchState::Idle){app->step();steps=1;}
+   else {
+-    while(accumulator_us>=16667&&steps<4){app->step();accumulator_us-=16667;++steps;}
++    while(accumulator_us>=16667&&steps<4){
++      app->step();accumulator_us-=16667;++steps;
++#if defined(VISIONS_WANDERER)
++      const int destination=app->scene()->takeTravelExit();
++      if(destination>=0){
++        const unsigned previous=app->preset();
++        const auto index=app->index();const auto seed=app->seed();
++        if(!select(index,static_cast<unsigned>(destination),seed)){fail("Wanderer scene transfer failed");return;}
++        telemetry.line("{\"type\":\"wander_transfer\",\"from_preset\":%u,\"to_preset\":%u,\"generation\":%u,\"transition_us\":%u}",previous,app->preset(),app->generation(),transition_us);
++        break;
++      }
++#endif
++    }
+     if(accumulator_us>=16667){dropped_steps+=static_cast<uint32_t>(accumulator_us/16667);accumulator_us%=16667;}
+   }
+   const uint32_t sim_us=static_cast<uint32_t>(esp_timer_get_time()-sim_start);
+@@ -528,6 +610,16 @@ void loop() {
+ #endif
+   if(damage_enabled)presentation_damage.commit();
+   const uint64_t completed=esp_timer_get_time();
++#if defined(VISIONS_WANDERER)
++  if(bench==BenchState::Idle){
++    if(wander_last_completion){
++      const auto interval=static_cast<uint32_t>(completed-wander_last_completion);
++      ++wander_intervals;wander_interval_sum+=interval;
++      wander_longest_interval=std::max(wander_longest_interval,interval);
++    }
++    wander_last_completion=completed;
++  }
++#endif
+   if(bench==BenchState::Warmup) {
+     if(--bench_warmup==0){
+       if(!drainTelemetry()){bench=BenchState::Idle;fail("Benchmark UART completion barrier failed");return;}
+diff --git a/src/population/worlds.cpp b/src/population/worlds.cpp
+index 750ec49..c5d914b 100644
+--- a/src/population/worlds.cpp
++++ b/src/population/worlds.cpp
+@@ -107,6 +107,9 @@ class Worlds final : public Scene {
+   int camera_eye_ = 0;
+   unsigned preset_ = 0;
+   uint8_t max_height_ = 0;
++  bool travel_ = false, travel_down_ = false, reverse_ = false;
++  int travel_steer_ = 0, travel_yaw_ = 0, travel_lateral_ = 0, travel_exit_ = -1;
++  int travel_x_frac_ = 0, travel_y_frac_ = 0;
+   const unsigned family_;
+ #if !defined(ARDUINO)
+   const bool grouped_columns_;
+@@ -362,6 +365,45 @@ class Worlds final : public Scene {
+     }
+   }
+ 
++  // Fixed-rate travel within the established Renaissance corridor. Steering
++  // changes the trajectory inside the corridor, not the height/material field.
++  void updateTravel() {
++    constexpr int stride=15; // stock X at .5; no speed control
++    constexpr int max_yaw=6500, max_lane=3*256, unit=32768;
++    const int direction=reverse_ ? -1 : 1;
++    if(travel_steer_) travel_yaw_=std::clamp(travel_yaw_+travel_steer_*128,-max_yaw,max_yaw);
++    else travel_yaw_+=std::clamp(-travel_yaw_,-160,160);
++    const uint32_t offset=uint32_t(travel_yaw_);
++    // Apply the same heading to longitudinal and lateral motion. Keep the
++    // subcell remainder instead of dropping nearly a Q8 unit each tick.
++    const int cosine=travel_yaw_ ? sine(offset+16384u) : unit;
++    const int x_wide=travel_x_frac_+direction*stride*cosine;
++    const int y_wide=travel_y_frac_+direction*stride*sine(offset);
++    const int x=(camera_x_+x_wide/unit)&32767;
++    const int center=riftCenterQ8(route_phase_,x);
++    const int desired_lane=travel_lateral_+y_wide/unit;
++    int lane=std::clamp(desired_lane,-max_lane,max_lane);
++    const int target_eye=expeditionEye(x,0.5f);
++    const int eye=std::clamp(target_eye,camera_eye_-2,camera_eye_+2);
++    int y=(center+lane)&32767;
++    if(blocksCamera(x,y,eye)) {
++      // Keep the tested centreline as the collision fallback. Never move a
++      // blocked camera into an occupied cell or change the scene data.
++      lane=0; y=center;
++      if(blocksCamera(x,y,eye)) return;
++    }
++    const int old_x=camera_x_;
++    travel_x_frac_=x_wide % unit;
++    travel_y_frac_=lane==desired_lane ? y_wide % unit : 0;
++    camera_x_=x;camera_y_=y;camera_eye_=eye;travel_lateral_=lane;
++    turnToward(riftTangent(route_phase_,x)+uint32_t(travel_yaw_));
++    // Transfer on crossing an actual route coordinate, not a timer, and on
++    // the playing thread through the existing platform selector.
++    if(preset_==3 && old_x<45*256 && x>=45*256 && direction>0) travel_exit_=1;
++    if(preset_==4 && ((old_x<50*256 && x>=50*256 && direction>0) ||
++                      (old_x>13*256 && x<=13*256 && direction<0))) travel_exit_=0;
++  }
++
+   int cameraEye(float altitude) const {
+     if (preset_ >= 3) return camera_eye_;
+     if (preset_ == 2) {
+@@ -650,6 +692,29 @@ class Worlds final : public Scene {
+     out = {camera_x_, camera_y_, camera_eye_, angle_, frame_};
+   }
+ #endif
++  bool beginTravel() override {
++    if((preset_!=3 && preset_!=4) || frame_!=0) return false;
++    // Reproduce the published original atlas pose. The source renderer will
++    // draw this single final pose; no intermediate framebuffer is required.
++    for(unsigned i=0;i<240;++i) { updateRenaissance(0.5f,0.5f); ++frame_; }
++    project(0.5f);
++    travel_=true;
++    return true;
++  }
++  bool travelInput(int x,bool down) override {
++    if(!travel_) return false;
++    if(!down) {travel_down_=false;travel_steer_=0;return true;}
++    const int zone=x<kWidth/3?-1:x>=2*kWidth/3?1:0;
++    if(!travel_down_ && zone==0) {
++      reverse_=!reverse_;
++      travel_x_frac_=travel_y_frac_=0;
++    }
++    travel_down_=true;travel_steer_=zone;
++    return true;
++  }
++  int takeTravelExit() override {
++    const int pending=travel_exit_;travel_exit_=-1;return pending;
++  }
+   const SceneInfo& info() const override {
+     return kInfo[family_ == 1 ? RenaissanceIndex : family_ == 2 ? ExpeditionIndex : WorldsIndex];
+   }
+@@ -702,8 +767,10 @@ class Worlds final : public Scene {
+ 
+   void update(const FrameContext& f) override {
+     horizon_override_ = f.horizon_row;
+-    const float altitude = unit(f.params.y);
+-    if (preset_ >= 3) {
++    const float altitude = travel_ ? 0.5f : unit(f.params.y);
++    if (travel_) {
++      updateTravel();
++    } else if (preset_ >= 3) {
+       updateRenaissance(altitude, unit(f.params.x));
+     } else if (preset_ == 2) {
+       // X controls orbit pace (16..32 phase units per frame, never zero).

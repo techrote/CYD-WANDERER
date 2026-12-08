@@ -1,0 +1,44 @@
+# COM13: WANDERER 008 steering preservation
+
+**Scope:** The actual steering build flashed on COM13, running FX #55, The Amber Rift. Not the unflashed VISI0NS replacement, not the unflashed forest camera candidate. No flash, bootloader entry, reset, scene switch, settings change, or input simulation was performed during preservation. UART queries used deasserted DTR/RTS. A status query clears interval counters by design, but does not change the scene or pose.
+
+## Exact custody
+
+- Board: ESP32-2432S028R / ESP32-D0WD-V3, device MAC ending da:40; two 240 MHz cores, no PSRAM, 320×240, LCD SPI 40 MHz.
+- Source: [VISI0NS base 8a5cab55e814993361ba0aa3724746eacaa110a4](https://github.com/techrote/CYD-VISI0NS/commit/8a5cab55e814993361ba0aa3724746eacaa110a4), tree a62b742774930d1bab8452b8bf31e7031a1d53cd, plus the enclosed [published steering patch](https://github.com/techrote/CYD-WANDERER/blob/31980de50060d93cdcdd4fa7c5a8673ddce5e631/wanderer-008/stock-heading-trials.patch). Patch passes an index-aware apply check against the clean base. Firmware identifies as VISIONS_BUILD:8a5cab55e814:dirty, as expected for an applied patch.
+- Build: PlatformIO target cyd-wanderer. ESP32 platform 7.1.3, pinned Arduino framework dcc1105b and Xtensa GCC 8.4.0. The preserved binary is the exact host file previously written and hash-verified by esptool, and the live firmware reports revision 8. It is not a fresh rebuild or a new flash readback.
+- Enclosed image sizes and SHA-256 in SHA256SUMS.txt. Known flash offsets from the verified COM13 installation: bootloader 0x1000, partition table 0x8000, boot_app0 0xe000, app 0x10000. Preserve them; do not flash again merely to validate this archive. Files are installed components, not a dump of calibration/NVS, unused flash or live RAM.
+
+## Steering mechanics
+
+- With HUD closed, the app routes valid touch samples to travel mode. Holding either outer third applies a signed turn of 196 / 65536 revolutions per 60 Hz step (about 1.077 degrees per step, 64.6 degrees/s). Release clears steering, not the stored heading. Centre toggles forward/reverse once on the touch-down edge and clears the fractional motion remainder. Opening the HUD clears held travel input; BOOT toggles the HUD while running.
+- For #55, the shared fixed-point controller integrates X/Y using cosine/sine of heading, with a 24/256 world-cell stride per step and retained fractional remainder. The same yaw becomes the render viewpoint. There is no pull back to the stock lane after release. Reverse negates movement without rotating the view.
+- #55 reuses the stock renderer, terrain, palette, and seed. The stock preset flythrough is replaced by the steering pose only in travel mode. If diagonal motion is blocked, it tries X-only and then Y-only motion. If both alternatives are blocked, position holds but heading is still steerable. It does not drive through the terrain or silently steer itself.
+- The app advances fixed 16.667 ms input/pose ticks, up to four per outer iteration, and refreshes the original projection once before a completed display frame, rather than projecting every simulation tick. Live configuration: parallel work and parallel scene computation on, 16-row strips, stream transport, damage mode off, cap 30, HUD off. Those are observed settings of the flashed WANDERER build, not claims about the old standalone installation.
+
+## Evidence and limitations
+
+- Earlier [on-device A/B receipts](https://github.com/techrote/CYD-WANDERER/blob/736fd91cc7387a9ffd6a44ccbe983a165ebcf8ed/wanderer-008/device-course-receipts.json) compared the stock flythrough and the steerable route *within 008*, sharing its display/profile. Stock flythrough was 19.998–20.054 FPS. Moving, steered windows were 20.385–22.202 FPS, excluding the initial settling window. It is not a benchmark of separately flashed original VISI0NS.
+- In one left-release pair, heading 54560 held while Q8 world position moved from (17024,16018) to (18915,13830). In the right-release pair, heading 0 held while X moved from 20689 to 24577 and Y stayed 13824. A centre input then moved X back to 23306 with heading still 0. Those inputs were serial stimuli through the app’s touch handler, not measurements of physical touch latency.
+- Today's preservation sample includes eleven fresh post-query telemetry windows. FPS is completed display intervals / their summed duration, computed separately per window because status resets interval counters. 21.25–21.25 FPS (median 21.25) from 2026-12-06T17:06:23.017822+00:00 to 2026-12-06T17:06:46.627331+00:00. Observed pose(s) as (x Q8, y Q8, heading, reverse): [(19220, 18431, 29472, False)]. No drops were reported in these windows.
+- Position and heading stayed constant while pose steps and projections continued. This is consistent with running into a terrain boundary after a turn; it does not prove collision without a same-pose collision diagnostic. This stationary-view sample must not be advertised as moving performance. The original owner-reported speedup after interaction was not captured before the interaction. A different pose can change projection work, and a stopped pose also changes perceived travel speed. Neither the observed speedup nor a historical 2–3× improvement is established as a firmware change.
+- Separate forest alignment/camera work is not part of this capture and was not flashed. This is not an all-poses FPS guarantee, a bit-for-bit match to any old standalone original binary, or a touchscreen-latency qualification.
+
+## Owner playtest: steering, wall contact, and full turns
+
+Observed on the preserved COM13 build on 2026-12-06. This is physical touchscreen playtest evidence from the owner, not a new serial stimulus or an instrumented replay.
+
+| Owner observation | What the exact running source does |
+| --- | --- |
+| Steering works as intended, with no obvious artefacts | A single heading accumulates touch input. The same sine/cosine basis drives movement and the original world's projection rays. Releasing touch clears turn input, not heading. |
+| Grazing a wall slows travel to a crawl | The full X/Y step is tried first. If blocked, X-only is tried before Y-only. A clear component can slide along the wall, with no wall-normal displacement; shallow movement along the wall can be very small. There is no explicit speed reduction or friction parameter. The test did not measure the slide rate. |
+| Walking straight into a wall stops forward movement | When the proposed step and both component moves are blocked or zero, position does not change. Heading still updates independently, so the player can steer away. |
+| 180° and 360° turns remain visually consistent and believable | Heading wraps modulo 65536 with no reset to the authored flythrough direction. Ray origin is the current accepted camera position, not a separate rail position. Projection uses the same terrain and material tables through every quadrant. The owner verified the appearance by playing; this is not a pixel-identical 360° loop, since position and scene time can change during a turn. |
+
+Source audit: in [the exact steering patch](../stock-heading-trials.patch), see `CourseControl::rotate`, `CourseControl::delta`, and `Worlds::updateTravel`. In [the pinned VISI0NS renderer](https://github.com/techrote/CYD-VISI0NS/blob/8a5cab55e814993361ba0aa3724746eacaa110a4/src/population/worlds.cpp#L365-L559), `cameraEye(0.5)` is 88 for #55 (preset 1). The original `blocksCamera` checks the destination cell: a non-exempt cell blocks at height 80 or above, while Air, River and WetBank are exempt in this preset. The render and the collision check use the same wrapped world coordinates. No renderer rewrite, wall physics simulation, or fallback auto-turn is involved in #55 travel.
+
+Treat these four observations as regression checks for any later steering candidate. Keep this COM13 firmware as the comparison baseline. In particular, do not mistake a wall stop for a renderer stall, or the grazing crawl for an FPS drop; spatial progress and completed display intervals are distinct. The owner’s playtest does not identify the cause of the earlier FPS change or prove why a particular historical telemetry window was stationary.
+
+## Reproduce later without disturbing the preserved board
+
+Use a spare identical board or a host observer. Rebuild from the pinned base plus the exact patch or use the saved verified binary. Save pre-touch and post-touch windows separately and keep the same scene, generation, HUD state, transport, and display config. Log heading, movement, pose, completed-present time and dropped steps; account for stationary collision samples separately. Split the tests into fixed-position yaw changes, actual movement in open terrain, collision stops, and HUD on/off. Compare to stock separately. Do not use COM13 for those perturbation tests without permission.

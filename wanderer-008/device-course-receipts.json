@@ -1,0 +1,1827 @@
+{
+  "firmware_sha256": "819a68a756255c1c4ab1a4e156304502e97d2c0d550ceeb5119789c3afa084d6",
+  "input": "bounded serial stimulus through same application input path; not physical touch",
+  "receipts": [
+    {
+      "port": "COM13",
+      "fx": 55,
+      "tag": "stock_reset",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "voxelworld",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 2,
+          "interval_count": 28,
+          "interval_sum_us": 1400140,
+          "max_interval_us": 50253
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 55,
+          "travel": false,
+          "x_q8": 10056,
+          "y_q8": 16896,
+          "heading": 64239,
+          "reverse": false,
+          "steps": 83,
+          "projections": 28
+        },
+        "fps": 19.998
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 55,
+      "tag": "stock_1",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "voxelworld",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 2,
+          "interval_count": 73,
+          "interval_sum_us": 3640173,
+          "max_interval_us": 50350
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 55,
+          "travel": false,
+          "x_q8": 15384,
+          "y_q8": 16384,
+          "heading": 0,
+          "reverse": false,
+          "steps": 222,
+          "projections": 74
+        },
+        "fps": 20.054
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 55,
+      "tag": "stock_2",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "voxelworld",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 2,
+          "interval_count": 73,
+          "interval_sum_us": 3650092,
+          "max_interval_us": 50488
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 55,
+          "travel": false,
+          "x_q8": 20712,
+          "y_q8": 15640,
+          "heading": 64239,
+          "reverse": false,
+          "steps": 222,
+          "projections": 74
+        },
+        "fps": 19.999
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 55,
+      "tag": "travel_reset",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "voxelworld",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 29,
+          "interval_sum_us": 1449164,
+          "max_interval_us": 50097
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 55,
+          "travel": true,
+          "x_q8": 10127,
+          "y_q8": 17152,
+          "heading": 0,
+          "reverse": false,
+          "steps": 86,
+          "projections": 29
+        },
+        "fps": 20.012
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 55,
+      "tag": "straight",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "voxelworld",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 74,
+          "interval_sum_us": 3630133,
+          "max_interval_us": 50064
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 55,
+          "travel": true,
+          "x_q8": 15431,
+          "y_q8": 17152,
+          "heading": 0,
+          "reverse": false,
+          "steps": 221,
+          "projections": 75
+        },
+        "fps": 20.385
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 55,
+      "tag": "left_release",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "voxelworld",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 29,
+          "interval_sum_us": 1403946,
+          "max_interval_us": 50545
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 55,
+          "travel": true,
+          "x_q8": 17024,
+          "y_q8": 16018,
+          "heading": 54560,
+          "reverse": false,
+          "steps": 88,
+          "projections": 30
+        },
+        "fps": 20.656
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 55,
+      "tag": "left_heading_held",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "voxelworld",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 58,
+          "interval_sum_us": 2612396,
+          "max_interval_us": 46866
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 55,
+          "travel": true,
+          "x_q8": 18915,
+          "y_q8": 13830,
+          "heading": 54560,
+          "reverse": false,
+          "steps": 159,
+          "projections": 59
+        },
+        "fps": 22.202
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 55,
+      "tag": "right_release",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "voxelworld",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 30,
+          "interval_sum_us": 1417845,
+          "max_interval_us": 49290
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 55,
+          "travel": true,
+          "x_q8": 20689,
+          "y_q8": 13824,
+          "heading": 0,
+          "reverse": false,
+          "steps": 88,
+          "projections": 31
+        },
+        "fps": 21.159
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 55,
+      "tag": "right_heading_held",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "voxelworld",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 54,
+          "interval_sum_us": 2645756,
+          "max_interval_us": 49362
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 55,
+          "travel": true,
+          "x_q8": 24577,
+          "y_q8": 13824,
+          "heading": 0,
+          "reverse": false,
+          "steps": 162,
+          "projections": 55
+        },
+        "fps": 20.41
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 55,
+      "tag": "reverse",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "voxelworld",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 23,
+          "interval_sum_us": 1128112,
+          "max_interval_us": 49620
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 55,
+          "travel": true,
+          "x_q8": 23306,
+          "y_q8": 13824,
+          "heading": 0,
+          "reverse": true,
+          "steps": 71,
+          "projections": 24
+        },
+        "fps": 20.388
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 64,
+      "tag": "stock_reset",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 4,
+          "interval_count": 37,
+          "interval_sum_us": 1532611,
+          "max_interval_us": 42427
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": false,
+          "x_q8": 15175,
+          "y_q8": 15664,
+          "heading": 63091,
+          "reverse": false,
+          "steps": 91,
+          "projections": 37
+        },
+        "fps": 24.142
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 64,
+      "tag": "stock_1",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 4,
+          "interval_count": 88,
+          "interval_sum_us": 3652883,
+          "max_interval_us": 42335
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": false,
+          "x_q8": 15452,
+          "y_q8": 14864,
+          "heading": 61171,
+          "reverse": false,
+          "steps": 222,
+          "projections": 89
+        },
+        "fps": 24.091
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 64,
+      "tag": "stock_2",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 4,
+          "interval_count": 87,
+          "interval_sum_us": 3614130,
+          "max_interval_us": 42513
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": false,
+          "x_q8": 16039,
+          "y_q8": 13776,
+          "heading": 59521,
+          "reverse": false,
+          "steps": 220,
+          "projections": 88
+        },
+        "fps": 24.072
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 64,
+      "tag": "travel_reset",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 5,
+          "interval_count": 37,
+          "interval_sum_us": 1521057,
+          "max_interval_us": 42027
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 16492,
+          "y_q8": 4637,
+          "heading": 62266,
+          "reverse": false,
+          "steps": 91,
+          "projections": 37
+        },
+        "fps": 24.325
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 64,
+      "tag": "straight",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 5,
+          "interval_count": 88,
+          "interval_sum_us": 3640737,
+          "max_interval_us": 42384
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 14856,
+          "y_q8": 9682,
+          "heading": 62266,
+          "reverse": false,
+          "steps": 221,
+          "projections": 89
+        },
+        "fps": 24.171
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 64,
+      "tag": "left_release",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 5,
+          "interval_count": 33,
+          "interval_sum_us": 1386925,
+          "max_interval_us": 42643
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 13319,
+          "y_q8": 10830,
+          "heading": 51486,
+          "reverse": false,
+          "steps": 86,
+          "projections": 34
+        },
+        "fps": 23.794
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 64,
+      "tag": "left_heading_held",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 5,
+          "interval_count": 63,
+          "interval_sum_us": 2655351,
+          "max_interval_us": 43067
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 9529,
+          "y_q8": 11692,
+          "heading": 51486,
+          "reverse": false,
+          "steps": 162,
+          "projections": 64
+        },
+        "fps": 23.726
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 64,
+      "tag": "right_release",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 5,
+          "interval_count": 34,
+          "interval_sum_us": 1405253,
+          "max_interval_us": 43491
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 8230,
+          "y_q8": 13139,
+          "heading": 62070,
+          "reverse": false,
+          "steps": 87,
+          "projections": 35
+        },
+        "fps": 24.195
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 64,
+      "tag": "right_heading_held",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 5,
+          "interval_count": 64,
+          "interval_sum_us": 2654238,
+          "max_interval_us": 42127
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 6961,
+          "y_q8": 16814,
+          "heading": 62070,
+          "reverse": false,
+          "steps": 162,
+          "projections": 65
+        },
+        "fps": 24.112
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 64,
+      "tag": "reverse",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 5,
+          "interval_count": 28,
+          "interval_sum_us": 1169845,
+          "max_interval_us": 42658
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 7407,
+          "y_q8": 15522,
+          "heading": 62070,
+          "reverse": true,
+          "steps": 73,
+          "projections": 29
+        },
+        "fps": 23.935
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "boot",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 5,
+          "interval_count": 3,
+          "interval_sum_us": 125896,
+          "max_interval_us": 42072
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 7486,
+          "y_q8": 15295,
+          "heading": 62070,
+          "reverse": true,
+          "steps": 10,
+          "projections": 4
+        },
+        "fps": 23.829
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "stock_reset",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "stormglass-v2b",
+          "preset": 2,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 6,
+          "interval_count": 31,
+          "interval_sum_us": 1434159,
+          "max_interval_us": 47044
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 89,
+          "travel": false,
+          "x_q8": 16100,
+          "y_q8": 29250,
+          "heading": 1056,
+          "reverse": false,
+          "steps": 85,
+          "projections": 31
+        },
+        "fps": 21.615
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "stock_1",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "stormglass-v2b",
+          "preset": 2,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 6,
+          "interval_count": 78,
+          "interval_sum_us": 3619595,
+          "max_interval_us": 47190
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 89,
+          "travel": false,
+          "x_q8": 16011,
+          "y_q8": 16282,
+          "heading": 64524,
+          "reverse": false,
+          "steps": 220,
+          "projections": 79
+        },
+        "fps": 21.549
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "stock_2",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "stormglass-v2b",
+          "preset": 2,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 6,
+          "interval_count": 78,
+          "interval_sum_us": 3610199,
+          "max_interval_us": 47057
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 89,
+          "travel": false,
+          "x_q8": 17260,
+          "y_q8": 3314,
+          "heading": 572,
+          "reverse": false,
+          "steps": 220,
+          "projections": 79
+        },
+        "fps": 21.605
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "travel_reset",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "stormglass-v2b",
+          "preset": 2,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 7,
+          "interval_count": 33,
+          "interval_sum_us": 1522717,
+          "max_interval_us": 47073
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 89,
+          "travel": true,
+          "x_q8": 15341,
+          "y_q8": 23759,
+          "heading": 65360,
+          "reverse": false,
+          "steps": 90,
+          "projections": 33
+        },
+        "fps": 21.672
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "straight",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "stormglass-v2b",
+          "preset": 2,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 7,
+          "interval_count": 79,
+          "interval_sum_us": 3636513,
+          "max_interval_us": 47009
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 89,
+          "travel": true,
+          "x_q8": 15251,
+          "y_q8": 29086,
+          "heading": 65360,
+          "reverse": false,
+          "steps": 222,
+          "projections": 80
+        },
+        "fps": 21.724
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "left_release",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "stormglass-v2b",
+          "preset": 2,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 7,
+          "interval_count": 31,
+          "interval_sum_us": 1426435,
+          "max_interval_us": 46573
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 89,
+          "travel": true,
+          "x_q8": 16372,
+          "y_q8": 30695,
+          "heading": 10604,
+          "reverse": false,
+          "steps": 88,
+          "projections": 32
+        },
+        "fps": 21.733
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "left_heading_held",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "stormglass-v2b",
+          "preset": 2,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 7,
+          "interval_count": 56,
+          "interval_sum_us": 2623852,
+          "max_interval_us": 47089
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 89,
+          "travel": true,
+          "x_q8": 19658,
+          "y_q8": 32728,
+          "heading": 10604,
+          "reverse": false,
+          "steps": 161,
+          "projections": 57
+        },
+        "fps": 21.343
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "right_release",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "stormglass-v2b",
+          "preset": 2,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 7,
+          "interval_count": 30,
+          "interval_sum_us": 1384676,
+          "max_interval_us": 47486
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 89,
+          "travel": true,
+          "x_q8": 20397,
+          "y_q8": 1726,
+          "heading": 65164,
+          "reverse": false,
+          "steps": 86,
+          "projections": 31
+        },
+        "fps": 21.666
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "right_heading_held",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "stormglass-v2b",
+          "preset": 2,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 7,
+          "interval_count": 57,
+          "interval_sum_us": 2621689,
+          "max_interval_us": 46347
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 89,
+          "travel": true,
+          "x_q8": 20260,
+          "y_q8": 5563,
+          "heading": 65164,
+          "reverse": false,
+          "steps": 160,
+          "projections": 58
+        },
+        "fps": 21.742
+      }
+    },
+    {
+      "port": "COM13",
+      "fx": 89,
+      "tag": "reverse",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "stormglass-v2b",
+          "preset": 2,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 7,
+          "interval_count": 25,
+          "interval_sum_us": 1150185,
+          "max_interval_us": 46609
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 89,
+          "travel": true,
+          "x_q8": 20305,
+          "y_q8": 4269,
+          "heading": 65164,
+          "reverse": true,
+          "steps": 72,
+          "projections": 26
+        },
+        "fps": 21.736
+      }
+    },
+    {
+      "port": "COM13",
+      "tag": "restored_55",
+      "data": {
+        "type": "wander_pose",
+        "fx": 55,
+        "travel": true,
+        "x_q8": 8064,
+        "y_q8": 17152,
+        "heading": 0,
+        "reverse": false,
+        "steps": 11,
+        "projections": 4
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "stock_reset",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 2,
+          "interval_count": 37,
+          "interval_sum_us": 1531619,
+          "max_interval_us": 42415
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": false,
+          "x_q8": 15175,
+          "y_q8": 15664,
+          "heading": 63091,
+          "reverse": false,
+          "steps": 91,
+          "projections": 37
+        },
+        "fps": 24.157
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "stock_1",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 2,
+          "interval_count": 88,
+          "interval_sum_us": 3652809,
+          "max_interval_us": 42331
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": false,
+          "x_q8": 15452,
+          "y_q8": 14864,
+          "heading": 61171,
+          "reverse": false,
+          "steps": 222,
+          "projections": 89
+        },
+        "fps": 24.091
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "stock_2",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 2,
+          "interval_count": 87,
+          "interval_sum_us": 3614122,
+          "max_interval_us": 42509
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": false,
+          "x_q8": 16039,
+          "y_q8": 13776,
+          "heading": 59521,
+          "reverse": false,
+          "steps": 220,
+          "projections": 88
+        },
+        "fps": 24.072
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "travel_reset",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 38,
+          "interval_sum_us": 1562210,
+          "max_interval_us": 42037
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 16477,
+          "y_q8": 4683,
+          "heading": 62266,
+          "reverse": false,
+          "steps": 93,
+          "projections": 38
+        },
+        "fps": 24.325
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "straight",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 88,
+          "interval_sum_us": 3641697,
+          "max_interval_us": 42407
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 14842,
+          "y_q8": 9728,
+          "heading": 62266,
+          "reverse": false,
+          "steps": 221,
+          "projections": 89
+        },
+        "fps": 24.165
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "left_release",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 33,
+          "interval_sum_us": 1386788,
+          "max_interval_us": 42558
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 13303,
+          "y_q8": 10865,
+          "heading": 51290,
+          "reverse": false,
+          "steps": 86,
+          "projections": 34
+        },
+        "fps": 23.796
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "left_heading_held",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 63,
+          "interval_sum_us": 2652064,
+          "max_interval_us": 43050
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 9496,
+          "y_q8": 11656,
+          "heading": 51290,
+          "reverse": false,
+          "steps": 162,
+          "projections": 64
+        },
+        "fps": 23.755
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "right_release",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 34,
+          "interval_sum_us": 1405320,
+          "max_interval_us": 43599
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 8181,
+          "y_q8": 13082,
+          "heading": 62070,
+          "reverse": false,
+          "steps": 87,
+          "projections": 35
+        },
+        "fps": 24.194
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "right_heading_held",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 64,
+          "interval_sum_us": 2652402,
+          "max_interval_us": 42098
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 6913,
+          "y_q8": 16757,
+          "heading": 62070,
+          "reverse": false,
+          "steps": 162,
+          "projections": 65
+        },
+        "fps": 24.129
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "reverse",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 3,
+          "interval_count": 28,
+          "interval_sum_us": 1168613,
+          "max_interval_us": 42589
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 7358,
+          "y_q8": 15465,
+          "heading": 62070,
+          "reverse": true,
+          "steps": 73,
+          "projections": 29
+        },
+        "fps": 23.96
+      }
+    },
+    {
+      "port": "COM14",
+      "fx": 64,
+      "tag": "ready_for_hand_test",
+      "data": {
+        "status": {
+          "ready": true,
+          "scene": "canopy",
+          "preset": 1,
+          "paused": false,
+          "hud": false,
+          "parallel": true,
+          "compute": true,
+          "strip_rows": 16,
+          "transport": "stream",
+          "touch_ready": true,
+          "dropped_steps": 0,
+          "input_drops": 0,
+          "telemetry_drops": 0
+        },
+        "perf": {
+          "type": "wander_perf",
+          "request_id": 0,
+          "revision": 8,
+          "generation": 4,
+          "interval_count": 38,
+          "interval_sum_us": 1562091,
+          "max_interval_us": 42003
+        },
+        "pose": {
+          "type": "wander_pose",
+          "fx": 64,
+          "travel": true,
+          "x_q8": 16477,
+          "y_q8": 4683,
+          "heading": 62266,
+          "reverse": false,
+          "steps": 93,
+          "projections": 38
+        },
+        "fps": 24.326
+      }
+    }
+  ]
+}
