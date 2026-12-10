@@ -1,0 +1,659 @@
+diff --git a/experiments/voxel-frontiers-003/AUTHORING.md b/experiments/voxel-frontiers-003/AUTHORING.md
+index f579a02..7baeda0 100644
+--- a/experiments/voxel-frontiers-003/AUTHORING.md
++++ b/experiments/voxel-frontiers-003/AUTHORING.md
+@@ -143,6 +143,15 @@ counter at the same pose. The 61,440-cell-work bound between callbacks is not a
+ hardware timing guarantee. Queue acquisition may happen there; dispatch and
+ durable journal writes belong after the completed presentation.
+ 
++Ladder cancellation uses the existing signed direction byte: active states are
++±1 and suspended states are ±2. Only active states advance height. Menu pause,
++focus loss and invalid acquisition preserve suspended direction, and a fresh
++neutral action resumes it only at the same ladder. Explicit vertical input with
++Action overrides it. Repeated cancellation is idempotent; endpoints, checkpoint
++recovery, reset and valid journal import clear it. The 64-byte journal never stores
++an arbitrary mid-ladder position or this temporary intent. Keep the production
++single-contact interruption and lifecycle matrix in `cavern/test_ladder_resume.cpp`.
++
+ `cavern/record_frontiers.cpp` records complete journeys using the production key
+ router. Its cave look-arounds are actual held turn/pitch keys with the brake held.
+ They alter real simulation time and are labelled separately from the shortest
+diff --git a/experiments/voxel-frontiers-003/OPERATOR-GUIDE.md b/experiments/voxel-frontiers-003/OPERATOR-GUIDE.md
+index 74c4402..00e7410 100644
+--- a/experiments/voxel-frontiers-003/OPERATOR-GUIDE.md
++++ b/experiments/voxel-frontiers-003/OPERATOR-GUIDE.md
+@@ -60,6 +60,12 @@ expedition and requires confirmation after progress exists in the browser. The
+ on-canvas menu requires a second deliberate tap; Resume, another menu action or
+ focus loss cancels the pending restart without replacing the journal.
+ 
++Completion remains a historical milestone when you continue exploring. You may
++reverse either valve after the ending, save, reload and continue in that changed
++landscape. The restored instruments, archive discoveries and completed-campaign
++record remain intact; the initial ending still requires the restored bridge,
++original flow and return to camp.
++
+ Old 002 version-1 journals import directly. The first published 003 recipe is also
+ accepted. If that earlier recipe saved an eastern checkpoint while west flow was
+ closed, the new recipe resumes safely at the west valve, preserving all restoration
+@@ -87,7 +93,8 @@ a lower eastern pump chamber, a loft, and a western return tunnel.
+ | Stop for observation | Shift or release movement | STOP footer, or release movement |
+ | Look up / down | + / − | LOOK UP / LOOK DOWN footer |
+ | Use instrument or ladder | Space | INSPECT footer |
+-| Select ladder direction deliberately | W+Space up, S+Space down | Default direction follows current floor; reverse by keyboard or return to other floor |
++| Select ladder direction deliberately | W+Space up, S+Space down | At an endpoint, INSPECT selects the other floor |
++| Resume an interrupted ladder | Fresh Space; W/S+Space may override | Fresh RESUME UP / RESUME DOWN contact retains the interrupted direction |
+ | Level view | C | MENU → LEVEL VIEW |
+ | Return to last instrument | E | MENU → RETURN CHECKPOINT |
+ | Cruise speed | Browser slider, 0.6–3.0 cells/second | MENU → CRUISE SPEED cycles settings |
+@@ -95,7 +102,12 @@ a lower eastern pump chamber, a loft, and a western return tunnel.
+ 
+ Horizontal steering remains available after a pitch adjustment. A ladder carries
+ the body continuously through a swept column; the player can turn and look while
+-climbing. Movement stops on focus loss; resume and issue a fresh contact/key.
++climbing. Menu pause, focus loss or invalid touch acquisition stop movement and
++retain the interrupted ladder direction. Returning focus or closing the menu
++never restarts climbing. Release stale input, then use a fresh INSPECT contact
++or Space to continue; the footer shows RESUME UP or RESUME DOWN. W/S+Space can
++deliberately choose the other direction. Arrival at an endpoint, checkpoint
++recovery, reset or journal import clears the temporary climbing intent.
+ Stationary inspection does not recenter the view. The real volume blocks the
+ body and rays at roofs, bridge undersides, supports and walls.
+ 
+@@ -273,9 +285,14 @@ time is distinct from normal 60 Hz replay duration and human play time.
+ MP4/GIF are compressed viewing copies. PNG, frame hashes, native raw captures
+ and source receipts retain the exact evidence.
+ 
+-A separate roofed-cave recording shows the bounded volumetric research prototype.
+-It is native research, not a fourth firmware mode or a promise of general voxel
+-terrain destruction.
++The retained 002 roofed-cave movie shows the original small native occupancy
++prototype; that historical movie has no corresponding fourth device image.
++The new **Roofed Atlas** recordings show the separate, fully traversable 003
++game and its two complete ordinary-control routes. That game now also has the
++separately compiled **CYD-ROOFED-ATLAS-003-RESEARCH.zip** firmware candidate.
++Its target build and software witnesses are qualified independently; physical
++timing, touch feel, heap margin and owner acceptance remain unrun. Neither cave
++implementation claims general voxel terrain destruction.
+ 
+ ## Comparative renderer laboratory
+ 
+diff --git a/experiments/voxel-frontiers-003/cavern/cavern.cpp b/experiments/voxel-frontiers-003/cavern/cavern.cpp
+index aa1d2bc..400693e 100644
+--- a/experiments/voxel-frontiers-003/cavern/cavern.cpp
++++ b/experiments/voxel-frontiers-003/cavern/cavern.cpp
+@@ -106,15 +106,19 @@ bool Cavern::traversable(float x,float feet,float z,bool support)const{
+  return true;
+ }
+ void Cavern::cruiseSpeed(float value){if(std::isfinite(value)){cruise_=clamp(value,.6f,3.0f);++revision_;}}
+-void Cavern::cancelInput(){state_.speed=0;climbDirection_=0;previous_=state_;}
+-void Cavern::recover(){const auto& p=Checkpoints[checkpoint_];state_.x=p[0];state_.feet=p[1];state_.z=p[2];state_.speed=0;climbDirection_=0;previous_=state_;}
++void Cavern::cancelInput(){state_.speed=0;if(climbing())climbDirection_=int8_t(climbDirection_*2);previous_=state_;}
++void Cavern::recover(){const auto& p=Checkpoints[checkpoint_];state_.x=p[0];state_.feet=p[1];state_.z=p[2];state_.speed=0;climbDirection_=0;ladder_=-1;previous_=state_;}
+ void Cavern::inspect(const Input& input){
+  for(unsigned i=0;i<3;++i)if(!(restored_&(1u<<i))&&std::abs(state_.feet-Sites[i][1])<.1f&&dist2(state_.x,state_.z,Sites[i][0],Sites[i][2])<1.65f*1.65f){
+   restored_|=uint8_t(1u<<i);checkpoint_=uint8_t(i+1);++revision_;build();return;
+  }
+  if(restored_==7&&state_.feet<2&&dist2(state_.x,state_.z,4.5f,4.5f)<2.0f){complete_=true;checkpoint_=0;++revision_;return;}
+  const int ladder=nearLadder(state_.x,state_.z);
+- if(ladder>=0){ladder_=int8_t(ladder);climbDirection_=sane(input.y)<-.2f?-1:sane(input.y)>.2f?1:state_.feet<3?1:-1;state_.speed=0;}
++ if(ladder>=0){
++  const int suspended=ladder==ladder_?suspendedClimbDirection():0;const float vertical=sane(input.y);
++  climbDirection_=int8_t(vertical<-.2f?-1:vertical>.2f?1:suspended?suspended:state_.feet<3?1:-1);
++  ladder_=int8_t(ladder);state_.speed=0;
++ }
+ }
+ void Cavern::tick(const Input& input){
+  previous_=state_;++ticks_;
+@@ -125,13 +129,13 @@ void Cavern::tick(const Input& input){
+  state_.heading=wrap(state_.heading+turn*1.65f*TickSeconds);
+  state_.pitch=clamp(state_.pitch+look*.7f*TickSeconds,-.6f,.6f);
+  bool hit=false;
+- if(climbDirection_&&ladder_>=0){
++ if(climbing()&&ladder_>=0){
+   const auto& l=Ladders[unsigned(ladder_)];
+   const float x=approach(state_.x,l[0],3.f*TickSeconds),z=approach(state_.z,l[1],3.f*TickSeconds);
+   const float y=approach(state_.feet,climbDirection_>0?5.f:1.f,1.6f*TickSeconds);
+   if(traversable(x,y,z,false)){state_.x=x;state_.z=z;state_.feet=y;}
+-  else {climbDirection_=0;hit=true;}
+-  if(state_.feet==1||state_.feet==5)climbDirection_=0;
++  else {climbDirection_=0;ladder_=-1;hit=true;}
++  if(state_.feet==1||state_.feet==5){climbDirection_=0;ladder_=-1;}
+  }else{
+   const float goal=(input.held&Brake)?0:drive*cruise_;
+   state_.speed=approach(state_.speed,goal,7.f*TickSeconds);
+@@ -225,7 +229,8 @@ void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
+ Status Cavern::status()const{
+  Status s;s.title="THE ROOFED ATLAS";s.ticks=ticks_;s.total=3;s.collected=(restored_&1)+((restored_>>1)&1)+((restored_>>2)&1);s.complete=complete_;s.collisions=collisions_;
+  s.x=state_.x;s.y=state_.feet;s.z=state_.z;s.heading=state_.heading;s.pitch=state_.pitch;s.speed=state_.speed;s.grounded=!climbing();
+- s.objective=complete_?"ATLAS RESTORED - FREE EXPLORATION":climbing()?"LADDER - KEEP LOOKING AROUND WHILE YOU CLIMB":
++ s.objective=suspendedClimbDirection()>0?"LADDER PAUSED - INSPECT TO RESUME UP":suspendedClimbDirection()<0?"LADDER PAUSED - INSPECT TO RESUME DOWN":
++  complete_?"ATLAS RESTORED - FREE EXPLORATION":climbing()?"LADDER - KEEP LOOKING AROUND WHILE YOU CLIMB":
+   restored_==7?"RETURN TO THE MINT CAMP TILE AND INSPECT":!(restored_&1)?"CLIMB THE WEST LADDER - DIVERT THE HIGH REGULATOR":
+   !(restored_&2)?"INSPECT THE MINERAL INSTRUMENT BELOW THE BRIDGE":"FOLLOW THE EAST TUNNEL TO THE PUMP CHAMBER";
+  return s;
+diff --git a/experiments/voxel-frontiers-003/cavern/cavern.hpp b/experiments/voxel-frontiers-003/cavern/cavern.hpp
+index 7726eb9..d7684ae 100644
+--- a/experiments/voxel-frontiers-003/cavern/cavern.hpp
++++ b/experiments/voxel-frontiers-003/cavern/cavern.hpp
+@@ -21,7 +21,9 @@ public:
+  RayHit ray(float x,float y,float z,float dx,float dy,float dz)const;
+  Status status()const;const Pose& pose()const{return state_;}
+  uint8_t restored()const{return restored_;}uint8_t discoveries()const{return discoveries_;}
+- bool climbing()const{return climbDirection_!=0;}float cruiseSpeed()const{return cruise_;}
++ bool climbing()const{return climbDirection_==1||climbDirection_==-1;}
++ int suspendedClimbDirection()const{return climbDirection_==2?1:climbDirection_==-2?-1:0;}
++ float cruiseSpeed()const{return cruise_;}
+  void cruiseSpeed(float);uint32_t stateHash()const;uint32_t revision()const{return revision_;}
+  uint32_t frameSteps()const{return frameSteps_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
+  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
+@@ -33,6 +35,7 @@ private:
+  Pose state_{},previous_{};float cruise_=2.1f;
+  uint32_t ticks_=0,revision_=0,frameSteps_=0;uint16_t collisions_=0;
+  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;
++ // ±1 is active, ±2 is suspended intent awaiting a fresh action, 0 is idle.
+  int8_t climbDirection_=0,ladder_=-1;bool complete_=false,collisionLast_=false;
+  void set(int,int,int,uint8_t);void carve(int,int,int,int,int,int);void build();void inspect(const Input&);
+  int nearLadder(float,float)const;void recover();uint8_t rayColor(const RayHit&,float,float,float,float,float,float)const;
+diff --git a/experiments/voxel-frontiers-003/cavern/session.hpp b/experiments/voxel-frontiers-003/cavern/session.hpp
+index 706ab51..4484c86 100644
+--- a/experiments/voxel-frontiers-003/cavern/session.hpp
++++ b/experiments/voxel-frontiers-003/cavern/session.hpp
+@@ -43,13 +43,13 @@ public:
+   const auto s=game_.status();
+   if(y<16){fill(y,x,n,out,0,0,320,16,panel);text(y,x,n,out,6,4,s.complete?"ATLAS RESTORED - CAMP REACHED":"THE ROOFED ATLAS",s.complete?mint:ink);text(y,x,n,out,279,4,"MENU",mint);}
+   if(y>=203&&y<216){fill(y,x,n,out,0,203,320,13,panel);char line[52];std::snprintf(line,sizeof(line),"LEVEL %u  INSTRUMENTS %u/3  ARCHIVES %u/2",s.y<3?1:2,unsigned(s.collected),unsigned((game_.discoveries()&1)+((game_.discoveries()>>1)&1)));text(y,x,n,out,5,206,line,mint,51);}
+-  if(y>=216){fill(y,x,n,out,0,216,320,24,panel);const char* labels[]={"LOOK DOWN","INSPECT","STOP","LOOK UP"};for(int i=0;i<4;++i){fill(y,x,n,out,i*80,216,1,24,mint);text(y,x,n,out,i*80+8,225,labels[i],ink);}}
++  if(y>=216){fill(y,x,n,out,0,216,320,24,panel);const int suspended=game_.suspendedClimbDirection();const char* labels[]={"LOOK DOWN",suspended>0?"RESUME UP":suspended<0?"RESUME DOWN":"INSPECT","STOP","LOOK UP"};for(int i=0;i<4;++i){fill(y,x,n,out,i*80,216,1,24,mint);text(y,x,n,out,i*80+8,225,labels[i],ink);}}
+   if(s.complete&&s.speed==0&&s.y<2&&(s.x-4.5f)*(s.x-4.5f)+(s.z-4.5f)*(s.z-4.5f)<4){
+    fill(y,x,n,out,38,84,244,55,panel);text(y,x,n,out,54,94,"THREE INSTRUMENTS RESTORED",mint);text(y,x,n,out,54,112,"THE WESTERN WAY IS OPEN",ink);text(y,x,n,out,54,128,"MOVE TO CONTINUE EXPLORING",ink);
+   }
+   if(!paused_)return;
+   for(int i=0;i<n;++i)out[i]=dim(out[i]);
+-  if(help_){fill(y,x,n,out,16,24,288,180,panel);const char* lines[]={"THE ROOFED ATLAS - NATIVE RESEARCH","W/S FORWARD/REVERSE; A/D TURN","PLUS/MINUS: LOOK UP/DOWN","SPACE: INSTRUMENT OR LADDER","W+SPACE ASCEND; S+SPACE DESCEND","HOLD WORLD: DRAG TO STEER/DRIVE","FOOTER: LOOK / INSPECT / STOP","E: LAST INSTRUMENT; ESC: PAUSE"};for(int i=0;i<8;++i)text(y,x,n,out,22,35+i*20,lines[i],ink,47);return;}
++  if(help_){fill(y,x,n,out,16,24,288,180,panel);const char* lines[]={"THE ROOFED ATLAS - NATIVE RESEARCH","W/S FORWARD/REVERSE; A/D TURN","PLUS/MINUS: LOOK UP/DOWN","SPACE: INSTRUMENT OR LADDER","W+SPACE ASCEND; S+SPACE DESCEND","FRESH INSPECT RESUMES A PAUSED CLIMB","HOLD WORLD: DRAG TO STEER/DRIVE","FOOTER: LOOK / INSPECT / STOP","E: LAST INSTRUMENT; ESC: PAUSE"};for(int i=0;i<9;++i)text(y,x,n,out,22,35+i*20,lines[i],ink,47);return;}
+   const char* rows[]={"RESUME","RETURN CHECKPOINT",restartArmed_?"TAP AGAIN TO RESTART":"RESTART ATLAS","CRUISE SPEED","LEVEL VIEW","CONTROLS"};
+   for(int i=0;i<6;++i){fill(y,x,n,out,30,32+i*32,260,28,panel);text(y,x,n,out,44,42+i*32,rows[i],ink);if(i==3){char v[16];std::snprintf(v,sizeof(v),"%.1f",double(game_.cruiseSpeed()));text(y,x,n,out,235,138,v,mint);}}
+  }
+diff --git a/experiments/voxel-frontiers-003/cavern/test_ladder_resume.cpp b/experiments/voxel-frontiers-003/cavern/test_ladder_resume.cpp
+new file mode 100644
+index 0000000..3d4907d
+--- /dev/null
++++ b/experiments/voxel-frontiers-003/cavern/test_ladder_resume.cpp
+@@ -0,0 +1,122 @@
++#include "session.hpp"
++#include "fixtures.hpp"
++#include <array>
++#include <cmath>
++#include <cstdlib>
++#include <cstring>
++#include <filesystem>
++#include <fstream>
++#include <iomanip>
++#include <iostream>
++#include <memory>
++#include <string>
++using namespace tangents;
++namespace {
++unsigned checks=0,cases=0,lifecycleCases=0,ordinaryTicks=0;
++static_assert(sizeof(cavern::Cavern)==25932,"resume intent must not grow persistent mode storage");
++static_assert(sizeof(cavern::Session)==26016,"resume intent must not grow the Session arena");
++void require(bool condition,const char* text){++checks;if(!condition){std::cerr<<"FAIL "<<text<<'\n';std::exit(1);}}
++constexpr float Ladders[3][2]={{8.5f,7.5f},{25.5f,11.5f},{25.5f,23.5f}};
++void advance(cavern::Session& session,unsigned count=1){for(unsigned i=0;i<count;++i){session.advance(16667);++ordinaryTicks;}}
++void tap(cavern::Session& session,int x,int y){session.pointer(true,x,y);session.pointer(false,x,y);}
++void inspect(cavern::Session& session){tap(session,120,228);advance(session);}
++void capture(cavern::Session& session,const std::filesystem::path& path){
++ const auto state=session.game().stateHash();std::array<uint16_t,Width> row;
++ require(session.beginFrame(1),"suspended ladder frame opens");std::ofstream file(path,std::ios::binary);file<<"P6\n320 240\n255\n";
++ for(int y=0;y<Height;++y){session.renderRow(y,0,Width,row.data());for(auto pixel:row){const char rgb[]={char(((pixel>>11)*255+15)/31),char((((pixel>>5)&63)*255+31)/63),char(((pixel&31)*255+15)/31)};file.write(rgb,3);}}
++ session.endFrame();require(session.game().stateHash()==state,"resume cue renders without restarting suspended movement");
++}
++struct Pointer {
++ bool down=false;int x=160,y=120;
++ void release(cavern::Session& session){if(down)session.pointer(false,x,y);down=false;}
++ void apply(cavern::Session& session,const Input& input){
++  if(input.pressed&Action){release(session);tap(session,120,228);return;}
++  if(!down){session.pointer(true,160,120);down=true;}
++  x=160+int(input.x*64);y=120-int(input.y*56);session.pointer(true,x,y);
++ }
++};
++void approach(cavern::Session& session,unsigned ladder){
++ cavern::fixtures::Pilot pilot;pilot.reset(true,ladder==1);Pointer pointer;unsigned ticks=0;
++ for(;ticks<14000;++ticks){
++  const auto pose=session.game().pose();
++  if(pilot.current<pilot.count&&pilot.route[pilot.current].kind==cavern::fixtures::Kind::Ladder&&
++     pose.feet==1&&std::hypot(pose.x-Ladders[ladder][0],pose.z-Ladders[ladder][1])<.3f)break;
++  pointer.apply(session,pilot.next(session.game().status(),session.game().climbing()));advance(session);
++ }
++ pointer.release(session);advance(session,2);
++ require(ticks<14000,"ordinary single-contact route reaches the selected lower ladder");
++ require(session.game().traversable(session.game().pose().x,session.game().pose().feet,session.game().pose().z,false),"approach ends in real free volume");
++}
++void finish(cavern::Session& session,int direction){
++ unsigned ticks=0;while(session.game().climbing()&&ticks++<200)advance(session);
++ require(!session.game().climbing()&&session.game().pose().feet==(direction>0?5.f:1.f),"resumed transition reaches its intended physical endpoint");
++}
++enum class Interruption {Menu,Focus,Invalid};
++const char* name(Interruption kind){return kind==Interruption::Menu?"menu":kind==Interruption::Focus?"focus":"invalid-contact";}
++void interrupt(cavern::Session& session,Interruption kind){
++ const float feet=session.game().pose().feet;
++ if(kind==Interruption::Menu){tap(session,290,8);require(session.paused(),"ordinary MENU contact pauses climbing");}
++ else if(kind==Interruption::Focus){session.focusLost();session.focusLost();require(session.paused(),"focus cancellation pauses and is idempotent");}
++ else session.pointer(true,120,228,false);
++ require(!session.game().climbing()&&session.game().pose().speed==0,"cancellation stops active motion");
++ advance(session,20);require(session.game().pose().feet==feet,"cancelled vertical motion cannot continue while waiting");
++ if(kind==Interruption::Invalid){
++  session.pointer(true,120,228);advance(session,6);require(session.game().pose().feet==feet&&!session.game().climbing(),"held contact after invalid acquisition cannot resume a ladder");
++  session.pointer(false,120,228);advance(session,2);require(session.game().pose().feet==feet,"valid release alone cannot resume a cancelled ladder");
++ }else{tap(session,160,46);require(!session.paused(),"fresh ordinary RESUME contact closes the pause menu");}
++ advance(session,20);require(session.game().pose().feet==feet&&!session.game().climbing(),"returning focus or resuming the menu never restarts stale climbing");
++}
++void atMidpoint(cavern::Session& session,unsigned ladder,int direction,bool above){
++ approach(session,ladder);
++ if(direction<0){inspect(session);finish(session,1);}
++ inspect(session);require(session.game().climbing(),"fresh INSPECT starts the selected ordinary transition");
++ const float wanted=above?3.7f:2.3f;unsigned ticks=0;
++ while((direction>0?session.game().pose().feet<wanted:session.game().pose().feet>wanted)&&ticks++<200)advance(session);
++ require(session.game().climbing()&&ticks<200,"ordinary climbing reaches either side of the midpoint");
++}
++void matrix(const std::filesystem::path& output){
++ std::ofstream raw(output/"ladder-cases.jsonl");raw<<std::setprecision(9);
++ for(unsigned ladder=0;ladder<3;++ladder)for(int direction:{1,-1})for(bool above:{true,false})
++  for(auto kind:{Interruption::Menu,Interruption::Focus,Interruption::Invalid})for(bool overrideDirection:{false,true}){
++   auto session=std::make_unique<cavern::Session>();atMidpoint(*session,ladder,direction,above);
++   interrupt(*session,kind);const float before=session->game().pose().feet;
++   require(session->game().suspendedClimbDirection()==direction,"bounded suspended state retains the actual interrupted direction");
++   require(std::string(session->game().status().objective).find(direction>0?"RESUME UP":"RESUME DOWN")!=std::string::npos,"world objective explains the fresh direction-aware action");
++   if(ladder==0&&above&&kind==Interruption::Menu&&!overrideDirection)capture(*session,output/(direction>0?"suspended-ascent.ppm":"suspended-descent.ppm"));
++   const int expected=overrideDirection?-direction:direction;
++   if(overrideDirection){const auto key=expected>0?Key::Up:Key::Down;session->key(key,true);session->key(Key::Action,true);advance(*session);session->key(Key::Action,false);session->key(key,false);}
++   else inspect(*session);
++   const float after=session->game().pose().feet;
++   raw<<"{\"ladder\":"<<ladder<<",\"direction\":"<<direction<<",\"above_midpoint\":"<<(above?"true":"false")<<",\"interruption\":\""<<name(kind)<<"\",\"explicit_override\":"<<(overrideDirection?"true":"false")<<",\"before\":"<<before<<",\"after\":"<<after<<",\"expected_direction\":"<<expected<<"}\n";raw.flush();
++   if((after-before)*expected<=0)std::cerr<<"ladder="<<ladder<<" original="<<direction<<" above="<<above<<" interruption="<<name(kind)<<" override="<<overrideDirection<<" before="<<before<<" after="<<after<<'\n';
++   require((after-before)*expected>0,"fresh neutral INSPECT resumes remembered direction, while explicit W/S can override");
++   require(session->game().climbing(),"fresh action, rather than focus return, resumes active climbing");
++   finish(*session,expected);require(session->game().suspendedClimbDirection()==0,"terminal arrival clears suspended intent");const float endpoint=session->game().pose().feet;inspect(*session);
++   require((session->game().pose().feet-endpoint)*(-expected)>0,"terminal arrival clears intent and the next neutral action chooses the other floor");
++   finish(*session,-expected);++cases;
++  }
++}
++void lifecycle(const std::filesystem::path& output){
++ std::ofstream raw(output/"ladder-lifecycle.jsonl");
++ for(unsigned ladder=0;ladder<3;++ladder)for(int direction:{1,-1})for(bool above:{true,false})for(unsigned action=0;action<3;++action){
++  auto session=std::make_unique<cavern::Session>();atMidpoint(*session,ladder,direction,above);
++  interrupt(*session,action==0?Interruption::Invalid:action==1?Interruption::Menu:Interruption::Focus);
++  uint8_t saved[64],bad[64],again[64];require(session->save(saved,64),"suspended ladder can export the existing checkpoint journal");
++  std::memcpy(bad,saved,64);bad[0]^=1;const auto before=session->game().stateHash();
++  require(!session->load(bad,64)&&session->game().stateHash()==before&&session->game().suspendedClimbDirection()==direction,"rejected import preserves suspended authority atomically");
++  if(action==0){tap(*session,290,8);tap(*session,160,78);tap(*session,160,46);}
++  else if(action==1){
++   tap(*session,290,8);tap(*session,160,110);require(session->game().suspendedClimbDirection()==direction,"unconfirmed native restart retains suspended direction");tap(*session,160,110);
++  }else require(session->load(saved,64),"valid ordinary journal import resumes at a checkpoint");
++  require(!session->game().climbing()&&session->game().suspendedClimbDirection()==0,"recovery, confirmed reset and import clear temporary ladder intent");
++  const auto pose=session->game().pose();require((pose.feet==1||pose.feet==5)&&session->game().traversable(pose.x,pose.feet,pose.z),"lifecycle recovery selects a physically supported endpoint");
++  advance(*session,20);require(session->game().pose().feet==pose.feet&&!session->game().climbing(),"cleared intent cannot restart on subsequent ordinary ticks");
++  if(action!=1){session->save(again,64);require(!std::memcmp(saved,again,64),"recovery and import retain complete progress bytes without serializing mid-ladder intent");}
++  raw<<"{\"ladder\":"<<ladder<<",\"direction\":"<<direction<<",\"above_midpoint\":"<<(above?"true":"false")<<",\"action\":\""<<(action==0?"menu checkpoint":action==1?"confirmed native restart":"journal import")<<"\",\"result\":\"PASS\"}\n";++lifecycleCases;
++ }
++}
++}
++int main(int argc,char** argv){const std::filesystem::path output=argc>1?argv[1]:"/tmp/cave-ladder-resume";std::filesystem::create_directories(output);matrix(output);lifecycle(output);
++ std::ofstream report(output/"ladder-resume.json");report<<"{\"result\":\"PASS\",\"ordinary_input_cases\":"<<cases<<",\"lifecycle_cases\":"<<lifecycleCases<<",\"checks\":"<<checks<<",\"ordinary_ticks\":"<<ordinaryTicks<<",\"mode_bytes\":"<<sizeof(cavern::Cavern)<<",\"session_bytes\":"<<sizeof(cavern::Session)<<",\"physical_operations\":[],\"physical_acceptance\":\"NOT RUN\"}\n";
++ std::cout<<"PASS ladder interruption cases="<<cases<<" lifecycle="<<lifecycleCases<<" checks="<<checks<<" ticks="<<ordinaryTicks<<" mode="<<sizeof(cavern::Cavern)<<" session="<<sizeof(cavern::Session)<<'\n';
++}
+diff --git a/experiments/voxel-frontiers-003/distribution/CAVERN-RESEARCH-GUIDE.md b/experiments/voxel-frontiers-003/distribution/CAVERN-RESEARCH-GUIDE.md
+index 4a6fc63..9f58cdf 100644
+--- a/experiments/voxel-frontiers-003/distribution/CAVERN-RESEARCH-GUIDE.md
++++ b/experiments/voxel-frontiers-003/distribution/CAVERN-RESEARCH-GUIDE.md
+@@ -24,6 +24,7 @@ The west return shutter opens when the high regulator is restored.
+ | LOOK DOWN / LOOK UP footer | Adjust view pitch independently |
+ | INSPECT footer | Inspect an instrument/archive, or start a nearby ladder transition |
+ | INSPECT beside a ladder | Ascend from the lower level or descend from the upper level |
++| RESUME UP / RESUME DOWN after an interrupted ladder | A fresh contact continues the remembered direction |
+ | STOP footer | Deliberate stationary observation |
+ | MENU, or the BOOT button during ordinary play | Pause and open the menu |
+ | CRUISE SPEED in the menu | Cycle through the configured traversal speeds |
+@@ -36,6 +37,12 @@ bindings. A stale or overflowing touch queue pauses the game and requires a real
+ valid release before another contact can act. This prevents a held finger from
+ accidentally resuming after cancellation.
+ 
++A pause, focus loss or invalid contact stops an active ladder without forgetting
++its direction. Closing the menu or releasing a stale contact does not resume it;
++use the fresh direction-labelled footer action. Companion keyboard W/S+Space can
++deliberately override the remembered direction. Arrival, checkpoint recovery,
++confirmed restart and journal import clear this temporary intent.
++
+ ## What the archive contains
+ 
+ `firmware/firmware.bin` is the experimental **application-only** image. The
+diff --git a/experiments/voxel-frontiers-003/docs/REJECTED-EXPERIMENTS.md b/experiments/voxel-frontiers-003/docs/REJECTED-EXPERIMENTS.md
+index 37efb2b..e956403 100644
+--- a/experiments/voxel-frontiers-003/docs/REJECTED-EXPERIMENTS.md
++++ b/experiments/voxel-frontiers-003/docs/REJECTED-EXPERIMENTS.md
+@@ -106,3 +106,28 @@ later hydraulic states remain reversible. Both original return-route witnesses
+ continue through four ordinary valve reversals and eight save/reload continuations
+ each. They verify actual shutter traversal and retained completed-game access.
+ No save bytes, scene indices or earlier campaign completion semantics change.
++
++## A neutral ladder action reversed an interrupted ascent
++
++The actual Session pointer path at source
++`1d18c2dacc319286108e0b2f8dfc405b62cc3e68` climbed the western ladder, opened MENU
++at feet 3.71999741, selected RESUME and issued a fresh neutral INSPECT. Height
++then fell to 3.69333076: cancellation had discarded the original ascent, and
++the floor-based default selected descent above the midpoint. The ordinary-input
++witness failed on that direction assertion before the runtime correction.
++The exact failing witness, runtime input hashes and raw height result are retained
++under `evidence/ladder-interruption-1d18/`; they describe the preserved baseline,
++not the corrected successor.
++
++The existing signed direction byte now distinguishes active movement from a
++suspended direction that requires a fresh action. Closing the menu, focus return
++or a valid release alone cannot restart movement. Neutral INSPECT remembers the
++interrupted direction; W/S+Space deliberately overrides it. Native footer cues
++show RESUME UP or RESUME DOWN. The three-ladder matrix covers both directions,
++both midpoint sides, menu/focus/invalid-contact interruption, neutral and explicit
++resume, terminal arrival, recovery, confirmed reset and import. Persistent mode
++and Session storage remain 25,932 and 26,016 bytes; device touch acceptance is unrun.
++The focused native and ASan/UBSan/float-cast-overflow runs each passed 72 interruption
++cases plus 36 lifecycle cases, 1,834 checks and 196,740 ordinary Session ticks.
++The existing cave suite separately retained 48,194 passing checks and the original
++5,155/5,963-tick complete journeys.
+diff --git a/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/README.md b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/README.md
+new file mode 100644
+index 0000000..edaef17
+--- /dev/null
++++ b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/README.md
+@@ -0,0 +1,25 @@
++# Preserved wrong-direction ladder witness
++
++This is adverse evidence from source
++`1d18c2dacc319286108e0b2f8dfc405b62cc3e68`, before the interrupted-ladder correction.
++The witness uses the real `Session` pointer dispatcher to walk to the west ladder,
++ascend above the midpoint, open MENU, select RESUME and make a fresh neutral INSPECT.
++Its first case fails because height decreases despite the interrupted ascent.
++
++`adverse-receipt.json` authenticates the eight unchanged runtime inputs against
++that commit. `witness.cpp` is the original pre-correction test source;
++`ladder-cases.jsonl` and `before-fix.log` retain the exact failed observation.
++`SHA256SUMS` identifies those four files.
++
++To reproduce, use a separate checkout of the pinned commit, copy `witness.cpp`
++into its `experiments/voxel-frontiers-003/cavern/` directory, and compile there:
++
++```sh
++g++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off -I. \
++  cavern/witness.cpp cavern/cavern.cpp -o /tmp/cave-ladder-before-fix
++/tmp/cave-ladder-before-fix /tmp/cave-ladder-before-fix-evidence
++```
++
++Expected result: exit status 1 on the fresh neutral INSPECT direction assertion.
++The corrected successor instead runs `cavern/test_ladder_resume.cpp` through the
++normal native and sanitizer builders. No physical device was used in either case.
+diff --git a/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/SHA256SUMS b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/SHA256SUMS
+new file mode 100644
+index 0000000..f14d1b3
+--- /dev/null
++++ b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/SHA256SUMS
+@@ -0,0 +1,4 @@
++494df7c26a5b257a97eaf8a14615cc46afab675aa056a4c0209fa0fbd6b02c50  adverse-receipt.json
++42585433ab0277b00832377ddd4eae4f1a30f6b5d29aab8a8673b6f93077fcc2  before-fix.log
++2400fc4cf63b592bd9cb996cc33c430c001570bb9d59ed07d8d23469a408cdfd  ladder-cases.jsonl
++8ac8528dd80a5aac582506fcc4d95cd6df67b33962466c575fb650aba21f08d2  witness.cpp
+diff --git a/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/adverse-receipt.json b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/adverse-receipt.json
+new file mode 100644
+index 0000000..0a440ca
+--- /dev/null
++++ b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/adverse-receipt.json
+@@ -0,0 +1,17 @@
++{
++  "result": "REPRODUCED WRONG-DIRECTION RESUME",
++  "runtime_commit": "1d18c2dacc319286108e0b2f8dfc405b62cc3e68",
++  "runtime_inputs": {
++    "cavern/cavern.cpp": "5fa7e148c392f84253ef3a01890a0ef6e0902b7e046e4e761a617b739b720152",
++    "cavern/cavern.hpp": "b7553a7dacd525c92361a4ad8c3ab9f7ab61ee6504560a20efc26e7e7980d1a9",
++    "cavern/session.hpp": "549960dec92f31a997e1dd7d0713384a99e19ff9be80353c3876b44937e1aa93",
++    "cavern/fixtures.hpp": "7a71f3abe1395444bd497252bc2b555f1f6f7d456615c4db8340bde9c524e80c",
++    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
++    "common/input.hpp": "757b2aa6cecb07e81d02fcfd93a1f1f828c5868815ac1d528faf0af3c3573e25",
++    "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
++    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
++  },
++  "witness_sha256": "8ac8528dd80a5aac582506fcc4d95cd6df67b33962466c575fb650aba21f08d2",
++  "scope": "Actual Session single-contact navigation, MENU pause, ordinary RESUME and fresh neutral INSPECT; diagnostic witness source differs only by the new test",
++  "physical_operations": []
++}
+diff --git a/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/before-fix.log b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/before-fix.log
+new file mode 100644
+index 0000000..b4686fb
+--- /dev/null
++++ b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/before-fix.log
+@@ -0,0 +1,2 @@
++ladder=0 original=1 above=1 interruption=menu override=0 before=3.72 after=3.69333
++FAIL fresh neutral INSPECT resumes remembered direction, while explicit W/S can override
+diff --git a/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/ladder-cases.jsonl b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/ladder-cases.jsonl
+new file mode 100644
+index 0000000..20544d2
+--- /dev/null
++++ b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/ladder-cases.jsonl
+@@ -0,0 +1 @@
++{"ladder":0,"direction":1,"above_midpoint":true,"interruption":"menu","explicit_override":false,"before":3.71999741,"after":3.69333076,"expected_direction":1}
+diff --git a/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/witness.cpp b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/witness.cpp
+new file mode 100644
+index 0000000..3199041
+--- /dev/null
++++ b/experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/witness.cpp
+@@ -0,0 +1,90 @@
++#include "session.hpp"
++#include "fixtures.hpp"
++#include <array>
++#include <cmath>
++#include <filesystem>
++#include <fstream>
++#include <iomanip>
++#include <iostream>
++#include <memory>
++#include <string>
++using namespace tangents;
++namespace {
++unsigned checks=0,cases=0,ordinaryTicks=0;
++void require(bool condition,const char* text){++checks;if(!condition){std::cerr<<"FAIL "<<text<<'\n';std::exit(1);}}
++constexpr float Ladders[3][2]={{8.5f,7.5f},{25.5f,11.5f},{25.5f,23.5f}};
++void advance(cavern::Session& session,unsigned count=1){for(unsigned i=0;i<count;++i){session.advance(16667);++ordinaryTicks;}}
++void tap(cavern::Session& session,int x,int y){session.pointer(true,x,y);session.pointer(false,x,y);}
++void inspect(cavern::Session& session){tap(session,120,228);advance(session);}
++struct Pointer {
++ bool down=false;int x=160,y=120;
++ void release(cavern::Session& session){if(down)session.pointer(false,x,y);down=false;}
++ void apply(cavern::Session& session,const Input& input){
++  if(input.pressed&Action){release(session);tap(session,120,228);return;}
++  if(!down){session.pointer(true,160,120);down=true;}
++  x=160+int(input.x*64);y=120-int(input.y*56);session.pointer(true,x,y);
++ }
++};
++void approach(cavern::Session& session,unsigned ladder){
++ cavern::fixtures::Pilot pilot;pilot.reset(true,ladder==1);Pointer pointer;unsigned ticks=0;
++ for(;ticks<14000;++ticks){
++  const auto pose=session.game().pose();
++  if(pilot.current<pilot.count&&pilot.route[pilot.current].kind==cavern::fixtures::Kind::Ladder&&
++     pose.feet==1&&std::hypot(pose.x-Ladders[ladder][0],pose.z-Ladders[ladder][1])<.3f)break;
++  pointer.apply(session,pilot.next(session.game().status(),session.game().climbing()));advance(session);
++ }
++ pointer.release(session);advance(session,2);
++ require(ticks<14000,"ordinary single-contact route reaches the selected lower ladder");
++ require(session.game().traversable(session.game().pose().x,session.game().pose().feet,session.game().pose().z,false),"approach ends in real free volume");
++}
++void finish(cavern::Session& session,int direction){
++ unsigned ticks=0;while(session.game().climbing()&&ticks++<200)advance(session);
++ require(!session.game().climbing()&&session.game().pose().feet==(direction>0?5.f:1.f),"resumed transition reaches its intended physical endpoint");
++}
++enum class Interruption {Menu,Focus,Invalid};
++const char* name(Interruption kind){return kind==Interruption::Menu?"menu":kind==Interruption::Focus?"focus":"invalid-contact";}
++void interrupt(cavern::Session& session,Interruption kind){
++ const float feet=session.game().pose().feet;
++ if(kind==Interruption::Menu){tap(session,290,8);require(session.paused(),"ordinary MENU contact pauses climbing");}
++ else if(kind==Interruption::Focus){session.focusLost();session.focusLost();require(session.paused(),"focus cancellation pauses and is idempotent");}
++ else session.pointer(true,120,228,false);
++ require(!session.game().climbing()&&session.game().pose().speed==0,"cancellation stops active motion");
++ advance(session,20);require(session.game().pose().feet==feet,"cancelled vertical motion cannot continue while waiting");
++ if(kind==Interruption::Invalid){
++  session.pointer(true,120,228);advance(session,6);require(session.game().pose().feet==feet&&!session.game().climbing(),"held contact after invalid acquisition cannot resume a ladder");
++  session.pointer(false,120,228);advance(session,2);require(session.game().pose().feet==feet,"valid release alone cannot resume a cancelled ladder");
++ }else{tap(session,160,46);require(!session.paused(),"fresh ordinary RESUME contact closes the pause menu");}
++ advance(session,20);require(session.game().pose().feet==feet&&!session.game().climbing(),"returning focus or resuming the menu never restarts stale climbing");
++}
++void atMidpoint(cavern::Session& session,unsigned ladder,int direction,bool above){
++ approach(session,ladder);
++ if(direction<0){inspect(session);finish(session,1);}
++ inspect(session);require(session.game().climbing(),"fresh INSPECT starts the selected ordinary transition");
++ const float wanted=above?3.7f:2.3f;unsigned ticks=0;
++ while((direction>0?session.game().pose().feet<wanted:session.game().pose().feet>wanted)&&ticks++<200)advance(session);
++ require(session.game().climbing()&&ticks<200,"ordinary climbing reaches either side of the midpoint");
++}
++void matrix(const std::filesystem::path& output){
++ std::ofstream raw(output/"ladder-cases.jsonl");raw<<std::setprecision(9);
++ for(unsigned ladder=0;ladder<3;++ladder)for(int direction:{1,-1})for(bool above:{true,false})
++  for(auto kind:{Interruption::Menu,Interruption::Focus,Interruption::Invalid})for(bool overrideDirection:{false,true}){
++   auto session=std::make_unique<cavern::Session>();atMidpoint(*session,ladder,direction,above);
++   interrupt(*session,kind);const float before=session->game().pose().feet;
++   const int expected=overrideDirection?-direction:direction;
++   if(overrideDirection){const auto key=expected>0?Key::Up:Key::Down;session->key(key,true);session->key(Key::Action,true);advance(*session);session->key(Key::Action,false);session->key(key,false);}
++   else inspect(*session);
++   const float after=session->game().pose().feet;
++   raw<<"{\"ladder\":"<<ladder<<",\"direction\":"<<direction<<",\"above_midpoint\":"<<(above?"true":"false")<<",\"interruption\":\""<<name(kind)<<"\",\"explicit_override\":"<<(overrideDirection?"true":"false")<<",\"before\":"<<before<<",\"after\":"<<after<<",\"expected_direction\":"<<expected<<"}\n";raw.flush();
++   if((after-before)*expected<=0)std::cerr<<"ladder="<<ladder<<" original="<<direction<<" above="<<above<<" interruption="<<name(kind)<<" override="<<overrideDirection<<" before="<<before<<" after="<<after<<'\n';
++   require((after-before)*expected>0,"fresh neutral INSPECT resumes remembered direction, while explicit W/S can override");
++   require(session->game().climbing(),"fresh action, rather than focus return, resumes active climbing");
++   finish(*session,expected);const float endpoint=session->game().pose().feet;inspect(*session);
++   require((session->game().pose().feet-endpoint)*(-expected)>0,"terminal arrival clears intent and the next neutral action chooses the other floor");
++   finish(*session,-expected);++cases;
++  }
++}
++}
++int main(int argc,char** argv){const std::filesystem::path output=argc>1?argv[1]:"/tmp/cave-ladder-resume";std::filesystem::create_directories(output);matrix(output);
++ std::ofstream report(output/"ladder-resume.json");report<<"{\"result\":\"PASS\",\"ordinary_input_cases\":"<<cases<<",\"checks\":"<<checks<<",\"ordinary_ticks\":"<<ordinaryTicks<<",\"mode_bytes\":"<<sizeof(cavern::Cavern)<<",\"session_bytes\":"<<sizeof(cavern::Session)<<",\"physical_operations\":[],\"physical_acceptance\":\"NOT RUN\"}\n";
++ std::cout<<"PASS ladder interruption cases="<<cases<<" checks="<<checks<<" ticks="<<ordinaryTicks<<" mode="<<sizeof(cavern::Cavern)<<" session="<<sizeof(cavern::Session)<<'\n';
++}
+diff --git a/experiments/voxel-frontiers-003/tools/build.py b/experiments/voxel-frontiers-003/tools/build.py
+index c2fc840..c888316 100644
+--- a/experiments/voxel-frontiers-003/tools/build.py
++++ b/experiments/voxel-frontiers-003/tools/build.py
+@@ -127,6 +127,7 @@ def host(args):
+         ('research/volumetric/test_cave.cpp', ['research/volumetric/cave.cpp'], [], True),
+         ('sideworld/test_frontier.cpp', ['common/engine.cpp','sideworld/sideworld.cpp'], ['-DTANGENT_ONLY=1'], True),
+         ('cavern/test_cavern.cpp', ['cavern/cavern.cpp'], [], True),
++        ('cavern/test_ladder_resume.cpp', ['cavern/cavern.cpp'], [], True),
+         ('aviator/test_stripe_band.cpp', [], [], False),
+     ]
+     outputs = []
+diff --git a/experiments/voxel-frontiers-003/web/START-HERE.html b/experiments/voxel-frontiers-003/web/START-HERE.html
+index 54f4fe5..6de6a0b 100644
+--- a/experiments/voxel-frontiers-003/web/START-HERE.html
++++ b/experiments/voxel-frontiers-003/web/START-HERE.html
+@@ -10,6 +10,7 @@
+ <p>The lower route crosses a stepped cistern depression and a raised apron. The upper aqueduct is a genuine alternative over these occupied terrain forms. The cistern gauge, central counterweight and eastern wheelhouse are landmarks; valve/bridge state is also visible in the environment. The four-part restoration counter comprises three instruments and the raised bridge; archives are separate.</p>
+ <h2>Tideworks persistence and compatibility</h2>
+ <p>The same 64-byte VEX2 journal uses version 2 only when a 003 frontier record is present. It preserves all old completion bits, settings and seeds, plus Tideworks instruments, reversible mechanism state, archives and a validated safe checkpoint. Reloading resumes at that checkpoint, not at an arbitrary midair position. Changing games retains Tideworks progress. Restart explicitly clears this expedition and requires confirmation after progress exists in the browser. The on-canvas menu requires a second deliberate tap; Resume, another menu action or focus loss cancels the pending restart without replacing the journal.</p>
++<p>Completion remains a historical milestone when you continue exploring. You may reverse either valve after the ending, save, reload and continue in that changed landscape. The restored instruments, archive discoveries and completed-campaign record remain intact; the initial ending still requires the restored bridge, original flow and return to camp.</p>
+ <p>Old 002 version-1 journals import directly. The first published 003 recipe is also accepted. If that earlier recipe saved an eastern checkpoint while west flow was closed, the new recipe resumes safely at the west valve, preserving all restoration and archive flags. Newly written recipe-2 records reject that unreachable combination instead of silently placing a player behind closed shutters. A completed 002 Sideworld campaign continues into Tideworks. <strong>Export progress</strong> retains everything for 003; <strong>002 compatibility</strong> deliberately removes the new record and ninth-stage bit, mapping the active ninth stage to the last supported 002 stage. Keep the regular 003 export before using that compatibility copy. The original 002 browser storage key is only read as a migration fallback and is never overwritten by 003.</p>
+ <h2>The Roofed Atlas — real volume and two elevations</h2>
+ <p>Open <strong>Explore The Roofed Atlas</strong> from the front page. This is a separate playable native/WASM research game. A separately packaged CYD research image is also available for explicit owner evaluation; its physical timing, heap margin and touchscreen acceptance remain unrun. Its world contains a low field camp, a vaulted mineral nave, a roofed high bridge, a lower eastern pump chamber, a loft, and a western return tunnel.</p>
+@@ -19,13 +20,14 @@
+ <tr><td>Stop for observation</td><td>Shift or release movement</td><td>STOP footer, or release movement</td></tr>
+ <tr><td>Look up / down</td><td>+ / −</td><td>LOOK UP / LOOK DOWN footer</td></tr>
+ <tr><td>Use instrument or ladder</td><td>Space</td><td>INSPECT footer</td></tr>
+-<tr><td>Select ladder direction deliberately</td><td>W+Space up, S+Space down</td><td>Default direction follows current floor; reverse by keyboard or return to other floor</td></tr>
++<tr><td>Select ladder direction deliberately</td><td>W+Space up, S+Space down</td><td>At an endpoint, INSPECT selects the other floor</td></tr>
++<tr><td>Resume an interrupted ladder</td><td>Fresh Space; W/S+Space may override</td><td>Fresh RESUME UP / RESUME DOWN contact retains the interrupted direction</td></tr>
+ <tr><td>Level view</td><td>C</td><td>MENU → LEVEL VIEW</td></tr>
+ <tr><td>Return to last instrument</td><td>E</td><td>MENU → RETURN CHECKPOINT</td></tr>
+ <tr><td>Cruise speed</td><td>Browser slider, 0.6–3.0 cells/second</td><td>MENU → CRUISE SPEED cycles settings</td></tr>
+ <tr><td>Pause and controls</td><td>Escape; controls button</td><td>MENU → CONTROLS</td></tr>
+ </tbody></table></div>
+-<p>Horizontal steering remains available after a pitch adjustment. A ladder carries the body continuously through a swept column; the player can turn and look while climbing. Movement stops on focus loss; resume and issue a fresh contact/key. Stationary inspection does not recenter the view. The real volume blocks the body and rays at roofs, bridge undersides, supports and walls.</p>
++<p>Horizontal steering remains available after a pitch adjustment. A ladder carries the body continuously through a swept column; the player can turn and look while climbing. Menu pause, focus loss or invalid touch acquisition stop movement and retain the interrupted ladder direction. Returning focus or closing the menu never restarts climbing. Release stale input, then use a fresh INSPECT contact or Space to continue; the footer shows RESUME UP or RESUME DOWN. W/S+Space can deliberately choose the other direction. Arrival at an endpoint, checkpoint recovery, reset or journal import clears the temporary climbing intent. Stationary inspection does not recenter the view. The real volume blocks the body and rays at roofs, bridge undersides, supports and walls.</p>
+ <p>For an upper-first journey, cross camp to the western ladder, climb and follow the high bridge into the nave. Inspect the amber high regulator. Its restoration opens the western lower shutter. Take the eastern bridge ladder down and inspect the lower mineral instrument. Follow the east tunnel to the pump, inspect it, and optionally climb the third ladder into the archive loft. Return through the long western lower gallery, collect the optional archive, follow the now-open shutter tunnel to the mint camp tile and inspect to conclude.</p>
+ <p>A lower-first route follows camp&#x27;s east doorway and low tunnel beneath the bridge to the mineral instrument before climbing the eastern ladder to the regulator. Both restoration orders work. The two optional archives add context but do not gate completion. Completion leaves the volume open for exploration.</p>
+ <p>The cave&#x27;s independent 64-byte CAV3 journal retains instruments, archives, speed and a safe instrument checkpoint. Export/import is separate from the three-game journal. Invalid data is rejected without changing the live game. In the browser, an invalid stored journal is preserved and blocks automatic overwrite until valid import or deliberate restart. Browser restart asks for confirmation after progress; the in-image menu requires a second deliberate tap. A cancelled restart retains the previous journal exactly.</p>
+@@ -77,7 +79,7 @@
+ <h2>Replays, captures and field recordings</h2>
+ <p><strong>Capture PNG</strong> saves the actual 320×240 C++ image. <strong>Record route</strong> restarts the current stage and records ordinary keyboard/pointer input. Stop &amp; export writes a JSON trace. <strong>Load replay</strong> replays that input through the same controller. Recordings have a 50,000-event and 216,000-tick bound. Pointer traces also retain the displayed interpolation phase because Mesa picking depends on visible geometry at the tap.</p>
+ <p>The packaged <strong>Native films &amp; replays</strong> page links the complete route movies, lossless atlases, slow-motion/stationary probes, raw evidence and at least 42 ready-to-load controller traces. Their accelerated automated qualification time is distinct from normal 60 Hz replay duration and human play time. MP4/GIF are compressed viewing copies. PNG, frame hashes, native raw captures and source receipts retain the exact evidence.</p>
+-<p>A separate roofed-cave recording shows the bounded volumetric research prototype. It is native research, not a fourth firmware mode or a promise of general voxel terrain destruction.</p>
++<p>The retained 002 roofed-cave movie shows the original small native occupancy prototype; that historical movie has no corresponding fourth device image. The new <strong>Roofed Atlas</strong> recordings show the separate, fully traversable 003 game and its two complete ordinary-control routes. That game now also has the separately compiled <strong>CYD-ROOFED-ATLAS-003-RESEARCH.zip</strong> firmware candidate. Its target build and software witnesses are qualified independently; physical timing, touch feel, heap margin and owner acceptance remain unrun. Neither cave implementation claims general voxel terrain destruction.</p>
+ <h2>Comparative renderer laboratory</h2>
+ <p>Choose Reference, Balanced or Fast. <strong>Compare renderers</strong> samples the same frozen scene and output with controlled ABBA/BAAB order, and exports raw phase measurements. Reference/Balanced are required to agree in actual RGB565 pixels. Fast explicitly changes quality in Aviator and Sideworld; Mesa Fast currently aliases Balanced. Do not interpret reduced-quality work as an equal-quality speedup.</p>
+ <p>Live telemetry separates preparation, rows plus browser conversion, simulation, work counters and mode storage. Browser timing and RAF cadence are host measurements. Mode bytes exclude host-only WebAssembly/RGBA/UI storage. CPU, compiler, sample count, warmup and raw timing data accompany native comparisons. Do not infer classic ESP32 throughput from a desktop reciprocal benchmark.</p>
+diff --git a/experiments/voxel-frontiers-003/web/START-HERE.md b/experiments/voxel-frontiers-003/web/START-HERE.md
+index 74c4402..00e7410 100644
+--- a/experiments/voxel-frontiers-003/web/START-HERE.md
++++ b/experiments/voxel-frontiers-003/web/START-HERE.md
+@@ -60,6 +60,12 @@ expedition and requires confirmation after progress exists in the browser. The
+ on-canvas menu requires a second deliberate tap; Resume, another menu action or
+ focus loss cancels the pending restart without replacing the journal.
+ 
++Completion remains a historical milestone when you continue exploring. You may
++reverse either valve after the ending, save, reload and continue in that changed
++landscape. The restored instruments, archive discoveries and completed-campaign
++record remain intact; the initial ending still requires the restored bridge,
++original flow and return to camp.
++
+ Old 002 version-1 journals import directly. The first published 003 recipe is also
+ accepted. If that earlier recipe saved an eastern checkpoint while west flow was
+ closed, the new recipe resumes safely at the west valve, preserving all restoration
+@@ -87,7 +93,8 @@ a lower eastern pump chamber, a loft, and a western return tunnel.
+ | Stop for observation | Shift or release movement | STOP footer, or release movement |
+ | Look up / down | + / − | LOOK UP / LOOK DOWN footer |
+ | Use instrument or ladder | Space | INSPECT footer |
+-| Select ladder direction deliberately | W+Space up, S+Space down | Default direction follows current floor; reverse by keyboard or return to other floor |
++| Select ladder direction deliberately | W+Space up, S+Space down | At an endpoint, INSPECT selects the other floor |
++| Resume an interrupted ladder | Fresh Space; W/S+Space may override | Fresh RESUME UP / RESUME DOWN contact retains the interrupted direction |
+ | Level view | C | MENU → LEVEL VIEW |
+ | Return to last instrument | E | MENU → RETURN CHECKPOINT |
+ | Cruise speed | Browser slider, 0.6–3.0 cells/second | MENU → CRUISE SPEED cycles settings |
+@@ -95,7 +102,12 @@ a lower eastern pump chamber, a loft, and a western return tunnel.
+ 
+ Horizontal steering remains available after a pitch adjustment. A ladder carries
+ the body continuously through a swept column; the player can turn and look while
+-climbing. Movement stops on focus loss; resume and issue a fresh contact/key.
++climbing. Menu pause, focus loss or invalid touch acquisition stop movement and
++retain the interrupted ladder direction. Returning focus or closing the menu
++never restarts climbing. Release stale input, then use a fresh INSPECT contact
++or Space to continue; the footer shows RESUME UP or RESUME DOWN. W/S+Space can
++deliberately choose the other direction. Arrival at an endpoint, checkpoint
++recovery, reset or journal import clears the temporary climbing intent.
+ Stationary inspection does not recenter the view. The real volume blocks the
+ body and rays at roofs, bridge undersides, supports and walls.
+ 
+@@ -273,9 +285,14 @@ time is distinct from normal 60 Hz replay duration and human play time.
+ MP4/GIF are compressed viewing copies. PNG, frame hashes, native raw captures
+ and source receipts retain the exact evidence.
+ 
+-A separate roofed-cave recording shows the bounded volumetric research prototype.
+-It is native research, not a fourth firmware mode or a promise of general voxel
+-terrain destruction.
++The retained 002 roofed-cave movie shows the original small native occupancy
++prototype; that historical movie has no corresponding fourth device image.
++The new **Roofed Atlas** recordings show the separate, fully traversable 003
++game and its two complete ordinary-control routes. That game now also has the
++separately compiled **CYD-ROOFED-ATLAS-003-RESEARCH.zip** firmware candidate.
++Its target build and software witnesses are qualified independently; physical
++timing, touch feel, heap margin and owner acceptance remain unrun. Neither cave
++implementation claims general voxel terrain destruction.
+ 
+ ## Comparative renderer laboratory
+ 
+diff --git a/experiments/voxel-frontiers-003/web/cavern.html b/experiments/voxel-frontiers-003/web/cavern.html
+index 29ee6b0..bddfd02 100644
+--- a/experiments/voxel-frontiers-003/web/cavern.html
++++ b/experiments/voxel-frontiers-003/web/cavern.html
+@@ -5,7 +5,7 @@
+ <main><section class="playpanel"><div class="screenhead"><span>THE ROOFED ATLAS</span><span class="resolution">320 × 240 display · 160 × 120 rays</span></div><div class="canvaswrap"><canvas id="screen" width="320" height="240" tabindex="0" aria-label="The Roofed Atlas; use W S to walk, A D to turn and Space to inspect"></canvas><div id="loading">Loading the local C++ cave…</div></div>
+ <div class="toolbar"><button id="pause" class="primary">Pause</button><button id="restart">Restart atlas</button><button id="save">Export journal</button><button id="load">Import journal</button><button id="capture">Capture PNG</button></div><input id="file" type="file" accept=".json" hidden>
+ <div class="objective"><span class="eyebrow">THE EXPEDITION</span><p id="objective">Loading…</p><span id="progress"></span></div>
+-<section class="journal"><div><span class="eyebrow">READ THE LANDSCAPE</span><strong>Find the upper regulator, the mineral instrument and the eastern pump.</strong></div><div class="atlas-map"><div><strong>Western landing</strong>Mint camp tiles, low tunnels and a copper ladder reaching a roofed gallery.</div><div><strong>Mineral nave</strong>A suspended bridge overhead. Walk below its actual solid floor, or cross it above.</div><div><strong>Eastern wheelhouse</strong>Follow the lower eastern tunnel. A second loft holds an optional archive.</div><div><strong>Return gallery</strong>The high regulator opens a shutter in the western return tunnel.</div></div><p class="routehint">Instruments glow amber until inspected. Ladder rails are mint. Approach a ladder and press Space; hold W or S with Space to choose up or down. Return to the camp after inspecting all three instruments.</p></section>
++<section class="journal"><div><span class="eyebrow">READ THE LANDSCAPE</span><strong>Find the upper regulator, the mineral instrument and the eastern pump.</strong></div><div class="atlas-map"><div><strong>Western landing</strong>Mint camp tiles, low tunnels and a copper ladder reaching a roofed gallery.</div><div><strong>Mineral nave</strong>A suspended bridge overhead. Walk below its actual solid floor, or cross it above.</div><div><strong>Eastern wheelhouse</strong>Follow the lower eastern tunnel. A second loft holds an optional archive.</div><div><strong>Return gallery</strong>The high regulator opens a shutter in the western return tunnel.</div></div><p class="routehint">Instruments glow amber until inspected. Ladder rails are mint. Approach a ladder and press Space; hold W or S with Space to choose up or down. After pausing a ladder, a fresh RESUME UP or RESUME DOWN contact continues its interrupted direction; closing the menu never resumes movement automatically. Return to the camp after inspecting all three instruments.</p></section>
+ </section><aside><section class="card"><h2>At the controls</h2><div class="keyrow"><kbd>W / S</kbd><span>forward / reverse</span></div><div class="keyrow"><kbd>A / D</kbd><span>turn; heading stays after release</span></div><div class="keyrow"><kbd>+ / −</kbd><span>look up / down independently</span></div><div class="keyrow"><kbd>Space</kbd><span>inspect or climb a nearby ladder</span></div><div class="keyrow"><kbd>Shift</kbd><span>stationary observation</span></div><div class="keyrow"><kbd>E / C</kbd><span>last instrument / level view</span></div><div class="keyrow"><kbd>Escape</kbd><span>pause and release input</span></div><p>Single contact: touch the world and drag from that contact to steer and drive. Use the lower strip to look, inspect or stop.</p><label>Walking speed <input id="speed" type="range" min="0.6" max="3.0" step="0.1" value="2.1"><span id="speed-label">2.1 cells/s</span></label></section>
+ <section class="card"><h2>Field journal</h2><p id="save-state" role="status">Instruments, archives and the last safe instrument checkpoint are saved locally. Export to move progress between browsers.</p><p class="hint">Opening this atlas from a new folder may create a separate browser storage area. Exported journals are checked by the C++ core before replacement.</p></section>
+ <section class="card telemetry"><h2>Measured work</h2><dl><div><dt>Position / level</dt><dd id="position">—</dd></div><div><dt>Mode / occupancy / image</dt><dd id="memory">—</dd></div><div><dt>Prepare / row conversion</dt><dd id="phases">—</dd></div><div><dt>Ray steps / maximum</dt><dd id="rays">—</dd></div><div><dt>Ticks / collisions</dt><dd id="ticks">—</dd></div></dl><p class="hint">Timings are browser CPU measurements. Physical CYD display performance, input timing, heap margin and touchscreen feel remain unrun.</p></section></aside></main><footer><a href="index.html">All previous Aviator, Sideworld and Mesa campaigns</a><a href="media/index.html">Actual gameplay gallery</a></footer><div id="error" hidden role="alert"></div></div><script src="cavern.js"></script><script src="cavern-ui.js"></script></body></html>

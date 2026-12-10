@@ -1,0 +1,57 @@
+#pragma once
+#include "cavern.hpp"
+#include "../common/input.hpp"
+#include "../common/overlay.hpp"
+#include <cstdio>
+namespace tangents::cavern {
+// The same real acquisition dispatcher drives native witnesses and WASM. Its
+// world gesture supplies independent yaw/drive; footer regions own pitch/action.
+class Session {
+ Cavern game_{};InputRouter input_{};uint32_t phase_=0,dropped_=0;
+ bool paused_=false,frame_=false,help_=false,restartArmed_=false;
+ void command(UiCommand c){
+  if(c==UiCommand::None)return;
+  if(c!=UiCommand::Restart)restartArmed_=false;
+  if(help_){help_=false;input_.modal(true);return;}
+  switch(c){case UiCommand::Menu:pause(!paused_);break;case UiCommand::Resume:pause(false);break;
+   case UiCommand::Restart:if(restartArmed_)reset();else restartArmed_=true;break;
+   case UiCommand::NextScene:{Input i;i.pressed=Alternate;game_.tick(i);break;}
+   case UiCommand::Quality:{const float v=game_.cruiseSpeed();game_.cruiseSpeed(v<1?1.5f:v<1.8f?2.1f:v<2.5f?3.f:.8f);break;}
+   case UiCommand::Calm:{Input i;i.pressed=Recenter;game_.tick(i);break;}
+   case UiCommand::Help:help_=true;break;default:break;}
+ }
+public:
+ Session(){reset();}
+ const Cavern& game()const{return game_;}bool paused()const{return paused_;}bool frameActive()const{return frame_;}uint32_t dropped()const{return dropped_;}
+ float alpha()const{return float(phase_)/1000000.f;}
+ bool reset(){if(frame_)return false;game_.reset();phase_=0;paused_=help_=restartArmed_=false;input_.mode(Mode::Aviator);input_.modal(false);return true;}
+ bool pause(bool value){if(frame_)return false;paused_=value;help_=restartArmed_=false;phase_=0;input_.modal(value);if(value)game_.cancelInput();return true;}
+ void focusLost(){if(frame_)return;pause(true);input_.cancel();for(unsigned k=0;k<unsigned(Key::Count);++k)input_.key(Key(k),false);input_.pointer(false,0,0);}
+ void key(Key k,bool down){if(!frame_)input_.key(k,down);}
+ void pointer(bool down,int x,int y,bool valid=true){if(frame_)return;input_.pointer(down,x,y,valid);if(!valid)game_.cancelInput();command(input_.command());}
+ void step(const Input& i){if(!frame_&&!paused_)game_.tick(i);}
+ void advance(uint32_t us){if(frame_||paused_)return;const uint64_t p=uint64_t(phase_)+uint64_t(us)*60u;const uint32_t due=uint32_t(p/1000000u),n=clamp(due,0u,8u);phase_=uint32_t(p%1000000u);dropped_+=due-n;for(unsigned i=0;i<n;++i)game_.tick(input_.consume());}
+ void speed(float value){if(!frame_){game_.cruiseSpeed(value);input_.fence();}}
+ bool save(uint8_t* p,size_t n)const{return game_.exportProgress(p,n);}
+ bool load(const uint8_t* p,size_t n){if(frame_)return false;if(!game_.importProgress(p,n))return false;phase_=0;input_.fence();return true;}
+ bool beginFrame(float a,void (*service)(void*)=nullptr,void* context=nullptr){if(frame_)return false;frame_=true;game_.prepare(paused_?1:a,service,context);return true;}
+ void endFrame(){frame_=false;}
+ void renderRow(int y,int x,int n,uint16_t* out)const{
+  if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x)return;
+  game_.renderRow(y,x,n,out);using namespace overlay;
+  constexpr auto panel=rgb565(7,18,27),ink=rgb565(211,234,225),mint=rgb565(116,231,183);
+  const auto s=game_.status();
+  if(y<16){fill(y,x,n,out,0,0,320,16,panel);text(y,x,n,out,6,4,s.complete?"ATLAS RESTORED - CAMP REACHED":"THE ROOFED ATLAS",s.complete?mint:ink);text(y,x,n,out,279,4,"MENU",mint);}
+  if(y>=203&&y<216){fill(y,x,n,out,0,203,320,13,panel);char line[52];std::snprintf(line,sizeof(line),"LEVEL %u  INSTRUMENTS %u/3  ARCHIVES %u/2",s.y<3?1:2,unsigned(s.collected),unsigned((game_.discoveries()&1)+((game_.discoveries()>>1)&1)));text(y,x,n,out,5,206,line,mint,51);}
+  if(y>=216){fill(y,x,n,out,0,216,320,24,panel);const int suspended=game_.suspendedClimbDirection();const char* labels[]={"LOOK DOWN",suspended>0?"RESUME UP":suspended<0?"RESUME DOWN":"INSPECT","STOP","LOOK UP"};for(int i=0;i<4;++i){fill(y,x,n,out,i*80,216,1,24,mint);text(y,x,n,out,i*80+8,225,labels[i],ink);}}
+  if(s.complete&&s.speed==0&&s.y<2&&(s.x-4.5f)*(s.x-4.5f)+(s.z-4.5f)*(s.z-4.5f)<4){
+   fill(y,x,n,out,38,84,244,55,panel);text(y,x,n,out,54,94,"THREE INSTRUMENTS RESTORED",mint);text(y,x,n,out,54,112,"THE WESTERN WAY IS OPEN",ink);text(y,x,n,out,54,128,"MOVE TO CONTINUE EXPLORING",ink);
+  }
+  if(!paused_)return;
+  for(int i=0;i<n;++i)out[i]=dim(out[i]);
+  if(help_){fill(y,x,n,out,16,24,288,180,panel);const char* lines[]={"THE ROOFED ATLAS - NATIVE RESEARCH","W/S FORWARD/REVERSE; A/D TURN","PLUS/MINUS: LOOK UP/DOWN","SPACE: INSTRUMENT OR LADDER","W+SPACE ASCEND; S+SPACE DESCEND","FRESH INSPECT RESUMES A PAUSED CLIMB","HOLD WORLD: DRAG TO STEER/DRIVE","FOOTER: LOOK / INSPECT / STOP","E: LAST INSTRUMENT; ESC: PAUSE"};for(int i=0;i<9;++i)text(y,x,n,out,22,35+i*20,lines[i],ink,47);return;}
+  const char* rows[]={"RESUME","RETURN CHECKPOINT",restartArmed_?"TAP AGAIN TO RESTART":"RESTART ATLAS","CRUISE SPEED","LEVEL VIEW","CONTROLS"};
+  for(int i=0;i<6;++i){fill(y,x,n,out,30,32+i*32,260,28,panel);text(y,x,n,out,44,42+i*32,rows[i],ink);if(i==3){char v[16];std::snprintf(v,sizeof(v),"%.1f",double(game_.cruiseSpeed()));text(y,x,n,out,235,138,v,mint);}}
+ }
+};
+}

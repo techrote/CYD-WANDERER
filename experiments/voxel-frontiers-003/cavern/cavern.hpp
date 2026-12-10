@@ -1,0 +1,46 @@
+#pragma once
+#include "../common/contracts.hpp"
+#include <cstddef>
+#include <cstdint>
+namespace tangents::cavern {
+class Cavern {
+public:
+ static constexpr int SizeX=32,SizeZ=32,SizeY=12;
+ static constexpr int RenderWidth=160,RenderHeight=120;
+ static constexpr size_t WorldBytes=SizeX*SizeZ*SizeY/2,ImageBytes=RenderWidth*RenderHeight,SaveBytes=64;
+ struct Pose {float x=4.5f,z=4.5f,feet=1,heading=1.57079632679f,pitch=0,speed=0;};
+ struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;int8_t x=0,y=0,z=0;float distance=0;};
+ void reset();void tick(const Input&);void cancelInput();
+ // Optional acquisition-only service after every four completed internal rows.
+ // No render/simulation state may be mutated by the callback. Session fences
+ // production mutation for the whole prepare/present lifetime.
+ void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr);
+ void renderRow(int y,int x,int count,uint16_t*)const;
+ uint8_t material(int x,int y,int z)const;
+ bool traversable(float x,float feet,float z,bool requireSupport=true)const;
+ RayHit ray(float x,float y,float z,float dx,float dy,float dz)const;
+ Status status()const;const Pose& pose()const{return state_;}
+ uint8_t restored()const{return restored_;}uint8_t discoveries()const{return discoveries_;}
+ bool climbing()const{return climbDirection_==1||climbDirection_==-1;}
+ int suspendedClimbDirection()const{return climbDirection_==2?1:climbDirection_==-2?-1:0;}
+ float cruiseSpeed()const{return cruise_;}
+ void cruiseSpeed(float);uint32_t stateHash()const;uint32_t revision()const{return revision_;}
+ uint32_t frameSteps()const{return frameSteps_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
+ bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
+private:
+ struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;};
+ struct RayY {float delta,next;int step;};
+ RayHit rayPrepared(const RayOrigin&,const RayY&,float,float)const;
+ uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{};
+ Pose state_{},previous_{};float cruise_=2.1f;
+ uint32_t ticks_=0,revision_=0,frameSteps_=0;uint16_t collisions_=0;
+ uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;
+ // ±1 is active, ±2 is suspended intent awaiting a fresh action, 0 is idle.
+ int8_t climbDirection_=0,ladder_=-1;bool complete_=false,collisionLast_=false;
+ void set(int,int,int,uint8_t);void carve(int,int,int,int,int,int);void build();void inspect(const Input&);
+ int nearLadder(float,float)const;void recover();uint8_t rayColor(const RayHit&,float,float,float,float,float,float)const;
+};
+static_assert(Cavern::WorldBytes==6144,"32x32x12 packed volume budget");
+static_assert(Cavern::ImageBytes==19200,"One indexed 160x120 research image");
+static_assert(sizeof(Cavern)<=28672,"Bounded 28KiB cavern research arena");
+}
