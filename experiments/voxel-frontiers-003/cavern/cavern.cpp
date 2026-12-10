@@ -1,0 +1,222 @@
+#include "cavern.hpp"
+#include "../common/progress.hpp"
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <limits>
+namespace tangents::cavern {
+namespace {
+constexpr float Pi=3.14159265358979323846f,Eye=1.35f,Radius=.22f,Body=1.65f;
+constexpr float Ladders[3][2]={{8.5f,7.5f},{25.5f,11.5f},{25.5f,23.5f}};
+constexpr float Sites[3][3]={{27.5f,5,8.5f},{21.5f,1,12.5f},{27.5f,1,25.5f}};
+constexpr float Archives[2][3]={{4.5f,1,25.5f},{22.5f,5,25.5f}};
+constexpr float Checkpoints[4][3]={{4.5f,1,4.5f},{26.5f,5,8.5f},{21.5f,1,11.5f},{27.5f,1,24.5f}};
+float wrap(float a){while(a>Pi)a-=2*Pi;while(a<-Pi)a+=2*Pi;return a;}
+float approach(float a,float b,float d){return a<b?std::min(a+d,b):std::max(a-d,b);}
+float dist2(float x,float z,float a,float b){return (x-a)*(x-a)+(z-b)*(z-b);}
+float sane(float x){return std::isfinite(x)?clamp(x,-1.f,1.f):0;}
+}
+uint8_t Cavern::material(int x,int y,int z)const {
+ if(x<0||y<0||z<0||x>=SizeX||y>=SizeY||z>=SizeZ)return 1;
+ const unsigned i=unsigned((y*SizeZ+z)*SizeX+x);return uint8_t((cells_[i/2]>>((i&1)*4))&15);
+}
+void Cavern::set(int x,int y,int z,uint8_t value){
+ if(x<0||y<0||z<0||x>=SizeX||y>=SizeY||z>=SizeZ)return;
+ const unsigned i=unsigned((y*SizeZ+z)*SizeX+x),shift=(i&1)*4;
+ cells_[i/2]=uint8_t((cells_[i/2]&~(15u<<shift))|((value&15u)<<shift));
+}
+void Cavern::carve(int x0,int y0,int z0,int x1,int y1,int z1){
+ for(int y=y0;y<=y1;++y)for(int z=z0;z<=z1;++z)for(int x=x0;x<=x1;++x)set(x,y,z,0);
+}
+void Cavern::build(){
+ std::memset(cells_,0x11,sizeof(cells_));
+ for(int z=0;z<SizeZ;++z)for(int x=0;x<SizeX;++x)set(x,0,z,2);
+ carve(2,1,2,10,4,10);carve(10,1,5,19,2,7);
+ // A low mint-lit field camp has a framed east doorway and copper roof beams.
+ for(int z:{3,8})for(int x=2;x<=10;++x)set(x,4,z,4);
+ for(int z:{4,8})for(int y=1;y<=3;++y)set(9,y,z,3);
+ for(int z=5;z<=7;++z)set(9,3,z,3);
+ set(4,4,4,6);
+ carve(18,1,3,29,8,14);carve(25,1,13,27,3,21);
+ // The nave rises to a stepped vault; four actual piers frame the suspended
+ // bridge without occupying either legal lower approach or upper deck.
+ for(int x=20;x<=27;++x)carve(x,9,3,x,(x>=22&&x<=25)?10:9,14);
+ for(int x:{19,28})for(int z:{4,13})for(int y=1;y<=8;++y)set(x,y,z,y==3||y==7?3:4);
+ for(int x=18;x<=29;++x)for(int z:{3,14})set(x,8,z,4);
+ carve(20,1,19,29,3,29);carve(3,1,23,22,3,27);carve(3,1,9,5,2,24);
+ // A copper transmission beam and a recessed pump wall distinguish the east
+ // chamber. The loft above retains a continuous solid floor and its own roof.
+ for(int x=21;x<=28;++x)set(x,3,21,7);
+ for(int y=1;y<=3;++y)for(int z=24;z<=27;++z)set(29,y,z,(restored_&4)?6:7);
+ for(int x=26;x<=28;++x)for(int z=24;z<=27;++z)set(x,0,z,7);
+ // First real upper chamber, a roofed bridge, and balcony above the nave.
+ carve(7,5,6,12,7,10);carve(10,5,7,24,7,9);carve(23,5,6,29,7,13);
+ for(int z=6;z<=10;++z)for(int x=7;x<=12;++x)set(x,4,z,4);
+ for(int z=7;z<=9;++z)for(int x=10;x<=24;++x)set(x,4,z,4);
+ for(int z=6;z<=13;++z)for(int x=23;x<=29;++x){set(x,4,z,4);set(x,8,z,1);}
+ // Third ladder reaches a separate roofed loft over the eastern pump chamber.
+ carve(21,5,21,29,7,28);
+ for(const auto& l:Ladders){const int x=int(l[0]),z=int(l[1]);carve(x,1,z,x,7,z);
+  for(int y=1;y<=7;++y){set(x-1,y,z,6);set(x-1,y,z+1,6);}}
+ // Mineral buttress and a perforated high slab: occupied surfaces with air on
+ // both sides, visible from below and from the bridge, never a heightfield.
+ for(int y=1;y<=7;++y)set(20,y,5,3);
+ for(int z=4;z<=6;++z)for(int x=21;x<=23;++x)set(x,6,z,4);
+ for(int y=1;y<=2;++y)for(int x=3;x<=5;++x)set(x,y,17,(restored_&1)?0:7);
+ for(unsigned i=0;i<3;++i){const int x=int(Sites[i][0]),y=int(Sites[i][1]),z=int(Sites[i][2]);set(x,y,z,(restored_&(1u<<i))?6:5);}
+ for(unsigned i=0;i<2;++i)set(int(Archives[i][0]),int(Archives[i][1])-1,int(Archives[i][2]),(discoveries_&(1u<<i))?6:3);
+ // Restrained strata mark genuinely different chambers. Only existing rock
+ // changes material: no hidden collision is introduced by surface decoration.
+ for(int y=1;y<9;++y)for(int z=2;z<30;++z)for(int x=2;x<30;++x){
+  if(material(x,y,z)!=1)continue;
+  const bool exposed=!material(x-1,y,z)||!material(x+1,y,z)||!material(x,y-1,z)||!material(x,y+1,z)||!material(x,y,z-1)||!material(x,y,z+1);
+  if(!exposed)continue;
+  if(z>=19&&x>=20&&(y==2||y==6))set(x,y,z,7);
+  else if(x>=18&&z<15&&(y==3||y==7)&&((x+z)%4!=0))set(x,y,z,3);
+  else if(x<7&&z>17&&y==2)set(x,y,z,4);
+ }
+ // Camp and lower-corridor route marks have physical coordinates and stable ink.
+ for(int x=3;x<=5;++x)for(int z=3;z<=5;++z)set(x,0,z,6);for(int x=11;x<18;x+=2)set(x,0,6,3);
+}
+void Cavern::reset(){
+ state_=Pose{};previous_=state_;cruise_=2.1f;ticks_=revision_=frameSteps_=0;collisions_=0;
+ restored_=discoveries_=checkpoint_=maxRaySteps_=0;climbDirection_=0;ladder_=-1;complete_=collisionLast_=false;build();
+ constexpr unsigned colors[8][3]={{8,14,23},{91,127,146},{79,102,113},{184,118,79},{122,106,164},{248,184,88},{104,225,184},{178,94,74}};
+ constexpr unsigned lights[4]={213,255,177,135};
+ for(unsigned m=0;m<8;++m)for(unsigned a=0;a<4;++a)for(unsigned fog=0;fog<8;++fog){
+  const unsigned k=lights[a]*(256-fog*22)/256;
+  palette_[m*32+a*8+fog]=rgb565(colors[m][0]*k/256,colors[m][1]*k/256,colors[m][2]*k/256);
+ }
+ prepare(1);
+}
+int Cavern::nearLadder(float x,float z)const{
+ for(unsigned i=0;i<3;++i)if(dist2(x,z,Ladders[i][0],Ladders[i][1])<.78f*.78f)return int(i);
+ return -1;
+}
+bool Cavern::traversable(float x,float feet,float z,bool support)const{
+ if(!std::isfinite(x)||!std::isfinite(feet)||!std::isfinite(z)||x<Radius||z<Radius||feet<1||
+    x>=SizeX-Radius||z>=SizeZ-Radius||feet+Body>=SizeY)return false;
+ const int y0=int(std::floor(feet+.001f)),y1=int(std::floor(feet+Body-.001f));
+ for(int ix:{-1,1})for(int iz:{-1,1}){
+  const int cx=int(std::floor(x+ix*Radius)),cz=int(std::floor(z+iz*Radius));
+  for(int cy=y0;cy<=y1;++cy)if(material(cx,cy,cz))return false;
+  if(support&&!material(cx,int(std::floor(feet-.01f)),cz)&&nearLadder(x,z)<0)return false;
+ }
+ return true;
+}
+void Cavern::cruiseSpeed(float value){if(std::isfinite(value)){cruise_=clamp(value,.6f,3.0f);++revision_;}}
+void Cavern::cancelInput(){state_.speed=0;climbDirection_=0;previous_=state_;}
+void Cavern::recover(){const auto& p=Checkpoints[checkpoint_];state_.x=p[0];state_.feet=p[1];state_.z=p[2];state_.speed=0;climbDirection_=0;previous_=state_;}
+void Cavern::inspect(const Input& input){
+ for(unsigned i=0;i<3;++i)if(!(restored_&(1u<<i))&&std::abs(state_.feet-Sites[i][1])<.1f&&dist2(state_.x,state_.z,Sites[i][0],Sites[i][2])<1.65f*1.65f){
+  restored_|=uint8_t(1u<<i);checkpoint_=uint8_t(i+1);++revision_;build();return;
+ }
+ if(restored_==7&&state_.feet<2&&dist2(state_.x,state_.z,4.5f,4.5f)<2.0f){complete_=true;checkpoint_=0;++revision_;return;}
+ const int ladder=nearLadder(state_.x,state_.z);
+ if(ladder>=0){ladder_=int8_t(ladder);climbDirection_=sane(input.y)<-.2f?-1:sane(input.y)>.2f?1:state_.feet<3?1:-1;state_.speed=0;}
+}
+void Cavern::tick(const Input& input){
+ previous_=state_;++ticks_;
+ if(input.pressed&Alternate){recover();return;}
+ if(input.pressed&Recenter)state_.pitch=0;
+ if(input.pressed&Action)inspect(input);
+ const float turn=sane(input.x),drive=sane(input.y),look=sane(input.throttle);
+ state_.heading=wrap(state_.heading+turn*1.65f*TickSeconds);
+ state_.pitch=clamp(state_.pitch+look*.7f*TickSeconds,-.6f,.6f);
+ bool hit=false;
+ if(climbDirection_&&ladder_>=0){
+  const auto& l=Ladders[unsigned(ladder_)];
+  const float x=approach(state_.x,l[0],3.f*TickSeconds),z=approach(state_.z,l[1],3.f*TickSeconds);
+  const float y=approach(state_.feet,climbDirection_>0?5.f:1.f,1.6f*TickSeconds);
+  if(traversable(x,y,z,false)){state_.x=x;state_.z=z;state_.feet=y;}
+  else {climbDirection_=0;hit=true;}
+  if(state_.feet==1||state_.feet==5)climbDirection_=0;
+ }else{
+  const float goal=(input.held&Brake)?0:drive*cruise_;
+  state_.speed=approach(state_.speed,goal,7.f*TickSeconds);
+  const float dx=std::sin(state_.heading)*state_.speed*TickSeconds*.5f,dz=std::cos(state_.heading)*state_.speed*TickSeconds*.5f;
+  for(unsigned i=0;i<2;++i){
+   if(traversable(state_.x+dx,state_.feet,state_.z))state_.x+=dx;else if(dx!=0)hit=true;
+   if(traversable(state_.x,state_.feet,state_.z+dz))state_.z+=dz;else if(dz!=0)hit=true;
+  }
+ }
+ if(hit){state_.speed=0;if(!collisionLast_&&collisions_!=65535)++collisions_;}collisionLast_=hit;
+ for(unsigned i=0;i<2;++i)if(!(discoveries_&(1u<<i))&&std::abs(state_.feet-Archives[i][1])<.1f&&dist2(state_.x,state_.z,Archives[i][0],Archives[i][2])<1.2f){discoveries_|=uint8_t(1u<<i);++revision_;build();}
+}
+Cavern::RayHit Cavern::ray(float x,float y,float z,float dx,float dy,float dz)const{
+ RayHit hit;
+ if(!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(z)||!std::isfinite(dx)||!std::isfinite(dy)||!std::isfinite(dz)||
+  x<0||y<0||z<0||x>=SizeX||y>=SizeY||z>=SizeZ||std::abs(dx)>100||std::abs(dy)>100||std::abs(dz)>100||std::abs(dx)+std::abs(dy)+std::abs(dz)<1e-7f)return hit;
+ int cell[3]={int(std::floor(x)),int(std::floor(y)),int(std::floor(z))};
+ const float origin[3]={x,y,z},direction[3]={dx,dy,dz};float next[3],delta[3];int step[3];
+ for(unsigned a=0;a<3;++a){step[a]=direction[a]>=0?1:-1;
+  if(std::abs(direction[a])<1e-7f){delta[a]=next[a]=1e30f;continue;}
+  delta[a]=std::abs(1.f/direction[a]);next[a]=(direction[a]>0?float(cell[a]+1)-origin[a]:origin[a]-float(cell[a]))*delta[a];}
+ const auto fill=[&](){hit.hit=true;hit.material=material(cell[0],cell[1],cell[2]);hit.x=int8_t(cell[0]);hit.y=int8_t(cell[1]);hit.z=int8_t(cell[2]);};
+ if(material(cell[0],cell[1],cell[2])){fill();return hit;}
+ for(unsigned count=0;count<96;++count){
+  const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
+  const float distance=next[axis];if(distance>48)break;
+  cell[axis]+=step[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
+  if(material(cell[0],cell[1],cell[2])){fill();hit.axis=uint8_t(axis);hit.distance=distance;return hit;}
+ }return hit;
+}
+uint8_t Cavern::rayColor(const RayHit& h,float x,float y,float z,float dx,float dy,float dz)const{
+ if(!h.hit)return 0;
+ const float p[3]={x+dx*h.distance,y+dy*h.distance,z+dz*h.distance};bool edge=false;
+ for(unsigned a=0;a<3;++a)if(a!=h.axis){const float f=p[a]-std::floor(p[a]);edge|=f<.023f||f>.977f;}
+ unsigned material=h.material;
+ if(material==6){
+  bool ladder=false;for(const auto& l:Ladders)ladder|=h.x==int(l[0])-1&&(h.z==int(l[1])||h.z==int(l[1])+1);
+  if(ladder&&h.axis!=1){const float along=h.axis==0?p[2]:p[0],f=along-std::floor(along),height=p[1]*2.f-std::floor(p[1]*2.f);
+   // Mint rails and copper rungs distinguish climbable shafts from restored
+   // instrument cubes, while retaining the same real support geometry.
+   material=f<.13f||f>.87f?6:height<.19f?3:1;
+  }
+ }
+ return uint8_t(std::min<unsigned>(7,material)*32+(edge?3:h.axis)*8+unsigned(clamp(int(h.distance/3.f),0,7)));
+}
+void Cavern::prepare(float alpha){
+ alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
+ const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
+ const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
+ const float h=previous_.heading+wrap(state_.heading-previous_.heading)*alpha,p=previous_.pitch+(state_.pitch-previous_.pitch)*alpha;
+ const float sh=std::sin(h),ch=std::cos(h),sp=std::sin(p),cp=std::cos(p);
+ frameSteps_=0;maxRaySteps_=0;
+ for(int py=0;py<RenderHeight;++py){const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=cp-v*sp,dy=sp+v*cp;
+  for(int px=0;px<RenderWidth;++px){const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=sh*forward+ch*u,dz=ch*forward-sh*u;
+   const auto hit=ray(x,eye,z,dx,dy,dz);frameSteps_+=hit.steps;maxRaySteps_=std::max(maxRaySteps_,hit.steps);
+   image_[py*RenderWidth+px]=rayColor(hit,x,eye,z,dx,dy,dz);
+  }
+ }
+}
+void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
+ if(!out||count<=0||x<0||y<0||y>=Height||x>=Width||count>Width-x)return;
+ for(int i=0;i<count;++i)out[i]=palette_[image_[(y/2)*RenderWidth+(x+i)/2]];
+}
+Status Cavern::status()const{
+ Status s;s.title="THE ROOFED ATLAS";s.ticks=ticks_;s.total=3;s.collected=(restored_&1)+((restored_>>1)&1)+((restored_>>2)&1);s.complete=complete_;s.collisions=collisions_;
+ s.x=state_.x;s.y=state_.feet;s.z=state_.z;s.heading=state_.heading;s.pitch=state_.pitch;s.speed=state_.speed;s.grounded=!climbing();
+ s.objective=complete_?"ATLAS RESTORED - FREE EXPLORATION":climbing()?"LADDER - KEEP LOOKING AROUND WHILE YOU CLIMB":
+  restored_==7?"RETURN TO THE MINT CAMP TILE AND INSPECT":!(restored_&1)?"CLIMB THE WEST LADDER - DIVERT THE HIGH REGULATOR":
+  !(restored_&2)?"INSPECT THE MINERAL INSTRUMENT BELOW THE BRIDGE":"FOLLOW THE EAST TUNNEL TO THE PUMP CHAMBER";
+ return s;
+}
+uint32_t Cavern::stateHash()const{
+ uint32_t h=2166136261u;const auto add=[&](const void* p,size_t n){const auto* b=static_cast<const uint8_t*>(p);for(size_t i=0;i<n;++i){h^=b[i];h*=16777619u;}};
+ for(float x:{state_.x,state_.z,state_.feet,state_.heading,state_.pitch,state_.speed,cruise_})add(&x,sizeof(x));
+ add(&ticks_,sizeof(ticks_));add(&restored_,1);add(&discoveries_,1);add(&checkpoint_,1);add(&complete_,sizeof(complete_));add(&climbDirection_,1);return h;
+}
+bool Cavern::exportProgress(uint8_t* p,size_t n)const{
+ if(!p||n!=SaveBytes)return false;
+ std::memset(p,0,n);p[0]='C';p[1]='A';p[2]='V';p[3]='3';p[4]=1;p[5]=64;p[6]=restored_;p[7]=discoveries_;p[8]=checkpoint_;p[9]=complete_;
+ p[10]=uint8_t(std::lround(cruise_*10));CampaignProgress::put(p+60,CampaignProgress::crc(p,60));return true;
+}
+bool Cavern::importProgress(const uint8_t* p,size_t n){
+ if(!p||n!=SaveBytes||std::memcmp(p,"CAV3",4)||p[4]!=1||p[5]!=64||p[6]>7||p[7]>3||p[8]>3||p[9]>1||p[10]<6||p[10]>30||
+  (p[9]&&p[6]!=7)||CampaignProgress::get(p+60)!=CampaignProgress::crc(p,60))return false;
+ for(unsigned i=11;i<60;++i)if(p[i])return false;
+ if(p[8]&&!(p[6]&(1u<<(p[8]-1))))return false;
+ restored_=p[6];discoveries_=p[7];checkpoint_=p[8];complete_=p[9];cruise_=float(p[10])*.1f;build();recover();++revision_;return true;
+}
+}

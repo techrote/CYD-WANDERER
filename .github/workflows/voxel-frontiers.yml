@@ -1,0 +1,431 @@
+name: Voxel Frontiers 003 — exact-source qualification
+
+on:
+  push:
+    branches: [renaissance/voxel-frontiers-003]
+    paths: ['experiments/voxel-frontiers-003/**', '.github/workflows/voxel-frontiers.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: voxel-frontiers-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  PLATFORMIO_SETTING_ENABLE_TELEMETRY: 'no'
+  PLATFORMIO_SETTING_CHECK_PLATFORMIO_INTERVAL: '0'
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native campaigns, original routes, and actual adapter witnesses
+        run: python tools/build.py host
+      - name: Install native visual review dependency
+        if: always()
+        run: python -m pip install Pillow==11.3.0
+      - name: Actual native RGB565 visual review
+        if: always()
+        run: python tools/preview_native.py
+      - name: Matched twenty-one-scene phase benchmarks
+        run: python tools/run_benchmarks.py --output build/benchmarks
+      - name: Isolated Sideworld rolling coverage comparison
+        run: python sideworld/compare_coverage.py --output build/benchmarks/sideworld-coverage
+      - name: Exact retained-source Aviator stripe comparison
+        run: python aviator/run_stripe_comparison.py
+      - name: Independent Mesa row-cache comparison
+        run: python isometric/run_cache_benchmark.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/native
+            experiments/voxel-frontiers-003/build/benchmarks
+            experiments/voxel-frontiers-003/build/visual-review
+            experiments/voxel-frontiers-003/build/mesa-cache
+            experiments/voxel-frontiers-003/build/stripe-comparison
+
+  sanitize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Address, undefined behavior and float-cast checks
+        run: python tools/build.py host --sanitize
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-sanitize-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/sanitize/**/*.log
+            experiments/voxel-frontiers-003/build/sanitize/**/*.json
+
+  firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: frontiers-pio-6.1.18-esp32-7.1.3-${{ runner.os }}
+      - run: python -m pip install platformio==6.1.18
+      - name: Compile three separate stock classic ESP32 images
+        run: pio run
+      - name: Bounded cave target-object resource feasibility, explicitly not fourth firmware
+        run: python cavern/inspect_target.py
+      - name: Inspect actual Xtensa arithmetic and static stack metadata
+        run: python tests/inspect_target_arithmetic.py
+      - name: Print target-owned resource descriptors
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          for path in sorted(Path('.pio/build').glob('*/resources.json')):
+              print(path, path.read_text())
+          PYCODE
+      - name: Retain pinned OTA selection bytes
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import shutil
+          source=Path.home()/'.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin'
+          for mode in ('aviator','sideworld','isometric'):
+              shutil.copy2(source,Path('.pio/build')/('cyd-'+mode)/'boot_app0.bin')
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-firmware-${{ github.event.pull_request.head.sha || github.sha }}
+          include-hidden-files: true
+          path: |
+            experiments/voxel-frontiers-003/.pio/build/*/*.bin
+            experiments/voxel-frontiers-003/.pio/build/*/*.elf
+            experiments/voxel-frontiers-003/.pio/build/*/*.map
+            experiments/voxel-frontiers-003/.pio/build/*/*.json
+            experiments/voxel-frontiers-003/build/target-arithmetic
+            experiments/voxel-frontiers-003/build/cavern-target
+
+
+  browser:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontiers-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: experiments/voxel-frontiers-003/build
+      - name: Install pinned Emscripten
+        run: |
+          git clone --depth 1 --branch 3.1.74 https://github.com/emscripten-core/emsdk.git /tmp/frontiers-emsdk
+          /tmp/frontiers-emsdk/emsdk install 3.1.74
+          /tmp/frontiers-emsdk/emsdk activate 3.1.74
+      - name: Build shared C++ core as offline embedded WASM
+        run: python tools/build.py web --emxx /tmp/frontiers-emsdk/upstream/emscripten/em++
+      - name: Install real browser and pinned driver
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Qualify original routes and new ordinary-control campaigns
+        run: python tools/test_browser_expeditions.py --browser ${{ matrix.browser }}
+      - name: Tideworks routes and genuine volumetric cave through DOM controls
+        run: python tools/test_browser_frontiers.py --browser ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-${{ matrix.browser }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/web
+            experiments/voxel-frontiers-003/build/browser-${{ matrix.browser }}
+            experiments/voxel-frontiers-003/build/frontier-browser-${{ matrix.browser }}
+
+  media:
+    needs: [native, firmware]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontiers-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: experiments/voxel-frontiers-003/build
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontiers-firmware-${{ github.event.pull_request.head.sha || github.sha }}
+          path: experiments/voxel-frontiers-003
+      - name: Native image and movie tools
+        run: |
+          python -m pip install Pillow==11.3.0
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
+      - name: Reject stale measurement sources and changed raw data
+        run: python tests/test_media_dependencies.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-measurement-guard-${{ github.sha }}
+          path: experiments/voxel-frontiers-003/build/measurement-guard-selftest.json
+      - name: Actual ordinary-input films, camera comparisons and source-bound media
+        run: python tools/build_media.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-media-${{ github.event.pull_request.head.sha || github.sha }}
+          path: experiments/voxel-frontiers-003/build/media
+
+  packages:
+    needs: [native, sanitize, firmware, browser, media, lineage, threading]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontiers-chromium-${{ github.sha }}
+          path: experiments/voxel-frontiers-003/build
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontiers-firmware-${{ github.sha }}
+          path: experiments/voxel-frontiers-003
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontiers-media-${{ github.sha }}
+          path: experiments/voxel-frontiers-003/build/media
+      - name: Assemble exact-source offline browser and separate firmware ZIPs
+        run: python tools/package.py all --boot-app0 .pio/build/cyd-aviator/boot_app0.bin
+      - name: Independent source, image, resource and inventory verification
+        run: python tools/verify_packages.py build/distributions/CYD-VOXEL-FRONTIERS-003-BROWSER.zip build/distributions/CYD-VOXEL-FRONTIERS-003-FIRMWARE.zip --report build/distributions/producer-independent-verification.json
+      - name: Adversarial receipts, archives and no-device flash tooling
+        run: |
+          python tests/test_package_verifier.py
+          python tests/test_flash_guard.py
+          python tests/test_browser_finalization.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-packages-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/distributions/*.zip
+            experiments/voxel-frontiers-003/build/distributions/*.json
+            experiments/voxel-frontiers-003/build/package-verification/*.json
+            experiments/voxel-frontiers-003/build/browser-finalization-test/*.json
+
+  extracted-browser:
+    needs: packages
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        browser: [chromium, firefox]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - name: Preserve exact source bytes on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+        working-directory: .
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontiers-packages-${{ github.sha }}
+          path: experiments/voxel-frontiers-003/build/downloaded
+      - name: Fresh extraction and independent Git, ELF, application and media checks
+        run: python tools/verify_packages.py build/downloaded/distributions/CYD-VOXEL-FRONTIERS-003-BROWSER.zip build/downloaded/distributions/CYD-VOXEL-FRONTIERS-003-FIRMWARE.zip --extract-parent build/extracted --report build/downloaded-verification.json
+      - name: Install pinned real browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Run full campaigns and every packaged replay from extracted file URLs
+        run: |
+          python -c "import json,subprocess,sys;from pathlib import Path;p=Path('build/downloaded-verification.json');v=json.loads(p.read_text());root=next(x['extracted_root'] for x in v['packages'] if x['kind']=='browser');subprocess.run([sys.executable,'tools/test_browser_expeditions.py','--browser','${{ matrix.browser }}','--web-dir',root,'--output','build/extracted-report'],check=True)"
+      - name: New full journeys from extracted package traces and modules
+        run: |
+          python -c "import json,subprocess,sys;from pathlib import Path;v=json.loads(Path('build/downloaded-verification.json').read_text());root=next(x['extracted_root'] for x in v['packages'] if x['kind']=='browser');subprocess.run([sys.executable,'tools/test_browser_frontiers.py','--browser','${{ matrix.browser }}','--web-dir',root,'--output','build/extracted-frontiers-report'],check=True)"
+      - name: Actual Windows batch launcher smoke
+        if: runner.os == 'Windows'
+        run: |
+          python -c "import json,subprocess;from pathlib import Path;v=json.loads(Path('build/downloaded-verification.json').read_text());root=Path(next(x['extracted_root'] for x in v['packages'] if x['kind']=='browser'));subprocess.run(['cmd','/c','call',str(root/'000PLAY.bat')],check=True)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-extracted-${{ matrix.os }}-${{ matrix.browser }}-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/extracted-report
+            experiments/voxel-frontiers-003/build/extracted-frontiers-report
+            experiments/voxel-frontiers-003/build/downloaded-verification.json
+
+  compare-extracted:
+    needs: extracted-browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frontiers-extracted-*-${{ github.sha }}
+          path: experiments/voxel-frontiers-003/build/extracted-comparisons
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontiers-media-${{ github.sha }}
+          path: experiments/voxel-frontiers-003/build/media
+      - run: python -m pip install Pillow==11.3.0
+      - name: Exact Linux, Windows, Chromium, Firefox and native RGB565 comparison
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import subprocess,sys
+          reports=sorted(Path('build/extracted-comparisons').glob('*/extracted-report'))
+          assert len(reports)==4,reports
+          subprocess.run([sys.executable,'tools/compare_browsers.py','--reports',*map(str,reports),'--media','build/media','--output','build/cross-runtime-comparison.json'],check=True)
+          frontiers=sorted(Path('build/extracted-comparisons').glob('*/extracted-frontiers-report'))
+          assert len(frontiers)==4,frontiers
+          subprocess.run([sys.executable,'tools/compare_frontier_browsers.py','--reports',*map(str,frontiers),'--output','build/cross-runtime-frontiers.json'],check=True)
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-cross-runtime-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/cross-runtime-comparison.json
+            experiments/voxel-frontiers-003/build/cross-runtime-frontiers.json
+
+  lineage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Complete retained 002 source inventory
+        run: python tools/audit_frontier_lineage.py
+      - name: Protected baseline, original004, donor pins and original001 archive custody
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/audit_lineage.py --preserve-predecessor-package
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-lineage-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/lineage-audit
+            experiments/voxel-frontiers-003/build/frontier-lineage
+
+  threading:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Actual concurrent Engine projection and row spans, plus ThreadSanitizer
+        run: python tests/run_thread_review.py --allow-unsupported
+      - name: Independent Clang runtime when GCC TSan cannot start
+        run: |
+          python - <<'PYCODE'
+          import json,shutil,subprocess,sys
+          from pathlib import Path
+          report=json.loads(Path('build/thread-review/receipt.json').read_text())
+          compiler=shutil.which('clang++-18')
+          if report['result']=='INCONCLUSIVE' and compiler:
+              subprocess.run([sys.executable,'tests/run_thread_review.py','--cxx',compiler,'--output','build/thread-review/clang18','--allow-unsupported'],check=True)
+          else:
+              print('Conditional Clang runtime not required or unavailable; GCC receipt remains authoritative for its scope.')
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontiers-threading-${{ github.sha }}
+          path: experiments/voxel-frontiers-003/build/thread-review
