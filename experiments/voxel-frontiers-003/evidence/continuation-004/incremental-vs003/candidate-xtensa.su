@@ -1,0 +1,23 @@
+cavern.cpp:204:9:uint8_t tangents::cavern_candidate::Cavern::rayColor(const tangents::cavern_candidate::Cavern::RayHit&, float, float, float, float, float, float) const	80	static
+cavern.cpp:19:9:uint8_t tangents::cavern_candidate::Cavern::material(int, int, int) const	32	static
+cavern.cpp:166:22:tangents::cavern_candidate::Cavern::ray(float, float, float, float, float, float) const::<lambda()>	32	static
+cavern.cpp:23:6:void tangents::cavern_candidate::Cavern::set(int, int, int, uint8_t)	32	static
+cavern.cpp:28:6:void tangents::cavern_candidate::Cavern::carve(int, int, int, int, int, int)	64	static
+cavern.cpp:31:6:void tangents::cavern_candidate::Cavern::build()	64	static
+cavern.cpp:93:5:int tangents::cavern_candidate::Cavern::nearLadder(float, float) const	32	static
+cavern.cpp:97:6:bool tangents::cavern_candidate::Cavern::traversable(float, float, float, bool) const	80	static
+cavern.cpp:108:6:void tangents::cavern_candidate::Cavern::cruiseSpeed(float)	32	static
+cavern.cpp:109:6:void tangents::cavern_candidate::Cavern::cancelInput()	32	static
+cavern.cpp:110:6:void tangents::cavern_candidate::Cavern::recover()	32	static
+cavern.cpp:111:6:void tangents::cavern_candidate::Cavern::inspect(const tangents::Input&)	32	static
+cavern.cpp:123:6:void tangents::cavern_candidate::Cavern::tick(const tangents::Input&)	80	static
+cavern.cpp:157:16:tangents::cavern_candidate::Cavern::RayHit tangents::cavern_candidate::Cavern::ray(float, float, float, float, float, float) const	176	static
+cavern.cpp:179:16:tangents::cavern_candidate::Cavern::RayHit tangents::cavern_candidate::Cavern::rayPrepared(const tangents::cavern_candidate::Cavern::RayOrigin&, const tangents::cavern_candidate::Cavern::RayY&, float, float) const	144	static
+cavern.cpp:204:9:uint8_t tangents::cavern_candidate::Cavern::rayColor(const tangents::cavern_candidate::Cavern::RayHit&, float, float, float, float, float, float) const	48	static
+cavern.cpp:219:6:void tangents::cavern_candidate::Cavern::prepare(float, void (*)(void*), void*)	176	static
+cavern.cpp:82:6:void tangents::cavern_candidate::Cavern::reset()	176	static
+cavern.cpp:238:6:void tangents::cavern_candidate::Cavern::renderRow(int, int, int, uint16_t*) const	32	static
+cavern.cpp:242:8:tangents::Status tangents::cavern_candidate::Cavern::status() const	32	static
+cavern.cpp:251:10:uint32_t tangents::cavern_candidate::Cavern::stateHash() const	64	static
+cavern.cpp:256:6:bool tangents::cavern_candidate::Cavern::exportProgress(uint8_t*, size_t) const	32	static
+cavern.cpp:261:6:bool tangents::cavern_candidate::Cavern::importProgress(const uint8_t*, size_t)	32	static

@@ -1,0 +1,63 @@
+{
+  "result": "PASS",
+  "compiler": "xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
+  "commands": [
+    [
+      "/tmp/cyd003-tools/platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-g++",
+      "-std=gnu++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-mlongcalls",
+      "-fstack-usage",
+      "-c",
+      "/tmp/cyd004-voxel-evidence/incremental-target/reference/cavern.cpp",
+      "-o",
+      "/tmp/cyd004-voxel-evidence/incremental-target/reference-xtensa.o"
+    ],
+    [
+      "/tmp/cyd003-tools/platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-g++",
+      "-std=gnu++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-mlongcalls",
+      "-fstack-usage",
+      "-c",
+      "/tmp/cyd004-voxel-evidence/incremental-target/candidate/cavern.cpp",
+      "-o",
+      "/tmp/cyd004-voxel-evidence/incremental-target/candidate-xtensa.o"
+    ]
+  ],
+  "function_stack_frames": {
+    "reference": [
+      "cavern.cpp:166:22:reference_tangents::cavern_reference::Cavern::ray(float, float, float, float, float, float) const::<lambda()>\t32\tstatic",
+      "cavern.cpp:157:16:reference_tangents::cavern_reference::Cavern::RayHit reference_tangents::cavern_reference::Cavern::ray(float, float, float, float, float, float) const\t176\tstatic",
+      "cavern.cpp:179:16:reference_tangents::cavern_reference::Cavern::RayHit reference_tangents::cavern_reference::Cavern::rayPrepared(const reference_tangents::cavern_reference::Cavern::RayOrigin&, const reference_tangents::cavern_reference::Cavern::RayY&, float, float) const\t128\tstatic",
+      "cavern.cpp:212:6:void reference_tangents::cavern_reference::Cavern::prepare(float, void (*)(void*), void*)\t176\tstatic"
+    ],
+    "candidate": [
+      "cavern.cpp:166:22:tangents::cavern_candidate::Cavern::ray(float, float, float, float, float, float) const::<lambda()>\t32\tstatic",
+      "cavern.cpp:157:16:tangents::cavern_candidate::Cavern::RayHit tangents::cavern_candidate::Cavern::ray(float, float, float, float, float, float) const\t176\tstatic",
+      "cavern.cpp:179:16:tangents::cavern_candidate::Cavern::RayHit tangents::cavern_candidate::Cavern::rayPrepared(const tangents::cavern_candidate::Cavern::RayOrigin&, const tangents::cavern_candidate::Cavern::RayY&, float, float) const\t144\tstatic",
+      "cavern.cpp:219:6:void tangents::cavern_candidate::Cavern::prepare(float, void (*)(void*), void*)\t176\tstatic"
+    ]
+  },
+  "objects": {
+    "reference": {
+      "bytes": 34248,
+      "sha256": "b3f13edf27059886cfcc5d8758e2aaeebaa2ffd00100144106531241a21e73d4"
+    },
+    "candidate": {
+      "bytes": 34148,
+      "sha256": "dc0ad1a49690f28777b6b5da279912cc4c4426c25af85c2cd0bf89917d77a5b1"
+    }
+  },
+  "scope": "Compiler per-function stack frames; not complete transitive call depth or physical high-water",
+  "physical_operations": [],
+  "physical_stack_highwater": "NOT MEASURED"
+}

@@ -88,9 +88,12 @@ def main():
     parser.add_argument('--cxx', default=os.environ.get('CXX', 'g++'))
     parser.add_argument('--target-compiler', type=Path)
     parser.add_argument('--target-only', action='store_true')
+    parser.add_argument('--reference-commit', default=BASE,
+                        help='Exact retained implementation to compare; recorded in every receipt')
     args = parser.parse_args(); out = args.output.resolve(); out.mkdir(parents=True, exist_ok=True)
+    reference_commit = args.reference_commit
     initial = inputs()
-    reference = {name: git('show', BASE + ':' + PREFIX + name) for name in REFERENCE}
+    reference = {name: git('show', reference_commit + ':' + PREFIX + name) for name in REFERENCE}
     reference_inputs = {name: sha(data) for name, data in reference.items()}
     # Both old and new headers are compiled separately in distinct namespaces.
     # Only the common input contract must still agree for the explicit field bridge.
@@ -114,7 +117,7 @@ def main():
         receipt['target_comparison'] = target_comparison(args.target_compiler.resolve(), out)
     else:
         materialize(out, reference)
-        source_identity = {'reference_commit': BASE, 'reference_tree': git('rev-parse', BASE + '^{tree}').decode().strip(),
+        source_identity = {'reference_commit': reference_commit, 'reference_tree': git('rev-parse', reference_commit + '^{tree}').decode().strip(),
                            'reference_inputs': reference_inputs, 'candidate_inputs': initial,
                            'candidate_commit': None if dirty else commit, 'candidate_tree': None if dirty else tree,
                            'dirty': dirty, 'namespace_note': 'Old and new common headers are independently compiled; only ordinary Input fields cross namespaces'}
@@ -140,7 +143,7 @@ def main():
         receipt = {'format': 1, 'target': 'cavern-ray-setup-comparison', 'result': 'PASS',
                    'commit': commit, 'tree': tree, 'dirty': dirty, 'inputs': initial,
                    'source_sha256': sha(json.dumps(initial, sort_keys=True).encode()),
-                   'reference_commit': BASE, 'reference_tree': source_identity['reference_tree'],
+                   'reference_commit': reference_commit, 'reference_tree': source_identity['reference_tree'],
                    'reference_inputs': reference_inputs, 'compiler': subprocess.check_output(cxx + ['--version'], text=True).splitlines()[0],
                    'commands': [command, [str(binary), str(out / 'trials.csv')]],
                    'physical_operations': [], 'physical_fps': 'NOT MEASURED',
@@ -153,7 +156,7 @@ def main():
                           if p.is_file() and p.name != 'build-receipt.json'}
     (out / 'build-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
     print(json.dumps({'result': 'PASS', 'output': str(out), 'commit': commit, 'dirty': dirty,
-                      'reference': BASE, 'target_compiled': 'target_comparison' in receipt}, indent=2))
+                      'reference': reference_commit, 'target_compiled': 'target_comparison' in receipt}, indent=2))
 
 
 if __name__ == '__main__':

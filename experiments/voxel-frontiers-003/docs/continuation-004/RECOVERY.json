@@ -11,13 +11,16 @@
   "implemented": [
     "Acquisition retains four-row frame-fenced callbacks; cooperative sleep now follows an 8,000us elapsed work budget.",
     "Serial s provides retained every-callback yield comparison; adds yield time/count, maximum observed run interval and queue high-water telemetry.",
-    "Production adapter software witness covers identical pixels, actual queue/fence/overflow, budgeted and legacy scheduling; counter rollover checked."
+    "Production adapter software witness covers identical pixels, actual queue/fence/overflow, budgeted and legacy scheduling; counter rollover checked.",
+    "Camera DDA advances the packed address incrementally and checks only the changed axis; no persistent mode growth."
   ],
   "qualification": {
     "adapter_native": "PASS: 33 budget, 148 NVS, 71 adapter checks; mocked peripherals and explicit scheduling clock",
     "target": "PENDING",
-    "sanitizers": "PENDING",
-    "physical": "NOT RUN"
+    "sanitizers": "PASS33+148+71 with local LeakSanitizer explicitly disabled after ptrace runtime failure; hosted normal run still pending.",
+    "physical": "NOT RUN",
+    "incremental_rendering": "PASS 5,619 matched frames / 431,539,200 RGB565 pixels / 337,140 service callbacks; 1,873 paired samples directly against final003 e4c1ebc0. Median ratio0.874540; p95ratio1.016816;124 adverse samples. Host only.",
+    "target_objects": "Actual pinned Xtensa8.4.0 compiles both. rayPrepared static frame128->144bytes; complete task high-water unmeasured."
   },
   "next": [
     "Qualify service policy against actual target compiler and sanitizers.",

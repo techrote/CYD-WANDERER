@@ -184,13 +184,20 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  for(unsigned a=0;a<3;a+=2){step[a]=direction[a]>=0?1:-1;
   if(std::abs(direction[a])<1e-7f){delta[a]=next[a]=1e30f;continue;}
   delta[a]=std::abs(1.f/direction[a]);next[a]=(direction[a]>0?origin.high[a]:origin.low[a])*delta[a];}
+ // The validated origin starts inside the packed volume. A DDA step changes
+ // one coordinate only, so its bound check is sufficient; the other two keep
+ // their previous validity. Increment the flat address instead of recomputing
+ // three coordinates through material() at every empty-cell visit.
+ int index=(cell[1]*SizeZ+cell[2])*SizeX+cell[0];
+ const int increment[3]={step[0],step[1]*SizeX*SizeZ,step[2]*SizeX};
+ const unsigned limit[3]={SizeX,SizeY,SizeZ};
  const auto fill=[&](uint8_t material){hit.hit=true;hit.material=material;hit.x=int8_t(cell[0]);hit.y=int8_t(cell[1]);hit.z=int8_t(cell[2]);};
  if(origin.material){fill(origin.material);return hit;}
  for(unsigned count=0;count<96;++count){
   const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
   const float distance=next[axis];if(distance>48)break;
-  cell[axis]+=step[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
-  const uint8_t value=material(cell[0],cell[1],cell[2]);
+  cell[axis]+=step[axis];index+=increment[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
+  const uint8_t value=unsigned(cell[axis])>=limit[axis]?1:uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
   if(value){fill(value);hit.axis=uint8_t(axis);hit.distance=distance;return hit;}
  }return hit;
 }
