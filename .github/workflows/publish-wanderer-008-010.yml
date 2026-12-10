@@ -1,0 +1,96 @@
+name: Publish preserved WANDERER 008 and 010
+on:
+  push:
+    branches: [release/wanderer-008-010]
+    paths:
+      - '.github/workflows/publish-wanderer-008-010.yml'
+permissions:
+  contents: write
+concurrency:
+  group: wanderer-008-010-historical-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: techrote/CYD-WANDERER
+      SOURCE: 32f692c7a0603531149393045bf985794d2f3ec7
+      NOTES_COMMIT: 1ffe3bb318ea99989bab75cc9a4da5d22967f4e1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact historical files and release scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$NOTES_COMMIT"
+          git diff --exit-code "$SOURCE" HEAD -- wanderer-008 wanderer-010
+          test "$(git rev-parse "$SOURCE")" = "$SOURCE"
+          mkdir -p "$RUNNER_TEMP/release-assets" "$RUNNER_TEMP/check-008"
+          assets="$RUNNER_TEMP/release-assets"
+          archive=wanderer-008/com13-preserved/COM13-WANDERER-008-preservation.zip
+          echo "b629cf1c8f1f2222620e5530a6df611613edb46cf5d447087085e835c5e25800  $archive" | sha256sum -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP/check-008"
+          (
+            cd "$RUNNER_TEMP/check-008"
+            sha256sum -c SHA256SUMS.txt
+            echo '819a68a756255c1c4ab1a4e156304502e97d2c0d550ceeb5119789c3afa084d6  firmware.bin' | sha256sum -c -
+            test "$(stat -c%s firmware.bin)" = 699504
+          )
+          (
+            cd wanderer-010
+            sha256sum -c SHA256SUMS.txt
+            echo 'c242db83c051a0b2ce2019d13eb44781a09481814882e667305b0304dbb1c63f  firmware.bin' | sha256sum -c -
+            test "$(stat -c%s firmware.bin)" = 702800
+          )
+          cp "$archive" "$assets/COM13-WANDERER-008-preservation.zip"
+          cp release-notes/WANDERER-008.md "$assets/WANDERER-008-usage.md"
+          cp release-notes/WANDERER-010.md "$assets/WANDERER-010-usage.md"
+          cp wanderer-010/firmware.bin "$assets/WANDERER-010-firmware.bin"
+          python - <<'PY'
+          import os, pathlib, zipfile
+          assets = pathlib.Path(os.environ["RUNNER_TEMP"]) / "release-assets"
+          original = pathlib.Path("wanderer-010")
+          files = ("firmware.bin","forest-010.patch","README.md","SHA256SUMS.txt","COM14-live.json","native-comparison.png","witness.cpp")
+          with zipfile.ZipFile(assets/"WANDERER-010-app-only.zip","w",zipfile.ZIP_DEFLATED) as archive:
+              for name in files:
+                  archive.write(original/name,name)
+              archive.write(assets/"WANDERER-010-usage.md","USAGE.md")
+          with zipfile.ZipFile(assets/"WANDERER-010-app-only.zip") as archive:
+              assert archive.testzip() is None
+              for name in files:
+                  assert archive.read(name) == (original/name).read_bytes()
+          PY
+          (
+            cd "$assets"
+            sha256sum COM13-WANDERER-008-preservation.zip WANDERER-008-usage.md > SHA256SUMS-008-release.txt
+            sha256sum WANDERER-010-app-only.zip WANDERER-010-firmware.bin WANDERER-010-usage.md > SHA256SUMS-010-release.txt
+          )
+      - name: Publish two separate experimental historical releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/release-assets"
+          # Refuse to overwrite an existing release or tag.
+          for tag in wanderer-008 wanderer-010; do
+            if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
+              echo "Existing release: $tag"; exit 1
+            fi
+            if git ls-remote --exit-code --tags "https://github.com/$GH_REPO.git" "refs/tags/$tag" >/dev/null 2>&1; then
+              echo "Existing tag: $tag"; exit 1
+            else
+              rc=$?
+              test "$rc" = 2
+            fi
+          done
+          gh release create wanderer-008 --repo "$GH_REPO" --target "$SOURCE" --draft --prerelease --latest=false --title "WANDERER 008 — Free-steering native landscape explorer" --notes-file release-notes/WANDERER-008.md "$assets/COM13-WANDERER-008-preservation.zip" "$assets/WANDERER-008-usage.md" "$assets/SHA256SUMS-008-release.txt"
+          gh release create wanderer-010 --repo "$GH_REPO" --target "$SOURCE" --draft --prerelease --latest=false --title "WANDERER 010 — Riverless forest and elevated camera (control limitation)" --notes-file release-notes/WANDERER-010.md "$assets/WANDERER-010-app-only.zip" "$assets/WANDERER-010-firmware.bin" "$assets/WANDERER-010-usage.md" "$assets/SHA256SUMS-010-release.txt"
+          gh release edit wanderer-008 --repo "$GH_REPO" --draft=false --prerelease --latest=false
+          gh release edit wanderer-010 --repo "$GH_REPO" --draft=false --prerelease --latest=false
+          for tag in wanderer-008 wanderer-010; do
+            gh release view "$tag" --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets
+          done
