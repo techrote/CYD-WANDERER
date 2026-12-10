@@ -10,6 +10,8 @@ python -m pip install platformio==6.1.18
 pio run -d engine -e cyd-wanderer
 ```
 
+Those commands use the repository layout. From the root of an extracted evaluation ZIP, the reconstruction command is `python source/reconstruct.py --output engine`; subsequent build commands are the same. The complete engine patch and the browser binding/build scripts are under `source`. The evaluator and Windows native executable run directly without rebuilding or downloading anything.
+
 For an already available donor checkout, append `--donor-repo PATH`; a separate checkout is still created. The script refuses to overwrite an existing output directory. The emitted `WANDERER-011-SOURCE.json` binds donor, complete patch and actual firmware input fingerprint. The donor worktree is intentionally marked dirty because the complete successor patch is applied.
 
 Pinned packages: Espressif32 7.1.3; framework-arduinoespressif32 4.20017.260907+sha.dcc1105b; toolchain-xtensa-esp32 8.4.0+2021r2-patch5; tool-esptoolpy 2.41100.260830; tool-scons 4.40801.0; LovyanGFX 1.2.32; XPT2046 d57f64c8b5f2bc5b8d10d121550806eeff7b06d9. The default board is classic ESP32-D0WD-V3, 4 MB flash, no PSRAM, 240 MHz CPU and 40 MHz LCD SPI.
@@ -46,5 +48,7 @@ The immutable 010 application is 702,800 bytes, SHA-256 `c242db83c051a0b2ce2019d
 ## Offline evaluator and native host
 
 `browser/000PLAY.bat` opens the offline C++/WASM evaluator in the default Windows browser. Firefox is a first-class target. To rebuild its actual core, use Emscripten 3.1.74 and `python wanderer-011/browser/build.py --source engine --emxx PATH_TO_EMXX`.
+
+From an extracted package, the corresponding command is `python source/browser/build.py --source engine --emxx PATH_TO_EMXX`; it writes the rebuilt bundle and receipt beside those source bindings. That build needs the pinned toolchain, while ordinary playback remains offline. The original packaged browser bundle stays in `browser` for exact comparison.
 
 For the native Windows candidate, build `visions` using CMake and launch `visions.exe window --travel 0`; routes 1 and 2 are Forest and Squall. The optional native GUI remains separate from firmware and from the browser's host-only RGBA buffer.

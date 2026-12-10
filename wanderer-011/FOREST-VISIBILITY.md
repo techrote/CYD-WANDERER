@@ -10,6 +10,8 @@ The terrain renderer walks each screen column from near to far. FIX records the 
 
 An independent oracle traverses each sprite column using direct division rather than the production reciprocal helper. Across 512 matched poses, both corrected paths produced zero disagreements over 245,432 independently checked sprite columns. The correction changed 268 final output pixels across 63 poses; the largest observed difference was 11 pixels. The optimized and original corrected paths matched every output pixel. No trees or geometry were removed to obtain the result.
 
+Open the [same-camera capture comparison](evidence/forest/index.html) to inspect the largest observed difference. Its subtle result is shown at the exact native pixels, with optional browser enlargement; the performance cost remains visible beside it.
+
 ## Controlled host measurements
 
 The final experiment runs all three variants in one executable. At each exact pose it rotates the adjacent trial order, with three warmups and 21 measured trials per variant. All 32,256 trials retain the same tree population and visible sprite count. These are hosted projection costs, not ESP32 FPS, physical travel speed or LCD transfer timings.

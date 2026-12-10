@@ -28,6 +28,8 @@ Keyboard: hold Left/Right to turn; Up forward, Down reverse, Space stop; H toggl
 
 The separate Windows native package includes its own `000PLAY.bat`, entering Forest directly without a browser. Its dedicated travel witness drives the real Win32 keyboard, mouse, capture, focus and HUD event handlers and binds a GDI capture to the executable. The preserved gallery smoke remains a separate regression check.
 
+See [CONTROLS-COMPARISON.md](CONTROLS-COMPARISON.md) for the precise differences between the historical firmware and selectable control modes. In 008 LEGACY mode, the modern VIEW and bottom-throttle zones become the historical three-zone steering/direction area; return to 011 CRUISE for independent pitch and continuous throttle. The [actual gameplay recording and native gallery](evidence/media/index.html) show the implementation through ordinary controls.
+
 ## Causal findings
 
 The reconstructed 008 and 010 `course.h`, `app.h`, `app.cpp` and production `board.h` are byte-identical. A 010-specific physical root cause therefore cannot be asserted from those files. Neither version implements continuously adjustable speed. The open HUD consumes generic parameter drags, making HUD ownership a demonstrable plausible explanation for the reported vertical-only interaction, but not a physical diagnosis.
