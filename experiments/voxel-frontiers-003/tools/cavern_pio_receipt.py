@@ -6,6 +6,7 @@ import platform
 import subprocess
 import sys
 import time
+from platformio.package.manager.tool import ToolPackageManager
 
 root = Path(env.subst('$PROJECT_DIR'))
 sys.path.insert(0, str(root / 'tools'))
@@ -37,7 +38,9 @@ def completed(source, target, env):
     resolved_packages = {}
     platform_owner = env.PioPlatform()
     for name in ('framework-arduinoespressif32', 'toolchain-xtensa-esp32', 'tool-esptoolpy', 'tool-scons'):
-        manifest = Path(platform_owner.get_package_dir(name)) / 'package.json'
+        package_dir = (ToolPackageManager().get_package(name).path if name == 'tool-scons'
+                       else platform_owner.get_package_dir(name))
+        manifest = Path(package_dir) / 'package.json'
         value = json.loads(manifest.read_text())
         resolved_packages[name] = {'version': value['version'], 'manifest_sha256': digest(manifest)}
     platform_manifest = Path(platform_owner.get_dir()) / 'platform.json'
