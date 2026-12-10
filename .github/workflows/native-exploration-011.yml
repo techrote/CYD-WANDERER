@@ -36,6 +36,12 @@ jobs:
       - name: Execute native Windows window
         if: runner.os == 'Windows'
         run: python engine/tools/qualify_window.py --exe build/RelWithDebInfo/visions.exe --out build/windows-window.bmp --allow-dirty
+      - name: Execute actual Win32 travel keyboard, pointer, capture and focus events
+        if: runner.os == 'Windows'
+        run: python wanderer-011/tools/qualify_travel_window.py --exe build/RelWithDebInfo/visions.exe --out travel-window-evidence
+      - name: Package the qualified Windows native explorer
+        if: runner.os == 'Windows'
+        run: python wanderer-011/tools/package_native.py --exe build/RelWithDebInfo/visions.exe --proof travel-window-evidence/travel-window-proof.json --source-receipt engine/WANDERER-011-SOURCE.json --out WANDERER-011-Windows.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -48,6 +54,8 @@ jobs:
             build/windows-window.*
             build/RelWithDebInfo/visions.exe
             build/visions
+            travel-window-evidence
+            WANDERER-011-Windows.zip
             engine/WANDERER-011-SOURCE.json
 
   sanitizers:

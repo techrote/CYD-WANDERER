@@ -26,6 +26,8 @@ Settings expose nominal scene speed 25–200%, turn speed 16–194°/s, sensitiv
 
 Keyboard: hold Left/Right to turn; Up forward, Down reverse, Space stop; H toggles settings; 1–3 choose an environment. Opposing held turn keys are neutral; releasing one restores the remaining key. A throttle change retains held steering. Focus loss, cancelled capture, menu and scene changes clear held input and stop cruise. An ordinary pointer release retains throttle.
 
+The separate Windows native package includes its own `000PLAY.bat`, entering Forest directly without a browser. Its dedicated travel witness drives the real Win32 keyboard, mouse, capture, focus and HUD event handlers and binds a GDI capture to the executable. The preserved gallery smoke remains a separate regression check.
+
 ## Causal findings
 
 The reconstructed 008 and 010 `course.h`, `app.h`, `app.cpp` and production `board.h` are byte-identical. A 010-specific physical root cause therefore cannot be asserted from those files. Neither version implements continuously adjustable speed. The open HUD consumes generic parameter drags, making HUD ownership a demonstrable plausible explanation for the reported vertical-only interaction, but not a physical diagnosis.

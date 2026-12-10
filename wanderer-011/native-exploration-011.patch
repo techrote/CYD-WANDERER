@@ -98,6 +98,20 @@ index fd6005a..2405d53 100644
    bool touch_down_ = false;
    bool touch_drag_ = false;
    int touch_start_x_ = 0;
+diff --git a/include/visions/build.h b/include/visions/build.h
+index 2a907b6..d0adf16 100644
+--- a/include/visions/build.h
++++ b/include/visions/build.h
+@@ -5,6 +5,9 @@
+ #ifndef VISIONS_SOURCE_SHA
+ #define VISIONS_SOURCE_SHA "unversioned"
+ #endif
++#ifndef VISIONS_SOURCE_COMMIT
++#define VISIONS_SOURCE_COMMIT "unversioned"
++#endif
+ #ifndef VISIONS_SOURCE_DIRTY
+ #define VISIONS_SOURCE_DIRTY 1
+ #endif
 diff --git a/include/visions/course.h b/include/visions/course.h
 new file mode 100644
 index 0000000..62e130d
@@ -291,7 +305,7 @@ index c2eaab0..9467a36 100644
 +  ${env:cyd.build_flags}
 +  -DVISIONS_WANDERER=1
 diff --git a/src/app/app.cpp b/src/app/app.cpp
-index 65453eb..85479ab 100644
+index 65453eb..28d12e1 100644
 --- a/src/app/app.cpp
 +++ b/src/app/app.cpp
 @@ -1,4 +1,5 @@
@@ -318,7 +332,7 @@ index 65453eb..85479ab 100644
      case Action::Model: {
        if(!scene_)return false;
        const bool chemistry=std::strcmp(scene_->info().id,"morphogen")==0;
-@@ -88,16 +89,130 @@ bool App::setHorizonRow(int row) {
+@@ -88,16 +89,138 @@ bool App::setHorizonRow(int row) {
    if(scene_)scene_->setHorizonRow(horizon_row_,params_);
    return true;
  }
@@ -366,6 +380,10 @@ index 65453eb..85479ab 100644
 +  auto* course=scene_?scene_->courseControl():nullptr;if(!course)return false;
 +  if(key==TravelKey::Menu){if(down)setHud(!hud_);return true;}
 +  if(hud_){travel_left_key_=travel_right_key_=false;return true;}
++  // A key released after focus/menu/pointer cancellation no longer owns the
++  // input stream. It must not release a newer pointer gesture.
++  if(!down&&((key==TravelKey::Left&&!travel_left_key_)||
++             (key==TravelKey::Right&&!travel_right_key_)))return true;
 +  if(key==TravelKey::Left)travel_left_key_=down;
 +  else if(key==TravelKey::Right)travel_right_key_=down;
 +  else if(!down)return true;
@@ -446,12 +464,16 @@ index 65453eb..85479ab 100644
 -  if(!s.valid) return; // Invalid acquisition is not a release.
 +  last_input_=s;
 +  if(!s.valid) {++invalid_input_count_;return;} // Invalid acquisition is not a release.
-+  if(s.down&&!travel_keyboard_dispatch_)travel_left_key_=travel_right_key_=false;
++  if(s.down&&!travel_keyboard_dispatch_&&(travel_left_key_||travel_right_key_)){
++    travel_left_key_=travel_right_key_=false;
++    travel_router_.cancel();
++    if(auto* course=scene_?scene_->courseControl():nullptr)course->release();
++  }
 +  if(travelInput(s))return;
    const int x=std::clamp(s.x,0,kWidth-1), y=std::clamp(s.y,0,kHeight-1);
    if(s.down) {
      if(!touch_down_) { touch_down_=true; touch_drag_=false; touch_start_x_=x; touch_start_y_=y; touch_start_ms_=s.time_ms; }
-@@ -111,7 +226,7 @@ void App::input(const InputSample& s) {
+@@ -111,7 +234,7 @@ void App::input(const InputSample& s) {
    touch_down_=false;
    if(touch_drag_) return;
    if(s.time_ms-touch_start_ms_>=650) { action(Action::Pause); return; }
@@ -460,7 +482,7 @@ index 65453eb..85479ab 100644
    if(touch_start_y_<34) {
      if(touch_start_x_<48) action(Action::Previous);
      else if(touch_start_x_>=kWidth-48) action(Action::Next);
-@@ -119,6 +234,6 @@ void App::input(const InputSample& s) {
+@@ -119,6 +242,6 @@ void App::input(const InputSample& s) {
    } else if(touch_start_y_>=kHeight-30) {
      const int button=touch_start_x_/80;
      action(button==0?Action::Palette:button==1?Action::Pause:button==2?Action::Reset:Action::Hud);
@@ -578,7 +600,7 @@ index 405cf2b..e8464bd 100644
   private:
    static int scale(int raw,int extent){return constrain(raw-200,0,3700)*(extent-1)/3700;}
 diff --git a/src/platform/esp32/main.cpp b/src/platform/esp32/main.cpp
-index eee12bf..3813bd8 100644
+index eee12bf..33a199c 100644
 --- a/src/platform/esp32/main.cpp
 +++ b/src/platform/esp32/main.cpp
 @@ -1,4 +1,5 @@
@@ -616,11 +638,15 @@ index eee12bf..3813bd8 100644
  bool bench_hash_ready=false;
  uint64_t bench_frame_hash=0;
  board::CpuTicks bench_cpu_begin{},bench_cpu_end{};
-@@ -173,6 +189,26 @@ void status() {
+@@ -173,6 +189,30 @@ void status() {
      parallel_rows.stackHighWaterBytes(),parallel?"true":"false",compute_enabled?"true":"false",pipeline.config().strip_rows,stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,touch_ready?"true":"false",
      dropped_steps,static_cast<unsigned long long>(clamped_simulation_us),input_drops,telemetry.dropped(),transition_us,
      cpu_sampler?"true":"false",cpu.total[0],cpu.busy[0],cpu.total[1],cpu.busy[1]);
 +#if defined(VISIONS_WANDERER)
++  // The complete donor and patched-source identity must be referenced by the
++  // normal WANDERER image, not only by the separately disabled OTA experiment.
++  telemetry.line("{\"type\":\"wander_source\",\"donor_commit\":\"%s\",\"firmware_source_tree_sha256\":\"%s\",\"source_dirty\":%s,\"revision\":%u}",
++    VISIONS_SOURCE_COMMIT,VISIONS_SOURCE_TREE_SHA256,VISIONS_SOURCE_DIRTY?"true":"false",kWandererRevision);
 +  telemetry.line("{\"type\":\"wander_perf\",\"request_id\":%u,\"revision\":%u,\"generation\":%u,\"interval_count\":%u,\"interval_sum_us\":%llu,\"max_interval_us\":%u}",
 +    request_id,kWandererRevision,app?app->generation():0,wander_intervals,
 +    static_cast<unsigned long long>(wander_interval_sum),wander_longest_interval);
@@ -643,7 +669,7 @@ index eee12bf..3813bd8 100644
    telemetry.line("{\"type\":\"touch_status\",\"request_id\":%u,\"poll_gap_us_max\":%u,\"acquisition_us_max\":%u,\"event_dispatch_ms_max\":%u,\"queue_high_water\":%u,\"input_drops\":%u,\"scope\":\"software-interactive-lifetime; physical-contact-latency-NOT-RUN\"}",
      request_id,touch_gap_us_max,touch_acquire_us_max,touch_event_delay_ms_max,touch_queue_high_water,input_drops);
    telemetry.line("{\"type\":\"resource_status\",\"request_id\":%u,\"scene\":\"%s\",\"scene_object_heap_bytes\":%u,\"app_object_heap_bytes\":%u,\"arena_heap_bytes\":%u,\"strip_heap_bytes\":[%u,%u],\"benchmark_static_bytes\":%u,\"uart_driver_tx_bytes\":0,\"compute_supported\":%s,\"scope\":\"live-allocator-block-sizes; driver-RTOS-overhead-additional\"}",
-@@ -215,8 +251,8 @@ void pollTouch() {
+@@ -215,8 +255,8 @@ void pollTouch() {
    touch_queue_high_water=std::max(touch_queue_high_water,(input_head+24-input_tail)%24);
  }
  void service(void*) {pollTouch();telemetry.service();}
@@ -654,7 +680,7 @@ index eee12bf..3813bd8 100644
    last_touch_us=esp_timer_get_time();
    if(app)app->cancelInput();
  }
-@@ -226,9 +262,29 @@ bool configurePipeline(unsigned rows,bool damage) {
+@@ -226,9 +266,29 @@ bool configurePipeline(unsigned rows,bool damage) {
    if(!pipeline.configure(config,strips[0],strips[1],kWidth*kMaxRows)){fail("Pipeline configuration failed");return false;}
    invalidateDisplay();return true;
  }
@@ -685,7 +711,7 @@ index eee12bf..3813bd8 100644
    transition_us=static_cast<uint32_t>(esp_timer_get_time()-start);invalidateDisplay();
    accumulator_us=0;previous_loop_us=esp_timer_get_time();
    if(!ok)telemetry.line("{\"type\":\"error\",\"message\":\"%s\"}",app->error());
-@@ -238,7 +294,10 @@ void startBench(unsigned count) {
+@@ -238,7 +298,10 @@ void startBench(unsigned count) {
    if(count<1||count>kBenchMax){telemetry.line("{\"type\":\"error\",\"message\":\"bench count must be 1..128\"}");return;}
    if(telemetry.free()<1600){telemetry.line("{\"type\":\"busy\",\"message\":\"wait for queued telemetry to drain\"}");return;}
    const auto params=app->parameters();bench_previous_pause=app->paused();
@@ -697,7 +723,7 @@ index eee12bf..3813bd8 100644
    app->setParameters(params.x,params.y);app->setPaused(false);
    bench_requested=count;bench_count=0;bench_warmup=30;bench_dump=0;bench_previous_us=0;bench_hash_ready=false;
    bench_request_id=request_id;
-@@ -297,6 +356,34 @@ void runKernels(unsigned repetitions) {
+@@ -297,6 +360,34 @@ void runKernels(unsigned repetitions) {
    cancelGestures();status();
  }
  void commandLine(std::string_view text) {
@@ -732,7 +758,7 @@ index eee12bf..3813bd8 100644
  #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
    if(text=="upload 1"){startSerialOta();return;}
    if(text=="reboot 1"){
-@@ -424,7 +511,16 @@ void dumpBench() {
+@@ -424,7 +515,16 @@ void dumpBench() {
        bench_request_id,bench_count,static_cast<unsigned long long>(app->scene()->stateHash()),static_cast<unsigned long long>(bench_frame_hash),telemetry.dropped(),bench_external_commands,cpu_sampler?"true":"false",
        bench_cpu_begin.total[0],bench_cpu_begin.busy[0],bench_cpu_begin.total[1],bench_cpu_begin.busy[1],
        bench_cpu_end.total[0],bench_cpu_end.busy[0],bench_cpu_end.total[1],bench_cpu_end.busy[1]);
@@ -750,7 +776,7 @@ index eee12bf..3813bd8 100644
    }
  }
  } // namespace
-@@ -455,9 +551,32 @@ void setup() {
+@@ -455,9 +555,32 @@ void setup() {
    if(!app){fail("Application allocation failed");return;}
    display::Config cfg;cfg.strip_rows=VISIONS_DEFAULT_STRIP_ROWS;
    if(!pipeline.configure(cfg,strips[0],strips[1],kWidth*kMaxRows)){fail("Pipeline initialization failed");return;}
@@ -784,7 +810,7 @@ index eee12bf..3813bd8 100644
  #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
    telemetry.line("{\"type\":\"build_marker\",\"value\":\"%s\"}",kFirmwareBuildMarker);
  #endif
-@@ -495,17 +614,44 @@ void loop() {
+@@ -495,17 +618,44 @@ void loop() {
      if(bench==BenchState::Idle) {
        touch_event_delay_ms_max=std::max(touch_event_delay_ms_max,static_cast<uint32_t>(millis()-input.time_ms));
        const auto generation=app->generation();const uint64_t began=esp_timer_get_time();
@@ -831,7 +857,7 @@ index eee12bf..3813bd8 100644
    const uint64_t now=esp_timer_get_time();
    const uint64_t elapsed=now-previous_loop_us;previous_loop_us=now;
    if(bench==BenchState::Idle){accumulator_us+=std::min<uint64_t>(elapsed,100000);if(elapsed>100000)clamped_simulation_us+=elapsed-100000;}
-@@ -513,9 +659,31 @@ void loop() {
+@@ -513,9 +663,31 @@ void loop() {
    const uint64_t sim_start=esp_timer_get_time();unsigned steps=0;
    if(bench!=BenchState::Idle){app->step();steps=1;}
    else {
@@ -864,7 +890,7 @@ index eee12bf..3813bd8 100644
    const uint32_t sim_us=static_cast<uint32_t>(esp_timer_get_time()-sim_start);
    display::RowExecutor& rows=parallel?static_cast<display::RowExecutor&>(parallel_rows):static_cast<display::RowExecutor&>(serial_rows);
    display::Sink& selected_sink=stream_transport?static_cast<display::Sink&>(stream_sink):static_cast<display::Sink&>(sink);
-@@ -528,6 +696,16 @@ void loop() {
+@@ -528,6 +700,16 @@ void loop() {
  #endif
    if(damage_enabled)presentation_damage.commit();
    const uint64_t completed=esp_timer_get_time();
@@ -881,8 +907,19 @@ index eee12bf..3813bd8 100644
    if(bench==BenchState::Warmup) {
      if(--bench_warmup==0){
        if(!drainTelemetry()){bench=BenchState::Idle;fail("Benchmark UART completion barrier failed");return;}
+diff --git a/src/platform/native/host.h b/src/platform/native/host.h
+index cd3b7d0..020ec4e 100644
+--- a/src/platform/native/host.h
++++ b/src/platform/native/host.h
+@@ -56,5 +56,5 @@ inline uint64_t percentile(std::vector<uint64_t> samples,unsigned p) {
+   const size_t index=std::min(samples.size()-1,(samples.size()*p+99)/100-1);
+   return samples[index];
+ }
+-int window(App& app,const std::string& smoke_capture="");
++int window(App& app,const std::string& smoke_capture="",bool travel_smoke=false);
+ } // namespace visions::host
 diff --git a/src/platform/native/main.cpp b/src/platform/native/main.cpp
-index 2135701..13740e7 100644
+index 2135701..e2b07dc 100644
 --- a/src/platform/native/main.cpp
 +++ b/src/platform/native/main.cpp
 @@ -14,6 +14,7 @@ struct Options {
@@ -901,30 +938,184 @@ index 2135701..13740e7 100644
      else if(a=="--preset") o.preset=number(v,kPresetCount-1);
      else if(a=="--palette") o.palette=number(v,kPaletteCount-1);
      else if(a=="--frames") o.frames=number(v,1000000);
-@@ -77,6 +79,7 @@ int main(int argc,char** argv) {
+@@ -77,7 +79,9 @@ int main(int argc,char** argv) {
        "visions sequence --scene morphogen --frames 48 --stride 4 --out sequence\n"
        "visions benchmark --samples 120 --warmup 30 --out benchmark.csv\n"
        "visions window (Windows interactive viewer)\n"
 +      "visions window --travel 0|1|2 (WANDERER011 Amber/Forest/Squall)\n"
        "visions window-smoke --out window.bmp (Windows GDI execution check)\n"
++      "visions window-travel-smoke --out travel.bmp (actual WANDERER Win32 events)\n"
        "Options: --preset 0..2 --palette 0..7 --seed N --x 0..1 --y 0..1 --compute 0/1 --hud\n"
        "Models: --scene morphogen --model q15/float; --scene fluid --model maccormack/first-order.\n"
-@@ -93,7 +96,9 @@ int main(int argc,char** argv) {
+       "Benchmark --scene limits the cohort.\n";
+@@ -93,11 +97,14 @@ int main(int argc,char** argv) {
       ((o.model=="first-order"||o.model=="maccormack")&&o.scene!="fluid"))throw std::runtime_error("Numerical model unavailable for scene");
    const auto model=o.model=="float"?SceneModel::Float:o.model=="first-order"?SceneModel::FirstOrder:SceneModel::Default;
    if(!app.select(static_cast<size_t>(found),o.preset,o.seed,model))throw std::runtime_error(app.error());
 -  app.setParameters(o.x,o.y);app.setPalette(o.palette);app.setHud(o.hud);
 +  app.setParameters(o.x,o.y);app.setPalette(o.palette);
 +  if(o.travel>=0&&!app.selectTravel(unsigned(o.travel)))throw std::runtime_error("Travel scene initialization failed");
++  if(o.mode=="window-travel-smoke"&&o.travel<0&&!app.selectTravel(1))throw std::runtime_error("Travel smoke initialization failed");
 +  app.setHud(o.hud);
    std::vector<uint16_t> frame(kWidth*kHeight);
-   if(o.mode=="window"||o.mode=="window-smoke") {
+-  if(o.mode=="window"||o.mode=="window-smoke") {
++  if(o.mode=="window"||o.mode=="window-smoke"||o.mode=="window-travel-smoke") {
  #ifdef _WIN32
+-    return host::window(app,o.mode=="window-smoke"?o.out:"");
++    return host::window(app,o.mode=="window"?"":o.out,o.mode=="window-travel-smoke");
+ #else
+     throw std::runtime_error("Interactive Win32 viewer is included in the Windows evaluator. Use render/sequence here.");
+ #endif
+diff --git a/src/platform/native/travel_window_smoke.inc b/src/platform/native/travel_window_smoke.inc
+new file mode 100644
+index 0000000..8744485
+--- /dev/null
++++ b/src/platform/native/travel_window_smoke.inc
+@@ -0,0 +1,96 @@
++// Separate WANDERER witness. The preserved gallery smoke path is unchanged.
++// All control changes below enter the actual Win32 window procedure.
++void travelRecord(WindowState& s,const char* stage,bool ok) {
++  int x=0,y=0;unsigned heading=0;bool reverse=false;
++  const auto* scene=s.app.scene();const auto* c=scene?scene->courseControl():nullptr;
++  if(scene)scene->coursePose(x,y,heading,reverse);
++  s.interaction_ok=s.interaction_ok&&ok;
++  std::ostringstream record;
++  record<<"{\"stage\":\""<<stage<<"\",\"pass\":"<<(ok?"true":"false")
++    <<",\"scene\":\""<<(scene?scene->info().id:"none")<<"\",\"pose_q8\":["<<x<<','<<y
++    <<"],\"heading\":"<<heading<<",\"steer_q8\":"<<(c?c->steer:0)<<",\"throttle_q8\":"<<(c?c->throttle:0)
++    <<",\"owner\":\""<<travelOwnerName(s.app.travelOwner())<<"\",\"key_mask\":"<<s.app.travelKeyMask()
++    <<",\"hud\":"<<(s.app.hud()?"true":"false")<<",\"pitch_q8\":"<<(scene?scene->travelPitchDegreesQ8():-1)<<'}';
++  s.travel_records.push_back(record.str());
++}
++void travelSmokeStep(HWND hwnd,WindowState& s) {
++  const auto key=[&](WPARAM value,bool down=true){SendMessage(hwnd,down?WM_KEYDOWN:WM_KEYUP,value,0);};
++  const auto mouse=[&](UINT event,int x,int y){
++    const int px=s.image.left+x*(s.image.right-s.image.left)/kWidth;
++    const int py=s.image.top+y*(s.image.bottom-s.image.top)/kHeight;
++    SendMessage(hwnd,event,event==WM_LBUTTONUP?0:MK_LBUTTON,MAKELPARAM(px,py));
++  };
++  const auto tap=[&](int x,int y){mouse(WM_LBUTTONDOWN,x,y);mouse(WM_LBUTTONUP,x,y);};
++  const auto heading=[&](){int x=0,y=0;unsigned h=0;bool reverse=false;s.app.scene()->coursePose(x,y,h,reverse);return h;};
++  const auto step=[&](unsigned n){for(unsigned i=0;i<n;++i)s.app.step();};
++  auto* c=s.app.scene()->courseControl();
++  switch(s.timer_count){
++    case 1:
++      SetActiveWindow(hwnd);SetFocus(hwnd);
++      travelRecord(s,"stationary-start",c&&c->throttle==0&&c->steer==0&&!s.app.hud());break;
++    case 2:{
++      key(VK_LEFT);key(VK_UP);const unsigned h=heading();step(10);
++      travelRecord(s,"held-left-through-forward",c->steer<0&&c->throttle==256&&heading()!=h);break;
++    }
++    case 3:{
++      key(VK_RIGHT);const unsigned h=heading();step(5);
++      travelRecord(s,"opposite-keys-neutral",c->steer==0&&heading()==h&&s.app.travelKeyMask()==3);
++      key(VK_LEFT,false);step(10);
++      travelRecord(s,"release-left-restores-right",c->steer>0&&heading()!=h&&s.app.travelKeyMask()==2);
++      key(VK_RIGHT,false);const unsigned retained=heading();step(10);
++      travelRecord(s,"key-release-retains-heading",c->steer==0&&heading()==retained);break;
++    }
++    case 4:{
++      key(VK_SPACE);mouse(WM_LBUTTONDOWN,319,228);const bool captured=GetCapture()==hwnd;
++      mouse(WM_LBUTTONUP,319,228);
++      travelRecord(s,"ordinary-pointer-release-retains-cruise",captured&&GetCapture()!=hwnd&&!s.mouse_down&&c->throttle==256);
++      tap(20,10);mouse(WM_LBUTTONDOWN,0,120);ReleaseCapture();
++      travelRecord(s,"capture-loss-clears-motion",!s.mouse_down&&c->steer==0&&c->throttle==0&&s.app.travelKeyMask()==0);break;
++    }
++    case 5:{
++      SetFocus(hwnd);key(VK_LEFT);key(VK_UP);
++      HWND focus=CreateWindowA("EDIT","",WS_CHILD|WS_VISIBLE,0,0,1,1,hwnd,nullptr,GetModuleHandle(nullptr),nullptr);
++      if(focus)SetFocus(focus);
++      travelRecord(s,"actual-window-focus-loss",focus&&GetFocus()==focus&&c->throttle==0&&c->steer==0&&s.app.travelKeyMask()==0);
++      SetFocus(hwnd);if(focus)DestroyWindow(focus);key(VK_LEFT,false);break;
++    }
++    case 6:{
++      const unsigned h=heading();mouse(WM_LBUTTONDOWN,304,40);mouse(WM_MOUSEMOVE,0,190);step(5);
++      travelRecord(s,"view-zone-remains-owner",s.app.travelOwner()==TravelOwner::View&&heading()==h&&s.app.scene()->travelPitchDegreesQ8()!=14*256);
++      mouse(WM_LBUTTONUP,0,190);mouse(WM_LBUTTONDOWN,287,120);step(10);mouse(WM_LBUTTONUP,287,120);
++      travelRecord(s,"steering-after-view",heading()!=h&&c->steer==0);break;
++    }
++    case 7:{
++      tap(270,10);tap(250,110);const unsigned speed=s.app.travelConfig().speed_percent;
++      mouse(WM_LBUTTONDOWN,20,110);mouse(WM_MOUSEMOVE,280,110);mouse(WM_LBUTTONUP,280,110);
++      travelRecord(s,"ordinary-HUD-settings-and-drag",s.app.hud()&&speed==125&&s.app.travelConfig().speed_percent==speed&&c->throttle==0);
++      tap(160,228);key(VK_LEFT);key(VK_UP);key('H');key('H');key(VK_LEFT,false);
++      travelRecord(s,"menu-clears-held-keys",!s.app.hud()&&c->throttle==0&&c->steer==0&&s.app.travelKeyMask()==0);break;
++    }
++    case 8:{
++      key(VK_LEFT);mouse(WM_LBUTTONDOWN,319,228);key(VK_LEFT,false);
++      travelRecord(s,"pointer-takes-key-ownership",s.app.travelOwner()==TravelOwner::Throttle&&c->throttle==256&&s.app.travelKeyMask()==0);
++      key('3');mouse(WM_MOUSEMOVE,0,120);c=s.app.scene()->courseControl();
++      travelRecord(s,"scene-change-discards-captured-pointer",std::strcmp(s.app.scene()->info().id,"stormglass-v2b")==0&&!s.mouse_down&&GetCapture()!=hwnd&&c->throttle==0&&c->steer==0);
++      mouse(WM_LBUTTONUP,0,120);key('2');c=s.app.scene()->courseControl();
++      mouse(WM_LBUTTONDOWN,0,120);key('H');key('H');mouse(WM_MOUSEMOVE,0,120);
++      travelRecord(s,"menu-change-discards-captured-pointer",!s.mouse_down&&c->throttle==0&&c->steer==0&&!s.app.hud());mouse(WM_LBUTTONUP,0,120);break;
++    }
++    case 9:{
++      RECT before{},after{};GetClientRect(hwnd,&before);key(VK_F11);const bool full=s.fullscreen;key(VK_F11);GetClientRect(hwnd,&after);
++      s.fullscreen_restore_ok=full&&!s.fullscreen&&before.right==after.right&&before.bottom==after.bottom;
++      travelRecord(s,"fullscreen-restores-native-viewport",s.fullscreen_restore_ok);break;
++    }
++    default:break;
++  }
++  render(s.app,s.pixels.data());InvalidateRect(hwnd,nullptr,FALSE);UpdateWindow(hwnd);
++  if(s.timer_count==10){
++    const bool captured=captureClient(hwnd,s);
++    std::ofstream out(*s.smoke_capture+".travel.json");
++    out<<"{\"schema\":1,\"evidence\":\"actual-Win32-WANDERER-input-dispatch\",\"pass\":"<<(captured&&s.interaction_ok?"true":"false")
++      <<",\"source\":\""<<VISIONS_SOURCE_SHA<<"\",\"capture_pass\":"<<(captured?"true":"false")<<",\"records\":[";
++    for(size_t i=0;i<s.travel_records.size();++i){if(i)out<<',';out<<s.travel_records[i];}
++    out<<"],\"physical_cyd\":\"NOT-RUN\"}\n";out.close();
++    s.exit_code=captured&&s.interaction_ok&&out.good()?0:1;DestroyWindow(hwnd);
++  }
++}
 diff --git a/src/platform/native/window_win32.cpp b/src/platform/native/window_win32.cpp
-index 1879755..d4855f4 100644
+index 1879755..eb0344c 100644
 --- a/src/platform/native/window_win32.cpp
 +++ b/src/platform/native/window_win32.cpp
-@@ -176,7 +176,26 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
+@@ -3,11 +3,13 @@
+ #include <windows.h>
+ #include <windowsx.h>
+ #include "host.h"
++#include "visions/course.h"
+ #include <array>
+ #include <cstdio>
+ #include <cstring>
+ #include <iomanip>
+ #include <iostream>
++#include <sstream>
+ 
+ namespace visions::host {
+ namespace {
+@@ -22,6 +24,8 @@ struct WindowState {
+   bool gdi_ok=true,interaction_ok=true;
+   bool model_controls_ok=false,fullscreen_restore_ok=false;
+   bool fullscreen=false;
++  bool travel_smoke=false;
++  std::vector<std::string> travel_records;
+   WINDOWPLACEMENT placement{sizeof(WINDOWPLACEMENT)};
+   int exit_code=0;
+ };
+@@ -91,6 +95,11 @@ void touch(WindowState& s,int mx,int my,bool down) {
+   s.mouse_down=down;
+   s.app.input({true,down,x,y,static_cast<uint32_t>(GetTickCount64())});
+ }
++void cancelContact(HWND hwnd,WindowState& s) {
++  s.mouse_down=false;s.app.cancelInput();
++  if(GetCapture()==hwnd)ReleaseCapture();
++}
++#include "travel_window_smoke.inc"
+ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
+   auto* s=reinterpret_cast<WindowState*>(GetWindowLongPtr(hwnd,GWLP_USERDATA));
+   if(message==WM_NCCREATE) {
+@@ -104,6 +113,7 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
+    case WM_TIMER: {
+     if(s->smoke_capture) {
+       ++s->timer_count;s->app.step();
++      if(s->travel_smoke){travelSmokeStep(hwnd,*s);return 0;}
+       if(s->timer_count==3) {
+         const size_t next=(s->app.index()+1)%sceneCount();
+         SendMessage(hwnd,WM_KEYDOWN,VK_RIGHT,0);SendMessage(hwnd,WM_KEYDOWN,'P',0);
+@@ -176,7 +186,27 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
      }
      return 0;
     }
@@ -934,10 +1125,11 @@ index 1879755..d4855f4 100644
     case WM_KEYDOWN: {
 +    if(s->app.scene()&&s->app.scene()->courseControl()){
 +      if(wp==VK_LEFT||wp==VK_RIGHT||wp==VK_UP||wp==VK_DOWN||wp==VK_SPACE||wp=='H'){
++        if(s->mouse_down){if(wp!='H')return 0;cancelContact(hwnd,*s);}
 +        const auto key=wp==VK_LEFT?TravelKey::Left:wp==VK_RIGHT?TravelKey::Right:wp==VK_UP?TravelKey::Forward:wp==VK_DOWN?TravelKey::Reverse:wp==VK_SPACE?TravelKey::Stop:TravelKey::Menu;
 +        if(wp!='H'||!(lp&(1ll<<30)))s->app.travelKey(key,true);return 0;
 +      }
-+      if(wp>='1'&&wp<='3'){s->app.selectTravel(unsigned(wp-'1'));return 0;}
++      if(wp>='1'&&wp<='3'){cancelContact(hwnd,*s);s->app.selectTravel(unsigned(wp-'1'));return 0;}
 +      if(wp=='P'||wp=='C'||wp=='M'||wp=='R')return 0;
 +      if(wp==VK_F1){MessageBoxA(hwnd,
 +        "WANDERER011: hold Left/Right to steer; heading persists on release.\n"
@@ -951,17 +1143,55 @@ index 1879755..d4855f4 100644
      switch(wp) {
        case VK_LEFT:s->app.action(Action::Previous);break;
        case VK_RIGHT:s->app.action(Action::Next);break;
-@@ -202,7 +221,9 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
+@@ -202,7 +232,9 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
     case WM_LBUTTONDOWN:SetCapture(hwnd);touch(*s,GET_X_LPARAM(lp),GET_Y_LPARAM(lp),true);return 0;
     case WM_MOUSEMOVE:if(s->mouse_down)touch(*s,GET_X_LPARAM(lp),GET_Y_LPARAM(lp),true);return 0;
     case WM_LBUTTONUP:touch(*s,GET_X_LPARAM(lp),GET_Y_LPARAM(lp),false);ReleaseCapture();return 0;
 -   case WM_CAPTURECHANGED:s->mouse_down=false;s->app.cancelInput();return 0;
 +   case WM_CAPTURECHANGED:
 +    if(s->mouse_down){s->mouse_down=false;s->app.cancelInput();}return 0;
-+   case WM_KILLFOCUS:s->mouse_down=false;s->app.cancelInput();return 0;
++   case WM_KILLFOCUS:cancelContact(hwnd,*s);return 0;
     case WM_PAINT: {
      PAINTSTRUCT ps;HDC dc=BeginPaint(hwnd,&ps);RECT client;GetClientRect(hwnd,&client);
      HBRUSH background=CreateSolidBrush(RGB(7,11,17));FillRect(dc,&client,background);DeleteObject(background);
+@@ -232,9 +264,12 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
+     else std::snprintf(param,sizeof(param),"%s %.2f    %s %.2f    |    320 x 240 RGB565    |    Native preview, physical performance NOT-RUN",s->app.scene()->info().param_x,p.x,s->app.scene()->info().param_y,p.y);
+     RECT param_rect{16,34,client.right-16,51};
+     DrawTextA(dc,param,-1,&param_rect,DT_SINGLELINE|DT_END_ELLIPSIS|DT_NOPREFIX);
+-    const char* keys=compact?"Arrows Scene  P Preset  C Palette  Space Pause":"LEFT/RIGHT Scene  P Preset  C Palette  SPACE Pause  R Reset  H Controls  M Model  S Screenshot  F11 Fullscreen";
++    const bool travel=s->app.scene()->courseControl()!=nullptr;
++    const char* keys=travel?(compact?"Arrows Turn/Speed  Space Stop  H Menu":"LEFT/RIGHT Turn  UP Forward  DOWN Reverse  SPACE Stop  H Menu  1/2/3 Landscape  F11 Fullscreen"):
++      compact?"Arrows Scene  P Preset  C Palette  Space Pause":"LEFT/RIGHT Scene  P Preset  C Palette  SPACE Pause  R Reset  H Controls  M Model  S Screenshot  F11 Fullscreen";
+     TextOutA(dc,16,client.bottom-43,keys,static_cast<int>(std::strlen(keys)));
+-    const char* mouse=compact?"Drag Parameters  M Model  F1 All controls":"Drag in the image to shape both parameters. Click for the CYD controls. Hold to pause. F1 for all controls.";
++    const char* mouse=travel?(compact?"Landscape Turn  Bottom Speed  Right View":"Pointer: landscape turns, bottom selects signed speed, right adjusts view. Lift to change controls. F1 for help."):
++      compact?"Drag Parameters  M Model  F1 All controls":"Drag in the image to shape both parameters. Click for the CYD controls. Hold to pause. F1 for all controls.";
+     TextOutA(dc,16,client.bottom-23,mouse,static_cast<int>(std::strlen(mouse)));
+     SelectObject(dc,old);EndPaint(hwnd,&ps);return 0;
+    }
+@@ -243,11 +278,11 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
+   return DefWindowProc(hwnd,message,wp,lp);
+ }
+ }
+-int window(App& app,const std::string& smoke_capture) {
++int window(App& app,const std::string& smoke_capture,bool travel_smoke) {
+   SetProcessDPIAware();const HINSTANCE instance=GetModuleHandle(nullptr);
+   WNDCLASSA wc{};wc.lpfnWndProc=proc;wc.hInstance=instance;wc.lpszClassName="CYDVISI0NS";wc.hCursor=LoadCursor(nullptr,IDC_ARROW);
+   if(!RegisterClassA(&wc))throw std::runtime_error("Cannot register preview window");
+-  WindowState state{app};render(app,state.pixels.data());
++  WindowState state{app};state.travel_smoke=travel_smoke;render(app,state.pixels.data());
+   RECT bounds{0,0,1000,880};
+   if(!smoke_capture.empty()){state.smoke_capture=&smoke_capture;state.exit_code=1;bounds={0,0,352,360};AdjustWindowRect(&bounds,WS_OVERLAPPEDWINDOW,FALSE);}
+   else {
+@@ -257,7 +292,7 @@ int window(App& app,const std::string& smoke_capture) {
+       bounds.bottom=std::min<LONG>(bounds.bottom,std::max<LONG>(360,work.bottom-work.top-48));
+     }
+   }
+-  HWND hwnd=CreateWindowA(wc.lpszClassName,"CYD-VISI0NS | Visual laboratory",WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,nullptr,nullptr,instance,&state);
++  HWND hwnd=CreateWindowA(wc.lpszClassName,app.scene()->courseControl()?"WANDERER 011 | Native exploration":"CYD-VISI0NS | Visual laboratory",WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,nullptr,nullptr,instance,&state);
+   if(!hwnd)throw std::runtime_error("Cannot create preview window");
+   ShowWindow(hwnd,SW_SHOW);MSG msg;
+   while(GetMessage(&msg,nullptr,0,0)>0){TranslateMessage(&msg);DispatchMessage(&msg);}
 diff --git a/src/population/canopy_voxel.cpp b/src/population/canopy_voxel.cpp
 index b5404d1..e8238ff 100644
 --- a/src/population/canopy_voxel.cpp
@@ -1627,10 +1857,10 @@ index 9e653cd..fcea5d1 100644
    std::string tx;
 diff --git a/tests/firmware/wanderer_011.cpp b/tests/firmware/wanderer_011.cpp
 new file mode 100644
-index 0000000..b8baa46
+index 0000000..4312997
 --- /dev/null
 +++ b/tests/firmware/wanderer_011.cpp
-@@ -0,0 +1,142 @@
+@@ -0,0 +1,144 @@
 +// Runs the actual ESP32 orchestration, touch acquisition/mapping, input queue,
 +// App router, scene integration, parallel row worker and DMA strip ownership.
 +// XPT2046 electrical contacts, time and LCD transport are synthetic boundaries.
@@ -1755,7 +1985,9 @@ index 0000000..b8baa46
 +    a.travelKey(TravelKey::Reverse,true);CHECK(a.scene()->courseControl()->throttle==-256&&a.scene()->courseControl()->steer>0);
 +    a.cancelInput();CHECK(a.travelKeyMask()==0&&a.scene()->courseControl()->throttle==0&&a.scene()->courseControl()->steer==0);
 +    a.travelKey(TravelKey::Left,true);a.setHud(true);a.setHud(false);a.travelKey(TravelKey::Forward,true);CHECK(a.travelKeyMask()==0&&a.scene()->courseControl()->steer==0);
-+    a.travelKey(TravelKey::Right,true);a.input({true,true,0,120,0});CHECK(a.travelKeyMask()==0);a.cancelInput();
++    a.travelKey(TravelKey::Right,true);a.input({true,true,0,120,0});CHECK(a.travelKeyMask()==0&&a.scene()->courseControl()->steer<0);
++    a.travelKey(TravelKey::Right,false);CHECK(a.travelOwner()==TravelOwner::Steering&&a.scene()->courseControl()->steer<0);a.cancelInput();
++    if(!legacy){a.travelKey(TravelKey::Left,true);a.input({true,true,319,228,0});CHECK(a.travelOwner()==TravelOwner::Throttle&&a.scene()->courseControl()->throttle==256);a.travelKey(TravelKey::Left,false);CHECK(a.travelOwner()==TravelOwner::Throttle);a.input({true,false,319,228,0});a.cancelInput();}
 +  }
 +  cases.emplace_back("shared C++ keyboard: held-turn restoration after throttle, opposing-key arbitration, legacy signs and focus/menu/pointer cancellation");
 +  std::printf("PASS deterministic, bounded renderer and fractional-motion oracles\n");
