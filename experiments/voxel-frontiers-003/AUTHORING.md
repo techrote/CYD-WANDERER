@@ -109,6 +109,13 @@ requires mask 7 for instruments and switch mask 2 (bridge on, original flow).
 Optional archive flags must never become mandatory gates. Keep all old scene
 indices, geometry and completion predicates unchanged.
 
+After that ending, the completion flag is a historical milestone. Reversible
+hydraulics remain usable during continued exploration. A saved completed flag
+requires all instruments and the outer Tideworks campaign-completed bit, but does
+not require the mechanisms to stay forever in their ending configuration. Test
+post-ending reversals and save/reload through ordinary controls as well as the
+first completion.
+
 ## Roofed Atlas geometry and ordinary route cards
 
 `cavern/cavern.cpp` owns four-bit 3D cells, body clearance/support, ladder sweeps,

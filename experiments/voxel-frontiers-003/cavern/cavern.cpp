@@ -162,6 +162,28 @@ Cavern::RayHit Cavern::ray(float x,float y,float z,float dx,float dy,float dz)co
   if(material(cell[0],cell[1],cell[2])){fill();hit.axis=uint8_t(axis);hit.distance=distance;return hit;}
  }return hit;
 }
+// Private camera-only path. Frame origin and vertical row setup are immutable
+// under Session ownership. Finite sine/cosine and the fixed image plane bound
+// every generated direction well below the public ray guard; ray() remains the
+// conservative external oracle and the defensive invalid-frame fallback.
+Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float dx,float dz)const{
+ RayHit hit;
+ int cell[3]={origin.cell[0],origin.cell[1],origin.cell[2]};
+ float next[3]={0,row.next,0},delta[3]={0,row.delta,0};int step[3]={0,row.step,0};
+ const float direction[3]={dx,0,dz};
+ for(unsigned a=0;a<3;a+=2){step[a]=direction[a]>=0?1:-1;
+  if(std::abs(direction[a])<1e-7f){delta[a]=next[a]=1e30f;continue;}
+  delta[a]=std::abs(1.f/direction[a]);next[a]=(direction[a]>0?origin.high[a]:origin.low[a])*delta[a];}
+ const auto fill=[&](uint8_t material){hit.hit=true;hit.material=material;hit.x=int8_t(cell[0]);hit.y=int8_t(cell[1]);hit.z=int8_t(cell[2]);};
+ if(origin.material){fill(origin.material);return hit;}
+ for(unsigned count=0;count<96;++count){
+  const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
+  const float distance=next[axis];if(distance>48)break;
+  cell[axis]+=step[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
+  const uint8_t value=material(cell[0],cell[1],cell[2]);
+  if(value){fill(value);hit.axis=uint8_t(axis);hit.distance=distance;return hit;}
+ }return hit;
+}
 uint8_t Cavern::rayColor(const RayHit& h,float x,float y,float z,float dx,float dy,float dz)const{
  if(!h.hit)return 0;
  const float p[3]={x+dx*h.distance,y+dy*h.distance,z+dz*h.distance};bool edge=false;
@@ -183,10 +205,14 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context){
  const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
  const float h=previous_.heading+wrap(state_.heading-previous_.heading)*alpha,p=previous_.pitch+(state_.pitch-previous_.pitch)*alpha;
  const float sh=std::sin(h),ch=std::cos(h),sp=std::sin(p),cp=std::cos(p);
+ const bool validOrigin=std::isfinite(sh)&&std::isfinite(ch)&&std::isfinite(sp)&&std::isfinite(cp)&&std::isfinite(x)&&std::isfinite(eye)&&std::isfinite(z)&&x>=0&&eye>=0&&z>=0&&x<SizeX&&eye<SizeY&&z<SizeZ;
+ RayOrigin origin{};
+ if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
  frameSteps_=0;maxRaySteps_=0;
  for(int py=0;py<RenderHeight;++py){const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=cp-v*sp,dy=sp+v*cp;
+  RayY row{};row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{row.delta=std::abs(1.f/dy);row.next=(dy>0?origin.high[1]:origin.low[1])*row.delta;}
   for(int px=0;px<RenderWidth;++px){const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=sh*forward+ch*u,dz=ch*forward-sh*u;
-   const auto hit=ray(x,eye,z,dx,dy,dz);frameSteps_+=hit.steps;maxRaySteps_=std::max(maxRaySteps_,hit.steps);
+   const auto hit=validOrigin?rayPrepared(origin,row,dx,dz):ray(x,eye,z,dx,dy,dz);frameSteps_+=hit.steps;maxRaySteps_=std::max(maxRaySteps_,hit.steps);
    image_[py*RenderWidth+px]=rayColor(hit,x,eye,z,dx,dy,dz);
   }
   if(service&&(py&3)==3)service(context);

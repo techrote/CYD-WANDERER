@@ -25,6 +25,10 @@ ROOT=Path(__file__).resolve().parents[1]
 NATIVE=ROOT/"build/native"
 OUT=ROOT/"build/media"
 COMMANDS=[]
+RAY_REFERENCE="30e5e2ff0087b68e9b1b1d540323aeb16b867350"
+RAY_INPUTS={"cavern/cavern.cpp","cavern/cavern.hpp","common/contracts.hpp","common/progress.hpp",
+            "cavern/fixtures.hpp","cavern/compare_ray_setup.cpp","cavern/run_ray_setup_comparison.py"}
+RAY_REFERENCE_INPUTS={"cavern/cavern.cpp","cavern/cavern.hpp","common/contracts.hpp","common/progress.hpp"}
 
 def run(command, **kwargs):
     command=list(map(str,command));COMMANDS.append(command)
@@ -37,7 +41,7 @@ def copy(source,destination):
 
 def sources():
     result=source_inputs("host")
-    for name in ("tools/build_media.py","tools/run_benchmarks.py","tools/benchmark_interleaved.cpp","sideworld/run_expeditions.py","sideworld/record_journeys.py","sideworld/compare_coverage.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py","research/volumetric/render_review.py","cavern/inspect_target.py","aviator/run_stripe_comparison.py"):
+    for name in ("tools/build_media.py","tools/run_benchmarks.py","tools/benchmark_interleaved.cpp","sideworld/run_expeditions.py","sideworld/record_journeys.py","sideworld/compare_coverage.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py","research/volumetric/render_review.py","cavern/inspect_target.py","aviator/run_stripe_comparison.py","cavern/run_ray_setup_comparison.py"):
         result[name]=digest(ROOT/name)
     return result
 
@@ -93,6 +97,39 @@ def benchmark_dependencies(bench=ROOT/"build/benchmarks",mesa=ROOT/"build/mesa-c
         result[label]={"path":packaged,"receipt_sha256":digest(path),"commit":head,"tree":tree,
                        "verified_inputs":inputs,"verified_outputs":outputs}
     return result
+
+def ray_setup_dependency(base=ROOT/"build/ray-setup"):
+    """Authenticate the separate frozen-reference producer before media custody."""
+    path=base/"build-receipt.json";value=json.loads(path.read_text())
+    head=git_value("rev-parse","HEAD");tree=git_value("rev-parse","HEAD^{tree}")
+    if value.get("format")!=1 or value.get("target")!="cavern-ray-setup-comparison" or value.get("result")!="PASS":
+        raise ValueError("Cave ray-setup producer did not pass")
+    if value.get("commit")!=head or value.get("tree")!=tree or value.get("dirty") is not False:
+        raise ValueError("Cave ray-setup producer is not this clean exact source")
+    if value.get("physical_operations")!=[] or value.get("physical_fps")!="NOT MEASURED":
+        raise ValueError("Cave ray-setup measurement exceeds its hosted boundary")
+    inputs=value.get("inputs",{})
+    if set(inputs)!=RAY_INPUTS or hashlib.sha256(json.dumps(inputs,sort_keys=True).encode()).hexdigest()!=value.get("source_sha256"):
+        raise ValueError("Cave ray-setup candidate dependency inventory differs")
+    count=verify_hash_map(inputs,ROOT,"cave ray-setup source")
+    reference=value.get("reference_inputs",{})
+    if value.get("reference_commit")!=RAY_REFERENCE or set(reference)!=RAY_REFERENCE_INPUTS or value.get("reference_tree")!=git_value("rev-parse",RAY_REFERENCE+"^{tree}"):
+        raise ValueError("Cave ray-setup frozen reference identity differs")
+    for name,expected in reference.items():
+        original=subprocess.check_output(["git","show",RAY_REFERENCE+":experiments/voxel-frontiers-003/"+name],cwd=ROOT)
+        if hashlib.sha256(original).hexdigest()!=expected:raise ValueError("Cave ray-setup frozen reference blob differs: "+name)
+    outputs=value.get("outputs",{})
+    if not {"trials.csv","summary.json","result.json","source-identity.json"}<=set(outputs):raise ValueError("Cave ray-setup raw or summary evidence is absent")
+    output_count=verify_hash_map(outputs,base,"cave ray-setup output")
+    identity=json.loads((base/"source-identity.json").read_text())
+    if identity.get("candidate_commit")!=head or identity.get("candidate_tree")!=tree or identity.get("dirty") is not False or identity.get("candidate_inputs")!=inputs or identity.get("reference_inputs")!=reference or identity.get("reference_commit")!=RAY_REFERENCE or identity.get("reference_tree")!=value["reference_tree"]:
+        raise ValueError("Cave ray-setup materialized source identity differs")
+    for name in ("summary.json","result.json"):
+        result=json.loads((base/name).read_text())
+        if result.get("result")!="PASS" or result.get("physical_fps")!="NOT MEASURED":raise ValueError("Cave ray-setup result failed or exceeds scope")
+    return {"path":"evidence/ray-setup/build-receipt.json","receipt_sha256":digest(path),
+            "commit":head,"tree":tree,"reference_commit":RAY_REFERENCE,
+            "verified_inputs":count,"verified_outputs":output_count}
 
 def encode(command,video,fps,input_kind,log):
     video.parent.mkdir(parents=True,exist_ok=True)
@@ -239,7 +276,7 @@ def gallery(replays):
     for item in replays:
         rel=html.escape(item["file"],quote=True)
         parts.append('<li><a download href="'+rel+'">'+html.escape(Path(item["file"]).stem)+'</a> — '+str(item["ticks"])+' fixed ticks, '+str(item["events"])+' input/presentation events</li>')
-    parts.append('</ul><p><a href="build-receipt.json">Exact-source media receipt</a> · <a href="../SOURCE.json">Package source identity</a></p></body></html>')
+    parts.append('</ul><h2>Matched renderer experiment</h2><p>The Roofed Atlas frame-setup comparison preserves the same RGB565 pixels, simulation state and ray work against a frozen source reference. Its hosted timings include adverse samples and establish no physical CYD frame rate. <a href="evidence/ray-setup/summary.json">Measured summary</a> · <a href="evidence/ray-setup/trials.csv">Every paired sample</a> · <a href="evidence/ray-setup/build-receipt.json">Exact comparison inputs</a></p><p><a href="build-receipt.json">Exact-source media receipt</a> · <a href="../SOURCE.json">Package source identity</a></p></body></html>')
     (OUT/"index.html").write_text("\n".join(parts)+"\n")
 
 
@@ -249,6 +286,11 @@ def main():
     initial=sources()
     dependency=native_dependency()
     measurements=benchmark_dependencies()
+    ray_dependency=ray_setup_dependency()
+    ray=ROOT/"build/ray-setup"
+    ray_receipt=json.loads((ray/"build-receipt.json").read_text())
+    for name in [*ray_receipt["outputs"],"build-receipt.json"]:
+        copy(ray/name,OUT/"evidence/ray-setup"/name)
     atlas()
     # Exact witness outputs and raw inputs remain separately inspectable.
     for folder in sorted(NATIVE.glob("*-captures")):
@@ -349,7 +391,8 @@ def main():
         "dirty":bool(git_value("status","--porcelain","--",".")),"inputs":initial,
         "source_sha256":hashlib.sha256(json.dumps(initial,sort_keys=True).encode()).hexdigest(),"outputs":outputs,
         "compiler":subprocess.check_output(["g++","--version"],text=True).splitlines()[0],"commands":COMMANDS,
-        "dependency":dependency,"benchmark_dependencies":measurements,"utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"physical_operations":[]}
+        "dependency":dependency,"benchmark_dependencies":measurements,"ray_setup_dependency":ray_dependency,
+        "utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"physical_operations":[]}
     (OUT/"build-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print(json.dumps({"source":receipt["commit"],"files":len(outputs),"replays":len(replays),
          "videos":len(list(OUT.rglob("*.mp4"))),"source_bound":True,"physical":"NOT RUN"}))

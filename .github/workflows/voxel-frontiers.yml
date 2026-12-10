@@ -47,6 +47,8 @@ jobs:
         run: python sideworld/compare_coverage.py --output build/benchmarks/sideworld-coverage
       - name: Exact retained-source Aviator stripe comparison
         run: python aviator/run_stripe_comparison.py
+      - name: Exact retained-source cave ray setup and full-work paired projection comparison
+        run: python cavern/run_ray_setup_comparison.py
       - name: Independent Mesa row-cache comparison
         run: python isometric/run_cache_benchmark.py
       - uses: actions/upload-artifact@v4
@@ -59,6 +61,7 @@ jobs:
             experiments/voxel-frontiers-003/build/visual-review
             experiments/voxel-frontiers-003/build/mesa-cache
             experiments/voxel-frontiers-003/build/stripe-comparison
+            experiments/voxel-frontiers-003/build/ray-setup
 
   sanitize:
     runs-on: ubuntu-24.04
@@ -184,6 +187,7 @@ jobs:
             experiments/voxel-frontiers-003/build/frontier-browser-${{ matrix.browser }}
 
   cavern-research:
+    needs: native
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     defaults:
@@ -192,11 +196,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontiers-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: experiments/voxel-frontiers-003/build
       - uses: actions/cache@v4
         with:
           path: ~/.platformio
@@ -208,6 +216,16 @@ jobs:
       - run: python -m pip install platformio==6.1.18
       - name: Compile optional separate classic ESP32 research image
         run: pio run -e cyd-cavern-research
+      - name: Inspect actual old/new Xtensa objects and per-function stack frames
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import subprocess,sys
+          compiler=Path.home()/'.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-g++'
+          subprocess.run([sys.executable,'cavern/run_ray_setup_comparison.py','--target-only','--target-compiler',str(compiler)],check=True)
+          PYCODE
+      - name: Reject rechecksummed application/ELF mismatches
+        run: python tests/test_cavern_package_binding.py
       - name: Package exact source, components, linked resources and software witnesses
         run: |
           python - <<'PYCODE'
@@ -221,11 +239,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: frontiers-cavern-research-${{ github.sha }}
+          name: frontiers-cavern-research-${{ github.event.pull_request.head.sha || github.sha }}
           include-hidden-files: true
           path: |
             experiments/voxel-frontiers-003/build/distributions/CYD-ROOFED-ATLAS-003-RESEARCH.zip
             experiments/voxel-frontiers-003/build/cavern-package-verification/*.json
+            experiments/voxel-frontiers-003/build/cavern-binding-test.json
+            experiments/voxel-frontiers-003/build/ray-setup/*.json
+            experiments/voxel-frontiers-003/build/ray-setup/*.su
             experiments/voxel-frontiers-003/build/cavern-adapter-native/*.log
             experiments/voxel-frontiers-003/build/cavern-adapter-native/*.json
             experiments/voxel-frontiers-003/build/cavern-adapter-sanitize/*.log

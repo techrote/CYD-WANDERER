@@ -48,6 +48,10 @@ full production-input fingerprint printed by the running application.
 Voxel Expeditions 002 predecessor. `SHA256SUMS.txt` and `package-manifest.json`
 cover the file inventory. `evidence/` contains native and sanitizer software
 witness receipts; their peripheral doubles do not constitute physical evidence.
+`evidence/ray-setup/` contains the separately compiled reference and selected
+projection experiment, raw paired measurements and actual Xtensa object/stack
+inspection. The archive verifier checks the application header's embedded ELF
+digest against the packaged ELF as well as the component hashes.
 
 ## Reproduce the source and build
 
@@ -63,6 +67,7 @@ LovyanGFX 1.2.32 and the exact XPT2046 donor. Run:
 ```text
 python tools/test_cavern_adapter.py
 python tools/test_cavern_adapter.py --sanitize
+python cavern/run_ray_setup_comparison.py
 pio run -e cyd-cavern-research
 ```
 

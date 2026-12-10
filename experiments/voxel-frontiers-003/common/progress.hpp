@@ -12,7 +12,10 @@ struct CampaignProgress {
   if(!p||n!=16)return false;
   if(p[0]==0){for(unsigned i=0;i<16;++i)if(p[i])return false;return true;}
   if(p[0]!='F'||p[1]!='R'||p[2]!=1||(p[3]!=1&&p[3]!=2)||p[4]>3||p[5]>7||p[6]>15||p[7]>1||p[8]>=6)return false;
-  if(p[7]&&(p[5]!=7||p[4]!=2))return false;
+  // Completion is a historical milestone. A player may subsequently reverse
+  // the hydraulic mechanisms during free exploration; instruments stay found.
+  // The outer journal also requires its recorded Tideworks campaign milestone.
+  if(p[7]&&p[5]!=7)return false;
   if((p[8]==2&&!(p[5]&1))||(p[8]==3&&!(p[5]&2))||(p[8]==5&&!(p[5]&4)))return false;
   // Recipe2 cannot save east of a closed pair of west shutters. Recipe1 is
   // accepted for explicit safe-checkpoint migration in Sideworld::importFrontier.
@@ -45,6 +48,7 @@ struct CampaignProgress {
    c.scenes[i]=p[8+i];c.settings[i]=p[11+i];c.seeds[i]=get(p+16+i*4);c.completed[i]=get(p+28+i*4);
   }
   for(unsigned i=0;i<16;++i)c.frontier[i]=p[44+i];
+  if(c.frontier[7]&&!(c.completed[1]&(1u<<8)))return false;
   out=c;return true;
  }
 };

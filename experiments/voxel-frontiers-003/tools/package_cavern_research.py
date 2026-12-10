@@ -39,6 +39,7 @@ def main():
     parser.add_argument('--boot-app0', type=Path, required=True)
     parser.add_argument('--native', type=Path, default=ROOT / 'build/cavern-adapter-native')
     parser.add_argument('--sanitize', type=Path, default=ROOT / 'build/cavern-adapter-sanitize')
+    parser.add_argument('--comparison', type=Path, default=ROOT / 'build/ray-setup')
     parser.add_argument('--output', type=Path, default=ROOT / 'build/distributions/CYD-ROOFED-ATLAS-003-RESEARCH.zip')
     args = parser.parse_args()
     if git('status', '--porcelain', '--untracked-files=all'):
@@ -57,6 +58,12 @@ def main():
     sanitizer = read(args.sanitize / 'receipt.json')
     if sanitizer.get('sanitizers') != ['address', 'undefined', 'float-cast-overflow']:
         raise RuntimeError('Required sanitizer set absent')
+    comparison = checked_receipt(args.comparison, 'build-receipt.json', commit, tree)
+    if (comparison.get('target') != 'cavern-ray-setup-comparison' or comparison.get('result') != 'PASS'
+            or comparison.get('physical_operations') != [] or comparison.get('physical_fps') != 'NOT MEASURED'
+            or comparison.get('reference_commit') != '30e5e2ff0087b68e9b1b1d540323aeb16b867350'
+            or comparison.get('target_comparison', {}).get('result') != 'PASS'):
+        raise RuntimeError('Required exact-pose and target-stack comparison is missing')
     if digest(args.boot_app0) != BOOT_APP0_SHA:
         raise RuntimeError('Unexpected pinned boot_app0 bytes')
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -70,6 +77,7 @@ def main():
         shutil.copy2(ROOT / 'distribution/CAVERN-RESEARCH-GUIDE.md', root / 'START-HERE.md')
         shutil.copytree(args.native, root / 'evidence/native')
         shutil.copytree(args.sanitize, root / 'evidence/sanitize')
+        shutil.copytree(args.comparison, root / 'evidence/ray-setup')
         for relative in ('vendor/SOURCES.json', 'aviator/NOTICE.md'):
             source = ROOT / relative
             if source.is_file():

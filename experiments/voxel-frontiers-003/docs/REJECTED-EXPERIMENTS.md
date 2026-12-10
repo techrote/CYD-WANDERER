@@ -88,3 +88,21 @@ while Session retains frame ownership. This caps the interval at 61,440 DDA cell
 advances, not a claimed number of milliseconds. Native mutation and exact-pixel
 witnesses check the callback contract. Target scheduling, touch acquisition and
 queue telemetry still need actual device measurements before acceptance.
+
+## A completed expedition could produce an unreadable journal
+
+Independent review of source `30e5e2ff0087b68e9b1b1d540323aeb16b867350` completed
+the ordinary upper-return route at tick 8,565, then physically revisited the west
+valve through the production keyboard dispatcher. Reversing flow at tick 9,938
+produced switch mask 3, instrument mask 7, completed flag 1 and campaign mask 256.
+Both journal decoding and Engine import rejected that real saved state because
+the validator incorrectly required a historical ending to retain the original
+flow forever. The world and its reversible controls had remained playable.
+
+The initial ending still requires all three instruments, restored flow and bridge,
+and a return to camp. The saved completed flag now means that historical milestone:
+all instruments and the outer Tideworks completed-campaign bit must agree, while
+later hydraulic states remain reversible. Both original return-route witnesses
+continue through four ordinary valve reversals and eight save/reload continuations
+each. They verify actual shutter traversal and retained completed-game access.
+No save bytes, scene indices or earlier campaign completion semantics change.

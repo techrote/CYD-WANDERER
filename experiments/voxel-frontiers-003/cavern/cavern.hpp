@@ -26,6 +26,9 @@ public:
  uint32_t frameSteps()const{return frameSteps_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
 private:
+ struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;};
+ struct RayY {float delta,next;int step;};
+ RayHit rayPrepared(const RayOrigin&,const RayY&,float,float)const;
  uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{};
  Pose state_{},previous_{};float cruise_=2.1f;
  uint32_t ticks_=0,revision_=0,frameSteps_=0;uint16_t collisions_=0;

@@ -20,6 +20,7 @@ import math
 from pathlib import Path, PurePosixPath
 import re
 import stat
+import statistics
 import struct
 import subprocess
 import tempfile
@@ -272,7 +273,8 @@ def media_inputs_from_tree(paths):
     expected.update({"platform/native.cpp", "tools/build_media.py", "tools/run_benchmarks.py", "tools/benchmark_interleaved.cpp",
                      "sideworld/run_expeditions.py", "sideworld/record_journeys.py", "sideworld/compare_coverage.py",
                      "isometric/run_cache_benchmark.py", "aviator/run_expedition_evidence.py",
-                     "research/volumetric/render_review.py", "cavern/inspect_target.py", "aviator/run_stripe_comparison.py"})
+                     "research/volumetric/render_review.py", "cavern/inspect_target.py", "aviator/run_stripe_comparison.py",
+                     "cavern/run_ray_setup_comparison.py"})
     for name in paths:
         path = PurePosixPath(name)
         if path.parts[0] in (*MODES, "tests", "research", "cavern") and path.suffix in (".cpp", ".hpp", ".h"):
@@ -419,6 +421,127 @@ def verify_sideworld_journey(folder, outputs, source, inputs, scene):
             "trace_sha256": metadata["trace_sha256"], "mp4_sha256": metadata["mp4_sha256"],
             "controller": metadata["controller"], "complete": True}
 
+def verify_ray_setup_measurement(folder, source, inputs, binding, repo, prefix, no_git):
+    """Independently bind frozen-source identity and recompute raw paired facts."""
+    reference_commit="30e5e2ff0087b68e9b1b1d540323aeb16b867350"
+    reference_tree="0245630c5d2376f417381ec41d49de0f5d12f5b5"
+    reference_names={"cavern/cavern.cpp","cavern/cavern.hpp","common/contracts.hpp","common/progress.hpp"}
+    candidate_names=reference_names|{"cavern/fixtures.hpp","cavern/compare_ray_setup.cpp","cavern/run_ray_setup_comparison.py"}
+    name="evidence/ray-setup/build-receipt.json";path=folder/name;producer=json_document(path)
+    require(isinstance(binding,dict) and binding.get("path")==name and
+            binding.get("receipt_sha256")==sha(path.read_bytes()),"Cave comparison custody binding differs")
+    require(producer.get("format")==1 and producer.get("target")=="cavern-ray-setup-comparison" and
+            producer.get("result")=="PASS" and producer.get("dirty") is False,
+            "Cave comparison is not a clean successful producer")
+    require(binding.get("commit")==producer.get("commit")==source["commit"] and
+            binding.get("tree")==producer.get("tree")==source["tree"],"Cave comparison source commit/tree differs")
+    require(producer.get("physical_operations")==[] and producer.get("physical_fps")=="NOT MEASURED",
+            "Cave comparison exceeds hosted timing scope")
+    dependencies=producer.get("inputs")
+    require(input_digest(dependencies)==producer.get("source_sha256") and set(dependencies)==candidate_names,
+            "Cave comparison candidate input inventory differs")
+    require(all(inputs.get(key)==value for key,value in dependencies.items()),"Cave comparison candidate blobs differ")
+    original=producer.get("reference_inputs");input_digest(original)
+    require(set(original)==reference_names and binding.get("reference_commit")==producer.get("reference_commit")==reference_commit and
+            producer.get("reference_tree")==reference_tree,"Cave comparison frozen reference differs")
+    if not no_git:
+        require(git_text(repo,"rev-parse",reference_commit+"^{tree}").decode().strip()==reference_tree,"Cave reference tree is not the pinned Git object")
+        for relative,digest in original.items():
+            require(sha(git_text(repo,"cat-file","blob",reference_commit+":"+str(PurePosixPath(prefix)/safe_relative(relative))))==digest,
+                    "Cave frozen reference blob differs: "+relative)
+    outputs=producer.get("outputs")
+    require(isinstance(outputs,dict) and {"trials.csv","summary.json","result.json","source-identity.json"}<=set(outputs),"Cave comparison raw results missing")
+    actual={item.relative_to(path.parent).as_posix() for item in path.parent.rglob("*") if item.is_file()}
+    require(actual==set(outputs)|{"build-receipt.json"},"Cave comparison output directory differs from its producer inventory")
+    require(binding.get("verified_inputs")==len(dependencies) and binding.get("verified_outputs")==len(outputs),
+            "Cave comparison custody counts differ")
+    for relative,item in outputs.items():
+        output=path.parent.joinpath(*safe_relative(relative).parts)
+        expected=item.get("sha256") if isinstance(item,dict) else item
+        require(HEX64.fullmatch(str(expected)) and output.is_file() and sha(output.read_bytes())==expected,
+                "Cave comparison bound output differs: "+relative)
+        if isinstance(item,dict):require(item.get("bytes")==output.stat().st_size,"Cave comparison output byte count differs")
+    identity=json_document(path.parent/"source-identity.json")
+    require(identity.get("candidate_commit")==source["commit"] and identity.get("candidate_tree")==source["tree"] and
+            identity.get("dirty") is False and identity.get("candidate_inputs")==dependencies and
+            identity.get("reference_inputs")==original and identity.get("reference_commit")==reference_commit and
+            identity.get("reference_tree")==reference_tree,"Cave materialized source identity differs")
+    if not no_git:
+        for variant,commit in (("reference",reference_commit),("candidate",source["commit"])):
+            for relative in reference_names:
+                original_text=git_text(repo,"cat-file","blob",commit+":"+str(PurePosixPath(prefix)/relative)).decode("utf-8")
+                if relative.startswith("cavern/"):
+                    renamed="namespace reference_tangents::cavern_reference {" if variant=="reference" else "namespace tangents::cavern_candidate {"
+                    expected=original_text.replace("../common/","common/").replace("namespace tangents::cavern {",renamed)
+                    materialized=path.parent/variant/Path(relative).name
+                else:
+                    expected=re.sub(r"\btangents\b","reference_tangents",original_text) if variant=="reference" else original_text
+                    materialized=path.parent/variant/relative
+                require(materialized.read_bytes()==expected.encode("utf-8"),"Cave compiled comparison materialization differs: "+variant+"/"+relative)
+        comparator=git_text(repo,"cat-file","blob",source["commit"]+":"+str(PurePosixPath(prefix)/"cavern/compare_ray_setup.cpp"))
+        fixture=git_text(repo,"cat-file","blob",source["commit"]+":"+str(PurePosixPath(prefix)/"cavern/fixtures.hpp")).replace(b"../common/",b"candidate/common/")
+        require((path.parent/"compare.cpp").read_bytes()==comparator and (path.parent/"fixtures.hpp").read_bytes()==fixture,
+                "Cave compiled comparator or ordinary-control fixture differs")
+    return {"reference_commit":reference_commit,"reference_git_verified":not no_git,
+            **verify_ray_setup_statistics(path.parent)}
+
+
+def verify_ray_setup_statistics(base):
+    """Raw-work oracle only; this alone never qualifies source identity/custody."""
+    summary=json_document(base/"summary.json");result=json_document(base/"result.json")
+    for report in (summary,result):
+        require(report.get("result")=="PASS" and report.get("physical_fps")=="NOT MEASURED","Cave comparison result failed or claims physical timing")
+    raw=base/"trials.csv";require(raw.stat().st_size<=4*1024*1024,"Cave comparison raw CSV exceeds its bounded population")
+    with raw.open(newline="") as stream:
+        reader=csv.DictReader(stream)
+        columns={"frame","route","tick","alpha","x","y","z","heading","pitch","ray_steps","max_ray_steps","baab","reference_us","candidate_us","ratio"}
+        require(set(reader.fieldnames or ())==columns,"Cave comparison raw column contract differs")
+        rows=list(reader)
+    require(1<=len(rows)<=20000,"Cave comparison lacks bounded paired samples")
+    ratios=[];reference_times=[];candidate_times=[];routes={i:[] for i in range(4)}
+    for index,row in enumerate(rows):
+        require(set(row)==columns and all(value is not None for value in row.values()),"Cave comparison row is malformed")
+        numbers={key:float(value) for key,value in row.items()}
+        require(all(math.isfinite(value) for value in numbers.values()),"Cave comparison contains nonfinite measurements")
+        require(numbers["frame"]==3*(index+1) and numbers["alpha"]==1 and numbers["route"] in routes,
+                "Cave comparison pose/three-phase population differs")
+        require(numbers["baab"]==((index+1)&1) and numbers["tick"]>=0 and numbers["tick"]==int(numbers["tick"]),
+                "Cave comparison ABBA/BAAB or tick sequence differs")
+        require(0<=numbers["ray_steps"]<=1843200 and 0<=numbers["max_ray_steps"]<=96,
+                "Cave comparison ray work exceeds its hard bounds")
+        reference=numbers["reference_us"];candidate=numbers["candidate_us"];ratio=numbers["ratio"]
+        require(reference>0 and candidate>0 and ratio>0 and math.isclose(ratio,candidate/reference,rel_tol=1e-8,abs_tol=1e-9),
+                "Cave comparison paired ratio differs from raw phase times")
+        ratio=candidate/reference;numbers["ratio"]=ratio
+        ratios.append(ratio);reference_times.append(reference);candidate_times.append(candidate);routes[int(numbers["route"])].append(numbers)
+    require(all(routes.values()),"Cave comparison omitted a full route or stationary turning group")
+    frames=len(rows)*3;ordinary_ticks=sum(int(max(row["tick"] for row in routes[group]))+(1 if group<2 else 4) for group in routes)
+    facts={"matched_frames":frames,"compared_pixels":frames*76800,"ordinary_ticks":ordinary_ticks,
+           "service_callbacks":frames*60,"reference_bytes":25932,"candidate_bytes":25932}
+    for key,value in facts.items():
+        require(result.get(key)==summary.get(key)==value,"Cave comparison matched-population summary differs: "+key)
+    ordered=sorted(ratios);adverse=sum(value>1 for value in ratios)
+    require(summary.get("paired_samples")==len(rows) and summary.get("adverse_samples")==adverse,
+            "Cave comparison hid or miscounted paired/adverse samples")
+    estimates={"median_candidate_over_reference":statistics.median(ratios),
+               "p05_ratio":ordered[min(len(ordered)-1,int(len(ordered)*.05))],
+               "p95_ratio":ordered[min(len(ordered)-1,int(len(ordered)*.95))],
+               "median_reference_us":statistics.median(reference_times),"median_candidate_us":statistics.median(candidate_times)}
+    for key,value in estimates.items():
+        supplied=summary.get(key)
+        require(isinstance(supplied,(float,int)) and math.isclose(supplied,value,rel_tol=1e-8,abs_tol=1e-6),
+                "Cave comparison raw statistic differs: "+key)
+    if "by_route" in summary:
+        require(set(summary["by_route"])=={"0","1","2","3"},"Cave comparison group inventory differs")
+        for group,population in routes.items():
+            reported=summary["by_route"][str(group)]
+            require(reported.get("samples")==len(population) and math.isclose(reported.get("median_ratio",-1),statistics.median(row["ratio"] for row in population),rel_tol=1e-8,abs_tol=1e-9),
+                    "Cave comparison group summary differs")
+    return {"paired_samples":len(rows),
+            "matched_frames":frames,"compared_pixels":facts["compared_pixels"],"adverse_samples":adverse,
+            "median_candidate_over_reference":estimates["median_candidate_over_reference"],"physical_fps":"NOT MEASURED"}
+
+
 def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
     generated = source.get("generated")
     require(isinstance(generated, dict) and set(generated) == {"media"},
@@ -448,7 +571,9 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
                 "evidence/native-build-receipt.json", "flight/receipt.json", "sideworld/receipt.json",
                 "mesa/mesa-1.mp4", "mesa/mesa-3.mp4", "cave/research-receipt.json",
                 "frontiers/sideworld-0/complete-journey.mp4", "frontiers/sideworld-1/complete-journey.mp4",
-                "frontiers/cavern-0/complete-journey.mp4", "frontiers/cavern-1/complete-journey.mp4"}
+                "frontiers/cavern-0/complete-journey.mp4", "frontiers/cavern-1/complete-journey.mp4",
+                "evidence/ray-setup/build-receipt.json", "evidence/ray-setup/trials.csv",
+                "evidence/ray-setup/summary.json", "evidence/ray-setup/result.json"}
     required.update(f"flight/aviator-{scene}-keys.mp4" for scene in range(3,8))
     required.update(f"sideworld/scene-{scene}-journey.{extension}" for scene in (3,7) for extension in ("mp4","json"))
     require(required <= set(outputs), "Missing complete campaigns, research, atlas or replay evidence")
@@ -534,6 +659,7 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
     stripe=folder/"evidence/stripe-comparison";comparison=json_document(stripe/"report.json")
     require(comparison.get("status")=="PASS" and comparison.get("candidate_commit")==source["commit"] and comparison.get("physical_timing") is False and comparison.get("raw_csv_sha256")==sha((stripe/"abba.csv").read_bytes()),"Aviator comparator source/raw identity differs")
     require(all(inputs.get(name.removeprefix("candidate/"))==digest for name,digest in comparison["source_inputs"].items() if name.startswith("candidate/")),"Aviator comparator candidate inputs differ")
+    ray_report=verify_ray_setup_measurement(folder,source,inputs,receipt.get("ray_setup_dependency"),repo,prefix,no_git)
     sideworld_journeys = [verify_sideworld_journey(folder, outputs, source, inputs, scene) for scene in (3,7)]
     index = json_document(folder / "replays/INDEX.json", object_required=False)
     require(isinstance(index, list) and len(index) >= 40, "Replay inventory is incomplete")
@@ -548,7 +674,8 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
     bound = {"media/" + name for name in outputs} | {"media/build-receipt.json"}
     return bound, {"source_exact": not no_git, "inputs": len(inputs), "outputs": len(outputs),
                    "replays": len(index), "native_dependency_bound": True,
-                   "full_sideworld_journeys": sideworld_journeys, "frontier_journeys": frontier_journeys, "cave_target_objects": list(descriptor[:-1])}
+                   "full_sideworld_journeys": sideworld_journeys, "frontier_journeys": frontier_journeys,
+                   "cave_target_objects": list(descriptor[:-1]), "cave_ray_setup_comparison":ray_report}
 
 
 def verify_source(root, manifest, repo, prefix, no_git):

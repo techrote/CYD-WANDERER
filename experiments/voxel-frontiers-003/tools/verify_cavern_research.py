@@ -6,9 +6,12 @@ existing defensive ZIP/ESP format readers, not the builder's source/resource cod
 """
 from pathlib import Path, PurePosixPath
 import argparse
+import csv
 import hashlib
 import json
+import re
 import struct
+import statistics
 import subprocess
 from verify_packages import (extract_fresh, json_document, require, safe_relative,
                              inspect_image, inspect_partitions, HEX40, HEX64,
@@ -109,6 +112,100 @@ def linked_resources(data, map_data):
     }
 
 
+def bind_application_elf(application, elf):
+    require(len(application) >= 208 and application[32:36] == b'\x32\x54\xcd\xab', 'Application description is missing')
+    require(application[0xb0:0xd0] == hashlib.sha256(elf).digest(),
+            'Application embedded ELF digest does not match packaged ELF')
+
+
+def verify_comparison(folder, repo, commit, tree):
+    receipt = json_document(folder / 'build-receipt.json')
+    require(receipt.get('format') == 1 and receipt.get('target') == 'cavern-ray-setup-comparison'
+            and receipt.get('result') == 'PASS' and receipt.get('dirty') is False,
+            'Missing clean successful ray-setup producer')
+    require(receipt.get('commit') == commit and receipt.get('tree') == tree, 'Stale ray-setup candidate')
+    require(receipt.get('physical_operations') == [] and receipt.get('physical_fps') == 'NOT MEASURED', 'Unsupported comparison physical claim')
+    names = {'cavern/cavern.cpp', 'cavern/cavern.hpp', 'common/contracts.hpp', 'common/progress.hpp',
+             'cavern/fixtures.hpp', 'cavern/compare_ray_setup.cpp', 'cavern/run_ray_setup_comparison.py'}
+    require(verify_inputs(receipt['inputs'], names, repo, commit) == receipt['source_sha256'], 'Comparison candidate fingerprint differs')
+    reference_commit = '30e5e2ff0087b68e9b1b1d540323aeb16b867350'
+    require(receipt.get('reference_commit') == reference_commit and receipt.get('reference_tree') ==
+            git(repo, 'rev-parse', reference_commit + '^{tree}').decode().strip(), 'Comparison reference identity differs')
+    verify_inputs(receipt['reference_inputs'], {'cavern/cavern.cpp', 'cavern/cavern.hpp', 'common/contracts.hpp', 'common/progress.hpp'}, repo, reference_commit)
+    source_identity = json_document(folder / 'source-identity.json')
+    for name, value in {'reference_commit': reference_commit, 'reference_tree': receipt['reference_tree'],
+                        'reference_inputs': receipt['reference_inputs'], 'candidate_inputs': receipt['inputs'],
+                        'candidate_commit': commit, 'candidate_tree': tree, 'dirty': False}.items():
+        require(source_identity.get(name) == value, 'Comparison materialization identity differs: ' + name)
+    # Audit the actual separately compiled sources, not only the advertised Git
+    # dependency list. Namespace changes are the sole permitted transformation.
+    for variant, selected in (('reference', reference_commit), ('candidate', commit)):
+        for name in receipt['reference_inputs']:
+            expected = git(repo, 'show', selected + ':' + PREFIX + name).decode()
+            if name.startswith('cavern/'):
+                expected = expected.replace('../common/', 'common/').replace(
+                    'namespace tangents::cavern {',
+                    'namespace reference_tangents::cavern_reference {' if variant == 'reference'
+                    else 'namespace tangents::cavern_candidate {')
+                target = folder / variant / Path(name).name
+            else:
+                if variant == 'reference':
+                    expected = re.sub(r'\btangents\b', 'reference_tangents', expected)
+                target = folder / variant / name
+            require(target.read_text() == expected, 'Compiled comparison source differs: ' + variant + '/' + name)
+    require((folder / 'compare.cpp').read_bytes() == git(repo, 'show', commit + ':' + PREFIX + 'cavern/compare_ray_setup.cpp'),
+            'Compiled comparison producer differs from selected source')
+    expected_fixture = git(repo, 'show', commit + ':' + PREFIX + 'cavern/fixtures.hpp').decode().replace('../common/', 'candidate/common/')
+    require((folder / 'fixtures.hpp').read_text() == expected_fixture, 'Compiled ordinary-control fixture differs')
+    actual = {str(p.relative_to(folder)): sha(p.read_bytes()) for p in folder.rglob('*')
+              if p.is_file() and p.name != 'build-receipt.json'}
+    require(receipt.get('outputs') == actual, 'Ray-setup receipt does not cover exact output inventory')
+    summary = json_document(folder / 'summary.json'); result = json_document(folder / 'result.json')
+    require(result.get('result') == 'PASS' and result.get('physical_fps') == 'NOT MEASURED', 'Incomplete exact-frame result')
+    require(result.get('matched_frames', 0) >= 5000 and result.get('ordinary_ticks', 0) >= 13000, 'Incomplete ordinary route/yaw/pitch population')
+    require(result.get('compared_pixels') == result['matched_frames'] * 320 * 240, 'Compared pixel population differs')
+    require(result.get('service_callbacks') == result['matched_frames'] * 30 * 2, 'Service callback population differs')
+    require(result.get('reference_bytes') == result.get('candidate_bytes') and 0 < result['candidate_bytes'] <= 28672, 'Unexpected persistent cave growth')
+    for name, value in result.items():
+        require(summary.get(name) == value, 'Summary changed exact-frame result: ' + name)
+    with (folder / 'trials.csv').open() as stream:
+        rows = list(csv.DictReader(stream))
+    require(len(rows) >= 1000 and len(rows) == summary.get('paired_samples'), 'Paired timing population differs')
+    require(len(rows) == result['matched_frames'] // 3 and
+            [int(row['frame']) for row in rows] == list(range(3, result['matched_frames'] + 1, 3)),
+            'Paired timing omitted or duplicated matched poses')
+    require({int(row['route']) for row in rows} == {0, 1, 2, 3}, 'Missing traversal or turning population')
+    ratios = []
+    for row in rows:
+        reference, candidate = float(row['reference_us']), float(row['candidate_us'])
+        require(reference > 0 and candidate > 0 and reference < 1e9 and candidate < 1e9, 'Invalid paired timing')
+        require(0 < int(row['ray_steps']) <= 1843200 and 0 < int(row['max_ray_steps']) <= 96, 'Invalid matched ray work')
+        require(int(row['baab']) in (0, 1) and int(row['route']) in range(4), 'Unknown comparison order/route')
+        ratios.append(candidate / reference)
+    ordered = sorted(ratios)
+    measurements = {'median_candidate_over_reference': statistics.median(ratios),
+                    'p05_ratio': ordered[len(rows) // 20], 'p95_ratio': ordered[int(len(rows) * .95)],
+                    'median_reference_us': statistics.median(float(row['reference_us']) for row in rows),
+                    'median_candidate_us': statistics.median(float(row['candidate_us']) for row in rows)}
+    for name, value in measurements.items():
+        require(abs(float(summary.get(name, -1)) - value) <= max(1e-9, abs(value) * 1e-9), 'Summary statistic differs from raw pairs: ' + name)
+    require(summary.get('adverse_samples') == sum(value > 1 for value in ratios), 'Adverse timing samples were discarded')
+    target = receipt.get('target_comparison', {})
+    require(target.get('result') == 'PASS' and target.get('physical_operations') == [] and
+            target.get('physical_stack_highwater') == 'NOT MEASURED', 'Missing actual target compile/stack boundary')
+    require(json_document(folder / 'target-stack.json') == target, 'Target supplement differs from receipt')
+    for variant in ('reference', 'candidate'):
+        obj = (folder / (variant + '-xtensa.o')).read_bytes()
+        require(obj[:7] == b'\x7fELF\x01\x01\x01' and struct.unpack_from('<HH', obj, 16) == (1, 94), 'Comparison object is not Xtensa ELF32')
+        require(target['objects'][variant] == {'bytes': len(obj), 'sha256': sha(obj)}, 'Target object inventory differs')
+        frames = [line for line in (folder / (variant + '-xtensa.su')).read_text().splitlines()
+                  if 'prepare(' in line or 'ray(' in line or 'rayPrepared(' in line]
+        require(frames == target['function_stack_frames'][variant] and frames, 'Target stack rows differ')
+    return {'result': 'PASS', 'reference_commit': reference_commit, **result, **measurements,
+            'paired_samples': len(rows), 'adverse_samples': summary['adverse_samples'],
+            'target_stack_frames': target['function_stack_frames'], 'physical_fps': 'NOT MEASURED'}
+
+
 def verify(archive, repo, output):
     root, inventory, total = extract_fresh(archive, output)
     manifest = json_document(root / 'package-manifest.json')
@@ -160,7 +257,9 @@ def verify(archive, repo, output):
     app = next((p for p in partitions if p['name'] == 'app0'), None)
     require(app is not None and app['offset'] == 0x10000 and app['bytes'] == 1310720 and application['bytes'] <= app['bytes'], 'App exceeds qualified slot')
     require(bootloader['bytes'] <= 0x7000, 'Bootloader overlaps partition table')
-    facts = linked_resources((firmware / 'firmware.elf').read_bytes(), (firmware / 'firmware.map').read_bytes())
+    elf = (firmware / 'firmware.elf').read_bytes()
+    bind_application_elf((firmware / 'firmware.bin').read_bytes(), elf)
+    facts = linked_resources(elf, (firmware / 'firmware.map').read_bytes())
     resources = json_document(firmware / 'resources.json')
     for key, value in facts.items():
         require(resources.get(key) == value, 'Resource receipt disagrees with ELF: ' + key)
@@ -180,11 +279,13 @@ def verify(archive, repo, output):
             require(receipt.get('sanitizers') == ['address', 'undefined', 'float-cast-overflow'], 'Sanitizer gate missing')
         witnesses[kind] = {'results': receipt['results'], 'leak_sanitizer_disabled': receipt['leak_sanitizer_disabled']}
     require((root / 'START-HERE.md').read_bytes() == git(repo, 'show', commit + ':' + PREFIX + 'distribution/CAVERN-RESEARCH-GUIDE.md'), 'Guide differs from selected source')
+    comparison = verify_comparison(root / 'evidence/ray-setup', repo, commit, tree)
     return {'result': 'PASS', 'archive': str(archive.resolve()), 'sha256': sha(archive.read_bytes()),
             'extracted_root': str(root), 'files': len(inventory), 'uncompressed_bytes': total,
             'commit': commit, 'tree': tree, 'source_sha256': identity, 'application': application,
             'bootloader': bootloader, 'partitions': partitions, 'linked_resources': facts,
-            'witnesses': witnesses, 'physical_acceptance': 'NOT RUN', 'physical_operations': []}
+            'witnesses': witnesses, 'ray_setup_comparison': comparison,
+            'physical_acceptance': 'NOT RUN', 'physical_operations': []}
 
 
 def main():

@@ -49,6 +49,17 @@ def main():
     page.locator(selector).set_input_files({'name':app+'-journal.json','mimeType':'application/json','buffer':json.dumps({'format':kind,'version':1,'payload':payload}).encode()});page.wait_for_function(f'{symbol}.status().complete')
    page.goto((args.web_dir.resolve()/filename).as_uri());ready();import_file();live=page.evaluate(f'{symbol}.api.save()');stored=page.evaluate('k=>localStorage.getItem(k)',key);require(stored==live and stable(live)==stable(payload),'Normal file import did not durably save exact progress')
    page.reload();ready();restored=page.evaluate(f'{symbol}.api.save()');require(stable(restored)==stable(payload) and page.evaluate(f'{symbol}.status().complete'),'Normal page reload lost completed expedition or journal state');check(app+' actual localStorage import and normal-page reload',{'checkpoint_resume':page.evaluate(f'{symbol}.status()')})
+   if app=='sideworld':
+    # A completed route resumes at its actual west-valve checkpoint. Operate
+    # that physical mechanism through DOM input, then exercise real automatic
+    # storage and a normal reload in both reversible directions.
+    for expected in (3,2):
+     page.click('#pause');page.locator('#screen').focus();page.keyboard.press('Space')
+     page.evaluate('for(let i=0;i<2;++i)lab.api.advance(16667);lab.sync();lab.draw(1)')
+     changed=page.evaluate('lab.api.save()');require(int(changed[96:98],16)==expected and page.evaluate('lab.status().complete'),'Post-ending DOM valve reversal lost its physical or historical state')
+     require(page.evaluate('k=>localStorage.getItem(k)',key)==changed,'Post-ending reversal was not automatically saved')
+     page.reload();ready();continued=page.evaluate('lab.api.save()');require(stable(continued)==stable(changed) and page.evaluate('lab.status().complete'),'Post-ending reversed landscape did not survive normal reload')
+    check('Tideworks post-ending DOM reversals preserve automatic storage and completed-game access',{'ordinary_reversals':2,'normal_reloads':2,'switch_masks':[3,2]})
    bad=stored[:20]+('0' if stored[20]!='0' else '1')+stored[21:];page.evaluate('v=>localStorage.setItem(v.key,v.value)',{'key':key,'value':bad});page.reload();ready();page.evaluate(f'{symbol}.sync()');require(page.evaluate('k=>localStorage.getItem(k)',key)==bad,'Rejected stored journal was silently overwritten');require('failed validation' in page.locator('#save-state').inner_text(),'Invalid stored journal lacks visible recovery explanation');import_file();require(stable(page.evaluate('k=>localStorage.getItem(k)',key))==stable(payload),'Valid file import did not recover from blocked automatic storage');check(app+' rejected stored journal retained until valid UI import')
    if app=='sideworld':
     legacy=page.evaluate('lab.api.saveLegacy()');old_key='cyd-voxel-expeditions-002-progress-v1';page.evaluate('v=>{localStorage.removeItem(v.key);localStorage.setItem(v.old,v.value)}',{'key':key,'old':old_key,'value':legacy});page.reload();ready();require(page.evaluate('k=>localStorage.getItem(k)',old_key)==legacy,'Read-only 002 migration overwrote its source journal');require(stable(page.evaluate('lab.api.save()'))==stable(legacy),'002 fallback migration changed retained campaign/settings fields');check('002 fallback journal migration keeps original storage untouched');import_file()
