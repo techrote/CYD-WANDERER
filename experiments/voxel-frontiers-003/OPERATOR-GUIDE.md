@@ -57,7 +57,7 @@ Reloading resumes at that checkpoint, not at an arbitrary midair position.
 Changing games retains Tideworks progress. Restart explicitly clears this
 expedition and requires confirmation after progress exists in the browser.
 
-Old 001/002 version-1 journals import directly. A completed 002 Sideworld campaign
+Old 002 version-1 journals import directly. A completed 002 Sideworld campaign
 continues into Tideworks. **Export progress** retains everything for 003;
 **002 compatibility** deliberately removes the new record and ninth-stage bit,
 mapping the active ninth stage to the last supported 002 stage. Keep the regular

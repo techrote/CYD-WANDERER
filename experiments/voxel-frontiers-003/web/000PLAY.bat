@@ -1,2 +1,2 @@
 @echo off
-start "CYD Expedition Lab" "%~dp0index.html"
+start "CYD Frontier Lab" "%~dp0index.html"

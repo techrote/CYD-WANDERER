@@ -33,9 +33,12 @@ def load(name, path):
 def main():
     verifier = load('package_verifier_flash_test', ROOT / 'tools/verify_packages.py')
     helper = load('reviewed_flash_helper', ROOT / 'distribution/flash_verified.py')
-    archive = ROOT / 'build/distributions/CYD-VOXEL-EXPEDITIONS-002-FIRMWARE.zip'
+    archive = ROOT / 'build/distributions/CYD-VOXEL-FRONTIERS-003-FIRMWARE.zip'
     work = Path(tempfile.mkdtemp(prefix='flash-guard-', dir=ROOT / 'build/package-verification'))
     extracted, _, _ = verifier.extract_fresh(archive, work)
+    # The local build directory may be an external-volume symlink. Production
+    # helper ROOT is canonical (__file__.resolve); give its fixture the same contract.
+    extracted = extracted.resolve()
     helper.ROOT = extracted
     original_manifest = (extracted / 'package-manifest.json').read_bytes()
 
