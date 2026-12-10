@@ -1,6 +1,10 @@
 # CYD WANDERER
 
-**Current work:** [stock COM14 baseline](docs/stock-baseline-com14.md) and [Wanderer 004](wanderer-004/README.md), which adds three-zone movement and in-scene transfers, with BOOT to open the stock controls. Hardware qualification of 004 is pending.
+**Current experimental successor:** [WANDERER 011 native exploration](wanderer-011/README.md) adds independent steering, signed variable throttle, stationary observation, camera control, configuration, and a portable evaluator running the actual C++ engine. **Draft / HOLD: physical touchscreen acceptance remains NOT-RUN.** The immutable 008 release remains the known-good physical turning reference; 010 remains the camera reference.
+
+The material below records earlier prototypes. Historical COM assignments and upload commands are not present device identification or authorization to alter hardware. See the 011 physical evaluation guide before any separately authorized hardware session.
+
+**Earlier work:** [stock COM14 baseline](docs/stock-baseline-com14.md) and [Wanderer 004](wanderer-004/README.md), which adds three-zone movement and in-scene transfers, with BOOT to open the stock controls. Hardware qualification of 004 is pending.
 
 > **Baseline reset.** The standalone re-creation below and the [guided-travel experiment](direct-visions/README.md) are archived prototypes, not the foundation for CYD-WANDERER. The next baseline is unmodified CYD-VISI0NS, qualified on the actual CYD with original atlas scene #090 and its native display pipeline. Do not flash these experiments as the baseline.
 
