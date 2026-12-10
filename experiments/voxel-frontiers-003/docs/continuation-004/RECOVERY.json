@@ -1,0 +1,32 @@
+{
+  "mission": "EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
+  "track": "B",
+  "repository": "techrote/CYD-WANDERER",
+  "branch": "renaissance/voxel-frontiers-004",
+  "qualified_predecessor": {
+    "commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+    "tree": "c1f546898f2745ec9e615a10b43dba925af2cd94"
+  },
+  "state": "Development checkpoint, not selected product",
+  "implemented": [
+    "Acquisition retains four-row frame-fenced callbacks; cooperative sleep now follows an 8,000us elapsed work budget.",
+    "Serial s provides retained every-callback yield comparison; adds yield time/count, maximum observed run interval and queue high-water telemetry.",
+    "Production adapter software witness covers identical pixels, actual queue/fence/overflow, budgeted and legacy scheduling; counter rollover checked."
+  ],
+  "qualification": {
+    "adapter_native": "PASS: 33 budget, 148 NVS, 71 adapter checks; mocked peripherals and explicit scheduling clock",
+    "target": "PENDING",
+    "sanitizers": "PENDING",
+    "physical": "NOT RUN"
+  },
+  "next": [
+    "Qualify service policy against actual target compiler and sanitizers.",
+    "Extend real upper volume into a connected western return gallery with actual pump-controlled shutter; keep journal/arenas fixed.",
+    "Compare renderer arithmetic at equivalent geometry; preserve full ordinary routes and exact input semantics."
+  ],
+  "limitations": [
+    "No ESP32 scheduler, watchdog, physical input or display timing has been measured.",
+    "The maximum cooperative interval includes one four-row chunk beyond the elapsed budget; no hard wall-time bound is claimed."
+  ],
+  "physical_operations": []
+}

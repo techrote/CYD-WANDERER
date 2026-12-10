@@ -38,8 +38,10 @@ int main() {
 
   // Projection callbacks can acquire, queue, yield, and measure only.
   const auto state = game->game().stateHash(); serviceUs = serviceCalls = 0;
+  legacyProjectionService = true; serviceBudget.begin(micros());
   raw(true); CHECK(game->beginFrame(1, projectionService, nullptr));
   CHECK(game->frameActive() && serviceCalls == 30); CHECK(serviceUs == 30000);
+  CHECK(serviceBudget.yields() == 30 && yieldUs == 30000);
   CHECK(game->game().stateHash() == state); CHECK(!progressStore.service(*game, 999999));
   CHECK(cavern_nvs_review::writes == 0);
   for (unsigned i = 0; i < 40; ++i) { esp32_review::clockUs += 8000; poll(nullptr); }
@@ -66,6 +68,30 @@ int main() {
   CHECK(esp32_review::serialMessages.find("simulation_us") != std::string::npos);
   CHECK(esp32_review::serialMessages.find("input_dispatch_us") != std::string::npos);
   CHECK(esp32_review::serialMessages.find("persistence_us") != std::string::npos);
+  CHECK(esp32_review::serialMessages.find("projection_yields") != std::string::npos);
+  CHECK(esp32_review::serialMessages.find("input_queue_highwater") != std::string::npos);
+  // The same real frame under a frozen projection clock has no elapsed-budget
+  // sleep. It must still run every acquisition callback and produce every pixel.
+  esp32_review::serialInput = "s?"; reviewed_cavern_loop();
+  CHECK(!legacyProjectionService && serviceCalls == 30);
+  CHECK(serviceBudget.yields() == 0 && yieldUs == 0 && serviceUs == 0);
+  CHECK(esp32_review::displayHash == image);
+  // Use the real callback, acquisition queue and frame fence with explicit
+  // simulated compute costs. This is a scheduling model, not ESP32 timing.
+  for (const uint32_t chunkUs : {50u, 500u, 2000u, 9000u}) {
+    rd = wr = 0; overflow = false; raw(false); serviceUs = serviceCalls = yieldUs = 0;
+    serviceBudget.begin(micros()); CHECK(game->beginFrame(1));
+    const auto unchanged = game->game().stateHash();
+    for (unsigned rowBlock = 0; rowBlock < 30; ++rowBlock) {
+      esp32_review::clockUs += chunkUs; projectionService(nullptr);
+    }
+    CHECK(serviceCalls == 30);
+    CHECK(serviceBudget.yields() == (chunkUs == 50 ? 0u : chunkUs == 500 ? 1u : chunkUs == 2000 ? 7u : 30u));
+    CHECK(serviceUs == serviceBudget.yields() * 1000);
+    CHECK(serviceBudget.maxRunUs() <= tangents::cavern_board::ServiceBudget::BudgetUs + chunkUs);
+    CHECK(game->game().stateHash() == unchanged && game->frameActive());
+    game->endFrame(); dispatch();
+  }
   CHECK(!game->frameActive());
   fail("review teardown"); CHECK(!ready && !game && esp32_review::allocations.empty());
   for (unsigned at = 1; at <= 3; ++at) {

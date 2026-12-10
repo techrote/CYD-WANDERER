@@ -1,6 +1,7 @@
 #include "../esp32/board.hpp"
 #include "../esp32/resource_descriptor.hpp"
 #include "progress_store.hpp"
+#include "service_budget.hpp"
 #include "../../common/resources.hpp"
 #include "visions/display/esp32.h"
 #include <esp_heap_caps.h>
@@ -33,6 +34,11 @@ bool ready = false, touchReady = false, overflow = false, parallelRows = true;
 uint32_t frames = 0, lastUs = 0, lastTouchMs = 0, maxTouchGap = 0, inputDrops = 0;
 uint32_t projectionUs = 0, serviceUs = 0, serviceCalls = 0, bootstrapUs = 0, intervalUs = 0, lastPresentUs = 0;
 uint32_t simulationUs = 0, inputDispatchUs = 0, persistenceUs = 0;
+tangents::cavern_board::ServiceBudget serviceBudget;
+// This optional image remains research. Serial 's' retains the qualified 003
+// every-callback delay for a same-image, same-pose physical comparison.
+bool legacyProjectionService = false;
+uint32_t yieldUs = 0, queueHighWater = 0;
 tangents::board::TouchSample queue[tangents::board::TouchQueueCapacity];
 uint8_t rd = 0, wr = 0;
 
@@ -75,13 +81,26 @@ void poll(void*) {
   const uint8_t next = uint8_t((wr + 1) % tangents::board::TouchQueueCapacity);
   if (next == rd) { ++inputDrops; overflow = true; return; }
   queue[wr] = sample; wr = next;
+  const uint32_t occupied = (wr + tangents::board::TouchQueueCapacity - rd) % tangents::board::TouchQueueCapacity;
+  if (occupied > queueHighWater) queueHighWater = occupied;
 }
 void projectionService(void*) {
   const uint32_t start = micros();
   poll(nullptr);
-  // One existing loop task yields after four internal rows. This deliberately
-  // adds 30 one-tick delays per frame; telemetry includes that scheduling cost.
-  delay(1); ++serviceCalls; serviceUs += micros() - start;
+  // Work remains bounded at four rows. The elapsed budget includes computation
+  // and acquisition, but excludes the preceding sleep. A slow chunk yields at
+  // its first service point; this does not promise a hard 8 ms physical bound.
+  if (serviceBudget.due(micros(), legacyProjectionService)) {
+    const uint32_t beforeYield = micros();
+    delay(1);
+    const uint32_t afterYield = micros();
+    yieldUs += afterYield - beforeYield;
+    serviceBudget.yielded(afterYield);
+    // A tick can be longer than the 8 ms acquisition period. Check again after
+    // waking; queue-only ownership and overflow fencing remain unchanged.
+    poll(nullptr);
+  }
+  ++serviceCalls; serviceUs += micros() - start;
 }
 void dispatch() {
   if (overflow) {
@@ -103,6 +122,7 @@ void status() {
     "\"x\":%.4f,\"y\":%.4f,\"z\":%.4f,\"speed\":%.4f,\"heading\":%.4f,\"pitch\":%.4f,"
     "\"simulation_us\":%u,\"input_dispatch_us\":%u,\"persistence_us\":%u,"
     "\"projection_us\":%u,\"projection_service_us\":%u,\"projection_service_calls\":%u,"
+    "\"projection_yields\":%u,\"projection_yield_us\":%u,\"projection_run_us_max\":%u,\"projection_service_legacy\":%s,\"input_queue_highwater\":%u,"
     "\"raster_us\":%llu,\"display_transfer_wait_us\":%llu,\"present_us\":%llu,\"completed_interval_us\":%u,"
     "\"frame_ray_steps\":%u,\"max_ray_steps\":%u,\"hard_ray_steps_limit\":1843200,"
     "\"input_gap_ms_max\":%u,\"input_drops\":%u,\"dropped_ticks\":%u,\"bootstrap_us\":%u,"
@@ -112,6 +132,8 @@ void status() {
     double(s.x), double(s.y), double(s.z), double(s.speed), double(s.heading), double(s.pitch),
     unsigned(simulationUs), unsigned(inputDispatchUs), unsigned(persistenceUs),
     unsigned(projectionUs), unsigned(serviceUs), unsigned(serviceCalls),
+    unsigned(serviceBudget.yields()), unsigned(yieldUs), unsigned(serviceBudget.maxRunUs()),
+    legacyProjectionService ? "true" : "false", unsigned(queueHighWater),
     (unsigned long long)stats.raster_us, (unsigned long long)stats.wait_us,
     (unsigned long long)stats.present_us, unsigned(intervalUs),
     unsigned(cave.frameSteps()), unsigned(cave.maxRaySteps()), unsigned(maxTouchGap),
@@ -155,7 +177,7 @@ void setup() {
   rd = wr = 0; overflow = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
   Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
-  Serial.println("? status | p pause/resume | t row worker; restart uses the two-tap touch menu");
+  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service; restart uses the two-tap touch menu");
   status();
 }
 void loop() {
@@ -169,12 +191,14 @@ void loop() {
   while (Serial.available()) {
     const char c = char(Serial.read());
     if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
+    else if (c == 's') legacyProjectionService = !legacyProjectionService;
   }
   inputDispatchUs = micros() - inputStart;
   const uint32_t now = micros(); game->advance(now - lastUs); lastUs = now;
   simulationUs = micros() - now;
-  serviceUs = serviceCalls = 0;
+  serviceUs = serviceCalls = yieldUs = 0;
   const uint32_t projectionStart = micros();
+  serviceBudget.begin(projectionStart);
   if (!game->beginFrame(game->alpha(), projectionService, nullptr)) { fail("Frame lifecycle rejected entry"); return; }
   projectionUs = micros() - projectionStart;
   auto& rows = parallelRows && worker.ready() ?
