@@ -5,9 +5,10 @@
 This isolated successor keeps every Voxel Tangents 001 and Voxel Expeditions 002
 source file and campaign. It adds a connected hydraulic return expedition to
 Sideworld and a genuine two-level volumetric exploration game to the offline
-C++/WebAssembly evaluator. Three stock-clock ESP32 game images remain separate;
-The Roofed Atlas is explicitly native/WASM research, not a fourth qualified
-firmware image.
+C++/WebAssembly evaluator. Three default stock-clock ESP32 game images remain
+separate. The Roofed Atlas also has an optional, separately linked research image
+with its own resource receipt and physical acceptance boundary. It does not carry
+a production performance or physical touchscreen acceptance claim.
 
 ## Start here
 
@@ -32,7 +33,8 @@ receipts.
 
 One 512×96 occupied Sideworld landscape connects a cistern, sluice tower,
 counterweight shaft, wheelhouse, lower service route and high return aqueduct.
-The west valve reverses two linked sluices and redirects shallow water. The east
+The west valve reverses two linked sluices, opens the high hydraulic shutter and
+redirects shallow water. The east
 mechanism restores actual bridge occupancy. The player must inspect three
 instruments, restore the original water direction and return to the entrance;
 four contextual archives remain optional. Both a high bridge return and a lower
@@ -42,7 +44,9 @@ real four-cell cistern depression and a raised broken apron below.
 The mechanisms are reversible, and closing geometry is rejected if it would
 trap the player's body. A version-2 extension inside the same 64-byte journal
 retains the mechanism state, instruments, archives and a safe authored checkpoint.
-Old version-1 saves are accepted. Explicit **002 compatibility** exports preserve
+Old version-1 saves are accepted. Earlier 003 recipe checkpoints that would be
+stranded behind the added shutter migrate to the reachable west valve without
+losing restoration or archive flags. Explicit **002 compatibility** exports preserve
 old campaign progress while omitting unsupported 003 in-stage data.
 
 ## The Roofed Atlas
@@ -60,6 +64,12 @@ keyboard/pointer input. Yaw, forward/reverse travel and view pitch are independe
 release retains heading, Shift/STOP gives stationary observation, and cruise speed
 is configurable. It does not claim gravity-driven jumping, arbitrary vertical
 flight, streaming or production target performance.
+
+The optional CYD adapter uses the same Session, a separate CAV3 NVS namespace,
+two DMA strips and the existing joined row worker. Projection services touch
+acquisition after every four internal rows while mutation remains fenced. Its
+30 cooperative one-tick yields are part of frame time. Their real durations,
+queue gaps, heap margin and displayed cadence must be measured on the board.
 
 ## Flight and Mesa refinements
 
@@ -85,7 +95,8 @@ See [the marker-picking review](docs/MESA-MARKER-PICKING.md).
 | Relay Mesa | Existing compact terraced world | 10,512 |
 | Roofed Atlas research | 6,144-byte volume + 19,200-byte indexed image | 25,932 |
 
-The three target builds retain 240 MHz CPU, 40 MHz LCD SPI, 4 MB flash, no PSRAM
+The three default builds and the optional cave research image retain 240 MHz CPU,
+40 MHz LCD SPI, 4 MB flash, no PSRAM
 and two 5,120-byte DMA strips. Actual linker/ELF resource descriptors accompany
 each firmware image. Hosted sizes and timings do not establish physical free heap,
 stack margin, input latency or display FPS. Application partition space is not RAM.
@@ -100,6 +111,7 @@ python tools/test_browser_expeditions.py --browser firefox
 python tools/test_browser_frontiers.py --browser firefox
 python aviator/run_stripe_comparison.py
 pio run
+pio run -e cyd-cavern-research   # optional separately packaged research image
 python tests/inspect_target_arithmetic.py
 ```
 

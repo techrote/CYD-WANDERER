@@ -42,5 +42,31 @@ void inputAndSave(){cavern::Session s;s.pointer(false,160,120);s.pointer(true,16
  for(unsigned field:{6u,7u,8u,9u,10u,11u}){auto q=std::array<uint8_t,64>{};std::memcpy(q.data(),p,64);q[field]=255;CampaignProgress::put(q.data()+60,CampaignProgress::crc(q.data(),60));require(!s.load(q.data(),64),"structural journal faults rejected after valid CRC");}
  require(s.beginFrame(1),"read-only render frame starts");require(!s.reset()&&!s.pause(true)&&!s.load(p,64),"frame ownership rejects mutation");s.endFrame();
 }
+struct ServiceProbe {
+ cavern::Session* session;uint8_t saved[64];unsigned calls=0;uint32_t authority=0,dropped=0;float phase=0;bool paused=false;
+ static void service(void* opaque){auto& p=*static_cast<ServiceProbe*>(opaque);auto& s=*p.session;++p.calls;
+  require(s.frameActive()&&!s.reset()&&!s.pause(!p.paused)&&!s.load(p.saved,sizeof(p.saved)),"row service cannot reset, pause or load the owned frame");
+  require(!s.beginFrame(.5f),"row service cannot reenter frame preparation");
+  s.advance(2000000);s.key(Key::Left,true);s.key(Key::Up,false);s.pointer(true,40,228);s.pointer(false,40,228);
+  s.speed(3);s.focusLost();Input in;in.x=-1;in.y=-1;in.pressed=Action;s.step(in);
+  require(s.game().stateHash()==p.authority&&s.dropped()==p.dropped&&s.alpha()==p.phase&&s.paused()==p.paused,"acquisition service cannot mutate authority, timing or pause state");
+  uint8_t copy[64];require(s.save(copy,sizeof(copy))&&!std::memcmp(copy,p.saved,sizeof(copy)),"read-only journal observation remains stable during row service");
+ }
+};
+void serviceFence(const std::filesystem::path& out){
+ auto subject=std::make_unique<cavern::Session>();subject->key(Key::Right,true);subject->key(Key::Up,true);unsigned callbacks=0;
+ for(unsigned frame=0;frame<12;++frame){
+  subject->advance(100000);if(frame==6)subject->pause(true);if(frame==9)subject->pause(false);
+  auto reference=std::make_unique<cavern::Session>(*subject);ServiceProbe p{subject.get(),{},0,subject->game().stateHash(),subject->dropped(),subject->alpha(),subject->paused()};require(subject->save(p.saved,sizeof(p.saved)),"service fixture journal exports");
+  const float alpha=frame%3==0?.37f:frame%3==1?1.f:0.f;require(reference->beginFrame(alpha),"null-service reference frame opens");require(subject->beginFrame(alpha,ServiceProbe::service,&p),"serviced frame opens");
+  Frame a,b;for(int y=0;y<Height;++y){reference->renderRow(y,0,Width,a.data()+y*Width);subject->renderRow(y,0,Width,b.data()+y*Width);}
+  require(a==b,"optional row service preserves every native output pixel at matched pose and alpha");
+  require(reference->game().frameSteps()==subject->game().frameSteps()&&reference->game().maxRaySteps()==subject->game().maxRaySteps(),"row service preserves exact ray population and bounded work counters");
+  require(p.calls==cavern::Cavern::RenderHeight/4,"service occurs exactly once per four completed internal rows");callbacks+=p.calls;
+  subject->endFrame();reference->endFrame();require(!subject->frameActive(),"frame ownership releases only after presentation joins");subject->advance(16667);reference->advance(16667);
+  require(subject->game().stateHash()==reference->game().stateHash()&&subject->paused()==reference->paused(),"rejected callback input cannot leak into the next simulation tick");
+ }
+ std::ofstream f(out/"service-fence.json");f<<"{\"status\":\"PASS\",\"matched_frames\":12,\"callbacks\":"<<callbacks<<",\"service_rows\":4,\"max_cell_advances_between_services\":61440,\"wall_time_bound\":\"NOT MEASURED ON ESP32\",\"authority_and_pixels_unchanged\":true}\n";
 }
-int main(int argc,char**argv){const std::filesystem::path out=argc>1?argv[1]:"/tmp/cavern-tests";std::filesystem::create_directories(out);geometry();inputAndSave();route(false,out);route(true,out);std::cout<<"PASS "<<checks<<" cavern checks\n";}
+}
+int main(int argc,char**argv){const std::filesystem::path out=argc>1?argv[1]:"/tmp/cavern-tests";std::filesystem::create_directories(out);geometry();inputAndSave();serviceFence(out);route(false,out);route(true,out);std::cout<<"PASS "<<checks<<" cavern checks\n";}

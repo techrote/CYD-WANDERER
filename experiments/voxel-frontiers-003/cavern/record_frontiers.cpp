@@ -30,22 +30,31 @@ int main(int argc,char**argv){
  const bool cave=std::string(argv[1])=="cavern",alternate=std::stoi(argv[2])!=0;const std::filesystem::path out=argv[3];std::filesystem::create_directories(out);
  auto e=std::make_unique<Engine>();cavern::Session c;sideworld::frontier_fixtures::Pilot sPilot;cavern::fixtures::Pilot cPilot;
  e->select(Mode::Sideworld,8,sideworld::frontier_fixtures::Seed);sPilot.reset(alternate);cPilot.reset(true,alternate);
- std::ofstream trace(out/"ordinary-keys.csv"),frames(out/"frames.jsonl"),phases(out/"frame-phases.csv"),ticks(out/"tick-phases.csv");phases<<"frame,tick,prepare_us,rows_us,travel_cells,dda_steps,max_ray_steps\n";ticks<<"tick,tick_us,travel_cells\n";trace<<"tick,x,y,throttle,held,pressed,player_x,player_y,player_z,collected,complete\n";Frame frame;unsigned tick=0,frameCount=0,shots=0,lastStep=0,pan=0,panSite=0;
+ std::ofstream trace(out/"ordinary-keys.csv"),frames(out/"frames.jsonl"),phases(out/"frame-phases.csv"),ticks(out/"tick-phases.csv");phases<<"frame,tick,prepare_us,rows_us,travel_cells,dda_steps,max_ray_steps\n";ticks<<"tick,tick_us,travel_cells\n";trace<<"tick,x,y,throttle,held,pressed,player_x,player_y,player_z,collected,complete\n";Frame frame;unsigned tick=0,frameCount=0,shots=0,lastStep=0,pan=0,panSite=0,endingLook=0;bool bridgeView=false,basinView=false;
  const auto status=[&](){return cave?c.game().status():e->status();};
  for(;tick<20000;++tick){const auto before=status();Input in;
-  if(cave&&!alternate&&(tick==0||pan)){if(!pan)pan=1;in.x=pan>18&&pan<248?1:0;in.throttle=pan<=18?-1:pan>=248?1:0;in.held=Brake;if(++pan>265)pan=0;}
+  if(cave&&!alternate&&cPilot.current+1==cPilot.count&&endingLook<120){
+   // The last waypoint approaches camp facing its west wall. Ordinary turn/look
+   // keys give the recorded conclusion a readable view of the actual camp and
+   // copper doorway before the same final inspect action; no pose is assigned.
+   ++endingLook;float angle=1.57079632679f-before.heading;while(angle>3.14159265f)angle-=6.2831853f;while(angle< -3.14159265f)angle+=6.2831853f;
+   in.x=angle>.02f?1:angle<-.02f?-1:0;in.throttle=before.pitch>-.17f?-1:before.pitch<-.19f?1:0;in.held=Brake;
+  }
+  else if(cave&&!alternate&&(tick==0||pan)){if(!pan)pan=1;in.x=pan>18&&pan<248?1:0;in.throttle=pan<=18?-1:pan>=248?1:0;in.held=Brake;if(++pan>265)pan=0;}
   else if(cave)in=cPilot.next(before,c.game().climbing());else in=sPilot.next(before);
   const auto tickStart=Clock::now();
   if(cave){keys(c,in);c.advance(tick%3==2?16666:16667);}else{keys(*e,in);e->advance(tick%3==2?16666:16667);}
   const double tickCost=micros(tickStart,Clock::now());const auto state=status();const float dx=state.x-before.x,dy=state.y-before.y,dz=state.z-before.z,travel=std::sqrt(dx*dx+dy*dy+dz*dz);ticks<<tick<<','<<tickCost<<','<<travel<<'\n';trace<<tick<<','<<in.x<<','<<in.y<<','<<in.throttle<<','<<in.held<<','<<in.pressed<<','<<std::setprecision(9)<<state.x<<','<<state.y<<','<<state.z<<','<<state.collected<<','<<state.complete<<'\n';
   const unsigned step=cave?cPilot.current:sPilot.current;
-  const bool changed=step!=lastStep;const bool snapshot=changed||tick==0||(pan&&pan%38==0);
+  const bool bridge=!cave&&!bridgeView&&state.collected==state.total&&state.x>249&&state.x<251&&state.y>43&&state.y<45;
+  const bool basin=!cave&&!basinView&&state.x>131&&state.x<133&&state.y>83&&state.y<85;
+  const bool changed=step!=lastStep;const bool snapshot=changed||tick==0||(pan&&pan%38==0)||(endingLook&&endingLook<120&&endingLook%30==0)||bridge||basin;bridgeView|=bridge;basinView|=basin;
   Phases cost;if(tick%4==0||snapshot||state.complete)cost=cave?draw(c,frame):draw(*e,frame);
   if(snapshot)still(frame,out/("view-"+std::to_string(shots++)+".ppm"));
   if(tick%4==0||state.complete){phases<<frameCount<<','<<state.ticks<<','<<cost.prepare<<','<<cost.rows<<','<<travel<<','<<(cave?c.game().frameSteps():0)<<','<<unsigned(cave?c.game().maxRaySteps():0)<<'\n';const auto bytes=rgb(frame);std::cout.write(bytes.data(),bytes.size());uint32_t hash=2166136261u;for(auto p:frame){hash^=p;hash*=16777619u;}frames<<"{\"frame\":"<<frameCount++<<",\"tick\":"<<state.ticks<<",\"rgb565_hash\":"<<hash<<",\"x\":"<<state.x<<",\"y\":"<<state.y<<",\"z\":"<<state.z<<",\"complete\":"<<(state.complete?"true":"false")<<"}\n";}
   if(cave&&!alternate&&changed&&(step==5||step==13||step==18||step==22)&&panSite!=step){panSite=step;pan=1;}
   lastStep=step;if(state.complete)break;
  }
- const auto final=status();std::ofstream result(out/"journey.json");result<<"{\"status\":\""<<(final.complete?"PASS":"FAIL")<<"\",\"app\":\""<<(cave?"cavern":"sideworld")<<"\",\"variant\":"<<alternate<<",\"ticks\":"<<final.ticks<<",\"frames\":"<<frameCount<<",\"capture_fps\":15,\"simulation_hz\":60,\"ordinary_look_pans\":"<<(cave&&!alternate?"true":"false")<<",\"collected\":"<<final.collected<<",\"complete\":"<<(final.complete?"true":"false")<<",\"physical_operations\":[],\"authority\":\"production key dispatcher and fixed 60Hz C++ simulation\"}\n";
+ const auto final=status();std::ofstream result(out/"journey.json");result<<"{\"status\":\""<<(final.complete?"PASS":"FAIL")<<"\",\"app\":\""<<(cave?"cavern":"sideworld")<<"\",\"variant\":"<<alternate<<",\"ticks\":"<<final.ticks<<",\"frames\":"<<frameCount<<",\"capture_fps\":15,\"simulation_hz\":60,\"ordinary_look_pans\":"<<(cave&&!alternate?"true":"false")<<",\"ordinary_camp_observation_ticks\":"<<endingLook<<",\"collected\":"<<final.collected<<",\"complete\":"<<(final.complete?"true":"false")<<",\"physical_operations\":[],\"authority\":\"production key dispatcher and fixed 60Hz C++ simulation\"}\n";
  std::cerr<<(cave?"cavern":"sideworld")<<" complete="<<final.complete<<" ticks="<<final.ticks<<" frames="<<frameCount<<'\n';return final.complete?0:1;
 }

@@ -110,7 +110,7 @@ class Engine {
   uint32_t seeds_[3]{0x41564941u,0x53494445u,0x524f5645u};uint32_t phase_=0;
   uint32_t completed_[3]{},progressRevision_=0;
   uint8_t frontier_[16]{};
-  Metrics metrics_;bool paused_=false,help_=false,frameActive_=false;
+  Metrics metrics_;bool paused_=false,help_=false,frameActive_=false,restartArmed_=false;
   Status frameStatus_{};char title_[44]{},progress_[16]{},detail_[48]{};
 #if TANGENT_ONLY < 0 || TANGENT_ONLY == 0
   char navigation_[56]{}; // frame-owned flight objective/target instruments

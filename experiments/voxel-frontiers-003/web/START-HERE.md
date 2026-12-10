@@ -17,8 +17,8 @@ from that held region to jump. Releasing and tapping ACTION operates a mechanism
 or a ladder. E/checkpoint recovery is a deliberate fallback, not part of either
 qualified ordinary route.
 
-The west valve on the upper cistern gallery sends water east. This opens the
-west lower sluice and closes the east lower sluice. The wheelhouse valve at the
+The west valve on the upper cistern gallery sends water east. This opens both the
+west lower sluice and its upper hydraulic shutter, and closes the east lower sluice. The wheelhouse valve at the
 eastern lower station raises the high middle bridge. A second use reverses either
 mechanism. The scene changes both its drawn water/lamps and its actual collision
 geometry. A closure overlapping the player is refused.
@@ -46,7 +46,8 @@ the supplied demonstrations; neither requires recovery or a position setter.
 The lower route crosses a stepped cistern depression and a raised apron. The
 upper aqueduct is a genuine alternative over these occupied terrain forms.
 The cistern gauge, central counterweight and eastern wheelhouse are landmarks;
-valve/bridge state is also visible in the environment.
+valve/bridge state is also visible in the environment. The four-part restoration
+counter comprises three instruments and the raised bridge; archives are separate.
 
 ## Tideworks persistence and compatibility
 
@@ -55,9 +56,15 @@ present. It preserves all old completion bits, settings and seeds, plus Tidework
 instruments, reversible mechanism state, archives and a validated safe checkpoint.
 Reloading resumes at that checkpoint, not at an arbitrary midair position.
 Changing games retains Tideworks progress. Restart explicitly clears this
-expedition and requires confirmation after progress exists in the browser.
+expedition and requires confirmation after progress exists in the browser. The
+on-canvas menu requires a second deliberate tap; Resume, another menu action or
+focus loss cancels the pending restart without replacing the journal.
 
-Old 002 version-1 journals import directly. A completed 002 Sideworld campaign
+Old 002 version-1 journals import directly. The first published 003 recipe is also
+accepted. If that earlier recipe saved an eastern checkpoint while west flow was
+closed, the new recipe resumes safely at the west valve, preserving all restoration
+and archive flags. Newly written recipe-2 records reject that unreachable combination
+instead of silently placing a player behind closed shutters. A completed 002 Sideworld campaign
 continues into Tideworks. **Export progress** retains everything for 003;
 **002 compatibility** deliberately removes the new record and ninth-stage bit,
 mapping the active ninth stage to the last supported 002 stage. Keep the regular
@@ -67,7 +74,9 @@ key is only read as a migration fallback and is never overwritten by 003.
 ## The Roofed Atlas — real volume and two elevations
 
 Open **Explore The Roofed Atlas** from the front page. This is a separate playable
-native/WASM research game. There is no cave ESP32 firmware in this distribution.
+native/WASM research game. A separately packaged CYD research image is also
+available for explicit owner evaluation; its physical timing, heap margin and
+touchscreen acceptance remain unrun.
 Its world contains a low field camp, a vaulted mineral nave, a roofed high bridge,
 a lower eastern pump chamber, a loft, and a western return tunnel.
 
@@ -105,8 +114,8 @@ gate completion. Completion leaves the volume open for exploration.
 
 The cave's independent 64-byte CAV3 journal retains instruments, archives, speed
 and a safe instrument checkpoint. Export/import is separate from the three-game
-journal. Invalid data is rejected without changing the live game; an invalid
-stored journal is preserved and blocks automatic overwrite until valid import
+journal. Invalid data is rejected without changing the live game. In the browser,
+an invalid stored journal is preserved and blocks automatic overwrite until valid import
 or deliberate restart. Browser restart asks for confirmation after progress;
 the in-image menu requires a second deliberate tap. A cancelled restart retains
 the previous journal exactly.

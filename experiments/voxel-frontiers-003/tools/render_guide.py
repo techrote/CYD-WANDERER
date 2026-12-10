@@ -12,6 +12,8 @@ def render(text):
     output = []
     paragraph = []
     table = []
+    items = []
+    ordered = False
     def flush():
         if paragraph:
             output.append('<p>' + inline(' '.join(paragraph)) + '</p>')
@@ -23,8 +25,20 @@ def render(text):
             output.extend('<tr>'+''.join('<td>'+inline(c.strip())+'</td>' for c in row)+'</tr>' for row in body)
             output.append('</tbody></table></div>')
             table.clear()
+        if items:
+            tag = 'ol' if ordered else 'ul'
+            output.append('<'+tag+'>'+''.join('<li>'+inline(item)+'</li>' for item in items)+'</'+tag+'>')
+            items.clear()
     for line in text.splitlines():
-        if line.startswith('#'):
+        entry = re.match(r'^(\d+\.|[-*])\s+(.*)', line)
+        if entry:
+            next_ordered = entry.group(1)[0].isdigit()
+            if paragraph or table or (items and next_ordered != ordered): flush()
+            ordered = next_ordered
+            items.append(entry.group(2))
+        elif items and line.startswith('  '):
+            items[-1] += ' ' + line.strip()
+        elif line.startswith('#'):
             flush()
             level = len(line) - len(line.lstrip('#'))
             output.append(f'<h{level}>'+inline(line[level:].strip())+f'</h{level}>')
@@ -34,7 +48,7 @@ def render(text):
         elif not line.strip():
             flush()
         else:
-            if table: flush()
+            if table or items: flush()
             paragraph.append(line.strip())
     flush()
     return '\n'.join(output)

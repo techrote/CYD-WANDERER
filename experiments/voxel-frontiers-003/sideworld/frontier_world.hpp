@@ -18,6 +18,7 @@ inline void apply(World& w, uint8_t switches) {
     const bool east = (switches & 1u) != 0;
     const bool bridge = (switches & 2u) != 0;
     w.rectangle(200, 70, 203, 80, east ? 0 : 8);
+    w.rectangle(200, 32, 203, 44, east ? 0 : 8); // linked high shutter prevents an unearned bypass
     w.rectangle(362, 70, 365, 80, east ? 8 : 0);
     w.rectangle(240, 44, 270, 46, bridge ? 6 : 0);
     for(int x=96;x<172;++x) w.set(x,floorAt(x)-1,east ? 0 : ShallowWaterMaterial);
@@ -53,6 +54,12 @@ inline void generate(World& w, uint32_t seed) {
     w.rectangle(192,44,208,46,6);w.rectangle(350,44,375,46,6);
     w.rectangle(192,32,208,44,0);
     w.rectangle(44,66,74,69,4);w.rectangle(248,19,263,25,5);
+    // Native-view compositions: the high bridge's occupied truss and abutments
+    // remain above the route-clearance band; the low wheel housing remains above
+    // a walking body's swept top. These are real geometry, not collision masks.
+    w.rectangle(235,25,275,28,6);w.rectangle(235,28,239,34,4);w.rectangle(271,28,275,34,4);
+    for(int x=239;x<271;++x){const int bay=(x-239)%16;const int y=28+std::min(bay,15-bay)*5/7;w.set(x,y,7);w.set(x,y+1,7);}
+    w.rectangle(446,60,475,62,6);w.rectangle(446,62,449,65,4);w.rectangle(467,62,471,73,4);
     // A continuous ten-cell clearance band prevents decorative supports from
     // severing the upper route; all columns remain substantial below the deck.
     w.rectangle(78,34,432,44,0);

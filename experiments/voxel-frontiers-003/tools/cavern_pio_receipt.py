@@ -1,0 +1,66 @@
+"""Pinned optional research build identity and linked resource receipt."""
+Import('env')
+from pathlib import Path
+import json
+import platform
+import subprocess
+import sys
+import time
+
+root = Path(env.subst('$PROJECT_DIR'))
+sys.path.insert(0, str(root / 'tools'))
+from cavern_identity import inputs, fingerprint, git, digest
+from cavern_resources import inspect_cavern
+
+initial = inputs()
+identity = fingerprint(initial)
+out = Path(env.subst('$BUILD_DIR'))
+out.mkdir(parents=True, exist_ok=True)
+header = out / 'cavern_build_identity.hpp'
+contents = '#pragma once\n#define CAVERN_SOURCE_SHA256 "' + identity + '"\n'
+if not header.exists() or header.read_text() != contents:
+    header.write_text(contents)
+env.Append(CPPPATH=[str(out)])
+
+
+def completed(source, target, env):
+    if inputs() != initial:
+        raise RuntimeError('Research source changed during compilation')
+    binary = out / 'firmware.bin'
+    if identity.encode() not in binary.read_bytes():
+        raise RuntimeError('Linked cave firmware lost its full source fingerprint')
+    resources = out / 'resources.json'
+    resources.write_text(json.dumps(inspect_cavern(out / 'firmware.elf'), indent=2) + '\n')
+    outputs = [p for p in out.iterdir() if p.is_file() and p.suffix in ('.bin', '.elf', '.map')]
+    outputs.append(resources)
+    compiler = env.WhereIs(env.subst('$CXX')) or env.subst('$CXX')
+    resolved_packages = {}
+    platform_owner = env.PioPlatform()
+    for name in ('framework-arduinoespressif32', 'toolchain-xtensa-esp32', 'tool-esptoolpy', 'tool-scons'):
+        manifest = Path(platform_owner.get_package_dir(name)) / 'package.json'
+        value = json.loads(manifest.read_text())
+        resolved_packages[name] = {'version': value['version'], 'manifest_sha256': digest(manifest)}
+    platform_manifest = Path(platform_owner.get_dir()) / 'platform.json'
+    resolved_packages['espressif32'] = {'version': json.loads(platform_manifest.read_text())['version'],
+                                       'manifest_sha256': digest(platform_manifest)}
+    receipt = {
+        'format': 1, 'target': 'cavern-research-firmware',
+        'commit': git('rev-parse', 'HEAD'), 'tree': git('rev-parse', 'HEAD^{tree}'),
+        'dirty': bool(git('status', '--porcelain', '--', '.')),
+        'source_sha256': identity, 'inputs': initial,
+        'outputs': {p.name: digest(p) for p in outputs},
+        'compiler': subprocess.check_output([compiler, '--version'], text=True).splitlines()[0],
+        'resolved_packages': resolved_packages,
+        'environment': env.subst('$PIOENV'), 'host': platform.platform(),
+        'utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        'qualification': {
+            'cpu_hz': 240000000, 'lcd_spi_hz': 40000000, 'flash_bytes': 4194304,
+            'psram_required': False, 'physical_operations': [],
+            'physical_acceptance': 'NOT RUN', 'scope': 'Compiled/linked separate experimental image only',
+        },
+    }
+    (out / 'build-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+    print('Source-bound optional cave research image: ' + str(binary))
+
+
+env.AddPostAction('$BUILD_DIR/' + '$' + '{PROGNAME}.bin', completed)

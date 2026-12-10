@@ -76,7 +76,8 @@ void Cavern::build(){
   else if(x<7&&z>17&&y==2)set(x,y,z,4);
  }
  // Camp and lower-corridor route marks have physical coordinates and stable ink.
- for(int x=3;x<=5;++x)for(int z=3;z<=5;++z)set(x,0,z,6);for(int x=11;x<18;x+=2)set(x,0,6,3);
+ for(int x=3;x<=5;++x)for(int z=3;z<=5;++z)set(x,0,z,6);
+ for(int x=11;x<18;x+=2)set(x,0,6,3);
 }
 void Cavern::reset(){
  state_=Pose{};previous_=state_;cruise_=2.1f;ticks_=revision_=frameSteps_=0;collisions_=0;
@@ -176,7 +177,7 @@ uint8_t Cavern::rayColor(const RayHit& h,float x,float y,float z,float dx,float 
  }
  return uint8_t(std::min<unsigned>(7,material)*32+(edge?3:h.axis)*8+unsigned(clamp(int(h.distance/3.f),0,7)));
 }
-void Cavern::prepare(float alpha){
+void Cavern::prepare(float alpha,void (*service)(void*),void* context){
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
  const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
  const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
@@ -188,6 +189,7 @@ void Cavern::prepare(float alpha){
    const auto hit=ray(x,eye,z,dx,dy,dz);frameSteps_+=hit.steps;maxRaySteps_=std::max(maxRaySteps_,hit.steps);
    image_[py*RenderWidth+px]=rayColor(hit,x,eye,z,dx,dy,dz);
   }
+  if(service&&(py&3)==3)service(context);
  }
 }
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{

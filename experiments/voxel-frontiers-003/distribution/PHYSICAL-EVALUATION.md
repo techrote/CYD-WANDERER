@@ -89,7 +89,10 @@ explicit owner authorization before any hardware operation.
 | Original campaigns | Repeat a representative flight, Sideworld and Mesa journey | Original completion and recovery semantics intact | NOT RUN |
 | Same-scene timing | Match pose/quality/object count and capture separate tick, prepare, raster, transfer and join phases | No host-FPS inference; wall grazing logged separately from compute | NOT RUN |
 | Runtime resources | Measure free/minimum heap, largest block, task stack high-water marks and DMA ownership | Actual no-PSRAM margin under prolonged travel and transitions | NOT RUN |
-| Roofed Atlas | Evaluate only native/browser package | No fourth production firmware or physical performance claim | NOT APPLICABLE |
+| Roofed Atlas ordinary controls | On a separately authorized research-image board, traverse both levels, all three ladders, both objective orders and the camp return | Steering after pitch, deliberate stop/reverse, visible openings, real roofs, no collisions through decks | NOT RUN |
+| Roofed Atlas frame service | Collect ray count, projection/service, raster/transfer and completed intervals in nave, tunnel and bridge views | Exactly30 projection services; input gaps/drops and dropped ticks measured independently of travel | NOT RUN |
+| Roofed Atlas CAV3 persistence | Save each instrument and both archive states; use separate namespace and explicit owner-directed restart/power tests | Readback, fallback, prior journals and production campaign namespaces preserved | NOT RUN |
+| Roofed Atlas recovery | Exercise held contact through pause, overflow recovery and the two-tap menu restart | Actual release required after invalid acquisition; cancelled restart retains journal | NOT RUN |
 
 The owner should assess readability at native 320×240, comfortable touch pressure,
 scene transitions, release/focus semantics and long traversal before any promotion.

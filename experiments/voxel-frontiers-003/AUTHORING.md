@@ -27,7 +27,9 @@ load validates identity/capacity before replacing the mode. Frame preparation
 and row workers finish synchronously; DMA strips have a single explicit borrower.
 New code must not allocate during a tick, projection or row render.
 
-The device defaults to one mode per image through TANGENT_ONLY. Host/browser
+The three default device images select one mode through TANGENT_ONLY. The optional
+Roofed Atlas research environment links its own Session adapter and separate CAV3
+Preferences namespace; it does not enlarge the three-game union. Host/browser
 builds may select all modes, sharing one union arena. Browser RGBA conversion
 storage is host-only. Do not introduce a device RGB565 framebuffer or another
 large resident terrain cache without a measured and tested budget.
@@ -94,7 +96,7 @@ verified-port tooling. Physical operation is excluded from this mission.
 ## Tideworks recipes and reversible validation
 
 `sideworld/frontier_world.hpp` owns geometry and linked state. `floorAt` defines
-physical cistern/apron changes. `apply` changes both sluice gates, shallow-water
+physical cistern/apron changes. `apply` changes both west shutter openings, the east sluice, shallow-water
 cells and the actual high bridge; never overwrite a ladder with water. The upper
 clearance band is a deliberate route invariant, not a renderer mask. Every
 checkpoint must be body-clear and supported in all four switch configurations.
@@ -124,7 +126,37 @@ is introduced. `Session` owns production input routing, fixed-step time, frame
 ownership and focus recovery. Its browser JavaScript supplies DOM acquisition and
 presentation, not a substitute simulation.
 
+`Cavern::prepare` and `Session::beginFrame` accept an optional acquisition-only
+service callback and context. It runs exactly once after each four internal
+rows, including the final row group. Session sets its frame fence before the
+first ray; input dispatch, time advancement, pause, reset and journal import
+remain rejected until presentation has joined and `endFrame` releases ownership.
+The default null callback and serviced path must match every pixel and work
+counter at the same pose. The 61,440-cell-work bound between callbacks is not a
+hardware timing guarantee. Queue acquisition may happen there; dispatch and
+durable journal writes belong after the completed presentation.
+
 `cavern/record_frontiers.cpp` records complete journeys using the production key
 router. Its cave look-arounds are actual held turn/pitch keys with the brake held.
 They alter real simulation time and are labelled separately from the shortest
-qualification routes. Frame hashes and control traces accompany encoded video.
+qualification routes. The illustrated upper-first film also spends 120 ordinary
+braked turn/look ticks orienting toward the camp doorway before its final inspect
+action; the shortest route and production game behavior are unchanged. Frame hashes and control traces accompany encoded video.
+
+
+## Hydraulic shutter recoverability
+
+The diversion must matter physically: both lower and upper west openings share the
+flow state, so the previous upper bypass is closed. The ordinary withheld-action
+witness reaches the valve, declines diversion, tries walking/jumping through the
+upper shutter, returns to operate the valve and then crosses. Action away from the
+valve cannot close a shutter remotely.
+
+The frontier record keeps its 16-byte extent; byte3 is recipe identity. Recipe1
+(first published 003) remains readable. Its closed-west/eastern-checkpoint case
+resumes at the west valve with all mechanism, instrument and archive flags intact.
+Recipe2 rejects that impossible checkpoint combination and checks that an instrument
+checkpoint has its matching instrument flag. A 24-case save-state matrix completes
+every accepted/migrated case through production keyboard input, while separately
+rejecting the eight impossible recipe2 cases. No position setter participates in
+the post-load continuation.

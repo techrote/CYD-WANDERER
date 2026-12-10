@@ -106,23 +106,27 @@ bool Engine::select(Mode m,uint8_t scene,uint32_t seed){
  scene=uint8_t(scene%sceneCount());scenes_[unsigned(mode_)]=scene;seeds_[unsigned(mode_)]=seed;
  visit([&](auto& v){v.reset(scene,seed);});
 #if TANGENT_ONLY < 0 || TANGENT_ONLY == 1
- if(mode_==Mode::Sideworld&&scene==8&&frontier_[0])storage_.sideworld.importFrontier(frontier_,sizeof(frontier_));
+ if(mode_==Mode::Sideworld&&scene==8&&frontier_[0]){
+  storage_.sideworld.importFrontier(frontier_,sizeof(frontier_));
+  storage_.sideworld.exportFrontier(frontier_,sizeof(frontier_)); // publish any safe recipe migration immediately
+ }
 #endif
- paused_=help_=false;phase_=0;input_.mode(mode_);input_.expeditionActions(scene>=(mode_==Mode::Isometric?1:3));input_.modal(false);++metrics_.transitions;++progressRevision_;return true;
+ paused_=help_=restartArmed_=false;phase_=0;input_.mode(mode_);input_.expeditionActions(scene>=(mode_==Mode::Isometric?1:3));input_.modal(false);++metrics_.transitions;++progressRevision_;return true;
 }
 bool Engine::selectMode(Mode m){if(!supported(m))return false;return select(m,scenes_[unsigned(m)],seeds_[unsigned(m)]);}
 bool Engine::restart(){if(!mutableNow())return false;if(mode_==Mode::Sideworld&&scenes_[1]==8)std::memset(frontier_,0,sizeof(frontier_));return select(mode_,scenes_[unsigned(mode_)],seeds_[unsigned(mode_)]);}
 bool Engine::nextScene(){return select(mode_,uint8_t((scenes_[unsigned(mode_)]+1)%sceneCount()),seeds_[unsigned(mode_)]);}
-bool Engine::pause(bool v){if(!mutableNow())return false;paused_=v;help_=false;phase_=0;input_.modal(v);if(v)visit([](auto& m){m.cancelInput();});return true;}
+bool Engine::pause(bool v){if(!mutableNow())return false;paused_=v;help_=restartArmed_=false;phase_=0;input_.modal(v);if(v)visit([](auto& m){m.cancelInput();});return true;}
 void Engine::menu(){if(!mutableNow())return;if(help_){help_=false;input_.modal(true);return;}pause(!paused_);}
 void Engine::help(){if(!mutableNow())return;pause(true);help_=true;}
 void Engine::focusLost(){if(!mutableNow())return;pause(true);input_.cancel();for(unsigned k=0;k<unsigned(Key::Count);++k)input_.key(Key(k),false);input_.pointer(false,0,0);}
 void Engine::key(Key k,bool down){if(mutableNow())input_.key(k,down);}
 void Engine::pointer(bool down,int x,int y,bool valid){if(!mutableNow())return;const bool accepted=valid&&x>=0&&x<Width&&y>=0&&y<Height;input_.pointer(down,x,y,accepted);if(!accepted)visit([](auto& m){m.cancelInput();});const auto c=input_.command();if(c!=UiCommand::None)command(c);}
 void Engine::command(UiCommand c){
+ if(c!=UiCommand::Restart)restartArmed_=false;
  if(help_){if(c!=UiCommand::None){help_=false;input_.modal(true);}return;}
  switch(c){case UiCommand::Menu:menu();break;case UiCommand::Resume:pause(false);break;
- case UiCommand::Restart:restart();break;case UiCommand::NextScene:nextScene();break;
+ case UiCommand::Restart:if(mode_==Mode::Sideworld&&scenes_[1]==8&&!restartArmed_)restartArmed_=true;else restart();break;case UiCommand::NextScene:nextScene();break;
  case UiCommand::Quality:quality(Quality((unsigned(settings().quality)+1)%3));break;
  case UiCommand::Calm:calm(!settings().calm);break;case UiCommand::Help:help();break;default:break;}
 }
@@ -209,7 +213,7 @@ void Engine::drawOverlay(int y,int x,int n,uint16_t* out)const{
  else{rows[0]="TAP VISIBLE GROUND: DRIVE";rows[1]="WASD: SCREEN-RELATIVE DRIVE";rows[2]="SPACE: SURVEY NEARBY RELAY";rows[3]="SHIFT: STOP   E: RETURN CAMP";rows[4]="RAMPS CONNECT THE TERRACES";rows[5]="SURVEY RELAYS THEN RETURN";rows[6]="CLIFFS BLOCK DIRECT ROUTES";rows[7]="BOOT OR ESC: BACK";}
  for(int i=0;i<8;++i)text(y,x,n,out,24,55+i*17,rows[i],ink,45);
  return;}
- const char* rows[6]={"RESUME","NEXT SCENE","RESTART SCENE","QUALITY","CALM MOTION","CONTROLS"};
+ const char* rows[6]={"RESUME","NEXT SCENE",restartArmed_?"TAP AGAIN TO RESTART":"RESTART SCENE","QUALITY","CALM MOTION","CONTROLS"};
  const char* qualities[]={"REFERENCE","BALANCED","FAST"};
  for(int r=0;r<6;++r){fill(y,x,n,out,30,32+r*32,260,28,panel);text(y,x,n,out,44,42+r*32,rows[r],ink);
  if(r==3)text(y,x,n,out,164,42+r*32,qualities[unsigned(settings().quality)],accent);

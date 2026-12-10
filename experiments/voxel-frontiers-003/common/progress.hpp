@@ -11,8 +11,12 @@ struct CampaignProgress {
  static bool validFrontier(const uint8_t* p,size_t n){
   if(!p||n!=16)return false;
   if(p[0]==0){for(unsigned i=0;i<16;++i)if(p[i])return false;return true;}
-  if(p[0]!='F'||p[1]!='R'||p[2]!=1||p[3]!=1||p[4]>3||p[5]>7||p[6]>15||p[7]>1||p[8]>=6)return false;
-  if(p[7]&&p[5]!=7)return false;
+  if(p[0]!='F'||p[1]!='R'||p[2]!=1||(p[3]!=1&&p[3]!=2)||p[4]>3||p[5]>7||p[6]>15||p[7]>1||p[8]>=6)return false;
+  if(p[7]&&(p[5]!=7||p[4]!=2))return false;
+  if((p[8]==2&&!(p[5]&1))||(p[8]==3&&!(p[5]&2))||(p[8]==5&&!(p[5]&4)))return false;
+  // Recipe2 cannot save east of a closed pair of west shutters. Recipe1 is
+  // accepted for explicit safe-checkpoint migration in Sideworld::importFrontier.
+  if(p[3]==2&&!(p[4]&1)&&p[8]>=2)return false;
   for(unsigned i=9;i<16;++i)if(p[i])return false;
   return true;
  }

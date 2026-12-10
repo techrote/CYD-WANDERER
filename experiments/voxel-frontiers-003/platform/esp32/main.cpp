@@ -50,7 +50,7 @@ void setup(){
  else if(progressStore.restored())Serial.println("Verified expedition progress restored; selected stage restarts at camp.");
  if(!progressStore.restored())game->continueExpedition();
  ready=true;lastUs=micros();ledcWrite(0,200);
- Serial.println("CYD-WANDERER VOXEL EXPEDITIONS 002 / EXPERIMENTAL DRAFT HOLD");Serial.printf("resource_schema=%u engine=%u mode=%u loop_stack=%u worker_stack=%u\n",unsigned(tangent_resource_descriptor.version),unsigned(tangent_resource_descriptor.engine_bytes),unsigned(tangent_resource_descriptor.mode_storage_bytes),unsigned(tangent_resource_descriptor.loop_stack_bytes),unsigned(tangent_resource_descriptor.worker_stack_bytes));Serial.println("? status | p pause | r restart | n next scene | q quality | c calm | h help | t row worker | v projection worker");status();
+ Serial.println("CYD-WANDERER VOXEL FRONTIERS 003 / EXPERIMENTAL DRAFT HOLD");Serial.printf("resource_schema=%u engine=%u mode=%u loop_stack=%u worker_stack=%u\n",unsigned(tangent_resource_descriptor.version),unsigned(tangent_resource_descriptor.engine_bytes),unsigned(tangent_resource_descriptor.mode_storage_bytes),unsigned(tangent_resource_descriptor.loop_stack_bytes),unsigned(tangent_resource_descriptor.worker_stack_bytes));Serial.println("? status | p pause | r restart | n next scene | q quality | c calm | h help | t row worker | v projection worker");status();
 }
 void loop(){
  if(!ready){delay(20);return;}poll(nullptr);dispatch();

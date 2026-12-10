@@ -194,6 +194,11 @@ def recording_title(folder,path):
       "sideworld":{"3":"Glass Strata","7":"Lantern Engine Vault"},
       "mesa":{"1":"Copper Delta","3":"Signal Foundry"}}
     stem=path.stem
+    if folder=="frontiers":
+        return {"sideworld-0":"Tideworks Return — complete high bridge return",
+                "sideworld-1":"Tideworks Return — complete lower service return",
+                "cavern-0":"The Roofed Atlas — upper-first journey with ordinary look-arounds",
+                "cavern-1":"The Roofed Atlas — complete lower-first journey"}.get(path.parent.name,stem)
     if folder=="flight" and stem.startswith("aviator-"):
         _,scene,kind=stem.split("-",2)
         label={"keys":"complete keyboard flight","pointer":"complete single-contact flight",
@@ -214,15 +219,22 @@ def recording_title(folder,path):
 
 def gallery(replays):
     parts=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frontier field recordings</title><style>body{max-width:1080px;margin:auto;padding:24px;background:#0b1620;color:#dcebe8;font:16px/1.6 system-ui}a{color:#8ee7ca}h2{margin-top:3rem}img{max-width:100%;height:auto;image-rendering:pixelated}video{width:640px;max-width:100%;background:#000}figure{margin:24px 0;padding:16px;border:1px solid #29424b}small{color:#a2b6bb}li{margin:.5rem 0}</style><body><a href="../index.html">Return to Frontier Lab</a><h1>Field recordings &amp; route library</h1><p>Every frame below comes from the actual C++ RGB565 renderer. Complete journeys use ordinary keyboard or single-contact input. These native recordings run at a declared capture cadence; they do not measure physical CYD display performance.</p><p>PNG atlases preserve native pixels. MP4 and GIF copies are compressed previews. Exact source, frame hashes, raw control traces and producer commands accompany each set.</p><h2>Twenty-one authored scenes</h2><a href="atlas/native-atlas.png"><img src="atlas/native-atlas.png" alt="Native 320 by 240 opening captures of all twenty-one scenes"></a>']
-    for folder,title,scope in [("flight","Voxel Aviator","Five full flights, optional single-contact run, stationary and slow-motion probes."),("sideworld","Voxel Sideworld","Two complete journeys, shorter traversal excerpts, actual ceilings and shafts, and a slow camera/parallax probe. The captions distinguish each recording."),("mesa","Relay Mesa","Connected terrace expeditions and visible-top navigation."),("frontiers","Tideworks Return and The Roofed Atlas","Complete ordinary-input journeys with deliberately recorded cave look-arounds. The cave remains native/WASM research, separate from production firmware."),("cave","Retained roofed voxel research","Bounded native geometry prototype. Separate from the three firmware games; target and physical acceptance remain unqualified.")]:
+    for folder,title,scope in [("flight","Voxel Aviator","Five full flights, optional single-contact run, stationary and slow-motion probes."),("sideworld","Voxel Sideworld","Two complete journeys, shorter traversal excerpts, actual ceilings and shafts, and a slow camera/parallax probe. The captions distinguish each recording."),("mesa","Relay Mesa","Connected terrace expeditions and visible-top navigation."),("frontiers","Tideworks Return and The Roofed Atlas","Complete ordinary-input journeys with deliberately recorded cave look-arounds. The cave also has a separately packaged optional CYD research image; physical timing and owner acceptance remain unrun."),("cave","Retained roofed voxel research","Bounded native geometry prototype. Separate from the three firmware games; target and physical acceptance remain unqualified.")]:
         parts.append("<h2>"+title+"</h2><p>"+scope+"</p>")
         for path in sorted((OUT/folder).rglob("*.mp4")):
             rel=html.escape(path.relative_to(OUT).as_posix(),quote=True)
-            parts.append('<figure><figcaption>'+html.escape(recording_title(folder,path))+'</figcaption><video controls preload="none" src="'+rel+'"></video><p><a href="'+rel+'">Open recording</a></p></figure>')
+            final=''
+            if folder=="frontiers":
+                views=sorted(path.parent.glob("view-*.png"),key=lambda p:int(p.stem.split("-")[-1]))
+                if views:
+                    native=html.escape(views[-1].relative_to(OUT).as_posix(),quote=True)
+                    final='<p>Actual final 320×240 frame:</p><a href="'+native+'"><img width="320" height="240" src="'+native+'" alt="Completed journey in the native C++ renderer"></a>'
+            parts.append('<figure><figcaption>'+html.escape(recording_title(folder,path))+'</figcaption><video controls preload="none" src="'+rel+'"></video><p><a href="'+rel+'">Open recording</a></p>'+final+'</figure>')
         atlases=[p for p in (OUT/folder).rglob("*.png") if "atlas" in p.name or "contact" in p.name]
         for path in sorted(atlases):
             rel=html.escape(path.relative_to(OUT).as_posix(),quote=True)
-            parts.append('<p><a href="'+rel+'">'+html.escape(path.stem)+'</a></p>')
+            label=(path.parent.name+" — "+path.stem) if folder=="frontiers" else path.stem
+            parts.append('<p><a href="'+rel+'">'+html.escape(label)+'</a></p>')
     parts.append('<h2>Play these routes in the live core</h2><p>Save a JSON replay below, return to the lab, choose Load replay, and select it. Playback uses the actual game controllers at 60 simulation ticks per second. Pause or stop at any time. The files contain input events, never a position or progress setter.</p><ul>')
     for item in replays:
         rel=html.escape(item["file"],quote=True)

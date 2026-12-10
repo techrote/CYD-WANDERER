@@ -22,7 +22,7 @@ class Session {
  }
 public:
  Session(){reset();}
- const Cavern& game()const{return game_;}bool paused()const{return paused_;}uint32_t dropped()const{return dropped_;}
+ const Cavern& game()const{return game_;}bool paused()const{return paused_;}bool frameActive()const{return frame_;}uint32_t dropped()const{return dropped_;}
  float alpha()const{return float(phase_)/1000000.f;}
  bool reset(){if(frame_)return false;game_.reset();phase_=0;paused_=help_=restartArmed_=false;input_.mode(Mode::Aviator);input_.modal(false);return true;}
  bool pause(bool value){if(frame_)return false;paused_=value;help_=restartArmed_=false;phase_=0;input_.modal(value);if(value)game_.cancelInput();return true;}
@@ -34,7 +34,7 @@ public:
  void speed(float value){if(!frame_){game_.cruiseSpeed(value);input_.fence();}}
  bool save(uint8_t* p,size_t n)const{return game_.exportProgress(p,n);}
  bool load(const uint8_t* p,size_t n){if(frame_)return false;if(!game_.importProgress(p,n))return false;phase_=0;input_.fence();return true;}
- bool beginFrame(float a){if(frame_)return false;frame_=true;game_.prepare(paused_?1:a);return true;}
+ bool beginFrame(float a,void (*service)(void*)=nullptr,void* context=nullptr){if(frame_)return false;frame_=true;game_.prepare(paused_?1:a,service,context);return true;}
  void endFrame(){frame_=false;}
  void renderRow(int y,int x,int n,uint16_t* out)const{
   if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x)return;

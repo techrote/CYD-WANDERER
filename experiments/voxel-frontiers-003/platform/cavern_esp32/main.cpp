@@ -1,0 +1,196 @@
+#include "../esp32/board.hpp"
+#include "../esp32/resource_descriptor.hpp"
+#include "progress_store.hpp"
+#include "../../common/resources.hpp"
+#include "visions/display/esp32.h"
+#include <esp_heap_caps.h>
+#include <esp_timer.h>
+#include <new>
+
+#if defined(ARDUINO_ARCH_ESP32)
+#include "cavern_build_identity.hpp"
+#endif
+#ifndef CAVERN_SOURCE_SHA256
+#define CAVERN_SOURCE_SHA256 "host-witness"
+#endif
+
+namespace {
+using tangents::cavern::Session;
+tangents::board::Display lcd;
+tangents::board::Touch touch;
+Session* game = nullptr;
+visions::display::Pipeline pipeline;
+visions::display::LovyanStreamSink sink(lcd);
+visions::display::SerialRows serialRows;
+visions::display::Esp32Rows worker;
+visions::display::FrameStats stats;
+visions::Palette palette{};
+tangents::StartupResources resources;
+tangents::cavern_board::ProgressStore progressStore;
+uint16_t* strips[2]{};
+constexpr unsigned StripRows = 8;
+bool ready = false, touchReady = false, overflow = false, parallelRows = true;
+uint32_t frames = 0, lastUs = 0, lastTouchMs = 0, maxTouchGap = 0, inputDrops = 0;
+uint32_t projectionUs = 0, serviceUs = 0, serviceCalls = 0, bootstrapUs = 0, intervalUs = 0, lastPresentUs = 0;
+uint32_t simulationUs = 0, inputDispatchUs = 0, persistenceUs = 0;
+tangents::board::TouchSample queue[tangents::board::TouchQueueCapacity];
+uint8_t rd = 0, wr = 0;
+
+void* allocateResource(size_t bytes, bool dma, void*) {
+  return heap_caps_malloc(bytes, MALLOC_CAP_INTERNAL | (dma ? MALLOC_CAP_DMA : MALLOC_CAP_8BIT));
+}
+void releaseResource(void* p, void*) { heap_caps_free(p); }
+struct Scene final : visions::Scene {
+  const visions::SceneInfo& info() const override {
+    static const visions::SceneInfo i = {"roofed-atlas", "The Roofed Atlas", "Research", "", "", "", {"", "", ""}, 0, 0};
+    return i;
+  }
+  bool init(visions::Arena&, uint32_t, unsigned) override { return true; }
+  void update(const visions::FrameContext&) override {}
+  void renderSpan(int x, int y, int count, uint16_t* out, const visions::RenderContext&) const override {
+    game->renderRow(y, x, count, out);
+  }
+  uint64_t stateHash() const override { return game ? game->game().stateHash() : 0; }
+} scene;
+
+void fail(const char* message) {
+  ready = false; progressStore.end(); worker.end();
+  if (game) { game->~Session(); game = nullptr; }
+  resources.reset(); strips[0] = strips[1] = nullptr;
+  Serial.printf("CYD-CAVERN ERROR: %s\n", message);
+  lcd.fillScreen(TFT_BLACK); lcd.setTextColor(TFT_ORANGE); lcd.setTextSize(1);
+  lcd.setCursor(12, 24); lcd.println("ROOFED ATLAS / RESEARCH"); lcd.println(message);
+  lcd.println("Details on serial at 115200."); ledcWrite(0, 180);
+}
+
+// Both projection and display hooks acquire/queue only. Dispatch happens after
+// all row work and both DMA strips have returned, outside Session's frame fence.
+void poll(void*) {
+  const uint32_t now = millis();
+  if (now - lastTouchMs < 8) return;
+  if (lastTouchMs) { const uint32_t gap = now - lastTouchMs; if (gap > maxTouchGap) maxTouchGap = gap; }
+  lastTouchMs = now;
+  if (!touchReady) return;
+  const auto sample = touch.sample();
+  const uint8_t next = uint8_t((wr + 1) % tangents::board::TouchQueueCapacity);
+  if (next == rd) { ++inputDrops; overflow = true; return; }
+  queue[wr] = sample; wr = next;
+}
+void projectionService(void*) {
+  const uint32_t start = micros();
+  poll(nullptr);
+  // One existing loop task yields after four internal rows. This deliberately
+  // adds 30 one-tick delays per frame; telemetry includes that scheduling cost.
+  delay(1); ++serviceCalls; serviceUs += micros() - start;
+}
+void dispatch() {
+  if (overflow) {
+    game->pause(true);
+    // Overflow does not prove that a physical finger lifted. Keep the router's
+    // invalid-acquisition fence until a real valid release sample arrives.
+    game->pointer(false, 0, 0, false); rd = wr; overflow = false; return;
+  }
+  while (rd != wr) {
+    const auto sample = queue[rd]; rd = uint8_t((rd + 1) % tangents::board::TouchQueueCapacity);
+    game->pointer(sample.down, sample.x, sample.y, sample.valid);
+  }
+}
+void status() {
+  if (!game) return;
+  const auto& cave = game->game(); const auto s = cave.status();
+  Serial.printf(
+    "{\"type\":\"cavern-research-status\",\"ticks\":%u,\"frames\":%u,\"complete\":%s,"
+    "\"x\":%.4f,\"y\":%.4f,\"z\":%.4f,\"speed\":%.4f,\"heading\":%.4f,\"pitch\":%.4f,"
+    "\"simulation_us\":%u,\"input_dispatch_us\":%u,\"persistence_us\":%u,"
+    "\"projection_us\":%u,\"projection_service_us\":%u,\"projection_service_calls\":%u,"
+    "\"raster_us\":%llu,\"display_transfer_wait_us\":%llu,\"present_us\":%llu,\"completed_interval_us\":%u,"
+    "\"frame_ray_steps\":%u,\"max_ray_steps\":%u,\"hard_ray_steps_limit\":1843200,"
+    "\"input_gap_ms_max\":%u,\"input_drops\":%u,\"dropped_ticks\":%u,\"bootstrap_us\":%u,"
+    "\"heap_free\":%u,\"heap_min\":%u,\"largest_internal_block\":%u,\"session_bytes\":%u,\"mode_bytes\":%u,"
+    "\"worker_ready\":%s,\"worker_stack_highwater\":%u,\"row_parallel\":%s}\n",
+    unsigned(s.ticks), unsigned(frames), s.complete ? "true" : "false",
+    double(s.x), double(s.y), double(s.z), double(s.speed), double(s.heading), double(s.pitch),
+    unsigned(simulationUs), unsigned(inputDispatchUs), unsigned(persistenceUs),
+    unsigned(projectionUs), unsigned(serviceUs), unsigned(serviceCalls),
+    (unsigned long long)stats.raster_us, (unsigned long long)stats.wait_us,
+    (unsigned long long)stats.present_us, unsigned(intervalUs),
+    unsigned(cave.frameSteps()), unsigned(cave.maxRaySteps()), unsigned(maxTouchGap),
+    unsigned(inputDrops), unsigned(game->dropped()), unsigned(bootstrapUs),
+    unsigned(ESP.getFreeHeap()), unsigned(ESP.getMinFreeHeap()),
+    unsigned(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+    unsigned(sizeof(Session)), unsigned(sizeof(tangents::cavern::Cavern)),
+    worker.ready() ? "true" : "false", worker.stackHighWaterBytes(),
+    parallelRows && worker.ready() ? "true" : "false");
+  Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
+    progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
+    progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
+}
+}
+
+void setup() {
+  const uint32_t start = micros();
+  Serial.begin(115200); pinMode(0, INPUT_PULLUP); pinMode(21, OUTPUT); digitalWrite(21, LOW);
+  ledcSetup(0, 5000, 8); ledcAttachPin(21, 0); ledcWrite(0, 0);
+  for (const int p : {4, 16, 17}) { pinMode(p, OUTPUT); digitalWrite(p, HIGH); }
+  if (!lcd.init()) { Serial.println("CYD-CAVERN LCD initialization failed"); return; }
+  lcd.setRotation(5); lcd.setColorDepth(16); lcd.setSwapBytes(false); lcd.initDMA(); lcd.fillScreen(TFT_BLACK);
+  if (lcd.width() != 320 || lcd.height() != 240) { fail("Unsupported LCD dimensions"); return; }
+  if (!resources.acquire(sizeof(Session), allocateResource, releaseResource, nullptr)) {
+    fail("Display/mode allocation failed"); return;
+  }
+  strips[0] = static_cast<uint16_t*>(resources.strip(0)); strips[1] = static_cast<uint16_t*>(resources.strip(1));
+  game = new(resources.mode()) Session;
+  visions::display::Config config; config.strip_rows = StripRows;
+  if (!pipeline.configure(config, strips[0], strips[1], 320 * StripRows)) {
+    fail("Display pipeline rejected buffers"); return;
+  }
+#if TANGENTS_PARALLEL_ROWS
+  worker.begin(tangent_resource_descriptor.worker_stack_bytes, 1, 0);
+#endif
+  touchReady = touch.begin();
+  if (!touchReady) { fail("Touch controller initialization failed"); return; }
+  if (!progressStore.begin(*game, millis())) Serial.println("Cave NVS unavailable; play remains available without durable save.");
+  else if (progressStore.error() != tangents::cavern_board::ProgressStore::Error::None)
+    Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
+  rd = wr = 0; overflow = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
+  Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
+  Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
+  Serial.println("? status | p pause/resume | t row worker; restart uses the two-tap touch menu");
+  status();
+}
+void loop() {
+  if (!ready) { delay(20); return; }
+  const uint32_t inputStart = micros();
+  poll(nullptr); dispatch();
+  static bool raw = false, stable = false; static uint32_t changed = 0;
+  const bool boot = digitalRead(0) == LOW; const uint32_t ms = millis();
+  if (boot != raw) { raw = boot; changed = ms; }
+  if (stable != raw && ms - changed >= 30) { stable = raw; if (stable) game->pause(!game->paused()); }
+  while (Serial.available()) {
+    const char c = char(Serial.read());
+    if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
+  }
+  inputDispatchUs = micros() - inputStart;
+  const uint32_t now = micros(); game->advance(now - lastUs); lastUs = now;
+  simulationUs = micros() - now;
+  serviceUs = serviceCalls = 0;
+  const uint32_t projectionStart = micros();
+  if (!game->beginFrame(game->alpha(), projectionService, nullptr)) { fail("Frame lifecycle rejected entry"); return; }
+  projectionUs = micros() - projectionStart;
+  auto& rows = parallelRows && worker.ready() ?
+    static_cast<visions::display::RowExecutor&>(worker) : static_cast<visions::display::RowExecutor&>(serialRows);
+  const bool ok = pipeline.present(scene, {palette, {}, -1}, sink, rows, stats,
+    {visions::display::esp32Micros, nullptr}, nullptr, {poll, nullptr});
+  game->endFrame();
+  if (!ok) { fail("Display transfer stopped safely"); return; }
+  ++frames;
+  const uint32_t completed = micros(); intervalUs = lastPresentUs ? completed - lastPresentUs : 0; lastPresentUs = completed;
+  // Durable writes occur only after the actual joined frame, never in either
+  // service callback. Readback is required before abandoning the older slot.
+  const uint32_t persistenceStart = micros();
+  const auto previous = progressStore.error();
+  if (progressStore.service(*game, millis())) Serial.println("Cave checkpoint saved and read back.");
+  else if (progressStore.error() != previous) Serial.printf("Cave save error %u; older valid slot retained.\n", unsigned(progressStore.error()));
+  persistenceUs = micros() - persistenceStart;
+  delay(1);
+}

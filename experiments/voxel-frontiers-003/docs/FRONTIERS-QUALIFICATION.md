@@ -15,16 +15,22 @@ New work lives only under experiments/voxel-frontiers-003 and its new workflow.
 - Tideworks: all four reversible states and safe anchors; both ordinary-control
   full routes; exact direct/production-key/single-contact authority; no recovery;
   fractional Reference/Balanced RGB565 parity; v1 migration, v2 checkpoint state,
-  corruption and malformed-state rejection.
+  corruption and malformed-state rejection; withheld-diversion shutter causality;
+  24 ordinary saved-state continuations and explicit recipe1→recipe2 recovery.
 - Roofed Atlas: genuinely layered volume, body clearance/support, swept ladders,
   independent fine-step ray oracle, bounded finite input and DDA, split-row guards,
   concurrent joined rows, upper-first/lower-first full routes through production
-  keyboard and one-contact dispatch, journals and focus recovery.
+  keyboard and one-contact dispatch, journals and focus recovery; four-row service
+  mutation fencing, exact serviced/null pixels and identical ray workloads.
 - Browser: all old routes plus new full DOM-keyboard routes; 1280/680-pixel layouts
   exercise actual pointer acquisition, pitch followed by turning, release retention
-  and focus loss; cancellation of restart preserves the live and saved record.
+  and focus loss; toolbar and on-canvas restart cancellation preserve the live and
+  saved record; normal-page localStorage survives reload, invalid stored records
+  are retained until recovery, and the 002 fallback key is never overwritten.
 - Firmware: three stock pinned ESP32 links, resource descriptors, component images,
-  ELF/application binding and arithmetic inspection. No cave firmware is advertised.
+  ELF/application binding and arithmetic inspection. The optional cave image has
+  its own isolated adapter, link receipt, source fingerprint, bounded frame
+  servicing and CAV3 Preferences tests; it is separately labelled research.
 - Packages: committed source dependencies, exact build/media/benchmark identities,
   two embedded C++/WASM modules, source reconstruction patch, independently verified
   inventories and fresh Linux/Windows Firefox/Chromium extraction runs in CI.

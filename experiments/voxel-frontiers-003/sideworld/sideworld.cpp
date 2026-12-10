@@ -585,7 +585,7 @@ uint16_t Sideworld::backgroundPixel(int x, int y) const {
                 color = blend(color, rgb565(57,68,97), unsigned(clamp(edge * 8.5f, 0.0f, 1.0f) * 256));
             }
         }
-    } else if (scene_ == 2 || scene_ == 5 || scene_ == 7 || scene_ == frontier::Scene) {
+    } else if (scene_ == 2 || scene_ == 5 || scene_ == 7) {
         const float worldX = float(x) + (settings_.calm ? 0.0f : view_.x * CellPixels * 0.16f);
         const int column = floorInt(worldX / 47.0f);
         const float local = worldX - float(column * 47);
@@ -605,6 +605,41 @@ uint16_t Sideworld::backgroundPixel(int x, int y) const {
         // parallax/calm settings. Analytic edge coverage follows subpixel motion.
         const float wx=view_.x+float(x)/CellPixels, wy=view_.y+float(y)/CellPixels;
         const auto ink=[&](uint16_t tint,float coverage){color=blend(color,tint,unsigned(clamp(coverage,0.f,1.f)*256));};
+        // Broad authored masonry bays replace the inherited screen-fixed skyline
+        // in this chapter. Their scale explains the depth of the lower service
+        // hall; the upper aqueduct opens onto the distant landscape above it.
+        if(wx>174&&wx<433&&wy>47&&wy<80){
+            ink(rgb565(33,56,64),.78f);
+            const float bay=std::fmod(wx-174.f,48.f),arch=(bay-24.f)*(bay-24.f)/400.f+(wy-77.f)*(wy-77.f)/784.f;
+            if(arch<1&&wy<77)ink(rgb565(9,27,38),clamp((1-arch)*10.f,0.f,.92f));
+            const float ring=std::abs(arch-1.f)*14.f;
+            if(ring<1.6f&&wy<77)ink(rgb565(62,84,86),clamp(1.6f-ring,0.f,.7f));
+            if(bay<1.2f||bay>46.8f)ink(rgb565(63,82,87),.62f);
+            if(wy>76.5f)ink(rgb565(29,70,73),.4f);
+        }
+        if(wx>6&&wx<74&&wy>64&&wy<80){
+            const float arch=(wx-39.f)*(wx-39.f)/900.f+(wy-80.f)*(wy-80.f)/196.f;
+            if(arch<1)ink(rgb565(14,36,43),clamp((1-arch)*10.f,0.f,.75f));
+            if(std::abs(arch-1.f)<.09f)ink(rgb565(62,86,81),.55f);
+        }
+        if(wx>124&&wx<149&&wy>23&&wy<43){
+            // Upper cistern gauge fits the actual valve view (world y22..52).
+            // Its waterline is driven by the same flow bit as both west shutters.
+            const float dx=(wx-136.f)*8.f,dy=(wy-33.f)*8.f,rr=dx*dx+dy*dy;
+            constexpr float radius=66.f;
+            if(rr<radius*radius){ink(rgb565(13,35,43),.95f);
+                if(wy>((switchMask_&1)?36.5f:30.5f))ink(rgb565(53,142,135),.76f);
+                if(std::abs(dx)<1.f||std::abs(dy)<1.f)ink(rgb565(119,153,139),.45f);
+            }
+            const float edge=std::abs(rr-radius*radius)/(2.f*radius);
+            if(edge<2.2f)ink(rgb565(176,139,86),clamp(2.2f-edge,0.f,.92f));
+            if((std::abs(wx-126.5f)<.45f||std::abs(wx-145.5f)<.45f)&&wy>26)ink(rgb565(96,130,122),.7f);
+        }
+        if(wx>226&&wx<287&&wy>24&&wy<46){
+            const float dx=(wx-253.f)*8.f,dy=(wy-30.f)*8.f,rr=dx*dx+dy*dy;
+            if(std::abs(rr-26.f*26.f)<75.f)ink(rgb565(150,133,90),.85f);
+            if((std::abs(wx-251.f)<.2f||std::abs(wx-255.f)<.2f)&&wy>30)ink(rgb565(112,130,122),.75f);
+        }
         if(wx>77&&wx<177&&wy>47&&wy<80){
             ink(rgb565(26,58,63),.72f);
             const float bay=std::fmod(wx-78.f,24.f), arch=(bay-12.f)*(bay-12.f)/144.f+(wy-68.f)*(wy-68.f)/324.f;
@@ -628,8 +663,8 @@ uint16_t Sideworld::backgroundPixel(int x, int y) const {
         }
         if(wx>433&&wx<480&&wy>37&&wy<80){
             ink(rgb565(43,50,57),.62f);
-            const float dx=(wx-455.f)*8.f,dy=(wy-57.f)*8.f;
-            const float square=dx*dx+dy*dy, radius=116.f;
+            const float dx=(wx-455.f)*8.f,dy=(wy-69.f)*8.f;
+            const float square=dx*dx+dy*dy, radius=72.f;
             const float edge=std::abs(square-radius*radius)/(2.f*radius);
             if(edge<2.2f)ink(rgb565(154,119,75),clamp(2.2f-edge,0.f,.88f));
             if(square<radius*radius){
@@ -994,14 +1029,18 @@ bool Sideworld::validFrontier(const uint8_t* p,size_t size) {
 }
 bool Sideworld::exportFrontier(uint8_t* p,size_t size)const {
     if(!p||size!=16||scene_!=frontier::Scene)return false;
-    std::memset(p,0,size);p[0]='F';p[1]='R';p[2]=p[3]=1;
+    std::memset(p,0,size);p[0]='F';p[1]='R';p[2]=1;p[3]=2;
     p[4]=switchMask_;p[5]=relayMask_;p[6]=discoveryMask_;p[7]=complete_;p[8]=frontierCheckpoint_;
     return true;
 }
 bool Sideworld::importFrontier(const uint8_t* p,size_t size) {
     if(scene_!=frontier::Scene||!validFrontier(p,size)||p[0]==0)return false;
     switchMask_=p[4];relayMask_=p[5];discoveryMask_=p[6];complete_=p[7];
-    frontier::apply(world_,switchMask_);setFrontierCheckpoint(p[8]);
+    frontier::apply(world_,switchMask_);
+    // Recipe1 allowed an upper bypass. Preserve its progress, but move an old
+    // closed-gate/east-side checkpoint to the reachable west valve in recipe2.
+    const uint8_t checkpoint=(p[3]==1&&!(switchMask_&1)&&p[8]>=2)?1:p[8];
+    setFrontierCheckpoint(checkpoint);
     recover();recoveries_=0;return true;
 }
 

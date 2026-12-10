@@ -38,11 +38,53 @@ must rebuild at a stable committed tree and retain actual successful link receip
 
 The cave is not promoted to a fourth production image merely because its hosted
 arena fits 28 KiB. Its float DDA cost, physical touch feel and displayed cadence on
-classic ESP32 remain unmeasured. The useful deliverable is a complete native/WASM
-volumetric game with honest geometry, controls, save and performance boundaries.
+classic ESP32 remain unmeasured. The initial useful deliverable was a complete native/WASM volumetric game. A
+separately labelled optional research image was then justified by an actual
+pinned target link, resource inspection, bounded acquisition service and joined
+adapter/Preferences witnesses. Those software results still do not promote the
+mode to production or establish physical geometry, controls or performance acceptance.
 No compressed Aviator image representation, extra full-screen device buffer or
 unqualified streaming rewrite is introduced.
 
 Aviator's stripe comparison retains noisy and adverse tail timings alongside exact
 pixel/state parity; see the dedicated experiment and raw ABBA/BAAB results. Median
 host improvements do not erase adverse p99 or establish physical LCD FPS.
+
+
+## A diversion valve that could be ignored
+
+The first published Tideworks recipe let the upper west gallery bypass the closed
+lower sluice. That meant the route could finish without using diversion at all.
+The refined recipe links the high hydraulic shutter to the same flow state as the
+lower opening. Existing high and low qualified routes divert before crossing and
+restore flow after returning, so their ordinary-control paths remain valid. Old
+recipe checkpoints behind the newly closed shutter are migrated to the reachable
+west valve with all progress intact; new unreachable records are rejected.
+
+## State cues outside the native view
+
+Inspection of the actual packaged gallery showed the cistern gauge at world y53–75
+was below the upper-valve view y22–52, while the wheel centre y57 was above the lower
+station's view y58–88. The refined composition adds a flow-driven upper gauge at
+y33, places the wheel at y69, and gives the high bridge actual overhead truss and
+abutment occupancy. Matched route views and unchanged ordinary route semantics are
+used to judge this refinement; its added graphical work is not called a speedup.
+
+## A decorative roof intercepted the ordinary descent
+
+An exploratory wheelhouse roof began at x438, across the player's descent from
+the upper gallery. The ordinary route landed on it at approximately (450.447,60)
+and could not reach the floor valve. Moving the roof edge to x446 restored a path,
+but its hanging support still cost eight collision ticks. Shortening only that
+support above the descending body's swept top restored the existing 8,565/9,673
+route lengths. The final roof, wheel and right support remain real occupancy;
+all 24 saved-state continuations and both native/single-contact routes pass.
+
+## Bounded work is not a measured input interval
+
+The cave's DDA loop was finite but its full 19,200-ray preparation had no service
+point. An optional callback now runs after each four completed internal rows,
+while Session retains frame ownership. This caps the interval at 61,440 DDA cell
+advances, not a claimed number of milliseconds. Native mutation and exact-pixel
+witnesses check the callback contract. Target scheduling, touch acquisition and
+queue telemetry still need actual device measurements before acceptance.
