@@ -1,0 +1,34 @@
+{
+  "physical": "NOT-RUN",
+  "scope": "same-process hosted projection; 512 matched poses, 21 adjacent rotating trials per variant; no display transfer",
+  "raw_trials": 32256,
+  "raw_sha256": "ce15f780915e5f68557a87c03018f83e230f78450294340000dda1b590880ff5",
+  "variants": {
+    "reference": {
+      "total_us": 118.849,
+      "clear_us": 3.355,
+      "selection_us": 0.631,
+      "terrain_us": 106.5305,
+      "sprites_us": 7.8465
+    },
+    "correction": {
+      "total_us": 127.31649999999999,
+      "clear_us": 3.355,
+      "selection_us": 0.461,
+      "terrain_us": 114.5075,
+      "sprites_us": 8.3475
+    },
+    "empty-column specialization": {
+      "total_us": 125.91,
+      "clear_us": 3.355,
+      "selection_us": 0.451,
+      "terrain_us": 112.935,
+      "sprites_us": 8.332
+    }
+  },
+  "median_paired_ratios": {
+    "correction/reference": 1.0724547381327698,
+    "optimized/reference": 1.0560239728834953,
+    "optimized/correction": 0.9847483844564824
+  }
+}

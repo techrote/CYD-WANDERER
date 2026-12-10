@@ -14,14 +14,15 @@ for name,digest in {'bootloader.bin':'3d234a7471f67b013686dabd4dee7c1fa915c99284
  assert hashlib.sha256((engine/'.pio/build/cyd-wanderer'/name).read_bytes()).hexdigest()==digest,'Compatible historical component changed: '+name
 with tempfile.TemporaryDirectory(prefix='wanderer011-package-') as tmp:
  root=pathlib.Path(tmp)/'WANDERER-011';root.mkdir()
- for n in ['README.md','BUILD-AND-FLASH.md','PHYSICAL-EVALUATION.md','CAUSAL-ANALYSIS.md']:shutil.copy2(here/n,root/('README-START-HERE.md' if n=='README.md' else n))
+ for n in ['README.md','BUILD-AND-FLASH.md','PHYSICAL-EVALUATION.md','CAUSAL-ANALYSIS.md','FOREST-VISIBILITY.md']:shutil.copy2(here/n,root/('README-START-HERE.md' if n=='README.md' else n))
  shutil.copytree(here/'browser',root/'browser',ignore=shutil.ignore_patterns('__pycache__','*.py','core.cpp'))
  (root/'000PLAY.bat').write_text('@echo off\ncd /d "%~dp0"\nstart "" "%~dp0browser\\index.html"\n')
  (root/'firmware').mkdir()
  for n in ['firmware.bin','bootloader.bin','partitions.bin','boot_app0.bin']:shutil.copy2(engine/'.pio/build/cyd-wanderer'/n,root/'firmware'/n)
- (root/'source').mkdir();shutil.copy2(here/'native-exploration-011.patch',root/'source/native-exploration-011.patch');shutil.copy2(here/'reconstruct.py',root/'source/reconstruct.py');shutil.copytree(here/'browser',root/'source/browser',ignore=shutil.ignore_patterns('__pycache__','wanderer.js'));shutil.copytree(here/'tools',root/'source/tools')
+ (root/'source').mkdir();shutil.copy2(here/'native-exploration-011.patch',root/'source/native-exploration-011.patch');shutil.copy2(here/'reconstruct.py',root/'source/reconstruct.py');shutil.copytree(here/'browser',root/'source/browser',ignore=shutil.ignore_patterns('__pycache__','wanderer.js'));shutil.copytree(here/'tools',root/'source/tools',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
  (root/'references').mkdir();shutil.copy2(repo/'wanderer-008/com13-preserved/COM13-WANDERER-008-preservation.zip',root/'references/008-known-good-preservation.zip');shutil.copy2(repo/'wanderer-010/firmware.bin',root/'references/010-camera-reference.bin');shutil.copy2(repo/'wanderer-010/forest-010.patch',root/'references/010-complete-source.patch')
- if a.evidence:shutil.copytree(a.evidence,root/'evidence',ignore=shutil.ignore_patterns('*.ppm','*.rgb565'))
+ if (here/'evidence').exists():shutil.copytree(here/'evidence',root/'evidence')
+ if a.evidence:shutil.copytree(a.evidence,root/'evidence/target-build',ignore=shutil.ignore_patterns('*.ppm','*.rgb565'))
  receipt={'repository':'techrote/CYD-WANDERER','repository_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),'donor_commit':'8a5cab55e814993361ba0aa3724746eacaa110a4','patch_sha256':hashlib.sha256((here/'native-exploration-011.patch').read_bytes()).hexdigest(),'wasm':json.loads((here/'browser/build-receipt.json').read_text()),'physical':'NOT-RUN','disposition':'Experimental / Draft / HOLD'}
  if (engine/'WANDERER-011-SOURCE.json').exists():receipt['reconstruction']=json.loads((engine/'WANDERER-011-SOURCE.json').read_text())
  (root/'SOURCE-RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')

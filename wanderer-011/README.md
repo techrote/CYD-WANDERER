@@ -2,7 +2,7 @@
 
 Experimental / Draft / HOLD. Physical touchscreen and performance acceptance are **NOT-RUN**.
 
-This isolated successor combines the retained 008 heading behaviour with the 010 forest camera and adds a real signed throttle, stationary observation, independently owned view input, a compact settings menu and terrain-correct tree visibility. The historical 008 and 010 tags, binaries, patches and releases are unchanged.
+This isolated successor combines the retained 008 heading behaviour with the 010 forest camera and adds a real signed throttle, stationary observation, independently owned view input, a compact settings menu and selectable terrain-correct tree visibility. The historical 008 and 010 tags, binaries, patches and releases are unchanged.
 
 ## Try the actual game
 
@@ -22,7 +22,7 @@ The three deliberately retained travel environments are Amber Rift, Amberbreak F
 
 A gesture keeps its original owner until release, including when it crosses another zone. Lift before changing from VIEW to steering. The resistive panel needs one contact only.
 
-Settings expose nominal scene speed 25–200%, turn speed 16–194°/s, sensitivity 50–200%, an 008-style third-width steering/direction mode, exact 14° forest camera reset and optional overlay hiding. STOP and MENU remain visible with the overlay hidden. New 011 mode starts stationary; choose a throttle to move. Settings are session-local and this firmware does not introduce NVS writes.
+Settings expose nominal scene speed 25–200%, turn speed 16–194°/s, sensitivity 50–200%, an 008-style third-width steering/direction mode, exact 14° forest camera reset, a terrain-occlusion reference/correction selector and optional overlay hiding. STOP and MENU remain visible with the overlay hidden. New 011 mode starts stationary; choose a throttle to move. Settings are session-local and this firmware does not introduce NVS writes.
 
 Keyboard: hold Left/Right to turn; Up forward, Down reverse, Space stop; H toggles settings; 1–3 choose an environment. Opposing held turn keys are neutral; releasing one restores the remaining key. A throttle change retains held steering. Focus loss, cancelled capture, menu and scene changes clear held input and stop cruise. An ordinary pointer release retains throttle.
 
@@ -38,7 +38,7 @@ The reconstructed 008 and 010 `course.h`, `app.h`, `app.cpp` and production `boa
 
 The default forest retains the 7.5-cell eye, 12/256-cell nominal 60 Hz stride, true 14° downward transform, actual steered billboard positions and terrain-preserving dry-water conversion. View changes do not move the player or rebuild the terrain. The bounded 8–15° range stays inside the existing source frustum.
 
-Travel billboards now respect nearer terrain. The correction reuses terrain ray traversal and 1,598 bytes of per-sprite column visibility scratch, retaining the tree population and sprite geometry. A slower direct-division oracle checked 512 poses and 122,716 sprite columns with zero disagreements. Twelve stock 008/010/011 images remained identical. The initial matched host sweep incurred 15.3% projection overhead; this is retained as an adverse result, not described as a speedup. Physical cost and optical motion remain unmeasured.
+Forest MENU offers TREES REF (the default) and TREES FIX (terrain-correct billboard occlusion). FIX reuses terrain ray traversal and 1,598 bytes of per-sprite column visibility scratch, retaining the tree population and sprite geometry. The independent oracle and adjacent matched experiment cover 512 poses and 245,432 sprite columns with zero disagreements. FIX costs about 5–6% more host projection time in the controlled comparison; physical cost remains unmeasured, so REF is the default. The earlier 15.3% ordered-sweep result remains adverse evidence. See [FOREST-VISIBILITY.md](FOREST-VISIBILITY.md) for raw measurement methodology, the bounded optimization and the separate VIEW-input reuse improvement.
 
 ## Build and qualification
 

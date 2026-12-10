@@ -24,6 +24,7 @@ Retain the owner's 010 observation as an unresolved issue. On an authorized comp
 | Scene change and return | No inherited held steering or stale movement | Scene/pose/throttle records |
 | Legacy mode | Third-width left/right turn, centre direction toggle, retained heading | Contact sequence and heading |
 | Hide overlay then reopen MENU | STOP and MENU remain discoverable | Screenshot/video |
+| Forest MENU: TREES REF / TREES FIX at a stopped pose | Same terrain and tree population; nearer terrain masks appropriate sprite pixels in FIX | Both images, exact pose and matched timing records |
 
 Repeat at low, middle and high turn and sensitivity settings, and after a view adjustment. Test accidental or interrupted contacts. Evaluate motion at the owner's actual reading distance: no artificial bobbing or camera recentering is introduced, but optical smoothness and resistive-contact latency remain physical acceptance questions.
 
@@ -31,7 +32,7 @@ Repeat at low, middle and high turn and sensitivity settings, and after a view a
 
 Use the same scene, camera pose, density, tree population, renderer settings and travel speed. Compare 010 and 011 on the same authorized device if possible; preserve the 008 reference separately. Record completed-display intervals and sample count, not only a single FPS value. Separate movement, simulation, projection, rasterisation, display transfer and worker synchronization. A player blocked by terrain is not evidence of faster rendering.
 
-Forest default must retain the elevated eye, original materials and dry depressions. Inspect trunks against nearer banks and vegetation while rotating. The new terrain-occlusion calculation has a measured host cost; its physical cost must be measured before owner acceptance. Check memory minima and worker/loop stack high-water during extended traversal and scene cycling.
+Forest default must retain the elevated eye, original materials and dry depressions. TREES REF is the default; enable TREES FIX explicitly to compare terrain occlusion on the same stopped camera. Inspect trunks against nearer banks and vegetation while rotating. FIX has a measured host projection cost of about 5–6% in the controlled comparison; its physical cost remains unrun. Check memory minima and worker/loop stack high-water during extended traversal and scene cycling, including repeated Forest-to-Forest admission, which temporarily holds both old and new scene objects.
 
 ## Decision
 

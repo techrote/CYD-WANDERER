@@ -18,6 +18,8 @@ Pinned packages: Espressif32 7.1.3; framework-arduinoespressif32 4.20017.260907+
 
 The package carries a SHA-256 inventory for every file and a separate linked-resource report. Firmware application size and flash partition capacity do not describe free runtime RAM. The application partition begins at `0x10000` and has `0x300000` bytes; the bootloader, partition table and boot-selection seed are separately listed.
 
+The renderer retains one 101,376-byte arena and two 10,240-byte display strip allocations. Scene and App objects are additional. During scene admission, the old and replacement scene objects can briefly coexist before the shared arena is reset; the linked-resource report includes that bounded peak. The forest object contains the 2,880-byte pitch-row map and 1,598-byte visibility scratch even in TREES REF. The render worker requests 4,096 stack bytes; framework stack configuration and additional driver/RTOS overhead are reported separately. CPU sampling adds tick hooks rather than tasks. Physical free heap and stack high-water remain unrun.
+
 The first 011 compilation's bootloader, partition table and `boot_app0.bin` were byte-identical to the complete preserved 008 components. Final packages verify these identities again. A successful compile and matching components do not establish a physical boot on a new board.
 
 ## App-only evaluation on an explicitly authorized compatible board
@@ -27,6 +29,7 @@ Identify the actual board, existing partition layout and selected application sl
 Only after separate owner authorization and after verifying the SHA-256 manifest, an app-only update on the matching layout is:
 
 ```sh
+python -m pip install esptool==4.11.0
 python -m esptool --chip esp32 --port VERIFIED_PORT write_flash 0x10000 firmware/firmware.bin
 ```
 

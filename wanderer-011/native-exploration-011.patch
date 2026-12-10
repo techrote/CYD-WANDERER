@@ -1,8 +1,28 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 63c9096..46bb1f4 100644
+index 63c9096..f30973c 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -149,3 +149,33 @@ if(VISIONS_BUILD_TESTS)
+@@ -5,6 +5,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ set(CMAKE_CXX_EXTENSIONS OFF)
+ option(VISIONS_SANITIZERS "Enable native ASan/UBSan" OFF)
+ option(VISIONS_BUILD_TESTS "Build qualification tests" ON)
++option(VISIONS_CANOPY_PHASES "Instrument host-only matched forest rendering experiments" OFF)
+ find_package(Threads REQUIRED)
+ file(GLOB_RECURSE VISIONS_CORE CONFIGURE_DEPENDS
+   src/app/*.cpp src/kernels/*.cpp src/kernel_scenes/*.cpp src/population/*.cpp src/display/*.cpp)
+@@ -12,6 +13,11 @@ list(FILTER VISIONS_CORE EXCLUDE REGEX "esp32")
+ add_library(visions_core ${VISIONS_CORE})
+ target_include_directories(visions_core PUBLIC include)
+ target_link_libraries(visions_core PUBLIC Threads::Threads)
++if(VISIONS_CANOPY_PHASES)
++  target_compile_definitions(visions_core PUBLIC VISIONS_CANOPY_PHASES=1)
++  add_executable(wanderer_visibility_compare tests/wanderer_visibility_compare.cpp)
++  target_link_libraries(wanderer_visibility_compare PRIVATE visions_core)
++endif()
+ if(MSVC)
+   target_compile_options(visions_core PRIVATE /W4 /fp:precise)
+ else()
+@@ -149,3 +155,33 @@ if(VISIONS_BUILD_TESTS)
    endif()
  endif()
  
@@ -114,7 +134,7 @@ index 2a907b6..d0adf16 100644
  #endif
 diff --git a/include/visions/course.h b/include/visions/course.h
 new file mode 100644
-index 0000000..62e130d
+index 0000000..1ec9d6e
 --- /dev/null
 +++ b/include/visions/course.h
 @@ -0,0 +1,56 @@
@@ -160,7 +180,7 @@ index 0000000..62e130d
 +    heading=(heading+uint32_t(turn))&65535u;
 +  }
 +  uint64_t stateHash(uint64_t h)const {
-+    for(int value:{steer,rx,ry,throttle,int(config.speed_percent),int(config.turn_units),int(config.sensitivity),int(config.legacy)}){const uint32_t v=uint32_t(value);h=hashBytes(&v,sizeof(v),h);}
++    for(int value:{steer,rx,ry,throttle,int(config.speed_percent),int(config.turn_units),int(config.sensitivity),int(config.legacy),int(config.terrain_occlusion)}){const uint32_t v=uint32_t(value);h=hashBytes(&v,sizeof(v),h);}
 +    return h;
 +  }
 +  void delta(int cX,int cY,int stride,int& dx,int& dy) {
@@ -217,10 +237,10 @@ index 07f03a5..7a86d38 100644
    if (!state) state = 0x6d2b79f5u;
 diff --git a/include/visions/travel_input.h b/include/visions/travel_input.h
 new file mode 100644
-index 0000000..1e5516d
+index 0000000..8bbe2c6
 --- /dev/null
 +++ b/include/visions/travel_input.h
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,70 @@
 +#pragma once
 +#include <algorithm>
 +#include <cstdint>
@@ -236,6 +256,7 @@ index 0000000..1e5516d
 +  uint16_t turn_units=196;   // 65536 heading units = one full rotation
 +  uint8_t sensitivity=100;   // percent; steering deadband remains fixed
 +  bool legacy=false;
++  bool terrain_occlusion=false; // explicit forest correction/reference comparison
 +};
 +struct TravelEvent {
 +  TravelOwner owner=TravelOwner::None;
@@ -305,7 +326,7 @@ index c2eaab0..9467a36 100644
 +  ${env:cyd.build_flags}
 +  -DVISIONS_WANDERER=1
 diff --git a/src/app/app.cpp b/src/app/app.cpp
-index 65453eb..28d12e1 100644
+index 65453eb..9d5dbfa 100644
 --- a/src/app/app.cpp
 +++ b/src/app/app.cpp
 @@ -1,4 +1,5 @@
@@ -332,7 +353,7 @@ index 65453eb..28d12e1 100644
      case Action::Model: {
        if(!scene_)return false;
        const bool chemistry=std::strcmp(scene_->info().id,"morphogen")==0;
-@@ -88,16 +89,138 @@ bool App::setHorizonRow(int row) {
+@@ -88,16 +89,144 @@ bool App::setHorizonRow(int row) {
    if(scene_)scene_->setHorizonRow(horizon_row_,params_);
    return true;
  }
@@ -425,11 +446,14 @@ index 65453eb..28d12e1 100644
 +  else if(y<160&&y>=128)c.turn_units=uint16_t(std::clamp(int(c.turn_units)+(x<160?-49:49),49,588));
 +  else if(y<192&&y>=160)c.sensitivity=uint8_t(std::clamp(int(c.sensitivity)+(x<160?-25:25),50,200));
 +  else if(y<216&&y>=192){
-+    if(x>=160)travel_overlay_=!travel_overlay_;
-+    else {setHorizonRow(-1);scene_->setTravelView(257);refreshProjection();}
++    if(x>=214)travel_overlay_=!travel_overlay_;
++    else if(x>=107){if(scene_->travelPitchDegreesQ8()>=0)c.terrain_occlusion=!c.terrain_occlusion;}
++    else {setHorizonRow(-1);scene_->setTravelView(257);}
 +  }
 +  else if(y>=216){setHud(false);return;}
++  const bool visibilityChanged=c.terrain_occlusion!=travel_config_.terrain_occlusion;
 +  configureTravel(c);
++  if(visibilityChanged)refreshProjection();
 +}
 +bool App::travelInput(const InputSample& s) {
 +  auto* course=scene_?scene_->courseControl():nullptr;if(!course)return false;
@@ -452,7 +476,10 @@ index 65453eb..28d12e1 100644
 +      break;
 +    case TravelOwner::Throttle:course->setThrottle(e.throttle);break;
 +    case TravelOwner::View:
-+      if(scene_->setTravelView(unsigned(e.view))) {horizon_row_=-1;refreshProjection();}
++      // Forest pitch changes only its inverse sampling rows. Rebuilding the
++      // unchanged terrain source image for every touch/jitter sample is wasted
++      // work. Leaving a horizon override still invokes the scene's rebuild.
++      if(scene_->setTravelView(unsigned(e.view))) setHorizonRow(-1);
 +      else setHorizonRow(144-e.view*112/256);
 +      break;
 +    case TravelOwner::Stop:course->stop();break;
@@ -473,7 +500,7 @@ index 65453eb..28d12e1 100644
    const int x=std::clamp(s.x,0,kWidth-1), y=std::clamp(s.y,0,kHeight-1);
    if(s.down) {
      if(!touch_down_) { touch_down_=true; touch_drag_=false; touch_start_x_=x; touch_start_y_=y; touch_start_ms_=s.time_ms; }
-@@ -111,7 +234,7 @@ void App::input(const InputSample& s) {
+@@ -111,7 +240,7 @@ void App::input(const InputSample& s) {
    touch_down_=false;
    if(touch_drag_) return;
    if(s.time_ms-touch_start_ms_>=650) { action(Action::Pause); return; }
@@ -482,7 +509,7 @@ index 65453eb..28d12e1 100644
    if(touch_start_y_<34) {
      if(touch_start_x_<48) action(Action::Previous);
      else if(touch_start_x_>=kWidth-48) action(Action::Next);
-@@ -119,6 +242,6 @@ void App::input(const InputSample& s) {
+@@ -119,6 +248,6 @@ void App::input(const InputSample& s) {
    } else if(touch_start_y_>=kHeight-30) {
      const int button=touch_start_x_/80;
      action(button==0?Action::Palette:button==1?Action::Pause:button==2?Action::Reset:Action::Hud);
@@ -491,7 +518,7 @@ index 65453eb..28d12e1 100644
  }
  } // namespace visions
 diff --git a/src/app/overlay.cpp b/src/app/overlay.cpp
-index e9317bb..a0848e0 100644
+index e9317bb..09590b1 100644
 --- a/src/app/overlay.cpp
 +++ b/src/app/overlay.cpp
 @@ -1,4 +1,6 @@
@@ -512,7 +539,7 @@ index e9317bb..a0848e0 100644
    if(y<34||y>=kHeight-30) {
      for(int i=0;i<count;++i) out[i]=rgb565(8,13,22);
      if(y==33||y==kHeight-30) for(int i=0;i<count;++i) out[i]=rgb565(49,73,92);
-@@ -57,4 +61,57 @@ void App::overlaySpan(int x,int y,int count,uint16_t* out) const {
+@@ -57,4 +61,59 @@ void App::overlaySpan(int x,int y,int count,uint16_t* out) const {
    textSpan(x,y,count,out,183,kHeight-20,"RESET",white);
    textSpan(x,y,count,out,267,kHeight-20,"HIDE",muted);
  }
@@ -535,8 +562,10 @@ index e9317bb..a0848e0 100644
 +    textSpan(x,y,count,out,36,140,line,ink);
 +    std::snprintf(line,sizeof(line),"< SENSITIVITY %u PERCENT >",unsigned(travel_config_.sensitivity));
 +    textSpan(x,y,count,out,36,172,line,ink);
-+    textSpan(x,y,count,out,17,200,"RESET CAMERA",accent);
-+    textSpan(x,y,count,out,180,200,travel_overlay_?"OVERLAY ON":"OVERLAY OFF",accent);
++    textSpan(x,y,count,out,12,200,"RESET VIEW",accent);
++    const bool forest=scene_->travelPitchDegreesQ8()>=0;
++    textSpan(x,y,count,out,116,200,forest?(travel_config_.terrain_occlusion?"TREES FIX":"TREES REF"):"TREES N/A",forest?accent:muted);
++    textSpan(x,y,count,out,230,200,travel_overlay_?"UI ON":"UI OFF",accent);
 +    textSpan(x,y,count,out,93,226,"RETURN TO LANDSCAPE",accent);
 +    return;
 +  }
@@ -550,7 +579,7 @@ index e9317bb..a0848e0 100644
 +    if(y==23||y==216)for(int i=0;i<count;++i)out[i]=muted;
 +    textSpan(x,y,count,out,12,8,"STOP",accent);
 +    int px=0,py=0;unsigned heading=0;bool reverse=false;scene_->coursePose(px,py,heading,reverse);
-+    std::snprintf(line,sizeof(line),"%s %d H%03u",c->config.legacy?"LEG":"011",c->throttle*int(c->config.speed_percent)/256,unsigned((uint32_t(heading)*360u+32768u)/65536u)%360u);
++    std::snprintf(line,sizeof(line),"%s %+d%% H%03u",c->config.legacy?"LEG":"011",c->throttle*int(c->config.speed_percent)/256,unsigned((uint32_t(heading)*360u+32768u)/65536u)%360u);
 +    textSpan(x,y,count,out,82,8,line,ink);
 +    textSpan(x,y,count,out,263,8,"MENU",accent);
 +    textSpan(x,y,count,out,8,225,c->config.legacy?"HOLD LEFT / TAP REVERSE / HOLD RIGHT":"REV        STOP           FORWARD",ink);
@@ -600,7 +629,7 @@ index 405cf2b..e8464bd 100644
   private:
    static int scale(int raw,int extent){return constrain(raw-200,0,3700)*(extent-1)/3700;}
 diff --git a/src/platform/esp32/main.cpp b/src/platform/esp32/main.cpp
-index eee12bf..33a199c 100644
+index eee12bf..7fc9eb7 100644
 --- a/src/platform/esp32/main.cpp
 +++ b/src/platform/esp32/main.cpp
 @@ -1,4 +1,5 @@
@@ -660,9 +689,9 @@ index eee12bf..33a199c 100644
 +#if defined(VISIONS_WANDERER)
 +  const auto* control=app&&app->scene()?app->scene()->courseControl():nullptr;
 +  const auto dispatch=app?app->lastInput():InputSample{};
-+  telemetry.line("{\"type\":\"wander_input\",\"raw\":[%d,%d,%d],\"sensor_valid\":%s,\"sensor_down\":%s,\"mapped\":[%d,%d],\"samples\":%u,\"invalid\":%u,\"contacts\":%u,\"dispatched\":%u,\"last_dispatch\":[%d,%d,%s],\"owner\":\"%s\",\"hud\":%s,\"legacy\":%s,\"steer_q8\":%d,\"throttle_q8\":%d,\"speed_percent\":%u,\"turn_units\":%u,\"sensitivity\":%u,\"requested_delta_q8\":[%d,%d],\"applied_delta_q8\":[%d,%d],\"pitch_degrees_q8\":%d,\"boundary\":\"raw-XPT2046-to-App;physical-contact-NOT-RUN\"}",
++  telemetry.line("{\"type\":\"wander_input\",\"raw\":[%d,%d,%d],\"sensor_valid\":%s,\"sensor_down\":%s,\"mapped\":[%d,%d],\"samples\":%u,\"invalid\":%u,\"contacts\":%u,\"dispatched\":%u,\"last_dispatch\":[%d,%d,%s],\"owner\":\"%s\",\"hud\":%s,\"legacy\":%s,\"terrain_occlusion\":%s,\"steer_q8\":%d,\"throttle_q8\":%d,\"speed_percent\":%u,\"turn_units\":%u,\"sensitivity\":%u,\"requested_delta_q8\":[%d,%d],\"applied_delta_q8\":[%d,%d],\"pitch_degrees_q8\":%d,\"boundary\":\"raw-XPT2046-to-App;physical-contact-NOT-RUN\"}",
 +    touch.raw_x,touch.raw_y,touch.raw_z,touch.last.valid?"true":"false",touch.last.down?"true":"false",touch.last.x,touch.last.y,touch.samples,touch.invalid,touch.contacts,
-+    app?app->travelInputCount():0,dispatch.x,dispatch.y,dispatch.down?"true":"false",app?travelOwnerName(app->travelOwner()):"none",app&&app->hud()?"true":"false",control&&control->config.legacy?"true":"false",
++    app?app->travelInputCount():0,dispatch.x,dispatch.y,dispatch.down?"true":"false",app?travelOwnerName(app->travelOwner()):"none",app&&app->hud()?"true":"false",control&&control->config.legacy?"true":"false",control&&control->config.terrain_occlusion?"true":"false",
 +    control?control->steer:0,control?control->throttle:0,control?control->config.speed_percent:0,control?control->config.turn_units:0,control?control->config.sensitivity:0,
 +    control?control->last_dx:0,control?control->last_dy:0,control?control->applied_dx:0,control?control->applied_dy:0,app&&app->scene()?app->scene()->travelPitchDegreesQ8():-1);
 +#endif
@@ -1193,7 +1222,7 @@ index 1879755..eb0344c 100644
    ShowWindow(hwnd,SW_SHOW);MSG msg;
    while(GetMessage(&msg,nullptr,0,0)>0){TranslateMessage(&msg);DispatchMessage(&msg);}
 diff --git a/src/population/canopy_voxel.cpp b/src/population/canopy_voxel.cpp
-index b5404d1..e8238ff 100644
+index b5404d1..bde9b6e 100644
 --- a/src/population/canopy_voxel.cpp
 +++ b/src/population/canopy_voxel.cpp
 @@ -1,3 +1,4 @@
@@ -1201,15 +1230,20 @@ index b5404d1..e8238ff 100644
  #include "canopy_voxel.h"
  #include "canopy_voxel_assets.h"
  #include "visions/population/common.h"
-@@ -7,6 +8,7 @@
+@@ -7,8 +8,12 @@
  #include <cstddef>
  #include <cstdint>
  #include <cstring>
 +#include <cmath>
  #include <new>
  #include <type_traits>
++#if defined(VISIONS_CANOPY_PHASES) && !defined(ARDUINO)
++#include <chrono>
++#endif
  
-@@ -22,12 +24,48 @@ constexpr unsigned kCellCount = kSide * kSide;
+ namespace visions { namespace population {
+ #if defined(VISIONS_CANOPY_COUNT_WORK)
+@@ -22,12 +27,48 @@ constexpr unsigned kCellCount = kSide * kSide;
  constexpr unsigned kMapQ8 = kSide * 256u;
  constexpr unsigned kMaxTrees = 108;
  constexpr unsigned kMaxVisible = 34;
@@ -1258,7 +1292,7 @@ index b5404d1..e8238ff 100644
  constexpr int kMaxDepth = 32;
  constexpr int kHeightMapBytes = 16384;
  constexpr int kMaterialMapBytes = 8192;
-@@ -40,42 +78,44 @@ constexpr size_t kCanopyStateBytes = kHeightMapBytes + kMaterialMapBytes + kFram
+@@ -40,42 +81,44 @@ constexpr size_t kCanopyStateBytes = kHeightMapBytes + kMaterialMapBytes + kFram
  constexpr int kMinGroundQ3 = 4;
  constexpr int kMaxGroundQ3 = 20;
  constexpr uint32_t kMaxProjectionNumerator =
@@ -1319,16 +1353,21 @@ index b5404d1..e8238ff 100644
    const uint32_t denominator = depth * unsigned(kQ);
    if ((quotient + 1u) * denominator <= magnitude) ++quotient;
    return negative ? -int(quotient) : int(quotient);
-@@ -185,6 +225,8 @@ class CanopyVoxel final : public Scene {
+@@ -185,6 +228,13 @@ class CanopyVoxel final : public Scene {
    Tree trees_[kMaxTrees]{};
    VisibleTree tierTrees_[4][12]{};
    VisibleTree visible_[kMaxVisible]{};
 +  uint8_t treeCeiling_[kMaxVisible][kMaxSpriteWidth]{};
 +  uint32_t treeOccludedPixels_=0;
++#if defined(VISIONS_CANOPY_PHASES) && !defined(ARDUINO)
++  CanopyProjectionPhases phases_{};
++  uint64_t projectionCalls_=0;
++  bool profileSkipEmpty_=true;
++#endif
    uint8_t tierCounts_[4]{};
    uint8_t treeCount_ = 0;
    uint8_t visibleCount_ = 0;
-@@ -195,9 +237,16 @@ class CanopyVoxel final : public Scene {
+@@ -195,9 +245,25 @@ class CanopyVoxel final : public Scene {
    int32_t cameraYQ8_ = 0;
    uint32_t heading_ = 0;
    int16_t activeHorizon_ = kHorizon;
@@ -1336,6 +1375,15 @@ index b5404d1..e8238ff 100644
    int dirX_ = 0, dirY_ = kQ15, rightX_ = kQ15, rightY_ = 0;
    unsigned tierCaps_[4] = {4,7,11,12};
  
++  bool clipsTrees() const {return kTreeOcclusion&&course_.active&&course_.config.terrain_occlusion;}
++  bool skipsEmptyTreeColumns() const {
++#if defined(VISIONS_CANOPY_PHASES) && !defined(ARDUINO)
++    return profileSkipEmpty_;
++#else
++    return true;
++#endif
++  }
++
 +  int viewHorizon(int requested) const {
 +    return requested < 0 && eyeQ8_ == kForestEyeQ8 ? kPitchSourceHorizon : effectiveHorizon(requested);
 +  }
@@ -1345,7 +1393,7 @@ index b5404d1..e8238ff 100644
    uint16_t skyColorAtRow(int y, int horizon) const {
      const Rgb top = kSkyStops[preset_][0], middle = kSkyStops[preset_][1];
      const Rgb haze = kSkyStops[preset_][2], light = kSkyStops[preset_][3];
-@@ -268,7 +317,7 @@ class CanopyVoxel final : public Scene {
+@@ -268,7 +334,7 @@ class CanopyVoxel final : public Scene {
      }
    }
  
@@ -1354,7 +1402,7 @@ index b5404d1..e8238ff 100644
      const unsigned p = preset_;
      const uint32_t worldSeed = seed_ + p * 0x9e3779b9u;
      for (unsigned y = 0; y < kSide; ++y) {
-@@ -284,7 +333,7 @@ class CanopyVoxel final : public Scene {
+@@ -284,7 +350,7 @@ class CanopyVoxel final : public Scene {
          if (dx <= streamHalf) {
            const int base = p == 1 ? 132 : p == 2 ? 158 : 146;
            hQ8 = base + int(n & 35u);
@@ -1363,7 +1411,7 @@ index b5404d1..e8238ff 100644
          } else if (dx <= streamHalf + 4) {
            hQ8 = 348 + int((n >> 5) & 31u);
            mat = ((n >> 11) & 7u) < 3u ? 1u : 2u;
-@@ -347,13 +396,28 @@ class CanopyVoxel final : public Scene {
+@@ -347,13 +413,29 @@ class CanopyVoxel final : public Scene {
      }
    }
  
@@ -1377,6 +1425,7 @@ index b5404d1..e8238ff 100644
 +        const int local=sx-t.x;const auto& sprite=kSprites[t.variant*4u+t.tier];
 +        if(local>=0&&local<int(sprite.width))candidates[count++]=uint8_t(n-1);
 +      }
++      if(!count&&skipsEmptyTreeColumns()){projectColumn<false>(sx);return;}
 +    }
      const int offset = sx - kWidth / 2;
 -    const int rayX = (dirX_ * kFocal + rightX_ * offset) / kFocal;
@@ -1395,7 +1444,7 @@ index b5404d1..e8238ff 100644
  #if defined(VISIONS_CANOPY_COUNT_WORK)
        ++canopyProjectionSamples;
  #endif
-@@ -362,7 +426,7 @@ class CanopyVoxel final : public Scene {
+@@ -362,7 +444,7 @@ class CanopyVoxel final : public Scene {
        const unsigned wx = unsigned(wxQ8 >> 8), wy = unsigned(wyQ8 >> 8);
        const unsigned index = wy * kSide + wx;
        const int groundQ8 = int(heightQ3_[index]) * 32;
@@ -1404,7 +1453,7 @@ index b5404d1..e8238ff 100644
                                                unsigned(depth));
        int top = activeHorizon_ + projection;
        if (top >= ceiling) continue;
-@@ -388,12 +452,19 @@ class CanopyVoxel final : public Scene {
+@@ -388,12 +470,19 @@ class CanopyVoxel final : public Scene {
        ceiling = top;
        if (ceiling <= activeHorizon_ + 1) break;
      }
@@ -1417,7 +1466,7 @@ index b5404d1..e8238ff 100644
      CanopyVoxel* self = static_cast<CanopyVoxel*>(context);
      end = std::min(end, unsigned(kWidth));
 -    for (unsigned x = begin; x < end; ++x) self->projectColumn(int(x));
-+    if(kTreeOcclusion&&self->course_.active){
++    if(self->clipsTrees()){
 +      for(unsigned x=begin;x<end;++x)self->projectColumn<true>(int(x));
 +    }else{
 +      for(unsigned x=begin;x<end;++x)self->projectColumn<false>(int(x));
@@ -1425,7 +1474,7 @@ index b5404d1..e8238ff 100644
    }
  
    void addVisible(const VisibleTree& tree, unsigned cap) {
-@@ -421,21 +492,20 @@ class CanopyVoxel final : public Scene {
+@@ -421,21 +510,20 @@ class CanopyVoxel final : public Scene {
      for (unsigned tier = 0; tier < 4; ++tier)
        tierCaps_[tier] = std::max(1u, (unsigned((tier == 0) ? 4 : (tier == 1) ? 7 : (tier == 2) ? 11 : 12) * scaleQ8 + 255u) >> 8);
  
@@ -1450,39 +1499,63 @@ index b5404d1..e8238ff 100644
        const VisibleTree v{forward, int16_t(screenX - int(sprite.width) / 2), int16_t(bottom - int(sprite.height)), tree.variant, uint8_t(tier)};
        addVisible(v, tierCaps_[tier]);
      }
-@@ -456,6 +526,7 @@ class CanopyVoxel final : public Scene {
+@@ -456,6 +544,8 @@ class CanopyVoxel final : public Scene {
    }
  
    void drawTrees() {
 +    treeOccludedPixels_=0;
++    const bool clip=clipsTrees();
      for (unsigned index = 0; index < visibleCount_; ++index) {
        const VisibleTree& item = visible_[index];
        const Sprite& sprite = kSprites[item.variant * 4u + item.tier];
-@@ -474,7 +545,10 @@ class CanopyVoxel final : public Scene {
+@@ -474,18 +564,44 @@ class CanopyVoxel final : public Scene {
            const unsigned byteAt = unsigned(run.y) * sprite.stride + unsigned(sx >> 2);
            const unsigned shift = 6u - (unsigned(sx & 3) * 2u);
            const unsigned code = (kPixels[sprite.pixel_offset + byteAt] >> shift) & 3u;
 -          if (code) image_[py * kWidth + x + sx] = uint8_t(160u + item.variant * 3u + code - 1u);
 +          if(code){
-+            if(kTreeOcclusion&&course_.active&&py>=treeCeiling_[index][sx]){++treeOccludedPixels_;continue;}
++            if(clip&&py>=treeCeiling_[index][sx]){++treeOccludedPixels_;continue;}
 +            image_[py*kWidth+x+sx]=uint8_t(160u+item.variant*3u+code-1u);
 +          }
          }
        }
      }
-@@ -482,9 +556,10 @@ class CanopyVoxel final : public Scene {
+   }
  
    void project(ComputeExecutor* compute, float density) {
++#if defined(VISIONS_CANOPY_PHASES) && !defined(ARDUINO)
++    const auto now=[](){return uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());};
++    uint64_t at=now();phases_={};
++#endif
      setSky();
-+    if(kTreeOcclusion&&course_.active)selectTrees(density);
++#if defined(VISIONS_CANOPY_PHASES) && !defined(ARDUINO)
++    uint64_t after=now();phases_.clear_ns=after-at;at=after;
++#endif
++    const bool clip=clipsTrees();
++    if(clip)selectTrees(density);
++#if defined(VISIONS_CANOPY_PHASES) && !defined(ARDUINO)
++    after=now();phases_.selection_ns=after-at;at=after;
++#endif
      if (compute) compute->forRows(kWidth, &CanopyVoxel::projectColumns, this);
      else projectColumns(this, 0, kWidth);
 -    selectTrees(density);
-+    if(!(kTreeOcclusion&&course_.active))selectTrees(density);
++#if defined(VISIONS_CANOPY_PHASES) && !defined(ARDUINO)
++    after=now();phases_.terrain_ns=after-at;at=after;
++#endif
++    if(!clip)selectTrees(density);
++#if defined(VISIONS_CANOPY_PHASES) && !defined(ARDUINO)
++    after=now();phases_.selection_ns+=after-at;at=after;
++#endif
      drawTrees();
++#if defined(VISIONS_CANOPY_PHASES) && !defined(ARDUINO)
++    phases_.sprites_ns=now()-at;
++    phases_.trees=treeCount_;phases_.visible=visibleCount_;
++    phases_.calls=++projectionCalls_;
++#endif
    }
  
-@@ -501,6 +576,7 @@ class CanopyVoxel final : public Scene {
+  public:
+@@ -501,6 +617,7 @@ class CanopyVoxel final : public Scene {
      seed_ = seed ? seed : kCanopyInfo.default_seed;
      frame_ = 0;
      activeHorizon_ = kHorizon;
@@ -1490,7 +1563,7 @@ index b5404d1..e8238ff 100644
      cameraYQ8_ = 3 * kQ;
      cameraXQ8_ = centerlineQ8(cameraYQ8_, preset_);
      heading_ = headingForRoute(cameraYQ8_);
-@@ -513,25 +589,82 @@ class CanopyVoxel final : public Scene {
+@@ -513,25 +630,82 @@ class CanopyVoxel final : public Scene {
      return !arena.failed();
    }
  
@@ -1579,7 +1652,7 @@ index b5404d1..e8238ff 100644
      if (nextHorizon != activeHorizon_) {
        activeHorizon_ = int16_t(nextHorizon);
        buildSkyColors(activeHorizon_);
-@@ -547,7 +680,17 @@ class CanopyVoxel final : public Scene {
+@@ -547,7 +721,17 @@ class CanopyVoxel final : public Scene {
        std::fill(dst, dst + count, uint16_t(0));
        return;
      }
@@ -1598,14 +1671,18 @@ index b5404d1..e8238ff 100644
      for (int k = 0; k < count; ++k) {
        const int px = x + k;
        if (unsigned(px) >= unsigned(kWidth)) { dst[k] = 0; continue; }
-@@ -559,6 +702,29 @@ class CanopyVoxel final : public Scene {
+@@ -559,6 +743,33 @@ class CanopyVoxel final : public Scene {
      }
    }
  
 +#if !defined(ARDUINO)
++#if defined(VISIONS_CANOPY_PHASES)
++  bool setExperiment(unsigned mode){if(mode>2)return false;course_.config.terrain_occlusion=mode!=0;profileSkipEmpty_=mode==2;return true;}
++  CanopyProjectionPhases projectionPhases()const{return phases_;}
++#endif
 +  bool auditOcclusion(uint64_t& columns,uint64_t& disagreements,uint64_t& occluded,size_t& objectBytes) const {
 +    columns=disagreements=0;occluded=treeOccludedPixels_;objectBytes=sizeof(*this);
-+    if(!course_.active||!kTreeOcclusion)return false;
++    if(!clipsTrees())return false;
 +    for(unsigned n=0;n<visibleCount_;++n){const auto& tree=visible_[n];const auto& sprite=kSprites[tree.variant*4u+tree.tier];
 +      for(int local=0;local<int(sprite.width);++local){const int sx=tree.x+local;if(sx<0||sx>=kWidth)continue;
 +        int expected=kHeight;const int rayX=(dirX_*focal()+rightX_*(sx-kWidth/2))/focal();
@@ -1628,7 +1705,7 @@ index b5404d1..e8238ff 100644
    uint64_t stateHash() const override {
      if (!heightQ3_ || !material_ || !image_) return 0;
      uint64_t h = hashBytes(heightQ3_, kHeightMapBytes);
-@@ -569,6 +735,7 @@ class CanopyVoxel final : public Scene {
+@@ -569,6 +780,7 @@ class CanopyVoxel final : public Scene {
      h = hashWord(h, uint32_t(cameraYQ8_));
      h = hashWord(h, heading_);
      h = hashWord(h, unsigned(activeHorizon_));
@@ -1636,7 +1713,7 @@ index b5404d1..e8238ff 100644
      return hashWord(h, unsigned(preset_) | (unsigned(treeCount_) << 8) | (unsigned(visibleCount_) << 16));
    }
  };
-@@ -580,4 +747,9 @@ static_assert(sizeof(kPixels) == 8200u && sizeof(kRuns) == 1138u * 3u,
+@@ -580,4 +792,13 @@ static_assert(sizeof(kPixels) == 8200u && sizeof(kRuns) == 1138u * 3u,
  } // namespace
  
  Scene* makeCanopyVoxel() { return new(std::nothrow) CanopyVoxel; }
@@ -1644,18 +1721,27 @@ index b5404d1..e8238ff 100644
 +bool auditCanopyOcclusion(const Scene* scene,uint64_t& columns,uint64_t& disagreements,uint64_t& occluded,size_t& objectBytes){
 +  const auto* canopy=dynamic_cast<const CanopyVoxel*>(scene);return canopy&&canopy->auditOcclusion(columns,disagreements,occluded,objectBytes);
 +}
++#if defined(VISIONS_CANOPY_PHASES)
++bool setCanopyExperiment(Scene* scene,unsigned mode){auto* canopy=dynamic_cast<CanopyVoxel*>(scene);return canopy&&canopy->setExperiment(mode);}
++bool canopyProjectionPhases(const Scene* scene,CanopyProjectionPhases& result){const auto* canopy=dynamic_cast<const CanopyVoxel*>(scene);if(!canopy)return false;result=canopy->projectionPhases();return true;}
++#endif
 +#endif
  }} // namespace visions::population
 diff --git a/src/population/canopy_voxel.h b/src/population/canopy_voxel.h
-index 28b83ea..58df49e 100644
+index 28b83ea..8987449 100644
 --- a/src/population/canopy_voxel.h
 +++ b/src/population/canopy_voxel.h
-@@ -8,5 +8,8 @@ namespace visions { namespace population {
+@@ -8,5 +8,13 @@ namespace visions { namespace population {
  // population registry; this declaration keeps the implementation independently
  // buildable until then.
  Scene* makeCanopyVoxel();
 +#if !defined(ARDUINO)
 +bool auditCanopyOcclusion(const Scene*,uint64_t&,uint64_t&,uint64_t&,size_t&);
++#if defined(VISIONS_CANOPY_PHASES)
++struct CanopyProjectionPhases {uint64_t clear_ns=0,selection_ns=0,terrain_ns=0,sprites_ns=0,calls=0;unsigned trees=0,visible=0;};
++bool setCanopyExperiment(Scene*,unsigned mode);
++bool canopyProjectionPhases(const Scene*,CanopyProjectionPhases&);
++#endif
 +#endif
  
  }} // namespace visions::population
@@ -1857,10 +1943,10 @@ index 9e653cd..fcea5d1 100644
    std::string tx;
 diff --git a/tests/firmware/wanderer_011.cpp b/tests/firmware/wanderer_011.cpp
 new file mode 100644
-index 0000000..4312997
+index 0000000..849c8bc
 --- /dev/null
 +++ b/tests/firmware/wanderer_011.cpp
-@@ -0,0 +1,144 @@
+@@ -0,0 +1,161 @@
 +// Runs the actual ESP32 orchestration, touch acquisition/mapping, input queue,
 +// App router, scene integration, parallel row worker and DMA strip ownership.
 +// XPT2046 electrical contacts, time and LCD transport are synthetic boundaries.
@@ -1931,6 +2017,9 @@ index 0000000..4312997
 +  route(1);image("forest-entry");const uint64_t initial=hashBytes(arena_memory,24576);const auto initial_pose=pose();contact(304,32,true);release();CHECK(app->scene()->travelPitchDegreesQ8()==8*256);image("forest-look-up");CHECK(hashBytes(arena_memory,24576)==initial&&distance(initial_pose,pose())==0&&initial_pose.h==pose().h);contact(304,207,true);release();CHECK(app->scene()->travelPitchDegreesQ8()==15*256);image("forest-look-down");
 +  tap(270,10);image("controls-menu");tap(80,200);CHECK(app->scene()->travelPitchDegreesQ8()==14*256);tap(160,228);
 +  record("actual8-to15-degree perspective pitch preserves pose and terrain; menu restores exact14-degree reference");
++  CHECK(!app->travelConfig().terrain_occlusion);tap(270,10);tap(160,200);CHECK(app->travelConfig().terrain_occlusion);tap(160,228);
++  const auto corrected=pose();tap(270,10);tap(160,200);CHECK(!app->travelConfig().terrain_occlusion);tap(160,228);CHECK(distance(corrected,pose())==0);
++  record("ordinary HUD toggles bounded forest visibility correction/reference without moving the stopped camera");
 +  tap(270,10);tap(160,80);CHECK(app->travelConfig().legacy);tap(160,228);tap(160,120);CHECK(app->scene()->courseControl()->throttle==256);tap(160,120);CHECK(app->scene()->courseControl()->throttle==-256);contact(20,120,true);simulation(50);release();const auto legacy=pose();simulation(30);CHECK(pose().h==legacy.h);
 +  record("legacy third-width steering, centre direction toggle and persistent heading");
 +  tap(270,10);tap(160,80);tap(160,228);CHECK(!app->travelConfig().legacy);
@@ -1951,6 +2040,7 @@ index 0000000..4312997
 +  std::vector<uint8_t> ma(kSceneArenaCapacity),mb(kSceneArenaCapacity);
 +  App a(ma.data(),ma.size()),b(mb.data(),mb.size());CHECK(parallel_rows.ready());b.setComputeExecutor(&parallel_rows);
 +  CHECK(a.selectTravel(1)&&b.selectTravel(1));
++  auto clipped=a.travelConfig();clipped.terrain_occlusion=true;a.configureTravel(clipped);b.configureTravel(clipped);
 +  for(unsigned tick=0;tick<1200;++tick){
 +    const unsigned phase=tick%120;InputSample e{true,true,0,120,tick*16};bool send=true;
 +    if(phase==0){e.x=260;e.y=228;}
@@ -1969,6 +2059,19 @@ index 0000000..4312997
 +    for(int y=-1;y<=240;++y){std::fill(guarded,guarded+340,uint16_t(0x5a5a));a.scene()->renderSpan(-8,y,336,guarded+2,a.renderContext());CHECK(guarded[0]==0x5a5a&&guarded[1]==0x5a5a&&guarded[338]==0x5a5a&&guarded[339]==0x5a5a);}
 +  }
 +  cases.emplace_back("all257 perspective-view values: clipped row/span bounds with guards");
++  // The actual App view route must update sampling while paused, and must
++  // leave an old horizon override in the same state as explicit reference
++  // reprojection. The independent App always rebuilds its source image.
++  CHECK(a.selectTravel(1)&&b.selectTravel(1));a.setPaused(true);b.setPaused(true);
++  CHECK(a.setHorizonRow(100)&&b.setHorizonRow(100));
++  for(int y:{32,40,80,120,160,200,207}){
++    a.input({true,true,304,y,0});a.input({true,false,304,y,0});
++    CHECK(b.scene()->setTravelView(unsigned((y-32)*256/175)));CHECK(b.setHorizonRow(-1));b.refreshProjection();
++    CHECK(a.horizonRow()==-1&&a.scene()->travelPitchDegreesQ8()==b.scene()->travelPitchDegreesQ8());
++    for(int row=0;row<240;++row){a.scene()->renderSpan(0,row,320,ra,a.renderContext());b.scene()->renderSpan(0,row,320,rb,b.renderContext());CHECK(std::memcmp(ra,rb,sizeof(ra))==0);}
++  }
++  a.setPaused(false);b.setPaused(false);
++  cases.emplace_back("paused App pitch input exactly matches full-reprojection reference, including override recovery");
 +  for(int throttle:{-256,-127,-7,0,7,127,256})for(unsigned speed:{25u,100u,200u}){
 +    CourseControl c;c.active=true;TravelConfig cfg;cfg.speed_percent=uint16_t(speed);c.configure(cfg);c.setThrottle(throttle);int sumx=0,sumy=0;
 +    for(int n=0;n<10000;++n){int dx=0,dy=0;c.delta(23170,-23170,12,dx,dy);sumx+=dx;sumy+=dy;}
@@ -2099,10 +2202,10 @@ index 0000000..c6a0588
 +}
 diff --git a/tests/wanderer_graphics.cpp b/tests/wanderer_graphics.cpp
 new file mode 100644
-index 0000000..1502188
+index 0000000..a490ffd
 --- /dev/null
 +++ b/tests/wanderer_graphics.cpp
-@@ -0,0 +1,25 @@
+@@ -0,0 +1,26 @@
 +#include "visions/app.h"
 +#include "visions/course.h"
 +#include "../src/population/canopy_voxel.h"
@@ -2115,6 +2218,7 @@ index 0000000..1502188
 +int main(int argc,char** argv){
 +  using namespace visions;std::vector<uint8_t> bytes(kSceneArenaCapacity);App app(bytes.data(),bytes.size());
 +  CHECK(app.selectTravel(1));uint64_t columns=0,bad=0,masked=0;size_t object=0;std::vector<double> times;
++  auto cfg=app.travelConfig();cfg.terrain_occlusion=true;app.configureTravel(cfg);
 +  for(unsigned n=0;n<512;++n){
 +    app.input({true,false,0,0,n*100});app.input({true,true,256,228,n*100});app.input({true,false,0,0,n*100});
 +    app.input({true,true,n%64<32?0:287,120,n*100});
@@ -2130,10 +2234,10 @@ index 0000000..1502188
 +}
 diff --git a/tests/wanderer_measure.cpp b/tests/wanderer_measure.cpp
 new file mode 100644
-index 0000000..e02406c
+index 0000000..7420d48
 --- /dev/null
 +++ b/tests/wanderer_measure.cpp
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,30 @@
 +#include "visions/app.h"
 +#include "visions/course.h"
 +#include "../src/population/canopy_voxel.h"
@@ -2146,6 +2250,7 @@ index 0000000..e02406c
 +int main(int argc,char** argv){
 +  using namespace visions;if(argc!=2)return 64;std::filesystem::create_directories(argv[1]);
 +  std::vector<uint8_t> bytes(kSceneArenaCapacity);App app(bytes.data(),bytes.size());if(!app.selectTravel(1))return 1;
++  auto cfg=app.travelConfig();cfg.terrain_occlusion=true;app.configureTravel(cfg);
 +  FILE* f=std::fopen((std::string(argv[1])+"/samples.csv").c_str(),"wb");if(!f)return 1;
 +  std::fputs("pose,x_q8,y_q8,heading,pitch_q8,arena_hash,frame_hash,occluded,p50_us,p95_us,max_us\n",f);
 +  uint16_t row[320];uint64_t greatest=0;
@@ -2162,4 +2267,76 @@ index 0000000..e02406c
 +    FILE* raw=std::fopen((std::string(argv[1])+"/pose-"+std::to_string(n)+".rgb565").c_str(),"wb");if(!raw)return 1;std::fwrite(frame.data(),2,frame.size(),raw);std::fclose(raw);greatest=std::max(greatest,masked);
 +  }
 +  std::fclose(f);std::printf("512 matched poses captured; max masked=%llu. Host timing only.\n",(unsigned long long)greatest);
++}
+diff --git a/tests/wanderer_visibility_compare.cpp b/tests/wanderer_visibility_compare.cpp
+new file mode 100644
+index 0000000..976faa2
+--- /dev/null
++++ b/tests/wanderer_visibility_compare.cpp
+@@ -0,0 +1,66 @@
++#include "visions/app.h"
++#include "visions/course.h"
++#include "../src/population/canopy_voxel.h"
++#include <array>
++#include <chrono>
++#include <cstdio>
++#include <cstdlib>
++#include <filesystem>
++#include <vector>
++#define CHECK(c) do{if(!(c)){std::fprintf(stderr,"FAIL paired forest line %d: %s\n",__LINE__,#c);std::abort();}}while(0)
++int main(int argc,char** argv){
++  using namespace visions;using namespace visions::population;
++  CHECK(argc==2);const std::filesystem::path out=argv[1];std::filesystem::create_directories(out);
++  FILE* times=std::fopen((out/"trials.csv").string().c_str(),"wb");CHECK(times);
++  FILE* poses=std::fopen((out/"poses.csv").string().c_str(),"wb");CHECK(poses);
++  std::fputs("pose,repeat,order,variant,total_ns,clear_ns,selection_ns,terrain_ns,sprites_ns,trees,visible\n",times);
++  std::fputs("pose,x_q8,y_q8,heading,pitch_q8,terrain_hash,ref_hash,correction_hash,optimized_hash,changed_pixels,masked_source_pixels\n",poses);
++  std::vector<uint8_t> arena(kSceneArenaCapacity);App app(arena.data(),arena.size());CHECK(app.selectTravel(1));
++  CanopyProjectionPhases viewBefore,viewAfter;CHECK(canopyProjectionPhases(app.scene(),viewBefore));
++  const uint64_t sourceImage=hashBytes(arena.data()+24576,76800);app.setPaused(true);
++  for(unsigned n=0;n<200;++n)app.input({true,true,int(288+n%32),int(32+n%176),n*8});
++  CHECK(canopyProjectionPhases(app.scene(),viewAfter));CHECK(viewBefore.calls==viewAfter.calls&&sourceImage==hashBytes(arena.data()+24576,76800));
++  const uint64_t pitchProjectionDelta=viewAfter.calls-viewBefore.calls;app.input({true,false,0,0,1600});
++  CHECK(app.setHorizonRow(100));CHECK(canopyProjectionPhases(app.scene(),viewBefore));app.input({true,true,304,32,1608});app.input({true,false,0,0,1616});
++  CHECK(canopyProjectionPhases(app.scene(),viewAfter));CHECK(viewAfter.calls==viewBefore.calls+1&&app.horizonRow()==-1);
++  FILE* reuse=std::fopen((out/"view-input-reuse.json").string().c_str(),"wb");CHECK(reuse);
++  std::fprintf(reuse,"{\"status\":\"PASS\",\"ordinary_App_VIEW_samples\":200,\"source_image_projection_calls\":%llu,\"source_image_unchanged\":true,\"leaving_horizon_override_projection_calls\":%llu,\"physical\":\"NOT-RUN\"}\n",(unsigned long long)pitchProjectionDelta,(unsigned long long)(viewAfter.calls-viewBefore.calls));CHECK(std::fclose(reuse)==0);CHECK(app.selectTravel(1));
++  std::array<std::vector<uint16_t>,3> image;for(auto& f:image)f.resize(kWidth*kHeight);
++  uint64_t columns=0,disagreements=0,changedPixels=0,maskedPixels=0;unsigned changedPoses=0,worst=0,worstPose=0;
++  const auto now=[](){return std::chrono::steady_clock::now();};
++  for(unsigned pose=0;pose<512;++pose){
++    app.input({true,false,0,0,pose*100});app.input({true,true,256,228,pose*100});app.input({true,false,0,0,pose*100});app.input({true,true,pose%64<32?0:287,120,pose*100});
++    for(unsigned tick=0;tick<16;++tick)app.step(true);
++    app.input({true,false,0,0,pose*100});app.scene()->setTravelView((pose*23)%257);
++    int x=0,y=0;unsigned heading=0;bool reverse=false;CHECK(app.scene()->coursePose(x,y,heading,reverse));
++    const uint64_t terrain=hashBytes(arena.data(),24576);
++    for(unsigned variant=0;variant<3;++variant){CHECK(setCanopyExperiment(app.scene(),variant));for(unsigned warm=0;warm<3;++warm)app.refreshProjection();}
++    // Every camera gets all variants in adjacent rotating order; CPU load and
++    // scene complexity cannot systematically favour a separate ordered sweep.
++    for(unsigned repeat=0;repeat<21;++repeat)for(unsigned order=0;order<3;++order){
++      const unsigned variant=(pose+repeat+order)%3;CHECK(setCanopyExperiment(app.scene(),variant));
++      const auto start=now();app.refreshProjection();const auto end=now();
++      CanopyProjectionPhases p;CHECK(canopyProjectionPhases(app.scene(),p));
++      const auto total=std::chrono::duration_cast<std::chrono::nanoseconds>(end-start).count();
++      std::fprintf(times,"%u,%u,%u,%u,%lld,%llu,%llu,%llu,%llu,%u,%u\n",pose,repeat,order,variant,(long long)total,
++        (unsigned long long)p.clear_ns,(unsigned long long)p.selection_ns,(unsigned long long)p.terrain_ns,(unsigned long long)p.sprites_ns,p.trees,p.visible);
++    }
++    unsigned population=0,visible=0;uint64_t masked=0;
++    for(unsigned variant=0;variant<3;++variant){
++      CHECK(setCanopyExperiment(app.scene(),variant));app.refreshProjection();CanopyProjectionPhases p;CHECK(canopyProjectionPhases(app.scene(),p));
++      if(variant==0){population=p.trees;visible=p.visible;}else CHECK(population==p.trees&&visible==p.visible);
++      for(int row=0;row<kHeight;++row)app.scene()->renderSpan(0,row,kWidth,image[variant].data()+row*kWidth,app.renderContext());
++      if(variant){uint64_t c=0,d=0,m=0;size_t bytes=0;CHECK(auditCanopyOcclusion(app.scene(),c,d,m,bytes));columns+=c;disagreements+=d;if(variant==1)masked=m;else CHECK(masked==m);}
++      int px=0,py=0;unsigned ph=0;bool pr=false;CHECK(app.scene()->coursePose(px,py,ph,pr));CHECK(px==x&&py==y&&ph==heading&&pr==reverse&&terrain==hashBytes(arena.data(),24576));
++    }
++    CHECK(image[1]==image[2]);unsigned changed=0;for(size_t pixel=0;pixel<image[0].size();++pixel)changed+=image[0][pixel]!=image[1][pixel];
++    changedPixels+=changed;changedPoses+=changed!=0;maskedPixels+=masked;
++    if(changed>worst){worst=changed;worstPose=pose;for(unsigned v=0;v<3;++v){FILE* f=std::fopen((out/("worst-variant-"+std::to_string(v)+".rgb565")).string().c_str(),"wb");CHECK(f);CHECK(std::fwrite(image[v].data(),sizeof(uint16_t),image[v].size(),f)==image[v].size());CHECK(std::fclose(f)==0);}}
++    std::fprintf(poses,"%u,%d,%d,%u,%d,%016llx,%016llx,%016llx,%016llx,%u,%llu\n",pose,x,y,heading,app.scene()->travelPitchDegreesQ8(),(unsigned long long)terrain,
++      (unsigned long long)hashBytes(image[0].data(),image[0].size()*2),(unsigned long long)hashBytes(image[1].data(),image[1].size()*2),(unsigned long long)hashBytes(image[2].data(),image[2].size()*2),changed,(unsigned long long)masked);
++  }
++  CHECK(std::fclose(times)==0&&std::fclose(poses)==0);CHECK(changedPoses&&columns>1000&&disagreements==0);
++  FILE* report=std::fopen((out/"geometry.json").string().c_str(),"wb");CHECK(report);
++  std::fprintf(report,"{\"status\":\"PASS\",\"poses\":512,\"repeats_per_variant\":21,\"ordering\":\"adjacent rotating variants at each matched camera\",\"variants\":[\"reference\",\"correction\",\"empty-column specialization\"],\"same_pose_terrain_tree_population\":true,\"optimized_corrected_pixel_disagreements\":0,\"independent_sprite_columns\":%llu,\"oracle_disagreements\":%llu,\"changed_output_pixels\":%llu,\"changed_poses\":%u,\"masked_source_pixels\":%llu,\"worst_pose\":%u,\"worst_changed_pixels\":%u,\"physical_performance\":\"NOT-RUN\"}\n",(unsigned long long)columns,(unsigned long long)disagreements,(unsigned long long)changedPixels,changedPoses,(unsigned long long)maskedPixels,worstPose,worst);
++  CHECK(std::fclose(report)==0);std::puts("PASS paired forest visibility: exact candidate pixels, independent geometry oracle, matched rotating host trials.");
 +}

@@ -151,3 +151,25 @@ jobs:
             WANDERER-011-experimental.zip
             engine/.pio/build/cyd-wanderer/firmware.elf
             evidence
+
+  forest_visibility:
+    name: Matched forest visibility and view-input work
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python wanderer-011/reconstruct.py --output engine
+      - run: cmake -S engine -B forest-build -DCMAKE_BUILD_TYPE=Release -DVISIONS_CANOPY_PHASES=ON
+      - run: cmake --build forest-build --parallel 2 --target wanderer_visibility_compare
+      - run: forest-build/wanderer_visibility_compare forest-evidence
+      - run: python wanderer-011/tools/analyse_visibility.py forest-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wanderer-011-forest-visibility
+          path: |
+            forest-evidence
+            engine/WANDERER-011-SOURCE.json

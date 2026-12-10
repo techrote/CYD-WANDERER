@@ -24,8 +24,8 @@ EMSCRIPTEN_KEEPALIVE const uint8_t* w_render(){
 EMSCRIPTEN_KEEPALIVE const char* w_status(){
   int x=0,y=0;unsigned h=0;bool reverse=false;const auto* s=app.scene();const auto* c=s?s->courseControl():nullptr;
   if(s)s->coursePose(x,y,h,reverse);
-  std::snprintf(status,sizeof(status),"{\"scene\":\"%s\",\"x_q8\":%d,\"y_q8\":%d,\"heading\":%u,\"throttle_q8\":%d,\"steer_q8\":%d,\"speed_percent\":%u,\"owner\":\"%s\",\"key_mask\":%u,\"pitch_q8\":%d,\"hud\":%s,\"state_hash\":\"%016llx\",\"arena_bytes\":%u,\"physical\":\"NOT-RUN\"}",
-    s?s->info().id:"none",x,y,h,c?c->throttle:0,c?c->steer:0,c?c->config.speed_percent:0,visions::travelOwnerName(app.travelOwner()),app.travelKeyMask(),s?s->travelPitchDegreesQ8():-1,app.hud()?"true":"false",static_cast<unsigned long long>(s?s->stateHash():0),unsigned(app.arenaUsed()));
+  std::snprintf(status,sizeof(status),"{\"scene\":\"%s\",\"x_q8\":%d,\"y_q8\":%d,\"heading\":%u,\"throttle_q8\":%d,\"steer_q8\":%d,\"speed_percent\":%u,\"terrain_occlusion\":%s,\"owner\":\"%s\",\"key_mask\":%u,\"pitch_q8\":%d,\"hud\":%s,\"state_hash\":\"%016llx\",\"arena_bytes\":%u,\"physical\":\"NOT-RUN\"}",
+    s?s->info().id:"none",x,y,h,c?c->throttle:0,c?c->steer:0,c?c->config.speed_percent:0,c&&c->config.terrain_occlusion?"true":"false",visions::travelOwnerName(app.travelOwner()),app.travelKeyMask(),s?s->travelPitchDegreesQ8():-1,app.hud()?"true":"false",static_cast<unsigned long long>(s?s->stateHash():0),unsigned(app.arenaUsed()));
   return status;
 }
 }
