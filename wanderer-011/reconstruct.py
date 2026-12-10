@@ -10,6 +10,10 @@ def main():
  if a.donor_repo:run(['git','clone','--shared','--no-checkout',str(a.donor_repo.resolve()),str(out)])
  else:
   out.mkdir(parents=True);run(['git','init',str(out)]);run(['git','remote','add','origin','https://github.com/techrote/CYD-VISI0NS.git'],out);run(['git','fetch','--filter=blob:none','--depth','1','origin',DONOR],out)
+ # The donor patch and source fingerprints describe committed LF bytes. Set
+ # this only in the newly created reconstruction repository; leave the owner's
+ # global Git configuration and existing checkouts untouched.
+ run(['git','config','--local','core.autocrlf','false'],out)
  patterns=['/*','!/*/','/src/','/include/','/tests/','/tools/','/cmake/']+['/'+x for x in EXTRA]
  run(['git','sparse-checkout','set','--no-cone','--stdin'],out,input='\n'.join(patterns)+'\n',text=True)
  run(['git','checkout','--detach',DONOR],out)

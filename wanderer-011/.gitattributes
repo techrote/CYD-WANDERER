@@ -1,0 +1,3 @@
+# The reconstruction patch and generated evaluator have byte-bound receipts.
+# Preserve their committed bytes on Windows as well as Unix checkouts.
+* -text
