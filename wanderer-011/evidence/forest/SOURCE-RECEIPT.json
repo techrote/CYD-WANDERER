@@ -1,0 +1,26 @@
+{
+  "reconstruction": {
+    "donor_repository": "techrote/CYD-VISI0NS",
+    "donor_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "patch_sha256": "bb9d71db62d7a15698c67ea496b60850567af5a7491d91a283240527fb01ac5f",
+    "firmware_source_tree_sha256": "cae40ddc5e52fad02f6f1c0dfd94537710899b706b566036b536a257ed281279",
+    "source_form": "pinned donor with complete011 patch; intentionally dirty donor worktree",
+    "physical": "NOT-RUN"
+  },
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "cmake_build_type": "Release",
+  "cxx_flags": "-O3 -DNDEBUG",
+  "VISIONS_CANOPY_PHASES": true,
+  "driver_source": "tests/wanderer_visibility_compare.cpp",
+  "driver_source_sha256": "c7ab4ef175e68c8497836763c329e943297d5f8c68280b3e8e6f5192ec17dc52",
+  "driver_executable_sha256": "f50443c50c27b645c0ff48e416e342b9a0ec81338ae487a698f2d80212982d51",
+  "source_verification": "All 26 changed or added donor files match the freshly reconstructed engine byte for byte",
+  "raw_trials_sha256": "ce15f780915e5f68557a87c03018f83e230f78450294340000dda1b590880ff5",
+  "raw_rgb565_sha256": {
+    "0": "4af8dc9b1cf1286728a2b5e49080487a69221d972e8c1dbb758a07eacf8ca627",
+    "1": "e8385ef9dad8d34ce23100592b440fced35406a7911c2cf2f955c2f9393bc77a",
+    "2": "e8385ef9dad8d34ce23100592b440fced35406a7911c2cf2f955c2f9393bc77a"
+  },
+  "capture": "Actual renderSpan RGB565, exact integer 5/6-bit to 8-bit conversion; native320x240, no generated imagery",
+  "physical": "NOT-RUN"
+}

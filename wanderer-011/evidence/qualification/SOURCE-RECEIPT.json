@@ -1,0 +1,21 @@
+{
+  "reconstruction": {
+    "donor_repository": "techrote/CYD-VISI0NS",
+    "donor_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "patch_sha256": "bb9d71db62d7a15698c67ea496b60850567af5a7491d91a283240527fb01ac5f",
+    "firmware_source_tree_sha256": "cae40ddc5e52fad02f6f1c0dfd94537710899b706b566036b536a257ed281279",
+    "source_form": "pinned donor with complete011 patch; intentionally dirty donor worktree",
+    "physical": "NOT-RUN"
+  },
+  "native_fixture_executable_sha256": "96740b9c6717b44667ddc86faa628d34d9acf688129c6b530200bcf81ebd76b1",
+  "native_fixture_source": "tests/firmware/wanderer_011.cpp",
+  "native_fixture_source_sha256": "95965248b5664b88e9f3df8c7ffd2259fd7472fdc40a7874959ea976f3f45027",
+  "browser": {
+    "source_inputs_sha256": "4cbf45c391262a492002c87cd4b4ddb6b9a355adc8627625d2f0cc3774688bd1",
+    "javascript_sha256": "2624cf3e63e18d9bfd7a851d44fce96c15a6fe62f91c4075af03f8787d94e0f5",
+    "toolchain": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5)",
+    "implementation": "same C++ App and scene core; browser-onlyRGBA output buffer",
+    "physical": "NOT-RUN"
+  },
+  "scope": "Actual production firmware source with synthetic sensor, LCD, RTOS and clock boundaries; independent parent App matrix; actual Firefox file URL; linked ESP32 compiler output. No physical board."
+}

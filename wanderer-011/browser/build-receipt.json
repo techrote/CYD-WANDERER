@@ -1,0 +1,7 @@
+{
+  "source_inputs_sha256": "4cbf45c391262a492002c87cd4b4ddb6b9a355adc8627625d2f0cc3774688bd1",
+  "javascript_sha256": "2624cf3e63e18d9bfd7a851d44fce96c15a6fe62f91c4075af03f8787d94e0f5",
+  "toolchain": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5)",
+  "implementation": "same C++ App and scene core; browser-onlyRGBA output buffer",
+  "physical": "NOT-RUN"
+}

@@ -1,0 +1,14 @@
+{
+  "matched_poses": 512,
+  "same_camera_pitch_terrain": true,
+  "tree_population_and_sprite_geometry": "same source and inputs, only terrain visibility gating changes",
+  "output_changed_poses": 63,
+  "changed_output_pixels_sum": 268,
+  "worst_pose": 461,
+  "worst_pose_different_pixels": 11,
+  "projection_host_on_median_us": 138.0275,
+  "projection_host_off_median_us": 119.69,
+  "median_projection_ratio": 1.1532082880775336,
+  "timing_scope": "host x86 elapsed projection,31 repeats/pose after4 warmups; one ordered sweep, sharedVM contention; not ESP32 FPS",
+  "physical": "NOT-RUN"
+}

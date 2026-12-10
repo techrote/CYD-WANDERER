@@ -1,0 +1,482 @@
+{
+  "status": "PASS",
+  "scope": "Actual offline Firefox C++/WASM evaluator; ordinary pointer and keyboard input only. Host recording cadence is not physical ESP32 performance.",
+  "browser": "Firefox",
+  "version": "153.0",
+  "html_sha256": "68a218de5bf157cb16c8b6eedd2499cf3c38a4e7c4458c5b93fa31ac751e9588",
+  "wasm_receipt": {
+    "source_inputs_sha256": "4cbf45c391262a492002c87cd4b4ddb6b9a355adc8627625d2f0cc3774688bd1",
+    "javascript_sha256": "2624cf3e63e18d9bfd7a851d44fce96c15a6fe62f91c4075af03f8787d94e0f5",
+    "toolchain": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5)",
+    "implementation": "same C++ App and scene core; browser-onlyRGBA output buffer",
+    "physical": "NOT-RUN"
+  },
+  "reconstruction": {
+    "donor_repository": "techrote/CYD-VISI0NS",
+    "donor_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "patch_sha256": "bb9d71db62d7a15698c67ea496b60850567af5a7491d91a283240527fb01ac5f",
+    "firmware_source_tree_sha256": "cae40ddc5e52fad02f6f1c0dfd94537710899b706b566036b536a257ed281279",
+    "source_form": "pinned donor with complete011 patch; intentionally dirty donor worktree",
+    "physical": "NOT-RUN"
+  },
+  "network_requests": [],
+  "page_errors": [],
+  "timeline": [
+    {
+      "elapsed_seconds": 0.684,
+      "event": "Forest stationary start",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 17165,
+        "y_q8": 2560,
+        "heading": 62266,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "7f7b2492b44733fc",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 1.748,
+      "event": "Set low forward throttle with bottom pointer zone",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 17165,
+        "y_q8": 2560,
+        "heading": 62266,
+        "throttle_q8": 51,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "53bf310ba41068c9",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 4.798,
+      "event": "Stop using centre throttle",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 17031,
+        "y_q8": 2976,
+        "heading": 62266,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "6ffc756dc102381d",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 5.447,
+      "event": "Hold left for six seconds while stationary",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 17031,
+        "y_q8": 2976,
+        "heading": 62266,
+        "throttle_q8": 0,
+        "steer_q8": -256,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "steering",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "d2006f9108365397",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 11.489,
+      "event": "Release turn, retained heading",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 17031,
+        "y_q8": 2976,
+        "heading": 56850,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "ade300098b8d5de3",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 14.126,
+      "event": "Independent downward pitch",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 17031,
+        "y_q8": 2976,
+        "heading": 56850,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "view",
+        "key_mask": 0,
+        "pitch_q8": 3840,
+        "hud": false,
+        "state_hash": "bf0336c5a77f78f8",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 15.08,
+      "event": "Same contact crosses landscape but remains VIEW-owned",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 17031,
+        "y_q8": 2976,
+        "heading": 56850,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "view",
+        "key_mask": 0,
+        "pitch_q8": 3665,
+        "hud": false,
+        "state_hash": "3f85b4fbc7898d6d",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 15.833,
+      "event": "Fresh right contact steers after pitch adjustment",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 17031,
+        "y_q8": 2976,
+        "heading": 56850,
+        "throttle_q8": 0,
+        "steer_q8": 256,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "steering",
+        "key_mask": 0,
+        "pitch_q8": 3665,
+        "hud": false,
+        "state_hash": "6425ad599abd8aec",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 17.731,
+      "event": "Select reverse cruise",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 17031,
+        "y_q8": 2976,
+        "heading": 13070,
+        "throttle_q8": -78,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3665,
+        "hud": false,
+        "state_hash": "29d3c5119f6ae473",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 19.606,
+      "event": "STOP settles stationary observation",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 16639,
+        "y_q8": 2847,
+        "heading": 13070,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3665,
+        "hud": false,
+        "state_hash": "a313ad3dfdd003fb",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 20.153,
+      "event": "Open MENU; scene remains stationary",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 16639,
+        "y_q8": 2847,
+        "heading": 13070,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3665,
+        "hud": true,
+        "state_hash": "d6ddc5aee65a5d5a",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 22.08,
+      "event": "Raise nominal speed via actual menu row",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 16639,
+        "y_q8": 2847,
+        "heading": 13070,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 125,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3665,
+        "hud": true,
+        "state_hash": "0903025425f41ba2",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 22.114,
+      "event": "Enable terrain occlusion FIX for comparison",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 16639,
+        "y_q8": 2847,
+        "heading": 13070,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 125,
+        "terrain_occlusion": true,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3665,
+        "hud": true,
+        "state_hash": "bc5d4d9c9ddccd19",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 23.064,
+      "event": "Return from menu, still stationary",
+      "state": {
+        "scene": "canopy",
+        "x_q8": 16639,
+        "y_q8": 2847,
+        "heading": 13070,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 125,
+        "terrain_occlusion": true,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3665,
+        "hud": false,
+        "state_hash": "543ddb5f9514928d",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 24.368,
+      "event": "Select retained Low Squall, recovered stationary input",
+      "state": {
+        "scene": "stormglass-v2b",
+        "x_q8": 15377,
+        "y_q8": 21600,
+        "heading": 65360,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 125,
+        "terrain_occlusion": true,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": -1,
+        "hud": false,
+        "state_hash": "fc1aef17c5c8a77e",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 28.562,
+      "event": "Low Squall keyboard cruise, turn, release and stop",
+      "state": {
+        "scene": "stormglass-v2b",
+        "x_q8": 10398,
+        "y_q8": 21484,
+        "heading": 43800,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 125,
+        "terrain_occlusion": true,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": -1,
+        "hud": false,
+        "state_hash": "a848c7f8b7386b04",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 28.686,
+      "event": "Select retained Amber Rift",
+      "state": {
+        "scene": "voxelworld",
+        "x_q8": 8064,
+        "y_q8": 17152,
+        "heading": 0,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 125,
+        "terrain_occlusion": true,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": -1,
+        "hud": false,
+        "state_hash": "fa31b2dfdac1f9de",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    },
+    {
+      "elapsed_seconds": 33.217,
+      "event": "Amber Rift ordinary steering and forward cruise",
+      "state": {
+        "scene": "voxelworld",
+        "x_q8": 6410,
+        "y_q8": 15128,
+        "heading": 44172,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 125,
+        "terrain_occlusion": true,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": -1,
+        "hud": false,
+        "state_hash": "3562fa2011b9b96a",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      }
+    }
+  ],
+  "video_sha256": "2aaa50342eff6059f9fcb7ad5268101dbffca3bd4d43ab8652f3a675e61fd6a2",
+  "physical": "NOT-RUN",
+  "captured_archive_tree": "b307dc6ce1c48899b2f98040d78a6bf97a1dd47a",
+  "authenticated_archive_commit": "2c64315defb3d347c27bb4fb176b4bc54c155193",
+  "presentation": {
+    "duration_seconds": 35.2,
+    "video_codec": "VP8",
+    "video_width": 1100,
+    "video_height": 850,
+    "recording_frames_per_second": 25,
+    "native_game_canvas": "320x240",
+    "scope": "Recorder cadence only; not measured game or ESP32 presentation rate"
+  },
+  "native_frames": {
+    "amber-stationary.png": {
+      "sha256": "61b8a3536331cb0f01aa2ecd700199e7a741be66266b04ed175a5245c39ca236",
+      "bytes": 12807,
+      "width": 320,
+      "height": 240,
+      "capture": "Canvas PNG encoded by the running native C++/WASM evaluator"
+    },
+    "amber-travel.png": {
+      "sha256": "866bc99222a0a2415eba863a22b03c87394d735827a207e0d6d0bf246a7146fb",
+      "bytes": 2494,
+      "width": 320,
+      "height": 240,
+      "capture": "Canvas PNG encoded by the running native C++/WASM evaluator"
+    },
+    "forest-after-turn.png": {
+      "sha256": "d87722d23b3f345f5bbe2a46d17b216609b5bc7fdf8bfcc0f9843a06346a7816",
+      "bytes": 10977,
+      "width": 320,
+      "height": 240,
+      "capture": "Canvas PNG encoded by the running native C++/WASM evaluator"
+    },
+    "forest-low-cruise.png": {
+      "sha256": "b299ebe6aa82cd85f9730f236b3c9061e2a021442c31c2447541059143885f58",
+      "bytes": 10757,
+      "width": 320,
+      "height": 240,
+      "capture": "Canvas PNG encoded by the running native C++/WASM evaluator"
+    },
+    "forest-stationary.png": {
+      "sha256": "e333d2f13c4139b95afb51d942da09b8811779fea4962bc4c2fcc2e1ef360259",
+      "bytes": 11006,
+      "width": 320,
+      "height": 240,
+      "capture": "Canvas PNG encoded by the running native C++/WASM evaluator"
+    },
+    "forest-view-and-turn.png": {
+      "sha256": "0075d663efe88bec685b0278388b979de8565b5fcd2576e923cc440e4d5dd59f",
+      "bytes": 10921,
+      "width": 320,
+      "height": 240,
+      "capture": "Canvas PNG encoded by the running native C++/WASM evaluator"
+    },
+    "menu.png": {
+      "sha256": "3af81acf6d258e0d24c00e354470e0e26439e2557e3fed18b1476efebd1cebe2",
+      "bytes": 3972,
+      "width": 320,
+      "height": 240,
+      "capture": "Canvas PNG encoded by the running native C++/WASM evaluator"
+    },
+    "squall-stationary.png": {
+      "sha256": "fb78d61377d2c6a16b042642d27af77a1eac5f4db1553e30fb9e154971ddb48f",
+      "bytes": 11946,
+      "width": 320,
+      "height": 240,
+      "capture": "Canvas PNG encoded by the running native C++/WASM evaluator"
+    },
+    "squall-travel.png": {
+      "sha256": "00cde89ecf05c215ef70edf955d439e1467e6092d1c9283c67b753878821d020",
+      "bytes": 13577,
+      "width": 320,
+      "height": 240,
+      "capture": "Canvas PNG encoded by the running native C++/WASM evaluator"
+    }
+  }
+}

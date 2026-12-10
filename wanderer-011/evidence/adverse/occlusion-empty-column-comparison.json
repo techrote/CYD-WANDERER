@@ -1,0 +1,10 @@
+{
+  "experiment": "Empty sprite columns use original terrain specialization",
+  "result": "512 poses exact state, population, occlusion count and all 39321600 output pixels",
+  "storage_delta": 0,
+  "baseline_median_us": 138.0275,
+  "candidate_median_us": 154.10250000000002,
+  "physical": "NOT-RUN",
+  "timing_scope": "host-only preliminary ordered sweep, shared VM",
+  "candidate_ratio": 1.1164622991795115
+}

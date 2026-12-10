@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "browser": "firefox",
+  "version": "153.0",
+  "platform": "Linux 6.18.64",
+  "physical": "NOT-RUN",
+  "offline_file_url": true,
+  "network_requests": [],
+  "page_errors": [],
+  "cases": [
+    "stationary startup",
+    "pointer throttle retained after release",
+    "pointer turn and heading hold",
+    "view ownership then fresh steering",
+    "secondary pointer ignored while primary owns capture",
+    "shared keyboard held-turn restoration and opposing-key ownership",
+    "pointer takes ownership and stale key release is ignored",
+    "scene change cancels captured pointer",
+    "menu change cancels captured pointer",
+    "ordinary MENU terrain occlusion reference/correction selection",
+    "menu configuration and immediate close",
+    "focus loss stops cruise"
+  ],
+  "final_state": {
+    "scene": "canopy",
+    "x_q8": 17165,
+    "y_q8": 2560,
+    "heading": 62266,
+    "throttle_q8": 0,
+    "steer_q8": 0,
+    "speed_percent": 100,
+    "terrain_occlusion": false,
+    "owner": "none",
+    "key_mask": 0,
+    "pitch_q8": 3584,
+    "hud": false,
+    "state_hash": "a54d13454698ec5a",
+    "arena_bytes": 101376,
+    "physical": "NOT-RUN"
+  }
+}

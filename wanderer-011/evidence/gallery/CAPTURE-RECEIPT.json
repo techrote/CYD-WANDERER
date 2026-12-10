@@ -1,0 +1,34 @@
+{
+  "reconstruction": {
+    "donor_repository": "techrote/CYD-VISI0NS",
+    "donor_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "patch_sha256": "bb9d71db62d7a15698c67ea496b60850567af5a7491d91a283240527fb01ac5f",
+    "firmware_source_tree_sha256": "cae40ddc5e52fad02f6f1c0dfd94537710899b706b566036b536a257ed281279",
+    "source_form": "pinned donor with complete011 patch; intentionally dirty donor worktree",
+    "physical": "NOT-RUN"
+  },
+  "native_fixture_executable_sha256": "96740b9c6717b44667ddc86faa628d34d9acf688129c6b530200bcf81ebd76b1",
+  "scope": "Actual native renderSpan plus on-device overlay; 320x240 RGB. PPM encoding converted losslessly to PNG. Synthetic hardware input fixture, not a photograph of a physical CYD.",
+  "captures": {
+    "amber-return": {
+      "png_sha256": "f254dd44e0948055d002b1a2c2914b993510ce1e4fe0d33c6cb18017813f3a88",
+      "source_ppm_sha256": "6cf55b1963e8c331dfb26a31df7bf11e31bb0fda234a550c2049e4700ebaa29d"
+    },
+    "controls-menu": {
+      "png_sha256": "8264b1b050c7f5162ceec64e01e29293e69c9fa5e3f1bf287da1d923f8a39e95",
+      "source_ppm_sha256": "bb59bae74798676470ac21f3531cbf651cd00a43bbc2b5707ab23bebad09464a"
+    },
+    "forest-entry": {
+      "png_sha256": "474c249bd0a6f16711d54970ab73c397c3fda27e81c059705b708019540718a6",
+      "source_ppm_sha256": "3ba3c2481dc946531e593a0f8e411e2ca3e695ce60b8820f3ecad205bb735ae1"
+    },
+    "forest-look-down": {
+      "png_sha256": "17c8252cbab2fdbba23138ff46c407a74168b82d49a55e6d1f1c79b6e4b436df",
+      "source_ppm_sha256": "ea2bea1f22411f5668168aa60efea49f331335350244a3d3a1def685d7f9eaf8"
+    },
+    "forest-look-up": {
+      "png_sha256": "7475edf76bd03a13d6ec7083c01ae80469a6cebe0753d651eeee6baad0c9e811",
+      "source_ppm_sha256": "efb5bf84bfcd796541d2ea1ca3e3a9836eddb47560e517f1eac65067bfc205d8"
+    }
+  }
+}

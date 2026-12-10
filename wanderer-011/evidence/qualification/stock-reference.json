@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "scope": "Twelve non-travel Canopy frames, original scene presentation; current011 pixels compared with independently measured008 and010 exact frame hashes. Does not claim travel-mode pixel identity across changed camera versions.",
+  "reconstruction": {
+    "donor_repository": "techrote/CYD-VISI0NS",
+    "donor_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "patch_sha256": "bb9d71db62d7a15698c67ea496b60850567af5a7491d91a283240527fb01ac5f",
+    "firmware_source_tree_sha256": "cae40ddc5e52fad02f6f1c0dfd94537710899b706b566036b536a257ed281279",
+    "source_form": "pinned donor with complete011 patch; intentionally dirty donor worktree",
+    "physical": "NOT-RUN"
+  },
+  "current_executable_sha256": "8ddebfd9c06a91c5ccbd8d3b98e86f5933b321c8efc533b8f9f9560b1e5c0120",
+  "cases": [
+    {
+      "preset": 0,
+      "frame": 0,
+      "frame_hash": "db3366f295a6d2b9",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "1317508575e5ab632bc78d2f15db8cfc0a1f173188a8144a7b612104e7f5b246"
+    },
+    {
+      "preset": 0,
+      "frame": 30,
+      "frame_hash": "81a3190439b3d3ec",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "ef8665786edff6760e38265184ebedebeabcfa128ce44a6042f132f1a26f7bc3"
+    },
+    {
+      "preset": 0,
+      "frame": 80,
+      "frame_hash": "e1ba42c241b37de5",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "5b6b5362b949f22b1a347bfacba2c51e53703007a47f6c71bcc4b54b61c535bf"
+    },
+    {
+      "preset": 0,
+      "frame": 240,
+      "frame_hash": "36fb7d1e8decdd09",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "043bb1e0e698421ab7902a5c3da898d739b1c486135d895ddca3141896a0ef24"
+    },
+    {
+      "preset": 1,
+      "frame": 0,
+      "frame_hash": "fa6bd6663e2f6cb5",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "d3f72e7f2e0020749bf93ce52eca038db149a716779e950a1fc74414124bcef6"
+    },
+    {
+      "preset": 1,
+      "frame": 30,
+      "frame_hash": "a327e3f64ee40ee6",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "85f7202a8a08f016f03cb077a40dc9b3d479d6d6f224261b2a53f34339c1f600"
+    },
+    {
+      "preset": 1,
+      "frame": 80,
+      "frame_hash": "601b28e94d3a5d39",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "18596c781cac0300574e041d00c61c271d5de2035e6fe28a807336bcca91cbe0"
+    },
+    {
+      "preset": 1,
+      "frame": 240,
+      "frame_hash": "65ff92775e8b2c00",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "00c2f0aceccfd266687f8e2b000558a4e721810f7e65d20d2efbcec6e9b87152"
+    },
+    {
+      "preset": 2,
+      "frame": 0,
+      "frame_hash": "fe8ad84078539c9c",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "839e769c57d497c32c09aad7bb40a773539c38ab2e4604ec8e48bdc3e3b14c17"
+    },
+    {
+      "preset": 2,
+      "frame": 30,
+      "frame_hash": "4097ff33e860380f",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "d133d9d627a28c0ed5a03629464eb3a3317e2b45711d4f795c3acaf67c16404a"
+    },
+    {
+      "preset": 2,
+      "frame": 80,
+      "frame_hash": "f15becd77848fb67",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "715a4e3e313f53990756ac42fe6b42fc2a9ffa342dcba1b637eb23af20bd8714"
+    },
+    {
+      "preset": 2,
+      "frame": 240,
+      "frame_hash": "034ef6851ea69c17",
+      "008_010_011_exact": true,
+      "011_reexecuted": true,
+      "ppm_sha256": "d46d4ea4675656879c56e2f49b17b4a24125f25f2ada646581b314d5d4e17f3b"
+    }
+  ]
+}
