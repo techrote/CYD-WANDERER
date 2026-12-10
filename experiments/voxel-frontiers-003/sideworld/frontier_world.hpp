@@ -6,6 +6,9 @@ namespace tangents::sideworld::frontier {
 // arena as 002. Both water directions and the return bridge change occupancy.
 constexpr uint8_t Scene = 8;
 constexpr uint8_t RestoredSwitches = 2;
+// Presentation bounds around the entrance lantern, deliberately broader than
+// the unchanged initial ending trigger. This never changes completion state.
+constexpr bool atCamp(float x,float feet){return x>=2&&x<=16&&feet>=76&&feet<=82.5f;}
 // The cistern bed descends four cells and the broken central apron rises three.
 // One-cell risers retain ordinary walking in either direction; the high route
 // genuinely bypasses wet low ground instead of only changing a backdrop.

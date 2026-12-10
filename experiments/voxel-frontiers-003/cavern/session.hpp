@@ -43,13 +43,13 @@ public:
   const auto s=game_.status();
   if(y<16){fill(y,x,n,out,0,0,320,16,panel);text(y,x,n,out,6,4,s.complete?"ATLAS RESTORED - CAMP REACHED":"THE ROOFED ATLAS",s.complete?mint:ink);text(y,x,n,out,279,4,"MENU",mint);}
   if(y>=203&&y<216){fill(y,x,n,out,0,203,320,13,panel);char line[52];std::snprintf(line,sizeof(line),"LEVEL %u  INSTRUMENTS %u/3  ARCHIVES %u/2",s.y<3?1:2,unsigned(s.collected),unsigned((game_.discoveries()&1)+((game_.discoveries()>>1)&1)));text(y,x,n,out,5,206,line,mint,51);}
-  if(y>=216){fill(y,x,n,out,0,216,320,24,panel);const char* labels[]={"LOOK DOWN","INSPECT","STOP","LOOK UP"};for(int i=0;i<4;++i){fill(y,x,n,out,i*80,216,1,24,mint);text(y,x,n,out,i*80+8,225,labels[i],ink);}}
+  if(y>=216){fill(y,x,n,out,0,216,320,24,panel);const int suspended=game_.suspendedClimbDirection();const char* labels[]={"LOOK DOWN",suspended>0?"RESUME UP":suspended<0?"RESUME DOWN":"INSPECT","STOP","LOOK UP"};for(int i=0;i<4;++i){fill(y,x,n,out,i*80,216,1,24,mint);text(y,x,n,out,i*80+8,225,labels[i],ink);}}
   if(s.complete&&s.speed==0&&s.y<2&&(s.x-4.5f)*(s.x-4.5f)+(s.z-4.5f)*(s.z-4.5f)<4){
    fill(y,x,n,out,38,84,244,55,panel);text(y,x,n,out,54,94,"THREE INSTRUMENTS RESTORED",mint);text(y,x,n,out,54,112,"THE WESTERN WAY IS OPEN",ink);text(y,x,n,out,54,128,"MOVE TO CONTINUE EXPLORING",ink);
   }
   if(!paused_)return;
   for(int i=0;i<n;++i)out[i]=dim(out[i]);
-  if(help_){fill(y,x,n,out,16,24,288,180,panel);const char* lines[]={"THE ROOFED ATLAS - NATIVE RESEARCH","W/S FORWARD/REVERSE; A/D TURN","PLUS/MINUS: LOOK UP/DOWN","SPACE: INSTRUMENT OR LADDER","W+SPACE ASCEND; S+SPACE DESCEND","HOLD WORLD: DRAG TO STEER/DRIVE","FOOTER: LOOK / INSPECT / STOP","E: LAST INSTRUMENT; ESC: PAUSE"};for(int i=0;i<8;++i)text(y,x,n,out,22,35+i*20,lines[i],ink,47);return;}
+  if(help_){fill(y,x,n,out,16,24,288,180,panel);const char* lines[]={"THE ROOFED ATLAS - NATIVE RESEARCH","W/S FORWARD/REVERSE; A/D TURN","PLUS/MINUS: LOOK UP/DOWN","SPACE: INSTRUMENT OR LADDER","W+SPACE ASCEND; S+SPACE DESCEND","FRESH INSPECT RESUMES A PAUSED CLIMB","HOLD WORLD: DRAG TO STEER/DRIVE","FOOTER: LOOK / INSPECT / STOP","E: LAST INSTRUMENT; ESC: PAUSE"};for(int i=0;i<9;++i)text(y,x,n,out,22,35+i*20,lines[i],ink,47);return;}
   const char* rows[]={"RESUME","RETURN CHECKPOINT",restartArmed_?"TAP AGAIN TO RESTART":"RESTART ATLAS","CRUISE SPEED","LEVEL VIEW","CONTROLS"};
   for(int i=0;i<6;++i){fill(y,x,n,out,30,32+i*32,260,28,panel);text(y,x,n,out,44,42+i*32,rows[i],ink);if(i==3){char v[16];std::snprintf(v,sizeof(v),"%.1f",double(game_.cruiseSpeed()));text(y,x,n,out,235,138,v,mint);}}
  }

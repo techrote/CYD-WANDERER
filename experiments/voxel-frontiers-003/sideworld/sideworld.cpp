@@ -966,7 +966,7 @@ Status Sideworld::status() const {
     }
     if (scene_ == frontier::Scene) {
         result.collected = countBits(relayMask_) + ((switchMask_ & 2) ? 1 : 0); result.total = 4;
-        result.objective = complete_ ? "TIDEWORKS RESTORED - CAMP REACHED" :
+        result.objective = complete_ ? (frontier::atCamp(body_.x,body_.y) ? "TIDEWORKS RESTORED - CAMP REACHED" : "EXPEDITION COMPLETE - FREE EXPLORATION") :
             body_.climbing ? "CLIMBING - WALK ONTO THE NEXT LEVEL" :
             relayMask_ == 7 && switchMask_ == 2 ? "RETURN WEST TO THE CAMP LANTERN" :
             relayMask_ == 7 && (switchMask_ & 1) ? "RETURN TO THE HIGH VALVE - RESTORE WEST FLOW" :
@@ -976,7 +976,6 @@ Status Sideworld::status() const {
             result.objective = (switchMask_ & 1) ? "ACTION: RESTORE WEST FLOW" : "ACTION: DIVERT FLOW TO THE EAST";
         if (std::abs(body_.x - 454.5f) < 3 && std::abs(body_.y - 80) < 3)
             result.objective = (switchMask_ & 2) ? "ACTION: LOWER THE RETURN BRIDGE" : "ACTION: RAISE THE RETURN BRIDGE";
-        if (complete_) result.objective = "TIDEWORKS RESTORED - CAMP REACHED";
     }
     result.ticks = ticks_; result.seed = seed_; result.scene = scene_; result.complete = complete_;
     result.collisions = collisions_; result.grounded = body_.grounded;

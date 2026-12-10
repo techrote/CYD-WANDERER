@@ -1,5 +1,8 @@
 #include "engine.hpp"
 #include "overlay.hpp"
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 1
+#include "../sideworld/frontier_world.hpp"
+#endif
 #include <cstdio>
 #include <type_traits>
 #include <cmath>
@@ -204,7 +207,13 @@ void Engine::drawOverlay(int y,int x,int n,uint16_t* out)const{
  else if(mode_==Mode::Sideworld){labels[0]="LEFT";labels[1]=frameStatus_.scene>=3?"ACT/JUMP":"JUMP";labels[2]="RECOVER";labels[3]="RIGHT";}
  else{labels[0]="STOP";labels[1]="SURVEY";labels[2]="CAMP";labels[3]="CENTER";}
  for(int b=0;b<4;++b){fill(y,x,n,out,b*80,216,1,24,rgb565(33,54,65));text(y,x,n,out,b*80+9,225,labels[b],ink);}}
- if(frameStatus_.complete&&!paused_&&(mode_!=Mode::Aviator||frameStatus_.scene<3||frameStatus_.grounded)){fill(y,x,n,out,38,82,244,52,panel);text(y,x,n,out,62,94,expeditionCompleted()==expeditionTotal()?"EXPEDITION COMPLETE":"STAGE COMPLETE",accent);text(y,x,n,out,50,113,"MENU: REPLAY OR NEXT SCENE",ink);}
+ bool showEnding=frameStatus_.complete&&!paused_&&(mode_!=Mode::Aviator||frameStatus_.scene<3||frameStatus_.grounded);
+ bool frontierEnding=false;
+#if TANGENT_ONLY < 0 || TANGENT_ONLY == 1
+ frontierEnding=mode_==Mode::Sideworld&&frameStatus_.scene==sideworld::frontier::Scene;
+ if(frontierEnding)showEnding=showEnding&&sideworld::frontier::atCamp(frameStatus_.x,frameStatus_.y);
+#endif
+ if(showEnding){fill(y,x,n,out,38,82,244,52,panel);text(y,x,n,out,62,94,frontierEnding?"TIDEWORKS RESTORED":expeditionCompleted()==expeditionTotal()?"EXPEDITION COMPLETE":"STAGE COMPLETE",accent);text(y,x,n,out,50,113,frontierEnding?"MOVE TO CONTINUE EXPLORING":"MENU: REPLAY OR NEXT SCENE",ink);}
  if(!paused_)return;
  for(int i=0;i<n;++i)out[i]=dim(out[i]);
  if(help_){fill(y,x,n,out,12,24,296,184,panel);text(y,x,n,out,24,34,modeName(mode_),accent);const char* rows[8];

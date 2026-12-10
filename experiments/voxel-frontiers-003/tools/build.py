@@ -126,7 +126,9 @@ def host(args):
          ['-DTANGENT_ONLY=1'], False),
         ('research/volumetric/test_cave.cpp', ['research/volumetric/cave.cpp'], [], True),
         ('sideworld/test_frontier.cpp', ['common/engine.cpp','sideworld/sideworld.cpp'], ['-DTANGENT_ONLY=1'], True),
+        ('sideworld/test_ending_presentation.cpp', ['common/engine.cpp','sideworld/sideworld.cpp'], ['-DTANGENT_ONLY=1'], True),
         ('cavern/test_cavern.cpp', ['cavern/cavern.cpp'], [], True),
+        ('cavern/test_ladder_resume.cpp', ['cavern/cavern.cpp'], [], True),
         ('aviator/test_stripe_band.cpp', [], [], False),
     ]
     outputs = []

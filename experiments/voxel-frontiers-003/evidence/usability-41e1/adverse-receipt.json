@@ -1,0 +1,33 @@
+{
+  "runtime_commit": "41e1ae192c167c1255819a721468c2f4efc87cc8",
+  "result": "REPRODUCED STOP CONTINUATION AND OFF-CAMP ENDING OCCLUSION",
+  "runtime_inputs": {
+    "cavern/cavern.cpp": "e3f0f10e85a046dd7dcb4e55ebe770b84b63556ac4656e211ba7caa36c432c7b",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "cavern/fixtures.hpp": "7a71f3abe1395444bd497252bc2b555f1f6f7d456615c4db8340bde9c524e80c",
+    "cavern/session.hpp": "4a5149d41fd5ad955d6b0d54599ce490638cfad5f040f11fab62037c08386b31",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/engine.cpp": "1fbcfd089be0c624816f64572be07ecc2391b87ee180cfef370347ea8abb025a",
+    "common/engine.hpp": "6b15aede7742ea6f05c5509475ca70c969f2fddded51e876ace894b8bc3bc72d",
+    "common/input.hpp": "757b2aa6cecb07e81d02fcfd93a1f1f828c5868815ac1d528faf0af3c3573e25",
+    "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9",
+    "common/resources.hpp": "684dce9ceb65e716317ccf7a0156495e66c4655dffa1e517690d276e0ee30c34",
+    "sideworld/expedition_fixtures.hpp": "bcf3d6f296b0743af610648672e3038180c22650cae3ba06e7d2b01fda0f96ca",
+    "sideworld/expedition_world.hpp": "f14cc8ebd13c2fdc09650b7ec04ed2836f690a9f8e25204b45b50c4a854ac07b",
+    "sideworld/fixtures.hpp": "4c059f615ce1d7a2ec905454779b305415415c383b66a23a4b03ff0749f43f0b",
+    "sideworld/frontier_fixtures.hpp": "24f1d0bcc8772f6ad708a037d079e2c2690415062274da704b3676410521ec73",
+    "sideworld/frontier_world.hpp": "554c0e0854145e2feace1b46ed95c4d396261f90a7d819d2844f79fb22745651",
+    "sideworld/sideworld.cpp": "e4fae5274fa30294d7f0b51d442948be72801d9f9697f3cf1b4c78381acbed42",
+    "sideworld/sideworld.hpp": "d8ce686a34e1753d2b0da2d66f865495a6f858d1f34e0a9371b0cb816aba1e2d",
+    "vendor/visions/include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+  },
+  "witnesses": {
+    "ending-presentation-witness.cpp": "f1c7c76633f746855dcbf083d24d4d9a05e3aca2f0b17e3b6227ab267c656423",
+    "ladder-stop-witness.cpp": "db11a3d41c15d2909c56ab8e969f96773456474092efaa4c6e5504ca7a7eec50"
+  },
+  "physical_operations": [],
+  "runtime_tree": "be73824b42288138d8573e50912034d85006e344",
+  "reconstruction_base": "1d18c2dacc319286108e0b2f8dfc405b62cc3e68",
+  "reconstruction_patch_sha256": "f04f2f93fd5256e3257a097eeaa5f4433de053eada445b0fbd041dc461490d12"
+}

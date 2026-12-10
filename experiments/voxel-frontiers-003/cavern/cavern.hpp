@@ -21,7 +21,9 @@ public:
  RayHit ray(float x,float y,float z,float dx,float dy,float dz)const;
  Status status()const;const Pose& pose()const{return state_;}
  uint8_t restored()const{return restored_;}uint8_t discoveries()const{return discoveries_;}
- bool climbing()const{return climbDirection_!=0;}float cruiseSpeed()const{return cruise_;}
+ bool climbing()const{return climbDirection_==1||climbDirection_==-1;}
+ int suspendedClimbDirection()const{return climbDirection_==2?1:climbDirection_==-2?-1:0;}
+ float cruiseSpeed()const{return cruise_;}
  void cruiseSpeed(float);uint32_t stateHash()const;uint32_t revision()const{return revision_;}
  uint32_t frameSteps()const{return frameSteps_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
@@ -33,6 +35,7 @@ private:
  Pose state_{},previous_{};float cruise_=2.1f;
  uint32_t ticks_=0,revision_=0,frameSteps_=0;uint16_t collisions_=0;
  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;
+ // ±1 is active, ±2 is suspended intent awaiting a fresh action, 0 is idle.
  int8_t climbDirection_=0,ladder_=-1;bool complete_=false,collisionLast_=false;
  void set(int,int,int,uint8_t);void carve(int,int,int,int,int,int);void build();void inspect(const Input&);
  int nearLadder(float,float)const;void recover();uint8_t rayColor(const RayHit&,float,float,float,float,float,float)const;

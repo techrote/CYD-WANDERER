@@ -106,32 +106,42 @@ bool Cavern::traversable(float x,float feet,float z,bool support)const{
  return true;
 }
 void Cavern::cruiseSpeed(float value){if(std::isfinite(value)){cruise_=clamp(value,.6f,3.0f);++revision_;}}
-void Cavern::cancelInput(){state_.speed=0;climbDirection_=0;previous_=state_;}
-void Cavern::recover(){const auto& p=Checkpoints[checkpoint_];state_.x=p[0];state_.feet=p[1];state_.z=p[2];state_.speed=0;climbDirection_=0;previous_=state_;}
+void Cavern::cancelInput(){state_.speed=0;if(climbing())climbDirection_=int8_t(climbDirection_*2);previous_=state_;}
+void Cavern::recover(){const auto& p=Checkpoints[checkpoint_];state_.x=p[0];state_.feet=p[1];state_.z=p[2];state_.speed=0;climbDirection_=0;ladder_=-1;previous_=state_;}
 void Cavern::inspect(const Input& input){
  for(unsigned i=0;i<3;++i)if(!(restored_&(1u<<i))&&std::abs(state_.feet-Sites[i][1])<.1f&&dist2(state_.x,state_.z,Sites[i][0],Sites[i][2])<1.65f*1.65f){
   restored_|=uint8_t(1u<<i);checkpoint_=uint8_t(i+1);++revision_;build();return;
  }
  if(restored_==7&&state_.feet<2&&dist2(state_.x,state_.z,4.5f,4.5f)<2.0f){complete_=true;checkpoint_=0;++revision_;return;}
  const int ladder=nearLadder(state_.x,state_.z);
- if(ladder>=0){ladder_=int8_t(ladder);climbDirection_=sane(input.y)<-.2f?-1:sane(input.y)>.2f?1:state_.feet<3?1:-1;state_.speed=0;}
+ if(ladder>=0){
+  const int suspended=ladder==ladder_?suspendedClimbDirection():0;const float vertical=sane(input.y);
+  climbDirection_=int8_t(vertical<-.2f?-1:vertical>.2f?1:suspended?suspended:state_.feet<3?1:-1);
+  ladder_=int8_t(ladder);state_.speed=0;
+ }
 }
 void Cavern::tick(const Input& input){
  previous_=state_;++ticks_;
  if(input.pressed&Alternate){recover();return;}
  if(input.pressed&Recenter)state_.pitch=0;
- if(input.pressed&Action)inspect(input);
+ // STOP owns this tick, including an overlapping fresh INSPECT. Its release
+ // never supplies a new Action edge, so a suspended climb stays deliberate.
+ if(input.held&Brake)cancelInput();else if(input.pressed&Action)inspect(input);
  const float turn=sane(input.x),drive=sane(input.y),look=sane(input.throttle);
  state_.heading=wrap(state_.heading+turn*1.65f*TickSeconds);
  state_.pitch=clamp(state_.pitch+look*.7f*TickSeconds,-.6f,.6f);
  bool hit=false;
- if(climbDirection_&&ladder_>=0){
+ if(climbing()&&ladder_>=0){
   const auto& l=Ladders[unsigned(ladder_)];
   const float x=approach(state_.x,l[0],3.f*TickSeconds),z=approach(state_.z,l[1],3.f*TickSeconds);
   const float y=approach(state_.feet,climbDirection_>0?5.f:1.f,1.6f*TickSeconds);
   if(traversable(x,y,z,false)){state_.x=x;state_.z=z;state_.feet=y;}
-  else {climbDirection_=0;hit=true;}
-  if(state_.feet==1||state_.feet==5)climbDirection_=0;
+  else {climbDirection_=0;ladder_=-1;hit=true;}
+  if(state_.feet==1||state_.feet==5){climbDirection_=0;ladder_=-1;}
+ }else if(suspendedClimbDirection()){
+  // Pending ladder intent remains attached to its column: stale W/S must not
+  // slide the body sideways while the owner is preparing a fresh INSPECT.
+  state_.speed=0;
  }else{
   const float goal=(input.held&Brake)?0:drive*cruise_;
   state_.speed=approach(state_.speed,goal,7.f*TickSeconds);
@@ -225,7 +235,8 @@ void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
 Status Cavern::status()const{
  Status s;s.title="THE ROOFED ATLAS";s.ticks=ticks_;s.total=3;s.collected=(restored_&1)+((restored_>>1)&1)+((restored_>>2)&1);s.complete=complete_;s.collisions=collisions_;
  s.x=state_.x;s.y=state_.feet;s.z=state_.z;s.heading=state_.heading;s.pitch=state_.pitch;s.speed=state_.speed;s.grounded=!climbing();
- s.objective=complete_?"ATLAS RESTORED - FREE EXPLORATION":climbing()?"LADDER - KEEP LOOKING AROUND WHILE YOU CLIMB":
+ s.objective=suspendedClimbDirection()>0?"LADDER PAUSED - INSPECT TO RESUME UP":suspendedClimbDirection()<0?"LADDER PAUSED - INSPECT TO RESUME DOWN":
+  complete_?"ATLAS RESTORED - FREE EXPLORATION":climbing()?"LADDER - KEEP LOOKING AROUND WHILE YOU CLIMB":
   restored_==7?"RETURN TO THE MINT CAMP TILE AND INSPECT":!(restored_&1)?"CLIMB THE WEST LADDER - DIVERT THE HIGH REGULATOR":
   !(restored_&2)?"INSPECT THE MINERAL INSTRUMENT BELOW THE BRIDGE":"FOLLOW THE EAST TUNNEL TO THE PUMP CHAMBER";
  return s;

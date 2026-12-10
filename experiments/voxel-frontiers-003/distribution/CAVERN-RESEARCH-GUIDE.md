@@ -24,7 +24,8 @@ The west return shutter opens when the high regulator is restored.
 | LOOK DOWN / LOOK UP footer | Adjust view pitch independently |
 | INSPECT footer | Inspect an instrument/archive, or start a nearby ladder transition |
 | INSPECT beside a ladder | Ascend from the lower level or descend from the upper level |
-| STOP footer | Deliberate stationary observation |
+| RESUME UP / RESUME DOWN after an interrupted ladder | A fresh contact continues the remembered direction |
+| Hold STOP footer | Stop floor travel or suspend an automatic ladder for observation |
 | MENU, or the BOOT button during ordinary play | Pause and open the menu |
 | CRUISE SPEED in the menu | Cycle through the configured traversal speeds |
 | LEVEL VIEW | Restore level camera framing |
@@ -35,6 +36,16 @@ No multitouch is required. Use the controls page for the companion keyboard
 bindings. A stale or overflowing touch queue pauses the game and requires a real
 valid release before another contact can act. This prevents a held finger from
 accidentally resuming after cancellation.
+
+A ladder continues automatically after the INSPECT contact is released. Holding
+STOP, pausing, losing focus or receiving an invalid contact stops it without forgetting
+its direction. Closing the menu or releasing a stale contact does not resume it;
+use the fresh direction-labelled footer action. Companion keyboard W/S+Space can
+deliberately override the remembered direction. Arrival, checkpoint recovery,
+confirmed restart and journal import clear this temporary intent.
+STOP/Shift takes priority over an overlapping INSPECT. Releasing STOP or holding
+an old INSPECT key cannot resume motion; a fresh action is required. Yaw and pitch
+remain available during suspension, while the body stays fixed at the ladder.
 
 ## What the archive contains
 

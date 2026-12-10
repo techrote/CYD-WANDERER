@@ -1,0 +1,2 @@
+ladder=0 original=1 above=1 interruption=menu override=0 before=3.72 after=3.69333
+FAIL fresh neutral INSPECT resumes remembered direction, while explicit W/S can override

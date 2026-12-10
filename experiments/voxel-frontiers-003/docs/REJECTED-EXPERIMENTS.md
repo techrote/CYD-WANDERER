@@ -106,3 +106,62 @@ later hydraulic states remain reversible. Both original return-route witnesses
 continue through four ordinary valve reversals and eight save/reload continuations
 each. They verify actual shutter traversal and retained completed-game access.
 No save bytes, scene indices or earlier campaign completion semantics change.
+
+## A neutral ladder action reversed an interrupted ascent
+
+The actual Session pointer path at source
+`1d18c2dacc319286108e0b2f8dfc405b62cc3e68` climbed the western ladder, opened MENU
+at feet 3.71999741, selected RESUME and issued a fresh neutral INSPECT. Height
+then fell to 3.69333076: cancellation had discarded the original ascent, and
+the floor-based default selected descent above the midpoint. The ordinary-input
+witness failed on that direction assertion before the runtime correction.
+The exact failing witness, runtime input hashes and raw height result are retained
+under `evidence/ladder-interruption-1d18/`; they describe the preserved baseline,
+not the corrected successor.
+
+The existing signed direction byte now distinguishes active movement from a
+suspended direction that requires a fresh action. Closing the menu, focus return
+or a valid release alone cannot restart movement. Neutral INSPECT remembers the
+interrupted direction; W/S+Space deliberately overrides it. Native footer cues
+show RESUME UP or RESUME DOWN. The three-ladder matrix covers both directions,
+both midpoint sides, menu/focus/invalid-contact interruption, neutral and explicit
+resume, terminal arrival, recovery, confirmed reset and import. Persistent mode
+and Session storage remain 25,932 and 26,016 bytes; device touch acceptance is unrun.
+The focused native and ASan/UBSan/float-cast-overflow runs each passed 72 interruption
+cases plus 36 lifecycle cases, 1,834 checks and 196,740 ordinary Session ticks.
+The existing cave suite separately retained 48,194 passing checks and the original
+5,155/5,963-tick complete journeys.
+
+## STOP did not interrupt an automatic ladder
+
+The actual STOP-footer path at `41e1ae192c167c1255819a721468c2f4efc87cc8`
+advanced the western ascent from feet 3.71999741 to 4.25333023 during a 20-tick
+hold. Brake previously affected only horizontal travel. The retained failing
+matrix and authenticated runtime inputs are under `evidence/usability-41e1/`.
+
+STOP/Shift now takes priority over a same-tick INSPECT and uses the existing
+suspended direction byte. Release alone never resumes. The first partial fix
+correctly stopped vertical travel but allowed a stale W/S key to slide the body
+within the ladder's support radius; the expanded ordinary-input test exposed a
+subsequent obstructed resume. Pending intent now holds translation stationary
+while retaining independent yaw and pitch. No field or save byte was added.
+The expanded matrix covers 102 STOP cases, 72 other interruption cases and 36
+lifecycle cases: 3,214 checks over 375,838 ordinary Session ticks.
+
+## An ending panel obscured continued Tideworks exploration
+
+At the same retained source, the real 8,565-tick route completed normally, then
+200 ordinary rightward ticks moved to x=33.7532. The generic ending panel still
+covered 244×52 pixels of the landscape and the objective still claimed camp.
+The failing witness and actual off-camp capture are retained beside the STOP
+failure. The new scene8 panel is limited to camp and says MOVE TO CONTINUE
+EXPLORING; leaving clears it, returning re-shows it. Off-camp objective text
+reports the historical completion or the nearby reversible valve action.
+The initial completion trigger and journal are unchanged. Both original routes
+and keyboard/single-contact departure/return passed 6,882 pixel and input checks
+over 22,748 ordinary ticks. The predecessor overlays retain their original logic.
+An independent retained-source comparison also completed every one of the 20
+predecessor scenes. Opening, completed, paused and help frames matched byte for
+byte in all three quality settings: 240 full frames and 18,432,000 RGB565 pixels.
+Its honestly labelled development receipt and driver are retained under
+`evidence/ending-preservation-41e1/`.

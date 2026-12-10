@@ -60,6 +60,15 @@ expedition and requires confirmation after progress exists in the browser. The
 on-canvas menu requires a second deliberate tap; Resume, another menu action or
 focus loss cancels the pending restart without replacing the journal.
 
+Completion remains a historical milestone when you continue exploring. You may
+reverse either valve after the ending, save, reload and continue in that changed
+landscape. The restored instruments, archive discoveries and completed-campaign
+record remain intact; the initial ending still requires the restored bridge,
+original flow and return to camp.
+The ending panel appears at camp and tells you to move to continue exploring.
+Leaving camp clears that panel; returning shows it again. Away from camp, the
+objective reports free exploration or the nearby valve's current action.
+
 Old 002 version-1 journals import directly. The first published 003 recipe is also
 accepted. If that earlier recipe saved an eastern checkpoint while west flow was
 closed, the new recipe resumes safely at the west valve, preserving all restoration
@@ -84,10 +93,12 @@ a lower eastern pump chamber, a loft, and a western return tunnel.
 | --- | --- | --- |
 | Turn, retaining heading on release | A/D or left/right | Hold inside world and drag horizontally |
 | Forward / reverse | W/S or up/down | Drag upward / downward from contact origin |
-| Stop for observation | Shift or release movement | STOP footer, or release movement |
+| Stop horizontal travel | Shift, or release the travel keys | STOP footer, or release the world contact |
+| Suspend an automatic ladder | Shift | Hold STOP footer |
 | Look up / down | + / − | LOOK UP / LOOK DOWN footer |
 | Use instrument or ladder | Space | INSPECT footer |
-| Select ladder direction deliberately | W+Space up, S+Space down | Default direction follows current floor; reverse by keyboard or return to other floor |
+| Select ladder direction deliberately | W+Space up, S+Space down | At an endpoint, INSPECT selects the other floor |
+| Resume an interrupted ladder | Fresh Space; W/S+Space may override | Fresh RESUME UP / RESUME DOWN contact retains the interrupted direction |
 | Level view | C | MENU → LEVEL VIEW |
 | Return to last instrument | E | MENU → RETURN CHECKPOINT |
 | Cruise speed | Browser slider, 0.6–3.0 cells/second | MENU → CRUISE SPEED cycles settings |
@@ -95,7 +106,16 @@ a lower eastern pump chamber, a loft, and a western return tunnel.
 
 Horizontal steering remains available after a pitch adjustment. A ladder carries
 the body continuously through a swept column; the player can turn and look while
-climbing. Movement stops on focus loss; resume and issue a fresh contact/key.
+climbing. Releasing the original INSPECT contact or Space does not stop that
+automatic transition. STOP/Shift, menu pause, focus loss or invalid touch acquisition stop movement and
+retain the interrupted ladder direction. Returning focus or closing the menu
+never restarts climbing. Release stale input, then use a fresh INSPECT contact
+or Space to continue; the footer shows RESUME UP or RESUME DOWN. W/S+Space can
+deliberately choose the other direction. Arrival at an endpoint, checkpoint
+recovery, reset or journal import clears the temporary climbing intent.
+STOP takes priority when INSPECT is pressed in the same tick. Releasing STOP,
+or continuing to hold an earlier INSPECT, cannot resume the ladder. Turning and
+looking remain available while suspended; travel stays fixed at the ladder.
 Stationary inspection does not recenter the view. The real volume blocks the
 body and rays at roofs, bridge undersides, supports and walls.
 
@@ -273,9 +293,14 @@ time is distinct from normal 60 Hz replay duration and human play time.
 MP4/GIF are compressed viewing copies. PNG, frame hashes, native raw captures
 and source receipts retain the exact evidence.
 
-A separate roofed-cave recording shows the bounded volumetric research prototype.
-It is native research, not a fourth firmware mode or a promise of general voxel
-terrain destruction.
+The retained 002 roofed-cave movie shows the original small native occupancy
+prototype; that historical movie has no corresponding fourth device image.
+The new **Roofed Atlas** recordings show the separate, fully traversable 003
+game and its two complete ordinary-control routes. That game now also has the
+separately compiled **CYD-ROOFED-ATLAS-003-RESEARCH.zip** firmware candidate.
+Its target build and software witnesses are qualified independently; physical
+timing, touch feel, heap margin and owner acceptance remain unrun. Neither cave
+implementation claims general voxel terrain destruction.
 
 ## Comparative renderer laboratory
 

@@ -17,11 +17,17 @@ New work lives only under experiments/voxel-frontiers-003 and its new workflow.
   fractional Reference/Balanced RGB565 parity; v1 migration, v2 checkpoint state,
   corruption and malformed-state rejection; withheld-diversion shutter causality;
   24 ordinary saved-state continuations and explicit recipe1→recipe2 recovery.
+  Completed camp departure/return uses ordinary keys and single-contact controls;
+  native pixel checks verify the camp-only continuation panel and useful valve
+  guidance without altering journal bytes or earlier scene overlays.
 - Roofed Atlas: genuinely layered volume, body clearance/support, swept ladders,
   independent fine-step ray oracle, bounded finite input and DDA, split-row guards,
   concurrent joined rows, upper-first/lower-first full routes through production
   keyboard and one-contact dispatch, journals and focus recovery; four-row service
   mutation fencing, exact serviced/null pixels and identical ray workloads.
+  All three ladders also cover both directions/midpoint sides, menu/focus/invalid
+  interruption, STOP/Shift precedence, stale-input release, fresh resume/override,
+  stationary looking, terminal clearing, recovery, reset and import.
 - Browser: all old routes plus new full DOM-keyboard routes; 1280/680-pixel layouts
   exercise actual pointer acquisition, pitch followed by turning, release retention
   and focus loss; toolbar and on-canvas restart cancellation preserve the live and

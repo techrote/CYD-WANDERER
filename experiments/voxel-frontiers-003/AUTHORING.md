@@ -143,6 +143,25 @@ counter at the same pose. The 61,440-cell-work bound between callbacks is not a
 hardware timing guarantee. Queue acquisition may happen there; dispatch and
 durable journal writes belong after the completed presentation.
 
+Ladder cancellation uses the existing signed direction byte: active states are
+±1 and suspended states are ±2. Only active states advance height. Menu pause,
+focus loss and invalid acquisition preserve suspended direction, and a fresh
+neutral action resumes it only at the same ladder. Explicit vertical input with
+Action overrides it. Repeated cancellation is idempotent; endpoints, checkpoint
+recovery, reset and valid journal import clear it. The 64-byte journal never stores
+an arbitrary mid-ladder position or this temporary intent. Keep the production
+single-contact interruption and lifecycle matrix in `cavern/test_ladder_resume.cpp`.
+Held Brake owns an overlapping Action tick. Active intent becomes suspended;
+repeated Brake does not multiply it again. Pending intent blocks translation but
+permits yaw and pitch, and only a fresh Action edge can resume or change direction.
+The STOP/keyboard cases also check release with stale vertical/Action keys held.
+
+Tideworks uses `frontier::atCamp` only for the scene8 ending announcement and its
+current-location text. Its broader presentation bounds never alter the original
+completion trigger, journal, occupied world or earlier scene overlays. Keep the
+ordinary departure/return and exact continuation-caption pixel checks in
+`sideworld/test_ending_presentation.cpp`.
+
 `cavern/record_frontiers.cpp` records complete journeys using the production key
 router. Its cave look-arounds are actual held turn/pitch keys with the brake held.
 They alter real simulation time and are labelled separately from the shortest

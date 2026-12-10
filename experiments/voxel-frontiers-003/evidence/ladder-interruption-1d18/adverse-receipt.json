@@ -1,0 +1,17 @@
+{
+  "result": "REPRODUCED WRONG-DIRECTION RESUME",
+  "runtime_commit": "1d18c2dacc319286108e0b2f8dfc405b62cc3e68",
+  "runtime_inputs": {
+    "cavern/cavern.cpp": "5fa7e148c392f84253ef3a01890a0ef6e0902b7e046e4e761a617b739b720152",
+    "cavern/cavern.hpp": "b7553a7dacd525c92361a4ad8c3ab9f7ab61ee6504560a20efc26e7e7980d1a9",
+    "cavern/session.hpp": "549960dec92f31a997e1dd7d0713384a99e19ff9be80353c3876b44937e1aa93",
+    "cavern/fixtures.hpp": "7a71f3abe1395444bd497252bc2b555f1f6f7d456615c4db8340bde9c524e80c",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/input.hpp": "757b2aa6cecb07e81d02fcfd93a1f1f828c5868815ac1d528faf0af3c3573e25",
+    "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+  },
+  "witness_sha256": "8ac8528dd80a5aac582506fcc4d95cd6df67b33962466c575fb650aba21f08d2",
+  "scope": "Actual Session single-contact navigation, MENU pause, ordinary RESUME and fresh neutral INSPECT; diagnostic witness source differs only by the new test",
+  "physical_operations": []
+}
