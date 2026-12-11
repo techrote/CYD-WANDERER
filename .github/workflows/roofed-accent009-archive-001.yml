@@ -64,7 +64,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: driver
-          ref: 634b4686dcc6a03a96eec3d1f661dad17c66cb02
+          ref: 7a4d12e25ad0ae69c8a3fd561ce88c4e4381ff43
       - uses: actions/checkout@v4
         with:
           path: source

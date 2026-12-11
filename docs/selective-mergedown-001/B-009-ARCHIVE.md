@@ -12,7 +12,7 @@ This branch therefore stays on the preserved full 008 source. It is not a candid
 
 ## Exact-source execution and result meaning
 
-The archival workflow checks out frozen app source `7c60` for both native witnesses and firmware. Its driver uses the separately pinned packaging implementation at `634b4686dcc6a03a96eec3d1f661dad17c66cb02`. Artifact names carry the archival PR head, while each inner receipt records the actual app source and tree. This explicit join prevents synthetic merge or wrapper commits from being mislabeled as compiled source.
+The archival workflow checks out frozen app source `7c60` for both native witnesses and firmware. Its driver uses the separately pinned packaging implementation at `7a4d12e25ad0ae69c8a3fd561ce88c4e4381ff43`. Artifact names carry the archival PR head, while each inner receipt records the actual app source and tree. This explicit join prevents synthetic merge or wrapper commits from being mislabeled as compiled source.
 
 The isolated build is `cyd-cavern-research`, PlatformIO 6.1.18 and the exact versions in `7c60`'s `platformio.ini`: classic 240 MHz ESP32, no PSRAM, 4 MB device flash,320×240 RGB565 panel,160×120 internal image and 40 MHz boot reference. The app's actual partition size and ELF/resources are read back before packaging. Native accent/strip/adapter witnesses are software only; no emulator or CPU time is called CYD FPS.
 
