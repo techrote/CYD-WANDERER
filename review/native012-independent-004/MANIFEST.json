@@ -1,0 +1,66 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2174,
+      "sha256": "4554ad6b3bc3b29e58aad510c675c7f186c82b278f793266d577d38b0c10f762"
+    },
+    {
+      "path": "expected-published-identities.json",
+      "bytes": 4351,
+      "sha256": "53745775aedc3b33da9d1bf79c4f5146b15380876621fd35dff442e1bc2eff4e"
+    },
+    {
+      "path": "generated/RESULT.json",
+      "bytes": 5078,
+      "sha256": "28982552bb51b2ac56eb717fac334ad1e8343c083ec4f4a38643ce3170b848a8"
+    },
+    {
+      "path": "generated/browser-input-population.json",
+      "bytes": 10633,
+      "sha256": "813b701db05f717592800a82982b6ce51fb091fc05b53f6f92f562b41af1d739"
+    },
+    {
+      "path": "generated/donor-fetch.log",
+      "bytes": 121,
+      "sha256": "6fa90dd3bf65e2dd9e0d7d9cc20a103d241c03080265661c8de24a362e48a431"
+    },
+    {
+      "path": "generated/firmware-input-population.json",
+      "bytes": 18968,
+      "sha256": "b292c3a404ede08ff97944317d445e5b1544f194b8b70919b041a5ff91002c3f"
+    },
+    {
+      "path": "generated/firmware-inventory.json",
+      "bytes": 10563,
+      "sha256": "d11ade0aab26af050658af1dce34f63d463c396824fa090bb615ff54ec8eb8cc"
+    },
+    {
+      "path": "generated/frozen-reconstruction.log",
+      "bytes": 581,
+      "sha256": "3beb601e9ee5090fc5df97715ef785b2236ec3c02eb1f6eb296252d71eb6599f"
+    },
+    {
+      "path": "generated/materialized-source-inputs.json",
+      "bytes": 36422,
+      "sha256": "5dc7876fd82df4181a7fb013f770a860016ddd2241589d008cc9a6a7b81cf128"
+    },
+    {
+      "path": "generated/windows-inventory.json",
+      "bytes": 15306,
+      "sha256": "fcdef2fb02eab1399c24b45e5b38f18ec84dbf97fed794b3612495afe46606c0"
+    },
+    {
+      "path": "reviewer-adverse.json",
+      "bytes": 1769,
+      "sha256": "6a247cb03523deba814414ae549e5d37163c137ead95470b872f5f5e476ab2f9"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 16364,
+      "sha256": "d36685e1f6e27c5c793853f9a50d40b90fdd0fe0e1d3af29968071ba3108f82f"
+    }
+  ],
+  "source_commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+  "source_tree": "324b217bfb0af8ada7effcba2d9a454e6ddd99a0"
+}

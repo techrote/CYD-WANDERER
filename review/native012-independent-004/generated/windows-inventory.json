@@ -1,0 +1,472 @@
+[
+  {
+    "path": "000PLAY.bat",
+    "bytes": 73,
+    "sha256": "dffdeb9f3261b1978643bdb10ec948f9cf797fa725887bd386481431adc23d56"
+  },
+  {
+    "path": "BUILD-AND-FLASH.md",
+    "bytes": 5630,
+    "sha256": "5adbf114f6173b88cf69665a7d6c3b0ae889f42798b456e20214ec0818d7ea40"
+  },
+  {
+    "path": "CAUSAL-ANALYSIS.md",
+    "bytes": 1806,
+    "sha256": "5eeafbf857bb44bad46aed39b4fafa840d05dceaef8b4ee320e673ca1c5a496a"
+  },
+  {
+    "path": "CONTROL-REFINEMENT.md",
+    "bytes": 2312,
+    "sha256": "8e3ae8f3bfd34cc2fafd7aa19c8ad44f8cc7711b97fb022729d002eedcc52bea"
+  },
+  {
+    "path": "CONTROLS-COMPARISON.md",
+    "bytes": 1287,
+    "sha256": "38646cb9fdfb156eb23f25fe84e845d606e94b3f5a8232f95d855b7aab630cae"
+  },
+  {
+    "path": "ENGINE-GUIDE.md",
+    "bytes": 4769,
+    "sha256": "3b8e19bb5ddbf7e99ef3eada0691b45bc743431e355624e476ccb8cfefc4fda0"
+  },
+  {
+    "path": "FOREST-VISIBILITY.md",
+    "bytes": 3134,
+    "sha256": "7727557c69beef7645c3d219d1db5683cf4338dac120152e5110108c27a9bec2"
+  },
+  {
+    "path": "INVENTORY.json",
+    "bytes": 16428,
+    "sha256": "1be66d36b16ab2d0036351b0244a83126994c5959e9df4c7a6ca7743c7cdbba9"
+  },
+  {
+    "path": "LUMENOPOLIS.md",
+    "bytes": 2348,
+    "sha256": "329ae1ba474b3d04682730f1626025580b9f7f07fcc0f9d07985c0785870eaed"
+  },
+  {
+    "path": "NATIVE-RECEIPT.json",
+    "bytes": 407,
+    "sha256": "3949c4d26977b4cfd687c45ee6b61c233fecef4ff81a7a581c5352b7c186c9c3"
+  },
+  {
+    "path": "PHYSICAL-EVALUATION.md",
+    "bytes": 2638,
+    "sha256": "c89ce38e7c0732244715b805159f12a0c2182db8d2d31d916a076e44e3f5c6be"
+  },
+  {
+    "path": "README-START-HERE.md",
+    "bytes": 1249,
+    "sha256": "b8e7b80edfb339a464b7edd9cbb5b4ab5d9d98d849775e61e2a2fda124eaee35"
+  },
+  {
+    "path": "RECOVERY.md",
+    "bytes": 4189,
+    "sha256": "80d40f6eedf079a1fe7cda912f76549b94ec95e337d9038f87cab540fa963a29"
+  },
+  {
+    "path": "SHA256SUMS.txt",
+    "bytes": 9823,
+    "sha256": "6b4db681f3494b36405abe2bdb6ea0744c38a9c6cd828b761d940c85d70ec043"
+  },
+  {
+    "path": "WANDERER-012-SOURCE.json",
+    "bytes": 423,
+    "sha256": "72ba9cf2b17357084462f7a47b32c2dbfdc0de4a7dda36c7bdea2edd83f3e1e9"
+  },
+  {
+    "path": "browser/000PLAY.bat",
+    "bytes": 51,
+    "sha256": "07a27d25bde29032017386e95b38c34aac7e58bbf3f8f3b81105441af8330506"
+  },
+  {
+    "path": "browser/build-receipt.json",
+    "bytes": 435,
+    "sha256": "4e2af89148ee966e24e044aa5c40f9d8eaf7daee0a91e37b2e1dde873c3242e6"
+  },
+  {
+    "path": "browser/index.html",
+    "bytes": 7411,
+    "sha256": "f37787810bf23af983a055dcf3684f7cb8998dd00a58c57ba96a05dd98f1ce1e"
+  },
+  {
+    "path": "browser/wanderer.js",
+    "bytes": 349694,
+    "sha256": "eb00fb7f96fb20c664502cc2ec843c70161b706ff72d41723f75a9accf360c93"
+  },
+  {
+    "path": "evidence/adverse/48678775373-windows-reconstruction.log",
+    "bytes": 19379,
+    "sha256": "e173e078b3ba90a40bc41f0f333bb2c538225240bd432d7180f76d936488260b"
+  },
+  {
+    "path": "evidence/adverse/48679542578-windows-native.json",
+    "bytes": 695,
+    "sha256": "dd1af7330867d60eb139c73d0f0ca1a216f70d163e86fbcfca9ea0047b3b5b59"
+  },
+  {
+    "path": "evidence/adverse/48679542578-windows-native.log.gz",
+    "bytes": 8297,
+    "sha256": "1a04aabd262ac26143d7e957f1ad1b56d3083c5a3abd4183d5304b9b2af6b14b"
+  },
+  {
+    "path": "evidence/adverse/README.md",
+    "bytes": 2032,
+    "sha256": "55d0a9259b1c04b7a0acb17cb0f7024f3cf11e62b79ea8d5caf80762b08576ed"
+  },
+  {
+    "path": "evidence/generated/city/city-entry.png",
+    "bytes": 3897,
+    "sha256": "0a34848643a16eb6c0868433c62418d100cb40470991577194c369966ef99c85"
+  },
+  {
+    "path": "evidence/generated/city/city-entry.ppm",
+    "bytes": 230415,
+    "sha256": "29ca561f9e99c1b330e1fad90aa9f638ae4423ad1ae074f697fcf368313da726"
+  },
+  {
+    "path": "evidence/generated/city/city-input.json",
+    "bytes": 110489,
+    "sha256": "19a722e24ea53cf6a981af66079610f63fee041ab9dce78bf5271a9f01e1bfee"
+  },
+  {
+    "path": "evidence/generated/city/city-landmark-1.png",
+    "bytes": 3565,
+    "sha256": "2d724d607dcc94ece1495f8279beb76203d55d8eb4c616f0427e24eeccf22d8b"
+  },
+  {
+    "path": "evidence/generated/city/city-landmark-1.ppm",
+    "bytes": 230415,
+    "sha256": "2dfa418b5ef098d3372c41ed99a6c0430fc0a6750f1f90ac76b31420d267daf6"
+  },
+  {
+    "path": "evidence/generated/city/city-landmark-2.png",
+    "bytes": 3620,
+    "sha256": "9954317421a31f6c2c8d163b88b8f800224c2cb2c1cb76edf7be7eea1b76f4ef"
+  },
+  {
+    "path": "evidence/generated/city/city-landmark-2.ppm",
+    "bytes": 230415,
+    "sha256": "d3cc0d6837cf16f6464bd1f4a07feee4bae94b263e639f17ce09eb8808348dc1"
+  },
+  {
+    "path": "evidence/generated/city/city-landmark-3.png",
+    "bytes": 3660,
+    "sha256": "3ba01237178b001bd3c0cf3ee5bc74a962713ac6bd9147e1c555bb5925365b1b"
+  },
+  {
+    "path": "evidence/generated/city/city-landmark-3.ppm",
+    "bytes": 230415,
+    "sha256": "fb8fc82b3bd91d4ebdd86e6a838fc2ed4bd3ca1341a43098886e2af4af756df4"
+  },
+  {
+    "path": "evidence/generated/city/city-landmark-4.png",
+    "bytes": 3533,
+    "sha256": "ca50dcd27172724af59c0560f9a355b6e00a6e1dcb7cd17d8b7c8f96cba9bcd4"
+  },
+  {
+    "path": "evidence/generated/city/city-landmark-4.ppm",
+    "bytes": 230415,
+    "sha256": "175009f9ccfa8b7841160378d6533bcda0bd38b6d4e048a84a53e11f39b0f933"
+  },
+  {
+    "path": "evidence/generated/city/city-landmark-5.png",
+    "bytes": 4278,
+    "sha256": "6636965459e3e8358ebe05cd696d50dcb25d8b5bbe68d3b12982cfe9f265c0b0"
+  },
+  {
+    "path": "evidence/generated/city/city-landmark-5.ppm",
+    "bytes": 230415,
+    "sha256": "6d02190d87d295a75841cc0cf432d91913643e1e0107f47e0f686ebd9120e1c3"
+  },
+  {
+    "path": "evidence/generated/city/city-return.png",
+    "bytes": 1490,
+    "sha256": "40375f67a1229d28a367b637de66083cddc94bb3c084d2a7ecbcf4ae5e01f7dd"
+  },
+  {
+    "path": "evidence/generated/city/city-return.ppm",
+    "bytes": 230415,
+    "sha256": "bca5969caf9a6ecfbe39cb3a11e2cf0743c30839f947e13ab4218db987c597b7"
+  },
+  {
+    "path": "evidence/generated/city/city-route.json",
+    "bytes": 515,
+    "sha256": "500e37ca2c4e65bf8c25a3c33962b8c0388fd5c6f45cc7fe16f2fff178bdc394"
+  },
+  {
+    "path": "evidence/generated/city/index.html",
+    "bytes": 1243,
+    "sha256": "b55f46adeb4c044bcf1594a044791b5665316f3ba32d2bf6ab32b8ff85963dfd"
+  },
+  {
+    "path": "evidence/generated/fine-steering-evidence/fine-steering.json",
+    "bytes": 425,
+    "sha256": "62c8b082c7ceb6ac2947d29ee16445922e6e7bb4bf79f35b7101de4bbade5b83"
+  },
+  {
+    "path": "evidence/generated/media/GAMEPLAY-RECEIPT.json",
+    "bytes": 13312,
+    "sha256": "00290b4f7c8e65b613728907e7944bbfe18059eee41eabcaecc7135d578969ba"
+  },
+  {
+    "path": "evidence/generated/media/amber-stationary.png",
+    "bytes": 12810,
+    "sha256": "45e4a7d9cc0c5668361f461ac38ac2465cd4e203d994dcdbedef43d6a0d2fb17"
+  },
+  {
+    "path": "evidence/generated/media/amber-travel.png",
+    "bytes": 2331,
+    "sha256": "c77e72e84ad96c9749cc3704af6ce5fd434bd9df0b77781d90e4df305270f64a"
+  },
+  {
+    "path": "evidence/generated/media/city-stationary.png",
+    "bytes": 7404,
+    "sha256": "6ff907e5634fb0474aa0f636dcc0a0d89b5f957e34ecb77ba066ca6fe09915e4"
+  },
+  {
+    "path": "evidence/generated/media/city-view.png",
+    "bytes": 6543,
+    "sha256": "bfa07bb95307862af975f50e3c525b44e2b7d7fa965a4ed9585e7bf70c6b1b68"
+  },
+  {
+    "path": "evidence/generated/media/forest-after-turn.png",
+    "bytes": 10879,
+    "sha256": "42545cf37dbca334b3f5ace8b073e5bf3f440279da70313e698a354a963aa183"
+  },
+  {
+    "path": "evidence/generated/media/forest-low-cruise.png",
+    "bytes": 10703,
+    "sha256": "314437e4c614c75818f71ce4c596aeada9f12f2b421fa414f9de47c094be00a7"
+  },
+  {
+    "path": "evidence/generated/media/forest-stationary.png",
+    "bytes": 11004,
+    "sha256": "0a6a051af9df6cabaac5e7d7af95928e27b0db5042c8901b0175ad215ac8fe0f"
+  },
+  {
+    "path": "evidence/generated/media/forest-view-and-turn.png",
+    "bytes": 10918,
+    "sha256": "fbca3d53c7f4dafed4c4a1d2d2d7e073fdb2a52afa98f715cda2f5042e73ff17"
+  },
+  {
+    "path": "evidence/generated/media/index.html",
+    "bytes": 2416,
+    "sha256": "ee70f92c3caf044849dc93b38af21a6020eef02761de34490a8fb882e623ec57"
+  },
+  {
+    "path": "evidence/generated/media/menu.png",
+    "bytes": 3918,
+    "sha256": "a71e8dd0b622ad917549c6200661849ac0ff10d4ed5f746bf58195a699cec72c"
+  },
+  {
+    "path": "evidence/generated/media/native-exploration-012.webm",
+    "bytes": 4383209,
+    "sha256": "cd649c70fb9cc12a257b39cd897fe59911addb46e0f83f985c40ab1d6ed87ee2"
+  },
+  {
+    "path": "evidence/generated/media/offline-evaluator.png",
+    "bytes": 186633,
+    "sha256": "931c28067bc1188e76b20cbce1be1d5385563608982d86c22ac4340494247dae"
+  },
+  {
+    "path": "evidence/generated/media/raw/page@b6be5dd6b2a45dec598a0fbdc61d8ab4.webm",
+    "bytes": 4383209,
+    "sha256": "cd649c70fb9cc12a257b39cd897fe59911addb46e0f83f985c40ab1d6ed87ee2"
+  },
+  {
+    "path": "evidence/generated/media/squall-stationary.png",
+    "bytes": 11883,
+    "sha256": "b5618214347c1029e5064fedffc2673416140d3f3aa7028a62c53d5b7bab8d71"
+  },
+  {
+    "path": "evidence/generated/media/squall-travel.png",
+    "bytes": 13806,
+    "sha256": "b87496f6f18e84ea697af45d4f2f29e3b18b0083389bc9815fb9f83dd20df75a"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/amber-return.png",
+    "bytes": 1545,
+    "sha256": "45be5ea1a75d77adde8b8d1d0020e6a4b6ceec414e7e41d89fd831b7845dc53a"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/amber-return.ppm",
+    "bytes": 230415,
+    "sha256": "2352597c399f662503e310e7d336cb24d160f4e2ae7fd7fadd5b01a2ac694830"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/controls-menu.png",
+    "bytes": 2252,
+    "sha256": "1cc02bbeadc956db1fdb9a785f0316f80ce71d3fb3811afb04e20ec3ae0b9e05"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/controls-menu.ppm",
+    "bytes": 230415,
+    "sha256": "645e779596f4e73570f727681de856afca7e96e88ccace8d8e9bd18db737d02c"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/forest-entry.png",
+    "bytes": 5818,
+    "sha256": "891d3bdbd0401c3e7632b291fb82ca75cbc5c7d8954926b41cd6387a37f4695d"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/forest-entry.ppm",
+    "bytes": 230415,
+    "sha256": "45542a115b69f6e2efddda1724a86974b27302fa28bb452f03e1ab244ac51ff7"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/forest-look-down.png",
+    "bytes": 5736,
+    "sha256": "fdae54203b51586bb05b91eba060c129a26b0312c8a369befebe70fb7400d6ba"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/forest-look-down.ppm",
+    "bytes": 230415,
+    "sha256": "012ff46e707fc4cac8c5690a51b4154c0f10e6b5194dbee2175e155b970e54e8"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/forest-look-up.png",
+    "bytes": 6040,
+    "sha256": "d6e6c074db1bbe7240c6574dbd157a4acc541458c810bc2fe6c4002c5f04f2c9"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/forest-look-up.ppm",
+    "bytes": 230415,
+    "sha256": "bfd9af6c380b26a78657f1be283d7aaaed37c3d36b870cd99d523c4125457058"
+  },
+  {
+    "path": "evidence/generated/wanderer-011-evidence/production-input.json",
+    "bytes": 20799,
+    "sha256": "3f86abcea921674ad851dd0819487dc526d50bc096b0a6041fd2db28be6e42a9"
+  },
+  {
+    "path": "evidence/projection/projection-equivalence.json",
+    "bytes": 487,
+    "sha256": "29d8f8d4fc80c8c7a7d16aae127bc3f7604338bae832a68155f39fc2bb290ec9"
+  },
+  {
+    "path": "evidence/projection/projection-poses.csv.gz",
+    "bytes": 11378,
+    "sha256": "541513ad8321948c5eb756bd1d24b5afe3f19ad594fb3c87e188f8d274f2375e"
+  },
+  {
+    "path": "evidence/projection/projection-trials.csv.gz",
+    "bytes": 441151,
+    "sha256": "988121e6cc6b96f1bf2b7c3722ce52c9342028971f70b706a90630a37917681a"
+  },
+  {
+    "path": "evidence/windows-correction-reconstruction.json",
+    "bytes": 3546,
+    "sha256": "c07d77e88234e4dbec1a832a746c5f55bca4df9be290438dd102f65b8f05d7e9"
+  },
+  {
+    "path": "evidence/windows-travel/execution.log",
+    "bytes": 99,
+    "sha256": "42d6cdadccd53057ad8fe03a2889b37fc9d5a042acc71e0eae58113aded5ba11"
+  },
+  {
+    "path": "evidence/windows-travel/travel-window-proof.json",
+    "bytes": 22993,
+    "sha256": "144920f74c40f48d591ff5f270804f697a95c70019312209c72654b0eced52eb"
+  },
+  {
+    "path": "evidence/windows-travel/travel.bmp",
+    "bytes": 506934,
+    "sha256": "c94c96a4b2e583b029b7d382883a03ece851b58f96de6dfded44fbcd36b15d65"
+  },
+  {
+    "path": "evidence/windows-travel/travel.bmp.json",
+    "bytes": 344,
+    "sha256": "7688087501bf9dd6d9d5633fc8d164d2b4e4ede2747333200b65bc3f38cef035"
+  },
+  {
+    "path": "evidence/windows-travel/travel.bmp.travel.json",
+    "bytes": 3477,
+    "sha256": "fabbdc12676edfee8e73bb20806fa73a8cec93f2cd82c0317021ce1c805ba7e5"
+  },
+  {
+    "path": "source/browser/000PLAY.bat",
+    "bytes": 51,
+    "sha256": "07a27d25bde29032017386e95b38c34aac7e58bbf3f8f3b81105441af8330506"
+  },
+  {
+    "path": "source/browser/build-receipt.json",
+    "bytes": 435,
+    "sha256": "4e2af89148ee966e24e044aa5c40f9d8eaf7daee0a91e37b2e1dde873c3242e6"
+  },
+  {
+    "path": "source/browser/build.py",
+    "bytes": 2066,
+    "sha256": "7cf2e9ce8e78b325af4666c5de681fb6afb4d6ffec0597464c0d34f26b870de7"
+  },
+  {
+    "path": "source/browser/core.cpp",
+    "bytes": 2248,
+    "sha256": "dc5c2ccf27c0d86279b657760e658a3e1cf6a09fbb2f78456b07900fa9f03149"
+  },
+  {
+    "path": "source/browser/index.html",
+    "bytes": 7411,
+    "sha256": "f37787810bf23af983a055dcf3684f7cb8998dd00a58c57ba96a05dd98f1ce1e"
+  },
+  {
+    "path": "source/browser/qualify.py",
+    "bytes": 6369,
+    "sha256": "0c94f656d3967569842549deaf689f759b2e2a7d8366cc0b2cac0edf43f4b965"
+  },
+  {
+    "path": "source/browser/verify.py",
+    "bytes": 543,
+    "sha256": "95e88b2f481d9bb333e2457f2f3aad2cc5c2ed7d7bae6311e97c923c104607bb"
+  },
+  {
+    "path": "source/native-exploration-012.patch",
+    "bytes": 155861,
+    "sha256": "932ac94d53aaaf6751560b16578cae469ba3e5e4d02adf9ddf893d8bc8531d1a"
+  },
+  {
+    "path": "source/reconstruct.py",
+    "bytes": 2955,
+    "sha256": "5c06136165f15d365f1d71a609bf617c3cfe80c3d255dcb7de89a639051932f3"
+  },
+  {
+    "path": "source/tools/analyse_projection.py",
+    "bytes": 1624,
+    "sha256": "fedf4162b168deb9a5f1f5db1e8ff223d59421de663be6485cd9cca7af5d9d58"
+  },
+  {
+    "path": "source/tools/analyse_visibility.py",
+    "bytes": 2012,
+    "sha256": "4730e312c97867c7be8f984cdaf4239b1047e3f9878472fe5c9723efc467f6ca"
+  },
+  {
+    "path": "source/tools/collect_native_evidence.py",
+    "bytes": 1952,
+    "sha256": "cf9a61a54be5968fcc82e633ef544e2124fde17e9433d7eed6015c4636c1e707"
+  },
+  {
+    "path": "source/tools/package_native.py",
+    "bytes": 4996,
+    "sha256": "05be595ff69505478d80309c6ab556a10b353f07fbe29e51ad40a0801b95c63a"
+  },
+  {
+    "path": "source/tools/qualify_travel_window.py",
+    "bytes": 2681,
+    "sha256": "e2bd91836ea8f0c25a3a5ccb9066e0ca09db01e1f8d7b32335d61f9c434f1fc9"
+  },
+  {
+    "path": "source/tools/record_gameplay.py",
+    "bytes": 6587,
+    "sha256": "8defa0784ae69ff9e72308eeb780a41f5c9dc14d83b059cddd4b62579ec0ef64"
+  },
+  {
+    "path": "source/tools/resources.py",
+    "bytes": 4970,
+    "sha256": "09303c8de4ad1f73fe024ef24703c2fd069738e80b0d7abda42871c733e4b848"
+  },
+  {
+    "path": "visions.exe",
+    "bytes": 1888768,
+    "sha256": "c601942f6d78043b4a158e20fec1ed43acb3b50ddca0d8cd227e168e2aa314de"
+  }
+]

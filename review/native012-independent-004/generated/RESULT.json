@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "scope": "Independent actual archives, fresh direct-donor apply versus frozen reconstruction, input/output inventory and linked bindings; no builds or product test matrix rerun",
+  "source": {
+    "commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+    "tree": "324b217bfb0af8ada7effcba2d9a454e6ddd99a0",
+    "donor": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "donor_tree": "a62b742774930d1bab8452b8bf31e7031a1d53cd",
+    "patch_sha256": "932ac94d53aaaf6751560b16578cae469ba3e5e4d02adf9ddf893d8bc8531d1a",
+    "firmware_source_tree_sha256": "3e1b432ebd6ec5496e93921274ad0ddf6a3c0b819183326947ccc06a30a5ed62",
+    "materialized_input_files": 327,
+    "firmware_input_files": 131,
+    "browser_input_files": 102,
+    "browser_input_sha256": "644a076a66957f003509def1e5226ca2505361f69e8ce0e581ea56df9f37a153",
+    "direct_vs_frozen_recipe": "BYTE-IDENTICAL materialized input population"
+  },
+  "packages": {
+    "firmware": {
+      "artifact": 16471579701,
+      "outer": {
+        "bytes": 23620973,
+        "sha256": "1b8204c43a453fb1ec0c0c37e8003d93e0dca53e3985550688dd93f80b67257b"
+      },
+      "inner": {
+        "name": "WANDERER-012-experimental.zip",
+        "bytes": 17270251,
+        "sha256": "4e50652bfadf4036eb39e26f153c907a7f440167dfa8c0368e9a3318bc6badd5"
+      },
+      "files": 67,
+      "inventory_entries": 65,
+      "checksum_entries": 66,
+      "independent": {
+        "status": "PASS",
+        "files": 67,
+        "inventory_entries": 65,
+        "checksum_entries": 66
+      }
+    },
+    "windows": {
+      "artifact": 16474080015,
+      "outer": {
+        "bytes": 11140601,
+        "sha256": "6b8aabd325d0f9dd26194f80ad43b2e7b7d13b1ad84e0f4c25a3e6c375e42153"
+      },
+      "inner": {
+        "name": "WANDERER-012-Windows.zip",
+        "bytes": 10375136,
+        "sha256": "324ca74e08e8658f6bab594c7019cd9fe9dec7fd95f21a97756ef89738221a7f"
+      },
+      "files": 94,
+      "inventory_entries": 92,
+      "checksum_entries": 93,
+      "independent": {
+        "status": "PASS",
+        "files": 94,
+        "inventory_entries": 92,
+        "checksum_entries": 93
+      }
+    }
+  },
+  "application": {
+    "bytes": 727728,
+    "sha256": "229a1de5a70f83d7b12e0f045c1624d7a4af0ae32fd0983a26216543e0a7bec1",
+    "chip_id": 0,
+    "flash_mode": "dio",
+    "flash_mhz": 40,
+    "flash_bytes": 4194304,
+    "entry": 1074277912,
+    "segments": [
+      {
+        "address": 1061158944,
+        "bytes": 158088
+      },
+      {
+        "address": 1073470304,
+        "bytes": 17588
+      },
+      {
+        "address": 1074266112,
+        "bytes": 20908
+      },
+      {
+        "address": 1074593824,
+        "bytes": 489620
+      },
+      {
+        "address": 1074287020,
+        "bytes": 41420
+      }
+    ],
+    "checksums": "PASS"
+  },
+  "bootloader": {
+    "bytes": 17536,
+    "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+    "chip_id": 0,
+    "flash_mode": "dio",
+    "flash_mhz": 40,
+    "flash_bytes": 4194304,
+    "entry": 1074267620,
+    "segments": [
+      {
+        "address": 1073676336,
+        "bytes": 1184
+      },
+      {
+        "address": 1074233344,
+        "bytes": 13232
+      },
+      {
+        "address": 1074267136,
+        "bytes": 3028
+      }
+    ],
+    "checksums": "PASS"
+  },
+  "partitions": [
+    {
+      "name": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "bytes": 20480
+    },
+    {
+      "name": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "bytes": 8192
+    },
+    {
+      "name": "app0",
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "bytes": 3145728
+    },
+    {
+      "name": "spiffs",
+      "type": 1,
+      "subtype": 130,
+      "offset": 3211264,
+      "bytes": 983040
+    }
+  ],
+  "flash_offsets": {
+    "bootloader.bin": "0x1000",
+    "partitions.bin": "0x8000",
+    "boot_app0.bin": "0xe000",
+    "firmware.bin": "0x10000"
+  },
+  "elf": {
+    "bytes": 17577316,
+    "sha256": "4117e4ec0cc7e9df8203d369d94331d14ee8dd9d3b71d114ebdcfedb3c938781",
+    "embedded_digest": "PASS",
+    "static_dram_bytes": 40836,
+    "projection_table": [
+      {
+        "name": "_ZN7visions10population12_GLOBAL__N_1L23kTerrainProjectionTableE",
+        "bytes": 4224,
+        "section": ".flash.rodata"
+      }
+    ]
+  },
+  "native": {
+    "bytes": 1888768,
+    "sha256": "c601942f6d78043b4a158e20fec1ed43acb3b50ddca0d8cd227e168e2aa314de",
+    "architecture": "AMD64 PE32+",
+    "actual_windows_proof": "PASS existing exact proof; not rerun"
+  },
+  "wasm": {
+    "bytes": 254436,
+    "sha256": "e88285d55f6d5fd41ab30236d578ba8e18612ad32413bc941c53cfedfe6c0df3",
+    "javascript_sha256": "eb00fb7f96fb20c664502cc2ec843c70161b706ff72d41723f75a9accf360c93",
+    "fresh_inputs": "PASS"
+  },
+  "launchers": "Both root000PLAY targets and both browser000PLAY copies verified; actual gallery paths exist",
+  "physical": "NOT-RUN",
+  "product_source_modified": false,
+  "compiled": false,
+  "review_workflow_commit": "e93e0ede42c2e377edb23034f5583c6eb6df28b5",
+  "utc": "2026-12-11T01:29:55Z"
+}
