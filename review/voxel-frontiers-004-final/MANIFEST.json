@@ -1,0 +1,236 @@
+{
+  "selected_product_commit": "f64a370c22f233f34c713420aed079364655c328",
+  "selected_product_tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 16247,
+      "sha256": "cc5c55212b703ab7c42475aeb208b032f016b00485f016ba02eb42f887aa9716"
+    },
+    {
+      "path": "admission.cpp",
+      "bytes": 2863,
+      "sha256": "7b5c72c56e1df61e15e2f95443cba19d18f2063effaac2b593cd4fb761db2b21"
+    },
+    {
+      "path": "capture.cpp",
+      "bytes": 3263,
+      "sha256": "76ca8a1577b600c15fab06367a0939c90c592eb7ebaeb8fb06d427e3ef09dc4a"
+    },
+    {
+      "path": "generated/balcony/along-western-gallery.png",
+      "bytes": 2658,
+      "sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74"
+    },
+    {
+      "path": "generated/balcony/balcony-look-down.png",
+      "bytes": 1975,
+      "sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40"
+    },
+    {
+      "path": "generated/balcony/balcony-open-edge-look-down.png",
+      "bytes": 2569,
+      "sha256": "3bb82109cb640fc8bd347d7405eacffa256c0769bfe5ccd3c51b54be25defbb5"
+    },
+    {
+      "path": "generated/balcony/balcony-rail-look-down.png",
+      "bytes": 1883,
+      "sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4"
+    },
+    {
+      "path": "generated/balcony/ordinary-input.csv",
+      "bytes": 269503,
+      "sha256": "f6f2fcd6e44c91efeb67dd660be488d0313ec5bb092ef487aeaac50e05dca457"
+    },
+    {
+      "path": "generated/balcony/receipt.json",
+      "bytes": 3941,
+      "sha256": "9a3020635041a5d4e1c5c46a0a8b6d144e849d8b49c5175d969a4efa619d2a05"
+    },
+    {
+      "path": "generated/balcony/views.jsonl",
+      "bytes": 724,
+      "sha256": "7130223125788edb2564cac96c4c824fc0323e08c061e8737fe0a7734087e03a"
+    },
+    {
+      "path": "generated/balcony/views.jsonl.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/clearance/admission.cpp",
+      "bytes": 2863,
+      "sha256": "7b5c72c56e1df61e15e2f95443cba19d18f2063effaac2b593cd4fb761db2b21"
+    },
+    {
+      "path": "generated/clearance/candidate/cavern.cpp",
+      "bytes": 18665,
+      "sha256": "ef910fe23f69d6244be17606b346c978a9ca869d8a86a3a7e35759c7b5ddf718"
+    },
+    {
+      "path": "generated/clearance/candidate/cavern.hpp",
+      "bytes": 2862,
+      "sha256": "7aecc08cb6098920fc70a92b21de781241d9c498ddcfe2845f67363a70bbce2f"
+    },
+    {
+      "path": "generated/clearance/candidate/common/contracts.hpp",
+      "bytes": 2732,
+      "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+    },
+    {
+      "path": "generated/clearance/candidate/common/progress.hpp",
+      "bytes": 2788,
+      "sha256": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+    },
+    {
+      "path": "generated/clearance/cell-changes.csv",
+      "bytes": 358848,
+      "sha256": "6ada146e7d79933feb85552932c72495243b8a75fd37c571403e9abf78d04bfb"
+    },
+    {
+      "path": "generated/clearance/compare.cpp",
+      "bytes": 3962,
+      "sha256": "3a955180fd3e9423994a1062972927594764e95b05b6cf929119b0536b96e726"
+    },
+    {
+      "path": "generated/clearance/fixtures.hpp",
+      "bytes": 2368,
+      "sha256": "1df690b14444721e9d3e2ba4d194b188a7c860e86e29b50ebf969f31c34db4a4"
+    },
+    {
+      "path": "generated/clearance/identity.json",
+      "bytes": 1207,
+      "sha256": "319f1639c990c24e822b43ddb802716043f5192258557156c821b76a41dbacf0"
+    },
+    {
+      "path": "generated/clearance/preserved-contracts.json",
+      "bytes": 884,
+      "sha256": "d9c69bb555a8867fd8a1e8a91f8dce2af243ad164577871011f21741488bedf2"
+    },
+    {
+      "path": "generated/clearance/reference/cavern.cpp",
+      "bytes": 16970,
+      "sha256": "101d2b5061431af54658c397201e2404577515f507b106c8ae21b005146ece01"
+    },
+    {
+      "path": "generated/clearance/reference/cavern.hpp",
+      "bytes": 2872,
+      "sha256": "b634276457cdf48007a9298d9ee30e81183efceef30466489b66be990056a12a"
+    },
+    {
+      "path": "generated/clearance/reference/common/contracts.hpp",
+      "bytes": 2742,
+      "sha256": "b3be471a80eedaa46d134bad29076316a072d66fdc84fd141778ee199548039e"
+    },
+    {
+      "path": "generated/clearance/reference/common/progress.hpp",
+      "bytes": 2798,
+      "sha256": "a0c29f0a1f7bb5ba6d7a74902ae74d7570bfc743e3d7d9330ac7130b0cced19b"
+    },
+    {
+      "path": "generated/clearance/result.json",
+      "bytes": 331,
+      "sha256": "3d68502b260049052ca7622f5432db00b76c374d8b3e706c034f04391595fb0e"
+    },
+    {
+      "path": "generated/clearance/result.json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/hosted-final/cross-runtime-comparison.json",
+      "bytes": 53182,
+      "sha256": "4617a3ea5bd3b19faf66a31fbe5c251084724dc3d3d3828e704e808c78ed6ae8"
+    },
+    {
+      "path": "generated/hosted-final/cross-runtime-frontiers.json",
+      "bytes": 3623,
+      "sha256": "0192ee439fc94e05e257d1e91abc560b53f85653abac61a267dc6c8e81593680"
+    },
+    {
+      "path": "generated/hosted-final/crown-compatibility/receipt.json",
+      "bytes": 4514,
+      "sha256": "75a56e5ddb4da0464e9181a5b0b5e8c1e266d717808cd228fb2a1fb5726341ff"
+    },
+    {
+      "path": "generated/hosted-final/native/cavern-test_cavern.log",
+      "bytes": 187,
+      "sha256": "c72a7346079fa7613c4c087f2fd4fcb0853c11204e484e7aadee94788edeab5a"
+    },
+    {
+      "path": "generated/hosted-final/native/cavern-test_crown_return.log",
+      "bytes": 112,
+      "sha256": "6eb921000376b60c69db50f6b5e42570f2e0584f1eab63ef79e646c1815be68b"
+    },
+    {
+      "path": "generated/hosted-final/native/cavern-test_ladder_resume-captures/ladder-resume.json",
+      "bytes": 218,
+      "sha256": "3cd54332a2640777b7fdb9aa523b99f9dd966b9f11e8308b1534da4a8fbc843c"
+    },
+    {
+      "path": "generated/hosted-final/native/sideworld-test_ending_presentation.log",
+      "bytes": 161,
+      "sha256": "5e30a84e6174bfe0783ea46f78aee24d122c98cbe44f1c5e2b416b1e209acff3"
+    },
+    {
+      "path": "generated/hosted-final/native/sideworld-test_frontier.log",
+      "bytes": 321,
+      "sha256": "c337c60c93608b1c8d28321ccb73071ffbe497a42bbe885fdc9669e705d59bdd"
+    },
+    {
+      "path": "generated/hosted-final/ray-setup/source-identity.json",
+      "bytes": 1522,
+      "sha256": "7f45fda213badc4a83f9cbb8e0cc289992dfa1f39a9659e835fcb2470f97b778"
+    },
+    {
+      "path": "generated/hosted-final/ray-setup/summary.json",
+      "bytes": 646,
+      "sha256": "686392dc15a658fa4ee9d42b4aab5497b1d562f189de79e4f1a5269b7e6cc74b"
+    },
+    {
+      "path": "generated/hosted-final/ray-setup/trials.csv",
+      "bytes": 185565,
+      "sha256": "bd179c91eff22db44eb66fd54267632a2141018d665b2f76bc464afa106ddfe9"
+    },
+    {
+      "path": "generated/performance-tails.json",
+      "bytes": 17786,
+      "sha256": "ce0bccfebb9b2b2de4e3da2a7108b08237d281f5d55273815c453e67270cb731"
+    },
+    {
+      "path": "generated/receipt.json",
+      "bytes": 883,
+      "sha256": "68cdc7e0ef67d90ce6c6e10924a32bf285f63adb1a4a904a31244eab5368740f"
+    },
+    {
+      "path": "generated/verification/archives-and-inventory.json",
+      "bytes": 225061,
+      "sha256": "b8604a0466781360be09abcdcc30feea3a173031f1b846368160fa403cd89fa8"
+    },
+    {
+      "path": "generated/verification/browser-and-firmware.json",
+      "bytes": 34859,
+      "sha256": "61670e6ca1cb7858b9a5bcec0e83fd67a288ef76f4578eba1ec604a9069efeec"
+    },
+    {
+      "path": "generated/verification/cavern-research.json",
+      "bytes": 6726,
+      "sha256": "50863c507d60427bc6ae39744490547d61a084e5716d40c0a1d42d7a1881b9c8"
+    },
+    {
+      "path": "generated/verification/workflow-jobs.json",
+      "bytes": 69409,
+      "sha256": "1c1126b717d8542a64d289c6ddad1b16b71b72ae06192da0d753642eb2503330"
+    },
+    {
+      "path": "original-observations.json",
+      "bytes": 1954,
+      "sha256": "f0868b062576c385ac83dc5d71af606c364a9957c4f8bd6a1d198eb3befafffe"
+    },
+    {
+      "path": "run_review.py",
+      "bytes": 11902,
+      "sha256": "b870b3286984ec2dd33f16d41c6a11d8bf164c46ae273d5ad569850f617d8996"
+    }
+  ]
+}

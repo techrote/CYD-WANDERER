@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "source_commit": "f64a370c22f233f34c713420aed079364655c328",
+  "runtimes": [
+    {
+      "path": "build/extracted-comparisons/frontiers-extracted-ubuntu-24.04-chromium-f64a370c22f233f34c713420aed079364655c328/extracted-frontiers-report",
+      "browser": "chromium",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+    },
+    {
+      "path": "build/extracted-comparisons/frontiers-extracted-ubuntu-24.04-firefox-f64a370c22f233f34c713420aed079364655c328/extracted-frontiers-report",
+      "browser": "firefox",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0"
+    },
+    {
+      "path": "build/extracted-comparisons/frontiers-extracted-windows-latest-chromium-f64a370c22f233f34c713420aed079364655c328/extracted-frontiers-report",
+      "browser": "chromium",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+    },
+    {
+      "path": "build/extracted-comparisons/frontiers-extracted-windows-latest-firefox-f64a370c22f233f34c713420aed079364655c328/extracted-frontiers-report",
+      "browser": "firefox",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0"
+    }
+  ],
+  "routes": [
+    {
+      "name": "tideworks-bridge-return-keys",
+      "ticks": 8565,
+      "intermediate_exact_samples": 15,
+      "final_rgb_sha256": "016c33d4244619476ae7bcea1edacfb3fbe659f26cd774c03fabbebe6796d53f",
+      "final_state": {
+        "ticks": 8565,
+        "x": 10.953236,
+        "y": 80,
+        "z": -80,
+        "heading": 0,
+        "pitch": 0,
+        "speed": -8,
+        "complete": true
+      }
+    },
+    {
+      "name": "tideworks-lower-return-keys",
+      "ticks": 9673,
+      "intermediate_exact_samples": 17,
+      "final_rgb_sha256": "016c33d4244619476ae7bcea1edacfb3fbe659f26cd774c03fabbebe6796d53f",
+      "final_state": {
+        "ticks": 9673,
+        "x": 10.950237,
+        "y": 80,
+        "z": -80,
+        "heading": 0,
+        "pitch": 0,
+        "speed": -8,
+        "complete": true
+      }
+    },
+    {
+      "name": "cavern-upper-first-keys",
+      "ticks": 5155,
+      "intermediate_exact_samples": 9,
+      "final_rgb_sha256": "c98c8f97bab64ad37b7793504d545a732b9bd9f69bccc403b94c89c3f5add8be",
+      "final_state": {
+        "ticks": 5155,
+        "x": 4.506117,
+        "y": 1,
+        "z": 4.398995,
+        "heading": 3.123985,
+        "pitch": 0,
+        "speed": 0,
+        "complete": true
+      }
+    },
+    {
+      "name": "cavern-lower-first-keys",
+      "ticks": 5963,
+      "intermediate_exact_samples": 10,
+      "final_rgb_sha256": "d371d6234bd567fbb57d4c2c777043979d6b67afb384815fdae50d6aa853921d",
+      "final_state": {
+        "ticks": 5963,
+        "x": 4.496429,
+        "y": 1,
+        "z": 4.394411,
+        "heading": -3.117392,
+        "pitch": 0,
+        "speed": 0,
+        "complete": true
+      }
+    },
+    {
+      "name": "cavern-crown-return-keys",
+      "ticks": 4810,
+      "intermediate_exact_samples": 9,
+      "final_rgb_sha256": "515a03be4228df567fa45b007755dda689709be6c90b488c785aa25b9c120f0c",
+      "final_state": {
+        "ticks": 4810,
+        "x": 4.407786,
+        "y": 1,
+        "z": 4.483391,
+        "heading": -1.784204,
+        "pitch": 0,
+        "speed": 0,
+        "complete": true
+      }
+    }
+  ],
+  "scope": "Actual compiled C++ WASM, DOM-keyboard full journeys, unscaled320x240 canvas pixels and deterministic state; no target timing claim"
+}

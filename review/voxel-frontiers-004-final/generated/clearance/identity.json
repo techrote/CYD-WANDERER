@@ -1,0 +1,20 @@
+{
+  "reference_commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+  "reference_tree": "c1f546898f2745ec9e615a10b43dba925af2cd94",
+  "candidate_commit": "f64a370c22f233f34c713420aed079364655c328",
+  "candidate_tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
+  "reference_inputs": {
+    "cavern/cavern.cpp": "b0e139df9a61160cf018a684e4b36d237363e0e753ea822a1f32ee413e6544b5",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+  },
+  "candidate_inputs": {
+    "cavern/cavern.cpp": "1284d48cb78e4639e0b28047e0b1f67b0bf6576c98306f87df82688b592aaa27",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+  },
+  "geometry": "Both actual original recipes; no geometry transplant or CAVERN_RETAINED_GEOMETRY define",
+  "physical_operations": []
+}

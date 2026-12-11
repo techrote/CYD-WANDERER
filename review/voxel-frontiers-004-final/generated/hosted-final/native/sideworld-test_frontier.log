@@ -1,0 +1,6 @@
+resume matrix PASS 24 complete, 8 migrations, 8 unreachable rejects
+tideworks-bridge-return PASS ticks=8565 archives=4 mode_bytes=27608
+post-ending bridge PASS reversals=4 reloads=8
+tideworks-lower-return PASS ticks=9673 archives=4 mode_bytes=27608
+post-ending lower PASS reversals=4 reloads=8
+PASS 74468 frontier checks

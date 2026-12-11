@@ -1,0 +1,26 @@
+{
+  "body_clearance": {
+    "byte_identical": true,
+    "sha256": "c86b74aee0128162a1e11a6950f7431ee3e66123d3493ce060d662b4e7acba94"
+  },
+  "ladder_radius": {
+    "byte_identical": true,
+    "sha256": "9e7a744ce31e3d080fbf3e98f5fbadad03f5d300987bf70a858c2a9dfd696724"
+  },
+  "save_validation": {
+    "byte_identical": true,
+    "sha256": "764cc7aa3dc3e95edc4c54b9ae7479564260d3a113ea22ed999ab40f997c97b1"
+  },
+  "ladder_coordinates": {
+    "byte_identical": true,
+    "source": "constexpr float Ladders[3][2]={{8.5f,7.5f},{25.5f,11.5f},{25.5f,23.5f}};"
+  },
+  "checkpoint_coordinates": {
+    "byte_identical": true,
+    "source": "constexpr float Checkpoints[4][3]={{4.5f,1,4.5f},{26.5f,5,8.5f},{21.5f,1,11.5f},{27.5f,1,24.5f}};"
+  },
+  "body_constants": {
+    "byte_identical": true,
+    "source": "constexpr float Pi=3.14159265358979323846f,Eye=1.35f,Radius=.22f,Body=1.65f;"
+  }
+}

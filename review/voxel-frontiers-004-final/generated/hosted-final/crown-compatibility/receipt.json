@@ -1,0 +1,85 @@
+{
+  "result": "PASS",
+  "target": "crown-journal-compatibility",
+  "reference_commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+  "reference_tree": "c1f546898f2745ec9e615a10b43dba925af2cd94",
+  "candidate_commit": "f64a370c22f233f34c713420aed079364655c328",
+  "candidate_tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
+  "dirty": false,
+  "reference_inputs": {
+    "cavern/cavern.cpp": "b0e139df9a61160cf018a684e4b36d237363e0e753ea822a1f32ee413e6544b5",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "cavern/session.hpp": "4a5149d41fd5ad955d6b0d54599ce490638cfad5f040f11fab62037c08386b31",
+    "cavern/fixtures.hpp": "7a71f3abe1395444bd497252bc2b555f1f6f7d456615c4db8340bde9c524e80c",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/input.hpp": "757b2aa6cecb07e81d02fcfd93a1f1f828c5868815ac1d528faf0af3c3573e25",
+    "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+  },
+  "candidate_inputs": {
+    "cavern/cavern.cpp": "1284d48cb78e4639e0b28047e0b1f67b0bf6576c98306f87df82688b592aaa27",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "cavern/session.hpp": "4a5149d41fd5ad955d6b0d54599ce490638cfad5f040f11fab62037c08386b31",
+    "cavern/fixtures.hpp": "67ee74f07dea66604c9c4088c0f386316c0add4484350b4e6c6c6ce57af8a803",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/input.hpp": "757b2aa6cecb07e81d02fcfd93a1f1f828c5868815ac1d528faf0af3c3573e25",
+    "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+  },
+  "runner_sha256": "a63fb599ba666153bb1bff316bab312a0e642ee0c84ea0135421f2bdea13830d",
+  "driver_sha256": "298c9e779d47b4afbc9e6879ebf6a0547c43915b3c115ffc46892ead61f90fb5",
+  "journals_sha256": "9101f203fb646971e8bac8239aeec76853e184473049e7d45f4dcd8c67a34b73",
+  "results": {
+    "reference": {
+      "result": "PASS",
+      "records": 71,
+      "journal_bytes": 64,
+      "ordinary_routes": 2
+    },
+    "candidate": {
+      "result": "PASS",
+      "records": 71,
+      "journal_bytes": 64,
+      "ordinary_routes": 2
+    }
+  },
+  "commands": [
+    [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/reference",
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/driver.cpp",
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/reference/cavern/cavern.cpp",
+      "-o",
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/reference/witness"
+    ],
+    [
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/reference/witness",
+      "produce",
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/final003-journals.bin"
+    ],
+    [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/candidate",
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/driver.cpp",
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/candidate/cavern/cavern.cpp",
+      "-o",
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/candidate/witness"
+    ],
+    [
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/candidate/witness",
+      "consume",
+      "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-frontiers-003/build/crown-compatibility/final003-journals.bin"
+    ]
+  ],
+  "physical_operations": [],
+  "scope": "Actual final003 Session keyboard routes produce64-byte records;004 imports exact records with supported collision-safe checkpoints.",
+  "utc": "2026-12-11T00:15:31Z"
+}

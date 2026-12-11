@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "matched_frames": 5619,
+  "compared_pixels": 431539200,
+  "ordinary_ticks": 13038,
+  "service_callbacks": 337140,
+  "reference_bytes": 25932,
+  "candidate_bytes": 25932,
+  "physical_fps": "NOT MEASURED",
+  "geometry_recipe": "retained-003",
+  "paired_samples": 1873,
+  "median_candidate_over_reference": 0.6766041313688064,
+  "p05_ratio": 0.6094712723785184,
+  "p95_ratio": 0.7512180687730208,
+  "median_reference_us": 1651.0495,
+  "median_candidate_us": 1129.974,
+  "adverse_samples": 0,
+  "scope": "Hosted adjacent ABBA/BAAB, identical complete projection work; no device-yield/display time or physical FPS inference"
+}

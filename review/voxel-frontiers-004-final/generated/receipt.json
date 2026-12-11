@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "product_commit": "f64a370c22f233f34c713420aed079364655c328",
+  "product_tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
+  "review_workflow_commit": "a26e57310fe01969be832223ad55b634973b0f55",
+  "utc": "2026-12-11T01:00:46Z",
+  "geometry_admission": {
+    "result": "PASS",
+    "configuration_pairs": 32,
+    "voxel_classifications": 393216,
+    "air_to_solid": 0,
+    "solid_to_air": 18768,
+    "removed_old_support_faces": 0,
+    "sampled_supported_poses": 589824,
+    "valid_old_supported_poses": 186768,
+    "ladder_height_samples": 3168,
+    "old_pose_clearance_regressions": 0,
+    "exact_64byte_record_roundtrips": 32,
+    "physical": "NOT RUN"
+  },
+  "physical_acceptance": "NOT RUN",
+  "provenance": "Fresh hosted reproduction of the independently observed experiment, after local executor disconnected before durable raw-evidence publication."
+}

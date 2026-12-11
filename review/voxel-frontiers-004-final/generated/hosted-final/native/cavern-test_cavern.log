@@ -1,0 +1,5 @@
+ray oracle 809 origins
+cavern-upper-first PASS ticks=5155 mode=25932
+cavern-lower-first PASS ticks=5963 mode=25932
+cavern-crown-return PASS ticks=4810 mode=25932
+PASS 67938 cavern checks

@@ -1,0 +1,98 @@
+{
+  "commit": "f64a370c22f233f34c713420aed079364655c328",
+  "tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
+  "dirty": false,
+  "inputs": {
+    "cavern/cavern.cpp": "1284d48cb78e4639e0b28047e0b1f67b0bf6576c98306f87df82688b592aaa27",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "cavern/session.hpp": "4a5149d41fd5ad955d6b0d54599ce490638cfad5f040f11fab62037c08386b31",
+    "cavern/fixtures.hpp": "67ee74f07dea66604c9c4088c0f386316c0add4484350b4e6c6c6ce57af8a803",
+    "common/input.hpp": "757b2aa6cecb07e81d02fcfd93a1f1f828c5868815ac1d528faf0af3c3573e25",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+  },
+  "driver_sha256": "76ca8a1577b600c15fab06367a0939c90c592eb7ebaeb8fb06d427e3ef09dc4a",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "views": [
+    {
+      "view": "balcony-look-down",
+      "tick": 4041,
+      "x": 10.4575,
+      "y": 5,
+      "z": 18.1761,
+      "heading": 1.58399,
+      "pitch": -0.6,
+      "rgb565_fnv1a": 2904729897,
+      "authority": "ordinary Session keyboard controls"
+    },
+    {
+      "view": "balcony-rail-look-down",
+      "tick": 4261,
+      "x": 11.7796,
+      "y": 5,
+      "z": 18.1576,
+      "heading": 1.58399,
+      "pitch": -0.6,
+      "rgb565_fnv1a": 131693761,
+      "authority": "ordinary Session keyboard controls"
+    },
+    {
+      "view": "along-western-gallery",
+      "tick": 4411,
+      "x": 11.7796,
+      "y": 5,
+      "z": 18.1576,
+      "heading": 3.12398,
+      "pitch": 0,
+      "rgb565_fnv1a": 2006082217,
+      "authority": "ordinary Session keyboard controls"
+    },
+    {
+      "view": "balcony-open-edge-look-down",
+      "tick": 5063,
+      "x": 15.4952,
+      "y": 5,
+      "z": 18.2841,
+      "heading": -1.55101,
+      "pitch": -0.6,
+      "rgb565_fnv1a": 2086759749,
+      "authority": "ordinary Session keyboard controls"
+    }
+  ],
+  "images": [
+    {
+      "name": "along-western-gallery.png",
+      "bytes": 2658,
+      "sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74",
+      "rgb_sha256": "fd441db9c101184d0694df68369d44515e3a1b92c36f726ab009de77916e92d1",
+      "ppm_sha256": "cf0117063f9df2293b2bfac146f7a5554d7eec7b4dcc1b20b89ec1e891ada70c"
+    },
+    {
+      "name": "balcony-look-down.png",
+      "bytes": 1975,
+      "sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40",
+      "rgb_sha256": "8ec26df3e4fd922c70d40f66f1e0b7ccc854b3fd3892851babebca9ba0e238e9",
+      "ppm_sha256": "4b091ac1c37aa4f9d7f8615db0ae3a34bd255f42196b5129283b993454cf0045"
+    },
+    {
+      "name": "balcony-open-edge-look-down.png",
+      "bytes": 2569,
+      "sha256": "3bb82109cb640fc8bd347d7405eacffa256c0769bfe5ccd3c51b54be25defbb5",
+      "rgb_sha256": "e33245c3578756080c2b540d8ca1a4da79ee70ab0ecb60e7c0b498d507acfc41",
+      "ppm_sha256": "010ebf4e69c4d9adf0e31ece7f72527f487afe9482ebd25bd2f8693fc0075252"
+    },
+    {
+      "name": "balcony-rail-look-down.png",
+      "bytes": 1883,
+      "sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4",
+      "rgb_sha256": "db8f6efda4c03c5c5ddf724fd76c044a7d7fbc20ce5ddaa4e90521299b524592",
+      "ppm_sha256": "fb2858ad87bc8cfea324ba25079ac042163a6898e49c72cfb43a058cd4c5ce18"
+    }
+  ],
+  "input_trace_sha256": "f6f2fcd6e44c91efeb67dd660be488d0313ec5bb092ef487aeaac50e05dca457",
+  "method": "Actual ordinary Session keyboard input. Native320x240 RGB output losslessly PNG encoded; no camera setter, changed product or retouching.",
+  "physical_operations": [],
+  "provenance": "Fresh hosted rerun after local executor loss, not a recovery claim for unavailable original CSV/PNG bytes."
+}
