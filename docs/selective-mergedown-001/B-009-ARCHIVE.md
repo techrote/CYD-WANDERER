@@ -33,3 +33,9 @@ The original control behavior belongs to this preserved historical branch. Issue
 ## Admission condition
 
 Review the selective infrastructure PR first. Keep this archive on HOLD until a future reviewer explicitly accepts its full 008 shader/control prerequisites or separately extracts a qualified opt-in visual target. Neither the original lamp sighting nor a successful software build supplies that decision.
+
+## Retained historical harness failure and separate repair
+
+Run 48900557152 built and packaged the exact frozen 009 firmware successfully, and its native visual/strip witnesses passed, but the original board-adapter test did not compile: the retained Lovyan peripheral double lacked `setClock`, `waitDMA`, and `readRect` declarations used by historical clock probes. Failed artifact 16584020368 is preserved with SHA-256 `1b209749f61a9167b43cbe556a5fbb8a5dfd33b182dde340f129a73f4a83e06e`.
+
+The archival branch now supplies a separate mock overlay and driver, with their own commit and hashes in the receipt. Frozen app source and original tests remain unchanged. The three unmodeled APIs abort if invoked; this permits testing the ordinary adapter path without pretending to emulate panel GRAM, physical clock qualification or DMA timing. A repaired-harness PASS is explicitly distinct from the failed untouched historical harness. The actual firmware continues to build from exact source `7c60facb`, independent of the overlay.
