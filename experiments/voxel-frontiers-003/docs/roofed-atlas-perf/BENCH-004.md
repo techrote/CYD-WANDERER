@@ -1,0 +1,5 @@
+# Vertex-light / HUD 004 bench receipt
+
+[Visual comparison and controls](LIGHT-HUD-004.md). Source `fcb184405b02951801eb4f1db7ca464d3730bd59`, tree `9bfc8f35c72f24683198556a0d7fe4f8257ab60c`, embedded input fingerprint `e8ea6b07d0faf412c6f74042ec4006a9e25585d2ee577932e84e04772eeb7f9f`. Target `cyd-cavern-research` on classic ESP32 passed. Application 423,568 bytes, SHA-256 `394557cc5d6916dd0e394f68aed588ddd91aebe33a0f024f80bf6695e32a0149`. Bench ZIP 531418 bytes, SHA-256 `fb72c10fc71c6575b88f7044ade8b2b44d7df99f8b2c5c2201564b827475661b`, retains exact 003 rollback and matching bootloader/table witness. No physical operation in this receipt.
+
+166 vertex-lit serial/split RGB565 comparisons exact; 164 differed from flat. Three completed route fixtures, same ray counts, state and saves, and zero clean-view graphical differences against terrain-only frames. Former menu hitbox becomes ordinary world drag while hidden. The 490 previous grid/flat hashes and 980 threaded/serial cases still pass unchanged. No claims about optical FPS or comfort. Compare HUD on/off and flat/vertex independently on the already designated COM9 if available.
