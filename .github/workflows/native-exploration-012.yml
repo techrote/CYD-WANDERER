@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [renaissance/native-exploration-012]
-  pull_request:
-    paths: [wanderer-012/**, .github/workflows/native-exploration-012.yml]
 
 permissions:
   contents: read

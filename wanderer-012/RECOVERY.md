@@ -15,3 +15,7 @@ Implemented: bounded forest table, host-only rejected recurrence, fractional ste
 Next: run the new 012 hosted workflow, inspect native/ASan/Windows/browser/target evidence, independently verify actual packages, then record selected commit/tree/run/artifact identities. Until qualified, retain 011 as the selected evaluator.
 
 Hosted WASM is built from source using Emscripten3.1.74/emsdk commit3d6d8ee910466516a53e665b86458faa81dae9ba. Generated bundle/receipt and media are specifically ignored build outputs; all actual source and controls remain subject to the clean-checkout package guard.
+
+## Hosted campaign checkpoint
+
+Candidate `3ce5fb5270d10e960b92a89074423d6a40e93ca5`, tree `870142d1db1e8534ff603c47f7c6a4d76b640413`, is published in Draft PR7. First push run 48678775373 and duplicate PR run 48678837812 passed WASM, Linux browser pair, sanitizers and matched forest comparison. Windows patch reconstruction failed; native/firmware gates were skipped. The actual failed job log is retained under `evidence/adverse/`. A directory-scoped LF checkout contract is the next correction; no engine-source bytes change. Requalify Windows reconstruction before selecting 012. Frozen 011 remains the fallback. Actual first Linux Firefox evaluator artifact: 16470647770; media: 16472095369; forest evidence: 16470472178. See linked runs for exact artifact metadata; these are preliminary candidate artifacts, not a fully qualified release.
