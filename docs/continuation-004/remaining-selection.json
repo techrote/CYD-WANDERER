@@ -1,0 +1,26 @@
+{
+  "voxel_candidate": {
+    "repository": "techrote/CYD-WANDERER",
+    "run": 48679731637,
+    "artifact": 16471651541,
+    "zip": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+    "sha256": "28db2423286ec161ed3ba24413d19e86aafaf9523a1da0f79298998a7bef9c59",
+    "commit": "f64a370c22f233f34c713420aed079364655c328"
+  },
+  "living_candidate": {
+    "repository": "techrote/CYD-WANDER",
+    "run": 48679193811,
+    "artifact": 16469819157,
+    "zip": "CYD-WANDER-Browser-004-a290b78f8fd3.zip",
+    "sha256": "02711c14d5e4eeb7265820ca5fc0dc306bcbbeeb6b94907def5c25c52bea54ff",
+    "commit": "a290b78f8fd3a9e03188447d1f00f34af3080a7e"
+  },
+  "living_reference": {
+    "repository": "techrote/CYD-WANDER",
+    "run": 48636109875,
+    "artifact": 16452040318,
+    "zip": "CYD-WANDER-Browser-1b17d3523ab3.zip",
+    "sha256": "e6254734dbeef4e2860db5b407509d01633e322239c1a0872bfe8920f6e43324",
+    "commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0"
+  }
+}
