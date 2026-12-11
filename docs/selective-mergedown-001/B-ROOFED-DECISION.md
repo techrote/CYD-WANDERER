@@ -64,3 +64,7 @@ The actual target DWARF reported a 92-byte Projection object. Nonbanded source d
 The full historical host campaign exposed its frozen 26,016-byte Session assertion. The selected path adds one non-owning Projection pointer. Its exact budget is 26,020 bytes on the classic 32-bit target and 26,032 bytes on a 64-bit host (pointer plus alignment); the 25,932-byte Cavern arena and 64-byte journal are unchanged. The ladder-resume test now checks each supported pointer ABI explicitly rather than deleting the resource guard. The target descriptor validator requires exactly 26,020 Session bytes.
 
 The general browser/media package consumers also carry strict ray-comparison and old-save inventories. They now require the added compute contract, verify its materialized bytes, and expect the nine-file save compatibility inventory. These are consumer corrections; no historical package, original report or effect source was replaced. The full campaign failure at the initial head remains adverse evidence until the corrected head passes.
+
+## Package names and stack numbers
+
+The internal matrix label `frozen006` means **PR #6 / Frontiers 004 at d830740d**, not a Roofed 006 revision. New package filenames and START-HERE use `PR6-Frontiers004-baseline`, `Roofed008-selective-performance-candidate`, `Roofed008-full-historical-source`, or `Roofed009-warm-cool-opt-in-source`. Historical source refs, prior archives and existing receipt labels are not renamed. Native 012 and Roofed research 012 remain unrelated targets.

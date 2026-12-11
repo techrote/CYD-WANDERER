@@ -23,6 +23,10 @@ def main():
     parser.add_argument('--nm', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args=parser.parse_args()
+    display_name={'frozen006':'PR6-Frontiers004-baseline',
+                  'historical008':'Roofed008-full-historical-source',
+                  'candidate008':'Roofed008-selective-performance-candidate',
+                  'historical009':'Roofed009-warm-cool-opt-in-source'}[args.label]
     repo=args.source.resolve(); root=repo/'experiments/voxel-frontiers-003'
     build=root/'.pio/build/cyd-cavern-research'
     out=args.output.resolve(); out.mkdir(parents=True,exist_ok=True)
@@ -62,7 +66,7 @@ def main():
     resources=json.loads((build/'resources.json').read_text())
     assert resources['compiler_sizeof']['mode']==3
     identity={
-        'schema':1,'label':args.label,'commit':commit,'tree':tree,'environment':'cyd-cavern-research',
+        'schema':1,'label':args.label,'display_name':display_name,'commit':commit,'tree':tree,'environment':'cyd-cavern-research',
         'packager_sha256':digest(Path(__file__)),
         'packager_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[3],text=True).strip(),
         'disposition':'Draft/HOLD','physical_status':'PHYSICAL NOT RUN','physical_operations':[],
@@ -83,7 +87,7 @@ def main():
     }
     (out/'IDENTITY.json').write_text(json.dumps(identity,indent=2)+'\n')
     with tempfile.TemporaryDirectory(prefix='roofed-package-',dir=out) as temp:
-        stage=Path(temp)/('CYD-ROOFED-'+args.label+'-'+commit[:12])
+        stage=Path(temp)/('CYD-'+display_name+'-'+commit[:12])
         stage.mkdir()
         for name in ('firmware.bin','bootloader.bin','partitions.bin','firmware.elf','firmware.map','resources.json','build-receipt.json'):
             shutil.copy2(build/name,stage/name)
@@ -94,7 +98,10 @@ def main():
             shutil.copy2(root/relative,target)
         shutil.copytree(root/'vendor/notices',stage/'licenses')
         (stage/'START-HERE.md').write_text(
-            '# Roofed selective package — Draft/HOLD\n\n'
+            '# '+display_name+' — Draft/HOLD\n\n'
+            'Internal receipt label: '+args.label+'. Actual app source: '+commit+'.\n\n'
+            'The internal frozen006 label means PR #6 / Frontiers 004 at d830740d, not a Roofed 006 revision. '
+            'The selected performance candidate, full historical Roofed 008, and opt-in warm/cool Roofed 009 are separate images.\n\n'
             '**PHYSICAL NOT RUN.** This is a newly compiled image at the exact source and tree in IDENTITY.json.\n\n'
             'Use issue #9 to coordinate a separately authorized physical session. No device operation was performed to create this package.\n\n'
             'Application offset is 0x10000; verify the actual board and partition table before any later app-only write. '
