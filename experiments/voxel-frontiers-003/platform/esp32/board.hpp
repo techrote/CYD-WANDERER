@@ -9,6 +9,7 @@ namespace tangents::board {
 struct TouchSample {int x=0,y=0;bool down=false,valid=false;};
 class Display final:public lgfx::LGFX_Device {
  public:Display(){auto b=bus_.config();b.spi_host=SPI2_HOST;b.spi_mode=0;b.freq_write=TANGENTS_LCD_HZ;b.freq_read=8000000;b.spi_3wire=false;b.use_lock=true;b.dma_channel=SPI_DMA_CH_AUTO;b.pin_sclk=14;b.pin_mosi=13;b.pin_miso=12;b.pin_dc=2;bus_.config(b);panel_.setBus(&bus_);auto p=panel_.config();p.pin_cs=15;p.pin_rst=-1;p.pin_busy=-1;p.invert=true;p.bus_shared=false;panel_.config(p);setPanel(&panel_);}
+ void setWriteClock(uint32_t hz){bus_.setClock(hz);}
  private:lgfx::Bus_SPI bus_;lgfx::Panel_ILI9341_2 panel_;
 };
 class Touch {

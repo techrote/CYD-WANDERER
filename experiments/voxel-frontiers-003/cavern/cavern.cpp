@@ -1,6 +1,7 @@
 #include "cavern.hpp"
 #include "../common/progress.hpp"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstring>
 #include <limits>
@@ -242,12 +243,25 @@ uint8_t Cavern::rayColor(const RayHit& h,float x,float y,float z,float dx,float 
  return uint8_t(std::min<unsigned>(7,material)*32+(edge?3:h.axis)*8+unsigned(clamp(int(h.distance/3.f),0,7)));
 }
 namespace {
-int vertexDark(int x,int y,int z){
+constexpr int vertexDark(int x,int y,int z){
  const int p=(x*5+z*3)&31,q=(z*3-y*9)&31;
  const int a=p<16?p:31-p,b=q<16?q:31-q;
  return a*9+b*7+(12-y)*9;
 }
-uint8_t shadeVertexLit(const Cavern::RayHit& hit,float x,float y,float z,float dx,float dy,float dz){
+// The field is 32-periodic in x and z, including boundary faces. Store
+// immutable values in flash, not per-session SRAM or on a worker stack.
+constexpr auto bakeCorners(){
+ std::array<int16_t,(Cavern::SizeY+3)*1024> c{};
+ for(int y=-1;y<=Cavern::SizeY+1;++y)for(int z=0;z<32;++z)for(int x=0;x<32;++x)
+  c[(y+1)*1024+z*32+x]=int16_t(vertexDark(x,y,z));
+ return c;
+}
+alignas(4) constexpr auto CornerLight=bakeCorners();
+inline int cachedCorner(int x,int y,int z){
+ if(unsigned(y+1)>=Cavern::SizeY+3)return vertexDark(x,y,z);
+ return CornerLight[(y+1)*1024+(z&31)*32+(x&31)];
+}
+uint8_t shadeVertexLit(const Cavern::RayHit& hit,float x,float y,float z,float dx,float dy,float dz,bool cache){
  // A face's four shared grid vertices carry an inexpensive baked light
  // field. Interpolate on the two face triangles, then quantize only at
  // the palette boundary. No new framebuffer, LUT, or procedural grid.
@@ -257,16 +271,25 @@ uint8_t shadeVertexLit(const Cavern::RayHit& hit,float x,float y,float z,float d
  if(direction[axis]<0)++corner[axis];
  const int s=clamp(int((origin[u]+direction[u]*hit.distance-float(corner[u]))*256.f),0,256);
  const int t=clamp(int((origin[v]+direction[v]*hit.distance-float(corner[v]))*256.f),0,256);
- const auto light=[&](){return vertexDark(corner[0],corner[1],corner[2]);};
- const int lo=light();++corner[u];const int right=light();++corner[v];const int hi=light();--corner[u];const int left=light();
- const int lit=s>=t?(lo*(256-s)+right*(s-t)+hi*t)/256:(lo*(256-t)+left*(t-s)+hi*s)/256;
+ int lit;
+ if(cache){
+  const int lo=cachedCorner(corner[0],corner[1],corner[2]);
+  ++corner[s>=t?u:v];const int mid=cachedCorner(corner[0],corner[1],corner[2]);
+  ++corner[s>=t?v:u];const int hi=cachedCorner(corner[0],corner[1],corner[2]);
+  const int major=std::max(s,t),minor=std::min(s,t);
+  lit=(lo*(256-major)+mid*(major-minor)+hi*minor)/256;
+ }else{
+  const auto light=[&](){return vertexDark(corner[0],corner[1],corner[2]);};
+  const int lo=light();++corner[u];const int right=light();++corner[v];const int hi=light();--corner[u];const int left=light();
+  lit=s>=t?(lo*(256-s)+right*(s-t)+hi*t)/256:(lo*(256-t)+left*(t-s)+hi*s)/256;
+ }
  // Existing face direction/material palette and fog; signed only relative
  // to the light field's neutral midpoint. Material 6 takes the grid path.
  const int band=clamp((clamp(int(hit.distance*(256.f/3.f)),0,1792)+lit*2-256+128)/256,0,7);
  return uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+unsigned(band));
 }
 }
-void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight){
+void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows){
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
  const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
  const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
@@ -282,14 +305,17 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
   const Cavern* cave;uint8_t* image;
   const RayOrigin* origin;
   float x,eye,z,sh,ch,sp,cp;
-  bool valid,flat,vertexLight;
+  bool valid,flat,vertexLight,cache;
  };
- const Snapshot frame{this,image_,&origin,x,eye,z,sh,ch,sp,cp,validOrigin,flatFaces,vertexLight};
- constexpr unsigned Quantum=4;
- struct Batch {const Snapshot* s;unsigned first;uint32_t sum[Quantum]{};uint8_t max[Quantum]{};};
+ const Snapshot frame{this,image_,&origin,x,eye,z,sh,ch,sp,cp,validOrigin,flatFaces,vertexLight,cornerCache};
+ constexpr unsigned MaxRows=8;
+ const unsigned quantum=jobRows==MaxRows?MaxRows:4;
+ struct Batch {const Snapshot* s;unsigned first,rows;bool interleave;uint32_t sum[MaxRows]{};uint8_t max[MaxRows]{};};
  const auto paint=[](void* data,unsigned begin,unsigned end){
   auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=*f.origin;
-  for(unsigned rowIndex=begin;rowIndex<end;++rowIndex){
+  for(unsigned slot=begin;slot<end;++slot){
+   const auto half=(job.rows+1)/2;
+   const auto rowIndex=job.interleave?(slot<half?slot*2:(slot-half)*2+1):slot;
    const int py=int(job.first+rowIndex);
    const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=f.cp-v*f.sp,dy=f.sp+v*f.cp;
    RayY row{};row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
@@ -302,7 +328,7 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
     const uint8_t color=f.vertexLight&&hit.hit&&hit.material!=6&&hit.steps?
-      shadeVertexLit(hit,f.x,f.eye,f.z,dx,dy,dz):f.flat&&hit.material!=6
+      shadeVertexLit(hit,f.x,f.eye,f.z,dx,dy,dz,f.cache):f.flat&&hit.material!=6
      ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
                        unsigned(clamp(int(hit.distance/3.f),0,7))):uint8_t(0))
      : f.cave->rayColor(hit,f.x,f.eye,f.z,dx,dy,dz);
@@ -312,12 +338,12 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
   }
  };
  frameSteps_=0;maxRaySteps_=0;
- for(unsigned first=0;first<RenderHeight;first+=Quantum){
-  Batch batch{&frame,first};
-  const unsigned rows=std::min(Quantum,unsigned(RenderHeight)-first);
+ for(unsigned first=0;first<RenderHeight;first+=quantum){
+  const unsigned rows=std::min(quantum,unsigned(RenderHeight)-first);
+  Batch batch{&frame,first,rows,quantum==MaxRows};
   if(compute)compute->forRows(rows,paint,&batch);else paint(&batch,0,rows);
   for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
-  if(service&&rows==Quantum)service(context);
+  if(service&&rows==quantum)service(context);
  }
 }
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{

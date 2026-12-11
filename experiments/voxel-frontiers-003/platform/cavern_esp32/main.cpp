@@ -45,6 +45,61 @@ bool flatFacesRequested = false, lastFlatFaces = false;
 bool vertexLightRequested = false, lastVertexLight = false, lastCleanView = false;
 bool projectionParallelRequested = false, lastProjectionParallel = false;
 uint32_t lastProjectionJobs = 0;
+bool cornerCache = true;
+unsigned jobRows = 4;
+uint32_t clockLeaseStart = 0;
+uint32_t lcdHz = TANGENTS_LCD_HZ;
+struct MeasuredProjection final: visions::ComputeExecutor {
+  uint32_t maxUs{}, totalUs{};
+  void forRows(unsigned n,Function f,void* arg) override {
+    const auto start=micros(); worker.forRows(n,f,arg);
+    const auto elapsed=micros()-start;
+    if(elapsed>maxUs)maxUs=elapsed;
+    totalUs+=elapsed;
+  }
+} measuredProjection;
+
+// Between frames only. Write through the real streamed DMA path, then read
+// the same GRAM back at the fixed conservative read clock. Each scan uses a
+// different deterministic pattern; an all-zero/no-SDO reply cannot pass.
+void displayClock(uint32_t hz){
+  lcd.waitDMA(); lcd.setWriteClock(hz); lcdHz=hz;
+  clockLeaseStart=millis();
+}
+uint32_t gramErrors(uint32_t seed){
+  auto expected=[=](unsigned x,unsigned y){
+    uint32_t v=x*16777619u^y*2654435761u^seed;
+    v=(v^(v>>15))*2246822519u; return uint16_t(v^(v>>13));
+  };
+  if(!sink.beginFrame())return 0xffffffffu;
+  for(unsigned y=0;y<240;y+=StripRows){
+    for(unsigned row=0;row<StripRows;++row)for(unsigned x=0;x<320;++x)
+      strips[0][row*320+x]=expected(x,y+row);
+    if(!sink.submit({0,int(y),320,int(StripRows)},strips[0])||!sink.wait()){
+      sink.endFrame();return 0xffffffffu;
+    }
+  }
+  sink.endFrame();
+  uint32_t errors=0;
+  for(unsigned y=0;y<240;y+=StripRows){
+    lcd.readRect(0,int(y),320,StripRows,strips[0]);
+    for(unsigned row=0;row<StripRows;++row)for(unsigned x=0;x<320;++x)
+      errors+=(strips[0][row*320+x]!=expected(x,y+row));
+  }
+  return errors;
+}
+void qualifyClock(){
+  displayClock(40000000);
+  const auto baseline=gramErrors(0x56f3a8edu);
+  uint32_t a=0xffffffffu,b=0xffffffffu,c=0xffffffffu;
+  if(baseline==0){
+    displayClock(80000000);
+    a=gramErrors(0x9cb8792fu);b=gramErrors(0xdd71b4feu);c=gramErrors(0x483dace2u);
+    if(a||b||c)displayClock(40000000);else clockLeaseStart=millis();
+  }
+  Serial.printf("{\"type\":\"cavern-spi-probe\",\"pixels_per_pattern\":76800,\"baseline_errors\":%u,\"fast_errors\":[%u,%u,%u],\"active_hz\":%u}\n",
+    unsigned(baseline),unsigned(a),unsigned(b),unsigned(c),unsigned(lcdHz));
+}
 uint32_t yieldUs = 0, queueHighWater = 0;
 uint32_t acquiredSamples = 0, projectionAcquisitions = 0;
 tangents::board::TouchSample queue[tangents::board::TouchQueueCapacity];
@@ -96,7 +151,7 @@ void poll(void*) {
 void projectionService(void*) {
   const uint32_t start = micros();
   poll(nullptr);
-  // Work remains bounded at four rows. The elapsed budget includes computation
+  // Work remains bounded at four or eight internal rows. The elapsed budget includes computation
   // and acquisition, but excludes the preceding sleep. A slow chunk yields at
   // its first service point; this does not promise a hard 8 ms physical bound.
   if (serviceBudget.due(micros(), legacyProjectionService)) {
@@ -162,6 +217,8 @@ void status() {
     projectionParallelRequested ? "true" : "false",
     lastProjectionParallel ? "true" : "false",unsigned(lastProjectionJobs),
     vertexLightRequested ? "true" : "false",lastVertexLight ? "true" : "false",lastCleanView ? "true" : "false");
+  Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"lcd_hz\":%u}\n",
+    cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(lcdHz));
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
@@ -196,7 +253,7 @@ void setup() {
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
   Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
-  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection; restart uses the two-tap touch menu");
+  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz; restart uses the two-tap touch menu");
   status();
 }
 void loop() {
@@ -207,6 +264,7 @@ void loop() {
   const bool boot = digitalRead(0) == LOW; const uint32_t ms = millis();
   if (boot != raw) { raw = boot; changed = ms; }
   if (stable != raw && ms - changed >= 30) { stable = raw; if (stable) game->bootControl(); }
+  if(lcdHz!=40000000 && uint32_t(millis()-clockLeaseStart)>=90000)displayClock(40000000);
   while (Serial.available()) {
     const char c = char(Serial.read());
     if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
@@ -214,6 +272,10 @@ void loop() {
     else if (c == 'g') { flatFacesRequested = !flatFacesRequested; vertexLightRequested = false; }
     else if (c == 'l') { vertexLightRequested = !vertexLightRequested; if(vertexLightRequested)flatFacesRequested=false; }
     else if (c == 'u') game->bootControl();
+    else if (c == 'k') cornerCache = !cornerCache;
+    else if (c == 'j') jobRows = jobRows==4?8:4;
+    else if (c == '8') qualifyClock();
+    else if (c == '4') displayClock(40000000);
     else if (c == 'v') projectionParallelRequested = !projectionParallelRequested;
   }
   inputDispatchUs = micros() - inputStart;
@@ -226,8 +288,9 @@ void loop() {
   const bool projectionParallel = projectionParallelRequested && worker.ready();
   // Projection and presentation borrow this same worker sequentially. Each
   // four-ray-row job is already joined before a touch or DMA service call.
-  auto* compute = projectionParallel ? static_cast<visions::ComputeExecutor*>(&worker) : nullptr;
-  if (!game->beginFrame(game->alpha(), projectionService, nullptr, flatFacesRequested, compute, vertexLightRequested)) { fail("Frame lifecycle rejected entry"); return; }
+  measuredProjection.maxUs=measuredProjection.totalUs=0;
+  auto* compute = projectionParallel ? &measuredProjection : nullptr;
+  if (!game->beginFrame(game->alpha(), projectionService, nullptr, flatFacesRequested, compute, vertexLightRequested,cornerCache,jobRows)) { fail("Frame lifecycle rejected entry"); return; }
   projectionUs = micros() - projectionStart;
   projectionAcquisitions = acquiredSamples - acquisitionStart;
   auto& rows = parallelRows && worker.ready() ?
@@ -239,7 +302,7 @@ void loop() {
   lastFlatFaces = flatFacesRequested;
   lastVertexLight = vertexLightRequested; lastCleanView = game->cleanView() && !game->paused();
   lastProjectionParallel = projectionParallel;
-  lastProjectionJobs = projectionParallel ? tangents::cavern::Cavern::RenderHeight/4 : 0;
+  lastProjectionJobs = projectionParallel ? (tangents::cavern::Cavern::RenderHeight+jobRows-1)/jobRows : 0;
   ++frames;
   const uint32_t completed = micros(); intervalUs = lastPresentUs ? completed - lastPresentUs : 0; lastPresentUs = completed;
   // Durable writes occur only after the actual joined frame, never in either

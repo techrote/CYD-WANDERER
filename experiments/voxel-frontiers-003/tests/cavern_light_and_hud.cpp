@@ -10,8 +10,8 @@ using Image=std::array<uint16_t,Width*Height>;
 struct Split final:visions::ComputeExecutor{
  void forRows(unsigned n,Function f,void* p)override{f(p,n/2,n);f(p,0,n/2);}
 };
-void capture(Session& s,Image& out,unsigned mode,bool ui,visions::ComputeExecutor* c=nullptr){
- assert(s.beginFrame(.5f,nullptr,nullptr,mode==1,c,mode==2));
+void capture(Session& s,Image& out,unsigned mode,bool ui,visions::ComputeExecutor* c=nullptr,bool cache=true,unsigned rows=4){
+ assert(s.beginFrame(.5f,nullptr,nullptr,mode==1,c,mode==2,cache,rows));
  for(int y=0;y<Height;++y){
   uint16_t* row=out.data()+y*Width;
   if(ui)s.renderRow(y,0,Width,row);
@@ -53,6 +53,8 @@ int main(int argc,char** argv){
     const auto h=v.game().stateHash();
     capture(v,flat,1,false);const auto rays=v.game().frameSteps();const auto max=v.game().maxRaySteps();
     capture(v,lit,2,false);capture(v,second,2,false,&split);
+    assert(lit==second);capture(v,second,2,false,nullptr,false);assert(lit==second);
+    capture(v,second,2,false,&split,true,8);
     assert(lit==second&&v.game().frameSteps()==rays&&v.game().maxRaySteps()==max);
     assert(v.save(after.data(),after.size())&&before==after&&v.game().stateHash()==h);
     ++frames;changed+=lit!=flat;
@@ -62,5 +64,5 @@ int main(int argc,char** argv){
   }
  }
  assert(complete==3&&changed>100);
- std::printf("%u exact vertex-lit serial/split frames; %u differ from flat; HUD mask zero diff when hidden; BOOT restore and former menu hit region passed.\n",frames,changed);
+ std::printf("%u exact vertex-lit original/cache/4-row/8-row frames; %u differ from flat; HUD mask zero diff when hidden; BOOT restore and former menu hit region passed.\n",frames,changed);
 }
