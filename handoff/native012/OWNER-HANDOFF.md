@@ -2,6 +2,8 @@
 
 **Experimental / Draft / HOLD. Physical owner acceptance: NOT RUN.** The corrected source is [`38d90e7ac1bfb149c77f94e0fc65c147fb64da58`](https://github.com/techrote/CYD-WANDERER/commit/38d90e7ac1bfb149c77f94e0fc65c147fb64da58), tree `324b217bfb0af8ada7effcba2d9a454e6ddd99a0`. [Exact-source qualification run 48683779544](https://github.com/techrote/CYD-WANDERER/actions/runs/48683779544) passed **all ten jobs**, including actual Windows native execution, Windows/Linux Firefox and Chromium, native production-path witnesses, ASan/UBSan, forest comparisons and the stock ESP32 build.
 
+A separate [focused ThreadSanitizer run48686165156](https://github.com/techrote/CYD-WANDERER/actions/runs/48686165156) also passed against that exact frozen product source. Both instrumented runtimes started and returned zero without race warnings, suppressions or runtime accommodations. Its scene witness observes actual non-main-thread compute, four joined-worker lifetimes, twenty route/forest-mode cases, 1,920 simulation frames and 480 exact serial/parallel RGB565 frame comparisons; the existing shared display-worker ownership witness also passes. [Concurrency receipts and logs, artifact16473684340](https://github.com/techrote/CYD-WANDERER/actions/runs/48686165156/artifacts/16473684340). Harness source is separately preserved at `9801b75e1e5d53dcfd950e88262f81910718785f`, without changing the qualified product tree.
+
 The parent is independently reviewing the downloaded normal owner interfaces. The qualified 011 remains preserved at `0ad0603e0c5511a6be1c26ff9bdf12efefd953a0`; historical 008/010 branches, releases, source and assets are unchanged.
 
 ## Direct owner downloads

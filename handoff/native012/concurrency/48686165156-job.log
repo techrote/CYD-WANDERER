@@ -1,0 +1,317 @@
+﻿2026-12-11T00:58:07.8371667Z Current runner version: '2.338.2'
+2026-12-11T00:58:07.8390844Z ##[group]Runner Image Provisioner
+2026-12-11T00:58:07.8391565Z Hosted Compute Agent
+2026-12-11T00:58:07.8392013Z Version: 20261111.635
+2026-12-11T00:58:07.8392458Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T00:58:07.8393002Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T00:58:07.8393546Z Worker ID: {f7265cb5-7735-48d6-a7c3-c046ff4e4432}
+2026-12-11T00:58:07.8394085Z Region: us-west-2
+2026-12-11T00:58:07.8394507Z Cloud: AWS
+2026-12-11T00:58:07.8395152Z ##[endgroup]
+2026-12-11T00:58:07.8396177Z ##[group]Operating System
+2026-12-11T00:58:07.8396620Z Ubuntu
+2026-12-11T00:58:07.8396989Z 24.04.5
+2026-12-11T00:58:07.8397382Z LTS
+2026-12-11T00:58:07.8397742Z ##[endgroup]
+2026-12-11T00:58:07.8398120Z ##[group]Runner Image
+2026-12-11T00:58:07.8398542Z Image: ubuntu-24.04
+2026-12-11T00:58:07.8398937Z Version: 20261129.29.1
+2026-12-11T00:58:07.8399882Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T00:58:07.8400965Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T00:58:07.8401644Z ##[endgroup]
+2026-12-11T00:58:07.8402628Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T00:58:07.8404302Z Contents: read
+2026-12-11T00:58:07.8404703Z Metadata: read
+2026-12-11T00:58:07.8405347Z ##[endgroup]
+2026-12-11T00:58:07.8406898Z Secret source: Actions
+2026-12-11T00:58:07.8407592Z Cache mode: write
+2026-12-11T00:58:07.8408076Z Prepare workflow directory
+2026-12-11T00:58:07.8637275Z Prepare all required actions
+2026-12-11T00:58:07.8688659Z Getting action download info
+2026-12-11T00:58:08.3449013Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T00:58:09.8996452Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-11T00:58:10.0760506Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T00:58:10.4532907Z Complete job name: frozen-source-actual-workers
+2026-12-11T00:58:10.5131348Z ##[group]Run actions/checkout@v4
+2026-12-11T00:58:10.5131859Z with:
+2026-12-11T00:58:10.5132173Z   path: harness
+2026-12-11T00:58:10.5132460Z   repository: techrote/CYD-WANDERER
+2026-12-11T00:58:10.5134688Z   token: ***
+2026-12-11T00:58:10.5135257Z   ssh-strict: true
+2026-12-11T00:58:10.5135532Z   ssh-user: git
+2026-12-11T00:58:10.5135820Z   persist-credentials: true
+2026-12-11T00:58:10.5136104Z   clean: true
+2026-12-11T00:58:10.5136387Z   sparse-checkout-cone-mode: true
+2026-12-11T00:58:10.5136717Z   fetch-depth: 1
+2026-12-11T00:58:10.5136986Z   fetch-tags: false
+2026-12-11T00:58:10.5137307Z   show-progress: true
+2026-12-11T00:58:10.5137572Z   lfs: false
+2026-12-11T00:58:10.5137828Z   submodules: false
+2026-12-11T00:58:10.5138127Z   set-safe-directory: true
+2026-12-11T00:58:10.5138435Z   allow-unsafe-pr-checkout: false
+2026-12-11T00:58:10.5138903Z ##[endgroup]
+2026-12-11T00:58:13.7055437Z Syncing repository: techrote/CYD-WANDERER
+2026-12-11T00:58:13.7057070Z ##[group]Getting Git version info
+2026-12-11T00:58:13.7057522Z Working directory is '/home/runner/work/CYD-WANDERER/CYD-WANDERER/harness'
+2026-12-11T00:58:13.7058155Z [command]/usr/bin/git version
+2026-12-11T00:58:14.0963115Z git version 2.56.1
+2026-12-11T00:58:14.0977127Z ##[endgroup]
+2026-12-11T00:58:14.0988284Z Temporarily overriding HOME='/home/runner/work/_temp/5d875cb3-2819-43c0-a835-a5928f36bc31' before making global git config changes
+2026-12-11T00:58:14.0988956Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T00:58:14.0992784Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CYD-WANDERER/CYD-WANDERER/harness
+2026-12-11T00:58:14.1352739Z ##[group]Initializing the repository
+2026-12-11T00:58:14.1357943Z [command]/usr/bin/git init /home/runner/work/CYD-WANDERER/CYD-WANDERER/harness
+2026-12-11T00:58:14.2475329Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T00:58:14.2476482Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T00:58:14.2477283Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T00:58:14.2477762Z hint: call:
+2026-12-11T00:58:14.2479343Z hint:
+2026-12-11T00:58:14.2479994Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T00:58:14.2480449Z hint:
+2026-12-11T00:58:14.2480899Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T00:58:14.2481494Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T00:58:14.2481904Z hint:
+2026-12-11T00:58:14.2482219Z hint: 	git branch -m <name>
+2026-12-11T00:58:14.2482533Z hint:
+2026-12-11T00:58:14.2483001Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T00:58:14.2483744Z Initialized empty Git repository in /home/runner/work/CYD-WANDERER/CYD-WANDERER/harness/.git/
+2026-12-11T00:58:14.2490369Z [command]/usr/bin/git remote add origin https://github.com/techrote/CYD-WANDERER
+2026-12-11T00:58:14.2537694Z ##[endgroup]
+2026-12-11T00:58:14.2538224Z ##[group]Disabling automatic garbage collection
+2026-12-11T00:58:14.2542528Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T00:58:14.2566637Z ##[endgroup]
+2026-12-11T00:58:14.2567302Z ##[group]Setting up auth
+2026-12-11T00:58:14.2572069Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:58:14.2599174Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T00:58:14.6934610Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:58:14.6963986Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T00:58:14.7116282Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:58:14.7140715Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T00:58:14.7287055Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T00:58:14.7312596Z ##[endgroup]
+2026-12-11T00:58:14.7313249Z ##[group]Fetching the repository
+2026-12-11T00:58:14.7324054Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9801b75e1e5d53dcfd950e88262f81910718785f:refs/remotes/origin/research/native-012-thread-review
+2026-12-11T00:58:15.4238184Z From https://github.com/techrote/CYD-WANDERER
+2026-12-11T00:58:15.4238795Z  * [new ref]         9801b75e1e5d53dcfd950e88262f81910718785f -> origin/research/native-012-thread-review
+2026-12-11T00:58:15.4241378Z ##[endgroup]
+2026-12-11T00:58:15.4241915Z ##[group]Determining the checkout info
+2026-12-11T00:58:15.4243254Z ##[endgroup]
+2026-12-11T00:58:15.4249700Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T00:58:15.4336074Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T00:58:15.4348009Z ##[group]Checking out the ref
+2026-12-11T00:58:15.4352034Z [command]/usr/bin/git checkout --progress --force -B research/native-012-thread-review refs/remotes/origin/research/native-012-thread-review
+2026-12-11T00:58:15.4715625Z Switched to a new branch 'research/native-012-thread-review'
+2026-12-11T00:58:15.4722274Z branch 'research/native-012-thread-review' set up to track 'origin/research/native-012-thread-review'.
+2026-12-11T00:58:15.4759761Z ##[endgroup]
+2026-12-11T00:58:15.4762766Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T00:58:15.4784327Z 9801b75e1e5d53dcfd950e88262f81910718785f
+2026-12-11T00:58:15.4984476Z ##[group]Run actions/checkout@v4
+2026-12-11T00:58:15.4985261Z with:
+2026-12-11T00:58:15.4985563Z   ref: 38d90e7ac1bfb149c77f94e0fc65c147fb64da58
+2026-12-11T00:58:15.4985833Z   path: subject
+2026-12-11T00:58:15.4986047Z   repository: techrote/CYD-WANDERER
+2026-12-11T00:58:15.4988163Z   token: ***
+2026-12-11T00:58:15.4988371Z   ssh-strict: true
+2026-12-11T00:58:15.4988612Z   ssh-user: git
+2026-12-11T00:58:15.4988864Z   persist-credentials: true
+2026-12-11T00:58:15.4989082Z   clean: true
+2026-12-11T00:58:15.4989333Z   sparse-checkout-cone-mode: true
+2026-12-11T00:58:15.4989581Z   fetch-depth: 1
+2026-12-11T00:58:15.4989824Z   fetch-tags: false
+2026-12-11T00:58:15.4990041Z   show-progress: true
+2026-12-11T00:58:15.4990251Z   lfs: false
+2026-12-11T00:58:15.4990488Z   submodules: false
+2026-12-11T00:58:15.4990708Z   set-safe-directory: true
+2026-12-11T00:58:15.4990960Z   allow-unsafe-pr-checkout: false
+2026-12-11T00:58:15.4991214Z ##[endgroup]
+2026-12-11T00:58:15.5615134Z Syncing repository: techrote/CYD-WANDERER
+2026-12-11T00:58:15.5616068Z ##[group]Getting Git version info
+2026-12-11T00:58:15.5616595Z Working directory is '/home/runner/work/CYD-WANDERER/CYD-WANDERER/subject'
+2026-12-11T00:58:15.5643542Z [command]/usr/bin/git version
+2026-12-11T00:58:15.5672374Z git version 2.56.1
+2026-12-11T00:58:15.5686144Z ##[endgroup]
+2026-12-11T00:58:15.5694092Z Temporarily overriding HOME='/home/runner/work/_temp/8ac606c7-8e29-48bc-8966-4453cc014e72' before making global git config changes
+2026-12-11T00:58:15.5695372Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T00:58:15.5698084Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CYD-WANDERER/CYD-WANDERER/subject
+2026-12-11T00:58:15.5721403Z ##[group]Initializing the repository
+2026-12-11T00:58:15.5725210Z [command]/usr/bin/git init /home/runner/work/CYD-WANDERER/CYD-WANDERER/subject
+2026-12-11T00:58:15.5749410Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T00:58:15.5750344Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T00:58:15.5751207Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T00:58:15.5751885Z hint: call:
+2026-12-11T00:58:15.5752263Z hint:
+2026-12-11T00:58:15.5752776Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T00:58:15.5753316Z hint:
+2026-12-11T00:58:15.5753826Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T00:58:15.5755589Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T00:58:15.5756191Z hint:
+2026-12-11T00:58:15.5756639Z hint: 	git branch -m <name>
+2026-12-11T00:58:15.5757079Z hint:
+2026-12-11T00:58:15.5757639Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T00:58:15.5758257Z Initialized empty Git repository in /home/runner/work/CYD-WANDERER/CYD-WANDERER/subject/.git/
+2026-12-11T00:58:15.5759808Z [command]/usr/bin/git remote add origin https://github.com/techrote/CYD-WANDERER
+2026-12-11T00:58:15.5776846Z ##[endgroup]
+2026-12-11T00:58:15.5777371Z ##[group]Disabling automatic garbage collection
+2026-12-11T00:58:15.5780275Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T00:58:15.5801665Z ##[endgroup]
+2026-12-11T00:58:15.5802060Z ##[group]Setting up auth
+2026-12-11T00:58:15.5809896Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:58:15.5833563Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T00:58:15.6021290Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:58:15.6047356Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T00:58:15.6214670Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:58:15.6232773Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T00:58:15.6390733Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T00:58:15.6417212Z ##[endgroup]
+2026-12-11T00:58:15.6417815Z ##[group]Fetching the repository
+2026-12-11T00:58:15.6424140Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 38d90e7ac1bfb149c77f94e0fc65c147fb64da58
+2026-12-11T00:58:16.0917980Z From https://github.com/techrote/CYD-WANDERER
+2026-12-11T00:58:16.0918467Z  * branch            38d90e7ac1bfb149c77f94e0fc65c147fb64da58 -> FETCH_HEAD
+2026-12-11T00:58:16.0932583Z ##[endgroup]
+2026-12-11T00:58:16.0933208Z ##[group]Determining the checkout info
+2026-12-11T00:58:16.0933826Z ##[endgroup]
+2026-12-11T00:58:16.0936516Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T00:58:16.0974629Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T00:58:16.0996438Z ##[group]Checking out the ref
+2026-12-11T00:58:16.0999212Z [command]/usr/bin/git checkout --progress --force 38d90e7ac1bfb149c77f94e0fc65c147fb64da58
+2026-12-11T00:58:16.1339395Z Note: switching to '38d90e7ac1bfb149c77f94e0fc65c147fb64da58'.
+2026-12-11T00:58:16.1339888Z 
+2026-12-11T00:58:16.1340105Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T00:58:16.1340617Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T00:58:16.1341128Z state without impacting any branches by switching back to a branch.
+2026-12-11T00:58:16.1341359Z 
+2026-12-11T00:58:16.1341538Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T00:58:16.1341961Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T00:58:16.1342213Z 
+2026-12-11T00:58:16.1342337Z   git switch -c <new-branch-name>
+2026-12-11T00:58:16.1342549Z 
+2026-12-11T00:58:16.1342663Z Or undo this operation with:
+2026-12-11T00:58:16.1342846Z 
+2026-12-11T00:58:16.1342964Z   git switch -
+2026-12-11T00:58:16.1343152Z 
+2026-12-11T00:58:16.1343351Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T00:58:16.1343582Z 
+2026-12-11T00:58:16.1343793Z HEAD is now at 38d90e7 fix(native012): complete Windows city witness and correct owner help
+2026-12-11T00:58:16.1344642Z ##[endgroup]
+2026-12-11T00:58:16.1371467Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T00:58:16.1390333Z 38d90e7ac1bfb149c77f94e0fc65c147fb64da58
+2026-12-11T00:58:16.1525115Z ##[group]Run actions/setup-python@v5
+2026-12-11T00:58:16.1525412Z with:
+2026-12-11T00:58:16.1525641Z   python-version: 3.12
+2026-12-11T00:58:16.1525875Z   check-latest: false
+2026-12-11T00:58:16.1527847Z   token: ***
+2026-12-11T00:58:16.1528068Z   update-environment: true
+2026-12-11T00:58:16.1528359Z   allow-prereleases: false
+2026-12-11T00:58:16.1528624Z   freethreaded: false
+2026-12-11T00:58:16.1528844Z ##[endgroup]
+2026-12-11T00:58:16.2507817Z ##[group]Installed versions
+2026-12-11T00:58:16.5057376Z (node:2263) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:58:16.5057930Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:58:16.5058415Z Successfully set up CPython (3.12.16)
+2026-12-11T00:58:16.5058900Z ##[endgroup]
+2026-12-11T00:58:16.5224010Z ##[group]Run python subject/wanderer-012/reconstruct.py --output engine
+2026-12-11T00:58:16.5224504Z [36;1mpython subject/wanderer-012/reconstruct.py --output engine[0m
+2026-12-11T00:58:17.0680353Z shell: /usr/bin/bash -e {0}
+2026-12-11T00:58:17.0680715Z env:
+2026-12-11T00:58:17.0681041Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:17.0681445Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T00:58:17.0681993Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:17.0682366Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:17.0682705Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:17.0683035Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T00:58:17.0683355Z ##[endgroup]
+2026-12-11T00:58:18.6792232Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T00:58:18.6792989Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T00:58:18.6793622Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T00:58:18.6793999Z hint: call:
+2026-12-11T00:58:18.6794267Z hint:
+2026-12-11T00:58:18.6794567Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T00:58:18.6795107Z hint:
+2026-12-11T00:58:18.6795437Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T00:58:18.6795923Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T00:58:18.6796333Z hint:
+2026-12-11T00:58:18.6796663Z hint: 	git branch -m <name>
+2026-12-11T00:58:18.6796946Z hint:
+2026-12-11T00:58:18.6797261Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T00:58:18.6797769Z Initialized empty Git repository in /home/runner/work/CYD-WANDERER/CYD-WANDERER/engine/.git/
+2026-12-11T00:58:19.2639164Z From https://github.com/techrote/CYD-VISI0NS
+2026-12-11T00:58:19.2639695Z  * branch            8a5cab55e814993361ba0aa3724746eacaa110a4 -> FETCH_HEAD
+2026-12-11T00:58:19.9449571Z HEAD is now at 8a5cab5 Merge pull request #27 from techrote/renaissance/native-rendering-001
+2026-12-11T00:58:19.9659726Z {"donor_repository": "techrote/CYD-VISI0NS", "donor_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4", "patch_sha256": "932ac94d53aaaf6751560b16578cae469ba3e5e4d02adf9ddf893d8bc8531d1a", "firmware_source_tree_sha256": "3e1b432ebd6ec5496e93921274ad0ddf6a3c0b819183326947ccc06a30a5ed62", "source_form": "pinned donor with complete012 patch; intentionally dirty donor worktree", "physical": "NOT-RUN"}
+2026-12-11T00:58:19.9755420Z ##[group]Run python harness/research/native-012-thread-review/review.py --subject subject --engine engine --out evidence
+2026-12-11T00:58:19.9756138Z [36;1mpython harness/research/native-012-thread-review/review.py --subject subject --engine engine --out evidence[0m
+2026-12-11T00:58:19.9785224Z shell: /usr/bin/bash -e {0}
+2026-12-11T00:58:19.9785477Z env:
+2026-12-11T00:58:19.9785742Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:19.9786119Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T00:58:19.9786505Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:19.9786849Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:19.9787183Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:19.9787545Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T00:58:19.9787872Z ##[endgroup]
+2026-12-11T00:58:49.3003919Z {"result": "PASS", "source": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58", "witnesses": {"moving-scenes": {"build": {"returncode": 0, "timeout": false, "log": "moving-scenes-build.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "run": {"returncode": 0, "timeout": false, "log": "moving-scenes.log", "sha256": "c7d90c945564161d4c98009bcf3631ddff1b7a01c8b4c6cf78d707cb380cd8a1"}, "executable_sha256": "827788f35438ec9bf76a8a9f79d9a2ba26d3c50224bfac4fd1a1953cf88aa210", "runtime_started": true, "result": "PASS"}, "display-worker": {"build": {"returncode": 0, "timeout": false, "log": "display-worker-build.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "run": {"returncode": 0, "timeout": false, "log": "display-worker.log", "sha256": "c0e1d42c72e8e55b64820bfb96bd4686bc556fc3b1facd15e01d7662f05f0f38"}, "executable_sha256": "27cafebd11509a7bae9dafe85947d5e5b2c75b0bdb745bc1fbd5b4aa46b52307", "runtime_started": true, "result": "PASS"}}, "error": null}
+2026-12-11T00:58:49.3106912Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T00:58:49.3107185Z with:
+2026-12-11T00:58:49.3107437Z   name: native012-thread-review
+2026-12-11T00:58:49.3107711Z   path: evidence/*.json
+evidence/*.log
+
+2026-12-11T00:58:49.3108044Z   if-no-files-found: error
+2026-12-11T00:58:49.3108296Z   compression-level: 6
+2026-12-11T00:58:49.3108514Z   overwrite: false
+2026-12-11T00:58:49.3108775Z   include-hidden-files: false
+2026-12-11T00:58:49.3109016Z env:
+2026-12-11T00:58:49.3109618Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:49.3110054Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T00:58:49.3110456Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:49.3110854Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:49.3111214Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:58:49.3111685Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T00:58:49.3112000Z ##[endgroup]
+2026-12-11T00:58:49.4369903Z (node:2486) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:58:49.4370560Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:58:49.4469521Z With the provided path, there will be 54 files uploaded
+2026-12-11T00:58:49.4496056Z Artifact name is valid!
+2026-12-11T00:58:49.4496596Z Root directory input is valid!
+2026-12-11T00:58:49.8724478Z Beginning upload of artifact content to blob storage
+2026-12-11T00:58:50.0825572Z (node:2486) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T00:58:50.5066959Z Uploaded bytes 14188
+2026-12-11T00:58:50.5997982Z Finished uploading artifact content to blob storage!
+2026-12-11T00:58:50.5998539Z SHA256 digest of uploaded artifact zip is ca0e2eb2a40b2f8056111d4378e1b591124657c06e70d283fa447b7bd6526659
+2026-12-11T00:58:50.5999349Z Finalizing artifact upload
+2026-12-11T00:58:50.9949872Z Artifact native012-thread-review.zip successfully finalized. Artifact ID 16473684340
+2026-12-11T00:58:50.9950915Z Artifact native012-thread-review has been successfully uploaded! Final size is 14188 bytes. Artifact ID is 16473684340
+2026-12-11T00:58:50.9956081Z Artifact download URL: https://github.com/techrote/CYD-WANDERER/actions/runs/48686165156/artifacts/16473684340
+2026-12-11T00:58:51.0103605Z Post job cleanup.
+2026-12-11T00:58:51.1009937Z (node:2500) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:58:51.1010525Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:58:51.1164603Z Post job cleanup.
+2026-12-11T00:58:51.1899076Z [command]/usr/bin/git version
+2026-12-11T00:58:51.1921698Z git version 2.56.1
+2026-12-11T00:58:51.1947130Z Temporarily overriding HOME='/home/runner/work/_temp/c97acefc-a607-440e-b498-aa2fed0f7c48' before making global git config changes
+2026-12-11T00:58:51.1948516Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T00:58:51.1950116Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CYD-WANDERER/CYD-WANDERER/subject
+2026-12-11T00:58:51.1981313Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:58:51.2009539Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T00:58:51.2307407Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:58:51.2321447Z http.https://github.com/.extraheader
+2026-12-11T00:58:51.2324602Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T00:58:51.2396631Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T00:58:51.2605616Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:58:51.2657196Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T00:58:51.3013940Z Post job cleanup.
+2026-12-11T00:58:51.3672285Z [command]/usr/bin/git version
+2026-12-11T00:58:51.3703402Z git version 2.56.1
+2026-12-11T00:58:51.3728061Z Temporarily overriding HOME='/home/runner/work/_temp/7379cffc-40d5-4684-8a96-2e86eb7f0ec0' before making global git config changes
+2026-12-11T00:58:51.3729830Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T00:58:51.3731956Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CYD-WANDERER/CYD-WANDERER/harness
+2026-12-11T00:58:51.3762162Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:58:51.3787825Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T00:58:51.3956243Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:58:51.3980055Z http.https://github.com/.extraheader
+2026-12-11T00:58:51.3987723Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T00:58:51.4017667Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T00:58:51.4189644Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:58:51.4215078Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T00:58:51.4502306Z Cleaning up orphan processes
+2026-12-11T00:58:51.4771478Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

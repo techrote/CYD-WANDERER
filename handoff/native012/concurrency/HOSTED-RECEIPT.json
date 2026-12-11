@@ -1,0 +1,106 @@
+{
+  "result": "PASS",
+  "source": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+  "witnesses": {
+    "moving-scenes": {
+      "build": {
+        "returncode": 0,
+        "timeout": false,
+        "log": "moving-scenes-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run": {
+        "returncode": 0,
+        "timeout": false,
+        "log": "moving-scenes.log",
+        "sha256": "c7d90c945564161d4c98009bcf3631ddff1b7a01c8b4c6cf78d707cb380cd8a1"
+      },
+      "executable_sha256": "827788f35438ec9bf76a8a9f79d9a2ba26d3c50224bfac4fd1a1953cf88aa210",
+      "runtime_started": true,
+      "result": "PASS"
+    },
+    "display-worker": {
+      "build": {
+        "returncode": 0,
+        "timeout": false,
+        "log": "display-worker-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run": {
+        "returncode": 0,
+        "timeout": false,
+        "log": "display-worker.log",
+        "sha256": "c0e1d42c72e8e55b64820bfb96bd4686bc556fc3b1facd15e01d7662f05f0f38"
+      },
+      "executable_sha256": "27cafebd11509a7bae9dafe85947d5e5b2c75b0bdb745bc1fbd5b4aa46b52307",
+      "runtime_started": true,
+      "result": "PASS"
+    }
+  },
+  "error": null,
+  "harness": {
+    "sha": "9801b75e1e5d53dcfd950e88262f81910718785f",
+    "tree": "496589055f8381400ee799a53d5785494594c28c",
+    "entries": [
+      {
+        "path": ".github/workflows/native-012-thread-review.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0dd38500e7443abf910d68bab872aa93c7e982cc"
+      },
+      {
+        "path": "research/native-012-thread-review/review.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bc3e8aa6f1182e8051dd27344d793872ebf2df4c"
+      },
+      {
+        "path": "research/native-012-thread-review/thread_scenes.cpp",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "222529c018941d646bc2fd26aa54bd84b16c278e"
+      },
+      {
+        "path": "research/native-012-thread-review/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cd6dda57e7e20c563e185a46561118a2db12e768"
+      }
+    ]
+  },
+  "workflow_run": 48686165156,
+  "job": 149649395249,
+  "artifacts": [
+    {
+      "id": 16473684340,
+      "name": "native012-thread-review",
+      "size_in_bytes": 14188,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473684340",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473684340/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:58:50Z",
+      "expires_at": "2027-03-11T00:58:03Z",
+      "updated_at": "2026-12-11T00:58:50Z",
+      "digest": "sha256:ca0e2eb2a40b2f8056111d4378e1b591124657c06e70d283fa447b7bd6526659",
+      "workflow_run": {
+        "id": 48686165156,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "research/native-012-thread-review",
+        "head_sha": "9801b75e1e5d53dcfd950e88262f81910718785f"
+      }
+    }
+  ],
+  "source_unchanged": true,
+  "scope": {
+    "worker_lifetimes": 4,
+    "route_mode_cases": 20,
+    "simulation_frames": 1920,
+    "exact_rendered_frames": 480,
+    "non_main_compute_progress": "asserted positive",
+    "additional_witness": "existing actual display pipeline worker ownership"
+  },
+  "runtime_accommodations": [],
+  "physical": "NOT-RUN",
+  "archive_independent_hash_status": "Not yet recomputed locally; executor disconnected after product archive verification. Listed digest is authenticated GitHub metadata."
+}
