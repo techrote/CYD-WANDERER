@@ -1,0 +1,115 @@
+name: CYD 004 independent parent interface review
+
+on:
+  push:
+    branches: [handoff/exploration-definitive-004]
+    paths:
+      - '.github/workflows/cyd004-parent-review.yml'
+      - 'docs/continuation-004/review_interfaces.py'
+      - 'docs/continuation-004/review-selection.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cyd004-independent-parent-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    name: Downloaded normal pages (${{ matrix.os }}, Firefox)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact qualified native 011 artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16452620458'
+          repository: techrote/CYD-WANDERER
+          run-id: '48637321587'
+          github-token: ${{ github.token }}
+          path: incoming/native_reference
+      - name: Download exact qualified voxel 003 artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16459430822'
+          repository: techrote/CYD-WANDERER
+          run-id: '48649995658'
+          github-token: ${{ github.token }}
+          path: incoming/voxel_reference
+      - name: Download exact qualified Living 003 artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16452040318'
+          repository: techrote/CYD-WANDER
+          run-id: '48636109875'
+          github-token: ${{ github.token }}
+          path: incoming/living_reference
+      - name: Install pinned offline review browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps firefox
+      - name: Actual normal-page keyboard, pointer, VIEW, signed travel and fine steering
+        run: python docs/continuation-004/review_interfaces.py
+      - name: Retain actual images, states and adverse results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parent-review-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            parent-review/*.png
+            parent-review/review.json
+          if-no-files-found: warn
+
+  publish-evidence:
+    name: Preserve parent review evidence on isolated branch
+    needs: review
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: evidence/exploration-definitive-004
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parent-review-*-${{ github.sha }}
+          path: incoming-parent-review
+      - name: Preserve only this run's reviewed output
+        env:
+          REVIEW_RUN: ${{ github.run_id }}
+          REVIEW_SOURCE: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import os,json,pathlib,shutil
+          src=pathlib.Path('incoming-parent-review')
+          target=pathlib.Path('docs/continuation-004/parent-evidence')/os.environ['REVIEW_RUN']
+          assert src.is_dir() and list(src.rglob('review.json')), 'No executed review report to publish'
+          assert not target.exists(), 'Existing evidence is immutable'
+          target.mkdir(parents=True)
+          count=0
+          for p in src.rglob('*'):
+              if p.is_file() and (p.suffix=='.png' or p.name=='review.json'):
+                  dest=target/p.relative_to(src);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest);count+=1
+          (target/'SOURCE.json').write_text(json.dumps({'run':os.environ['REVIEW_RUN'],'review_source':os.environ['REVIEW_SOURCE'],'files':count,'physical_acceptance':'NOT RUN'},indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/continuation-004/parent-evidence
+          git commit -m "Preserve independent parent review ${REVIEW_RUN}"
+          git push origin HEAD:evidence/exploration-definitive-004

@@ -1,0 +1,73 @@
+{
+  "mission": "CYD-WANDER & CYD-WANDERER — EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
+  "updated": {
+    "current_time": "2026-12-11 00:01:53 UTC"
+  },
+  "status": "ACTIVE; retained003/011 remain selected; all successors experimental until qualification",
+  "physical_acceptance": "NOT RUN",
+  "physical_operations": [],
+  "agents": 3,
+  "tracks": [
+    {
+      "track": "native",
+      "repo": "techrote/CYD-WANDERER",
+      "qualified_commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0",
+      "qualified_tree": "3812af4c2b02fc90ccd16269fd5fe8f43c77534c",
+      "branch": "renaissance/native-exploration-012",
+      "development_commit": "6745ed9a049489e3cfe0c494a6a0e4060ab389b9",
+      "development_tree": "b93fd949c235322d5e0fd05f401c2dbd2029ffc7",
+      "specialist": "native_exploration",
+      "next": "Complete actual target qualification, inspect a fourth authentic native landscape and independently review exported evaluators."
+    },
+    {
+      "track": "voxel",
+      "repo": "techrote/CYD-WANDERER",
+      "qualified_commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+      "qualified_tree": "c1f546898f2745ec9e615a10b43dba925af2cd94",
+      "branch": "renaissance/voxel-frontiers-004",
+      "development_commit": "a85832ce978fb2302bf859c28f81838a36b1ef7b",
+      "development_tree": "1fc9e41489a27dc63d07beab63e8a9d4731c69fb",
+      "specialist": "voxel_frontiers",
+      "next": "Qualify bounded cooperative servicing, test connected volumetric route and compare incremental cell addressing directly with final003."
+    },
+    {
+      "track": "living",
+      "repo": "techrote/CYD-WANDER",
+      "qualified_commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0",
+      "qualified_tree": "7e49b4d9b77df81eb155873e706e280ec4959e14",
+      "branch": "renaissance/living-landscapes-004",
+      "development_commit": "ae2712371cec9da7b94a7db99d0b79461e40933e",
+      "development_tree": "82b58da58f398cbe8d3eaa8d20a19424c9d766ed",
+      "specialist": "living_landscapes",
+      "next": "Deepen linked-water feedback within 573440-byte image budget; complete paired traversal, persistence and browser qualification."
+    }
+  ],
+  "predecessor_runs": [
+    "48637321587",
+    "48649995658",
+    "48636109875"
+  ],
+  "p0": {
+    "voxel_pr4": "Updated with final exact-source qualification after independent hosted archive verification",
+    "browser_inventory_files": 798,
+    "firmware_inventory_files": 43,
+    "cavern_inventory_files": 65,
+    "hosted_sha256": "090960726e3020bcd96541b600e6d06f9dec5bba3872c98af152666e0fc85834",
+    "browser_sha256": "dbbd4542dec0610d0b9895e2b855f33b1bcbf15ca801107869058dcdaf2c16ee",
+    "firmware_sha256": "4473bbe90f979bb60c1f85dccbff64fec1eeed86d3484337c064581480c47de6",
+    "cavern_sha256": "0e6e2c599a7618d08fb20a61a75da4549e8f804e9a48ed8b95feb7af1f1b9f5c",
+    "owner_wrapper": {
+      "library_file_id": "libfile_6df5f6880190819198b357f7e3ec25c2",
+      "bytes": 66908691,
+      "sha256": "1455fcf04527af444ae5ac7e4945fa1f6546938a1f0a99a236a1acfc2e4733cb",
+      "files": 929
+    }
+  },
+  "supplements": {
+    "native_app_counterfactual": "Recovered original archive; actual physical010 cause unresolved",
+    "living_paired_projection": "Recovered original archive and raw studies; no general moving projection speedup claimed",
+    "living_postending": "Recovered original327journals and witness; no validator defect found"
+  },
+  "next_parent": "Run independent downloaded normal-page review on hosted Linux/Windows Firefox; inspect published source and captures; select successors only after complete applicable qualification.",
+  "execution": "Workspace offline; continuing authenticated GitHub publication and hosted qualification. No new executor, Codex or schedules."
+}

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "purpose": "Independent normal-page review of the preserved products and any explicitly selected successor; no physical device access.",
+  "native_reference": {
+    "repository": "techrote/CYD-WANDERER",
+    "run": 48637321587,
+    "artifact": 16452620458,
+    "zip": "WANDERER-011-experimental.zip",
+    "sha256": "6d7d1b0dd53a2a23f917aa5b4514486639a3e2f428eac9c2d620eafce097c1ef",
+    "commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0"
+  },
+  "voxel_reference": {
+    "repository": "techrote/CYD-WANDERER",
+    "run": 48649995658,
+    "artifact": 16459430822,
+    "zip": "CYD-VOXEL-FRONTIERS-003-BROWSER.zip",
+    "sha256": "dbbd4542dec0610d0b9895e2b855f33b1bcbf15ca801107869058dcdaf2c16ee",
+    "commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263"
+  },
+  "living_reference": {
+    "repository": "techrote/CYD-WANDER",
+    "run": 48636109875,
+    "artifact": 16452040318,
+    "zip": "CYD-WANDER-Browser-1b17d3523ab3.zip",
+    "sha256": "e6254734dbeef4e2860db5b407509d01633e322239c1a0872bfe8920f6e43324",
+    "commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0"
+  },
+  "native_candidate": null,
+  "voxel_candidate": null,
+  "living_candidate": null
+}
