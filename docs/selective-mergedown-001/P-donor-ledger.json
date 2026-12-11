@@ -1,0 +1,93 @@
+{
+  "mission": "SELECTIVE-MERGEDOWN-AND-HARDWARE-EFFICIENCY-001",
+  "utc": "2026-12-11T23:34:00Z",
+  "repository": "techrote/CYD-WANDERER",
+  "main": {
+    "sha": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+    "tree": "cfc56b7b7d3bf795530629806908d99768811f01"
+  },
+  "disposition": "Draft/HOLD",
+  "physical": "NOT RUN",
+  "donors": [
+    {
+      "pr": 1,
+      "name": "Course steering",
+      "sha": "32f692c7a0603531149393045bf985794d2f3ec7",
+      "tree": "f2018302eec4bcdc331430c48b094fc3df78bf0a",
+      "current_head_matches_frozen": true,
+      "stack": "Native"
+    },
+    {
+      "pr": 2,
+      "name": "Tangents",
+      "sha": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+      "tree": "68c6e747cd3d9a570f9655adc0526e970a73049c",
+      "current_head_matches_frozen": true,
+      "stack": "Research archive"
+    },
+    {
+      "pr": 3,
+      "name": "Expeditions",
+      "sha": "af09c3a8910d68a6d1b41f305efc4a26929e0617",
+      "tree": "d3ed14ff477f0be286843497f51d7cc2d2c1c797",
+      "current_head_matches_frozen": true,
+      "stack": "Frontiers ancestry"
+    },
+    {
+      "pr": 4,
+      "name": "Frontiers 003",
+      "sha": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+      "tree": "c1f546898f2745ec9e615a10b43dba925af2cd94",
+      "current_head_matches_frozen": true,
+      "stack": "Frontiers"
+    },
+    {
+      "pr": 5,
+      "name": "Native 011",
+      "sha": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0",
+      "tree": "3812af4c2b02fc90ccd16269fd5fe8f43c77534c",
+      "current_head_matches_frozen": true,
+      "stack": "Native"
+    },
+    {
+      "pr": 6,
+      "name": "Frontiers 004",
+      "sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+      "current_head_matches_frozen": true,
+      "stack": "Roofed stack base"
+    },
+    {
+      "pr": 7,
+      "name": "Native 012",
+      "sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+      "tree": "324b217bfb0af8ada7effcba2d9a454e6ddd99a0",
+      "current_head_matches_frozen": true,
+      "stack": "Native"
+    }
+  ],
+  "synthetic_joins": [
+    {
+      "head": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+      "checkout": "203f116fae33480e9ea0cf71af4c61e6a31e6c35",
+      "head_tree": "68c6e747cd3d9a570f9655adc0526e970a73049c",
+      "checkout_tree": "68c6e747cd3d9a570f9655adc0526e970a73049c",
+      "checkout_parents": [
+        "c6e517f8e944f3591f6745862ce76149a28e50f5",
+        "bbc8293f35d3035cc28ba1631884af53911c07aa"
+      ],
+      "entire_tree_equal": true
+    },
+    {
+      "head": "af09c3a8910d68a6d1b41f305efc4a26929e0617",
+      "checkout": "6e99c87bc95a9929d8a2f225f2eac9dcc3c26c66",
+      "head_tree": "d3ed14ff477f0be286843497f51d7cc2d2c1c797",
+      "checkout_tree": "d3ed14ff477f0be286843497f51d7cc2d2c1c797",
+      "checkout_parents": [
+        "c6e517f8e944f3591f6745862ce76149a28e50f5",
+        "af09c3a8910d68a6d1b41f305efc4a26929e0617"
+      ],
+      "entire_tree_equal": true
+    }
+  ]
+}

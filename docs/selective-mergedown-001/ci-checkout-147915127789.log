@@ -1,0 +1,28 @@
+2026-12-08T23:47:36.1891836Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6e99c87bc95a9929d8a2f225f2eac9dcc3c26c66:refs/remotes/pull/3/merge
+2026-12-08T23:47:37.0854915Z  * [new ref]         6e99c87bc95a9929d8a2f225f2eac9dcc3c26c66 -> pull/3/merge
+2026-12-08T23:47:37.1457599Z HEAD is now at 6e99c87 Merge af09c3a8910d68a6d1b41f305efc4a26929e0617 into c6e517f8e944f3591f6745862ce76149a28e50f5
+2026-12-08T23:47:37.1505762Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T23:47:37.1536020Z 6e99c87bc95a9929d8a2f225f2eac9dcc3c26c66
+2026-12-08T23:47:39.7589893Z   "result": "PASS"
+2026-12-08T23:47:41.8092478Z   "result": "PASS"
+2026-12-08T23:47:43.4250375Z   "terrain_occlusion_checks": 38526,
+2026-12-08T23:47:47.2601087Z PASS 83293 checks; Sideworld 9120 bytes; actual ordinary-input completions for all 3 scenes. Evidence: "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-tangents-001/build/native/sideworld-qualify-captures"
+2026-12-08T23:47:49.1214983Z row_reference_parity=76800 partial_span_parity=76800 independent_pick_pixels=64000 pick_visible=273 pick_occluded=94 cancellation=pass
+2026-12-08T23:47:49.1222905Z ISOMETRIC PASS
+2026-12-08T23:47:51.8985318Z PASS integrated engine: 25003 checks; engine=108872 storage=108564; allocation calls=0
+2026-12-08T23:47:52.1005289Z INPUT INDEPENDENT REVIEW PASS
+2026-12-08T23:47:54.2149788Z {"result":"PASS","checks":73,"actual_board_adapter":true,"actual_setup_poll_dispatch_loop":true,"physical_hardware":false}
+2026-12-08T23:47:55.5394549Z ],"checks":16220,"status":"PASS","physical_touch":"NOT RUN"}
+2026-12-08T23:48:05.4882482Z   "result": "PASS"
+2026-12-08T23:48:11.2282879Z   "result": "PASS"
+2026-12-08T23:48:14.3202515Z   "terrain_occlusion_checks": 38526,
+2026-12-08T23:48:26.1967925Z PASS 83293 checks; Sideworld 9120 bytes; actual ordinary-input completions for all 3 scenes. Evidence: "/home/runner/work/CYD-WANDERER/CYD-WANDERER/experiments/voxel-tangents-001/build/sanitize/sideworld-qualify-captures"
+2026-12-08T23:48:33.1110409Z row_reference_parity=76800 partial_span_parity=76800 independent_pick_pixels=64000 pick_visible=273 pick_occluded=94 cancellation=pass
+2026-12-08T23:48:33.1119401Z ISOMETRIC PASS
+2026-12-08T23:48:39.0821712Z PASS integrated engine: 25003 checks; engine=108872 storage=108564; allocation calls=0
+2026-12-08T23:48:39.4925808Z INPUT INDEPENDENT REVIEW PASS
+2026-12-08T23:48:43.2785851Z {"result":"PASS","checks":73,"actual_board_adapter":true,"actual_setup_poll_dispatch_loop":true,"physical_hardware":false}
+2026-12-08T23:48:45.7487549Z ],"checks":16220,"status":"PASS","physical_touch":"NOT RUN"}
+2026-12-08T23:48:45.7642659Z   name: voxel-native-6e99c87bc95a9929d8a2f225f2eac9dcc3c26c66
+2026-12-08T23:48:47.2720840Z Artifact voxel-native-6e99c87bc95a9929d8a2f225f2eac9dcc3c26c66.zip successfully finalized. Artifact ID 16230737148
+2026-12-08T23:48:47.2722088Z Artifact voxel-native-6e99c87bc95a9929d8a2f225f2eac9dcc3c26c66 has been successfully uploaded! Final size is 21031 bytes. Artifact ID is 16230737148

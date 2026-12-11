@@ -1,0 +1,11 @@
+2026-12-11T00:58:15.4762766Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T00:58:15.4985563Z   ref: 38d90e7ac1bfb149c77f94e0fc65c147fb64da58
+2026-12-11T00:58:15.6424140Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 38d90e7ac1bfb149c77f94e0fc65c147fb64da58
+2026-12-11T00:58:16.0918467Z  * branch            38d90e7ac1bfb149c77f94e0fc65c147fb64da58 -> FETCH_HEAD
+2026-12-11T00:58:16.0999212Z [command]/usr/bin/git checkout --progress --force 38d90e7ac1bfb149c77f94e0fc65c147fb64da58
+2026-12-11T00:58:16.1339395Z Note: switching to '38d90e7ac1bfb149c77f94e0fc65c147fb64da58'.
+2026-12-11T00:58:16.1343793Z HEAD is now at 38d90e7 fix(native012): complete Windows city witness and correct owner help
+2026-12-11T00:58:16.1371467Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T00:58:16.1390333Z 38d90e7ac1bfb149c77f94e0fc65c147fb64da58
+2026-12-11T00:58:19.9449571Z HEAD is now at 8a5cab5 Merge pull request #27 from techrote/renaissance/native-rendering-001
+2026-12-11T00:58:49.3003919Z {"result": "PASS", "source": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58", "witnesses": {"moving-scenes": {"build": {"returncode": 0, "timeout": false, "log": "moving-scenes-build.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "run": {"returncode": 0, "timeout": false, "log": "moving-scenes.log", "sha256": "c7d90c945564161d4c98009bcf3631ddff1b7a01c8b4c6cf78d707cb380cd8a1"}, "executable_sha256": "827788f35438ec9bf76a8a9f79d9a2ba26d3c50224bfac4fd1a1953cf88aa210", "runtime_started": true, "result": "PASS"}, "display-worker": {"build": {"returncode": 0, "timeout": false, "log": "display-worker-build.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "run": {"returncode": 0, "timeout": false, "log": "display-worker.log", "sha256": "c0e1d42c72e8e55b64820bfb96bd4686bc556fc3b1facd15e01d7662f05f0f38"}, "executable_sha256": "27cafebd11509a7bae9dafe85947d5e5b2c75b0bdb745bc1fbd5b4aa46b52307", "runtime_started": true, "result": "PASS"}}, "error": null}

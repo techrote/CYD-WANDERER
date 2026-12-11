@@ -1,0 +1,12 @@
+2026-12-10T20:13:15.5706045Z   ref: 0ad0603e0c5511a6be1c26ff9bdf12efefd953a0
+2026-12-10T20:13:15.9537210Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0ad0603e0c5511a6be1c26ff9bdf12efefd953a0
+2026-12-10T20:13:16.7807716Z  * branch            0ad0603e0c5511a6be1c26ff9bdf12efefd953a0 -> FETCH_HEAD
+2026-12-10T20:13:16.7925866Z [command]/usr/bin/git checkout --progress --force 0ad0603e0c5511a6be1c26ff9bdf12efefd953a0
+2026-12-10T20:13:16.8230385Z Note: switching to '0ad0603e0c5511a6be1c26ff9bdf12efefd953a0'.
+2026-12-10T20:13:16.8249654Z HEAD is now at 0ad0603 Complete WANDERER 011 owner evaluation with actual control recording and comparison guides
+2026-12-10T20:13:16.8291400Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T20:13:16.8320528Z 0ad0603e0c5511a6be1c26ff9bdf12efefd953a0
+2026-12-10T20:13:20.0552007Z   fail-on-cache-miss: false
+2026-12-10T20:13:33.2654152Z HEAD is now at 8a5cab5 Merge pull request #27 from techrote/renaissance/native-rendering-001
+2026-12-10T20:13:35.5809161Z HEAD is now at d57f64c Version 1.4
+2026-12-10T20:14:04.9694210Z PASS compiled WASM receipt matches actual source inputs and bundle
