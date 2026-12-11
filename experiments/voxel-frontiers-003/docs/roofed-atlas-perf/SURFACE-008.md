@@ -1,0 +1,7 @@
+# Roofed Atlas 008 · optional surface and lighting on the banded renderer
+
+Combines the isolated [005 surface experiment](https://github.com/techrote/CYD-WANDERER/commit/2deaf776f0fd15a3b24d994dbb55b411e2b15301) with the 007 strip renderer. Serial **x** toggles first-hit masks and **o** toggles the baked lamp/AO layer. Both boot off and only apply in Gouraud mode. The selected surface bits are frozen before rendering any strip. Colour/depth choices, input, save format, partition layout, and 40 MHz default stay unchanged. Lighting is not shadowed; thin walls may leak light. Existing BOOT GPIO0 view toggle and opt-in 80 MHz probe are unchanged.
+
+Native checks: all 636 original full/banded frame witnesses retained (RGB565/ray/journal digest `47ee43fccd8f3fd5`); 318 additional exact rendered comparisons over three completed routes for the three surface combinations. The prior standalone test separately witnessed 166 sampled poses, 400,586 unchanged ladder hits and exact state/save bytes and ray counts. These are software witnesses, not physical rates or touch results.
+
+For COM9, compare four surface modes at the same pose with banded/cached Gouraud, dual-core/four-row jobs and 40 MHz. Log render and DMA timing, frame tails, input drops, and lamp warm-up separately. With HUD hidden vs visible count actual input service, not just mean FPS. A moving panel check should include slow turn, both sides of a strip transition, ladder ascent, and physical BOOT hide/reveal. Do not make either option default from a static timing budget alone.

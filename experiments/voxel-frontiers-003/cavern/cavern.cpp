@@ -30,6 +30,7 @@ void Cavern::carve(int x0,int y0,int z0,int x1,int y1,int z1){
  for(int y=y0;y<=y1;++y)for(int z=z0;z<=z1;++z)for(int x=x0;x<=x1;++x)set(x,y,z,0);
 }
 void Cavern::build(){
+ cornerOcclusionDirty_=true;
  std::memset(cells_,0x11,sizeof(cells_));
  for(int z=0;z<SizeZ;++z)for(int x=0;x<SizeX;++x)set(x,0,z,2);
  carve(2,1,2,10,4,10);carve(10,1,5,19,2,7);
@@ -288,13 +289,98 @@ uint8_t shadeVertexLit(const Cavern::RayHit& hit,float x,float y,float z,float d
  const int band=clamp((clamp(int(hit.distance*(256.f/3.f)),0,1792)+lit*2-256+128)/256,0,7);
  return uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+unsigned(band));
 }
+// 2x2 world-cell octaves, not coordinates in the framebuffer or camera.
+// Authored 8x8 masks: staggered floor slabs, interrupted copper seams,
+// branching mineral fibres and a damp basalt/oxidized-metal patch.
+constexpr uint8_t Seam[8]={255,0,1,1,255,0,16,16};
+constexpr uint8_t Flake[8]={2,4,8,28,48,162,64,128};
+constexpr uint8_t Damp[8]={0,0,24,60,120,56,16,0};
+int surfaceMask(const Cavern::RayHit& h,int su,int tv,int a,int b,int fog){
+ if(fog>=768)return 0; // only the first 9 world units, faded over 3–9.
+ const unsigned col=((a&1)*4+(su>>6))&7,row=((b&1)*4+(tv>>6))&7;
+ const unsigned bit=1u<<col;
+ int amount=0;
+ switch(h.material){
+  case 2: case 3: if(Seam[row]&bit)amount=110; break;
+  case 4: if(Flake[row]&bit)amount=-121; break;
+  case 1: case 7: if(Damp[row]&bit)amount=87; break;
+ }
+ return (amount*clamp(768-fog,0,512))/512;
 }
-void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows){
+struct Lamp { int x,y,z,r,power; };
+// Established fixtures and their immediate pools. Visibility beyond corners
+// is not solved: this is a local falloff preview, not shadowed direct light.
+constexpr Lamp Lamps[]={{4,4,4,5,90},{27,6,8,5,83},{21,2,12,4,91},{28,3,26,5,88}};
+constexpr auto bakeLamps(){
+ constexpr int xCount=Cavern::SizeX+1,yCount=Cavern::SizeY+1,zCount=Cavern::SizeZ+1;
+ std::array<uint8_t,xCount*yCount*zCount> a{};
+ for(int y=0;y<yCount;++y)for(int z=0;z<zCount;++z)for(int x=0;x<xCount;++x){
+  int bright=0;
+  for(const auto& l:Lamps){
+   const int dx=x-l.x,dy=y-l.y,dz=z-l.z;
+   const int d2=dx*dx+dy*dy+dz*dz,r2=l.r*l.r;
+   if(d2<r2)bright+=l.power*(r2-d2)/r2;
+  }
+  a[(y*zCount+z)*xCount+x]=uint8_t(bright>120?120:bright);
+ }
+ return a;
+}
+alignas(4) constexpr auto LampLight=bakeLamps();
+}
+void Cavern::bakeOcclusion(){
+ std::memset(cornerOcclusion_,0,sizeof(cornerOcclusion_));
+ for(int y=0;y<CornerY;++y)for(int z=0;z<CornerZ;++z)for(int x=0;x<CornerX;++x){
+  unsigned solid=0;
+  for(int dy=-1;dy<1;++dy)for(int dz=-1;dz<1;++dz)for(int dx=-1;dx<1;++dx)
+   solid+=material(x+dx,y+dy,z+dz)!=0;
+  // A flat wall is 4/8; >4 identifies recessed corners. Interior solid
+  // vertices may never be hit; don't mark them as a lighting surface.
+  if(solid>4&&solid<8){
+   const unsigned i=(y*CornerZ+z)*CornerX+x;
+   cornerOcclusion_[i>>3]|=1u<<(i&7);
+  }
+ }
+ cornerOcclusionDirty_=false;
+}
+int Cavern::cornerOcclusion(const int (&p)[3])const{
+ if(unsigned(p[0])>=CornerX||unsigned(p[1])>=CornerY||unsigned(p[2])>=CornerZ)return 0;
+ const unsigned i=(p[1]*CornerZ+p[2])*CornerX+p[0];
+ return ((cornerOcclusion_[i>>3]>>(i&7))&1u)*36-int(LampLight[i]);
+}
+uint8_t Cavern::shadeSurfaceVertexLit(const RayHit& hit,float x,float y,float z,float dx,float dy,float dz,bool cache,uint8_t surface)const{
+ // All effects share the first-hit world UV, so neither effect adds a ray.
+ const int axis=hit.axis,u=(axis+1)%3,v=(axis+2)%3;
+ const float direction[3]={dx,dy,dz},origin[3]={x,y,z};
+ int corner[3]={hit.x,hit.y,hit.z};
+ if(direction[axis]<0)++corner[axis];
+ const int s=clamp(int((origin[u]+direction[u]*hit.distance-float(corner[u]))*256.f),0,256);
+ const int t=clamp(int((origin[v]+direction[v]*hit.distance-float(corner[v]))*256.f),0,256);
+ const int fog=clamp(int(hit.distance*(256.f/3.f)),0,1792);
+ const int relief=surface&SurfaceMasks?surfaceMask(hit,s,t,corner[u],corner[v],fog):0;
+ int lit;
+ if(cache){
+  const auto light=[&](){const int base=cachedCorner(corner[0],corner[1],corner[2]);return (surface&SurfaceLamps)?base+cornerOcclusion(corner):base;};
+  const int lo=light();
+  ++corner[s>=t?u:v];const int mid=light();
+  ++corner[s>=t?v:u];const int hi=light();
+  const int major=std::max(s,t),minor=std::min(s,t);
+  lit=(lo*(256-major)+mid*(major-minor)+hi*minor)/256;
+ }else{
+  const auto light=[&](){const int base=vertexDark(corner[0],corner[1],corner[2]);return (surface&SurfaceLamps)?base+cornerOcclusion(corner):base;};
+  const int lo=light();++corner[u];const int right=light();++corner[v];const int hi=light();--corner[u];const int left=light();
+  lit=s>=t?(lo*(256-s)+right*(s-t)+hi*t)/256:(lo*(256-t)+left*(t-s)+hi*s)/256;
+ }
+ const int band=clamp((fog+lit*2-256+128+relief)/256,0,7);
+ return uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+unsigned(band));
+}
+void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows,uint8_t surface){
  Projection f;
- startProjection(f,alpha,service,context,flatFaces,compute,vertexLight,cornerCache,jobRows);
+ startProjection(f,alpha,service,context,flatFaces,compute,vertexLight,cornerCache,jobRows,surface);
  projectThrough(f,RenderHeight);
 }
-void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows){
+void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows,uint8_t surface){
+ surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps)):uint8_t(SurfaceNone);
+ if((surface&SurfaceLamps)&&cornerOcclusionDirty_)bakeOcclusion();
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
  const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
  const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
@@ -304,7 +390,7 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
- f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;
+ f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;
  f.service_=service;f.context_=context;f.compute_=compute;
  frameSteps_=0;maxRaySteps_=0;
 }
@@ -332,7 +418,8 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
     const uint8_t color=f.vertexLight_&&hit.hit&&hit.material!=6&&hit.steps?
-      shadeVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_):f.flat_&&hit.material!=6
+      (f.surface_?job.cave->shadeSurfaceVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_,f.surface_)
+                 :shadeVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_)):f.flat_&&hit.material!=6
      ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
                        unsigned(clamp(int(hit.distance/3.f),0,7))):uint8_t(0))
      : job.cave->rayColor(hit,f.x_,f.eye_,f.z_,dx,dy,dz);

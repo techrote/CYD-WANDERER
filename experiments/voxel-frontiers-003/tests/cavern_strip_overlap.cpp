@@ -90,7 +90,7 @@ struct FenceProbe{
 };
 
 #ifndef ROOF_STRIP_REFERENCE_ONLY
-void banded(Session& s,const Image& ref,unsigned workRows,unsigned stripRows,float alpha,unsigned mode,bool cache,bool threaded){
+void banded(Session& s,const Image& ref,unsigned workRows,unsigned stripRows,float alpha,unsigned mode,bool cache,bool threaded,uint8_t surface=Cavern::SurfaceNone){
  Scene scene(s);DmaModel dma;Parallel cpu;cpu.dma=&dma;cpu.actualThreads=threaded;FenceProbe service{s,0,&dma};
  constexpr unsigned maxPixels=Width*16;
  std::array<uint16_t,maxPixels> one{},two{};
@@ -98,7 +98,7 @@ void banded(Session& s,const Image& ref,unsigned workRows,unsigned stripRows,flo
  CheckedRows convert(dma);StripProjection projected(s,convert);
  FrameStats stats;visions::Palette pal;
  Cavern::Projection f;
- assert(s.beginBandedFrame(f,alpha,FenceProbe::run,&service,mode==1,&cpu,mode==2,cache,workRows));
+ assert(s.beginBandedFrame(f,alpha,FenceProbe::run,&service,mode==1,&cpu,mode==2,cache,workRows,surface));
  assert(!s.projectionComplete()&&f.readyRows()==0);
  std::array<uint16_t,Width> premature{};premature.fill(0xa51e);
  s.renderRow(Height-1,0,Width,premature.data());
@@ -136,7 +136,11 @@ void aborted(bool reject){
 }
 #endif
 int main(){
- Image image{};unsigned frames=0,completed=0;uint64_t digest=14695981039346656037ull;
+ Image image{};unsigned frames=0,completed=0;
+#ifndef ROOF_STRIP_REFERENCE_ONLY
+ unsigned surfaceFrames=0;
+#endif
+ uint64_t digest=14695981039346656037ull;
  auto hash=[&](uint32_t n){digest=(digest^n)*1099511628211ull;};
  for(unsigned route=0;route<3;++route){
   Session session;fixtures::Pilot pilot;pilot.reset(route==0,route==1,route==2);
@@ -165,6 +169,19 @@ int main(){
 #endif
      assert(old==session.game().stateHash());++frames;
     }
+#ifndef ROOF_STRIP_REFERENCE_ONLY
+    // Optional effects must survive conversion/overlap and keep route state and steps unchanged.
+    for(uint8_t mask:{1,2,3}){
+     const unsigned q=tick%2?8:4;
+     assert(session.beginFrame(alpha,nullptr,nullptr,false,nullptr,true,true,q,mask));
+     for(int y=0;y<Height;++y)session.renderRow(y,0,Width,&image[y*Width]);
+     const auto steps=session.game().frameSteps();const auto maximum=session.game().maxRaySteps();
+     session.endFrame();
+     banded(session,image,q,8,alpha,2,true,true,mask);
+     assert(steps==session.game().frameSteps()&&maximum==session.game().maxRaySteps());
+     assert(old==session.game().stateHash());++surfaceFrames;
+    }
+#endif
     assert(session.save(after.data(),after.size())&&after==journal);
    }
    if(state.complete){++completed;break;}
@@ -175,6 +192,7 @@ int main(){
 #ifndef ROOF_STRIP_REFERENCE_ONLY
  aborted(false);aborted(true);
  std::printf("Banded RGB565/counters/journal equal; two-worker overlap and borrowed-buffer integrity witnessed; odd/edge strips, HUD, cleanup and fresh frame passed.\n");
+ std::printf("Surface/banded exact witnesses: %u additional frames (3 modes).\n",surfaceFrames);
 #endif
  std::printf("Reference witness: %u frames across %u completed routes, RGB565/rays/journal digest %016llx.\n",frames,completed,(unsigned long long)digest);
 }
