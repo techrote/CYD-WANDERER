@@ -46,6 +46,7 @@ bool vertexLightRequested = false, lastVertexLight = false, lastCleanView = fals
 bool projectionParallelRequested = false, lastProjectionParallel = false;
 uint32_t lastProjectionJobs = 0;
 bool cornerCache = true;
+uint8_t surfaceMode = 0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
 uint32_t clockLeaseStart = 0;
 uint32_t lcdHz = TANGENTS_LCD_HZ;
@@ -217,8 +218,8 @@ void status() {
     projectionParallelRequested ? "true" : "false",
     lastProjectionParallel ? "true" : "false",unsigned(lastProjectionJobs),
     vertexLightRequested ? "true" : "false",lastVertexLight ? "true" : "false",lastCleanView ? "true" : "false");
-  Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"lcd_hz\":%u}\n",
-    cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(lcdHz));
+  Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"surface_requested\":%u,\"surface_last_present\":%u,\"lcd_hz\":%u}\n",
+    cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(surfaceMode),unsigned(lastSurfaceMode),unsigned(lcdHz));
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
@@ -253,7 +254,7 @@ void setup() {
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
   Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
-  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz; restart uses the two-tap touch menu");
+  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz; restart uses the two-tap touch menu");
   status();
 }
 void loop() {
@@ -274,6 +275,8 @@ void loop() {
     else if (c == 'u') game->bootControl();
     else if (c == 'k') cornerCache = !cornerCache;
     else if (c == 'j') jobRows = jobRows==4?8:4;
+    else if (c == 'x') surfaceMode ^= tangents::cavern::Cavern::SurfaceMasks;
+    else if (c == 'o') surfaceMode ^= tangents::cavern::Cavern::SurfaceLamps;
     else if (c == '8') qualifyClock();
     else if (c == '4') displayClock(40000000);
     else if (c == 'v') projectionParallelRequested = !projectionParallelRequested;
@@ -290,7 +293,7 @@ void loop() {
   // four-ray-row job is already joined before a touch or DMA service call.
   measuredProjection.maxUs=measuredProjection.totalUs=0;
   auto* compute = projectionParallel ? &measuredProjection : nullptr;
-  if (!game->beginFrame(game->alpha(), projectionService, nullptr, flatFacesRequested, compute, vertexLightRequested,cornerCache,jobRows)) { fail("Frame lifecycle rejected entry"); return; }
+  if (!game->beginFrame(game->alpha(), projectionService, nullptr, flatFacesRequested, compute, vertexLightRequested,cornerCache,jobRows,surfaceMode)) { fail("Frame lifecycle rejected entry"); return; }
   projectionUs = micros() - projectionStart;
   projectionAcquisitions = acquiredSamples - acquisitionStart;
   auto& rows = parallelRows && worker.ready() ?
@@ -300,7 +303,7 @@ void loop() {
   game->endFrame();
   if (!ok) { fail("Display transfer stopped safely"); return; }
   lastFlatFaces = flatFacesRequested;
-  lastVertexLight = vertexLightRequested; lastCleanView = game->cleanView() && !game->paused();
+  lastVertexLight = vertexLightRequested; lastSurfaceMode = vertexLightRequested ? surfaceMode : 0; lastCleanView = game->cleanView() && !game->paused();
   lastProjectionParallel = projectionParallel;
   lastProjectionJobs = projectionParallel ? (tangents::cavern::Cavern::RenderHeight+jobRows-1)/jobRows : 0;
   ++frames;

@@ -9,13 +9,14 @@ public:
  static constexpr int SizeX=32,SizeZ=32,SizeY=12;
  static constexpr int RenderWidth=160,RenderHeight=120;
  static constexpr size_t WorldBytes=SizeX*SizeZ*SizeY/2,ImageBytes=RenderWidth*RenderHeight,SaveBytes=64;
+ enum Surface : uint8_t { SurfaceNone=0, SurfaceMasks=1, SurfaceLamps=2 };
  struct Pose {float x=4.5f,z=4.5f,feet=1,heading=1.57079632679f,pitch=0,speed=0;};
  struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;int8_t x=0,y=0,z=0;float distance=0;};
  void reset();void tick(const Input&);void cancelInput();
  // Optional acquisition-only service after every four completed internal rows.
  // No render/simulation state may be mutated by the callback. Session fences
  // production mutation for the whole prepare/present lifetime.
- void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr,bool vertexLight=false,bool cornerCache=true,unsigned jobRows=4);
+ void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr,bool vertexLight=false,bool cornerCache=true,unsigned jobRows=4,uint8_t surface=SurfaceNone);
  void renderRow(int y,int x,int count,uint16_t*)const;
  uint8_t material(int x,int y,int z)const;
  bool traversable(float x,float feet,float z,bool requireSupport=true)const;
@@ -32,6 +33,14 @@ private:
  struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;};
  struct RayY {float delta,next;int step;};
  RayHit rayPrepared(const RayOrigin&,const RayY&,float,float)const;
+ // One bit per corner, generated from current packed geometry only before
+ // an opt-in lighting frame; frozen for both projection lanes thereafter.
+ static constexpr int CornerX=SizeX+1,CornerY=SizeY+1,CornerZ=SizeZ+1;
+ static constexpr size_t OcclusionBytes=(CornerX*CornerY*CornerZ+7)/8;
+ uint8_t cornerOcclusion_[OcclusionBytes]{};bool cornerOcclusionDirty_=true;
+ void bakeOcclusion();
+ int cornerOcclusion(const int (&p)[3])const;
+ uint8_t shadeSurfaceVertexLit(const RayHit&,float,float,float,float,float,float,bool,uint8_t)const;
  uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{};
  Pose state_{},previous_{};float cruise_=2.1f;
  uint32_t ticks_=0,revision_=0,frameSteps_=0;uint16_t collisions_=0;
