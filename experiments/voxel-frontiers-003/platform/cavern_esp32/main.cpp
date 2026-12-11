@@ -19,7 +19,7 @@ static_assert(CONFIG_FREERTOS_HZ == 1000, "The qualified delay(1) comparison req
 
 namespace {
 using tangents::cavern::Session;
-tangents::board::Display lcd;
+tangents::board::Display lcd(4000000); // VISI0NS-qualified single-row GRAM path
 tangents::board::Touch touch;
 Session* game = nullptr;
 visions::display::Pipeline pipeline;
@@ -69,7 +69,9 @@ void displayClock(uint32_t hz){
   lcd.waitDMA(); lcd.setWriteClock(hz); lcdHz=hz;
   clockLeaseStart=millis();
 }
-uint32_t gramErrors(uint32_t seed){
+uint32_t gramErrors(uint32_t seed,uint32_t& writeUs){
+  writeUs=0;
+  const auto writeStart=micros();
   auto expected=[=](unsigned x,unsigned y){
     uint32_t v=x*16777619u^y*2654435761u^seed;
     v=(v^(v>>15))*2246822519u; return uint16_t(v^(v>>13));
@@ -83,15 +85,16 @@ uint32_t gramErrors(uint32_t seed){
     }
   }
   sink.endFrame();
+  writeUs=micros()-writeStart;
   uint32_t errors=0;
   // In pinned LovyanGFX, uint16_t readRect with swapBytes(false)
   // returns wire-order swap565. Request native rgb565 for comparisons,
   // restoring the draw convention before any further write.
   lcd.setSwapBytes(true);
-  for(unsigned y=0;y<240;y+=StripRows){
-    lcd.readRect(0,int(y),320,StripRows,strips[0]);
-    for(unsigned row=0;row<StripRows;++row)for(unsigned x=0;x<320;++x)
-      errors+=(strips[0][row*320+x]!=expected(x,y+row));
+  for(unsigned y=0;y<240;++y){
+    lcd.readRect(0,int(y),320,1,strips[0]);
+    for(unsigned x=0;x<320;++x)errors+=(strips[0][x]!=expected(x,y));
+    if((y&15u)==15u)delay(1);
   }
   lcd.setSwapBytes(false);
   return errors;
@@ -100,19 +103,20 @@ void qualifyClock(){
   displayClock(40000000);
   constexpr uint32_t seeds[]={0x9cb8792fu,0xdd71b4feu,0x483dace2u};
   uint32_t reference[3],fast[3]={0xffffffffu,0xffffffffu,0xffffffffu};
-  for(unsigned i=0;i<3;++i)reference[i]=gramErrors(seeds[i]);
+  uint32_t refUs[3]{},fastUs[3]{},returnUs=0;
+  for(unsigned i=0;i<3;++i)reference[i]=gramErrors(seeds[i],refUs[i]);
   const bool referenceExact=reference[0]==0 && reference[1]==0 && reference[2]==0;
-  // A near-exact control can still produce a diagnostic comparison, but
-  // cannot earn the 80 MHz lease. A broken readback path skips fast entirely.
   const bool witnessUsable=reference[0]<=16 && reference[1]<=16 && reference[2]<=16;
   if(witnessUsable){
     displayClock(80000000);
-    for(unsigned i=0;i<3;++i)fast[i]=gramErrors(seeds[i]);
-    if(!referenceExact||fast[0]||fast[1]||fast[2])displayClock(40000000);
-    else clockLeaseStart=millis();
+    for(unsigned i=0;i<3;++i)fast[i]=gramErrors(seeds[i],fastUs[i]);
   }
-  Serial.printf("{\"type\":\"cavern-spi-probe\",\"pixels_per_pattern\":76800,\"reference_errors\":[%u,%u,%u],\"fast_errors\":[%u,%u,%u],\"active_hz\":%u}\n",
-    unsigned(reference[0]),unsigned(reference[1]),unsigned(reference[2]),unsigned(fast[0]),unsigned(fast[1]),unsigned(fast[2]),unsigned(lcdHz));
+  displayClock(40000000);
+  const auto returned=gramErrors(seeds[0],returnUs);
+  if(referenceExact&&returned==0&&fast[0]==0&&fast[1]==0&&fast[2]==0)displayClock(80000000);
+  Serial.printf("{\"type\":\"cavern-spi-probe\",\"read_hz\":4000000,\"read_rows_per_call\":1,\"pixels_per_pattern\":76800,\"reference_errors\":[%u,%u,%u],\"fast_errors\":[%u,%u,%u],\"return_errors\":%u,\"reference_write_us\":[%u,%u,%u],\"fast_write_us\":[%u,%u,%u],\"return_write_us\":%u,\"active_hz\":%u}\n",
+    unsigned(reference[0]),unsigned(reference[1]),unsigned(reference[2]),unsigned(fast[0]),unsigned(fast[1]),unsigned(fast[2]),unsigned(returned),
+    unsigned(refUs[0]),unsigned(refUs[1]),unsigned(refUs[2]),unsigned(fastUs[0]),unsigned(fastUs[1]),unsigned(fastUs[2]),unsigned(returnUs),unsigned(lcdHz));
 }
 uint32_t yieldUs = 0, queueHighWater = 0;
 uint32_t acquiredSamples = 0, projectionAcquisitions = 0;
