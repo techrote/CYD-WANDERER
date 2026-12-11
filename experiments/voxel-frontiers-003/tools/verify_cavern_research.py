@@ -264,7 +264,7 @@ def verify(archive, repo, output):
     for key, value in facts.items():
         require(resources.get(key) == value, 'Resource receipt disagrees with ELF: ' + key)
     require(resources.get('physical_frame_rate') == 'NOT MEASURED', 'Unsupported physical frame rate')
-    witness_names = production | {'tools/test_cavern_adapter.py', 'tests/cavern_esp32_test.cpp', 'tests/cavern_progress_test.cpp'}
+    witness_names = production | {'tools/test_cavern_adapter.py', 'tests/cavern_esp32_test.cpp', 'tests/cavern_progress_test.cpp', 'tests/cavern_service_budget_test.cpp'}
     witness_names |= {name for name in paths if name.startswith(('tests/cavern_esp32_mocks/', 'tests/esp32_review_mocks/'))}
     witnesses = {}
     for kind in ('native', 'sanitize'):
@@ -274,7 +274,7 @@ def verify(archive, repo, output):
         require(receipt.get('physical_operations') == [] and receipt.get('physical_acceptance') == 'NOT RUN', 'Witness exceeds peripheral-double boundary')
         for name, digest in receipt['outputs'].items():
             safe_relative(name); require(sha((folder / name).read_bytes()) == digest, 'Changed witness output')
-        require(len(receipt.get('results', [])) == 2 and all(r.get('result') == 'PASS' for r in receipt['results']), 'Missing successful transport/adapter witnesses')
+        require(len(receipt.get('results', [])) == 3 and all(r.get('result') == 'PASS' for r in receipt['results']), 'Missing successful budget/transport/adapter witnesses')
         if kind == 'sanitize':
             require(receipt.get('sanitizers') == ['address', 'undefined', 'float-cast-overflow'], 'Sanitizer gate missing')
         witnesses[kind] = {'results': receipt['results'], 'leak_sanitizer_disabled': receipt['leak_sanitizer_disabled']}

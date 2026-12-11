@@ -18,7 +18,7 @@ def main():
   report['user_agent']=page.evaluate('navigator.userAgent');completed_journals={}
   def point(x,y):
    box=page.locator('#screen').bounding_box();scale=min(box['width']/320,box['height']/240);return (box['x']+(box['width']-320*scale)/2+x*scale,box['y']+(box['height']-240*scale)/2+y*scale)
-  for app,traces in [('sideworld',[ROOT/'build/native/sideworld-test_frontier-captures/tideworks-bridge-return-keys.csv',ROOT/'build/native/sideworld-test_frontier-captures/tideworks-lower-return-keys.csv']),('cavern',[ROOT/'build/native/cavern-test_cavern-captures/cavern-upper-first-keys.csv',ROOT/'build/native/cavern-test_cavern-captures/cavern-lower-first-keys.csv'])]:
+  for app,traces in [('sideworld',[ROOT/'build/native/sideworld-test_frontier-captures/tideworks-bridge-return-keys.csv',ROOT/'build/native/sideworld-test_frontier-captures/tideworks-lower-return-keys.csv']),('cavern',[ROOT/'build/native/cavern-test_cavern-captures/cavern-upper-first-keys.csv',ROOT/'build/native/cavern-test_cavern-captures/cavern-lower-first-keys.csv',ROOT/'build/native/cavern-test_cavern-captures/cavern-crown-return-keys.csv'])]:
    for trace in traces:
     trace=trace if trace.is_file() else args.web_dir/'media/evidence'/trace.parent.name/trace.name;require(trace.is_file(),'Missing native ordinary-control trace: '+str(trace));rows=list(csv.DictReader(trace.open()));data=[{k:float(r[k]) if k in ('x','y','throttle') else int(r[k]) for k in ('x','y','throttle','held','pressed')} for r in rows]
     page.goto((args.web_dir.resolve()/('index.html' if app=='sideworld' else 'cavern.html')).as_uri()+'?test=1');page.wait_for_function('window.'+('lab' if app=='sideworld' else 'cavern')+'?.ready');

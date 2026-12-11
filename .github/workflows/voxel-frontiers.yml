@@ -1,8 +1,8 @@
-name: Voxel Frontiers 003 — exact-source qualification
+name: Voxel Frontiers 004 — exact-source qualification
 
 on:
   push:
-    branches: [renaissance/voxel-frontiers-003]
+    branches: [renaissance/voxel-frontiers-004]
     paths: ['experiments/voxel-frontiers-003/**', '.github/workflows/voxel-frontiers.yml']
   workflow_dispatch:
 
@@ -35,6 +35,8 @@ jobs:
           python-version: '3.12'
       - name: Native campaigns, original routes, and actual adapter witnesses
         run: python tools/build.py host
+      - name: Genuine final003 journals retain exact safe checkpoints in Crown Return
+        run: python tools/test_crown_compatibility.py
       - name: Install native visual review dependency
         if: always()
         run: python -m pip install Pillow==11.3.0
@@ -62,6 +64,7 @@ jobs:
             experiments/voxel-frontiers-003/build/mesa-cache
             experiments/voxel-frontiers-003/build/stripe-comparison
             experiments/voxel-frontiers-003/build/ray-setup
+            experiments/voxel-frontiers-003/build/crown-compatibility
 
   sanitize:
     runs-on: ubuntu-24.04
@@ -235,14 +238,14 @@ jobs:
           subprocess.run([sys.executable,'tools/package_cavern_research.py','--boot-app0',str(boot)],check=True)
           PYCODE
       - name: Fresh independent Git, image, partition, ELF, source and archive verification
-        run: python tools/verify_cavern_research.py build/distributions/CYD-ROOFED-ATLAS-003-RESEARCH.zip
+        run: python tools/verify_cavern_research.py build/distributions/CYD-ROOFED-ATLAS-004-RESEARCH.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: frontiers-cavern-research-${{ github.event.pull_request.head.sha || github.sha }}
           include-hidden-files: true
           path: |
-            experiments/voxel-frontiers-003/build/distributions/CYD-ROOFED-ATLAS-003-RESEARCH.zip
+            experiments/voxel-frontiers-003/build/distributions/CYD-ROOFED-ATLAS-004-RESEARCH.zip
             experiments/voxel-frontiers-003/build/cavern-package-verification/*.json
             experiments/voxel-frontiers-003/build/cavern-binding-test.json
             experiments/voxel-frontiers-003/build/ray-setup/*.json
@@ -327,7 +330,7 @@ jobs:
       - name: Assemble exact-source offline browser and separate firmware ZIPs
         run: python tools/package.py all --boot-app0 .pio/build/cyd-aviator/boot_app0.bin
       - name: Independent source, image, resource and inventory verification
-        run: python tools/verify_packages.py build/distributions/CYD-VOXEL-FRONTIERS-003-BROWSER.zip build/distributions/CYD-VOXEL-FRONTIERS-003-FIRMWARE.zip --report build/distributions/producer-independent-verification.json
+        run: python tools/verify_packages.py build/distributions/CYD-VOXEL-FRONTIERS-004-BROWSER.zip build/distributions/CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip --report build/distributions/producer-independent-verification.json
       - name: Adversarial receipts, archives and no-device flash tooling
         run: |
           python tests/test_package_verifier.py
@@ -372,7 +375,7 @@ jobs:
           name: frontiers-packages-${{ github.sha }}
           path: experiments/voxel-frontiers-003/build/downloaded
       - name: Fresh extraction and independent Git, ELF, application and media checks
-        run: python tools/verify_packages.py build/downloaded/distributions/CYD-VOXEL-FRONTIERS-003-BROWSER.zip build/downloaded/distributions/CYD-VOXEL-FRONTIERS-003-FIRMWARE.zip --extract-parent build/extracted --report build/downloaded-verification.json
+        run: python tools/verify_packages.py build/downloaded/distributions/CYD-VOXEL-FRONTIERS-004-BROWSER.zip build/downloaded/distributions/CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip --extract-parent build/extracted --report build/downloaded-verification.json
       - name: Install pinned real browser
         run: |
           python -m pip install playwright==1.62.0

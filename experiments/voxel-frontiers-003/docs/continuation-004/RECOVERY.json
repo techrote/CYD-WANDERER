@@ -7,12 +7,16 @@
     "commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
     "tree": "c1f546898f2745ec9e615a10b43dba925af2cd94"
   },
-  "state": "Development checkpoint, not selected product",
+  "state": "Reconstructed 004 candidate; hosted exact-source qualification pending",
   "implemented": [
     "Acquisition retains four-row frame-fenced callbacks; cooperative sleep now follows an 8,000us elapsed work budget.",
     "Serial s provides retained every-callback yield comparison; adds yield time/count, maximum observed run interval and queue high-water telemetry.",
     "Production adapter software witness covers identical pixels, actual queue/fence/overflow, budgeted and legacy scheduling; counter rollover checked.",
-    "Camera DDA advances the packed address incrementally and checks only the changed axis; no persistent mode growth."
+    "Camera DDA advances the packed address incrementally and checks only the changed axis; no persistent mode growth.",
+    "Crown Return: connected upper west gallery, real two-level rainwell/shaft rail, actual pump-controlled high shutter; no volume/image/journal growth.",
+    "Third full key and single-contact route, ordinary blocked-gate witness, genuine prior-source journal compatibility producer, third gameplay movie and five-route cross-runtime comparison.",
+    "004 package/UI labels; compatible storage keys and NVS namespace retained intentionally.",
+    "Actual acquisition population and queue occupancy telemetry complements yield accounting."
   ],
   "qualification": {
     "adapter_native": "PASS: 33 budget, 148 NVS, 71 adapter checks; mocked peripherals and explicit scheduling clock",
@@ -20,16 +24,18 @@
     "sanitizers": "PASS33+148+71 with local LeakSanitizer explicitly disabled after ptrace runtime failure; hosted normal run still pending.",
     "physical": "NOT RUN",
     "incremental_rendering": "PASS 5,619 matched frames / 431,539,200 RGB565 pixels / 337,140 service callbacks; 1,873 paired samples directly against final003 e4c1ebc0. Median ratio0.874540; p95ratio1.016816;124 adverse samples. Host only.",
-    "target_objects": "Actual pinned Xtensa8.4.0 compiles both. rayPrepared static frame128->144bytes; complete task high-water unmeasured."
+    "target_objects": "Actual pinned Xtensa8.4.0 compiles both. rayPrepared static frame128->144bytes; complete task high-water unmeasured.",
+    "geometry_development": "Before executor outage: 67,938 cavern checks, old routes5155/5963, Crown Return4810; gate1407. Reconstructed candidate requires its own hosted qualification."
   },
   "next": [
-    "Qualify service policy against actual target compiler and sanitizers.",
-    "Extend real upper volume into a connected western return gallery with actual pump-controlled shutter; keep journal/arenas fixed.",
-    "Compare renderer arithmetic at equivalent geometry; preserve full ordinary routes and exact input semantics."
+    "Run full exact-source hosted qualification for this published candidate.",
+    "Independently inspect packaged media, extracted browser routes, linked target resources and hashes.",
+    "Select only after relevant gates pass; physical acceptance remains NOT RUN."
   ],
   "limitations": [
     "No ESP32 scheduler, watchdog, physical input or display timing has been measured.",
     "The maximum cooperative interval includes one four-row chunk beyond the elapsed budget; no hard wall-time bound is claimed."
   ],
-  "physical_operations": []
+  "physical_operations": [],
+  "executor": "Offline during acquisition telemetry edit; known source edits reconstructed through supported GitHub interfaces. Original uncommitted local bytes not claimed recovered."
 }

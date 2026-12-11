@@ -10,6 +10,7 @@
 
 #if defined(ARDUINO_ARCH_ESP32)
 #include "cavern_build_identity.hpp"
+static_assert(CONFIG_FREERTOS_HZ == 1000, "The qualified delay(1) comparison requires the pinned 1 kHz scheduler");
 #endif
 #ifndef CAVERN_SOURCE_SHA256
 #define CAVERN_SOURCE_SHA256 "host-witness"
@@ -39,6 +40,7 @@ tangents::cavern_board::ServiceBudget serviceBudget;
 // every-callback delay for a same-image, same-pose physical comparison.
 bool legacyProjectionService = false;
 uint32_t yieldUs = 0, queueHighWater = 0;
+uint32_t acquiredSamples = 0, projectionAcquisitions = 0;
 tangents::board::TouchSample queue[tangents::board::TouchQueueCapacity];
 uint8_t rd = 0, wr = 0;
 
@@ -78,6 +80,7 @@ void poll(void*) {
   lastTouchMs = now;
   if (!touchReady) return;
   const auto sample = touch.sample();
+  ++acquiredSamples;
   const uint8_t next = uint8_t((wr + 1) % tangents::board::TouchQueueCapacity);
   if (next == rd) { ++inputDrops; overflow = true; return; }
   queue[wr] = sample; wr = next;
@@ -123,6 +126,7 @@ void status() {
     "\"simulation_us\":%u,\"input_dispatch_us\":%u,\"persistence_us\":%u,"
     "\"projection_us\":%u,\"projection_service_us\":%u,\"projection_service_calls\":%u,"
     "\"projection_yields\":%u,\"projection_yield_us\":%u,\"projection_run_us_max\":%u,\"projection_service_legacy\":%s,\"input_queue_highwater\":%u,"
+    "\"input_acquired_samples\":%u,\"projection_acquired_samples\":%u,\"input_queue_occupancy\":%u,"
     "\"raster_us\":%llu,\"display_transfer_wait_us\":%llu,\"present_us\":%llu,\"completed_interval_us\":%u,"
     "\"frame_ray_steps\":%u,\"max_ray_steps\":%u,\"hard_ray_steps_limit\":1843200,"
     "\"input_gap_ms_max\":%u,\"input_drops\":%u,\"dropped_ticks\":%u,\"bootstrap_us\":%u,"
@@ -134,6 +138,8 @@ void status() {
     unsigned(projectionUs), unsigned(serviceUs), unsigned(serviceCalls),
     unsigned(serviceBudget.yields()), unsigned(yieldUs), unsigned(serviceBudget.maxRunUs()),
     legacyProjectionService ? "true" : "false", unsigned(queueHighWater),
+    unsigned(acquiredSamples), unsigned(projectionAcquisitions),
+    unsigned((wr + tangents::board::TouchQueueCapacity - rd) % tangents::board::TouchQueueCapacity),
     (unsigned long long)stats.raster_us, (unsigned long long)stats.wait_us,
     (unsigned long long)stats.present_us, unsigned(intervalUs),
     unsigned(cave.frameSteps()), unsigned(cave.maxRaySteps()), unsigned(maxTouchGap),
@@ -198,9 +204,11 @@ void loop() {
   simulationUs = micros() - now;
   serviceUs = serviceCalls = yieldUs = 0;
   const uint32_t projectionStart = micros();
+  const uint32_t acquisitionStart = acquiredSamples;
   serviceBudget.begin(projectionStart);
   if (!game->beginFrame(game->alpha(), projectionService, nullptr)) { fail("Frame lifecycle rejected entry"); return; }
   projectionUs = micros() - projectionStart;
+  projectionAcquisitions = acquiredSamples - acquisitionStart;
   auto& rows = parallelRows && worker.ready() ?
     static_cast<visions::display::RowExecutor&>(worker) : static_cast<visions::display::RowExecutor&>(serialRows);
   const bool ok = pipeline.present(scene, {palette, {}, -1}, sink, rows, stats,

@@ -41,7 +41,7 @@ def copy(source,destination):
 
 def sources():
     result=source_inputs("host")
-    for name in ("tools/build_media.py","tools/run_benchmarks.py","tools/benchmark_interleaved.cpp","sideworld/run_expeditions.py","sideworld/record_journeys.py","sideworld/compare_coverage.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py","research/volumetric/render_review.py","cavern/inspect_target.py","aviator/run_stripe_comparison.py","cavern/run_ray_setup_comparison.py"):
+    for name in ("tools/build_media.py","tools/run_benchmarks.py","tools/benchmark_interleaved.cpp","sideworld/run_expeditions.py","sideworld/record_journeys.py","sideworld/compare_coverage.py","isometric/run_cache_benchmark.py","aviator/run_expedition_evidence.py","research/volumetric/render_review.py","cavern/inspect_target.py","aviator/run_stripe_comparison.py","cavern/run_ray_setup_comparison.py","tools/test_crown_compatibility.py"):
         result[name]=digest(ROOT/name)
     return result
 
@@ -112,6 +112,7 @@ def ray_setup_dependency(base=ROOT/"build/ray-setup"):
     if set(inputs)!=RAY_INPUTS or hashlib.sha256(json.dumps(inputs,sort_keys=True).encode()).hexdigest()!=value.get("source_sha256"):
         raise ValueError("Cave ray-setup candidate dependency inventory differs")
     count=verify_hash_map(inputs,ROOT,"cave ray-setup source")
+    if value.get("geometry_recipe")!="retained-003":raise ValueError("Cave comparator geometry recipe is not the fixed retained scene")
     reference=value.get("reference_inputs",{})
     if value.get("reference_commit")!=RAY_REFERENCE or set(reference)!=RAY_REFERENCE_INPUTS or value.get("reference_tree")!=git_value("rev-parse",RAY_REFERENCE+"^{tree}"):
         raise ValueError("Cave ray-setup frozen reference identity differs")
@@ -235,7 +236,8 @@ def recording_title(folder,path):
         return {"sideworld-0":"Tideworks Return — complete high bridge return",
                 "sideworld-1":"Tideworks Return — complete lower service return",
                 "cavern-0":"The Roofed Atlas — upper-first journey with ordinary look-arounds",
-                "cavern-1":"The Roofed Atlas — complete lower-first journey"}.get(path.parent.name,stem)
+                "cavern-1":"The Roofed Atlas — complete lower-first journey",
+                "cavern-2":"The Roofed Atlas — Crown Return through the upper rainwell"}.get(path.parent.name,stem)
     if folder=="flight" and stem.startswith("aviator-"):
         _,scene,kind=stem.split("-",2)
         label={"keys":"complete keyboard flight","pointer":"complete single-contact flight",
@@ -276,7 +278,7 @@ def gallery(replays):
     for item in replays:
         rel=html.escape(item["file"],quote=True)
         parts.append('<li><a download href="'+rel+'">'+html.escape(Path(item["file"]).stem)+'</a> — '+str(item["ticks"])+' fixed ticks, '+str(item["events"])+' input/presentation events</li>')
-    parts.append('</ul><h2>Matched renderer experiment</h2><p>The Roofed Atlas frame-setup comparison preserves the same RGB565 pixels, simulation state and ray work against a frozen source reference. Its hosted timings include adverse samples and establish no physical CYD frame rate. <a href="evidence/ray-setup/summary.json">Measured summary</a> · <a href="evidence/ray-setup/trials.csv">Every paired sample</a> · <a href="evidence/ray-setup/build-receipt.json">Exact comparison inputs</a></p><p><a href="build-receipt.json">Exact-source media receipt</a> · <a href="../SOURCE.json">Package source identity</a></p></body></html>')
+    parts.append('</ul><h2>Matched renderer experiment</h2><p>The Roofed Atlas frame-setup comparison preserves the same RGB565 pixels, simulation state and ray work on the retained 003 geometry against a frozen source reference. The new Crown Return is independently traversed in the game routes; its additional geometry is not included in this controlled legacy-scene speed comparison. These hosted timings include adverse samples and establish no physical CYD frame rate. <a href="evidence/ray-setup/summary.json">Measured summary</a> · <a href="evidence/ray-setup/trials.csv">Every paired sample</a> · <a href="evidence/ray-setup/build-receipt.json">Exact comparison inputs</a></p><p><a href="build-receipt.json">Exact-source media receipt</a> · <a href="../SOURCE.json">Package source identity</a></p></body></html>')
     (OUT/"index.html").write_text("\n".join(parts)+"\n")
 
 
@@ -285,6 +287,16 @@ def main():
     OUT.mkdir(parents=True)
     initial=sources()
     dependency=native_dependency()
+    crown=ROOT/"build/crown-compatibility";compat=json.loads((crown/"receipt.json").read_text())
+    if compat.get("result")!="PASS" or compat.get("candidate_commit")!=git_value("rev-parse","HEAD") or compat.get("candidate_tree")!=git_value("rev-parse","HEAD^{tree}") or compat.get("dirty") is not False:
+        raise ValueError("Crown compatibility producer is not the exact clean candidate")
+    if compat.get("reference_commit")!="e4c1ebc0b7634cd96e2f226e806f2dc767860263" or compat.get("journals_sha256")!=digest(crown/"final003-journals.bin") or compat.get("runner_sha256")!=digest(ROOT/"tools/test_crown_compatibility.py"):
+        raise ValueError("Crown compatibility source or genuine prior journals changed")
+    verify_hash_map(compat["candidate_inputs"],ROOT,"Crown current input")
+    if compat["results"]["reference"]!=compat["results"]["candidate"] or compat["results"]["reference"].get("result")!="PASS":
+        raise ValueError("Crown compatibility populations disagree")
+    for name in ("receipt.json","final003-journals.bin","reference.log","candidate.log","driver.cpp"):
+        copy(crown/name,OUT/"evidence/crown-compatibility"/name)
     measurements=benchmark_dependencies()
     ray_dependency=ray_setup_dependency()
     ray=ROOT/"build/ray-setup"
@@ -336,7 +348,7 @@ def main():
     run(["g++","-std=c++17","-O2","-pthread","-fno-fast-math","-ffp-contract=off","-DTANGENT_ONLY=1","-I.","-Ivendor/visions/include",
          "cavern/record_frontiers.cpp","cavern/cavern.cpp","common/engine.cpp","sideworld/sideworld.cpp","-o",executable])
     for app in ("sideworld","cavern"):
-        for alternate in (0,1):
+        for alternate in ((0,1,2) if app=="cavern" else (0,1)):
             folder=OUT/"frontiers"/(app+"-"+str(alternate));folder.mkdir(parents=True)
             encode([executable,app,alternate,folder],folder/"complete-journey.mp4",15,"rgb",folder/"producer.log")
             images=[]

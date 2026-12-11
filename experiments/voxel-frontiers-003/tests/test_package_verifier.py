@@ -116,7 +116,7 @@ def main():
     rejects("WASM truncated body", lambda: verifier.inspect_wasm(wasm[:-100]))
     # Independently accepted stock layout metadata must also match the
     # shipped no-device flasher contract, beyond image offset agreement.
-    firmware_result=verifier.verify_package(ROOT/"build/distributions/CYD-VOXEL-FRONTIERS-003-FIRMWARE.zip",
+    firmware_result=verifier.verify_package(ROOT/"build/distributions/CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip",
         Namespace(extract_parent=work/"firmware-extracted",repo=ROOT.parents[1],
                   source_prefix="experiments/voxel-frontiers-003",no_git=False))
     firmware_root=Path(firmware_result["extracted_root"])
@@ -136,7 +136,7 @@ def main():
     # No synthetic Git identity is substituted for the candidate source.
     repository = ROOT.parents[1]
     prefix = "experiments/voxel-frontiers-003"
-    archive_path = ROOT / "build/distributions/CYD-VOXEL-FRONTIERS-003-BROWSER.zip"
+    archive_path = ROOT / "build/distributions/CYD-VOXEL-FRONTIERS-004-BROWSER.zip"
     result = verifier.verify_package(archive_path, Namespace(extract_parent=work / "extracted",
                                       repo=repository, source_prefix=prefix, no_git=False))
     assert result["status"] == "PASS" and result["extracted_rehash"] == "PASS"

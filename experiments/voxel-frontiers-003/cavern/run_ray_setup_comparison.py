@@ -67,7 +67,7 @@ def target_comparison(compiler, out):
     version = subprocess.check_output([str(compiler), '--version'], text=True).splitlines()[0]
     for variant in ('reference', 'candidate'):
         object_path = out / (variant + '-xtensa.o')
-        command = [str(compiler), '-std=gnu++17', '-O2', '-fno-fast-math', '-ffp-contract=off',
+        command = [str(compiler), '-std=gnu++17', '-O2', '-DCAVERN_RETAINED_GEOMETRY=1', '-fno-fast-math', '-ffp-contract=off',
                    '-fno-exceptions', '-fno-rtti', '-mlongcalls', '-fstack-usage', '-c',
                    str(out / variant / 'cavern.cpp'), '-o', str(object_path)]
         commands.append(command); run(command, out, variant + '-xtensa-compile')
@@ -123,7 +123,7 @@ def main():
                            'dirty': dirty, 'namespace_note': 'Old and new common headers are independently compiled; only ordinary Input fields cross namespaces'}
         (out / 'source-identity.json').write_text(json.dumps(source_identity, indent=2) + '\n')
         cxx = shlex.split(args.cxx); binary = out / ('compare.exe' if os.name == 'nt' else 'compare')
-        command = cxx + ['-std=c++17', '-O2', '-Wall', '-Wextra', '-fno-fast-math', '-ffp-contract=off',
+        command = cxx + ['-std=c++17', '-O2', '-DCAVERN_RETAINED_GEOMETRY=1', '-Wall', '-Wextra', '-fno-fast-math', '-ffp-contract=off',
                          'compare.cpp', 'reference/cavern.cpp', 'candidate/cavern.cpp', '-o', str(binary)]
         run(command, out, 'native-compile')
         result = json.loads(run([binary, out / 'trials.csv'], out, 'native-comparison').strip().splitlines()[-1])
@@ -133,7 +133,7 @@ def main():
         if result.get('result') != 'PASS' or len(rows) < 1000:
             raise RuntimeError('Incomplete exact-frame comparison')
         ordered = sorted(ratios)
-        summary = {**result, 'paired_samples': len(rows), 'median_candidate_over_reference': statistics.median(ratios),
+        summary = {**result, 'geometry_recipe': 'retained-003', 'paired_samples': len(rows), 'median_candidate_over_reference': statistics.median(ratios),
                    'p05_ratio': ordered[len(rows) // 20], 'p95_ratio': ordered[int(len(rows) * .95)],
                    'median_reference_us': statistics.median(float(row['reference_us']) for row in rows),
                    'median_candidate_us': statistics.median(float(row['candidate_us']) for row in rows),
@@ -147,6 +147,7 @@ def main():
                    'reference_inputs': reference_inputs, 'compiler': subprocess.check_output(cxx + ['--version'], text=True).splitlines()[0],
                    'commands': [command, [str(binary), str(out / 'trials.csv')]],
                    'physical_operations': [], 'physical_fps': 'NOT MEASURED',
+                   'geometry_recipe': 'retained-003',
                    'host': platform.platform(), 'utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
         if args.target_compiler:
             receipt['target_comparison'] = target_comparison(args.target_compiler.resolve(), out)

@@ -274,7 +274,7 @@ def media_inputs_from_tree(paths):
                      "sideworld/run_expeditions.py", "sideworld/record_journeys.py", "sideworld/compare_coverage.py",
                      "isometric/run_cache_benchmark.py", "aviator/run_expedition_evidence.py",
                      "research/volumetric/render_review.py", "cavern/inspect_target.py", "aviator/run_stripe_comparison.py",
-                     "cavern/run_ray_setup_comparison.py"})
+                     "cavern/run_ray_setup_comparison.py", "tools/test_crown_compatibility.py"})
     for name in paths:
         path = PurePosixPath(name)
         if path.parts[0] in (*MODES, "tests", "research", "cavern") and path.suffix in (".cpp", ".hpp", ".h"):
@@ -437,6 +437,7 @@ def verify_ray_setup_measurement(folder, source, inputs, binding, repo, prefix, 
             binding.get("tree")==producer.get("tree")==source["tree"],"Cave comparison source commit/tree differs")
     require(producer.get("physical_operations")==[] and producer.get("physical_fps")=="NOT MEASURED",
             "Cave comparison exceeds hosted timing scope")
+    require(producer.get("geometry_recipe")=="retained-003","Cave comparison did not declare the fixed retained geometry")
     dependencies=producer.get("inputs")
     require(input_digest(dependencies)==producer.get("source_sha256") and set(dependencies)==candidate_names,
             "Cave comparison candidate input inventory differs")
@@ -571,7 +572,7 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
                 "evidence/native-build-receipt.json", "flight/receipt.json", "sideworld/receipt.json",
                 "mesa/mesa-1.mp4", "mesa/mesa-3.mp4", "cave/research-receipt.json",
                 "frontiers/sideworld-0/complete-journey.mp4", "frontiers/sideworld-1/complete-journey.mp4",
-                "frontiers/cavern-0/complete-journey.mp4", "frontiers/cavern-1/complete-journey.mp4",
+                "frontiers/cavern-0/complete-journey.mp4", "frontiers/cavern-1/complete-journey.mp4", "frontiers/cavern-2/complete-journey.mp4",
                 "evidence/ray-setup/build-receipt.json", "evidence/ray-setup/trials.csv",
                 "evidence/ray-setup/summary.json", "evidence/ray-setup/result.json"}
     required.update(f"flight/aviator-{scene}-keys.mp4" for scene in range(3,8))
@@ -635,7 +636,7 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
     # journeys. The native tests separately prove both underlying route cards.
     frontier_journeys=[]
     for app in ("sideworld","cavern"):
-        for variant in (0,1):
+        for variant in ((0,1,2) if app=="cavern" else (0,1)):
             case=folder/"frontiers"/(app+"-"+str(variant));journey=json_document(case/"journey.json")
             with (case/"ordinary-keys.csv").open(newline="") as stream:keys=list(csv.DictReader(stream))
             frames=[json.loads(line) for line in (case/"frames.jsonl").read_text().splitlines()]
@@ -645,7 +646,7 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
             require(len(frames)==journey.get("frames")==int(video["nb_frames"]) and frames[-1]["complete"] is True and frames[-1]["tick"]==len(keys),"Frontier movie does not cover its complete journey")
             require(all(row["frame"]==i for i,row in enumerate(frames)) and all(frames[i]["tick"]<frames[i+1]["tick"] for i in range(len(frames)-1)),"Frontier frame ordering differs")
             if not journey.get("ordinary_look_pans"):
-                name=("tideworks-lower-return" if variant else "tideworks-bridge-return") if app=="sideworld" else "cavern-lower-first"
+                name=("tideworks-lower-return" if variant else "tideworks-bridge-return") if app=="sideworld" else ("cavern-crown-return" if variant==2 else "cavern-lower-first")
                 native_case="sideworld-test_frontier-captures" if app=="sideworld" else "cavern-test_cavern-captures"
                 with (folder/"evidence"/native_case/(name+"-keys.csv")).open(newline="") as stream:qualified=list(csv.DictReader(stream))
                 require(len(qualified)==len(keys) and all(all(float(a[k])==float(b[k]) for k in ("x","y","throttle","held","pressed","player_x","player_y","complete")) for a,b in zip(keys,qualified)),"Frontier movie differs from qualified ordinary-input route")
@@ -659,6 +660,17 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
     stripe=folder/"evidence/stripe-comparison";comparison=json_document(stripe/"report.json")
     require(comparison.get("status")=="PASS" and comparison.get("candidate_commit")==source["commit"] and comparison.get("physical_timing") is False and comparison.get("raw_csv_sha256")==sha((stripe/"abba.csv").read_bytes()),"Aviator comparator source/raw identity differs")
     require(all(inputs.get(name.removeprefix("candidate/"))==digest for name,digest in comparison["source_inputs"].items() if name.startswith("candidate/")),"Aviator comparator candidate inputs differ")
+    compat_root=folder/"evidence/crown-compatibility";compat=json_document(compat_root/"receipt.json")
+    require(compat.get("result")=="PASS" and compat.get("dirty") is False and compat.get("candidate_commit")==source["commit"] and compat.get("candidate_tree")==source["tree"],"Crown compatibility candidate differs")
+    require(compat.get("reference_commit")=="e4c1ebc0b7634cd96e2f226e806f2dc767860263" and compat.get("reference_tree")=="c1f546898f2745ec9e615a10b43dba925af2cd94","Crown historical producer differs")
+    require(compat.get("runner_sha256")==inputs.get("tools/test_crown_compatibility.py") and compat.get("driver_sha256")==sha((compat_root/"driver.cpp").read_bytes()),"Crown compatibility producer input differs")
+    prior=(compat_root/"final003-journals.bin").read_bytes()
+    require(len(prior)%64==0 and 50<=len(prior)//64<=256 and sha(prior)==compat.get("journals_sha256"),"Crown genuine prior journal population differs")
+    require(all(inputs.get(name)==digest for name,digest in compat.get("candidate_inputs",{}).items()) and len(compat.get("candidate_inputs",{}))==8,"Crown current source inventory differs")
+    require(compat.get("physical_operations")==[] and compat["results"]["reference"]==compat["results"]["candidate"] and compat["results"]["candidate"].get("result")=="PASS" and compat["results"]["candidate"].get("records")==len(prior)//64,"Crown compatibility results differ")
+    if not no_git:
+        for name,digest in compat["reference_inputs"].items():
+            require(sha(git_text(repo,"cat-file","blob",compat["reference_commit"]+":"+str(PurePosixPath(prefix)/safe_relative(name))))==digest,"Crown genuine prior producer source differs")
     ray_report=verify_ray_setup_measurement(folder,source,inputs,receipt.get("ray_setup_dependency"),repo,prefix,no_git)
     sideworld_journeys = [verify_sideworld_journey(folder, outputs, source, inputs, scene) for scene in (3,7)]
     index = json_document(folder / "replays/INDEX.json", object_required=False)
@@ -675,7 +687,8 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
     return bound, {"source_exact": not no_git, "inputs": len(inputs), "outputs": len(outputs),
                    "replays": len(index), "native_dependency_bound": True,
                    "full_sideworld_journeys": sideworld_journeys, "frontier_journeys": frontier_journeys,
-                   "cave_target_objects": list(descriptor[:-1]), "cave_ray_setup_comparison":ray_report}
+                   "cave_target_objects": list(descriptor[:-1]), "cave_ray_setup_comparison":ray_report,
+                   "genuine_final003_journals":len(prior)//64}
 
 
 def verify_source(root, manifest, repo, prefix, no_git):

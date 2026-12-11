@@ -56,6 +56,25 @@ void Cavern::build(){
  for(int z=6;z<=13;++z)for(int x=23;x<=29;++x){set(x,4,z,4);set(x,8,z,1);}
  // Third ladder reaches a separate roofed loft over the eastern pump chamber.
  carve(21,5,21,29,7,28);
+#if !defined(CAVERN_RETAINED_GEOMETRY)
+ // Crown Return connects that loft back to the west upper room. Its balcony
+ // and the old lower return share horizontal space but have independent floors.
+ // The central rainwell is a real vertical void through the balcony slab.
+ carve(10,5,9,12,7,26);carve(12,5,24,22,7,26);
+ carve(9,1,14,16,3,21);carve(9,5,14,16,8,21);
+ carve(5,1,19,10,2,21);carve(13,4,16,14,7,19);
+ // A solid rail makes the open shaft legible and prevents walking into an
+ // unsupported edge; the west balcony remains a continuous two-cell route.
+ for(int z=16;z<=19;++z)set(12,5,z,4);
+ for(int x=13;x<=14;++x){set(x,5,15,4);set(x,5,20,4);}
+ for(int z=15;z<=20;++z){set(9,7,z,3);set(16,7,z,3);}
+ for(int x=10;x<=15;++x)set(x,8,18,4);
+ // The existing pump restoration opens actual occupied shutter cells, making
+ // a new high return possible without adding a mechanism bit or journal byte.
+ for(int y=5;y<=7;++y)for(int z=24;z<=26;++z)set(18,y,z,(restored_&4)?0:7);
+ for(int x=13;x<=21;++x)set(x,4,25,(restored_&4)?6:7);
+ set(17,7,25,(restored_&4)?6:5);
+#endif
  for(const auto& l:Ladders){const int x=int(l[0]),z=int(l[1]);carve(x,1,z,x,7,z);
   for(int y=1;y<=7;++y){set(x-1,y,z,6);set(x-1,y,z+1,6);}}
  // Mineral buttress and a perforated high slab: occupied surfaces with air on
@@ -244,7 +263,7 @@ Status Cavern::status()const{
  s.x=state_.x;s.y=state_.feet;s.z=state_.z;s.heading=state_.heading;s.pitch=state_.pitch;s.speed=state_.speed;s.grounded=!climbing();
  s.objective=suspendedClimbDirection()>0?"LADDER PAUSED - INSPECT TO RESUME UP":suspendedClimbDirection()<0?"LADDER PAUSED - INSPECT TO RESUME DOWN":
   complete_?"ATLAS RESTORED - FREE EXPLORATION":climbing()?"LADDER - KEEP LOOKING AROUND WHILE YOU CLIMB":
-  restored_==7?"RETURN TO THE MINT CAMP TILE AND INSPECT":!(restored_&1)?"CLIMB THE WEST LADDER - DIVERT THE HIGH REGULATOR":
+  restored_==7?(state_.feet>=5&&state_.z>=19?"PUMP RESTORED - FOLLOW THE HIGH WESTERN RETURN":"RETURN TO THE MINT CAMP TILE AND INSPECT"):!(restored_&1)?"CLIMB THE WEST LADDER - DIVERT THE HIGH REGULATOR":
   !(restored_&2)?"INSPECT THE MINERAL INSTRUMENT BELOW THE BRIDGE":"FOLLOW THE EAST TUNNEL TO THE PUMP CHAMBER";
  return s;
 }

@@ -1,11 +1,14 @@
-# Voxel Frontiers 003 — Frontier Lab
+# Voxel Frontiers 004 — Frontier Lab
 
 **Experimental / Draft / HOLD pending applicable physical owner acceptance.**
 
-This isolated successor keeps every Voxel Tangents 001 and Voxel Expeditions 002
-source file and campaign. It adds a connected hydraulic return expedition to
-Sideworld and a genuine two-level volumetric exploration game to the offline
-C++/WebAssembly evaluator. Three default stock-clock ESP32 game images remain
+This 004 successor builds on the preserved final 003 source e4c1ebc0. Crown Return
+adds a connected high western gallery, a genuine two-level rainwell and a physical
+pump-controlled shutter to The Roofed Atlas. The camera DDA advances packed voxel
+addresses incrementally, and the optional research adapter compares elapsed-budget
+cooperative sleeping with the retained every-callback yield policy. Tideworks
+Return, Aviator, Mesa and every Voxel Tangents 001 / Voxel Expeditions 002 campaign
+remain available in the same offline C++/WebAssembly evaluator. Three default stock-clock ESP32 game images remain
 separate. The Roofed Atlas also has an optional, separately linked research image
 with its own resource receipt and physical acceptance boundary. It does not carry
 a production performance or physical touchscreen acceptance claim.
@@ -22,6 +25,8 @@ original completion semantics. The field-recordings page includes actual
 renderer films, lossless native images, ordinary-input traces and measurement
 receipts.
 
+- [Crown Return, compatibility and the 004 continuation](docs/continuation-004/CROWN-RETURN.md)
+- [Cooperative service policy and physical comparison](docs/continuation-004/SERVICE-POLICY.md)
 - [Complete controls and ordinary routes](OPERATOR-GUIDE.md)
 - [Authoring and save contracts](AUTHORING.md)
 - [Source and qualification boundaries](docs/FRONTIERS-QUALIFICATION.md)
@@ -68,8 +73,10 @@ flight, streaming or production target performance.
 The optional CYD adapter uses the same Session, a separate CAV3 NVS namespace,
 two DMA strips and the existing joined row worker. Projection services touch
 acquisition after every four internal rows while mutation remains fenced. Its
-30 cooperative one-tick yields are part of frame time. Their real durations,
-queue gaps, heap margin and displayed cadence must be measured on the board.
+acquisition callbacks remain fixed at 30 per frame. The default 8 ms elapsed-work
+policy sleeps only when its budget is due; serial `s` selects the every-callback
+yield policy. Both use current acquisition checks. Actual yield duration, queue
+gaps, heap margin and displayed cadence must be measured on the board.
 
 ## Flight and Mesa refinements
 
