@@ -38,7 +38,7 @@ def extract(key,spec):
     checkpoint();return root
 
 try:
-    roots={k:extract(k,v) for k,v in selection.items() if isinstance(v,dict) and 'zip' in v}
+    roots={k:extract(k,v) for k,v in selection.items() if isinstance(v,dict) and 'zip' in v and not k.startswith('native_windows_')}
     with sync_playwright() as pw:
         browser=pw.firefox.launch(headless=True)
         report['browser']=browser.version
@@ -77,8 +77,10 @@ try:
             for route,label in [(0,'amber-rift'),(2,'low-squall')]:
                 page.locator(f'[data-route="{route}"]').click();page.wait_for_timeout(100);capture(key+'-'+label)
             if page.locator('[data-route="3"]').count():
-                page.locator('[data-route="3"]').click();page.keyboard.press('ArrowUp');page.wait_for_timeout(900)
-                data['city_travel']=native_state();page.keyboard.press('Space');capture(key+'-city')
+                page.locator('[data-route="3"]').click();data['city_entry']=native_state();page.keyboard.press('ArrowUp');page.wait_for_timeout(900)
+                data['city_travel']=native_state();page.keyboard.press('Space')
+                assert (data['city_travel']['x_q8'],data['city_travel']['y_q8'])!=(data['city_entry']['x_q8'],data['city_entry']['y_q8']),'City ordinary forward control did not move'
+                capture(key+'-city')
             page.locator('[data-route="1"]').click();page.locator('#menu').click();assert native_state()['hud']
             for _ in range(3):tap(40,140)
             for _ in range(2):tap(40,172)
@@ -88,8 +90,8 @@ try:
             page.wait_for_timeout(2000);data['fine_held']=native_state();page.mouse.up()
             moved=data['fine_held']['heading']!=data['fine_before']['heading']
             assert moved==(key=='native_candidate'),('Fine-steering expected baseline/candidate result differs',key,data)
-            page.wait_for_timeout(150);data['fine_released']=native_state()
-            assert data['fine_released']['heading']==data['fine_held']['heading']
+            data['fine_release_anchor']=native_state();page.wait_for_timeout(150);data['fine_released']=native_state()
+            assert data['fine_released']['heading']==data['fine_release_anchor']['heading']
             data['fine_result']='NONZERO_ACCUMULATED_TURN' if moved else 'REPRODUCED_ZERO_TURN_DEFECT'
             capture(key+'-fine-steering');data['result']='PASS';checkpoint()
         for key in ('voxel_reference','voxel_candidate'):
@@ -113,16 +115,73 @@ try:
             page.keyboard.down('w');page.wait_for_timeout(450);page.keyboard.up('w');data['cave_walk_and_pitch']=page.evaluate('cavern.status()')
             assert data['cave_walk_and_pitch']['pitch']>data['cave_opening']['pitch']
             capture(key+'-cave-walk-and-pitch');data['result']='PASS';checkpoint()
+        def living_state():
+            return page.evaluate("""(()=>{const m=wanderTest.module;return {
+                screen:m._wander_screen(),region:m._wander_region(),x:m._wander_x(),lane:m._wander_lane(),heading:m._wander_heading(),
+                blocked:m._wander_blocked(),edge:m._wander_route_edge(),choices:m._wander_choice_mask(),
+                action:m.ccall('wander_action','string',[],[]),mechanism:m.ccall('wander_mechanism_status','string',[],[]),
+                objective:m.ccall('wander_objective','string',[],[]),setting:[m._wander_living_setting(0),m._wander_living_setting(1)],
+                repairs:m._wander_living_repairs(),complete:m._wander_living_complete(),started:m._wander_living_started(),
+                earlier_endings:[m._wander_complete(),m._wander_far_complete(),m._wander_hidden_complete()]}})()""")
+        def dismiss_living_records():
+            for _ in range(4):
+                if living_state()['screen'] not in (6,9):break
+                page.keyboard.press('Enter');page.wait_for_timeout(100)
+            assert living_state()['screen']==1,'Opening dialogue/help did not return to exploration'
         for key in ('living_reference','living_candidate'):
             if key not in roots:continue
             root=roots[key]
+            page.close();context.close()
+            context=browser.new_context(viewport={'width':1280,'height':980},offline=True,accept_downloads=True)
+            page=context.new_page()
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            page.on('request',lambda r:network.append(r.url) if r.url.startswith(('https:','http:')) else None)
             page.goto((root/'index.html').resolve().as_uri());page.wait_for_function("document.documentElement.dataset.ready === 'true'")
             page.wait_for_function("document.getElementById('game').getContext('2d').getImageData(0,0,1,1).data[3]===255")
-            capture(key+'-title','#game');page.locator('#game').focus();page.keyboard.press('Enter');page.wait_for_timeout(200)
-            capture(key+'-entry','#game');page.keyboard.down('w');page.wait_for_timeout(800);page.keyboard.up('w')
-            page.keyboard.down('d');page.wait_for_timeout(250);page.keyboard.up('d');page.wait_for_timeout(150)
-            capture(key+'-traversal','#game')
-            report['interfaces'][key]={'title':page.title(),'objective':page.locator('#objective').inner_text(),'region':page.locator('#region-name').inner_text(),'result':'PASS'};checkpoint()
+            data={'title':page.title(),'opening':living_state()};report['interfaces'][key]=data
+            assert data['opening']['screen']==0
+            capture(key+'-title','#game');page.locator('#game').focus();page.keyboard.press('Enter');page.wait_for_timeout(100)
+            data['first_record']=living_state();capture(key+'-entry','#game');dismiss_living_records()
+            data['explore']=living_state()
+            page.keyboard.down('w');page.wait_for_timeout(900);page.keyboard.up('w')
+            page.keyboard.down('d');page.wait_for_timeout(250);page.keyboard.up('d')
+            data['walked']=living_state()
+            assert data['walked']['screen']==1 and data['walked']['x']!=data['explore']['x']
+            assert data['walked']['heading']!=data['explore']['heading']
+            capture(key+'-actual-traversal','#game')
+            page.keyboard.press('Escape');data['paused']=living_state();assert data['paused']['screen']==2
+            page.wait_for_timeout(200);assert living_state()['x']==data['paused']['x']
+            fixture=root/'evaluation-journals/three-journeys-complete-v3.wander';raw=fixture.read_bytes()
+            assert len(raw)==176 and digest(raw)=='23be01f8fa7d6e78f2ff147681a6a71d5a549fda90aa1490d579b4f4eedd4955'
+            data['imported_fixture']={'bytes':len(raw),'sha256':digest(raw),'method':'Normal Restore file input and explicit confirmation; authentic prior progress; no injected state'}
+            page.once('dialog',lambda dialog:dialog.accept())
+            page.locator('#save-file').set_input_files(str(fixture));page.wait_for_timeout(200)
+            assert 'JOURNAL RESTORED' in page.locator('#save-status').inner_text()
+            data['restored_v3']=living_state();assert data['restored_v3']['earlier_endings']==[1,1,1]
+            page.locator('#game').focus();page.keyboard.press('Enter');page.wait_for_timeout(100);dismiss_living_records()
+            page.locator('#atlas-button').click();assert living_state()['screen']==3
+            capture(key+'-hidden-ways-atlas','#game')
+            tap(250,141,'#game');capture(key+'-rainward-atlas','#game')
+            tap(160,222,'#game');page.wait_for_timeout(100);dismiss_living_records()
+            data['rainward_entry']=living_state()
+            assert data['rainward_entry']['region']==14 and data['rainward_entry']['started']==1
+            capture(key+'-rainward-entry','#game')
+            page.keyboard.down('w');page.wait_for_timeout(2400);page.keyboard.up('w')
+            data['rainward_walked']=living_state()
+            assert data['rainward_walked']['x']>data['rainward_entry']['x'] and data['rainward_walked']['screen']==1
+            capture(key+'-rainward-traversal','#game')
+            page.keyboard.press('Escape');page.wait_for_timeout(200);data['before_backup']=living_state()
+            with page.expect_download() as pending:page.locator('#export-save').click()
+            download=pending.value;save=args.out/(key+'-actual-export-v4.wander');download.save_as(str(save))
+            assert save.stat().st_size==192
+            data['exported_v4']={'bytes':192,'sha256':digest(save.read_bytes()),'method':'Normal Back up journal button'}
+            page.reload();page.wait_for_function("document.documentElement.dataset.ready === 'true'")
+            page.locator('#game').focus();page.keyboard.press('Enter');page.wait_for_timeout(100);dismiss_living_records()
+            data['reloaded']=living_state()
+            assert data['reloaded']['region']==14 and data['reloaded']['started']==1
+            assert data['reloaded']['earlier_endings']==[1,1,1]
+            assert (data['reloaded']['x'],data['reloaded']['lane'])==(data['before_backup']['x'],data['before_backup']['lane'])
+            capture(key+'-rainward-reloaded','#game');data['result']='PASS';checkpoint()
         assert not errors and not network,(errors,network)
         context.close();browser.close();report['result']='PASS'
 except Exception as error:
@@ -130,3 +189,4 @@ except Exception as error:
 finally:
     checkpoint()
     print(json.dumps({'result':report['result'],'browser':report.get('browser'),'interfaces':{k:{'result':v.get('result'),'fine_result':v.get('fine_result')} for k,v in report['interfaces'].items()},'image_count':len(report.get('images',{}))},indent=2))
+

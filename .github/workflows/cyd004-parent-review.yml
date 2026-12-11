@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/cyd004-parent-review.yml'
       - 'docs/continuation-004/review_interfaces.py'
+      - 'docs/continuation-004/review_native_windows.py'
       - 'docs/continuation-004/review-selection.json'
   workflow_dispatch:
 
@@ -57,12 +58,24 @@ jobs:
           run-id: '48636109875'
           github-token: ${{ github.token }}
           path: incoming/living_reference
+      - name: Download preserved native Windows 011 package
+        if: runner.os == 'Windows'
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16449819749'
+          repository: techrote/CYD-WANDERER
+          run-id: '48637321587'
+          github-token: ${{ github.token }}
+          path: incoming/native_windows_reference
       - name: Install pinned offline review browser
         run: |
-          python -m pip install playwright==1.62.0
+          python -m pip install playwright==1.62.0 Pillow==11.3.0
           python -m playwright install --with-deps firefox
       - name: Actual normal-page keyboard, pointer, VIEW, signed travel and fine steering
         run: python docs/continuation-004/review_interfaces.py
+      - name: Downloaded native Windows application through actual windows
+        if: runner.os == 'Windows'
+        run: python docs/continuation-004/review_native_windows.py --selection docs/continuation-004/review-selection.json
       - name: Retain actual images, states and adverse results
         if: always()
         uses: actions/upload-artifact@v4
@@ -70,7 +83,9 @@ jobs:
           name: parent-review-${{ matrix.os }}-${{ github.sha }}
           path: |
             parent-review/*.png
+            parent-review/*.wander
             parent-review/review.json
+            parent-review/native-windows/
           if-no-files-found: warn
 
   publish-evidence:
@@ -104,7 +119,7 @@ jobs:
           target.mkdir(parents=True)
           count=0
           for p in src.rglob('*'):
-              if p.is_file() and (p.suffix=='.png' or p.name=='review.json'):
+              if p.is_file() and (p.suffix in ('.png','.wander','.json','.log')):
                   dest=target/p.relative_to(src);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest);count+=1
           (target/'SOURCE.json').write_text(json.dumps({'run':os.environ['REVIEW_RUN'],'review_source':os.environ['REVIEW_SOURCE'],'files':count,'physical_acceptance':'NOT RUN'},indent=2)+'\n')
           PY

@@ -1,5 +1,5 @@
 {
-  "format": 1,
+  "format": 2,
   "purpose": "Independent normal-page review of the preserved products and any explicitly selected successor; no physical device access.",
   "native_reference": {
     "repository": "techrote/CYD-WANDERER",
@@ -27,5 +27,14 @@
   },
   "native_candidate": null,
   "voxel_candidate": null,
-  "living_candidate": null
+  "living_candidate": null,
+  "native_windows_reference": {
+    "repository": "techrote/CYD-WANDERER",
+    "run": 48637321587,
+    "artifact": 16449819749,
+    "zip": "WANDERER-011-Windows.zip",
+    "sha256": "6ba9cc790c2d07c4db388eb01805d50f7e91321b48da22d9c0d7772d5c8f7e47",
+    "commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0"
+  },
+  "native_windows_candidate": null
 }
