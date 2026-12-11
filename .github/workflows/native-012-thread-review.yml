@@ -1,0 +1,37 @@
+name: Native012 focused thread review
+
+on:
+  push:
+    branches: [research/native-012-thread-review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frozen-source-actual-workers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          ref: 38d90e7ac1bfb149c77f94e0fc65c147fb64da58
+          path: subject
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct frozen selected product without editing it
+        run: python subject/wanderer-012/reconstruct.py --output engine
+      - name: Instrument actual worker execution and exact moving-scene comparison
+        run: python harness/research/native-012-thread-review/review.py --subject subject --engine engine --out evidence
+      - name: Preserve results including unsupported runtimes and adverse logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native012-thread-review
+          path: |
+            evidence/*.json
+            evidence/*.log
+          if-no-files-found: error
