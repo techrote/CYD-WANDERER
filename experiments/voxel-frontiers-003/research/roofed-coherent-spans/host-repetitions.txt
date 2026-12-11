@@ -1,0 +1,18 @@
+127 routed camera poses; actual game occupancy and public DDA reference
+Host timing (ray + UV only): public DDA 46.98 ms, gated block-8 44.13 ms; consumed 263592230/263592225
+block= 4 pixels=2438400 cert=1665728 (68.312%) interior=832864 (34.156%) reject=193168 identity_mismatch=0 texel_mismatch=1 max_depth_or_uv=0.000003420
+block= 8 pixels=2438400 cert=1120192 (45.940%) interior=840144 (34.455%) reject=164776 identity_mismatch=0 texel_mismatch=0 max_depth_or_uv=0.000001907
+block=16 pixels=2438400 cert=572608 (23.483%) interior=501032 (20.548%) reject=116612 identity_mismatch=0 texel_mismatch=0 max_depth_or_uv=0.000001907
+block=32 pixels=2438400 cert=247136 (10.135%) interior=231690 (9.502%) reject=68477 identity_mismatch=0 texel_mismatch=0 max_depth_or_uv=0.000001907
+127 routed camera poses; actual game occupancy and public DDA reference
+Host timing (ray + UV only): public DDA 50.69 ms, gated block-8 45.13 ms; consumed 263592230/263592225
+block= 4 pixels=2438400 cert=1665728 (68.312%) interior=832864 (34.156%) reject=193168 identity_mismatch=0 texel_mismatch=1 max_depth_or_uv=0.000003420
+block= 8 pixels=2438400 cert=1120192 (45.940%) interior=840144 (34.455%) reject=164776 identity_mismatch=0 texel_mismatch=0 max_depth_or_uv=0.000001907
+block=16 pixels=2438400 cert=572608 (23.483%) interior=501032 (20.548%) reject=116612 identity_mismatch=0 texel_mismatch=0 max_depth_or_uv=0.000001907
+block=32 pixels=2438400 cert=247136 (10.135%) interior=231690 (9.502%) reject=68477 identity_mismatch=0 texel_mismatch=0 max_depth_or_uv=0.000001907
+127 routed camera poses; actual game occupancy and public DDA reference
+Host timing (ray + UV only): public DDA 48.82 ms, gated block-8 47.01 ms; consumed 263592230/263592225
+block= 4 pixels=2438400 cert=1665728 (68.312%) interior=832864 (34.156%) reject=193168 identity_mismatch=0 texel_mismatch=1 max_depth_or_uv=0.000003420
+block= 8 pixels=2438400 cert=1120192 (45.940%) interior=840144 (34.455%) reject=164776 identity_mismatch=0 texel_mismatch=0 max_depth_or_uv=0.000001907
+block=16 pixels=2438400 cert=572608 (23.483%) interior=501032 (20.548%) reject=116612 identity_mismatch=0 texel_mismatch=0 max_depth_or_uv=0.000001907
+block=32 pixels=2438400 cert=247136 (10.135%) interior=231690 (9.502%) reject=68477 identity_mismatch=0 texel_mismatch=0 max_depth_or_uv=0.000001907
