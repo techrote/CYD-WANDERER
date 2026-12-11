@@ -181,7 +181,7 @@ def web(args):
                 '-sALLOW_MEMORY_GROWTH=0', '-sINITIAL_MEMORY=16777216',
                 '-sSTACK_SIZE=131072', "-sEXPORTED_RUNTIME_METHODS=['cwrap']",
                 '-o', out / 'tangents.js'])
-    run(emxx + ['-std=c++17', '-O3', '-fno-fast-math', '-ffp-contract=off', '-I.',
+    run(emxx + ['-std=c++17', '-O3', '-fno-fast-math', '-ffp-contract=off', '-I.', '-Ivendor/visions/include',
                 'cavern/cavern.cpp', 'cavern/web.cpp', '--no-entry', '-sMODULARIZE=1',
                 '-sEXPORT_NAME=createCavern', '-sENVIRONMENT=web', '-sFILESYSTEM=0',
                 '-sSINGLE_FILE=1', '-sALLOW_MEMORY_GROWTH=0', '-sINITIAL_MEMORY=16777216',

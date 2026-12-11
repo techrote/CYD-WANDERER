@@ -1,0 +1,37 @@
+# Roofed 008 selective extraction — Draft/HOLD
+
+## Selected base and scope
+
+The only base is Frontiers #6 at `d830740d24ecd5405d8491469dba0b25e634b03a`, tree `53878ffbd48dfea922ca06c543ccde8edd56f0fb`. The branch carries only the joined four-row projection and strip-overlap mechanics derived from the retained Roofed 008 lineage. Both options boot off and are independently enabled with serial `v` and `b`. The existing default palette, voxel geometry, progression, input mapping, BOOT pause behavior, HUD, save namespace, 40 MHz clock and ordinary firmware targets remain the frozen #6 definitions.
+
+The #6 to historical008 diff includes 34 files, 2,396 additions and 30 deletions, including distinct shading, controls, diagnostic clock probes, documentation and historical binary data. Green historical008 evidence is not blanket admission of that ancestry. There is no profiler, 80 MHz switch, surface art or warm/cool option in this selective image.
+
+| Decision | Exact source | Reason and consumers |
+| --- | --- | --- |
+| reuse selectively | `225fa82` joined row design, `9d39029` strip design, frozen final source `738985df0dd2dbcb73e22ba2d0d1985ff9c7f600` | Roofed `Cavern`, `Session`, real board adapter; source rewrite keeps original `rayColor` and four-row acquisition cadence. |
+| isolate | Historical008 `738985df0dd2dbcb73e22ba2d0d1985ff9c7f600`, tree `29cac65e708a6e7ce023f02482317ab1066135f0` | Preserve full shader/BOOT/probe build as its own comparison image; do not mix its acceptance into selective source. |
+| isolate | Warm/cool009 `7c60facb13d1e231f5d9c6dae0314ba02574874e`, tree `674923b134238fd92a7559b88b1d6932c645901c` | Depends on 008 surface/Gouraud palette infrastructure; cannot be described as an independent performance commit. |
+| defer | 010 profiling, 011 textures, 012 coherent spans | Separate research source and evidence; no normal-firmware profiler admission. |
+| reject from infrastructure move | Lighting, world art, BOOT/HUD semantics, clock probes | Changed behavior and visual output require their own opt-in review. |
+
+The Cavern web build gains its missing vendor include path because the selective projection now consumes the existing `visions::ComputeExecutor` contract. This build flag is a real consumer dependency, not a new shared renderer.
+
+## Evidence boundaries
+
+Before the cloud executor went offline, separately compiled frozen #6 and the first local extraction completed 106 sampled frames over three full routes with identical combined RGB565/ray/save digest `dbb59c4cb326c3f4`. Threaded projection, modeled borrowed-DMA-buffer ownership, odd strips and aborted-frame recovery passed that local witness. This does **not** qualify the later published commit: the final adapter switch checks, binary-transcript comparator, web include path and workflow were prepared after the outage. Fresh CI must qualify the exact published head.
+
+The workflow explicitly checks out the PR head. Its event SHA may be GitHub's synthetic merge SHA; actual source SHA and tree, build receipts and artifact names preserve that distinction. Each of frozen006, historical008 and candidate008 is compiled independently with PlatformIO 6.1.18 and the versions fixed in that source's `platformio.ini`. The package validates the actual app partition, source input hashes, embedded source identity, linked ELF definitions, and fresh ZIP contents. New binaries are **PHYSICAL NOT RUN**, including reference-source rebuilds.
+
+Historical board evidence stays in its original source:
+- [008 COM9 report at dc71bc0](https://github.com/techrote/CYD-WANDERER/blob/dc71bc0a3dc4fbe94d600492d7f5dcf3bd7bfc8a/experiments/voxel-frontiers-003/docs/roofed-atlas-perf/COM9-SURFACE-008.md): approximately 12.47 FPS at one matched loaded Gouraud pose, 40 MHz; not a whole-route acceptance or a timing result for this selective grid image.
+- [009 COM9 report at 8e86052](https://github.com/techrote/CYD-WANDERER/blob/8e860525651792c26ad19507954519c7d17e31ed/experiments/voxel-frontiers-003/docs/roofed-atlas-perf/COM9-ACCENT-009.md): exact flash/readback and owner lamp sighting; camera moved during the enabled window, so no matched-pose performance comparison.
+- Historical 008 app SHA-256: `16f2a36939fa7c669ee458fac7d0dc81d86fd1a6ac458079d279bb425ec3cd3f`, 474,480 bytes.
+- Historical 009 app SHA-256: `3377f7d67a330c42de64e291b9d3a80671c8cbba617ada875052847ba0261928`, 475,536 bytes.
+
+## Review, physical comparison and rollback
+
+Review this narrow performance-path PR against the exact frozen #6 base, before considering 009. Retain Draft/HOLD until exact-head CI, independent review and owner physical acceptance. Native012 remains its own stack.
+
+A future authorized #9 session must identify the actual board and preserve its accepted application plus overwritten span first. Use the candidate's own package receipt and SHA-256. Compare default/reference, v only, b only, then v+b in paired order at identical camp, close-wall, grazing, long-view, ladder, room-restore and moving-turn poses. Keep 40 MHz, fixed render size, the same display/HUD/input conditions and sparse telemetry. Require no RGB565/scene/save drift, no stale or unintended motion, no queue drops, no worse touch service gaps or optical seams, and no recurring hitch. Roofed ambitions remain 12 FPS with 10 FPS floor for accepted ambitious routes; retain below-floor true-3D research with its measured failure.
+
+On any corruption, gesture regression, persistent seam/hitch or unsafe save behavior, restore the exact pre-test app bytes and read back their hash. Reboot disables v/b; source rollback is `d830740d24ecd5405d8491469dba0b25e634b03a`. Do not claim a newly compiled same-source binary is the historical rollback image. Issue #10's edge-look proposal is not implemented here.

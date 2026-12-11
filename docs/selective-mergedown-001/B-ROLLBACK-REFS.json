@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "captured_before_local_edits": true,
+  "local_capture_commit": "6f13ea1",
+  "disposition": "Draft/HOLD",
+  "new_binary_physical_status": "PHYSICAL NOT RUN",
+  "refs": {
+    "roofed_base_006": {
+      "commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb"
+    },
+    "historical_surface008": {
+      "commit": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+      "tree": "29cac65e708a6e7ce023f02482317ab1066135f0",
+      "app_sha256": "16f2a36939fa7c669ee458fac7d0dc81d86fd1a6ac458079d279bb425ec3cd3f",
+      "app_bytes": 474480
+    },
+    "historical_accent009": {
+      "commit": "7c60facb13d1e231f5d9c6dae0314ba02574874e",
+      "tree": "674923b134238fd92a7559b88b1d6932c645901c",
+      "app_sha256": "3377f7d67a330c42de64e291b9d3a80671c8cbba617ada875052847ba0261928",
+      "app_bytes": 475536
+    }
+  },
+  "rollback_note": "Exact source references are independent. Never substitute a rebuilt binary for a historical image hash. Original acceptance reports remain unchanged at their historical commits."
+}

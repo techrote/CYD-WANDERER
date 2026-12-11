@@ -8,6 +8,7 @@ namespace tangents::cavern {
 // world gesture supplies independent yaw/drive; footer regions own pitch/action.
 class Session {
  Cavern game_{};InputRouter input_{};uint32_t phase_=0,dropped_=0;
+ Cavern::Projection* banded_=nullptr;
  bool paused_=false,frame_=false,help_=false,restartArmed_=false;
  void command(UiCommand c){
   if(c==UiCommand::None)return;
@@ -34,10 +35,20 @@ public:
  void speed(float value){if(!frame_){game_.cruiseSpeed(value);input_.fence();}}
  bool save(uint8_t* p,size_t n)const{return game_.exportProgress(p,n);}
  bool load(const uint8_t* p,size_t n){if(frame_)return false;if(!game_.importProgress(p,n))return false;phase_=0;input_.fence();return true;}
- bool beginFrame(float a,void (*service)(void*)=nullptr,void* context=nullptr){if(frame_)return false;frame_=true;game_.prepare(paused_?1:a,service,context);return true;}
- void endFrame(){frame_=false;}
+ bool beginFrame(float a,void (*service)(void*)=nullptr,void* context=nullptr,visions::ComputeExecutor* compute=nullptr){if(frame_)return false;frame_=true;game_.prepare(paused_?1:a,service,context,compute);return true;}
+ bool beginBandedFrame(Cavern::Projection& projection,float a,void (*service)(void*)=nullptr,void* context=nullptr,visions::ComputeExecutor* compute=nullptr){
+  if(frame_)return false;
+  frame_=true;banded_=&projection;game_.startProjection(projection,paused_?1:a,service,context,compute);return true;
+ }
+ bool projectDisplayRowsThrough(int end){
+  if(!frame_||!banded_||end<0||end>Height)return false;
+  const auto need=unsigned(end+1)/2;
+  game_.projectThrough(*banded_,need);return banded_->readyRows()>=need;
+ }
+ bool projectionComplete()const{return frame_&&(!banded_||banded_->readyRows()==Cavern::RenderHeight);}
+ void endFrame(){banded_=nullptr;frame_=false;}
  void renderRow(int y,int x,int n,uint16_t* out)const{
-  if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x)return;
+  if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x||(banded_&&unsigned(y/2)>=banded_->readyRows()))return;
   game_.renderRow(y,x,n,out);using namespace overlay;
   constexpr auto panel=rgb565(7,18,27),ink=rgb565(211,234,225),mint=rgb565(116,231,183);
   const auto s=game_.status();

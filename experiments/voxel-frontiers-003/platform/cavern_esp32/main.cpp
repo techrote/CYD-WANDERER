@@ -3,6 +3,7 @@
 #include "progress_store.hpp"
 #include "service_budget.hpp"
 #include "../../common/resources.hpp"
+#include "../../cavern/strip_projection.hpp"
 #include "visions/display/esp32.h"
 #include <esp_heap_caps.h>
 #include <esp_timer.h>
@@ -39,6 +40,11 @@ tangents::cavern_board::ServiceBudget serviceBudget;
 // This optional image remains research. Serial 's' retains the qualified 003
 // every-callback delay for a same-image, same-pose physical comparison.
 bool legacyProjectionService = false;
+// Explicit A/B switches keep the #6 boot behavior and exact grid renderer.
+// One joined worker is reused sequentially for projection and conversion.
+bool projectionParallelRequested=false,bandedProjectionRequested=false;
+bool lastProjectionParallel=false,lastBandedProjection=false;
+unsigned lastProjectionStrips=0;
 uint32_t yieldUs = 0, queueHighWater = 0;
 uint32_t acquiredSamples = 0, projectionAcquisitions = 0;
 tangents::board::TouchSample queue[tangents::board::TouchQueueCapacity];
@@ -88,7 +94,7 @@ void poll(void*) {
   if (occupied > queueHighWater) queueHighWater = occupied;
 }
 void projectionService(void*) {
-  const uint32_t start = micros();
+  const uint32_t start = micros(), beforeAcquisition=acquiredSamples;
   poll(nullptr);
   // Work remains bounded at four rows. The elapsed budget includes computation
   // and acquisition, but excludes the preceding sleep. A slow chunk yields at
@@ -103,6 +109,7 @@ void projectionService(void*) {
     // waking; queue-only ownership and overflow fencing remain unchanged.
     poll(nullptr);
   }
+  projectionAcquisitions+=acquiredSamples-beforeAcquisition;
   ++serviceCalls; serviceUs += micros() - start;
 }
 void dispatch() {
@@ -149,6 +156,9 @@ void status() {
     unsigned(sizeof(Session)), unsigned(sizeof(tangents::cavern::Cavern)),
     worker.ready() ? "true" : "false", worker.stackHighWaterBytes(),
     parallelRows && worker.ready() ? "true" : "false");
+  Serial.printf("{\"type\":\"cavern-projection-path\",\"parallel_requested\":%s,\"parallel_last_present\":%s,\"banded_requested\":%s,\"banded_last_present\":%s,\"strips\":%u}\n",
+    projectionParallelRequested?"true":"false",lastProjectionParallel?"true":"false",
+    bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips);
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
@@ -183,7 +193,7 @@ void setup() {
   rd = wr = 0; overflow = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
   Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
-  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service; restart uses the two-tap touch menu");
+  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | v projection worker | b banded projection; restart uses the two-tap touch menu");
   status();
 }
 void loop() {
@@ -198,22 +208,33 @@ void loop() {
     const char c = char(Serial.read());
     if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
     else if (c == 's') legacyProjectionService = !legacyProjectionService;
+    else if (c == 'v') projectionParallelRequested = !projectionParallelRequested;
+    else if (c == 'b') bandedProjectionRequested = !bandedProjectionRequested;
   }
   inputDispatchUs = micros() - inputStart;
   const uint32_t now = micros(); game->advance(now - lastUs); lastUs = now;
   simulationUs = micros() - now;
-  serviceUs = serviceCalls = yieldUs = 0;
+  serviceUs = serviceCalls = yieldUs = projectionAcquisitions = 0;
   const uint32_t projectionStart = micros();
-  const uint32_t acquisitionStart = acquiredSamples;
   serviceBudget.begin(projectionStart);
-  if (!game->beginFrame(game->alpha(), projectionService, nullptr)) { fail("Frame lifecycle rejected entry"); return; }
+  const bool projectionParallel=projectionParallelRequested&&worker.ready();
+  const bool banded=bandedProjectionRequested;
+  auto* compute=projectionParallel?static_cast<visions::ComputeExecutor*>(&worker):nullptr;
+  tangents::cavern::Cavern::Projection projection;
+  const bool began=banded?game->beginBandedFrame(projection,game->alpha(),projectionService,nullptr,compute):
+    game->beginFrame(game->alpha(),projectionService,nullptr,compute);
+  if(!began){fail("Frame lifecycle rejected entry");return;}
   projectionUs = micros() - projectionStart;
-  projectionAcquisitions = acquiredSamples - acquisitionStart;
   auto& rows = parallelRows && worker.ready() ?
     static_cast<visions::display::RowExecutor&>(worker) : static_cast<visions::display::RowExecutor&>(serialRows);
-  const bool ok = pipeline.present(scene, {palette, {}, -1}, sink, rows, stats,
-    {visions::display::esp32Micros, nullptr}, nullptr, {poll, nullptr});
+  tangents::cavern::StripProjection pull(*game,rows);
+  auto& executor=banded?static_cast<visions::display::RowExecutor&>(pull):rows;
+  const bool presented=pipeline.present(scene,{palette,{},-1},sink,executor,stats,
+    {visions::display::esp32Micros,nullptr},nullptr,{poll,nullptr});
+  const bool ok=presented&&(!banded||(pull.valid&&game->projectionComplete()));
+  projectionUs+=uint32_t(pull.projectionUs);
   game->endFrame();
+  lastProjectionParallel=projectionParallel;lastBandedProjection=banded;lastProjectionStrips=pull.successfulStrips;
   if (!ok) { fail("Display transfer stopped safely"); return; }
   ++frames;
   const uint32_t completed = micros(); intervalUs = lastPresentUs ? completed - lastPresentUs : 0; lastPresentUs = completed;
