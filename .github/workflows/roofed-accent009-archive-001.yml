@@ -1,0 +1,91 @@
+name: Roofed 009 — frozen visual archive and separate image
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/voxel-frontiers-003/**'
+      - '.github/workflows/roofed-accent009-archive-001.yml'
+      - 'docs/selective-mergedown-001/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roofed009-archive-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+
+env:
+  PLATFORMIO_SETTING_ENABLE_TELEMETRY: 'no'
+  PLATFORMIO_SETTING_CHECK_PLATFORMIO_INTERVAL: '0'
+
+jobs:
+  native-visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7c60facb13d1e231f5d9c6dae0314ba02574874e
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record exact visual source rather than wrapper event SHA
+        run: |
+          test "$(git rev-parse HEAD)" = "7c60facb13d1e231f5d9c6dae0314ba02574874e"
+          git rev-parse HEAD HEAD^{tree}
+      - name: Original accent restores off pixels and preserves rays, glyphs and journal
+        working-directory: experiments/voxel-frontiers-003
+        run: |
+          mkdir -p build/archive009
+          g++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off -pthread -I. -Ivendor/visions/include tests/cavern_accent.cpp cavern/cavern.cpp -o build/archive009/accent
+          build/archive009/accent build/archive009/accent.ppm | tee build/archive009/accent.log
+          g++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off -pthread -I. -Ivendor/visions/include tests/cavern_strip_overlap.cpp cavern/cavern.cpp vendor/visions/src/pipeline.cpp -o build/archive009/strips
+          build/archive009/strips | tee build/archive009/strips.log
+      - name: Actual historical adapter and save transport
+        working-directory: experiments/voxel-frontiers-003
+        run: python tools/test_cavern_adapter.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed009-native-source7c60-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/archive009
+            experiments/voxel-frontiers-003/build/cavern-adapter-native
+
+  frozen-firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: handoff
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/checkout@v4
+        with:
+          path: driver
+          ref: 634b4686dcc6a03a96eec3d1f661dad17c66cb02
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          ref: 7c60facb13d1e231f5d9c6dae0314ba02574874e
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: roofed-selective-pio-6.1.18-esp32-7.1.3-${{ runner.os }}
+      - run: python -m pip install platformio==6.1.18
+      - name: Compile frozen009 source as its own optional image
+        working-directory: source/experiments/voxel-frontiers-003
+        run: pio run -e cyd-cavern-research
+      - name: Verify source, actual app partition, linked exclusions and ZIP readback
+        run: |
+          python driver/experiments/voxel-frontiers-003/tools/package_selective_firmware.py --source source --label historical009 --nm "$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-nm" --output packages/historical009
+          cp handoff/docs/selective-mergedown-001/B-009-ARCHIVE.md packages/historical009/START-HERE-009.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed009-firmware-source7c60-${{ github.event.pull_request.head.sha || github.sha }}
+          path: packages/historical009
