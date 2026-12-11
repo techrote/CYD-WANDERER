@@ -1,0 +1,36 @@
+name: Roofed Atlas bounded depth-cue research
+on:
+  push:
+    branches: [research/roofed-atlas-depth-cues-004]
+    paths:
+      - .github/workflows/roofed-atlas-depth-cues-004.yml
+      - research/roofed-atlas-depth-cues-004/run_visual.py
+      - research/roofed-atlas-depth-cues-004/capture.cpp
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check available disk
+        run: df -h . "$RUNNER_TEMP"
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare same-geometry visual hypotheses
+        run: python3 research/roofed-atlas-depth-cues-004/run_visual.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed-atlas-depth-cue-counterfactual
+          path: research/roofed-atlas-depth-cues-004/
+      - name: Preserve only isolated research evidence
+        run: |
+          git config user.name 'Volumetric visual research'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -f research/roofed-atlas-depth-cues-004
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve actual same-geometry depth-cue comparisons'
+            git push origin HEAD:refs/heads/research/roofed-atlas-depth-cues-004
+          fi
