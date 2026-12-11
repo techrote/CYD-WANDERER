@@ -1,0 +1,114 @@
+name: Selective mergedown - independent qualification and custody
+on:
+  push:
+    branches: ['research/selective-qualification-001']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: selective-independent-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  independent-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact-source baseline and candidate; every affected host consumer
+        env:
+          CXX: g++-13
+        run: python tools/selective_independent/core.py --candidate 634b4686dcc6a03a96eec3d1f661dad17c66cb02 --candidate-tree ff46330264a2cd93c9eeb6f47544e44c1df5e8fc --output qualification/core
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selective-independent-core-${{ github.sha }}
+          path: |
+            qualification/core/RESULT.json
+            qualification/core/*.log
+            qualification/core/receipts
+          if-no-files-found: error
+  historical-custody-and-native-evaluator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps firefox chromium
+      - name: Download exact historical bytes, verify checksums and ELF, execute offline WASM
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/selective_independent/custody.py --output qualification/custody
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selective-independent-custody-${{ github.sha }}
+          path: |
+            qualification/custody/custody.json
+            qualification/custody/native012-isolation.json
+            qualification/custody/native012-symbols.txt
+            qualification/custody/native012-firefox
+            qualification/custody/native012-chromium
+          if-no-files-found: error
+  candidate-wasm-consumers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 634b4686dcc6a03a96eec3d1f661dad17c66cb02
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate candidate head and tree
+        run: |
+          test "$(git rev-parse HEAD)" = 634b4686dcc6a03a96eec3d1f661dad17c66cb02
+          test "$(git rev-parse HEAD^{tree})" = ff46330264a2cd93c9eeb6f47544e44c1df5e8fc
+      - name: Install pinned Emscripten
+        run: |
+          git init "${RUNNER_TEMP}/selective-emsdk"
+          git -C "${RUNNER_TEMP}/selective-emsdk" remote add origin https://github.com/emscripten-core/emsdk.git
+          git -C "${RUNNER_TEMP}/selective-emsdk" fetch --depth 1 origin 3d6d8ee910466516a53e665b86458faa81dae9ba
+          git -C "${RUNNER_TEMP}/selective-emsdk" checkout --detach FETCH_HEAD
+          "${RUNNER_TEMP}/selective-emsdk/emsdk" install 3.1.74
+          "${RUNNER_TEMP}/selective-emsdk/emsdk" activate 3.1.74
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps firefox chromium
+      - name: Build actual C++ native references and both WASM modules
+        working-directory: experiments/voxel-frontiers-003
+        env:
+          CXX: g++-13
+        run: |
+          python tools/build.py host
+          python tools/build.py web --emxx "${RUNNER_TEMP}/selective-emsdk/upstream/emscripten/em++"
+      - name: Original routes and Roofed controls in both real browsers
+        working-directory: experiments/voxel-frontiers-003
+        run: |
+          python tools/test_browser_expeditions.py --browser firefox
+          python tools/test_browser_frontiers.py --browser firefox
+          python tools/test_browser_expeditions.py --browser chromium
+          python tools/test_browser_frontiers.py --browser chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selective-independent-wasm-634b4686-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/web/build-receipt.json
+            experiments/voxel-frontiers-003/build/browser-firefox
+            experiments/voxel-frontiers-003/build/browser-chromium
+            experiments/voxel-frontiers-003/build/frontier-browser-firefox
+            experiments/voxel-frontiers-003/build/frontier-browser-chromium
+          if-no-files-found: error
+
