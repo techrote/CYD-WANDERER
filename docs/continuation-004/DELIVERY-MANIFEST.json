@@ -219,7 +219,9 @@
         "partitions": "0x8000",
         "boot_app0": "0xe000",
         "application": "0x10000"
-      }
+      },
+      "performance_scope": "Setup-only equivalent-pixel checkpoint comparison; moving cost is tick + projection + RGB565 row rendering combined, not isolated projection.",
+      "rollback": "Qualified Rainward003 reads the full192-byte v4 journal. Only a genuine pre-Rainward v3 reader needs the deliberate Hidden Ways-only176-byte export."
     }
   ],
   "independent_parent_review": {

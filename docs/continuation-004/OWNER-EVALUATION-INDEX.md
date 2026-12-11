@@ -68,7 +68,7 @@ Independent old/new geometry admission found zero old air cells becoming solid a
 
 Rainward's existing shared water network now has clearer upstream supply, three reservoir levels, wet-bank/channel cues, receiving-basin states and a visible distinction between **live cyan supply** and **permanent green repairs**. Calm mode preserves restoration clues while freezing ambient animation.
 
-Column and sky-row reuse reduce meaningful preparation and projection work in the six routed reaches. The application remains **571,424 bytes**, retaining the stricter **573,440-byte project gate and 2,016-byte margin**.
+Column and sky-row reuse reduce landscape generation and RGB565 row-rendering work in the six routed reaches. The moving-view result measures tick, projection and row rendering together. The application remains **571,424 bytes**, retaining the stricter **573,440-byte project gate and 2,016-byte margin**.
 
 This is a deeper refinement of the existing adventure. It retains sixteen reaches, four complete journeys, all nine water configurations, both valid repair orders, earlier discoveries and endings, the 192-byte v4 journal and v1/v2/v3 imports. No speculative fifth expedition, new save era or image buffer was added.
 
@@ -168,7 +168,7 @@ These are matched **host work measurements**, not ESP32 FPS estimates. No physic
 | --- | --- | --- |
 | Native Forest exact projection table | Paired median ratios **0.892925 REF** and **0.912201 FIX**, about **10.7% / 8.8% lower host projection cost** | FIX maximum worsened from 138.407 to **150.466 µs**. Selected FIX had **3.18% paired-median overhead** in the separate 512-pose visibility study; REF stays default. |
 | Cave packed-address traversal on identical Crown Return geometry | **0.881515 median**, about **11.8% lower host projection cost**, over 2,716 pairs | p95 ratio **1.039325**, p99 **1.266434**, worst **2.448150**; **226 slower pairs** retained. |
-| Living six routed reaches, setup-only equivalent pixels | Moving forward/reverse/steering roughly **17–20% lower CPU cost**; Rainward moving roughly **15–17% lower** | Whole sixteen-reach results were mixed, approximately −2.6% to +1.2% across order/population; untouched ten reaches were roughly 1–2.4% slower. No universal renderer speedup. |
+| Living six routed reaches, setup-only equivalent pixels | Moving forward/reverse/steering **combined tick + projection + RGB565 rows** roughly **17–20% lower CPU cost**; Rainward moving roughly **15–17% lower** | Whole sixteen-reach results were mixed, approximately −2.6% to +1.2% across order/population; untouched ten reaches were roughly 1–2.4% slower. No universal renderer speedup. |
 
 Native's comparison covers 117,964,800 equal pixels, 575,360 scalar height checks, equivalent terrain samples and 360,165 sprite-column checks. The immutable table uses flash rather than new RAM. An additional ray-recurrence experiment did not consistently improve both modes and remains rejected.
 
@@ -192,7 +192,7 @@ Application changes from qualified predecessors are **+6,432 bytes Native**, **+
 
 Living retains the full **192-byte v4 journal** and imports complete **96-byte v1, 144-byte v2 and 176-byte v3** records. The production boot-slot regression witness for genuine176-byte v3 records remains. Mixed-slot newest selection, corrupt-current fallback, semantic validation and all four endings survive reversible water changes.
 
-For a rollback to a v3 reader, use **Export Hidden Ways only** and keep a separate full v4 backup. The deliberate176-byte downgrade preserves the first three journeys and relocates later-region travel to Meridian camp; it omits Rainward by design. Earlier explicit exports retain their own reader semantics. Browser backup/restore is separate from physical serial/NVS transfer.
+**Rollback from Living004 to the preserved Rainward003 uses the full192-byte v4 backup; both readers support that format.** For a rollback to a genuine pre-Rainward v3 reader, use **Export Hidden Ways only** and keep a separate full v4 backup. The deliberate176-byte downgrade preserves the first three journeys and relocates later-region travel to Meridian camp; it omits Rainward by design. Earlier explicit exports retain their own reader semantics. Browser backup/restore is separate from physical serial/NVS transfer.
 
 Voxel retains the64-byte journal and authored checkpoint indices. Seventy-one genuine final003 route journals import in the candidate. The separate32-state compatibility experiment checks the changed volume with unchanged collision and validator contracts; its generated protocol records are not mislabeled as ordinary-play saves.
 
