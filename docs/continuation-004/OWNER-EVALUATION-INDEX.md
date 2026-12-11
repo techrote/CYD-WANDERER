@@ -21,13 +21,13 @@ The interrupted 003 handoff is complete. Its three qualified products remain ava
 | Selected product | Primary owner download | Start here |
 | --- | --- | --- |
 | **WANDERER native 012** | [Standalone Windows explorer and matching browser](https://github.com/techrote/CYD-WANDERER/actions/runs/48683779544/artifacts/16474080015) | Extract the outer Actions archive, then **WANDERER-012-Windows.zip**. Run **000PLAY.bat** for the actual native Windows application. Its matching offline browser launcher and gameplay gallery are included. |
-| **Voxel Frontiers 004** | [Offline browser portfolio and three-game firmware](https://github.com/techrote/CYD-WANDERER/actions/runs/48679731637/artifacts/16471651541) | Extract **CYD-VOXEL-FRONTIERS-004-BROWSER.zip** completely, run **000PLAY.bat**, then choose **Explore The Roofed Atlas** for Crown Return or Tideworks for Sideworld. |
+| **Voxel Frontiers 004** | [Offline browser portfolio and three-game firmware](https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/artifacts/16476134911) | Extract **CYD-VOXEL-FRONTIERS-004-BROWSER.zip** completely, run **000PLAY.bat**, then choose **Explore The Roofed Atlas** for Crown Return or Tideworks for Sideworld. |
 | **Living Landscapes 004** | [CYD-WANDER-Browser-004-a290b78f8fd3.zip](https://chatgpt.com/library?file_id=libfile_3dc4aeb72f5c8191a3c33c16d2b8c212&account_id=personal) · [hosted artifact](https://github.com/techrote/CYD-WANDER/actions/runs/48679193811/artifacts/16469819157) | Extract completely and run **000PLAY.bat**. Start a fresh journey, or use the included genuine v3 evaluation journal to enter Rainward immediately. |
 
 Additional complete firmware/source packages:
 
 - **Native 012:** [experimental firmware, actual ELF, full direct-donor reconstruction, browser and rollback references](https://github.com/techrote/CYD-WANDERER/actions/runs/48683779544/artifacts/16471579701).
-- **Roofed Atlas 004:** [separate optional CYD research image, ELF, reconstruction and physical procedure](https://github.com/techrote/CYD-WANDERER/actions/runs/48679731637/artifacts/16472195661). The standard voxel firmware archive contains Aviator, Sideworld and Mesa; the cave image is intentionally separate.
+- **Roofed Atlas 004:** [separate optional CYD research image, ELF, reconstruction and physical procedure](https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/artifacts/16476059547). The standard voxel firmware archive contains Aviator, Sideworld and Mesa; the cave image is intentionally separate.
 - **Living 004:** [CYD-WANDER-004-a290b78f8fd3.zip](https://chatgpt.com/library?file_id=libfile_5be94e0c6e5881918ac62924ea166ef1&account_id=personal) · [hosted firmware/source artifact](https://github.com/techrote/CYD-WANDER/actions/runs/48679193811/artifacts/16471640926).
 
 Actions downloads may require GitHub sign-in. Once extracted, all browser games run their actual C++/WASM offline in Firefox or Chromium, without a server, account or asset download. Voxel Frontiers and Living Landscapes use browser launchers on Windows; only native WANDERER additionally supplies a standalone Windows executable. Opening these evaluators performs no board operation.
@@ -60,9 +60,13 @@ The optional cave adapter retains touch acquisition every four internal rows whi
 
 Tideworks' post-ending water reversals, contextual camp ending panel, 64-byte journal, Aviator's arithmetic recurrence, Mesa's visible-marker picking and all final ladder interruption/STOP/resume corrections remain.
 
-Independent old/new geometry admission found zero old air cells becoming solid and zero removed old exposed support faces across all 32 restoration/archive configurations. Unchanged collision and checkpoint contracts preserve old routes and saves. The balcony remains visually subtle at 160×120: the western rail obscures the downward view, while walking around the northern rim exposes the lower room. Actual favorable and obstructed views are preserved.
+Independent old/new geometry admission found zero old air cells becoming solid and zero removed old exposed support faces across all 32 restoration/archive configurations. Unchanged collision and checkpoint contracts preserve old routes and saves. The western rail still obstructs one downward view; walking around the northern rim exposes the lower room. Actual favorable and obstructed views are preserved.
 
-[Voxel delivery record](https://github.com/techrote/CYD-WANDERER/pull/6) · [Crown Return](https://github.com/techrote/CYD-WANDERER/blob/f64a370c22f233f34c713420aed079364655c328/experiments/voxel-frontiers-003/docs/continuation-004/CROWN-RETURN.md) · [independent actual-view and compatibility review](https://github.com/techrote/CYD-WANDERER/blob/08cc10a4e9e8b219fdb6e5b0cd78922031dc4f3b/review/voxel-frontiers-004-final/README.md).
+**The selected final d830 build adds a warmer lower-floor material**, improving floor/wall separation and recognition of the lower chamber at the open balcony. The parent compared eight actual viewpoints before selecting this limited change. A combined upper-floor recolouring was rejected because it weakened the rail boundary. Geometry, controls, service policy, volume/image allocations and target application size are unchanged from the fully qualified f64 predecessor. The f64 package remains an explicit fallback.
+
+[Voxel delivery record](https://github.com/techrote/CYD-WANDERER/pull/6) · [Crown Return](https://github.com/techrote/CYD-WANDERER/blob/d830740d24ecd5405d8491469dba0b25e634b03a/experiments/voxel-frontiers-003/docs/continuation-004/CROWN-RETURN.md) · [independent actual-view and compatibility review](https://github.com/techrote/CYD-WANDERER/blob/08cc10a4e9e8b219fdb6e5b0cd78922031dc4f3b/review/voxel-frontiers-004-final/README.md).
+
+The final [archive and delivered-WASM review](https://github.com/techrote/CYD-WANDERER/tree/c48eb1a3f01678d8875776808862ce42be70d050/review/voxel-frontiers-004-warm-final) independently downloads the actual selected packages and checks856 browser,43 firmware and74 cave files, their reconstruction/source identities, embedded WASM, ELF/application relationships, partitions and media. All eight normal native views and all eight delivered cave-WASM frames reproduce the selected warm-only hypothesis exactly. That focused5,063-tick DOM replay uses a **controlled accelerated clock** for deterministic pixel comparison; it is not real-time responsiveness evidence. The compiled target app and ELF each contain the selected warm palette once and contain no legacy palette table. The parent independently fetched and rehashed all59 published evidence files, including17 PNGs, and visually inspected the delivered frames. [Parent byte readback](WARM-REVIEW-READBACK.json).
 
 ### Living Landscapes 004
 
@@ -101,7 +105,7 @@ For the small-turn comparison, choose Forest, minimum TURN SPEED and 50% SENSITI
 
 For Crown Return, restore the three instruments, climb the pump ladder, walk west along the opened high gallery past the rainwell, descend the original camp ladder and inspect the mint camp tile. STOP suspends climbing immediately. Releasing STOP does not restart it; a **fresh INSPECT/Space** resumes remembered direction, and explicit direction can override it.
 
-The cave browser/menu exposes 0.6–3.0 cells/s cruise. Its single-contact landscape drag separates sideways yaw from vertical travel; footer VIEW, INSPECT and STOP retain separate ownership. See the [full operator guide](https://github.com/techrote/CYD-WANDERER/blob/f64a370c22f233f34c713420aed079364655c328/experiments/voxel-frontiers-003/OPERATOR-GUIDE.md).
+The cave browser/menu exposes 0.6–3.0 cells/s cruise. Its single-contact landscape drag separates sideways yaw from vertical travel; footer VIEW, INSPECT and STOP retain separate ownership. See the [full operator guide](https://github.com/techrote/CYD-WANDERER/blob/d830740d24ecd5405d8491469dba0b25e634b03a/experiments/voxel-frontiers-003/OPERATOR-GUIDE.md).
 
 ### Living adventure
 
@@ -122,7 +126,7 @@ The bundled 176-byte journal was produced by complete ordinary playthroughs of t
 | Candidate | Frozen commit | Tree |
 | --- | --- | --- |
 | Native 012, Draft PR7 | 38d90e7ac1bfb149c77f94e0fc65c147fb64da58 | 324b217bfb0af8ada7effcba2d9a454e6ddd99a0 |
-| Voxel 004, Draft PR6 | f64a370c22f233f34c713420aed079364655c328 | 0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad |
+| Voxel 004, Draft PR6 | d830740d24ecd5405d8491469dba0b25e634b03a | 53878ffbd48dfea922ca06c543ccde8edd56f0fb |
 | Living 004, Draft PR4 | a290b78f8fd3a9e03188447d1f00f34af3080a7e | 745f1733713a3da5623821759ec17a7e2b87617a |
 
 | Target image | Application bytes | Static DRAM bytes | Application partition | DMA strips |
@@ -145,7 +149,7 @@ Native 012's complete patch reconstructs directly from **CYD-VISI0NS 8a5cab55e81
 | Product | Exact-source qualification | Additional focused evidence |
 | --- | --- | --- |
 | Native 012 | [48683779544 — 10/10 jobs PASS](https://github.com/techrote/CYD-WANDERER/actions/runs/48683779544) | [Actual-worker TSan 48686165156 PASS](https://github.com/techrote/CYD-WANDERER/actions/runs/48686165156) |
-| Voxel 004 | [48679731637 — 15/15 jobs PASS](https://github.com/techrote/CYD-WANDERER/actions/runs/48679731637) | [Independent source/geometry/media review 48686980997 PASS](https://github.com/techrote/CYD-WANDERER/actions/runs/48686980997) |
+| Voxel 004 | [48692383645 — 15/15 jobs PASS](https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645) | [Independent current archives and actual warm-WASM review48694124148 PASS](https://github.com/techrote/CYD-WANDERER/actions/runs/48694124148) |
 | Living 004 | [48679193811 — 5/5 jobs PASS](https://github.com/techrote/CYD-WANDER/actions/runs/48679193811) | [Actual-worker TSan 48683107218 PASS](https://github.com/techrote/CYD-WANDER/actions/runs/48683107218) |
 
 Product qualification includes native correctness, applicable ASan/UBSan and actual concurrency/TSan, independent geometry/collision witnesses, complete ordinary-input routes, save/migration/corruption checks, compiled target resource inspection and extracted browser execution. Native adds its actual Windows executable and production input-dispatch witnesses. Voxel's four extracted combinations cover Windows/Linux × Firefox/Chromium.
@@ -166,7 +170,7 @@ Both Firefox receipts report zero page errors and zero HTTP(S) requests. [Actual
 
 [Run48693396502 — 2/2 jobs PASS](https://github.com/techrote/CYD-WANDERER/actions/runs/48693396502), at parent harness **8c668c76bad12b36223e330392f77f438c0e5602**, opens the authenticated extracted f64 voxel portfolio, selected a290 Living004 and preserved1b17 Living003. It uses normal DOM keyboard/mouse/file controls and real RAF time, with read-only telemetry and no accelerated ticks, pose setters or internal replay.
 
-Its **41 recorded stages** establish:
+Aviator, Mesa and Sideworld production inputs and the portfolio WASM are unchanged between this f64 review and selected d830; only the separate cave palette changed. Its **41 recorded stages** establish:
 
 - Aviator forward throttle changes, temporary held Brake and release back to cruise, persistent Space hover, yaw, ascent/descent and stable released controls.
 - Mesa's actual visible orange marker at logical(140,125) selects the relay at(6.5,8.5). STOP cancels the pending destination; release does not restart it. A fresh tap reaches and surveys the relay.
@@ -186,12 +190,14 @@ These are matched **host work measurements**, not ESP32 FPS estimates. No physic
 | Work measured | Supported result | Limitation retained |
 | --- | --- | --- |
 | Native Forest exact projection table | Paired median ratios **0.892925 REF** and **0.912201 FIX**, about **10.7% / 8.8% lower host projection cost** | FIX maximum worsened from 138.407 to **150.466 µs**. Selected FIX had **3.18% paired-median overhead** in the separate 512-pose visibility study; REF stays default. |
-| Cave packed-address traversal on identical Crown Return geometry | **0.881515 median**, about **11.8% lower host projection cost**, over 2,716 pairs | p95 ratio **1.039325**, p99 **1.266434**, worst **2.448150**; **226 slower pairs** retained. |
+| Cave packed-address traversal, equivalent-image f64 comparison before final palette refinement | **0.881515 median**, about **11.8% lower host projection cost**, over 2,716 pairs | p95 ratio **1.039325**, p99 **1.266434**, worst **2.448150**; **226 slower pairs** retained. |
 | Living six routed reaches, setup-only equivalent pixels | Moving forward/reverse/steering **combined tick + projection + RGB565 rows** roughly **17–20% lower CPU cost**; Rainward moving roughly **15–17% lower** | Whole sixteen-reach results were mixed, approximately −2.6% to +1.2% across order/population; untouched ten reaches were roughly 1–2.4% slower. No universal renderer speedup. |
 
 Native's comparison covers 117,964,800 equal pixels, 575,360 scalar height checks, equivalent terrain samples and 360,165 sprite-column checks. The immutable table uses flash rather than new RAM. An additional ray-recurrence experiment did not consistently improve both modes and remains rejected.
 
-The cave's current-geometry comparison matches 8,148 frames, 625,766,400 pixels, 18,808 ordinary ticks and 488,880 service callbacks. An earlier direct-final003 comparison has a 0.874540 median; a separate final-hosted comparator against older pre-ray-setup30e5 has 0.676604. These are different reference populations and must not be combined into one improvement claim.
+The cave's equivalent-image f64 comparison matches 8,148 frames, 625,766,400 pixels, 18,808 ordinary ticks and 488,880 service callbacks. An earlier direct-final003 comparison has a0.874540 median. The final d830 qualification's controlled legacy comparison uses retained003 geometry **and its original palette** against older pre-ray-setup30e5:1,873 pairs, median0.687268, p950.765844 and worst0.896725. These are different reference populations; the older comparator is not a current-Crown-Return speedup claim.
+
+The final warm palette was measured separately on the same geometry and ray work:683 adjacent pairs, median0.999377, p951.014448, p991.066141 and worst1.202179, with320 slower pairs retained. Pixels intentionally differ in that artistic comparison. Its supported result is approximately unchanged median host projection cost, no additional image/world memory and improved selected-view legibility. It is not another rendering speedup. The combined purple upper-floor variant remains rejected.
 
 Living's [fresh paired setup replay](https://github.com/techrote/CYD-WANDER/actions/runs/48678900964) compares setup checkpoint ae271237 against003 before intentional water-pixel changes, using four owned World objects, ABBA/BAAB order and both link orders. It supports roughly 47–55% entry/row-setup reductions in the affected routed population. It is a fresh reproduction after executor loss, not a claimed recovery of missing original raw bytes. Adverse tails include routed reverse maximum 0.7251→0.8086 ms and Rainward row maximum 0.3428→0.3564 ms.
 
@@ -222,7 +228,7 @@ For a later separately authorized physical evaluation, start with the shortest u
 3. If an action fails, capture the existing status while holding and after release. Distinguish raw contact, mapped coordinates, HUD ownership, requested/applied movement, pose updates and display cadence.
 4. Only after basic controls work, compare calm low-speed traversal and a matched scene/pose/settings run.
 
-The [Native short procedure](https://github.com/techrote/CYD-WANDERER/blob/38d90e7ac1bfb149c77f94e0fc65c147fb64da58/wanderer-012/PHYSICAL-EVALUATION.md), [cave service comparison](https://github.com/techrote/CYD-WANDERER/blob/f64a370c22f233f34c713420aed079364655c328/experiments/voxel-frontiers-003/docs/continuation-004/SERVICE-POLICY.md), and [Rainward physical guide](https://github.com/techrote/CYD-WANDER/blob/a290b78f8fd3a9e03188447d1f00f34af3080a7e/docs/living-landscapes/PHYSICAL-TESTS.md) give the deeper follow-up. No extensive manual campaign is required before useful first feedback.
+The [Native short procedure](https://github.com/techrote/CYD-WANDERER/blob/38d90e7ac1bfb149c77f94e0fc65c147fb64da58/wanderer-012/PHYSICAL-EVALUATION.md), [cave service comparison](https://github.com/techrote/CYD-WANDERER/blob/d830740d24ecd5405d8491469dba0b25e634b03a/experiments/voxel-frontiers-003/docs/continuation-004/SERVICE-POLICY.md), and [Rainward physical guide](https://github.com/techrote/CYD-WANDER/blob/a290b78f8fd3a9e03188447d1f00f34af3080a7e/docs/living-landscapes/PHYSICAL-TESTS.md) give the deeper follow-up. No extensive manual campaign is required before useful first feedback.
 
 The historical010 vertical-control complaint remains unresolved. Its original008/010 production input files were identical, and the later App counterfactual did not reproduce that observation. HUD ownership remains a plausible contributor, not an established physical root cause.
 
@@ -244,7 +250,8 @@ Durable records:
 
 - [Machine-readable mission recovery index](PARENT-RECOVERY.json) and [exact delivery manifest](DELIVERY-MANIFEST.json).
 - [Native final independent package and concurrency evidence](https://github.com/techrote/CYD-WANDERER/tree/18a6636f86fb2fb0afb3e76967e3f56a9441c624/handoff/native012).
-- [Voxel final verified archives, ordinary captures and compatibility evidence](https://github.com/techrote/CYD-WANDERER/tree/08cc10a4e9e8b219fdb6e5b0cd78922031dc4f3b/review/voxel-frontiers-004-final).
+- [Voxel selected warm-floor archives and exact delivered-WASM views](https://github.com/techrote/CYD-WANDERER/tree/c48eb1a3f01678d8875776808862ce42be70d050/review/voxel-frontiers-004-warm-final).
+- [Preserved f64 geometry, route and compatibility evidence](https://github.com/techrote/CYD-WANDERER/tree/08cc10a4e9e8b219fdb6e5b0cd78922031dc4f3b/review/voxel-frontiers-004-final), [f64 portfolio download](https://github.com/techrote/CYD-WANDERER/actions/runs/48679731637/artifacts/16471651541) and [f64 cave research download](https://github.com/techrote/CYD-WANDERER/actions/runs/48679731637/artifacts/16472195661).
 - [Living004 source-bound qualification and comparisons](https://github.com/techrote/CYD-WANDER/tree/a290b78f8fd3a9e03188447d1f00f34af3080a7e/docs/living-landscapes-004).
 - [Parent's actual normal-interface receipts and media](https://github.com/techrote/CYD-WANDERER/tree/59398a45b09aa74d920c3c5c9730e5e24e530c98/docs/continuation-004/parent-evidence).
 

@@ -1,0 +1,365 @@
+{
+  "result": "PASS",
+  "commit": "c48eb1a3f01678d8875776808862ce42be70d050",
+  "tree": "0f430dc1b5e6f054a74c1f9cd4e3feba63176b22",
+  "files": 59,
+  "pngs": 17,
+  "method": "Parent independently fetched every manifest file from frozen Git evidence and recomputed byte count and SHA-256, including raw traces, actual delivered-WASM frames and archive verification receipts.",
+  "inventory": [
+    {
+      "path": "review/voxel-frontiers-004-warm-final/README.md",
+      "bytes": 2635,
+      "sha256": "aac511fa7944b07cc2756d278c9a58196ba59fc63477abf6e0ea5c1edb7a9828",
+      "git_blob": "3de966a9ed1e6d8f9c3648e4e778d82dda43bd33"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/capture.cpp",
+      "bytes": 3624,
+      "sha256": "50543274f37cc5c3fc69ec93ac3df73792c5a6ee0a9917fe7d51820f683e7373",
+      "git_blob": "3e44437f1af5fa9ce21fadd017c8580ec2e804ab"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/RESULT.json",
+      "bytes": 811,
+      "sha256": "007f8d9e39f49a5acc7962546249538ee21b13fa7b2807637e7535d743b02788",
+      "git_blob": "d5b722adda3a21120595caf401a616bdacee4310"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/along-western-gallery.png",
+      "bytes": 2658,
+      "sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74",
+      "git_blob": "3f877dd7f237d05e51c81fb964ab2b16c18c369f"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/balcony-look-down.png",
+      "bytes": 1975,
+      "sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40",
+      "git_blob": "d0fa8cc81cfc50a14440626a4ac471cc6a5db1cc"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/balcony-open-edge-look-down.png",
+      "bytes": 2565,
+      "sha256": "747d23df1cc2b78dad5693859f74adf2037d770e79058328829c76b36a546d0e",
+      "git_blob": "b11957a6dae2dccc953dd007d59138651ac1ac41"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/balcony-rail-look-down.png",
+      "bytes": 1883,
+      "sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4",
+      "git_blob": "9918b725a93a0cc8422413087f85c2e2c3d825aa"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/camp-opening.png",
+      "bytes": 2865,
+      "sha256": "adf4a40429d5bb66056ccca939a6b9cb746e9ebf012aca51d7dc48464fbe32cc",
+      "git_blob": "e7bea528e51d12cd6dbe7b0bae5aaf6f82bc5104"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/compile.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/high-return-gallery.png",
+      "bytes": 2589,
+      "sha256": "27f14dba660bd1e498bd8ac2e3df2dfba95fb61b07964b25b6f7a9c58c5cc04e",
+      "git_blob": "6049754bdcace7d3e5d593d636c50ec45bcef92d"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/lower-nave.png",
+      "bytes": 2323,
+      "sha256": "2d29d720c91a1dcf9a59c3515aa9f17627aea991929c837237a071ea87e39684",
+      "git_blob": "59d3e0028e84cbdd963d35d2c4c850348a33ef88"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/lower-pump.png",
+      "bytes": 2749,
+      "sha256": "f810a7772e6201a0b35f836e5aac7b625380a6ff65b148a988c3e38f0b396c93",
+      "git_blob": "2560ab11c9e85cd4d4a193011b5aed11ad22bc32"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/ordinary-input.csv",
+      "bytes": 269503,
+      "sha256": "f6f2fcd6e44c91efeb67dd660be488d0313ec5bb092ef487aeaac50e05dca457",
+      "git_blob": "72dfddcc9d34b52f3082e7940bae78d36d159c40"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/receipt.json",
+      "bytes": 4460,
+      "sha256": "4f196d67726e39dabe38287b54a988bb5a04ddbb2f9fb52130334fec8f8276dc",
+      "git_blob": "06b84fe2c40a082e8a0cad2500f435725f322366"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/views.jsonl",
+      "bytes": 1391,
+      "sha256": "70b7e8e7db50aa5491ed35ac272eaa74cf4a8422912e8f949f4d064e530f26b2",
+      "git_blob": "04c7dce10765cbf2800fe86535a349c24f5e37db"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/captures/views.jsonl.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/cross-runtime-comparison.json",
+      "bytes": 53182,
+      "sha256": "a5de369aa58177c2e0dd69adb92895ac2c505a84a0a0aa130f9ac26f5ce6cca9",
+      "git_blob": "cd1935df5b92ef465a46ad417574acea6b155e10"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/cross-runtime-frontiers.json",
+      "bytes": 3623,
+      "sha256": "7d2a9ffb940915a1847e08756e093947475779d05cb75e7876f565ba9a38b4d4",
+      "git_blob": "a5f2e2f503223d5bb1dc9b2842acc5b25c857ce7"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/crown-compatibility/receipt.json",
+      "bytes": 4514,
+      "sha256": "8603cede1344651dcf0227ee700941940ee31c04f288510a83daaf5914736652",
+      "git_blob": "891d243aceaf8d36b72eeaaa2a26f0e217e8637e"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/native/cavern-test_cavern.log",
+      "bytes": 187,
+      "sha256": "c72a7346079fa7613c4c087f2fd4fcb0853c11204e484e7aadee94788edeab5a",
+      "git_blob": "7f7b85fc9c02ee35f05f656b2090cb6057a831c2"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/native/cavern-test_crown_return.log",
+      "bytes": 112,
+      "sha256": "6eb921000376b60c69db50f6b5e42570f2e0584f1eab63ef79e646c1815be68b",
+      "git_blob": "d92afe876b7de2992de476aac88d82207f41b9a5"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/native/cavern-test_ladder_resume-captures/ladder-resume.json",
+      "bytes": 218,
+      "sha256": "3cd54332a2640777b7fdb9aa523b99f9dd966b9f11e8308b1534da4a8fbc843c",
+      "git_blob": "f0380bcd7e83cf3c0e34116e6303e471adc46e41"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/native/sideworld-test_ending_presentation.log",
+      "bytes": 161,
+      "sha256": "5e30a84e6174bfe0783ea46f78aee24d122c98cbe44f1c5e2b416b1e209acff3",
+      "git_blob": "e0303703160350d87d07ce484e2a0c2389e908c2"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/native/sideworld-test_frontier.log",
+      "bytes": 321,
+      "sha256": "c337c60c93608b1c8d28321ccb73071ffbe497a42bbe885fdc9669e705d59bdd",
+      "git_blob": "fce28ad8d5a9a6d0083ffcd5683c3f32acd51daf"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/ray-setup/source-identity.json",
+      "bytes": 1522,
+      "sha256": "392815e1c01eafc2d07332c80ce17166e1b7f4227dd82693d5b70674c5399f19",
+      "git_blob": "7f1e3fad035ab0efedf335d91222bc8750bcf4b8"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/ray-setup/summary.json",
+      "bytes": 646,
+      "sha256": "825bbf2cfcc9ae097e7e60d6a3104b82e97f88c155a92da9b537e5c942bf745b",
+      "git_blob": "3ee6e9d0fca3a030c74dc86b15ef483c6ba9835d"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/hosted-final/ray-setup/trials.csv",
+      "bytes": 184220,
+      "sha256": "b077321ef97da0381b3916a6b2749cb84252732f3f3bdca7c19999eedaf1778f",
+      "git_blob": "76671d79753b6e1ce0386cd6a10f401e6ddbd8e2"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/resources-and-runtime.json",
+      "bytes": 27453,
+      "sha256": "c03a9bea02fe9953aa5cf685e974b076c32c4a52a2d1868dc0ca683486452a93",
+      "git_blob": "7cdd2ba66cf756c6d012dc778b243b8f7586f34c"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/retained-palette-tails.json",
+      "bytes": 283,
+      "sha256": "b3fdfacb38e241acc54ddc65e811662f966c5dcca4afa23fbe4199f293690466",
+      "git_blob": "7876178d3cb495b4f9b9fc61c718f4d8d68c8f2b"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/archives-and-inventory.json",
+      "bytes": 225275,
+      "sha256": "2be7a91c093ffaf5f6f8a02022ea64df992e71b4c83ed7eb008301c656f6da44",
+      "git_blob": "228e01dc05bdbae9767f66690a6a7f2f635c6929"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/artifact-metadata.json",
+      "bytes": 14885,
+      "sha256": "693446f1ddf5176e227f7fd16cd10a137e8fca0c67744c4c0bd2477576015e6a",
+      "git_blob": "7f7338bd69d29112fd001eff5197a9fadc33c473"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/browser-and-firmware.json",
+      "bytes": 34879,
+      "sha256": "de52f57aa4f69a948f1e34e1b98a68a721eb104a5cabe7fdbafe88df30269289",
+      "git_blob": "0b4a1a6ca855ea98c547ca21189fcd849685a689"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/cave.log",
+      "bytes": 228,
+      "sha256": "f635f845c1e5b818eb75973a2be80240c3f6f464b6ab979186d33aa16be5bca1",
+      "git_blob": "ee5ed965850f36fff039a6c643071d624b8713b2"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/cave.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/cavern-research.json",
+      "bytes": 6736,
+      "sha256": "19ca6010fb2e39382f68c26fd3834ea7ce2d44ea3adac4b483de0cc11cf38570",
+      "git_blob": "29fd09f563614c32cce20eab362dce7d2e19eb66"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/f64-to-candidate.patch",
+      "bytes": 16735,
+      "sha256": "cff4311721185158d0ccb36a2c5a248c7c38168c5cb5b22d3269288f4a43e5de",
+      "git_blob": "d50c0dd6e40b782de1729933506006a88ca58b28"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/portfolio.log",
+      "bytes": 34879,
+      "sha256": "de52f57aa4f69a948f1e34e1b98a68a721eb104a5cabe7fdbafe88df30269289",
+      "git_blob": "0b4a1a6ca855ea98c547ca21189fcd849685a689"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/portfolio.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/source-boundary.json",
+      "bytes": 605,
+      "sha256": "43d9af1925f48315212031ab5fd2d396f537cdbdb16466c95e7694426d7ba7bd",
+      "git_blob": "1f7aed12a65128775c596fb15a4bffcc75b8569c"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/target-palette-observation.json",
+      "bytes": 549,
+      "sha256": "ec4a93526758b97f6c4b58cc7a8a9726d7eeb423b9ef058e5059566514b00b38",
+      "git_blob": "3bda3317c15d2d6b9eeed584020b4f2942867c87"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/workflow-jobs.json",
+      "bytes": 69409,
+      "sha256": "4cfb64f27c85fc95c90b38ff3a2976c70f4ef6fc8900574cbd3ad6a3c09e38a2",
+      "git_blob": "32122ed9eb090120d0fdddcd584b98c0ea1ded68"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/verification/workflow.json",
+      "bytes": 14468,
+      "sha256": "a97de63f3f5708237bb99abb05013422e0aee3724632b3ba59e99ceb58a59b70",
+      "git_blob": "deb46a94b5394f8615d88785790da6386f517647"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/warm-palette-research/summary.json",
+      "bytes": 1230,
+      "sha256": "52215f7c2e0484e4cdb4f2873931fe46402ad461b357e026f5331fad0a9849ad",
+      "git_blob": "8e19daeaa4faefa07cd7e3095931abd946bcb97b"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/warm-palette-research/trials.csv",
+      "bytes": 66386,
+      "sha256": "64e1a3443c3dc029699597adc9f12fc2a0dd1ab83f4aff51fec7ec09fc0052d0",
+      "git_blob": "5e582251f25fa37c486a07a62f77935b1a10d5e1"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-captures/RESULT.json",
+      "bytes": 8820,
+      "sha256": "3a8c72deaf3936925f0f47ec0685adfdb9f3053875bb902181525dc1cd6674fc",
+      "git_blob": "e9ab988cbf2d2aba55e943e2b260e8725239312b"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-captures/along-western-gallery.png",
+      "bytes": 2658,
+      "sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74",
+      "git_blob": "3f877dd7f237d05e51c81fb964ab2b16c18c369f"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-captures/balcony-look-down.png",
+      "bytes": 1975,
+      "sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40",
+      "git_blob": "d0fa8cc81cfc50a14440626a4ac471cc6a5db1cc"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-captures/balcony-open-edge-look-down.png",
+      "bytes": 2565,
+      "sha256": "747d23df1cc2b78dad5693859f74adf2037d770e79058328829c76b36a546d0e",
+      "git_blob": "b11957a6dae2dccc953dd007d59138651ac1ac41"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-captures/balcony-rail-look-down.png",
+      "bytes": 1883,
+      "sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4",
+      "git_blob": "9918b725a93a0cc8422413087f85c2e2c3d825aa"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-captures/camp-opening.png",
+      "bytes": 2865,
+      "sha256": "adf4a40429d5bb66056ccca939a6b9cb746e9ebf012aca51d7dc48464fbe32cc",
+      "git_blob": "e7bea528e51d12cd6dbe7b0bae5aaf6f82bc5104"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-captures/high-return-gallery.png",
+      "bytes": 2589,
+      "sha256": "27f14dba660bd1e498bd8ac2e3df2dfba95fb61b07964b25b6f7a9c58c5cc04e",
+      "git_blob": "6049754bdcace7d3e5d593d636c50ec45bcef92d"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-captures/lower-nave.png",
+      "bytes": 2323,
+      "sha256": "2d29d720c91a1dcf9a59c3515aa9f17627aea991929c837237a071ea87e39684",
+      "git_blob": "59d3e0028e84cbdd963d35d2c4c850348a33ef88"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-captures/lower-pump.png",
+      "bytes": 2749,
+      "sha256": "f810a7772e6201a0b35f836e5aac7b625380a6ff65b148a988c3e38f0b396c93",
+      "git_blob": "2560ab11c9e85cd4d4a193011b5aed11ad22bc32"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-captures/normal-page-at-open-edge.png",
+      "bytes": 310401,
+      "sha256": "d27868a1fa9da0e41d96bfd2b0a7d5624b8e23cdc7e942ab1ba8d03be8b72204",
+      "git_blob": "8deb31926414cfc9b12350c0e3611c17ba162a0b"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-review.log",
+      "bytes": 119,
+      "sha256": "3f14c32feafa1017790abb850880936e31893617d9a31c9475d8db24c88510f2",
+      "git_blob": "9860c4f4e31c0a5f324f540592ecc015ffd5044f"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/generated/wasm-review.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/run_review.py",
+      "bytes": 12203,
+      "sha256": "5391a8f2b1e18096e03422ee1826479f39301d2ac86993f2c296d84afe583618",
+      "git_blob": "bfd09d8f82a63b2ce069c41b2a43221ca06af704"
+    },
+    {
+      "path": "review/voxel-frontiers-004-warm-final/verify_wasm.py",
+      "bytes": 4613,
+      "sha256": "94e25ce11f155269f3aba2de96355cb857248bf90713939c29726adf3e0f0c5f",
+      "git_blob": "54057d802aa94f9b25949ac5a9b31c88d961d52f"
+    }
+  ],
+  "verified_utc": "2026-12-11 02:02:10 UTC"
+}

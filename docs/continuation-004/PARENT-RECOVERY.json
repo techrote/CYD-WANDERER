@@ -1,7 +1,7 @@
 {
   "mission": "CYD-WANDER & CYD-WANDERER — EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "updated": "2026-12-11 01:57:08 UTC",
-  "status": "All three frozen software candidates selected after their full product matrices, actual normal Windows/Firefox review and independent archive/source inspection. Physical acceptance NOT RUN. Isolated optional cave depth-cue research pending decision.",
+  "updated": "2026-12-11 02:02:10 UTC",
+  "status": "Recovery and software continuation complete; final publication readback in progress. Experimental / Draft / HOLD; physical acceptance NOT RUN.",
   "physical_acceptance": "NOT RUN",
   "physical_operations": [],
   "agents": 3,
@@ -55,16 +55,17 @@
       "development_commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
       "development_tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
       "specialist": "voxel_frontiers",
-      "next": "d830 full15 PASS; independent warm archive review48694124148 running; f64 selected until final admission.",
+      "next": "Frozen selected d830; retain f64 fallback; physical owner acceptance NOT RUN",
       "pr": 6,
-      "workflow": 48679731637,
-      "status": "15/15 PASS; parent exact-source browser/firmware/cave archive verifiers PASS",
+      "workflow": 48692383645,
+      "status": "15/15 PASS; independent warm archive review48694124148 PASS; parent59-file byte readback PASS",
       "completed": [
         "Crown Return connected volumetric loop",
         "Bounded cooperative service alternative",
-        "Equivalent incremental packed-cell ray traversal"
+        "Equivalent incremental packed-cell ray traversal",
+        "Warm lower-floor material selected from eight-view counterfactual without memory/image growth"
       ],
-      "selected_candidate": "f64a370c22f233f34c713420aed079364655c328",
+      "selected_candidate": "d830740d24ecd5405d8491469dba0b25e634b03a",
       "review": {
         "run": 48686980997,
         "commit": "08cc10a4e9e8b219fdb6e5b0cd78922031dc4f3b",
@@ -73,6 +74,59 @@
         "bytes": 293723,
         "sha256": "a0a40e780339527cf37619172fe765537670241cddd3f3e893337823b176bc0d",
         "git_inventory_files": 47
+      },
+      "selected_packages": [
+        {
+          "file": "CYD-ROOFED-ATLAS-004-RESEARCH.zip",
+          "bytes": 7488140,
+          "sha256": "312ea3cbc588bf815c7d8e8ba4fdb4602fdd87f196c9e5cb9e64f1fe70944d29",
+          "files": 74,
+          "artifact": 16476059547,
+          "outer_bytes": 7403011,
+          "outer_sha256": "ac960e019764f713c9bb358f7cf52195db83b8fc1af94780ed6f3d58b58fcd1d",
+          "owner_archive_rehashed": true,
+          "independent_download_review": 48694124148,
+          "download": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/artifacts/16476059547"
+        },
+        {
+          "file": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+          "bytes": 43732056,
+          "sha256": "d3307325bcf0e1a8495e0d4509e82b944d4ba9ce42545706435bb61bbca6189f",
+          "files": 856,
+          "artifact": 16476134911,
+          "outer_bytes": 60104241,
+          "outer_sha256": "1310b08bed03ae1eab3f375038c4a69a21661950140d9777b5a3a84b119dab05",
+          "owner_archive_rehashed": true,
+          "independent_download_review": 48694124148,
+          "download": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/artifacts/16476134911"
+        },
+        {
+          "file": "CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip",
+          "bytes": 17397613,
+          "sha256": "f0506d67ac5593b3c3ffe5e1f70fc338656a760fd8a82597f5691b3b42940e9d",
+          "files": 43,
+          "artifact": 16476134911,
+          "outer_bytes": 60104241,
+          "outer_sha256": "1310b08bed03ae1eab3f375038c4a69a21661950140d9777b5a3a84b119dab05",
+          "owner_archive_rehashed": true,
+          "independent_download_review": 48694124148,
+          "download": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/artifacts/16476134911"
+        }
+      ],
+      "final_review": {
+        "result": "PASS",
+        "run": 48694124148,
+        "commit": "c48eb1a3f01678d8875776808862ce42be70d050",
+        "tree": "0f430dc1b5e6f054a74c1f9cd4e3feba63176b22",
+        "artifact": 16478537116,
+        "bytes": 578741,
+        "hosted_sha256": "438690bf703570e8710dd52f2e3bebd8f8618a43835f967ceed9b8e7aba334fd",
+        "parent_git_file_readback": "59/59 SHA-256 and byte counts PASS",
+        "pngs": 17,
+        "normal_native_views_exact": 8,
+        "actual_delivered_wasm_views_exact": 8,
+        "ordinary_dom_ticks": 5063,
+        "clock": "Controlled accelerated fixed-step; not real-time RAF or physical responsiveness"
       }
     },
     {
@@ -175,7 +229,7 @@
     "living_paired_projection": "Recovered original archive and raw studies; no general moving projection speedup claimed",
     "living_postending": "Recovered original327journals and witness; no validator defect found"
   },
-  "next_parent": "Finish independent d830 warm-floor archive/WASM admission, select only if all current artifacts match; update master selected-source/download index and frozen final handoff. No further broad runtime tests needed.",
+  "next_parent": "Finish final owner-index/manifest/PR readback and deliver direct download handoff. No product builds or runtime qualification remain pending.",
   "execution": "Execution host failed withHTTP502; authenticated GitHub and hosted work continue. Allselectedproducts andsourcepublished;Living004copies saved. Additional native/voxel attachment upload failed before first file and is not claimed created.",
   "parent_review": {
     "branch": "handoff/exploration-definitive-004",
@@ -361,12 +415,14 @@
     "candidate": "d830740d24ecd5405d8491469dba0b25e634b03a",
     "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
     "run": 48692383645,
-    "status": "full15 qualification PASS; independent actual archive and delivered-WASM review running",
+    "status": "SELECTED after full15 PASS and independent current archives, deliveredWASM and parent byte readback PASS",
     "fallback": "f64a370c22f233f34c713420aed079364655c328",
     "change": "warm material2 lower-floor palette only",
     "rejected": "combined upper-floor purple contrast loses rail boundary",
     "research_run": 48691242131,
     "independent_review_branch": "evidence/voxel-frontiers-004-warm-final",
-    "review_run": 48694124148
+    "review_run": 48694124148,
+    "evidence_commit": "c48eb1a3f01678d8875776808862ce42be70d050",
+    "evidence_tree": "0f430dc1b5e6f054a74c1f9cd4e3feba63176b22"
   }
 }
