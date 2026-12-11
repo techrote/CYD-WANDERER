@@ -22,3 +22,7 @@ Native 636 reference plus 318 surface strip witnesses cover moving routes, state
 ## Retest
 
 Serial: `l` Gouraud, `v` dual-core, `b` banded, `x` first-hit masks, `o` lamps/AO, `u` same logic as BOOT hide/reveal. Request `?` sparsely. Jog the view and travel controls slowly with the lamps enabled and observe strip alignment, touch continuity and stable shadows. Do not conflate software frame equality with physical scanout.
+
+## Live control audition
+
+70 snapshots over approximately 70 seconds with both effects on at 40 MHz. Captured 20 distinct positions, headings −0.1531 to 2.9647 rad, forward and reverse speed (−0.6958 to 2.1), and both HUD states following the owner's physical interaction. Pitch stayed unchanged in this sample. No new touch-queue drops or saved-progress writes. Under the monitor, sampled p95 completion interval was 84.021 ms and worst 224.959 ms; arithmetic throughput of 775 frame increments over 69.638 s was 11.13 FPS and includes UART instrumentation. The owner reported a hitch about once per second, consistent in cadence with the full-status monitor, but this trace alone cannot isolate the cause. The serial port was closed after the sample; repeat the optical check with it closed before attributing hitches to render, touch, or the panel. Do not run continuous full-status queries during subjective motion acceptance.
