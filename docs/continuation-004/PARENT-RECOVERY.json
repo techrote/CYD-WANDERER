@@ -1,6 +1,6 @@
 {
   "mission": "CYD-WANDER & CYD-WANDERER — EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "updated": "2026-12-11 01:31:55 UTC",
+  "updated": "2026-12-11T01:55:00Z",
   "status": "All three frozen software candidates selected after their full product matrices, actual normal Windows/Firefox review and independent archive/source inspection. Physical acceptance NOT RUN. Isolated optional cave depth-cue research pending decision.",
   "physical_acceptance": "NOT RUN",
   "physical_operations": [],
@@ -145,7 +145,7 @@
     "living_paired_projection": "Recovered original archive and raw studies; no general moving projection speedup claimed",
     "living_postending": "Recovered original327journals and witness; no validator defect found"
   },
-  "next_parent": "Complete bounded isolated cave visual experiment and its selection/rejection record; issue final handoff. Additional native/voxel attachment upload remains blocked by failed execution host, with verified hosted downloads supplied.",
+  "next_parent": "Execute the additional ordinary Windows Firefox Aviator/Mesa/full-Rainward review, including actual full-v4 exported-file reimport into fresh004 and preserved003. Await d830 warm-lower cave full15 qualification and independent current archive review; f64 remains selected.",
   "execution": "Execution host failed withHTTP502; authenticated GitHub and hosted work continue. Allselectedproducts andsourcepublished;Living004copies saved. Additional native/voxel attachment upload failed before first file and is not claimed created.",
   "parent_review": {
     "branch": "handoff/exploration-definitive-004",
@@ -277,5 +277,38 @@
     "native": "PASS after selectedFIX population clarification",
     "living": "PASS after combined tick/projection/rows wording and full-v4 rollback clarification",
     "product_changes": []
+  },
+  "remaining_interface_review": {
+    "status": "prepared and independently source-reviewed",
+    "harness": "docs/continuation-004/review_remaining_interfaces.py",
+    "scope": [
+      "Aviator ordinary cruise/throttle/held brake/persistent hover/yaw/climb/release",
+      "Mesa visible-marker tap and STOP destination cancellation",
+      "Living previous3 journeys short movement; complete Rainward mill-first repairs and fourth ending; post-ending water and dry permanent crossing",
+      "Actual192-byte UI export -> fresh004 Restore -> preserved003 Restore"
+    ],
+    "mutations": "normal DOM controls only; no state setters or accelerated ticks",
+    "product_sources": [
+      "f64a370c22f233f34c713420aed079364655c328",
+      "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
+      "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0"
+    ],
+    "reviewers": [
+      "parent",
+      "native_exploration (flight/Mesa and failure evidence lifetime)",
+      "living_landscapes (route/restore UI semantics)"
+    ],
+    "run": null
+  },
+  "cave_palette_admission": {
+    "candidate": "d830740d24ecd5405d8491469dba0b25e634b03a",
+    "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+    "run": 48692383645,
+    "status": "full qualification running; not yet selected",
+    "fallback": "f64a370c22f233f34c713420aed079364655c328",
+    "change": "warm material2 lower-floor palette only",
+    "rejected": "combined upper-floor purple contrast loses rail boundary",
+    "research_run": 48691242131,
+    "independent_review_branch": "evidence/voxel-frontiers-004-warm-final"
   }
 }

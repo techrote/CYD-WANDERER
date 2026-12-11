@@ -1,0 +1,114 @@
+name: CYD 004 remaining ordinary interfaces
+on:
+  push:
+    branches: [handoff/exploration-definitive-004]
+    paths:
+      - '.github/workflows/cyd004-remaining-review.yml'
+      - 'docs/continuation-004/review_remaining_interfaces.py'
+      - 'docs/continuation-004/remaining-selection.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cyd004-remaining-interface-review
+  cancel-in-progress: false
+jobs:
+  review:
+    name: Actual Aviator, Mesa and complete Rainward (Windows Firefox)
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download qualified Voxel 004 portfolio
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16471651541'
+          repository: techrote/CYD-WANDERER
+          run-id: '48679731637'
+          github-token: ${{ github.token }}
+          path: incoming/voxel_candidate
+      - name: Download qualified Living 004
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16469819157'
+          repository: techrote/CYD-WANDER
+          run-id: '48679193811'
+          github-token: ${{ github.token }}
+          path: incoming/living_candidate
+      - name: Download preserved Living 003 for full-v4 rollback
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16452040318'
+          repository: techrote/CYD-WANDER
+          run-id: '48636109875'
+          github-token: ${{ github.token }}
+          path: incoming/living_reference
+      - name: Install pinned Firefox driver and browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install firefox
+      - name: Validate review harness syntax
+        run: python -m py_compile docs/continuation-004/review_remaining_interfaces.py
+      - name: Real RAF and ordinary input; actual exported journal across versions
+        run: python docs/continuation-004/review_remaining_interfaces.py
+      - name: Preserve executed normal-page results and adverse evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: remaining-review-windows-${{ github.sha }}
+          path: |
+            remaining-review/*.png
+            remaining-review/*.wander
+            remaining-review/review.json
+          if-no-files-found: warn
+  preserve:
+    name: Preserve this review's exact images and journal
+    needs: review
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: evidence/exploration-definitive-004
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: remaining-review-windows-${{ github.sha }}
+          path: incoming-review
+      - name: Publish only the bounded current-run evidence directory
+        env:
+          REVIEW_RUN: ${{ github.run_id }}
+          REVIEW_SOURCE: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,shutil,subprocess
+          source=pathlib.Path('incoming-review')
+          root=pathlib.Path('docs/continuation-004/parent-evidence')/os.environ['REVIEW_RUN']
+          assert source.is_dir() and list(source.rglob('review.json')), 'No executed review report'
+          assert not root.exists(), 'Existing evidence is immutable'
+          root.mkdir(parents=True)
+          inventory=[]
+          for p in sorted(source.rglob('*')):
+              if not p.is_file() or p.suffix not in ('.png','.wander','.json','.log'):continue
+              dst=root/p.relative_to(source);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dst)
+              data=dst.read_bytes();inventory.append({'path':dst.as_posix(),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+          (root/'SOURCE.json').write_text(json.dumps({'run':os.environ['REVIEW_RUN'],'source':os.environ['REVIEW_SOURCE'],'scope':'Remaining ordinary interfaces; actual exported-file reimport and full-v4 rollback','files':inventory,'physical_acceptance':'NOT RUN'},indent=2)+'\n')
+          subprocess.run(['git','add','-f','--',str(root)],check=True)
+          for item in inventory:
+              data=subprocess.check_output(['git','show',':'+item['path']])
+              assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256']
+          subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
+          subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+          subprocess.run(['git','commit','-m','Preserve remaining ordinary-interface review '+os.environ['REVIEW_RUN']],check=True)
+          subprocess.run(['git','push','origin','HEAD:evidence/exploration-definitive-004'],check=True)
+          print(json.dumps({'files':len(inventory),'head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()}))
+          PY

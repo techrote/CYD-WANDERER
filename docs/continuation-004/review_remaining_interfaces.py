@@ -15,7 +15,7 @@ selection=json.loads(args.selection.read_text())
 report={'format':1,'scope':'Actual extracted offline Windows Firefox pages, ordinary DOM controls and real RAF; read-only telemetry',
         'platform':platform.platform(),'selection':selection,'packages':{},'stages':[],
         'physical_acceptance':'NOT RUN','physical_operations':[],'result':'INCOMPLETE'}
-errors=[];network=[];page=None;context=None
+errors=[];network=[];page=None;context=None;pw=None
 def sha(data):return hashlib.sha256(data).hexdigest()
 def checkpoint():
     report['page_errors']=errors;report['network_requests']=network
@@ -155,99 +155,99 @@ def save_binding(s):
 
 try:
     roots={k:extract(k,v) for k,v in selection.items()}
-    with sync_playwright() as pw:
-        browser=pw.firefox.launch(headless=True);report['browser']=browser.version
-        open_game(roots['voxel_candidate'],'window.lab?.ready')
-        start=select_lab(0,3)
-        ticks(75);cruise=lab()
-        assert cruise['speed']>0 and not same_xz(cruise,start),('Ordinary initial cruise',start,cruise)
-        hold(['='],30);faster=lab();assert faster['speed']>cruise['speed']+.7,(cruise,faster)
-        hold(['-'],60);slower=lab();assert slower['speed']<faster['speed']-1.5,(faster,slower)
-        record('aviator-signed-speed-selection',entry=start,cruise=cruise,faster=faster,slower=slower)
-        capture('aviator-cruise-and-speed')
-        page.keyboard.down('Shift')
-        try:page.wait_for_function('lab.status().speed<=0.000001',timeout=10000)
-        finally:page.keyboard.up('Shift')
-        brake=lab();ticks(45);resumed=lab()
-        assert resumed['speed']>0 and not same_xz(brake,resumed),(brake,resumed)
-        record('aviator-held-brake-release-resumes-cruise',brake=brake,resumed=resumed)
-        page.keyboard.press('Space');ticks(1)
-        page.wait_for_function('lab.status().speed<=0.000001',timeout=10000)
-        hover=lab();ticks(60);still=lab();assert same_xz(hover,still),(hover,still)
-        before=lab();hold(['d'],35);turned=lab()
-        assert angle(turned['heading'],before['heading'])>.05 and same_xz(before,turned),(before,turned)
-        ticks(20);anchor=lab();ticks(30);released=lab()
-        assert abs(angle(released['heading'],anchor['heading']))<.00001,(anchor,released)
-        before=lab();hold(['w'],30);climbed=lab()
-        assert climbed['y']>before['y']+1 and same_xz(before,climbed),(before,climbed)
-        ticks(40);vertical_anchor=lab();ticks(30);vertical_released=lab()
-        assert abs(vertical_released['y']-vertical_anchor['y'])<.001,(vertical_anchor,vertical_released)
-        hold(['s'],20);descended=lab();assert descended['y']<vertical_released['y'],(vertical_released,descended)
-        record('aviator-persistent-hover-yaw-climb-release',hover=hover,still=still,turned=turned,
-               released=released,climbed=climbed,vertical_released=vertical_released,descended=descended)
-        capture('aviator-hover-after-turn-and-altitude')
-        mesa_start=select_lab(2,0)
-        page.wait_for_function("JSON.stringify(Array.from(document.getElementById('screen').getContext('2d').getImageData(140,125,1,1).data))==='[255,178,74,255]'",timeout=10000)
-        marker=page.evaluate("Array.from(document.getElementById('screen').getContext('2d').getImageData(140,125,1,1).data)")
-        capture('mesa-visible-marker-head')
-        page.mouse.click(*point('#screen',140,125))
-        page.wait_for_function('Math.hypot(lab.status().x-5.5,lab.status().z-5.5)>.25',timeout=10000)
-        moving=lab();page.keyboard.down('Shift')
-        try:page.wait_for_function('lab.status().speed<=0.000001',timeout=10000)
-        finally:page.keyboard.up('Shift')
-        stopped=lab();ticks(60);remained=lab()
-        assert same_xz(stopped,remained) and remained['collected']==0,(stopped,remained)
-        record('mesa-marker-stop-cancels-destination',marker_rgba=marker,start=mesa_start,moving=moving,stopped=stopped,after_release=remained)
-        capture('mesa-stop-cleared-destination')
-        select_lab(2,0);page.mouse.click(*point('#screen',140,125))
-        page.wait_for_function('lab.status().collected>=1 && lab.status().speed<.02 && Math.hypot(lab.status().x-6.5,lab.status().z-8.5)<.25',timeout=20000)
-        record('mesa-visible-head-tap-reaches-relay',state=lab());capture('mesa-relay-reached')
+    pw=sync_playwright().start()
+    browser=pw.firefox.launch(headless=True);report['browser']=browser.version
+    open_game(roots['voxel_candidate'],'window.lab?.ready')
+    start=select_lab(0,3)
+    ticks(75);cruise=lab()
+    assert cruise['speed']>0 and not same_xz(cruise,start),('Ordinary initial cruise',start,cruise)
+    hold(['='],30);faster=lab();assert faster['speed']>cruise['speed']+.7,(cruise,faster)
+    hold(['-'],60);slower=lab();assert slower['speed']<faster['speed']-1.5,(faster,slower)
+    record('aviator-forward-throttle-selection',entry=start,cruise=cruise,faster=faster,slower=slower)
+    capture('aviator-cruise-and-speed')
+    page.keyboard.down('Shift')
+    try:page.wait_for_function('lab.status().speed<=0.000001',timeout=10000)
+    finally:page.keyboard.up('Shift')
+    brake=lab();ticks(45);resumed=lab()
+    assert resumed['speed']>0 and not same_xz(brake,resumed),(brake,resumed)
+    record('aviator-held-brake-release-resumes-cruise',brake=brake,resumed=resumed)
+    page.keyboard.press('Space');ticks(1)
+    page.wait_for_function('lab.status().speed<=0.000001',timeout=10000)
+    hover=lab();ticks(60);still=lab();assert same_xz(hover,still),(hover,still)
+    before=lab();hold(['d'],35);turned=lab()
+    assert angle(turned['heading'],before['heading'])>.05 and same_xz(before,turned),(before,turned)
+    ticks(20);anchor=lab();ticks(30);released=lab()
+    assert abs(angle(released['heading'],anchor['heading']))<.00001,(anchor,released)
+    before=lab();hold(['w'],30);climbed=lab()
+    assert climbed['y']>before['y']+1 and same_xz(before,climbed),(before,climbed)
+    ticks(40);vertical_anchor=lab();ticks(30);vertical_released=lab()
+    assert abs(vertical_released['y']-vertical_anchor['y'])<.001,(vertical_anchor,vertical_released)
+    hold(['s'],20);descended=lab();assert descended['y']<vertical_released['y'],(vertical_released,descended)
+    record('aviator-persistent-hover-yaw-climb-release',hover=hover,still=still,turned=turned,
+           released=released,climbed=climbed,vertical_released=vertical_released,descended=descended)
+    capture('aviator-hover-after-turn-and-altitude')
+    mesa_start=select_lab(2,0)
+    page.wait_for_function("JSON.stringify(Array.from(document.getElementById('screen').getContext('2d').getImageData(140,125,1,1).data))==='[255,178,74,255]'",timeout=10000)
+    marker=page.evaluate("Array.from(document.getElementById('screen').getContext('2d').getImageData(140,125,1,1).data)")
+    capture('mesa-visible-marker-head')
+    page.mouse.click(*point('#screen',140,125))
+    page.wait_for_function('Math.hypot(lab.status().x-5.5,lab.status().z-5.5)>.25',timeout=10000)
+    moving=lab();page.keyboard.down('Shift')
+    try:page.wait_for_function('lab.status().speed<=0.000001',timeout=10000)
+    finally:page.keyboard.up('Shift')
+    stopped=lab();ticks(60);remained=lab()
+    assert same_xz(stopped,remained) and remained['collected']==0,(stopped,remained)
+    record('mesa-marker-stop-cancels-destination',marker_rgba=marker,start=mesa_start,moving=moving,stopped=stopped,after_release=remained)
+    capture('mesa-stop-cleared-destination')
+    select_lab(2,0);page.mouse.click(*point('#screen',140,125))
+    page.wait_for_function('lab.status().collected>=1 && lab.status().speed<.02 && Math.hypot(lab.status().x-6.5,lab.status().z-8.5)<.25',timeout=20000)
+    record('mesa-visible-head-tap-reaches-relay',state=lab());capture('mesa-relay-reached')
 
-        ready="document.documentElement.dataset.ready==='true'"
-        open_game(roots['living_candidate'],ready)
-        fixture=roots['living_candidate']/'evaluation-journals/three-journeys-complete-v3.wander'
-        raw=fixture.read_bytes()
-        assert len(raw)==176 and sha(raw)=='23be01f8fa7d6e78f2ff147681a6a71d5a549fda90aa1490d579b4f4eedd4955'
-        s=restore(fixture);assert s['earlier_endings']==[1,1,1] and not s['started'],s
-        record('living-genuine-v3-ui-import',bytes=len(raw),sha256=sha(raw),state=s)
-        for p,r,label in ((0,0,'crystal-floodlands'),(1,6,'aether-terraces'),(2,10,'meridian-vault')):
-            atlas(p,r);before=living();page.keyboard.down('w');page.wait_for_timeout(1600);page.keyboard.up('w')
-            after=living();assert after['x']!=before['x'] and after['screen']==1,(label,before,after)
-            record('living-retained-journey-movement-'+label,before=before,after=after);capture(label,'#game')
-        atlas(3,14);walk_to(30,0);s=instrument(1,'rainward-headgate-mill');assert s['setting'][0]==1
-        fork(38,'a',1);walk_to(49,1);inspect('rainward-pressure-scale',14,2)
-        atlas(3,15);walk_to(30,0);s=instrument(1,'rainward-distribution-return');assert s['setting']==[1,1]
-        fork(38,'a',1);walk_to(49,1);inspect('rainward-wheel-bearings',15,2)
-        walk_to(96,5);s=instrument(0,'rainward-counterweight-pinned');assert s['repairs']==1,s
-        atlas(3,14);walk_to(30,0);s=instrument(2,'rainward-headgate-gardens');assert s['repairs']==1
-        atlas(3,15);walk_to(30,0);s=instrument(2,'rainward-distribution-terraces');assert s['setting']==[2,2]
-        fork(38,'d',2);walk_to(52,2);inspect('rainward-thirsty-bank',15,4)
-        fork(78,'d',8);walk_to(97,8);s=instrument(0,'rainward-garden-wall-seated');assert s['repairs']==3,s
-        atlas(3,14);walk_to(30,0);s=instrument(0,'rainward-both-repairs-hold');assert s['setting']==[0,2] and s['repairs']==3
-        walk_to(106,5);s=living()
-        assert s['action']=='WALK THE RAINWARD ROAD' and abs(s['lateral'])<=256,s
-        page.keyboard.press('Space');s=living();assert s['screen']==7,s;completed(s)
-        record('rainward-actual-fourth-ending',state=s);capture('rainward-fourth-ending',' #game'.strip())
-        page.keyboard.press('Enter');dismiss()
-        atlas(3,14);walk_to(30,0)
-        s=instrument(1,'rainward-post-ending-mill');completed(s);assert s['setting']==[1,2]
-        s=instrument(0,'rainward-post-ending-hold');completed(s);assert s['setting']==[0,2]
-        atlas(3,15);fork(38,'a',1);walk_to(70,3);s=living();completed(s)
-        assert s['setting']==[0,2];record('rainward-restored-crossing-with-supply-off',state=s);capture('rainward-permanent-crossing',' #game'.strip())
-        release_walk();page.keyboard.press('Escape');assert living()['screen']==2
-        before=living();binding=save_binding(before)
-        with page.expect_download() as pending:page.locator('#export-save').click()
-        save=args.out/'rainward-four-endings-actual-v4.wander';pending.value.save_as(str(save))
-        raw=save.read_bytes();assert len(raw)==192
-        record('living-actual-ui-v4-export',bytes=len(raw),sha256=sha(raw),binding=binding)
-        for key in ('living_candidate','living_reference'):
-            open_game(roots[key],ready)
-            s=restore(save);completed(s)
-            assert save_binding(s)==binding,('Actual full-v4 restore binding',key,binding,save_binding(s))
-            record('living-fresh-ui-file-restore-'+key,source=selection[key]['commit'],state=s,export_sha256=sha(raw))
-            capture('four-endings-restored-'+key,'#game')
-        assert not errors and not network,(errors,network)
-        report['result']='PASS';context.close();context=None;browser.close()
+    ready="document.documentElement.dataset.ready==='true'"
+    open_game(roots['living_candidate'],ready)
+    fixture=roots['living_candidate']/'evaluation-journals/three-journeys-complete-v3.wander'
+    raw=fixture.read_bytes()
+    assert len(raw)==176 and sha(raw)=='23be01f8fa7d6e78f2ff147681a6a71d5a549fda90aa1490d579b4f4eedd4955'
+    s=restore(fixture);assert s['earlier_endings']==[1,1,1] and not s['started'],s
+    record('living-genuine-v3-ui-import',bytes=len(raw),sha256=sha(raw),state=s)
+    for p,r,label in ((0,0,'crystal-floodlands'),(1,6,'aether-terraces'),(2,10,'meridian-vault')):
+        atlas(p,r);before=living();page.keyboard.down('w');page.wait_for_timeout(1600);page.keyboard.up('w')
+        after=living();assert after['x']!=before['x'] and after['screen']==1,(label,before,after)
+        record('living-retained-journey-movement-'+label,before=before,after=after);capture(label,'#game')
+    atlas(3,14);walk_to(30,0);s=instrument(1,'rainward-headgate-mill');assert s['setting'][0]==1
+    fork(38,'a',1);walk_to(49,1);inspect('rainward-pressure-scale',14,2)
+    atlas(3,15);walk_to(30,0);s=instrument(1,'rainward-distribution-return');assert s['setting']==[1,1]
+    fork(38,'a',1);walk_to(49,1);inspect('rainward-wheel-bearings',15,2)
+    walk_to(96,5);s=instrument(0,'rainward-counterweight-pinned');assert s['repairs']==1,s
+    atlas(3,14);walk_to(30,0);s=instrument(2,'rainward-headgate-gardens');assert s['repairs']==1
+    atlas(3,15);walk_to(30,0);s=instrument(2,'rainward-distribution-terraces');assert s['setting']==[2,2]
+    fork(38,'d',2);walk_to(52,2);inspect('rainward-thirsty-bank',15,4)
+    fork(78,'d',8);walk_to(97,8);s=instrument(0,'rainward-garden-wall-seated');assert s['repairs']==3,s
+    atlas(3,14);walk_to(30,0);s=instrument(0,'rainward-both-repairs-hold');assert s['setting']==[0,2] and s['repairs']==3
+    walk_to(106,5);s=living()
+    assert s['action']=='WALK THE RAINWARD ROAD' and abs(s['lateral'])<=256,s
+    page.keyboard.press('Space');s=living();assert s['screen']==7,s;completed(s)
+    record('rainward-actual-fourth-ending',state=s);capture('rainward-fourth-ending','#game')
+    page.keyboard.press('Enter');dismiss()
+    atlas(3,14);walk_to(30,0)
+    s=instrument(1,'rainward-post-ending-mill');completed(s);assert s['setting']==[1,2]
+    s=instrument(0,'rainward-post-ending-hold');completed(s);assert s['setting']==[0,2]
+    atlas(3,15);fork(38,'a',1);walk_to(70,3);s=living();completed(s)
+    assert s['setting']==[0,2];record('rainward-restored-crossing-with-supply-off',state=s);capture('rainward-permanent-crossing','#game')
+    release_walk();page.keyboard.press('Escape');assert living()['screen']==2
+    before=living();binding=save_binding(before)
+    with page.expect_download() as pending:page.locator('#export-save').click()
+    save=args.out/'rainward-four-endings-actual-v4.wander';pending.value.save_as(str(save))
+    raw=save.read_bytes();assert len(raw)==192
+    record('living-actual-ui-v4-export',bytes=len(raw),sha256=sha(raw),binding=binding)
+    for key in ('living_candidate','living_reference'):
+        open_game(roots[key],ready)
+        s=restore(save);completed(s)
+        assert save_binding(s)==binding,('Actual full-v4 restore binding',key,binding,save_binding(s))
+        record('living-fresh-ui-file-restore-'+key,source=selection[key]['commit'],state=s,export_sha256=sha(raw))
+        capture('four-endings-restored-'+key,'#game')
+    assert not errors and not network,(errors,network)
+    report['result']='PASS';context.close();context=None;browser.close()
 except Exception as e:
     report['result']='FAIL';report['failure']=str(e);report['traceback']=traceback.format_exc()
     if page:
@@ -262,3 +262,5 @@ except Exception as e:
 finally:
     checkpoint()
     print(json.dumps({'result':report['result'],'browser':report.get('browser'),'stages':len(report['stages']),'files':len(report.get('files',{}))},indent=2))
+
+    if pw:pw.stop()
