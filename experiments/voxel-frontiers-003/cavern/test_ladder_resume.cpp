@@ -14,7 +14,12 @@ using namespace tangents;
 namespace {
 unsigned checks=0,cases=0,lifecycleCases=0,brakeCases=0,ordinaryTicks=0;
 static_assert(sizeof(cavern::Cavern)==25932,"resume intent must not grow persistent mode storage");
-static_assert(sizeof(cavern::Session)==26016,"resume intent must not grow the Session arena");
+// The joined/strip frame adds one non-owning Projection pointer. It adds
+// four bytes on the classic 32-bit ESP32, or eight plus eight alignment bytes
+// on the 64-bit host. The persistent Cavern and 64-byte journal stay unchanged.
+static_assert(sizeof(void*)==4||sizeof(void*)==8,"qualify any other pointer ABI explicitly");
+constexpr size_t ExpectedSessionBytes=sizeof(void*)==4?26020:26032;
+static_assert(sizeof(cavern::Session)==ExpectedSessionBytes,"unexpected growth beyond the explicit projection pointer/alignment budget");
 void require(bool condition,const char* text){++checks;if(!condition){std::cerr<<"FAIL "<<text<<'\n';std::exit(1);}}
 constexpr float Ladders[3][2]={{8.5f,7.5f},{25.5f,11.5f},{25.5f,23.5f}};
 void advance(cavern::Session& session,unsigned count=1){for(unsigned i=0;i<count;++i){session.advance(16667);++ordinaryTicks;}}
