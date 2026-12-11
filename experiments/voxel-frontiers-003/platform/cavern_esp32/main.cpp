@@ -53,8 +53,63 @@ uint8_t surfaceMode = 0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
 uint32_t clockLeaseStart = 0;
 uint32_t lcdHz = TANGENTS_LCD_HZ;
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
 struct MeasuredProjection final: visions::ComputeExecutor {
-  uint32_t maxUs{}, totalUs{};
+  uint32_t maxUs{},totalUs{},laneUs[2]{},waitUs[2]{},dispatchUs[2]{},jobs{};
+  bool capture=false;
+  void forRows(unsigned n,Function f,void* arg) override {
+    const auto start=micros();
+    if(capture&&n>1){
+      struct Span{uint32_t begin=0,end=0;};
+      struct Timed{Function fn;void* ctx;Span lane[2];} value{f,arg,{}};
+      worker.forRows(n,[](void* p,unsigned begin,unsigned end){
+        auto& t=*static_cast<Timed*>(p);auto& x=t.lane[begin?1:0];
+        x.begin=micros();t.fn(t.ctx,begin,end);x.end=micros();
+      },&value);
+      const uint32_t finished=micros(),latest=std::max(value.lane[0].end-start,value.lane[1].end-start);
+      for(unsigned i=0;i<2;++i){
+        laneUs[i]+=value.lane[i].end-value.lane[i].begin;
+        waitUs[i]+=latest-(value.lane[i].end-start);
+        dispatchUs[i]+=value.lane[i].begin-start;
+      }
+      waitedAfterCaller+=finished-value.lane[0].end;++jobs;
+    }else worker.forRows(n,f,arg);
+    const auto elapsed=micros()-start;
+    if(elapsed>maxUs)maxUs=elapsed;
+    totalUs+=elapsed;
+  }
+  uint32_t waitedAfterCaller=0;
+  void clear(){maxUs=totalUs=jobs=waitedAfterCaller=0;for(unsigned i=0;i<2;++i)laneUs[i]=waitUs[i]=dispatchUs[i]=0;}
+} measuredProjection;
+
+uint32_t probeClock(){
+#if defined(__XTENSA__)
+  uint32_t cycles; __asm__ __volatile__("rsr.ccount %0":"=a"(cycles)::"memory"); return cycles;
+#else
+  return micros(); // Host adapter compilation only, not ESP32 cycles.
+#endif
+}
+struct Diagnostic {
+  unsigned warm=0,left=0,n=0,samples=0,jobs=0,rays=0;
+  bool active=false,measure=false,motion=false,changedMode=false;
+  tangents::cavern::Cavern::Pose pose{};
+  unsigned flags=0, dropped=0, inputStart=0;
+  uint64_t begin=0,end=0,ray=0,shade=0,read=0,project=0,frame=0,dma=0,join=0;
+  uint64_t lane[2]{},wait[2]{},dispatch[2]{};
+  void arm(bool enabled){*this={};active=true;measure=enabled;warm=4;left=32;}
+  void report()const{
+    if(active||!n)return;
+    Serial.printf("{\"type\":\"cavern-diagnostic\",\"profiled\":%u,\"frames\":%u,\"samples\":%u,\"rays_steps\":%u,\"ray_cycles\":%llu,\"shade_cycles\":%llu,\"read_cycles\":%llu,\"project_us\":%llu,\"frame_us\":%llu,\"dma_us\":%llu,\"jobs\":%u,\"lane_us\":[%llu,%llu],\"lane_wait_us\":[%llu,%llu],\"dispatch_us\":[%llu,%llu],\"post_caller_join_us\":%llu,\"wall_us\":%llu,\"mode\":%u,\"motion\":%u,\"mode_changed\":%u,\"input_drops\":%u}\n",
+      measure?1u:0u,n,samples,rays,(unsigned long long)ray,(unsigned long long)shade,(unsigned long long)read,
+      (unsigned long long)project,(unsigned long long)frame,(unsigned long long)dma,jobs,
+      (unsigned long long)lane[0],(unsigned long long)lane[1],(unsigned long long)wait[0],(unsigned long long)wait[1],
+      (unsigned long long)dispatch[0],(unsigned long long)dispatch[1],(unsigned long long)join,
+      (unsigned long long)(end-begin),flags,motion?1u:0u,changedMode?1u:0u,dropped);
+  }
+} diagnostic;
+#else
+struct MeasuredProjection final: visions::ComputeExecutor {
+  uint32_t maxUs{},totalUs{};
   void forRows(unsigned n,Function f,void* arg) override {
     const auto start=micros(); worker.forRows(n,f,arg);
     const auto elapsed=micros()-start;
@@ -62,6 +117,7 @@ struct MeasuredProjection final: visions::ComputeExecutor {
     totalUs+=elapsed;
   }
 } measuredProjection;
+#endif
 
 // Between frames only. Write through the real streamed DMA path, then read
 // the same GRAM back at the fixed conservative read clock. Each scan uses a
@@ -276,7 +332,11 @@ void setup() {
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
   Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | D control / d probe (32 frames) / e dump | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
+#else
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
+#endif
   status();
 }
 void loop() {
@@ -290,6 +350,11 @@ void loop() {
   if(lcdHz!=40000000 && uint32_t(millis()-clockLeaseStart)>=90000)displayClock(40000000);
   while (Serial.available()) {
     const char c = char(Serial.read());
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+    if(c=='e'){diagnostic.report();continue;}
+    if(diagnostic.active)continue; // Never print or change serial mode inside a capture.
+    if(c=='d'||c=='D'){diagnostic.arm(c=='d');continue;}
+#endif
     if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
     else if (c == 's') legacyProjectionService = !legacyProjectionService;
     else if (c == 'g') { flatFacesRequested = !flatFacesRequested; vertexLightRequested = false; }
@@ -315,7 +380,20 @@ void loop() {
   const bool banded=bandedProjectionRequested;
   // The same worker handles projection and conversion sequentially, with
   // both joins before the caller can submit, poll input, or mutate state.
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+  const bool capturing=diagnostic.active&&!diagnostic.warm;
+  measuredProjection.clear();
+  measuredProjection.capture=capturing&&diagnostic.measure;
+  game->profileProjection(measuredProjection.capture?probeClock:nullptr,diagnostic.n);
+  const auto capturedPose=game->game().pose();
+  const unsigned modeFlags=unsigned(surfaceMode)|(unsigned(vertexLightRequested)<<3)|(unsigned(banded)<<4)|
+    (unsigned(projectionParallel)<<5)|(unsigned(cornerCache)<<6)|(unsigned(jobRows==8)<<7)|
+    (unsigned(game->cleanView())<<8)|(unsigned(lcdHz==80000000)<<9)|(unsigned(game->paused())<<10)|
+    (unsigned(flatFacesRequested)<<11)|(unsigned(parallelRows)<<12)|(unsigned(legacyProjectionService)<<13);
+  if(capturing&&!diagnostic.n){diagnostic.begin=now;diagnostic.flags=modeFlags;diagnostic.pose=capturedPose;diagnostic.inputStart=inputDrops;}
+#else
   measuredProjection.maxUs=measuredProjection.totalUs=0;
+#endif
   auto* compute = projectionParallel ? &measuredProjection : nullptr;
   tangents::cavern::Cavern::Projection projection;
   const bool began = banded ?
@@ -340,6 +418,20 @@ void loop() {
   lastProjectionJobs = projectionParallel ? (tangents::cavern::Cavern::RenderHeight+jobRows-1)/jobRows : 0;
   ++frames;
   const uint32_t completed = micros(); intervalUs = lastPresentUs ? completed - lastPresentUs : 0; lastPresentUs = completed;
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+  if(capturing){
+    auto& d=diagnostic;const auto& q=d.pose;
+    d.motion|=capturedPose.x!=q.x||capturedPose.z!=q.z||capturedPose.feet!=q.feet||capturedPose.pitch!=q.pitch||capturedPose.heading!=q.heading||capturedPose.speed!=q.speed||capturedPose.speed!=0;
+    d.changedMode|=modeFlags!=d.flags;
+    const auto& probes=game->game().probeTotals();
+    d.samples+=probes.count;d.rays+=game->game().frameSteps();d.ray+=probes.rayCycles;d.shade+=probes.shadeCycles;d.read+=probes.readCycles;
+    d.project+=projectionUs;d.frame+=intervalUs;d.dma+=stats.wait_us;
+    d.jobs+=measuredProjection.jobs;d.join+=measuredProjection.waitedAfterCaller;
+    for(unsigned i=0;i<2;++i){d.lane[i]+=measuredProjection.laneUs[i];d.wait[i]+=measuredProjection.waitUs[i];d.dispatch[i]+=measuredProjection.dispatchUs[i];}
+    ++d.n;d.end=d.begin+uint32_t(completed-uint32_t(d.begin));d.dropped=inputDrops-d.inputStart;
+    if(!--d.left)d.active=false;
+  }else if(diagnostic.active&&diagnostic.warm)--diagnostic.warm;
+#endif
   // Durable writes occur only after the actual joined frame, never in either
   // service callback. Readback is required before abandoning the older slot.
   const uint32_t persistenceStart = micros();

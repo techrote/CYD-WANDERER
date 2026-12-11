@@ -40,6 +40,9 @@ public:
  void pointer(bool down,int x,int y,bool valid=true){if(frame_)return;input_.pointer(down,x,y,valid);if(!valid)game_.cancelInput();command(input_.command());}
  void step(const Input& i){if(!frame_&&!paused_)game_.tick(i);}
  void advance(uint32_t us){if(frame_||paused_)return;const uint64_t p=uint64_t(phase_)+uint64_t(us)*60u;const uint32_t due=uint32_t(p/1000000u),n=clamp(due,0u,8u);phase_=uint32_t(p%1000000u);dropped_+=due-n;for(unsigned i=0;i<n;++i)game_.tick(input_.consume());}
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+ void profileProjection(Cavern::ProbeClock read,unsigned phase){if(!frame_)game_.profile(read,phase);}
+#endif
  void speed(float value){if(!frame_){game_.cruiseSpeed(value);input_.fence();}}
  bool save(uint8_t* p,size_t n)const{return game_.exportProgress(p,n);}
  bool load(const uint8_t* p,size_t n){if(frame_)return false;if(!game_.importProgress(p,n))return false;phase_=0;input_.fence();return true;}

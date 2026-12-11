@@ -19,6 +19,12 @@ public:
  // production mutation for the whole prepare/present lifetime.
  // Caller-owned lifetime, under Session's mutation fence. Only the cursor
  // changes after startProjection; one frame's camera and settings are frozen.
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+ using ProbeClock=uint32_t(*)();
+ struct ProbeTotals{uint32_t count=0,rayCycles=0,shadeCycles=0,readCycles=0;};
+ void profile(ProbeClock read,unsigned phase){probeClock_=read;probePhase_=uint8_t(phase&31u);}
+ const ProbeTotals& probeTotals()const{return probeTotals_;}
+#endif
  class Projection {
   friend class Cavern;
   const Cavern* owner_=nullptr;
@@ -27,6 +33,10 @@ public:
   unsigned next_=0,quantum_=4;
   bool valid_=false,flat_=false,vertexLight_=false,cache_=true;
   uint8_t surface_=SurfaceNone;
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+  uint8_t probePhase_=0;
+  ProbeClock probeClock_=nullptr;
+#endif
   void (*service_)(void*)=nullptr;
   void* context_=nullptr;
   visions::ComputeExecutor* compute_=nullptr;
@@ -61,6 +71,11 @@ private:
  uint8_t shadeSurfaceVertexLit(const RayHit&,float,float,float,float,float,float,bool,uint8_t)const;
  uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
  bool accentFrame_=false;
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+ ProbeClock probeClock_=nullptr;
+ uint8_t probePhase_=0;
+ ProbeTotals probeTotals_{};
+#endif
  Pose state_{},previous_{};float cruise_=2.1f;
  uint32_t ticks_=0,revision_=0,frameSteps_=0;uint16_t collisions_=0;
  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;

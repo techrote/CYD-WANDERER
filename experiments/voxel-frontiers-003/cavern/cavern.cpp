@@ -422,6 +422,9 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
  f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+ f.probeClock_=probeClock_;f.probePhase_=probePhase_;probeTotals_={};
+#endif
  f.service_=service;f.context_=context;f.compute_=compute;
  frameSteps_=0;maxRaySteps_=0;
 }
@@ -431,7 +434,11 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  const auto quantum=f.quantum_,end=std::min(unsigned(RenderHeight),internalEnd);
  // Per-job output belongs to disjoint indexed rows. Both cores join
  // before the caller reduces counters, polls touch, or converts those rows.
- struct Batch {const Projection* s;Cavern* cave;unsigned first,rows;bool interleave;uint32_t sum[MaxRows]{};uint8_t max[MaxRows]{};};
+ struct Batch {const Projection* s;Cavern* cave;unsigned first,rows;bool interleave;uint32_t sum[MaxRows]{};uint8_t max[MaxRows]{};
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+  ProbeTotals probe[MaxRows]{};
+#endif
+ };
  const auto paint=[](void* data,unsigned begin,unsigned end){
   auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=f.origin_;
   for(unsigned slot=begin;slot<end;++slot){
@@ -443,9 +450,20 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
    }
    uint32_t total=0;uint8_t maximum=0;
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+   ProbeTotals profile{};
+#endif
    for(int px=0;px<RenderWidth;++px){
     const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=f.sh_*forward+f.ch_*u,dz=f.ch_*forward-f.sh_*u;
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+    const bool sample=f.probeClock_&&((unsigned(px)&31u)==((unsigned(py)*13u+f.probePhase_)&31u));
+    uint32_t before=0,afterRead=0,afterRay=0;
+    if(sample){before=f.probeClock_();afterRead=f.probeClock_();}
+#endif
     const auto hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz):job.cave->ray(f.x_,f.eye_,f.z_,dx,dy,dz);
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+    if(sample)afterRay=f.probeClock_();
+#endif
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
     const bool gouraud=f.vertexLight_&&hit.hit&&hit.material!=6&&hit.steps;
@@ -463,15 +481,27 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      else if(m)color=uint8_t(1+(m-1-(m>6))*24+(i&7));
     }
     job.cave->image_[py*RenderWidth+px]=color;
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+    if(sample){const auto end=f.probeClock_();++profile.count;profile.readCycles+=afterRead-before;
+     profile.rayCycles+=afterRay-afterRead;profile.shadeCycles+=end-afterRay;}
+#endif
    }
    job.sum[rowIndex]=total;job.max[rowIndex]=maximum;
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+   job.probe[rowIndex]=profile;
+#endif
   }
  };
  for(;f.next_<end;){
   const auto first=f.next_,rows=std::min(quantum,unsigned(RenderHeight)-first);
   Batch batch{&f,this,first,rows,quantum==MaxRows};
   if(f.compute_)f.compute_->forRows(rows,paint,&batch);else paint(&batch,0,rows);
-  for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
+  for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);
+#if defined(CAVERN_PROJECTION_DIAGNOSTIC)
+    if(f.probeClock_){const auto& v=batch.probe[i];probeTotals_.count+=v.count;probeTotals_.rayCycles+=v.rayCycles;
+     probeTotals_.shadeCycles+=v.shadeCycles;probeTotals_.readCycles+=v.readCycles;}
+#endif
+  }
   f.next_+=rows;
   if(f.service_&&rows==quantum)f.service_(f.context_);
  }
