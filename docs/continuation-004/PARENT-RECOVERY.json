@@ -1,6 +1,6 @@
 {
   "mission": "CYD-WANDER & CYD-WANDERER — EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "updated": "2026-12-11 01:21:54 UTC",
+  "updated": "2026-12-11 01:27:14 UTC",
   "status": "All three selected successor matrices PASS; independent normal Windows/Firefox comparison PASS. Complete owner guide published. Narrow cross-track Native012 archive reconstruction inspection in progress; physical acceptance NOT RUN.",
   "physical_acceptance": "NOT RUN",
   "physical_operations": [],
@@ -25,7 +25,12 @@
         "Exact forest projection table"
       ],
       "selected_candidate": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
-      "concurrency_run": 48686165156
+      "concurrency_run": 48686165156,
+      "evidence": {
+        "commit": "18a6636f86fb2fb0afb3e76967e3f56a9441c624",
+        "tree": "7d890f3a8bd57cfd9bd0bbbe4e64d490ff98a143",
+        "note": "Final selectedFIX visibility overhead3.18368998%; separate projection table study unchanged."
+      }
     },
     {
       "track": "voxel",
@@ -65,7 +70,7 @@
       "development_commit": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
       "development_tree": "745f1733713a3da5623821759ec17a7e2b87617a",
       "specialist": "living_landscapes",
-      "next": "Complete consolidated handoff",
+      "next": "Complete; PR4 links master guide and clarifies full-v4 rollback to qualified003. Physical owner acceptance remains NOT RUN.",
       "pr": 4,
       "status": "5/5 PASS plus focused real-worker TSan PASS; independent archive and normal UI PASS",
       "completed": [
@@ -126,7 +131,7 @@
     "living_paired_projection": "Recovered original archive and raw studies; no general moving projection speedup claimed",
     "living_postending": "Recovered original327journals and witness; no validator defect found"
   },
-  "next_parent": "Finish exact delivery manifest and peer-read master guide; collect narrow Native012 cross-review; preserve remaining original owner ZIPs if execution host returns.",
+  "next_parent": "Finish narrow cross-track native archive review, assess isolated cave depth-cue experiment, then issue final owner handoff; host failure prevents extra attachment copies.",
   "execution": "Execution host failed withHTTP502; authenticated GitHub and hosted work continue. Allselectedproducts andsourcepublished;Living004copies saved. Additional native/voxel attachment upload failed before first file and is not claimed created.",
   "parent_review": {
     "branch": "handoff/exploration-definitive-004",
@@ -253,5 +258,10 @@
       }
     }
   },
-  "delivery_manifest": "docs/continuation-004/DELIVERY-MANIFEST.json"
+  "delivery_manifest": "docs/continuation-004/DELIVERY-MANIFEST.json",
+  "owner_index_peer_review": {
+    "native": "PASS after selectedFIX population clarification",
+    "living": "PASS after combined tick/projection/rows wording and full-v4 rollback clarification",
+    "product_changes": []
+  }
 }

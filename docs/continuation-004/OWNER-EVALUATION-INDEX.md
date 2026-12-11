@@ -224,7 +224,7 @@ Historical releases [wanderer-008](https://github.com/techrote/CYD-WANDERER/rele
 Durable records:
 
 - [Machine-readable mission recovery index](PARENT-RECOVERY.json) and [exact delivery manifest](DELIVERY-MANIFEST.json).
-- [Native final independent package and concurrency evidence](https://github.com/techrote/CYD-WANDERER/tree/9d58df629a0af5b28504a25fec7d4e8187a9962f/handoff/native012).
+- [Native final independent package and concurrency evidence](https://github.com/techrote/CYD-WANDERER/tree/18a6636f86fb2fb0afb3e76967e3f56a9441c624/handoff/native012).
 - [Voxel final verified archives, ordinary captures and compatibility evidence](https://github.com/techrote/CYD-WANDERER/tree/08cc10a4e9e8b219fdb6e5b0cd78922031dc4f3b/review/voxel-frontiers-004-final).
 - [Living004 source-bound qualification and comparisons](https://github.com/techrote/CYD-WANDER/tree/a290b78f8fd3a9e03188447d1f00f34af3080a7e/docs/living-landscapes-004).
 - [Parent's actual normal-interface receipts and media](https://github.com/techrote/CYD-WANDERER/tree/59398a45b09aa74d920c3c5c9730e5e24e530c98/docs/continuation-004/parent-evidence).
