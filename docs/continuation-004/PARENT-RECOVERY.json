@@ -1,7 +1,7 @@
 {
   "mission": "CYD-WANDER & CYD-WANDERER — EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "updated": "2026-12-11 00:57:22 UTC",
-  "status": "All three successor product matrices PASS; selected for final independent owner-interface and delivery closure; Experimental / Draft / HOLD.",
+  "updated": "2026-12-11 01:21:54 UTC",
+  "status": "All three selected successor matrices PASS; independent normal Windows/Firefox comparison PASS. Complete owner guide published. Narrow cross-track Native012 archive reconstruction inspection in progress; physical acceptance NOT RUN.",
   "physical_acceptance": "NOT RUN",
   "physical_operations": [],
   "agents": 3,
@@ -15,7 +15,7 @@
       "development_commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
       "development_tree": "324b217bfb0af8ada7effcba2d9a454e6ddd99a0",
       "specialist": "native_exploration",
-      "next": "Complete parent downloaded Windows/Firefox comparison and separate focused TSan; preserve exact owner ZIPs",
+      "next": "Finish cross-specialist independent direct-donor archive inspection; product remains frozen.",
       "pr": 7,
       "workflow": 48683779544,
       "status": "10/10 PASS; application727728 bytes, staticDRAM40836 unchanged",
@@ -24,7 +24,8 @@
         "Lumenopolis traversal",
         "Exact forest projection table"
       ],
-      "selected_candidate": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      "selected_candidate": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+      "concurrency_run": 48686165156
     },
     {
       "track": "voxel",
@@ -35,7 +36,7 @@
       "development_commit": "f64a370c22f233f34c713420aed079364655c328",
       "development_tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
       "specialist": "voxel_frontiers",
-      "next": "Finish durable admission/capture review evidence and owner download preservation",
+      "next": "Selected f64 remains frozen; optional depth-cue research isolated.",
       "pr": 6,
       "workflow": 48679731637,
       "status": "15/15 PASS; parent exact-source browser/firmware/cave archive verifiers PASS",
@@ -44,7 +45,16 @@
         "Bounded cooperative service alternative",
         "Equivalent incremental packed-cell ray traversal"
       ],
-      "selected_candidate": "f64a370c22f233f34c713420aed079364655c328"
+      "selected_candidate": "f64a370c22f233f34c713420aed079364655c328",
+      "review": {
+        "run": 48686980997,
+        "commit": "08cc10a4e9e8b219fdb6e5b0cd78922031dc4f3b",
+        "tree": "217fdef8ffde1e412799372df2b9622f9188e9fb",
+        "artifact": 16474501777,
+        "bytes": 293723,
+        "sha256": "a0a40e780339527cf37619172fe765537670241cddd3f3e893337823b176bc0d",
+        "git_inventory_files": 47
+      }
     },
     {
       "track": "living",
@@ -116,8 +126,8 @@
     "living_paired_projection": "Recovered original archive and raw studies; no general moving projection speedup claimed",
     "living_postending": "Recovered original327journals and witness; no validator defect found"
   },
-  "next_parent": "Collect final independent normal-interface results; secure exact native012 and voxel004 packages and concise complete master index. All published qualified predecessors remain preserved.",
-  "execution": "Workspace offline again after local independent verifications; continuing authenticated GitHub and hosted work. Three existing specialists retained. No Codex, schedules or physical operations.",
+  "next_parent": "Finish exact delivery manifest and peer-read master guide; collect narrow Native012 cross-review; preserve remaining original owner ZIPs if execution host returns.",
+  "execution": "Execution host failed withHTTP502; authenticated GitHub and hosted work continue. Allselectedproducts andsourcepublished;Living004copies saved. Additional native/voxel attachment upload failed before first file and is not claimed created.",
   "parent_review": {
     "branch": "handoff/exploration-definitive-004",
     "source": "03610836f41ab8465852a1d6c699be9f02c58e08",
@@ -219,8 +229,29 @@
           "commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
         }
       },
-      "scope": "Normal downloaded pages, genuine importedv3 progress, headgate choices and actual192-byte backup/reload; native012 fine steering versus011 and actual Windows GUI; no game-state setters or accelerated ticks",
-      "status": "Prepared and dispatched by this source commit"
+      "scope": [
+        "Minimum fine-turn numeric comparison uses ordinary Firefox input; actual Win32 GUI separately covers normal travel, VIEW, menus, city and F1.",
+        "Living exports192-byte journal and reloads browser storage; this short parent pass does not re-import that export or complete the full fourth journey.",
+        "Host timings do not establish physical ESP32 FPS or touch latency."
+      ],
+      "status": "3/3 PASS",
+      "run": 48686082869,
+      "source": "1f265efaecc2c82bcbe94adea9dd641094c7d095",
+      "tree": "fa3d6b243ba83df77d496cc7175394d23bc70d19",
+      "evidence_commit": "59398a45b09aa74d920c3c5c9730e5e24e530c98",
+      "evidence_tree": "9e9e8112f8940bde55a36a99e1112aff24903ff2",
+      "artifacts": [
+        16473013727,
+        16472764233
+      ],
+      "publication_readback": {
+        "result": "PASS",
+        "files": 262,
+        "pngs": 245,
+        "source": 8246240,
+        "publication_run": 48687942510
+      }
     }
-  }
+  },
+  "delivery_manifest": "docs/continuation-004/DELIVERY-MANIFEST.json"
 }
