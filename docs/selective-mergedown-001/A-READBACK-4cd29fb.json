@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "result": "PASS",
+  "context": {
+    "source_commit": "4cd29fb1ec76f0123f9c57d5adc8fc561aa0417a",
+    "source_tree": "c65934630ef4c868b2e2fba3773f1f3d401eecfd",
+    "event": "push",
+    "run_id": "48899071418",
+    "expected_source": "4cd29fb1ec76f0123f9c57d5adc8fc561aa0417a",
+    "dirty_before_checks": false,
+    "physical": "NOT RUN",
+    "classification": "native witness"
+  },
+  "archive_bytes": 2087306,
+  "archive_sha256": "c63cd4077e85abbe11d614aa5502fc20c088dc4341b4bcfed154c107bf17e5f1",
+  "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "git_source_files_checked": 594,
+  "source_core_cases": 9,
+  "witness_assertions": 5186,
+  "classification": "artifact and exact Git source readback",
+  "physical": "NOT RUN"
+}

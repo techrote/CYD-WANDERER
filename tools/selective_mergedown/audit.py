@@ -11,7 +11,8 @@ HERE = Path(__file__).resolve().parent
 PINS = json.loads((HERE / "pins.json").read_text())["sources"]
 SOURCES = {item["label"]: item for item in PINS}
 MAIN = SOURCES["main"]["commit"]
-PROTECTED = ("src", "platformio.ini", "tests", "direct-visions", "wanderer-003", "wanderer-004")
+PROTECTED = ("src", "platformio.ini", "tests", "direct-visions", "wanderer-003", "wanderer-004",
+             "docs/commission-crystal-001.md", "docs/stock-baseline-com14.md")
 
 def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
@@ -41,7 +42,14 @@ def audit(repo):
             "physical": "NOT RUN by this mission; historical receipts are separate",
         }
     before = {p: b for prefix in PROTECTED for p, b in inventory(repo, MAIN, prefix).items()}
-    boundaries = {}
+    candidate = git(repo, "rev-parse", "HEAD")
+    candidate_tree = git(repo, "rev-parse", "HEAD^{tree}")
+    current = {p: b for prefix in PROTECTED for p, b in inventory(repo, candidate, prefix).items()}
+    current_boundary = retained(before, current)
+    current_boundary["added_paths"] = sorted(set(current) - set(before))
+    if current_boundary["added_paths"]:
+        current_boundary["result"] = "FAIL"
+    boundaries = {"main-protected-to-integration-head": current_boundary}
     for label, item in SOURCES.items():
         if label == "main":
             continue
@@ -60,6 +68,7 @@ def audit(repo):
     return {
         "schema": 1, "repository": "techrote/CYD-WANDERER",
         "pinned_main": MAIN, "main_tree": SOURCES["main"]["tree"],
+        "candidate_commit": candidate, "candidate_tree": candidate_tree,
         "scope": "Git object provenance and retained-file boundaries; not CI or physical acceptance",
         "sources": source_data, "preservation": boundaries,
         "result": "PASS" if not failures else "FAIL", "failures": failures,
