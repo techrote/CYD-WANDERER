@@ -276,7 +276,7 @@ void setup() {
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
   Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
-  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
+  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y wall strata/floor seams | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
   status();
 }
 void loop() {
@@ -301,6 +301,7 @@ void loop() {
     else if (c == 'x') surfaceMode ^= tangents::cavern::Cavern::SurfaceMasks;
     else if (c == 'o') surfaceMode ^= tangents::cavern::Cavern::SurfaceLamps;
     else if (c == 'w') surfaceMode ^= tangents::cavern::Cavern::SurfaceAccent;
+    else if (c == 'y') surfaceMode ^= tangents::cavern::Cavern::SurfaceStrata;
     else if (c == '8') qualifyClock();
     else if (c == '4') displayClock(40000000);
     else if (c == 'v') projectionParallelRequested = !projectionParallelRequested;

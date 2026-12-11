@@ -321,6 +321,43 @@ int surfaceMask(const Cavern::RayHit& h,int su,int tv,int a,int b,int fog){
  }
  return (amount*clamp(768-fog,0,512))/512;
 }
+// Periodic world-space texture, not screen noise. Coarse bedding persists
+// farther than scratches; use a separate orientation for the floor slabs.
+// Each stored signed byte is a material-relief weight, not RGB or geometry.
+constexpr auto makeStrata(){
+ std::array<int8_t,64*32> a{};
+ constexpr int layers[32]={-24,-22,-19,-16,-14,-11,-9,-8,9,10,12,15,18,20,22,20,
+  -10,-13,-16,-19,-22,-21,-18,-14,-9,-5,8,11,14,16,18,20};
+ for(int y=0;y<32;++y)for(int x=0;x<64;++x){
+  const int dip=(x<32?x:64-x)/4;
+  const unsigned grain=(unsigned(x*13+y*87)^unsigned((x/3)*29+y*15))&15u;
+  const bool seam=(y+dip)%16==0;
+  const bool fracture=(x+2*y)%31<=1&&(y/8==1||y/8==3);
+  a[y*64+x]=int8_t(layers[(y+dip)&31]+(seam?25:0)-(fracture?27:0)+int(grain)-7);
+ }
+ return a;
+}
+alignas(4) constexpr auto BedLut=makeStrata();
+int wallTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,int s,int t,int fog){
+ if(fog>=1792||h.material==6||!h.material)return 0;
+ int q[]={corner[0]*8,corner[1]*8,corner[2]*8};
+ q[u]+=(s+16)>>5;q[v]+=(t+16)>>5;
+ int coarse=0,detail=0;
+ if(h.axis!=1){
+  const unsigned x=unsigned(q[h.axis==0?2:0])&63u,y=unsigned(q[1])&31u;
+  coarse=int(BedLut[y*64+x])*29;
+  // Sparse longer etches, not random per-pixel speckle.
+  detail=((x+3*y)%17==1&&y%9<5)?-285:((x+2*y)%23==4&&y%7<3)?248:0;
+  if(h.material==3||h.material==5||h.material==7){coarse/=2;detail/=2;}
+ }else{
+  const unsigned z=unsigned(q[2]),x=unsigned(q[0])+((z>>4)&1u)*8u;
+  const unsigned r=x&15u,c=z&15u;
+  coarse=(r==0||c==0)?540:(r==1||c==1)?-344:((x^z)&16u)?178:-190;
+  detail=((x+11*z)&31u)==0?-240:0;
+ }
+ const int macro=clamp(1792-fog,0,1024),fine=clamp(900-fog,0,512);
+ return (coarse*macro)/1024+(detail*fine)/512;
+}
 struct Lamp { int x,y,z,r,power; };
 // Established fixtures and their immediate pools. Visibility beyond corners
 // is not solved: this is a local falloff preview, not shadowed direct light.
@@ -370,7 +407,8 @@ uint8_t Cavern::shadeSurfaceVertexLit(const RayHit& hit,float x,float y,float z,
  const int s=clamp(int((origin[u]+direction[u]*hit.distance-float(corner[u]))*256.f),0,256);
  const int t=clamp(int((origin[v]+direction[v]*hit.distance-float(corner[v]))*256.f),0,256);
  const int fog=clamp(int(hit.distance*(256.f/3.f)),0,1792);
- const int relief=surface&SurfaceMasks?surfaceMask(hit,s,t,corner[u],corner[v],fog):0;
+ const int relief=((surface&SurfaceMasks)?surfaceMask(hit,s,t,corner[u],corner[v],fog):0)
+     +((surface&SurfaceStrata)?wallTexture(hit,corner,u,v,s,t,fog):0);
  int lit;
  if(cache){
   const auto light=[&](){const int base=cachedCorner(corner[0],corner[1],corner[2]);return (surface&SurfaceLamps)?base+cornerOcclusion(corner):base;};
@@ -409,7 +447,7 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
  projectThrough(f,RenderHeight);
 }
 void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows,uint8_t surface){
- surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps|SurfaceAccent)):uint8_t(SurfaceNone);
+ surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps|SurfaceAccent|SurfaceStrata)):uint8_t(SurfaceNone);
  accentFrame_=(surface&SurfaceAccent)!=0;
  if((surface&SurfaceLamps)&&cornerOcclusionDirty_)bakeOcclusion();
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
