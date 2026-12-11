@@ -1,7 +1,7 @@
 {
   "format": 1,
   "mission": "EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "generated_utc": "2026-12-11 02:02:10 UTC",
+  "generated_utc": "2026-12-11 02:06:19 UTC",
   "selection_status": "Final software-qualified owner evaluation selection; Native01238d, Voxel004d830, Living004a290. Physical acceptance NOT RUN.",
   "selected": [
     {
@@ -490,8 +490,9 @@
     }
   ],
   "hosted_metadata_readback": {
-    "status": "Final selected voxel metadata refresh pending; prior native/Living readback retained.",
-    "scope": "Current API metadata matches independently downloaded owner artifacts; this readback is not another byte download",
+    "status": "PASS",
+    "checked_utc": "2026-12-11 02:06:19 UTC",
+    "scope": "All7 selected inner-package entries match current available hosted outer artifact sizes, SHA-256 digests, source heads and expiration metadata; actual package-byte verification is recorded separately.",
     "artifacts": [
       {
         "file": "WANDERER-012-Windows.zip",
@@ -508,25 +509,25 @@
         "expires": "2027-03-11T00:41:25Z"
       },
       {
-        "file": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
-        "artifact": 16471651541,
+        "file": "CYD-ROOFED-ATLAS-004-RESEARCH.zip",
+        "artifact": 16476059547,
         "match": true,
         "expired": false,
-        "expires": "2027-03-11T00:14:07Z"
+        "expires": "2027-03-11T01:42:54Z"
+      },
+      {
+        "file": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+        "artifact": 16476134911,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T01:42:54Z"
       },
       {
         "file": "CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip",
-        "artifact": 16471651541,
+        "artifact": 16476134911,
         "match": true,
         "expired": false,
-        "expires": "2027-03-11T00:14:07Z"
-      },
-      {
-        "file": "CYD-ROOFED-ATLAS-004-RESEARCH.zip",
-        "artifact": 16472195661,
-        "match": true,
-        "expired": false,
-        "expires": "2027-03-11T00:14:07Z"
+        "expires": "2027-03-11T01:42:54Z"
       },
       {
         "file": "CYD-WANDER-Browser-004-a290b78f8fd3.zip",

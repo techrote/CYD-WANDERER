@@ -1,0 +1,363 @@
+{
+  "format": 1,
+  "mission": "EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
+  "completed_utc": "2026-12-11 02:06:19 UTC",
+  "software_delivery": "COMPLETE",
+  "disposition": "Experimental / Draft / HOLD",
+  "physical_acceptance": "NOT RUN",
+  "exact_specialists": [
+    "native_exploration",
+    "voxel_frontiers",
+    "living_landscapes"
+  ],
+  "selected": [
+    {
+      "product": "WANDERER native012",
+      "repository": "techrote/CYD-WANDERER",
+      "branch": "renaissance/native-exploration-012",
+      "pr": 7,
+      "commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+      "tree": "324b217bfb0af8ada7effcba2d9a454e6ddd99a0",
+      "run": 48683779544,
+      "jobs_passed": 10,
+      "packages": [
+        {
+          "file": "WANDERER-012-Windows.zip",
+          "bytes": 10375136,
+          "sha256": "324ca74e08e8658f6bab594c7019cd9fe9dec7fd95f21a97756ef89738221a7f",
+          "artifact": 16474080015,
+          "outer_bytes": 11140601,
+          "outer_sha256": "6b8aabd325d0f9dd26194f80ad43b2e7b7d13b1ad84e0f4c25a3e6c375e42153",
+          "owner_archive_rehashed": true,
+          "download": "https://github.com/techrote/CYD-WANDERER/actions/runs/48683779544/artifacts/16474080015"
+        },
+        {
+          "file": "WANDERER-012-experimental.zip",
+          "bytes": 17270251,
+          "sha256": "4e50652bfadf4036eb39e26f153c907a7f440167dfa8c0368e9a3318bc6badd5",
+          "artifact": 16471579701,
+          "outer_bytes": 23620973,
+          "outer_sha256": "1b8204c43a453fb1ec0c0c37e8003d93e0dca53e3985550688dd93f80b67257b",
+          "owner_archive_rehashed": true,
+          "download": "https://github.com/techrote/CYD-WANDERER/actions/runs/48683779544/artifacts/16471579701"
+        }
+      ]
+    },
+    {
+      "product": "Voxel Frontiers004",
+      "repository": "techrote/CYD-WANDERER",
+      "branch": "renaissance/voxel-frontiers-004",
+      "pr": 6,
+      "commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+      "run": 48692383645,
+      "jobs_passed": 15,
+      "packages": [
+        {
+          "file": "CYD-ROOFED-ATLAS-004-RESEARCH.zip",
+          "bytes": 7488140,
+          "sha256": "312ea3cbc588bf815c7d8e8ba4fdb4602fdd87f196c9e5cb9e64f1fe70944d29",
+          "files": 74,
+          "artifact": 16476059547,
+          "outer_bytes": 7403011,
+          "outer_sha256": "ac960e019764f713c9bb358f7cf52195db83b8fc1af94780ed6f3d58b58fcd1d",
+          "owner_archive_rehashed": true,
+          "independent_download_review": 48694124148,
+          "download": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/artifacts/16476059547"
+        },
+        {
+          "file": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+          "bytes": 43732056,
+          "sha256": "d3307325bcf0e1a8495e0d4509e82b944d4ba9ce42545706435bb61bbca6189f",
+          "files": 856,
+          "artifact": 16476134911,
+          "outer_bytes": 60104241,
+          "outer_sha256": "1310b08bed03ae1eab3f375038c4a69a21661950140d9777b5a3a84b119dab05",
+          "owner_archive_rehashed": true,
+          "independent_download_review": 48694124148,
+          "download": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/artifacts/16476134911"
+        },
+        {
+          "file": "CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip",
+          "bytes": 17397613,
+          "sha256": "f0506d67ac5593b3c3ffe5e1f70fc338656a760fd8a82597f5691b3b42940e9d",
+          "files": 43,
+          "artifact": 16476134911,
+          "outer_bytes": 60104241,
+          "outer_sha256": "1310b08bed03ae1eab3f375038c4a69a21661950140d9777b5a3a84b119dab05",
+          "owner_archive_rehashed": true,
+          "independent_download_review": 48694124148,
+          "download": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/artifacts/16476134911"
+        }
+      ]
+    },
+    {
+      "product": "Living Landscapes004",
+      "repository": "techrote/CYD-WANDER",
+      "branch": "renaissance/living-landscapes-004",
+      "pr": 4,
+      "commit": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
+      "tree": "745f1733713a3da5623821759ec17a7e2b87617a",
+      "run": 48679193811,
+      "jobs_passed": 5,
+      "packages": [
+        {
+          "file": "CYD-WANDER-Browser-004-a290b78f8fd3.zip",
+          "bytes": 6025699,
+          "sha256": "02711c14d5e4eeb7265820ca5fc0dc306bcbbeeb6b94907def5c25c52bea54ff",
+          "artifact": 16469819157,
+          "outer_bytes": 5741452,
+          "outer_sha256": "646272439443683940a96db4f3392246eaf4d45b1059b3c6b62b876e82edb977",
+          "library_file_id": "libfile_3dc4aeb72f5c8191a3c33c16d2b8c212",
+          "owner_archive_rehashed": true,
+          "download": "https://github.com/techrote/CYD-WANDER/actions/runs/48679193811/artifacts/16469819157",
+          "library_download": "https://chatgpt.com/library?file_id=libfile_3dc4aeb72f5c8191a3c33c16d2b8c212&account_id=personal"
+        },
+        {
+          "file": "CYD-WANDER-004-a290b78f8fd3.zip",
+          "bytes": 26822141,
+          "sha256": "05ffc97e01d52de8d9a39124fe9cdda89353bec836468674c11298ce5d5e9bf7",
+          "artifact": 16471640926,
+          "outer_bytes": 26474393,
+          "outer_sha256": "f46906780449f2a059c69bff943c9fc6fab1158a11ce0b9fa05ee33f95e4828b",
+          "library_file_id": "libfile_5be94e0c6e5881918ac62924ea166ef1",
+          "owner_archive_rehashed": true,
+          "download": "https://github.com/techrote/CYD-WANDER/actions/runs/48679193811/artifacts/16471640926",
+          "library_download": "https://chatgpt.com/library?file_id=libfile_5be94e0c6e5881918ac62924ea166ef1&account_id=personal"
+        }
+      ]
+    }
+  ],
+  "recovery": {
+    "original_native011": "preserved",
+    "original_voxel003": "final actual archives independently verified and PR4 publication corrected",
+    "original_living003": "preserved",
+    "historical008_010_releases": "preserved",
+    "missing_original_successor_executor_timings": "not invented; necessary paired experiment freshly rerun from authenticated source"
+  },
+  "independent_reviews": {
+    "original_parent_normal_interfaces": {
+      "run": 48686082869,
+      "source": "1f265efaecc2c82bcbe94adea9dd641094c7d095",
+      "tree": "fa3d6b243ba83df77d496cc7175394d23bc70d19",
+      "result": "3/3 PASS",
+      "evidence_commit": "59398a45b09aa74d920c3c5c9730e5e24e530c98",
+      "evidence_tree": "9e9e8112f8940bde55a36a99e1112aff24903ff2",
+      "files": 262,
+      "pngs": 245,
+      "artifacts_rehashed": 6,
+      "limitations": [
+        "Minimum fine-turn numeric comparison uses ordinary Firefox input; actual Win32 GUI separately covers normal travel, VIEW, menus, city and F1.",
+        "The initial short pass reloaded browser storage; its missing full journey and file-reimport coverage is now closed by additional_parent_review, without relabeling the earlier run.",
+        "Host timings do not establish physical ESP32 FPS or touch latency."
+      ]
+    },
+    "additional_parent_real_raf_completion_and_rollback": {
+      "result": "2/2 PASS",
+      "run": 48693396502,
+      "source": "8c668c76bad12b36223e330392f77f438c0e5602",
+      "tree": "bf91d15e48d81624566cf38da0f5792890a09b53",
+      "evidence_commit": "5c0ebad4a882639f6c693a953fd48ad066440adb",
+      "evidence_tree": "52d651193831a772af43acea75dea535eb31a164",
+      "stages": 41,
+      "files": 26,
+      "pngs": 24,
+      "parent_byte_readback": "26/26 PASS",
+      "browser": "Windows Firefox153.0",
+      "clock": "normal real RAF; no accelerated ticking",
+      "page_errors": 0,
+      "http_requests": 0,
+      "export": {
+        "bytes": 192,
+        "sha256": "c9d070bd3234ceb0442796712a5855f6f8e845c48e61555a95dc0b59e65d91fe",
+        "fresh004_restore": "PASS",
+        "preserved003_restore": "PASS"
+      },
+      "artifact": {
+        "id": 16478086132,
+        "bytes": 4292643,
+        "hosted_sha256": "e325971dc4bc7e60301d1aaebf18f2258811f17c19e9fced4229efec8f8eeef9",
+        "outer_bytes_redownloaded": false,
+        "note": "All individual Git-published output bytes independently downloaded and rehashed by parent; outer Actions artifact identity from API metadata."
+      },
+      "physical_acceptance": "NOT RUN"
+    },
+    "selected_warm_archive_review": {
+      "result": "PASS",
+      "run": 48694124148,
+      "commit": "c48eb1a3f01678d8875776808862ce42be70d050",
+      "tree": "0f430dc1b5e6f054a74c1f9cd4e3feba63176b22",
+      "artifact": 16478537116,
+      "bytes": 578741,
+      "hosted_sha256": "438690bf703570e8710dd52f2e3bebd8f8618a43835f967ceed9b8e7aba334fd",
+      "parent_git_file_readback": "59/59 SHA-256 and byte counts PASS",
+      "pngs": 17,
+      "normal_native_views_exact": 8,
+      "actual_delivered_wasm_views_exact": 8,
+      "ordinary_dom_ticks": 5063,
+      "clock": "Controlled accelerated fixed-step; not real-time RAF or physical responsiveness"
+    }
+  },
+  "publication_readback": {
+    "prs": [
+      {
+        "repo": "techrote/CYD-WANDERER",
+        "pr": 7,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+        "expected": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+        "source_match": true,
+        "updated": "2026-12-11T01:25:15Z",
+        "title": "WANDERER 012: precise fine steering, exact forest projection and Lumenopolis exploration",
+        "index_link": true
+      },
+      {
+        "repo": "techrote/CYD-WANDERER",
+        "pr": 6,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "d830740d24ecd5405d8491469dba0b25e634b03a",
+        "expected": "d830740d24ecd5405d8491469dba0b25e634b03a",
+        "source_match": true,
+        "updated": "2026-12-11T02:02:37Z",
+        "title": "Voxel Frontiers 004: Crown Return and clearer volumetric exploration — qualified Draft",
+        "index_link": true,
+        "warm_selected": "## Selected software delivery\n\nCrown Return adds a connected volumetric high route and a genuine two-level rainwell to the preserved Voxel Frontiers portfolio. The final selected checkpoint also gives the lower floor a warmer tone, making its visible surface e"
+      },
+      {
+        "repo": "techrote/CYD-WANDER",
+        "pr": 4,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
+        "expected": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
+        "source_match": true,
+        "updated": "2026-12-11T01:57:27Z",
+        "title": "Living Landscapes 004: clearer water feedback and route rendering refinements",
+        "index_link": true
+      },
+      {
+        "repo": "techrote/CYD-WANDERER",
+        "pr": 5,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0",
+        "expected": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0",
+        "source_match": true,
+        "updated": "2026-12-10T20:48:17Z",
+        "title": "WANDERER011: native signed cruise, persistent steering and forest camera qualification",
+        "index_link": false
+      },
+      {
+        "repo": "techrote/CYD-WANDERER",
+        "pr": 4,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+        "expected": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+        "source_match": true,
+        "updated": "2026-12-10T23:43:14Z",
+        "title": "Voxel Frontiers003: connected Tideworks, playable volume cave and precise renderer controls",
+        "index_link": false
+      },
+      {
+        "repo": "techrote/CYD-WANDER",
+        "pr": 3,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0",
+        "expected": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0",
+        "source_match": true,
+        "updated": "2026-12-10T21:14:17Z",
+        "title": "Living Landscapes 003: linked water restoration and Rainward Commons",
+        "index_link": false
+      }
+    ],
+    "hosted_artifacts": {
+      "status": "PASS",
+      "checked_utc": "2026-12-11 02:06:19 UTC",
+      "scope": "All7 selected inner-package entries match current available hosted outer artifact sizes, SHA-256 digests, source heads and expiration metadata; actual package-byte verification is recorded separately.",
+      "artifacts": [
+        {
+          "file": "WANDERER-012-Windows.zip",
+          "artifact": 16474080015,
+          "match": true,
+          "expired": false,
+          "expires": "2027-03-11T00:41:25Z"
+        },
+        {
+          "file": "WANDERER-012-experimental.zip",
+          "artifact": 16471579701,
+          "match": true,
+          "expired": false,
+          "expires": "2027-03-11T00:41:25Z"
+        },
+        {
+          "file": "CYD-ROOFED-ATLAS-004-RESEARCH.zip",
+          "artifact": 16476059547,
+          "match": true,
+          "expired": false,
+          "expires": "2027-03-11T01:42:54Z"
+        },
+        {
+          "file": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+          "artifact": 16476134911,
+          "match": true,
+          "expired": false,
+          "expires": "2027-03-11T01:42:54Z"
+        },
+        {
+          "file": "CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip",
+          "artifact": 16476134911,
+          "match": true,
+          "expired": false,
+          "expires": "2027-03-11T01:42:54Z"
+        },
+        {
+          "file": "CYD-WANDER-Browser-004-a290b78f8fd3.zip",
+          "artifact": 16469819157,
+          "match": true,
+          "expired": false,
+          "expires": "2027-03-11T00:10:31Z"
+        },
+        {
+          "file": "CYD-WANDER-004-a290b78f8fd3.zip",
+          "artifact": 16471640926,
+          "match": true,
+          "expired": false,
+          "expires": "2027-03-11T00:10:31Z"
+        }
+      ]
+    },
+    "original_parent_media": "245 PNGs and262 files verified",
+    "new_parent_output": "26/26 bytes and SHA-256 PASS, including24 actual PNGs and192-byte exported journal",
+    "warm_review": "59/59 bytes and SHA-256 PASS, including17 PNGs"
+  },
+  "physical_operations": [],
+  "merges": [],
+  "production_releases_created": [],
+  "codex_invocations": 0,
+  "schedules_created": 0,
+  "remaining_limits": [
+    "Physical ESP32 FPS, touch latency, DMA cadence, watchdog behavior and runtime minimum heap are NOT MEASURED.",
+    "Historical010 hardware observation remains unresolved.",
+    "Cave research remains 32x32x12 with160x120 projection and some rail-obstructed views.",
+    "Living retains strict573440-byte image gate with2016 bytes margin.",
+    "Execution-host outage prevented extra native/voxel attachment copies and the final replacement of earlier attachment indices. Use the frozen Git owner index and verified current hosted downloads."
+  ],
+  "final_documents": [
+    "OWNER-EVALUATION-INDEX.md",
+    "DELIVERY-MANIFEST.json",
+    "PARENT-RECOVERY.json",
+    "REMAINING-REVIEW-READBACK.json",
+    "WARM-REVIEW-READBACK.json"
+  ],
+  "pending_software_work": []
+}

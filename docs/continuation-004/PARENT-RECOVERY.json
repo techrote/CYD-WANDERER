@@ -1,7 +1,7 @@
 {
   "mission": "CYD-WANDER & CYD-WANDERER — EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "updated": "2026-12-11 02:02:10 UTC",
-  "status": "Recovery and software continuation complete; final publication readback in progress. Experimental / Draft / HOLD; physical acceptance NOT RUN.",
+  "updated": "2026-12-11 02:06:19 UTC",
+  "status": "RECOVERY AND SOFTWARE CONTINUATION COMPLETE — selected Native01238d, Voxel004d830 and Living004a290; Experimental / Draft / HOLD; physical owner acceptance NOT RUN.",
   "physical_acceptance": "NOT RUN",
   "physical_operations": [],
   "agents": 3,
@@ -55,7 +55,7 @@
       "development_commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
       "development_tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
       "specialist": "voxel_frontiers",
-      "next": "Frozen selected d830; retain f64 fallback; physical owner acceptance NOT RUN",
+      "next": "Complete; Draft PR6 records selected d830 and preserved f64 fallback. Physical owner acceptance NOT RUN.",
       "pr": 6,
       "workflow": 48692383645,
       "status": "15/15 PASS; independent warm archive review48694124148 PASS; parent59-file byte readback PASS",
@@ -138,7 +138,7 @@
       "development_commit": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
       "development_tree": "745f1733713a3da5623821759ec17a7e2b87617a",
       "specialist": "living_landscapes",
-      "next": "Complete; PR4 links master guide and clarifies full-v4 rollback to qualified003. Physical owner acceptance remains NOT RUN.",
+      "next": "Complete; Draft PR4 includes actual parent full Rainward and exported-file rollback evidence. Physical owner acceptance NOT RUN.",
       "pr": 4,
       "status": "5/5 PASS plus focused real-worker TSan PASS; independent archive and normal UI PASS",
       "completed": [
@@ -229,7 +229,7 @@
     "living_paired_projection": "Recovered original archive and raw studies; no general moving projection speedup claimed",
     "living_postending": "Recovered original327journals and witness; no validator defect found"
   },
-  "next_parent": "Finish final owner-index/manifest/PR readback and deliver direct download handoff. No product builds or runtime qualification remain pending.",
+  "next_parent": "Owner-facing handoff is ready. No builds, archive admission or software review remain pending. Any physical board operation requires separate owner authorization. Additional native/voxel attachment copies remain unavailable because the execution host failed; verified GitHub downloads remain available.",
   "execution": "Execution host failed withHTTP502; authenticated GitHub and hosted work continue. Allselectedproducts andsourcepublished;Living004copies saved. Additional native/voxel attachment upload failed before first file and is not claimed created.",
   "parent_review": {
     "branch": "handoff/exploration-definitive-004",
@@ -424,5 +424,142 @@
     "review_run": 48694124148,
     "evidence_commit": "c48eb1a3f01678d8875776808862ce42be70d050",
     "evidence_tree": "0f430dc1b5e6f054a74c1f9cd4e3feba63176b22"
+  },
+  "final_pr_readback": [
+    {
+      "repo": "techrote/CYD-WANDERER",
+      "pr": 7,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+      "expected": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+      "source_match": true,
+      "updated": "2026-12-11T01:25:15Z",
+      "title": "WANDERER 012: precise fine steering, exact forest projection and Lumenopolis exploration",
+      "index_link": true
+    },
+    {
+      "repo": "techrote/CYD-WANDERER",
+      "pr": 6,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "expected": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "source_match": true,
+      "updated": "2026-12-11T02:02:37Z",
+      "title": "Voxel Frontiers 004: Crown Return and clearer volumetric exploration — qualified Draft",
+      "index_link": true,
+      "warm_selected": "## Selected software delivery\n\nCrown Return adds a connected volumetric high route and a genuine two-level rainwell to the preserved Voxel Frontiers portfolio. The final selected checkpoint also gives the lower floor a warmer tone, making its visible surface e"
+    },
+    {
+      "repo": "techrote/CYD-WANDER",
+      "pr": 4,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
+      "expected": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
+      "source_match": true,
+      "updated": "2026-12-11T01:57:27Z",
+      "title": "Living Landscapes 004: clearer water feedback and route rendering refinements",
+      "index_link": true
+    },
+    {
+      "repo": "techrote/CYD-WANDERER",
+      "pr": 5,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0",
+      "expected": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0",
+      "source_match": true,
+      "updated": "2026-12-10T20:48:17Z",
+      "title": "WANDERER011: native signed cruise, persistent steering and forest camera qualification",
+      "index_link": false
+    },
+    {
+      "repo": "techrote/CYD-WANDERER",
+      "pr": 4,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+      "expected": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+      "source_match": true,
+      "updated": "2026-12-10T23:43:14Z",
+      "title": "Voxel Frontiers003: connected Tideworks, playable volume cave and precise renderer controls",
+      "index_link": false
+    },
+    {
+      "repo": "techrote/CYD-WANDER",
+      "pr": 3,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0",
+      "expected": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0",
+      "source_match": true,
+      "updated": "2026-12-10T21:14:17Z",
+      "title": "Living Landscapes 003: linked water restoration and Rainward Commons",
+      "index_link": false
+    }
+  ],
+  "final_artifact_metadata": {
+    "status": "PASS",
+    "checked_utc": "2026-12-11 02:06:19 UTC",
+    "scope": "All7 selected inner-package entries match current available hosted outer artifact sizes, SHA-256 digests, source heads and expiration metadata; actual package-byte verification is recorded separately.",
+    "artifacts": [
+      {
+        "file": "WANDERER-012-Windows.zip",
+        "artifact": 16474080015,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:41:25Z"
+      },
+      {
+        "file": "WANDERER-012-experimental.zip",
+        "artifact": 16471579701,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:41:25Z"
+      },
+      {
+        "file": "CYD-ROOFED-ATLAS-004-RESEARCH.zip",
+        "artifact": 16476059547,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T01:42:54Z"
+      },
+      {
+        "file": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+        "artifact": 16476134911,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T01:42:54Z"
+      },
+      {
+        "file": "CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip",
+        "artifact": 16476134911,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T01:42:54Z"
+      },
+      {
+        "file": "CYD-WANDER-Browser-004-a290b78f8fd3.zip",
+        "artifact": 16469819157,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:10:31Z"
+      },
+      {
+        "file": "CYD-WANDER-004-a290b78f8fd3.zip",
+        "artifact": 16471640926,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:10:31Z"
+      }
+    ]
   }
 }
