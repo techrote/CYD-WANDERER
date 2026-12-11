@@ -28,6 +28,13 @@ with sync_playwright() as pw:
     page.mouse.move(*point(0,120));page.mouse.down();page.keyboard.press('h');page.keyboard.press('h');page.mouse.move(*point(287,120));assert not state()['hud'] and state()['steer_q8']==0 and state()['throttle_q8']==0;page.mouse.up();cases.append('menu change cancels captured pointer')
     tap(270,10);assert state()['hud'];assert not state()['terrain_occlusion'];tap(160,200);assert state()['terrain_occlusion'];tap(160,200);assert not state()['terrain_occlusion'];cases.append('ordinary MENU terrain occlusion reference/correction selection');page.screenshot(path=str(a.out/'controls-menu.png'));tap(80,200);tap(160,228);assert not state()['hud'];cases.append('menu configuration and immediate close')
     tap(319,228);page.evaluate('window.dispatchEvent(new Event("blur"))');s=state();assert s['throttle_q8']==0 and s['owner']=='none';cases.append('focus loss stops cruise')
-    page.screenshot(path=str(a.out/'forest.png'));assert not errors and not network
+    page.screenshot(path=str(a.out/'forest.png'))
+    page.get_by_role('button',name='Lumenopolis',exact=True).click();city=state();assert city['scene']=='voxelworld' and city['preset']==2 and city['throttle_q8']==0
+    page.keyboard.press('ArrowUp');page.wait_for_timeout(500);assert (state()['x_q8'],state()['y_q8'])!=(city['x_q8'],city['y_q8']);page.keyboard.press('Space');page.screenshot(path=str(a.out/'lumenopolis.png'));cases.append('actual fourth landscape with stationary admission and ordinary forward travel')
+    page.keyboard.press('2');tap(270,10)
+    for n in range(3):tap(40,140)
+    for n in range(2):tap(40,172)
+    tap(160,228);h=state()['heading'];page.mouse.move(*point(169,120));page.mouse.down();page.wait_for_timeout(700);small=state();assert small['steer_q8']==10 and small['heading']!=h and small['throttle_q8']==0;page.mouse.up();retained=state()['heading'];page.wait_for_timeout(200);assert state()['heading']==retained;cases.append('fine steering outside deadzone works at minimum turn rate and sensitivity, then release holds heading')
+    assert not errors and not network
     result={'status':'PASS','browser':a.browser,'version':b.version,'platform':platform.system()+' '+platform.release(),'physical':'NOT-RUN','offline_file_url':True,'network_requests':network,'page_errors':errors,'cases':cases,'final_state':state()}
     (a.out/'browser-result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result));b.close()

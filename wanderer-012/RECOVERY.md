@@ -1,15 +1,17 @@
-# WANDERER 012 development recovery checkpoint
+# WANDERER 012 recovery checkpoint
 
 Experimental / Draft / HOLD; physical acceptance NOT-RUN.
 
-Base: qualified WANDERER 011 `0ad0603e0c5511a6be1c26ff9bdf12efefd953a0`, tree `3812af4c2b02fc90ccd16269fd5fe8f43c77534c`. All 011 files remain untouched.
+Qualified base: 011 commit 0ad0603e0c5511a6be1c26ff9bdf12efefd953a0, tree 3812af4c2b02fc90ccd16269fd5fe8f43c77534c. Frozen 011 files remain unchanged.
 
-The complete 012 development patch applies directly to pinned VISI0NS donor `8a5cab55e814993361ba0aa3724746eacaa110a4`. Never stack it onto 008/010/011 patches.
+First durable 012 experiment: 6745ed9a049489e3cfe0c494a6a0e4060ab389b9, tree b93fd949c235322d5e0fd05f401c2dbd2029ffc7. Its original raw matched projection evidence remains committed.
 
-Implemented experiment: bounded immutable 4,224-byte flash table replaces repeated forest height projection arithmetic, with a host-only direct 011 comparison mode. Native fixture and independent occlusion oracle pass. Early matched host costs suggest 20.8% lower REF projection cost and 17.3% lower FIX cost. Physical performance remains unmeasured. REF remains the default.
+The shared executor went offline during subsequent development. Fine steering, City and local qualification had run, but their uncommitted bytes and unfinished WASM build could not be authenticated after the outage. They are not presented as the published candidate or as recovered original bytes.
 
-A separately measured exact ray recurrence gives no consistent additional host benefit; selection pending target inspection. The raw matched 384-pose evidence is retained. Every pose moves. Sample counts, geometry and all compared pixels remain identical; 360,165 independent sprite-column checks pass.
+This new source was reconstructed from the authenticated 6745 patch, every affected pinned donor file and the recorded edits. A complete patch again applies directly to donor 8a5cab55e814993361ba0aa3724746eacaa110a4. Its larger patch form uses full-file hunks to make API-only recovery auditable; no commit ancestry was invented.
 
-Next actions: select the minimal exact optimization after a repeated matched run; compile target resources; evaluate one additional original native landscape with collision and ordinary-input witnesses; build matching WASM and Windows owner packages; extend qualification and diagnostic guide.
+Implemented: bounded forest table, host-only rejected recurrence, fractional steering with release/cancel/reversal bounds, fourth native City route with actual collision, four-scene adapters, direct geometry and ordinary-input witnesses.
 
-This development checkpoint is not an owner-selected evaluator. The qualified 011 packages remain selected until successor qualification completes.
+Next: run the new 012 hosted workflow, inspect native/ASan/Windows/browser/target evidence, independently verify actual packages, then record selected commit/tree/run/artifact identities. Until qualified, retain 011 as the selected evaluator.
+
+Hosted WASM is built from source using Emscripten3.1.74/emsdk commit3d6d8ee910466516a53e665b86458faa81dae9ba. Generated bundle/receipt and media are specifically ignored build outputs; all actual source and controls remain subject to the clean-checkout package guard.

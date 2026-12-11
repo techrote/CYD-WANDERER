@@ -14,7 +14,7 @@ for line in proc.stdout:
   name=line.strip().split(':')[-1].strip();wanted=name if name in names else None
  elif active and wanted and 'DW_AT_byte_size' in line:sizes.setdefault(wanted,set()).add(int(line.strip().split(':')[-1].strip()));wanted=None
 assert proc.wait()==0
-files={x.name:{'bytes':x.stat().st_size,'sha256':hashlib.sha256(x.read_bytes()).hexdigest()} for x in [a.build/n for n in ['firmware.bin','bootloader.bin','partitions.bin','boot_app0.bin']]}
+files={x.name:{'bytes':x.stat().st_size,'sha256':hashlib.sha256(x.read_bytes()).hexdigest()} for x in [a.build/n for n in ['firmware.bin','firmware.elf','bootloader.bin','partitions.bin','boot_app0.bin']]}
 r={'scope':'actual linked classic ESP32 ELF and image; not physical runtime free heap','files':files,'sections':sections,'static_dram_bytes':sections.get('.dram0.data',0)+sections.get('.dram0.bss',0),'compiled_target_object_sizes':{k:sorted(v) for k,v in sizes.items()},'app_partition':{'offset':65536,'bytes':3145728},'explicit_heap':{'scene_arena_request':101376,'lcd_strip_requests':[10240,10240],'scene_object':'see compiled_target_object_sizes; one scene after transition; admission temporarily holds old and new objects while sharing one arena','app_object':'see App compiled_target_object_sizes','driver_rtos_and_allocator_overhead':'additional; runtime NOT-RUN'},'worker_stack_requested_bytes':4096,'cpu_hz':240000000,'lcd_spi_hz':40000000,'flash_bytes':4194304,'psram_required':False,'physical':'NOT-RUN'}
 r['runtime_sections']={k:v for k,v in sections.items() if k.startswith(('.dram0.','.iram0.','.flash.','.rtc'))}
 r['linked_code_and_initialized_data_bytes']=sum(sections.get(k,0) for k in ['.dram0.data','.iram0.vectors','.iram0.text','.flash.rodata','.flash.text'])
@@ -27,4 +27,13 @@ r['framework_stack_scope']='Pinned SDK configuration; framework startup main is 
 r['sdkconfig_sha256']=hashlib.sha256(sdk.read_bytes()).hexdigest()
 r['cpu_sampler_extra_tasks']=0
 r['cpu_sampler_implementation']='Two FreeRTOS tick hooks; no added task stacks'
+app=(a.build/'firmware.bin').read_bytes();elf_bytes=elf.read_bytes()
+assert len(app)>=208 and app[32:36]==bytes.fromhex('3254cdab')
+assert app[0xb0:0xd0]==hashlib.sha256(elf_bytes).digest(),'linked ELF digest differs from application'
+r['elf_application_relationship']={'status':'PASS','app_description_magic':'3254cdab','elf_sha256_offset':'0xb0','elf_sha256':hashlib.sha256(elf_bytes).hexdigest(),'application_sha256':files['firmware.bin']['sha256']}
+symbols=subprocess.check_output([str(prefix)+'objdump','-t',str(elf)],text=True)
+r['projection_table_symbols']=[line.strip() for line in symbols.splitlines() if 'kTerrainProjectionTable' in line]
+assert len(r['projection_table_symbols'])==1 and '.flash.rodata' in r['projection_table_symbols'][0] and '00001080' in r['projection_table_symbols'][0],'projection table must remain 4224 bytes in flash'
+r['projection_table_bytes']=4224
+r['projection_table_storage']='.flash.rodata; not additional runtime arena/image storage'
 a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({'static_dram_bytes':r['static_dram_bytes'],'objects':r['compiled_target_object_sizes'],'firmware':files['firmware.bin']}))

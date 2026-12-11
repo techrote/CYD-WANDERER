@@ -1,0 +1,247 @@
+name: Native exploration 012 qualification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [renaissance/native-exploration-012]
+  pull_request:
+    paths: [wanderer-012/**, .github/workflows/native-exploration-012.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  wasm:
+    name: Build exact C++ WebAssembly evaluator
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python wanderer-012/reconstruct.py --output engine
+      - name: Install pinned Emscripten 3.1.74
+        shell: bash
+        run: |
+          git init emsdk
+          git -C emsdk remote add origin https://github.com/emscripten-core/emsdk.git
+          git -C emsdk fetch --depth 1 origin 3d6d8ee910466516a53e665b86458faa81dae9ba
+          git -C emsdk checkout --detach FETCH_HEAD
+          emsdk/emsdk install 3.1.74
+          emsdk/emsdk activate 3.1.74
+      - name: Build and authenticate actual source
+        shell: bash
+        run: |
+          source emsdk/emsdk_env.sh
+          EMCC_CORES=2 python wanderer-012/browser/build.py --source engine
+          python wanderer-012/browser/verify.py --source engine
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wanderer-012-wasm
+          path: |
+            wanderer-012/browser/wanderer.js
+            wanderer-012/browser/build-receipt.json
+  native:
+    needs: [wasm, browser]
+    name: Native production path (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: wanderer-012-wasm
+          path: wanderer-012/browser
+      - uses: actions/download-artifact@v4
+        with:
+          name: wanderer-012-media
+          path: wanderer-012/evidence/generated/media
+      - name: Reconstruct exact pinned donor and complete successor patch
+        run: python wanderer-012/reconstruct.py --output engine
+      - name: Configure
+        run: cmake -S engine -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+      - name: Compile actual native engine and hardware-boundary witnesses
+        run: cmake --build build --config RelWithDebInfo --parallel 2 --target visions wanderer_011_tests wanderer_012_tests wanderer_city_tests wanderer_graphics_tests wanderer_parent_review display_tests display_allocation_tests display_adapter_tests firmware_source_tests
+      - name: Execute production input, geometry, workers and display ownership
+        run: ctest --test-dir build -C RelWithDebInfo --output-on-failure -R "wanderer_|display_pipeline|display_allocations|display_esp32_adapter|firmware_source_"
+      - name: Execute native Windows window
+        if: runner.os == 'Windows'
+        run: python engine/tools/qualify_window.py --exe build/RelWithDebInfo/visions.exe --out build/windows-window.bmp --allow-dirty
+      - name: Execute actual Win32 travel keyboard, pointer, capture and focus events
+        if: runner.os == 'Windows'
+        run: python wanderer-012/tools/qualify_travel_window.py --exe build/RelWithDebInfo/visions.exe --out travel-window-evidence
+      - name: Collect actual native route captures
+        run: python wanderer-012/tools/collect_native_evidence.py --build build --out wanderer-012/evidence/generated
+      - name: Package the qualified Windows native explorer
+        if: runner.os == 'Windows'
+        run: python wanderer-012/tools/package_native.py --exe build/RelWithDebInfo/visions.exe --proof travel-window-evidence/travel-window-proof.json --source-receipt engine/WANDERER-012-SOURCE.json --out WANDERER-012-Windows.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wanderer-012-native-${{ runner.os }}
+          path: |
+            build/wanderer-011-evidence
+            build/city-evidence
+            build/fine-steering-evidence
+            build/occlusion-oracle.json
+            build/Testing/Temporary
+            build/firmware-*.json
+            build/windows-window.*
+            build/RelWithDebInfo/visions.exe
+            build/visions
+            travel-window-evidence
+            WANDERER-012-Windows.zip
+            engine/WANDERER-012-SOURCE.json
+
+  sanitizers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python wanderer-012/reconstruct.py --output engine
+      - run: cmake -S engine -B build -DCMAKE_BUILD_TYPE=Debug -DVISIONS_SANITIZERS=ON
+      - run: cmake --build build --parallel 2 --target wanderer_011_tests wanderer_012_tests wanderer_city_tests wanderer_graphics_tests wanderer_parent_review display_tests display_allocation_tests display_adapter_tests
+      - name: Address, undefined behaviour and leak qualification
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1
+        run: ctest --test-dir build --output-on-failure -R "wanderer_|display_pipeline|display_allocations|display_esp32_adapter"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wanderer-012-sanitizers
+          path: |
+            build/Testing/Temporary
+            build/wanderer-011-evidence
+            build/city-evidence
+            build/fine-steering-evidence
+            build/occlusion-oracle.json
+
+  browser:
+    needs: wasm
+    name: Offline evaluator (${{ matrix.os }}, ${{ matrix.browser }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+        browser: [firefox, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python wanderer-012/reconstruct.py --output engine
+      - uses: actions/download-artifact@v4
+        with:
+          name: wanderer-012-wasm
+          path: wanderer-012/browser
+      - name: Authenticate compiled C++/WASM bundle against reconstructed source
+        run: python wanderer-012/browser/verify.py --source engine
+      - run: python -m pip install playwright==1.62.0
+      - name: Install browser with host dependencies
+        if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Install Windows browser
+        if: runner.os == 'Windows'
+        run: python -m playwright install ${{ matrix.browser }}
+      - name: Extract portable evaluator into a path with spaces
+        run: python -c "import shutil; shutil.make_archive('evaluator','zip','wanderer-012/browser'); shutil.unpack_archive('evaluator.zip','extracted evaluator')"
+      - name: Ordinary pointer, held-key, focus and offline execution
+        run: python "extracted evaluator/qualify.py" --browser ${{ matrix.browser }} --out browser-evidence
+      - name: Record ordinary offline Firefox gameplay
+        if: runner.os == 'Linux' && matrix.browser == 'firefox'
+        run: python wanderer-012/tools/record_gameplay.py --source-receipt engine/WANDERER-012-SOURCE.json --out media
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux' && matrix.browser == 'firefox'
+        with:
+          name: wanderer-012-media
+          path: media
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wanderer-012-browser-${{ runner.os }}-${{ matrix.browser }}
+          path: |
+            browser-evidence
+            evaluator.zip
+
+  firmware:
+    needs: [wasm, browser]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: wanderer012-espressif32-7.1.3-arduino-4.20017-v1
+      - run: python wanderer-012/reconstruct.py --output engine
+      - uses: actions/download-artifact@v4
+        with:
+          name: wanderer-012-wasm
+          path: wanderer-012/browser
+      - uses: actions/download-artifact@v4
+        with:
+          name: wanderer-012-media
+          path: wanderer-012/evidence/generated/media
+      - name: Compile classic ESP32 firmware at stock clocks
+        env:
+          PLATFORMIO_SETTING_ENABLE_TELEMETRY: 'no'
+        run: pio run --project-dir engine -e cyd-wanderer
+      - name: Inspect actual linked target resources
+        run: python wanderer-012/tools/resources.py --build engine/.pio/build/cyd-wanderer --toolchain "$HOME/.platformio/packages/toolchain-xtensa-esp32" --out evidence/linked-resources.json
+      - name: Build evaluation package with inventories and checksums
+        run: python wanderer-012/package.py --engine engine --evidence evidence --out WANDERER-012-experimental.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WANDERER-012-experimental-evaluation
+          path: |
+            WANDERER-012-experimental.zip
+            engine/.pio/build/cyd-wanderer/firmware.elf
+            evidence
+
+  forest_visibility:
+    name: Matched forest visibility and view-input work
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python wanderer-012/reconstruct.py --output engine
+      - run: cmake -S engine -B forest-build -DCMAKE_BUILD_TYPE=Release -DVISIONS_CANOPY_PHASES=ON
+      - run: cmake --build forest-build --parallel 2 --target wanderer_visibility_compare wanderer_projection_compare
+      - run: forest-build/wanderer_visibility_compare forest-evidence
+      - run: python wanderer-012/tools/analyse_visibility.py forest-evidence
+      - run: forest-build/wanderer_projection_compare projection-evidence
+      - run: python wanderer-012/tools/analyse_projection.py projection-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wanderer-012-forest-visibility
+          path: |
+            forest-evidence
+            projection-evidence
+            engine/WANDERER-012-SOURCE.json

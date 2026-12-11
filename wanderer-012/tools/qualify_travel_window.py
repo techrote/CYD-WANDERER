@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory(prefix='native012-travel-') as temporary:
 assert digest(exe)==receipt['executable_sha256'],'Executable changed during qualification'
 native=json.loads((out/'travel.bmp.travel.json').read_text());pixels=json.loads((out/'travel.bmp.json').read_text())
 assert native['pass'] and native['capture_pass'] and native['source']==catalog['source']
-expected={'stationary-start','held-left-through-forward','opposite-keys-neutral','release-left-restores-right','key-release-retains-heading','ordinary-pointer-release-retains-cruise','capture-loss-clears-motion','actual-window-focus-loss','view-zone-remains-owner','steering-after-view','ordinary-HUD-settings-and-drag','menu-clears-held-keys','pointer-takes-key-ownership','scene-change-discards-captured-pointer','menu-change-discards-captured-pointer','fullscreen-restores-native-viewport'}
+expected={'stationary-start','held-left-through-forward','opposite-keys-neutral','release-left-restores-right','key-release-retains-heading','ordinary-pointer-release-retains-cruise','capture-loss-clears-motion','actual-window-focus-loss','view-zone-remains-owner','steering-after-view','ordinary-HUD-settings-and-drag','menu-clears-held-keys','pointer-takes-key-ownership','scene-change-discards-captured-pointer','menu-change-discards-captured-pointer','fullscreen-restores-native-viewport','city-key4-ordinary-travel'}
 assert {x['stage'] for x in native['records']}==expected and all(x['pass'] for x in native['records'])
 assert pixels['pass'] and pixels['pixel_probes']>100 and pixels['mismatches']==0 and pixels['paint_calls']>=2
 assert (out/'travel.bmp').read_bytes()[:2]==b'BM'
