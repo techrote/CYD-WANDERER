@@ -77,6 +77,20 @@
         "ref_paired_median": 0.89292484798238,
         "fix_paired_median": 0.9122009846363444,
         "scope": "Separate matched projection-table population; not the visibility overhead study"
+      },
+      "independent_archive_review": {
+        "result": "PASS",
+        "run": 48690554296,
+        "commit": "86e2dc3d9d5f90b16988d018f3d221ec77c7f3f3",
+        "tree": "89f9d95c357ec91eb73784a2bba585b9eea0efc7",
+        "artifact": 16476197048,
+        "bytes": 51069,
+        "sha256": "b8d11f91721a4e170ae71743f3d823ab9cf1ac5938a72d186a18e4e140f593f7",
+        "materialized_files": 327,
+        "firmware_inputs": 131,
+        "browser_inputs": 102,
+        "firmware_source_fingerprint": "3e1b432ebd6ec5496e93921274ad0ddf6a3c0b819183326947ccc06a30a5ed62",
+        "browser_input_fingerprint": "644a076a66957f003509def1e5226ca2505361f69e8ce0e581ea56df9f37a153"
       }
     },
     {
@@ -263,5 +277,60 @@
       "run": 48636109875,
       "library_file_id": "libfile_ab530e484ffc819194cc01de5dbc6cd6"
     }
-  ]
+  ],
+  "hosted_metadata_readback": {
+    "status": "PASS",
+    "scope": "Current API metadata matches independently downloaded owner artifacts; this readback is not another byte download",
+    "artifacts": [
+      {
+        "file": "WANDERER-012-Windows.zip",
+        "artifact": 16474080015,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:41:25Z"
+      },
+      {
+        "file": "WANDERER-012-experimental.zip",
+        "artifact": 16471579701,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:41:25Z"
+      },
+      {
+        "file": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+        "artifact": 16471651541,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:14:07Z"
+      },
+      {
+        "file": "CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip",
+        "artifact": 16471651541,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:14:07Z"
+      },
+      {
+        "file": "CYD-ROOFED-ATLAS-004-RESEARCH.zip",
+        "artifact": 16472195661,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:14:07Z"
+      },
+      {
+        "file": "CYD-WANDER-Browser-004-a290b78f8fd3.zip",
+        "artifact": 16469819157,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:10:31Z"
+      },
+      {
+        "file": "CYD-WANDER-004-a290b78f8fd3.zip",
+        "artifact": 16471640926,
+        "match": true,
+        "expired": false,
+        "expires": "2027-03-11T00:10:31Z"
+      }
+    ]
+  }
 }

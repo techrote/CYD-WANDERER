@@ -1,7 +1,7 @@
 {
   "mission": "CYD-WANDER & CYD-WANDERER — EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "updated": "2026-12-11 01:27:14 UTC",
-  "status": "All three selected successor matrices PASS; independent normal Windows/Firefox comparison PASS. Complete owner guide published. Narrow cross-track Native012 archive reconstruction inspection in progress; physical acceptance NOT RUN.",
+  "updated": "2026-12-11 01:31:55 UTC",
+  "status": "All three frozen software candidates selected after their full product matrices, actual normal Windows/Firefox review and independent archive/source inspection. Physical acceptance NOT RUN. Isolated optional cave depth-cue research pending decision.",
   "physical_acceptance": "NOT RUN",
   "physical_operations": [],
   "agents": 3,
@@ -15,7 +15,7 @@
       "development_commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
       "development_tree": "324b217bfb0af8ada7effcba2d9a454e6ddd99a0",
       "specialist": "native_exploration",
-      "next": "Finish cross-specialist independent direct-donor archive inspection; product remains frozen.",
+      "next": "Software inspection complete; physical owner acceptance NOT RUN",
       "pr": 7,
       "workflow": 48683779544,
       "status": "10/10 PASS; application727728 bytes, staticDRAM40836 unchanged",
@@ -30,6 +30,20 @@
         "commit": "18a6636f86fb2fb0afb3e76967e3f56a9441c624",
         "tree": "7d890f3a8bd57cfd9bd0bbbe4e64d490ff98a143",
         "note": "Final selectedFIX visibility overhead3.18368998%; separate projection table study unchanged."
+      },
+      "independent_archive_review": {
+        "result": "PASS",
+        "run": 48690554296,
+        "commit": "86e2dc3d9d5f90b16988d018f3d221ec77c7f3f3",
+        "tree": "89f9d95c357ec91eb73784a2bba585b9eea0efc7",
+        "artifact": 16476197048,
+        "bytes": 51069,
+        "sha256": "b8d11f91721a4e170ae71743f3d823ab9cf1ac5938a72d186a18e4e140f593f7",
+        "materialized_files": 327,
+        "firmware_inputs": 131,
+        "browser_inputs": 102,
+        "firmware_source_fingerprint": "3e1b432ebd6ec5496e93921274ad0ddf6a3c0b819183326947ccc06a30a5ed62",
+        "browser_input_fingerprint": "644a076a66957f003509def1e5226ca2505361f69e8ce0e581ea56df9f37a153"
       }
     },
     {
@@ -131,7 +145,7 @@
     "living_paired_projection": "Recovered original archive and raw studies; no general moving projection speedup claimed",
     "living_postending": "Recovered original327journals and witness; no validator defect found"
   },
-  "next_parent": "Finish narrow cross-track native archive review, assess isolated cave depth-cue experiment, then issue final owner handoff; host failure prevents extra attachment copies.",
+  "next_parent": "Complete bounded isolated cave visual experiment and its selection/rejection record; issue final handoff. Additional native/voxel attachment upload remains blocked by failed execution host, with verified hosted downloads supplied.",
   "execution": "Execution host failed withHTTP502; authenticated GitHub and hosted work continue. Allselectedproducts andsourcepublished;Living004copies saved. Additional native/voxel attachment upload failed before first file and is not claimed created.",
   "parent_review": {
     "branch": "handoff/exploration-definitive-004",
