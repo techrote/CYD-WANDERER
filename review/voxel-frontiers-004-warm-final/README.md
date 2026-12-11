@@ -15,7 +15,8 @@ Session keyboard controls with no retained-geometry define. Exact poses, input
 trace and pixels must reproduce the parent's selected warm-only hypothesis.
 It then opens the **actual extracted normal cavern.html page in Firefox**, fixes
 only the clock with the existing manual facility, uses the normal Restart button
-and replays the same ordinary DOM keyboard events. The embedded delivered WASM
+and replays the same ordinary DOM keyboard events. **This is controlled,
+accelerated fixed-step replay, not real-time RAF play or responsiveness evidence.** The embedded delivered WASM
 must reproduce all eight RGB outputs, poses and frame hashes exactly. This closes
 the specific risk that the intentional historical palette in the controlled ray
 comparison could accidentally reach normal gameplay.

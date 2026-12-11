@@ -76,6 +76,18 @@ portfolio=json.loads((verification/'browser-and-firmware.json').read_text());cav
 assert portfolio['status']=='PASS' and cave_report['result']=='PASS'
 for p in portfolio['packages']:assert p['source']['candidate_commit']==CURRENT and p['source']['candidate_tree']==TREE
 assert cave_report['commit']==CURRENT and cave_report['tree']==TREE
+# Observe the actual compiled target palette table, separately from source receipts.
+# Optimizers need not preserve this exact table representation, so absent bytes are
+# reported as unobserved rather than weakening any mandatory source/ELF binding.
+colors=[8,14,23,91,127,146,138,111,77,184,118,79,122,106,164,248,184,88,104,225,184,178,94,74]
+warm_bytes=struct.pack('<24I',*colors);colors[6:9]=[79,102,113];old_bytes=struct.pack('<24I',*colors)
+cave_root=Path(cave_report['extracted_root']);palette_observation={}
+for label,expected_digest in [('application',cave_report['application']['sha256']),('elf',cave_report['linked_resources']['elf_sha256'])]:
+ matches=[p for p in cave_root.rglob('*') if p.is_file() and p.suffix in ('.bin','.elf') and sha(p.read_bytes())==expected_digest]
+ assert len(matches)==1,(label,len(matches))
+ raw=matches[0].read_bytes()
+ palette_observation[label]={'sha256':expected_digest,'warm_table_occurrences':raw.count(warm_bytes),'warm_table_first_file_offset':raw.find(warm_bytes),'legacy_table_occurrences':raw.count(old_bytes),'scope':'Read-only compiled bytes; no device execution'}
+write(verification/'target-palette-observation.json',palette_observation)
 # Fresh normal production rendering must reproduce the accepted warm-only hypothesis.
 command(['git','fetch','--depth','1','origin',RESEARCH])
 research=json.loads(git('show',RESEARCH+':'+RESEARCH_DIR+'generated/RESULT.json'))
@@ -112,7 +124,7 @@ for name in ['summary.json','trials.csv']:
 resources={'cavern':{k:cave_report[k] for k in ['application','linked_resources','partitions']}}
 for p in portfolio['packages']:resources[p['kind']]=p['details']
 write(OUT/'resources-and-runtime.json',resources)
-summary={'result':'PASS','product_commit':CURRENT,'product_tree':TREE,'run_id':RUN,'jobs_passed':15,'review_workflow_commit':os.environ.get('GITHUB_SHA'),'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'qualified_fallback':FALLBACK,'owner_files':{p['kind']:p['files'] for p in portfolio['packages']}|{'cavern':cave_report['files']},'warm_only_research_views_exact':len(views),'normal_extracted_firefox_wasm_views_exact':len(wasm_review['captures']),'geometry_controls_service_unchanged_from_f64':True,'firmware_or_wasm_recompiled_by_this_reviewer':False,'physical_acceptance':'NOT RUN','physical_operations':[]}
+summary={'result':'PASS','product_commit':CURRENT,'product_tree':TREE,'run_id':RUN,'jobs_passed':15,'review_workflow_commit':os.environ.get('GITHUB_SHA'),'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'qualified_fallback':FALLBACK,'owner_files':{p['kind']:p['files'] for p in portfolio['packages']}|{'cavern':cave_report['files']},'warm_only_research_views_exact':len(views),'normal_extracted_firefox_wasm_views_exact':len(wasm_review['captures']),'browser_clock':'CONTROLLED ACCELERATED fixed-step ordinary DOM replay; NOT real-time RAF','geometry_controls_service_unchanged_from_f64':True,'firmware_or_wasm_recompiled_by_this_reviewer':False,'physical_acceptance':'NOT RUN','physical_operations':[]}
 write(OUT/'RESULT.json',summary)
 files=[{'path':str(p.relative_to(HERE)),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())} for p in sorted(HERE.rglob('*')) if p.is_file() and p.name!='MANIFEST.json']
 write(HERE/'MANIFEST.json',{'product_commit':CURRENT,'product_tree':TREE,'files':files})

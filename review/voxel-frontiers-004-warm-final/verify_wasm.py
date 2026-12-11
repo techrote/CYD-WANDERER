@@ -49,7 +49,7 @@ with sync_playwright() as pw:
   c.update(rgb_sha256=sha(raw),png_sha256=sha(encoded))
  page.screenshot(path=str(a.output/'normal-page-at-open-edge.png'),full_page=True)
  assert not errors and not network,(errors,network)
- result.update(result='PASS',actual_extracted_normal_page=True,test_query_parameter=False,clock='setManual(true) with existing fixed-step advance; all movement/look through ordinary DOM keyboard handlers',ticks=len(rows),source_commit=expected['product_commit'],source_tree=expected['tree'],trace_sha256=sha((a.native/'ordinary-input.csv').read_bytes()),javascript_sha256=sha((a.web/'cavern.js').read_bytes()),ui_sha256=sha((a.web/'cavern-ui.js').read_bytes()),page_errors=errors,http_requests=network,physical='NOT RUN')
+ result.update(result='PASS',actual_extracted_normal_page=True,test_query_parameter=False,clock='CONTROLLED ACCELERATED fixed-step DOM replay using setManual(true) and16,667/16,666us advances; NOT real-time RAF or responsiveness evidence',real_time_raf_route=False,ticks=len(rows),source_commit=expected['product_commit'],source_tree=expected['tree'],trace_sha256=sha((a.native/'ordinary-input.csv').read_bytes()),javascript_sha256=sha((a.web/'cavern.js').read_bytes()),ui_sha256=sha((a.web/'cavern-ui.js').read_bytes()),page_errors=errors,http_requests=network,physical='NOT RUN')
  browser.close()
 (a.output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({'result':'PASS','normal_page':True,'actual_wasm_matched_views':8,'ordinary_ticks':len(rows),'physical':'NOT RUN'}))
