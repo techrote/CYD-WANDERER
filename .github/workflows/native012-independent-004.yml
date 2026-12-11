@@ -1,0 +1,38 @@
+name: Native012 independent archive reconstruction
+on:
+  push:
+    branches: [evidence/native012-independent-004]
+    paths:
+      - .github/workflows/native012-independent-004.yml
+      - review/native012-independent-004/verify.py
+permissions:
+  contents: write
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check available disk
+        run: df -h . "$RUNNER_TEMP"
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify archives and fresh direct-donor reconstruction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 review/native012-independent-004/verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native012-independent-source-inspection
+          path: review/native012-independent-004/
+      - name: Preserve only independent review evidence
+        run: |
+          git config user.name 'Independent source review'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -f review/native012-independent-004
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve exact Native012 archive and direct-donor verification'
+            git push origin HEAD:refs/heads/evidence/native012-independent-004
+          fi
