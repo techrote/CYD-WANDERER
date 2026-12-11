@@ -26,6 +26,7 @@ renderer films, lossless native images, ordinary-input traces and measurement
 receipts.
 
 - [Crown Return, compatibility and the 004 continuation](docs/continuation-004/CROWN-RETURN.md)
+- [Warmer lower-floor candidate, comparison and qualified fallback](docs/continuation-004/WARM-LOWER-FLOOR.md)
 - [Cooperative service policy and physical comparison](docs/continuation-004/SERVICE-POLICY.md)
 - [Complete controls and ordinary routes](OPERATOR-GUIDE.md)
 - [Authoring and save contracts](AUTHORING.md)
@@ -61,7 +62,10 @@ bridge crosses a vaulted mineral nave; tunnels continue beneath it. Three swept
 ladders connect the bridge and a separate loft above the pump chamber. Restoring
 the high regulator opens a physical western return shutter. Three instruments,
 two optional archives and the camp return support upper-first and lower-first
-journeys. Camp, nave and pump chamber have distinct physical and material cues.
+journeys. Camp, nave and pump chamber have distinct physical and material cues. The lower
+floor now uses a warmer earth tone, making it easier to distinguish from the blue
+grey walls and from the upper level when looking through the open rainwell edge.
+The exact candidate qualification and retained f64 fallback are documented below.
 
 The real C++ game, collision, DDA visibility and controls run in a separate WASM
 module. The same production InputRouter is used for native witnesses and browser

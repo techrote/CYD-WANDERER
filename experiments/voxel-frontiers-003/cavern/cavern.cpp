@@ -101,7 +101,13 @@ void Cavern::build(){
 void Cavern::reset(){
  state_=Pose{};previous_=state_;cruise_=2.1f;ticks_=revision_=frameSteps_=0;collisions_=0;
  restored_=discoveries_=checkpoint_=maxRaySteps_=0;climbDirection_=0;ladder_=-1;complete_=collisionLast_=false;build();
- constexpr unsigned colors[8][3]={{8,14,23},{91,127,146},{79,102,113},{184,118,79},{122,106,164},{248,184,88},{104,225,184},{178,94,74}};
+ // The controlled 003 renderer comparison keeps its original scene palette.
+#ifdef CAVERN_RETAINED_GEOMETRY
+ constexpr unsigned floorR=79,floorG=102,floorB=113;
+#else
+ constexpr unsigned floorR=138,floorG=111,floorB=77;
+#endif
+ constexpr unsigned colors[8][3]={{8,14,23},{91,127,146},{floorR,floorG,floorB},{184,118,79},{122,106,164},{248,184,88},{104,225,184},{178,94,74}};
  constexpr unsigned lights[4]={213,255,177,135};
  for(unsigned m=0;m<8;++m)for(unsigned a=0;a<4;++a)for(unsigned fog=0;fog<8;++fog){
   const unsigned k=lights[a]*(256-fog*22)/256;
