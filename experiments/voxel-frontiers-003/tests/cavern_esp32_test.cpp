@@ -76,6 +76,21 @@ int main() {
   CHECK(!legacyProjectionService && serviceCalls == 30);
   CHECK(serviceBudget.yields() == 0 && yieldUs == 0 && serviceUs == 0);
   CHECK(esp32_review::displayHash == image);
+  // Exercise the actual selector at the same paused pose and game state.
+  const auto shadeState = game->game().stateHash();
+  uint8_t shadeSave[64]{}, shadeAfter[64]{};
+  CHECK(game->save(shadeSave,64));
+  CHECK(!flatFacesRequested && !lastFlatFaces);
+  esp32_review::serialInput = "g?"; reviewed_cavern_loop();
+  CHECK(flatFacesRequested && lastFlatFaces);
+  CHECK(esp32_review::serialMessages.find("\"flat_shading_requested\":true,\"flat_shading_last_present\":false") != std::string::npos);
+  CHECK(esp32_review::displayHash != image && serviceCalls == 30);
+  CHECK(game->game().stateHash() == shadeState);
+  CHECK(game->save(shadeAfter,64) && std::memcmp(shadeAfter,shadeSave,64)==0);
+  esp32_review::serialInput = "g?"; reviewed_cavern_loop();
+  CHECK(!flatFacesRequested && !lastFlatFaces);
+  CHECK(esp32_review::serialMessages.find("\"flat_shading_requested\":false,\"flat_shading_last_present\":true") != std::string::npos);
+  CHECK(esp32_review::displayHash == image);
   // Use the real callback, acquisition queue and frame fence with explicit
   // simulated compute costs. This is a scheduling model, not ESP32 timing.
   for (const uint32_t chunkUs : {50u, 500u, 2000u, 9000u}) {

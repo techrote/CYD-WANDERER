@@ -1,0 +1,42 @@
+{
+  "original": "d830740d24ecd5405d8491469dba0b25e634b03a",
+  "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+  "matched_poses": 490,
+  "routes": {
+    "0": 168,
+    "1": 165,
+    "2": 157
+  },
+  "rgb565_pixels_covered_by_matching_per_frame_hashes": 37632000,
+  "paired_projection_measurements": 490,
+  "grid_flat_med_ratio": 0.7857831957271262,
+  "p05": 0.5800064759052658,
+  "p95": 1.0073433857971097,
+  "median_saved_us": 254.0614999999999,
+  "slower_flat": 27,
+  "changed_flat_pixels_median": 6394.0,
+  "mock": [
+    {
+      "result": "PASS",
+      "checks": 33,
+      "counter_wrap": true,
+      "budget_us": 8000,
+      "physical_hardware": false
+    },
+    {
+      "result": "PASS",
+      "checks": 148,
+      "actual_transport": true,
+      "separate_namespace": true,
+      "physical_power_loss": "NOT RUN"
+    },
+    {
+      "result": "PASS",
+      "checks": 81,
+      "actual_setup_poll_dispatch_loop": true,
+      "real_projection_service": true,
+      "physical_hardware": false
+    }
+  ],
+  "host_only": true
+}

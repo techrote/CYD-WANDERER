@@ -241,7 +241,7 @@ uint8_t Cavern::rayColor(const RayHit& h,float x,float y,float z,float dx,float 
  }
  return uint8_t(std::min<unsigned>(7,material)*32+(edge?3:h.axis)*8+unsigned(clamp(int(h.distance/3.f),0,7)));
 }
-void Cavern::prepare(float alpha,void (*service)(void*),void* context){
+void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatFaces){
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
  const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
  const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
@@ -255,7 +255,13 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context){
   RayY row{};row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{row.delta=std::abs(1.f/dy);row.next=(dy>0?origin.high[1]:origin.low[1])*row.delta;}
   for(int px=0;px<RenderWidth;++px){const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=sh*forward+ch*u,dz=ch*forward-sh*u;
    const auto hit=validOrigin?rayPrepared(origin,row,dx,dz):ray(x,eye,z,dx,dy,dz);frameSteps_+=hit.steps;maxRaySteps_=std::max(maxRaySteps_,hit.steps);
-   image_[py*RenderWidth+px]=rayColor(hit,x,eye,z,dx,dy,dz);
+   // Flat affects only grid edges on ordinary faces. Keep the legacy
+   // material-6 path for exact ladder marks and instrument accents.
+   const uint8_t color=flatFaces&&hit.material!=6
+    ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
+                      unsigned(clamp(int(hit.distance/3.f),0,7))):uint8_t(0))
+    : rayColor(hit,x,eye,z,dx,dy,dz);
+   image_[py*RenderWidth+px]=color;
   }
   if(service&&(py&3)==3)service(context);
  }

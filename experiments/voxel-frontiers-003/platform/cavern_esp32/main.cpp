@@ -39,6 +39,9 @@ tangents::cavern_board::ServiceBudget serviceBudget;
 // This optional image remains research. Serial 's' retains the qualified 003
 // every-callback delay for a same-image, same-pose physical comparison.
 bool legacyProjectionService = false;
+// Mode attached to timing evidence is the last completed present, not the
+// requested mode just toggled from serial before the next frame.
+bool flatFacesRequested = false, lastFlatFaces = false;
 uint32_t yieldUs = 0, queueHighWater = 0;
 uint32_t acquiredSamples = 0, projectionAcquisitions = 0;
 tangents::board::TouchSample queue[tangents::board::TouchQueueCapacity];
@@ -127,6 +130,7 @@ void status() {
     "\"projection_us\":%u,\"projection_service_us\":%u,\"projection_service_calls\":%u,"
     "\"projection_yields\":%u,\"projection_yield_us\":%u,\"projection_run_us_max\":%u,\"projection_service_legacy\":%s,\"input_queue_highwater\":%u,"
     "\"input_acquired_samples\":%u,\"projection_acquired_samples\":%u,\"input_queue_occupancy\":%u,"
+    "\"flat_shading_requested\":%s,\"flat_shading_last_present\":%s,"
     "\"raster_us\":%llu,\"display_transfer_wait_us\":%llu,\"present_us\":%llu,\"completed_interval_us\":%u,"
     "\"frame_ray_steps\":%u,\"max_ray_steps\":%u,\"hard_ray_steps_limit\":1843200,"
     "\"input_gap_ms_max\":%u,\"input_drops\":%u,\"dropped_ticks\":%u,\"bootstrap_us\":%u,"
@@ -140,6 +144,7 @@ void status() {
     legacyProjectionService ? "true" : "false", unsigned(queueHighWater),
     unsigned(acquiredSamples), unsigned(projectionAcquisitions),
     unsigned((wr + tangents::board::TouchQueueCapacity - rd) % tangents::board::TouchQueueCapacity),
+    flatFacesRequested ? "true" : "false", lastFlatFaces ? "true" : "false",
     (unsigned long long)stats.raster_us, (unsigned long long)stats.wait_us,
     (unsigned long long)stats.present_us, unsigned(intervalUs),
     unsigned(cave.frameSteps()), unsigned(cave.maxRaySteps()), unsigned(maxTouchGap),
@@ -180,10 +185,10 @@ void setup() {
   if (!progressStore.begin(*game, millis())) Serial.println("Cave NVS unavailable; play remains available without durable save.");
   else if (progressStore.error() != tangents::cavern_board::ProgressStore::Error::None)
     Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
-  rd = wr = 0; overflow = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
+  rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
   Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
-  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service; restart uses the two-tap touch menu");
+  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat lighting; restart uses the two-tap touch menu");
   status();
 }
 void loop() {
@@ -198,6 +203,7 @@ void loop() {
     const char c = char(Serial.read());
     if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
     else if (c == 's') legacyProjectionService = !legacyProjectionService;
+    else if (c == 'g') flatFacesRequested = !flatFacesRequested;
   }
   inputDispatchUs = micros() - inputStart;
   const uint32_t now = micros(); game->advance(now - lastUs); lastUs = now;
@@ -206,7 +212,7 @@ void loop() {
   const uint32_t projectionStart = micros();
   const uint32_t acquisitionStart = acquiredSamples;
   serviceBudget.begin(projectionStart);
-  if (!game->beginFrame(game->alpha(), projectionService, nullptr)) { fail("Frame lifecycle rejected entry"); return; }
+  if (!game->beginFrame(game->alpha(), projectionService, nullptr, flatFacesRequested)) { fail("Frame lifecycle rejected entry"); return; }
   projectionUs = micros() - projectionStart;
   projectionAcquisitions = acquiredSamples - acquisitionStart;
   auto& rows = parallelRows && worker.ready() ?
@@ -215,6 +221,7 @@ void loop() {
     {visions::display::esp32Micros, nullptr}, nullptr, {poll, nullptr});
   game->endFrame();
   if (!ok) { fail("Display transfer stopped safely"); return; }
+  lastFlatFaces = flatFacesRequested;
   ++frames;
   const uint32_t completed = micros(); intervalUs = lastPresentUs ? completed - lastPresentUs : 0; lastPresentUs = completed;
   // Durable writes occur only after the actual joined frame, never in either
