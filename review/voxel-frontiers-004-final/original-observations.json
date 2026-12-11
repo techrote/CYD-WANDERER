@@ -1,0 +1,63 @@
+{
+  "provenance": "Observed locally before executor loss. These are recorded results, not a claim that unavailable original raw CSV or PNG bytes were recovered. The hosted review reruns complete sources and records fresh raw outputs.",
+  "selected_commit": "f64a370c22f233f34c713420aed079364655c328",
+  "selected_tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
+  "geometry_admission": {
+    "result": "PASS",
+    "configuration_pairs": 32,
+    "voxel_classifications": 393216,
+    "air_to_solid": 0,
+    "solid_to_air": 18768,
+    "removed_old_support_faces": 0,
+    "sampled_supported_poses": 589824,
+    "valid_old_supported_poses": 186768,
+    "ladder_height_samples": 3168,
+    "old_pose_clearance_regressions": 0,
+    "exact_64byte_record_roundtrips": 32,
+    "physical": "NOT RUN"
+  },
+  "local_independent_verification": {
+    "browser_files": 856,
+    "firmware_files": 43,
+    "cavern_files": 74,
+    "result": "PASS",
+    "source_reconstruction": "PASS",
+    "wasm": "PASS",
+    "elf_application_partitions": "PASS"
+  },
+  "prior_cave": {
+    "commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+    "application_bytes": 418464,
+    "application_sha256": "11a42960bc44308a6d37f3bf215dae952ec202e765f5d6087211f122c5a65b7b",
+    "elf_sha256": "472e434968080f2a81e418807558a5600bd1770bf1844801499bc4ef4c3a1eb4",
+    "static_dram_bytes": 25336,
+    "session_bytes": 26016
+  },
+  "selected_cave": {
+    "application_bytes": 419648,
+    "static_dram_bytes": 25368,
+    "session_bytes": 26016
+  },
+  "original_views": [
+    {
+      "view": "balcony-look-down",
+      "tick": 4041,
+      "rgb565_fnv1a": 2904729897
+    },
+    {
+      "view": "balcony-rail-look-down",
+      "tick": 4261,
+      "rgb565_fnv1a": 131693761
+    },
+    {
+      "view": "along-western-gallery",
+      "tick": 4411,
+      "rgb565_fnv1a": 2006082217
+    },
+    {
+      "view": "balcony-open-edge-look-down",
+      "tick": 5063,
+      "rgb565_fnv1a": 2086759749
+    }
+  ]
+}
