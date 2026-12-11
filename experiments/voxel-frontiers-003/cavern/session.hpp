@@ -34,7 +34,7 @@ public:
  void speed(float value){if(!frame_){game_.cruiseSpeed(value);input_.fence();}}
  bool save(uint8_t* p,size_t n)const{return game_.exportProgress(p,n);}
  bool load(const uint8_t* p,size_t n){if(frame_)return false;if(!game_.importProgress(p,n))return false;phase_=0;input_.fence();return true;}
- bool beginFrame(float a,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false){if(frame_)return false;frame_=true;game_.prepare(paused_?1:a,service,context,flatFaces);return true;}
+ bool beginFrame(float a,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr){if(frame_)return false;frame_=true;game_.prepare(paused_?1:a,service,context,flatFaces,compute);return true;}
  void endFrame(){frame_=false;}
  void renderRow(int y,int x,int n,uint16_t* out)const{
   if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x)return;

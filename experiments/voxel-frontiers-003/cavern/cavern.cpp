@@ -241,7 +241,7 @@ uint8_t Cavern::rayColor(const RayHit& h,float x,float y,float z,float dx,float 
  }
  return uint8_t(std::min<unsigned>(7,material)*32+(edge?3:h.axis)*8+unsigned(clamp(int(h.distance/3.f),0,7)));
 }
-void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatFaces){
+void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute){
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
  const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
  const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
@@ -250,20 +250,48 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
  const bool validOrigin=std::isfinite(sh)&&std::isfinite(ch)&&std::isfinite(sp)&&std::isfinite(cp)&&std::isfinite(x)&&std::isfinite(eye)&&std::isfinite(z)&&x>=0&&eye>=0&&z>=0&&x<SizeX&&eye<SizeY&&z<SizeZ;
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
- frameSteps_=0;maxRaySteps_=0;
- for(int py=0;py<RenderHeight;++py){const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=cp-v*sp,dy=sp+v*cp;
-  RayY row{};row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{row.delta=std::abs(1.f/dy);row.next=(dy>0?origin.high[1]:origin.low[1])*row.delta;}
-  for(int px=0;px<RenderWidth;++px){const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=sh*forward+ch*u,dz=ch*forward-sh*u;
-   const auto hit=validOrigin?rayPrepared(origin,row,dx,dz):ray(x,eye,z,dx,dy,dz);frameSteps_+=hit.steps;maxRaySteps_=std::max(maxRaySteps_,hit.steps);
-   // Flat affects only grid edges on ordinary faces. Keep the legacy
-   // material-6 path for exact ladder marks and instrument accents.
-   const uint8_t color=flatFaces&&hit.material!=6
-    ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
-                      unsigned(clamp(int(hit.distance/3.f),0,7))):uint8_t(0))
-    : rayColor(hit,x,eye,z,dx,dy,dz);
-   image_[py*RenderWidth+px]=color;
+ // A single frame snapshot is published to each synchronous job. Every
+ // callback owns disjoint indexed rows and its per-row counters. Only the
+ // caller reduces counters and runs input service, after the worker joins.
+ struct Snapshot {
+  const Cavern* cave;uint8_t* image;
+  const RayOrigin* origin;
+  float x,eye,z,sh,ch,sp,cp;
+  bool valid,flat;
+ };
+ const Snapshot frame{this,image_,&origin,x,eye,z,sh,ch,sp,cp,validOrigin,flatFaces};
+ constexpr unsigned Quantum=4;
+ struct Batch {const Snapshot* s;unsigned first;uint32_t sum[Quantum]{};uint8_t max[Quantum]{};};
+ const auto paint=[](void* data,unsigned begin,unsigned end){
+  auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=*f.origin;
+  for(unsigned rowIndex=begin;rowIndex<end;++rowIndex){
+   const int py=int(job.first+rowIndex);
+   const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=f.cp-v*f.sp,dy=f.sp+v*f.cp;
+   RayY row{};row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
+    row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
+   }
+   uint32_t total=0;uint8_t maximum=0;
+   for(int px=0;px<RenderWidth;++px){
+    const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=f.sh*forward+f.ch*u,dz=f.ch*forward-f.sh*u;
+    const auto hit=f.valid?f.cave->rayPrepared(o,row,dx,dz):f.cave->ray(f.x,f.eye,f.z,dx,dy,dz);
+    total+=hit.steps;maximum=std::max(maximum,hit.steps);
+    // Preserve grid arithmetic and material-6 ladder glyphs exactly.
+    const uint8_t color=f.flat&&hit.material!=6
+     ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
+                       unsigned(clamp(int(hit.distance/3.f),0,7))):uint8_t(0))
+     : f.cave->rayColor(hit,f.x,f.eye,f.z,dx,dy,dz);
+    f.image[py*RenderWidth+px]=color;
+   }
+   job.sum[rowIndex]=total;job.max[rowIndex]=maximum;
   }
-  if(service&&(py&3)==3)service(context);
+ };
+ frameSteps_=0;maxRaySteps_=0;
+ for(unsigned first=0;first<RenderHeight;first+=Quantum){
+  Batch batch{&frame,first};
+  const unsigned rows=std::min(Quantum,unsigned(RenderHeight)-first);
+  if(compute)compute->forRows(rows,paint,&batch);else paint(&batch,0,rows);
+  for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
+  if(service&&rows==Quantum)service(context);
  }
 }
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{

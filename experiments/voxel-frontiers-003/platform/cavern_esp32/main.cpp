@@ -42,6 +42,8 @@ bool legacyProjectionService = false;
 // Mode attached to timing evidence is the last completed present, not the
 // requested mode just toggled from serial before the next frame.
 bool flatFacesRequested = false, lastFlatFaces = false;
+bool projectionParallelRequested = false, lastProjectionParallel = false;
+uint32_t lastProjectionJobs = 0;
 uint32_t yieldUs = 0, queueHighWater = 0;
 uint32_t acquiredSamples = 0, projectionAcquisitions = 0;
 tangents::board::TouchSample queue[tangents::board::TouchQueueCapacity];
@@ -135,7 +137,8 @@ void status() {
     "\"frame_ray_steps\":%u,\"max_ray_steps\":%u,\"hard_ray_steps_limit\":1843200,"
     "\"input_gap_ms_max\":%u,\"input_drops\":%u,\"dropped_ticks\":%u,\"bootstrap_us\":%u,"
     "\"heap_free\":%u,\"heap_min\":%u,\"largest_internal_block\":%u,\"session_bytes\":%u,\"mode_bytes\":%u,"
-    "\"worker_ready\":%s,\"worker_stack_highwater\":%u,\"row_parallel\":%s}\n",
+    "\"worker_ready\":%s,\"worker_stack_highwater\":%u,\"row_parallel\":%s,"
+    "\"projection_parallel_requested\":%s,\"projection_parallel_last_present\":%s,\"projection_jobs_last_present\":%u}\n",
     unsigned(s.ticks), unsigned(frames), s.complete ? "true" : "false",
     double(s.x), double(s.y), double(s.z), double(s.speed), double(s.heading), double(s.pitch),
     unsigned(simulationUs), unsigned(inputDispatchUs), unsigned(persistenceUs),
@@ -153,7 +156,9 @@ void status() {
     unsigned(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
     unsigned(sizeof(Session)), unsigned(sizeof(tangents::cavern::Cavern)),
     worker.ready() ? "true" : "false", worker.stackHighWaterBytes(),
-    parallelRows && worker.ready() ? "true" : "false");
+    parallelRows && worker.ready() ? "true" : "false",
+    projectionParallelRequested ? "true" : "false",
+    lastProjectionParallel ? "true" : "false",unsigned(lastProjectionJobs));
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
@@ -188,7 +193,7 @@ void setup() {
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
   Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
-  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat lighting; restart uses the two-tap touch menu");
+  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | v dual-core projection; restart uses the two-tap touch menu");
   status();
 }
 void loop() {
@@ -204,6 +209,7 @@ void loop() {
     if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
     else if (c == 's') legacyProjectionService = !legacyProjectionService;
     else if (c == 'g') flatFacesRequested = !flatFacesRequested;
+    else if (c == 'v') projectionParallelRequested = !projectionParallelRequested;
   }
   inputDispatchUs = micros() - inputStart;
   const uint32_t now = micros(); game->advance(now - lastUs); lastUs = now;
@@ -212,7 +218,11 @@ void loop() {
   const uint32_t projectionStart = micros();
   const uint32_t acquisitionStart = acquiredSamples;
   serviceBudget.begin(projectionStart);
-  if (!game->beginFrame(game->alpha(), projectionService, nullptr, flatFacesRequested)) { fail("Frame lifecycle rejected entry"); return; }
+  const bool projectionParallel = projectionParallelRequested && worker.ready();
+  // Projection and presentation borrow this same worker sequentially. Each
+  // four-ray-row job is already joined before a touch or DMA service call.
+  auto* compute = projectionParallel ? static_cast<visions::ComputeExecutor*>(&worker) : nullptr;
+  if (!game->beginFrame(game->alpha(), projectionService, nullptr, flatFacesRequested, compute)) { fail("Frame lifecycle rejected entry"); return; }
   projectionUs = micros() - projectionStart;
   projectionAcquisitions = acquiredSamples - acquisitionStart;
   auto& rows = parallelRows && worker.ready() ?
@@ -222,6 +232,8 @@ void loop() {
   game->endFrame();
   if (!ok) { fail("Display transfer stopped safely"); return; }
   lastFlatFaces = flatFacesRequested;
+  lastProjectionParallel = projectionParallel;
+  lastProjectionJobs = projectionParallel ? tangents::cavern::Cavern::RenderHeight/4 : 0;
   ++frames;
   const uint32_t completed = micros(); intervalUs = lastPresentUs ? completed - lastPresentUs : 0; lastPresentUs = completed;
   // Durable writes occur only after the actual joined frame, never in either

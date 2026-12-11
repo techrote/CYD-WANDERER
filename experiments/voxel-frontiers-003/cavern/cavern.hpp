@@ -1,5 +1,6 @@
 #pragma once
 #include "../common/contracts.hpp"
+#include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
 namespace tangents::cavern {
@@ -14,7 +15,7 @@ public:
  // Optional acquisition-only service after every four completed internal rows.
  // No render/simulation state may be mutated by the callback. Session fences
  // production mutation for the whole prepare/present lifetime.
- void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false);
+ void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr);
  void renderRow(int y,int x,int count,uint16_t*)const;
  uint8_t material(int x,int y,int z)const;
  bool traversable(float x,float feet,float z,bool requireSupport=true)const;
