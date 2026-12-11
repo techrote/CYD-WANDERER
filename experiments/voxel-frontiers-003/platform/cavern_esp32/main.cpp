@@ -42,6 +42,7 @@ bool legacyProjectionService = false;
 // Mode attached to timing evidence is the last completed present, not the
 // requested mode just toggled from serial before the next frame.
 bool flatFacesRequested = false, lastFlatFaces = false;
+bool vertexLightRequested = false, lastVertexLight = false, lastCleanView = false;
 bool projectionParallelRequested = false, lastProjectionParallel = false;
 uint32_t lastProjectionJobs = 0;
 uint32_t yieldUs = 0, queueHighWater = 0;
@@ -138,7 +139,8 @@ void status() {
     "\"input_gap_ms_max\":%u,\"input_drops\":%u,\"dropped_ticks\":%u,\"bootstrap_us\":%u,"
     "\"heap_free\":%u,\"heap_min\":%u,\"largest_internal_block\":%u,\"session_bytes\":%u,\"mode_bytes\":%u,"
     "\"worker_ready\":%s,\"worker_stack_highwater\":%u,\"row_parallel\":%s,"
-    "\"projection_parallel_requested\":%s,\"projection_parallel_last_present\":%s,\"projection_jobs_last_present\":%u}\n",
+    "\"projection_parallel_requested\":%s,\"projection_parallel_last_present\":%s,\"projection_jobs_last_present\":%u,"
+    "\"vertex_light_requested\":%s,\"vertex_light_last_present\":%s,\"hudless_last_present\":%s}\n",
     unsigned(s.ticks), unsigned(frames), s.complete ? "true" : "false",
     double(s.x), double(s.y), double(s.z), double(s.speed), double(s.heading), double(s.pitch),
     unsigned(simulationUs), unsigned(inputDispatchUs), unsigned(persistenceUs),
@@ -158,7 +160,8 @@ void status() {
     worker.ready() ? "true" : "false", worker.stackHighWaterBytes(),
     parallelRows && worker.ready() ? "true" : "false",
     projectionParallelRequested ? "true" : "false",
-    lastProjectionParallel ? "true" : "false",unsigned(lastProjectionJobs));
+    lastProjectionParallel ? "true" : "false",unsigned(lastProjectionJobs),
+    vertexLightRequested ? "true" : "false",lastVertexLight ? "true" : "false",lastCleanView ? "true" : "false");
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
@@ -193,7 +196,7 @@ void setup() {
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
   Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
-  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | v dual-core projection; restart uses the two-tap touch menu");
+  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection; restart uses the two-tap touch menu");
   status();
 }
 void loop() {
@@ -203,12 +206,14 @@ void loop() {
   static bool raw = false, stable = false; static uint32_t changed = 0;
   const bool boot = digitalRead(0) == LOW; const uint32_t ms = millis();
   if (boot != raw) { raw = boot; changed = ms; }
-  if (stable != raw && ms - changed >= 30) { stable = raw; if (stable) game->pause(!game->paused()); }
+  if (stable != raw && ms - changed >= 30) { stable = raw; if (stable) game->bootControl(); }
   while (Serial.available()) {
     const char c = char(Serial.read());
     if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
     else if (c == 's') legacyProjectionService = !legacyProjectionService;
-    else if (c == 'g') flatFacesRequested = !flatFacesRequested;
+    else if (c == 'g') { flatFacesRequested = !flatFacesRequested; vertexLightRequested = false; }
+    else if (c == 'l') { vertexLightRequested = !vertexLightRequested; if(vertexLightRequested)flatFacesRequested=false; }
+    else if (c == 'u') game->bootControl();
     else if (c == 'v') projectionParallelRequested = !projectionParallelRequested;
   }
   inputDispatchUs = micros() - inputStart;
@@ -222,7 +227,7 @@ void loop() {
   // Projection and presentation borrow this same worker sequentially. Each
   // four-ray-row job is already joined before a touch or DMA service call.
   auto* compute = projectionParallel ? static_cast<visions::ComputeExecutor*>(&worker) : nullptr;
-  if (!game->beginFrame(game->alpha(), projectionService, nullptr, flatFacesRequested, compute)) { fail("Frame lifecycle rejected entry"); return; }
+  if (!game->beginFrame(game->alpha(), projectionService, nullptr, flatFacesRequested, compute, vertexLightRequested)) { fail("Frame lifecycle rejected entry"); return; }
   projectionUs = micros() - projectionStart;
   projectionAcquisitions = acquiredSamples - acquisitionStart;
   auto& rows = parallelRows && worker.ready() ?
@@ -232,6 +237,7 @@ void loop() {
   game->endFrame();
   if (!ok) { fail("Display transfer stopped safely"); return; }
   lastFlatFaces = flatFacesRequested;
+  lastVertexLight = vertexLightRequested; lastCleanView = game->cleanView() && !game->paused();
   lastProjectionParallel = projectionParallel;
   lastProjectionJobs = projectionParallel ? tangents::cavern::Cavern::RenderHeight/4 : 0;
   ++frames;

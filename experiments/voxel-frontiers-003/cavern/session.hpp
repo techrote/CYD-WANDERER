@@ -8,7 +8,7 @@ namespace tangents::cavern {
 // world gesture supplies independent yaw/drive; footer regions own pitch/action.
 class Session {
  Cavern game_{};InputRouter input_{};uint32_t phase_=0,dropped_=0;
- bool paused_=false,frame_=false,help_=false,restartArmed_=false;
+ bool paused_=false,frame_=false,help_=false,restartArmed_=false,cleanView_=false;
  void command(UiCommand c){
   if(c==UiCommand::None)return;
   if(c!=UiCommand::Restart)restartArmed_=false;
@@ -24,7 +24,15 @@ public:
  Session(){reset();}
  const Cavern& game()const{return game_;}bool paused()const{return paused_;}bool frameActive()const{return frame_;}uint32_t dropped()const{return dropped_;}
  float alpha()const{return float(phase_)/1000000.f;}
- bool reset(){if(frame_)return false;game_.reset();phase_=0;paused_=help_=restartArmed_=false;input_.mode(Mode::Aviator);input_.modal(false);return true;}
+ bool reset(){if(frame_)return false;game_.reset();phase_=0;paused_=help_=restartArmed_=cleanView_=false;input_.mode(Mode::Aviator);input_.cleanWorld(false);input_.modal(false);return true;}
+ bool cleanView()const{return cleanView_;}
+ bool bootControl(){
+  if(frame_)return false;
+  if(paused_)return pause(false);
+  cleanView_=!cleanView_;
+  input_.cleanWorld(cleanView_);
+  return true;
+ }
  bool pause(bool value){if(frame_)return false;paused_=value;help_=restartArmed_=false;phase_=0;input_.modal(value);if(value)game_.cancelInput();return true;}
  void focusLost(){if(frame_)return;pause(true);input_.cancel();for(unsigned k=0;k<unsigned(Key::Count);++k)input_.key(Key(k),false);input_.pointer(false,0,0);}
  void key(Key k,bool down){if(!frame_)input_.key(k,down);}
@@ -34,11 +42,13 @@ public:
  void speed(float value){if(!frame_){game_.cruiseSpeed(value);input_.fence();}}
  bool save(uint8_t* p,size_t n)const{return game_.exportProgress(p,n);}
  bool load(const uint8_t* p,size_t n){if(frame_)return false;if(!game_.importProgress(p,n))return false;phase_=0;input_.fence();return true;}
- bool beginFrame(float a,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr){if(frame_)return false;frame_=true;game_.prepare(paused_?1:a,service,context,flatFaces,compute);return true;}
+ bool beginFrame(float a,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr,bool vertexLight=false){if(frame_)return false;frame_=true;game_.prepare(paused_?1:a,service,context,flatFaces,compute,vertexLight);return true;}
  void endFrame(){frame_=false;}
  void renderRow(int y,int x,int n,uint16_t* out)const{
   if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x)return;
-  game_.renderRow(y,x,n,out);using namespace overlay;
+  game_.renderRow(y,x,n,out);
+  if(cleanView_&&!paused_)return;
+  using namespace overlay;
   constexpr auto panel=rgb565(7,18,27),ink=rgb565(211,234,225),mint=rgb565(116,231,183);
   const auto s=game_.status();
   if(y<16){fill(y,x,n,out,0,0,320,16,panel);text(y,x,n,out,6,4,s.complete?"ATLAS RESTORED - CAMP REACHED":"THE ROOFED ATLAS",s.complete?mint:ink);text(y,x,n,out,279,4,"MENU",mint);}

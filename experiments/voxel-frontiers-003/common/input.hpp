@@ -14,6 +14,9 @@ class InputRouter {
   void mode(Mode mode) { mode_=mode; fence(); }
   void expeditionActions(bool value){expeditionActions_=value;fence();}
   void modal(bool value) { modal_=value; fence(); }
+  // Roofed Atlas clean view: remove invisible menu/footer hitboxes and
+  // give the full viewport to the same world drag.
+  void cleanWorld(bool value) { cleanWorld_=value;fence(); }
   void fence() {
     blockedKeys_|=keys_; pressed_=0; pointerTap_=false;
     capture_=Capture::None; pointerFence_=pointerFence_||pointerDown_; dx_=dy_=0;
@@ -45,6 +48,7 @@ class InputRouter {
     if(!pointerDown_) {
       pointerDown_=true;startX_=lastX_=x;startY_=lastY_=y;travel_=0;jumpGesture_=false;
       if(modal_){capture_=Capture::Modal;modalRow_=(x>=30&&x<290&&y>=32&&y<224)?(y-32)/32:-1;}
+      else if(cleanWorld_)capture_=Capture::World;
       else if(y<16&&x>=272)capture_=Capture::Menu;
       else if(y>=216){capture_=Capture::Footer;footer_=x/80;}
       else if(mode_==Mode::Aviator&&expeditionActions_&&x>=264&&y>=176&&y<203)capture_=Capture::Secondary;
@@ -118,6 +122,7 @@ class InputRouter {
       if(mode_==Mode::Isometric&&footer_==3)pressed_|=Recenter;
       return;
     }
+    if(cleanWorld_&&capture_==Capture::World&&mode_==Mode::Aviator){pressed_|=Action;return;}
     if(capture_==Capture::World&&mode_==Mode::Isometric){pointerTap_=true;tapX_=x;tapY_=y;}
   }
   Mode mode_=Mode::Aviator;
@@ -126,7 +131,7 @@ class InputRouter {
   uint32_t keys_=0,blockedKeys_=0,pressed_=0;
   bool modal_=false,pointerDown_=false,pointerFence_=false,pointerTap_=false,jumpGesture_=false;
   int startX_=0,startY_=0,lastX_=0,lastY_=0,tapX_=0,tapY_=0,footer_=0,modalRow_=-1;
-  bool expeditionActions_=false;
+  bool expeditionActions_=false,cleanWorld_=false;
   unsigned travel_=0;
   float dx_=0,dy_=0;
 };

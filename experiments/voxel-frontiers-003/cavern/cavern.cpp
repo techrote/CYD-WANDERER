@@ -241,7 +241,32 @@ uint8_t Cavern::rayColor(const RayHit& h,float x,float y,float z,float dx,float 
  }
  return uint8_t(std::min<unsigned>(7,material)*32+(edge?3:h.axis)*8+unsigned(clamp(int(h.distance/3.f),0,7)));
 }
-void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute){
+namespace {
+int vertexDark(int x,int y,int z){
+ const int p=(x*5+z*3)&31,q=(z*3-y*9)&31;
+ const int a=p<16?p:31-p,b=q<16?q:31-q;
+ return a*9+b*7+(12-y)*9;
+}
+uint8_t shadeVertexLit(const Cavern::RayHit& hit,float x,float y,float z,float dx,float dy,float dz){
+ // A face's four shared grid vertices carry an inexpensive baked light
+ // field. Interpolate on the two face triangles, then quantize only at
+ // the palette boundary. No new framebuffer, LUT, or procedural grid.
+ const int axis=hit.axis,u=(axis+1)%3,v=(axis+2)%3;
+ const float direction[3]={dx,dy,dz},origin[3]={x,y,z};
+ int corner[3]={hit.x,hit.y,hit.z};
+ if(direction[axis]<0)++corner[axis];
+ const int s=clamp(int((origin[u]+direction[u]*hit.distance-float(corner[u]))*256.f),0,256);
+ const int t=clamp(int((origin[v]+direction[v]*hit.distance-float(corner[v]))*256.f),0,256);
+ const auto light=[&](){return vertexDark(corner[0],corner[1],corner[2]);};
+ const int lo=light();++corner[u];const int right=light();++corner[v];const int hi=light();--corner[u];const int left=light();
+ const int lit=s>=t?(lo*(256-s)+right*(s-t)+hi*t)/256:(lo*(256-t)+left*(t-s)+hi*s)/256;
+ // Existing face direction/material palette and fog; signed only relative
+ // to the light field's neutral midpoint. Material 6 takes the grid path.
+ const int band=clamp((clamp(int(hit.distance*(256.f/3.f)),0,1792)+lit*2-256+128)/256,0,7);
+ return uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+unsigned(band));
+}
+}
+void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight){
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
  const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
  const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
@@ -257,9 +282,9 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
   const Cavern* cave;uint8_t* image;
   const RayOrigin* origin;
   float x,eye,z,sh,ch,sp,cp;
-  bool valid,flat;
+  bool valid,flat,vertexLight;
  };
- const Snapshot frame{this,image_,&origin,x,eye,z,sh,ch,sp,cp,validOrigin,flatFaces};
+ const Snapshot frame{this,image_,&origin,x,eye,z,sh,ch,sp,cp,validOrigin,flatFaces,vertexLight};
  constexpr unsigned Quantum=4;
  struct Batch {const Snapshot* s;unsigned first;uint32_t sum[Quantum]{};uint8_t max[Quantum]{};};
  const auto paint=[](void* data,unsigned begin,unsigned end){
@@ -276,7 +301,8 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
     const auto hit=f.valid?f.cave->rayPrepared(o,row,dx,dz):f.cave->ray(f.x,f.eye,f.z,dx,dy,dz);
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
-    const uint8_t color=f.flat&&hit.material!=6
+    const uint8_t color=f.vertexLight&&hit.hit&&hit.material!=6&&hit.steps?
+      shadeVertexLit(hit,f.x,f.eye,f.z,dx,dy,dz):f.flat&&hit.material!=6
      ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
                        unsigned(clamp(int(hit.distance/3.f),0,7))):uint8_t(0))
      : f.cave->rayColor(hit,f.x,f.eye,f.z,dx,dy,dz);
