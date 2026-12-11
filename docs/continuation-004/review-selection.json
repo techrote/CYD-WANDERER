@@ -25,9 +25,30 @@
     "sha256": "e6254734dbeef4e2860db5b407509d01633e322239c1a0872bfe8920f6e43324",
     "commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0"
   },
-  "native_candidate": null,
-  "voxel_candidate": null,
-  "living_candidate": null,
+  "native_candidate": {
+    "repository": "techrote/CYD-WANDERER",
+    "run": 48683779544,
+    "artifact": 16471579701,
+    "zip": "WANDERER-012-experimental.zip",
+    "sha256": "4e50652bfadf4036eb39e26f153c907a7f440167dfa8c0368e9a3318bc6badd5",
+    "commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+  },
+  "voxel_candidate": {
+    "repository": "techrote/CYD-WANDERER",
+    "run": 48679731637,
+    "artifact": 16471651541,
+    "zip": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+    "sha256": "28db2423286ec161ed3ba24413d19e86aafaf9523a1da0f79298998a7bef9c59",
+    "commit": "f64a370c22f233f34c713420aed079364655c328"
+  },
+  "living_candidate": {
+    "repository": "techrote/CYD-WANDER",
+    "run": 48679193811,
+    "artifact": 16469819157,
+    "zip": "CYD-WANDER-Browser-004-a290b78f8fd3.zip",
+    "sha256": "02711c14d5e4eeb7265820ca5fc0dc306bcbbeeb6b94907def5c25c52bea54ff",
+    "commit": "a290b78f8fd3a9e03188447d1f00f34af3080a7e"
+  },
   "native_windows_reference": {
     "repository": "techrote/CYD-WANDERER",
     "run": 48637321587,
@@ -36,5 +57,12 @@
     "sha256": "6ba9cc790c2d07c4db388eb01805d50f7e91321b48da22d9c0d7772d5c8f7e47",
     "commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0"
   },
-  "native_windows_candidate": null
+  "native_windows_candidate": {
+    "repository": "techrote/CYD-WANDERER",
+    "run": 48683779544,
+    "artifact": 16474080015,
+    "zip": "WANDERER-012-Windows.zip",
+    "sha256": "324ca74e08e8658f6bab594c7019cd9fe9dec7fd95f21a97756ef89738221a7f",
+    "commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "mission": "CYD-WANDER & CYD-WANDERER — EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "updated": "2026-12-11 00:11:44 UTC",
-  "status": "ACTIVE; retained003/011 remain selected; all successors experimental until qualification",
+  "updated": "2026-12-11 00:57:22 UTC",
+  "status": "All three successor product matrices PASS; selected for final independent owner-interface and delivery closure; Experimental / Draft / HOLD.",
   "physical_acceptance": "NOT RUN",
   "physical_operations": [],
   "agents": 3,
@@ -12,18 +12,19 @@
       "qualified_commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0",
       "qualified_tree": "3812af4c2b02fc90ccd16269fd5fe8f43c77534c",
       "branch": "renaissance/native-exploration-012",
-      "development_commit": "3ce5fb5270d10e960b92a89074423d6a40e93ca5",
-      "development_tree": "870142d1db1e8534ff603c47f7c6a4d76b640413",
+      "development_commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+      "development_tree": "324b217bfb0af8ada7effcba2d9a454e6ddd99a0",
       "specialist": "native_exploration",
-      "next": "Verify full hosted firmware, ELF, native Windows and offline WASM artifacts; independently compare ordinary012/011 UI",
+      "next": "Complete parent downloaded Windows/Firefox comparison and separate focused TSan; preserve exact owner ZIPs",
       "pr": 7,
-      "workflow": 48678837812,
-      "status": "Hosted exact-source qualification running",
+      "workflow": 48683779544,
+      "status": "10/10 PASS; application727728 bytes, staticDRAM40836 unchanged",
       "completed": [
         "Bounded fractional fine-turn carry",
         "Lumenopolis traversal",
         "Exact forest projection table"
-      ]
+      ],
+      "selected_candidate": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
     },
     {
       "track": "voxel",
@@ -31,18 +32,19 @@
       "qualified_commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
       "qualified_tree": "c1f546898f2745ec9e615a10b43dba925af2cd94",
       "branch": "renaissance/voxel-frontiers-004",
-      "development_commit": "efa7d68ee2dde41837fb2c6aecfd4b0171763906",
-      "development_tree": "e35cfe854fb0795eee37aefe129482c12e6c750e",
+      "development_commit": "f64a370c22f233f34c713420aed079364655c328",
+      "development_tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
       "specialist": "voxel_frontiers",
-      "next": "Resolve package failure without gate relaxation, rerun applicable package/extracted qualification and verify final downloads",
+      "next": "Finish durable admission/capture review evidence and owner download preservation",
       "pr": 6,
-      "workflow": 48677664811,
-      "status": "9 upstream jobs PASS; package job failed; extracted comparison skipped",
+      "workflow": 48679731637,
+      "status": "15/15 PASS; parent exact-source browser/firmware/cave archive verifiers PASS",
       "completed": [
         "Crown Return connected volumetric loop",
         "Bounded cooperative service alternative",
         "Equivalent incremental packed-cell ray traversal"
-      ]
+      ],
+      "selected_candidate": "f64a370c22f233f34c713420aed079364655c328"
     },
     {
       "track": "living",
@@ -53,9 +55,9 @@
       "development_commit": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
       "development_tree": "745f1733713a3da5623821759ec17a7e2b87617a",
       "specialist": "living_landscapes",
-      "next": "Confirm corrected browser gate and strict hosted application size; independently review exact owner package",
+      "next": "Complete consolidated handoff",
       "pr": 4,
-      "status": "Native and target packaging passed on612ceec6; browser title assertion corrected in a290; rerun pending",
+      "status": "5/5 PASS plus focused real-worker TSan PASS; independent archive and normal UI PASS",
       "completed": [
         "Row/column renderer reuse",
         "Actual supply-depth and restoration feedback",
@@ -68,7 +70,24 @@
         "artifact": 16470027556,
         "sha256": "5ba22f954f46243575045cb1b4393822a7f69254351b7bad50f9b9ca8069cd59",
         "note": "Fresh authenticated-source replay; original executor-only raw bytes unavailable"
-      }
+      },
+      "workflow": 48679193811,
+      "selected_candidate": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
+      "owner_downloads": [
+        {
+          "name": "CYD-WANDER-Browser-004-a290b78f8fd3.zip",
+          "library_file_id": "libfile_3dc4aeb72f5c8191a3c33c16d2b8c212",
+          "sha256": "02711c14d5e4eeb7265820ca5fc0dc306bcbbeeb6b94907def5c25c52bea54ff",
+          "bytes": 6025699
+        },
+        {
+          "name": "CYD-WANDER-004-a290b78f8fd3.zip",
+          "library_file_id": "libfile_5be94e0c6e5881918ac62924ea166ef1",
+          "sha256": "05ffc97e01d52de8d9a39124fe9cdda89353bec836468674c11298ce5d5e9bf7",
+          "bytes": 26822141
+        }
+      ],
+      "concurrency_run": 48683107218
     }
   ],
   "predecessor_runs": [
@@ -97,8 +116,8 @@
     "living_paired_projection": "Recovered original archive and raw studies; no general moving projection speedup claimed",
     "living_postending": "Recovered original327journals and witness; no validator defect found"
   },
-  "next_parent": "Complete successor source/package reviews; strengthen normal-page Living traversal; run downloaded successor versus preserved baseline Firefox interfaces on Linux and Windows; select only after complete applicable gates.",
-  "execution": "Executor reconnected after interruption; compilation and browser qualification primarily hosted. No Codex, new schedules, or physical device operations.",
+  "next_parent": "Collect final independent normal-interface results; secure exact native012 and voxel004 packages and concise complete master index. All published qualified predecessors remain preserved.",
+  "execution": "Workspace offline again after local independent verifications; continuing authenticated GitHub and hosted work. Three existing specialists retained. No Codex, schedules or physical operations.",
   "parent_review": {
     "branch": "handoff/exploration-definitive-004",
     "source": "03610836f41ab8465852a1d6c699be9f02c58e08",
@@ -120,6 +139,88 @@
       "OriginalVIEWsequence passedboth",
       "Living initialsequence remainedonFIELD RECORD; extendparentreviewtoassertactualmovement"
     ],
-    "evidence_branch": "evidence/exploration-definitive-004"
+    "evidence_branch": "evidence/exploration-definitive-004",
+    "completed_extended_baseline": {
+      "source": "7d4e6050e09af3d9206464e213cfd0c117790392",
+      "tree": "1176cf4bc5e4068888b2ce659e6064dfcf875604",
+      "run": 48681632466,
+      "result": "3/3 PASS; normal Linux/Windows Firefox and actual downloaded native011 Win32 windows",
+      "artifacts": [
+        16472445750,
+        16472366507
+      ]
+    },
+    "final_comparison": {
+      "selection": {
+        "format": 2,
+        "purpose": "Independent normal-page review of the preserved products and any explicitly selected successor; no physical device access.",
+        "native_reference": {
+          "repository": "techrote/CYD-WANDERER",
+          "run": 48637321587,
+          "artifact": 16452620458,
+          "zip": "WANDERER-011-experimental.zip",
+          "sha256": "6d7d1b0dd53a2a23f917aa5b4514486639a3e2f428eac9c2d620eafce097c1ef",
+          "commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0"
+        },
+        "voxel_reference": {
+          "repository": "techrote/CYD-WANDERER",
+          "run": 48649995658,
+          "artifact": 16459430822,
+          "zip": "CYD-VOXEL-FRONTIERS-003-BROWSER.zip",
+          "sha256": "dbbd4542dec0610d0b9895e2b855f33b1bcbf15ca801107869058dcdaf2c16ee",
+          "commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263"
+        },
+        "living_reference": {
+          "repository": "techrote/CYD-WANDER",
+          "run": 48636109875,
+          "artifact": 16452040318,
+          "zip": "CYD-WANDER-Browser-1b17d3523ab3.zip",
+          "sha256": "e6254734dbeef4e2860db5b407509d01633e322239c1a0872bfe8920f6e43324",
+          "commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0"
+        },
+        "native_candidate": {
+          "repository": "techrote/CYD-WANDERER",
+          "run": 48683779544,
+          "artifact": 16471579701,
+          "zip": "WANDERER-012-experimental.zip",
+          "sha256": "4e50652bfadf4036eb39e26f153c907a7f440167dfa8c0368e9a3318bc6badd5",
+          "commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+        },
+        "voxel_candidate": {
+          "repository": "techrote/CYD-WANDERER",
+          "run": 48679731637,
+          "artifact": 16471651541,
+          "zip": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+          "sha256": "28db2423286ec161ed3ba24413d19e86aafaf9523a1da0f79298998a7bef9c59",
+          "commit": "f64a370c22f233f34c713420aed079364655c328"
+        },
+        "living_candidate": {
+          "repository": "techrote/CYD-WANDER",
+          "run": 48679193811,
+          "artifact": 16469819157,
+          "zip": "CYD-WANDER-Browser-004-a290b78f8fd3.zip",
+          "sha256": "02711c14d5e4eeb7265820ca5fc0dc306bcbbeeb6b94907def5c25c52bea54ff",
+          "commit": "a290b78f8fd3a9e03188447d1f00f34af3080a7e"
+        },
+        "native_windows_reference": {
+          "repository": "techrote/CYD-WANDERER",
+          "run": 48637321587,
+          "artifact": 16449819749,
+          "zip": "WANDERER-011-Windows.zip",
+          "sha256": "6ba9cc790c2d07c4db388eb01805d50f7e91321b48da22d9c0d7772d5c8f7e47",
+          "commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0"
+        },
+        "native_windows_candidate": {
+          "repository": "techrote/CYD-WANDERER",
+          "run": 48683779544,
+          "artifact": 16474080015,
+          "zip": "WANDERER-012-Windows.zip",
+          "sha256": "324ca74e08e8658f6bab594c7019cd9fe9dec7fd95f21a97756ef89738221a7f",
+          "commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+        }
+      },
+      "scope": "Normal downloaded pages, genuine importedv3 progress, headgate choices and actual192-byte backup/reload; native012 fine steering versus011 and actual Windows GUI; no game-state setters or accelerated ticks",
+      "status": "Prepared and dispatched by this source commit"
+    }
   }
 }

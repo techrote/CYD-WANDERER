@@ -166,10 +166,20 @@ try:
             data['rainward_entry']=living_state()
             assert data['rainward_entry']['region']==14 and data['rainward_entry']['started']==1
             capture(key+'-rainward-entry','#game')
-            page.keyboard.down('w');page.wait_for_timeout(2400);page.keyboard.up('w')
+            page.keyboard.down('w')
+            try:page.wait_for_function('wanderTest.module._wander_x() >= 30*256',timeout=10000)
+            finally:page.keyboard.up('w')
             data['rainward_walked']=living_state()
             assert data['rainward_walked']['x']>data['rainward_entry']['x'] and data['rainward_walked']['screen']==1
-            capture(key+'-rainward-traversal','#game')
+            assert data['rainward_walked']['action']=='USE INSTRUMENT'
+            capture(key+'-rainward-hold','#game');data['headgate_choices']=[]
+            for choice,y,label in [(1,145,'mill'),(2,180,'gardens'),(0,110,'hold-return'),(1,145,'mill-saved')]:
+                page.keyboard.press('Space');assert living_state()['screen']==10
+                tap(160,y,'#game');assert living_state()['setting'][0]==choice
+                capture(key+'-headgate-'+label,'#game');tap(160,220,'#game')
+                assert living_state()['screen']==1 and living_state()['setting'][0]==choice
+                data['headgate_choices'].append({'choice':choice,'label':label,'state':living_state()})
+                capture(key+'-rainward-'+label,'#game')
             page.keyboard.press('Escape');page.wait_for_timeout(200);data['before_backup']=living_state()
             with page.expect_download() as pending:page.locator('#export-save').click()
             download=pending.value;save=args.out/(key+'-actual-export-v4.wander');download.save_as(str(save))
@@ -180,6 +190,7 @@ try:
             data['reloaded']=living_state()
             assert data['reloaded']['region']==14 and data['reloaded']['started']==1
             assert data['reloaded']['earlier_endings']==[1,1,1]
+            assert data['reloaded']['setting']==data['before_backup']['setting']
             assert (data['reloaded']['x'],data['reloaded']['lane'])==(data['before_backup']['x'],data['before_backup']['lane'])
             capture(key+'-rainward-reloaded','#game');data['result']='PASS';checkpoint()
         assert not errors and not network,(errors,network)

@@ -67,6 +67,39 @@ jobs:
           run-id: '48637321587'
           github-token: ${{ github.token }}
           path: incoming/native_windows_reference
+      - name: Download qualified Native 012
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16471579701'
+          repository: techrote/CYD-WANDERER
+          run-id: '48683779544'
+          github-token: ${{ github.token }}
+          path: incoming/native_candidate
+      - name: Download qualified Voxel 004
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16471651541'
+          repository: techrote/CYD-WANDERER
+          run-id: '48679731637'
+          github-token: ${{ github.token }}
+          path: incoming/voxel_candidate
+      - name: Download qualified Living 004
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16469819157'
+          repository: techrote/CYD-WANDER
+          run-id: '48679193811'
+          github-token: ${{ github.token }}
+          path: incoming/living_candidate
+      - name: Download qualified Native 012 Windows
+        if: runner.os == 'Windows'
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16474080015'
+          repository: techrote/CYD-WANDERER
+          run-id: '48683779544'
+          github-token: ${{ github.token }}
+          path: incoming/native_windows_candidate
       - name: Install pinned offline review browser
         run: |
           python -m pip install playwright==1.62.0 Pillow==11.3.0
