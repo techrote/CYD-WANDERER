@@ -1,0 +1,77 @@
+{
+  "source_commit": "175fc307f129c066dd4a750c3d0d962f9d500a89",
+  "tree": "f9843525740f045af96e783a11e45d6c58b82d8a",
+  "source_sha256": "48790356bebc6a19939ad7e80b024b7d50590ab06383ff20059cde1c74312956",
+  "environment": "cyd-cavern-research",
+  "physical": "NOT RUN",
+  "reference_commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+  "reference_outer_sha256": "ac960e019764f713c9bb358f7cf52195db83b8fc1af94780ed6f3d58b58fcd1d",
+  "reference_application_sha256": "e7f4e6df96a0ac38f7eca2eb54ac7b971c34901a4b2a8f88b863c1ee07be6638",
+  "four_megabyte_layout": [
+    [
+      1,
+      2,
+      36864,
+      20480,
+      "nvs"
+    ],
+    [
+      1,
+      0,
+      57344,
+      8192,
+      "otadata"
+    ],
+    [
+      0,
+      16,
+      65536,
+      1310720,
+      "app0"
+    ],
+    [
+      0,
+      17,
+      1376256,
+      1310720,
+      "app1"
+    ],
+    [
+      1,
+      130,
+      2686976,
+      1441792,
+      "spiffs"
+    ],
+    [
+      1,
+      3,
+      4128768,
+      65536,
+      "coredump"
+    ]
+  ],
+  "boot_support_matches_reference": true,
+  "candidate": {
+    "bootloader.bin": {
+      "bytes": 17536,
+      "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+      "offset": 4096
+    },
+    "partitions.bin": {
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+      "offset": 32768
+    },
+    "boot_app0.bin": {
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "offset": 57344
+    },
+    "firmware.bin": {
+      "bytes": 420464,
+      "sha256": "b308d932844d13fbcc5d0e54d51b10016a8f1ecd689e16e1e51c79b8d07e2ddf",
+      "offset": 65536
+    }
+  }
+}
