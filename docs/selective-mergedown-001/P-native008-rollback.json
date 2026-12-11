@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "classification": "historical source and rollback archive readback",
+  "physical_this_mission": "NOT RUN",
+  "repository_commit": "32f692c7a0603531149393045bf985794d2f3ec7",
+  "repository_tree": "f2018302eec4bcdc331430c48b094fc3df78bf0a",
+  "original_patch_commit": "31980de50060d93cdcdd4fa7c5a8673ddce5e631",
+  "original_patch_commit_tree": "4161f1711cf44b6ef04004c6ef6dceb6fd046348",
+  "firmware_source": {
+    "donor": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "donor_tree": "a62b742774930d1bab8452b8bf31e7031a1d53cd",
+    "patch_path": "wanderer-008/stock-heading-trials.patch",
+    "patch_sha256": "754bd42509edab08bddc16d33f386827590ff19adf325abcada117964be8f65b",
+    "runtime_marker": "VISIONS_BUILD:8a5cab55e814:dirty / revision8",
+    "target": "cyd-wanderer"
+  },
+  "archive": {
+    "path": "wanderer-008/com13-preserved/COM13-WANDERER-008-preservation.zip",
+    "bytes": 460399,
+    "sha256": "b629cf1c8f1f2222620e5530a6df611613edb46cf5d447087085e835c5e25800",
+    "zip_crc": "PASS",
+    "manifest_checks": 8,
+    "components": {
+      "firmware.bin": {
+        "bytes": 699504,
+        "sha256": "819a68a756255c1c4ab1a4e156304502e97d2c0d550ceeb5119789c3afa084d6"
+      },
+      "bootloader.bin": {
+        "bytes": 17536,
+        "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+      },
+      "partitions.bin": {
+        "bytes": 3072,
+        "sha256": "d90b0f480968f1cde746d7d8746261b38ec098b63c7f45b1aa23698cca4a2236"
+      },
+      "boot_app0.bin": {
+        "bytes": 8192,
+        "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+      },
+      "stock-heading-trials.patch": {
+        "bytes": 29317,
+        "sha256": "754bd42509edab08bddc16d33f386827590ff19adf325abcada117964be8f65b"
+      },
+      "live-status.json": {
+        "bytes": 63103,
+        "sha256": "2136b011ad169e98f4ee777b7d3de15273fc70f01535f466746f8786d08e0ce0"
+      },
+      "validated-window-metrics.json": {
+        "bytes": 4420,
+        "sha256": "d4c4509edb3d4e11b29f7b1a8bee4ed93dcb4060984fb84fbae224e6f6fba2b8"
+      },
+      "COM13-STEERING-008.md": {
+        "bytes": 6198,
+        "sha256": "1b26b20a45539e96177bb64a37d898f7be8e8c42c759ba428fe7c1d854ab1c7c"
+      },
+      "SHA256SUMS.txt": {
+        "bytes": 689,
+        "sha256": "22cf4014e4b25c618ff91a69648763273a3cd2d9767145db6f1f54d4c56156c6"
+      }
+    }
+  },
+  "flash_offsets": {
+    "bootloader.bin": "0x1000",
+    "partitions.bin": "0x8000",
+    "boot_app0.bin": "0xe000",
+    "firmware.bin": "0x10000"
+  },
+  "physical_owner_receipt": {
+    "path": "wanderer-008/com13-preserved/COM13-STEERING-008.md",
+    "commit": "32f692c7a0603531149393045bf985794d2f3ec7",
+    "sha256": "feec08367da9b418366a23b8c6db80d7cb1781d88057bef6a595d7236ac014cf",
+    "scope": [
+      "steering works with no obvious artifacts",
+      "wall grazing slows spatial travel",
+      "head-on wall stops spatial travel",
+      "180/360 degree appearance remains consistent"
+    ],
+    "not_established": [
+      "physical touch latency",
+      "route-wide FPS floor",
+      "new flash readback by this mission"
+    ]
+  },
+  "separate_archive_and_current_receipts": {
+    "live-status.json": {
+      "archive_sha256": "2136b011ad169e98f4ee777b7d3de15273fc70f01535f466746f8786d08e0ce0",
+      "current_git_sha256": "4882c69098a5cb6ae298dbae2b560f9772b6035b96aec3d29305235d809fbd64",
+      "newline_normalized_equal": true
+    },
+    "validated-window-metrics.json": {
+      "archive_sha256": "d4c4509edb3d4e11b29f7b1a8bee4ed93dcb4060984fb84fbae224e6f6fba2b8",
+      "current_git_sha256": "37da66634389394d4dffde1b6dd67b4b1d36f7e14b418c69f1bd982c140ca3b8",
+      "newline_normalized_equal": true
+    },
+    "COM13-STEERING-008.md": {
+      "archive_sha256": "1b26b20a45539e96177bb64a37d898f7be8e8c42c759ba428fe7c1d854ab1c7c",
+      "current_git_sha256": "feec08367da9b418366a23b8c6db80d7cb1781d88057bef6a595d7236ac014cf",
+      "newline_normalized_equal": false
+    }
+  },
+  "custody_note": "Archive manifest applies to archived bytes. Current Git JSON differs only by CRLF normalization. Current owner receipt additionally records later physical playtest; it is not the same archived MD and must not be silently substituted. No calibration/NVS/full-flash backup is present."
+}
