@@ -7,3 +7,7 @@ No compiler, product test matrix, browser, native executable or board is run. Th
 The workflow publishes [RESULT.json](generated/RESULT.json), full package inventories, source input populations and reconstruction logs. [MANIFEST.json](MANIFEST.json) binds the small evidence files. The expected published identities are copied from the specialist's durable final receipt and serve only as frozen comparison targets; fresh downloads and fresh source reconstruction determine PASS.
 
 **Physical acceptance NOT RUN / Draft / HOLD. Product source remains unchanged.**
+
+## Retained reviewer correction
+
+Run48690277429 reached the frozen reconstruction script but failed when its shared clone tried to use a partial/promisor donor repository: upload-pack disabled lazy fetching of a missing object. This was the review's donor materialization boundary. The retry fetches the complete object population for exactly the same pinned donor before using the unchanged reconstruction recipe. All source checks remain. The failed artifact and concise error record are retained in `reviewer-adverse.json`; no product change is involved.

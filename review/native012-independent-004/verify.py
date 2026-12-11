@@ -76,7 +76,7 @@ require(main['000PLAY.bat'].decode().replace('\r\n','\n')=='@echo off\ncd /d "%~
 require(native['000PLAY.bat'].decode().replace('\r\n','\n')=='@echo off\ncd /d "%~dp0"\nstart "" "%~dp0visions.exe" window --travel 1\n','native launcher')
 # Create clean donor, then two independent new dirty donor worktrees.
 donor=TMP/'donor';run(['git','init',donor]);run(['git','remote','add','origin','https://github.com/techrote/CYD-VISI0NS.git'],donor)
-run(['git','fetch','--filter=blob:none','--depth','1','origin',DONOR],donor,log='donor-fetch.log')
+run(['git','fetch','--depth','1','origin',DONOR],donor,log='donor-fetch.log')
 run(['git','config','core.autocrlf','false'],donor)
 extra=['experiments/voxel-worlds-003/serial-ota-prototype/'+n for n in ['README.md','partitions-dual-ota.csv','protocol.py','uploader.py','test_protocol.py','test_uploader.py','test_partition_layout.py','package_candidate.py']]+['experiments/voxel-worlds-003/research/serial-ota-loader.md']
 patterns=['/*','!/*/','/src/','/include/','/tests/','/tools/','/cmake/']+['/'+n for n in extra]

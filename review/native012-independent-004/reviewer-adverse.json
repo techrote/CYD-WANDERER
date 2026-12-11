@@ -1,0 +1,21 @@
+{
+  "scope": "Reviewer donor materialization defect; no product or archive identity change",
+  "failed_run": 48690277429,
+  "failed_commit": "34cfde68d08baa83cda11cd2bb099fbc129afa81",
+  "artifact": 16476915671,
+  "artifact_bytes": 19866,
+  "artifact_sha256": "8e626709ea0692fdc2f0b54185652964f8bcf3b6fe5e735f81e62e5afb48c458",
+  "observed_error_lines": [
+    "2026-12-11T01:27:47.1932283Z Traceback (most recent call last):",
+    "2026-12-11T01:27:47.1936149Z     if r.returncode:raise RuntimeError(str(args)+'\\n'+r.stdout[-1000:]+r.stderr[-2000:])",
+    "2026-12-11T01:27:47.1937452Z RuntimeError: ['python3', PosixPath('/home/runner/work/_temp/native012-independent-5h7jv2lb/frozen/reconstruct.py'), '--donor-repo', PosixPath('/home/runner/work/_temp/native012-independent-5h7jv2lb/donor'), '--output', PosixPath('/home/runner/work/_temp/native012-independent-5h7jv2lb/recipe-engine')]",
+    "2026-12-11T01:27:47.1938879Z remote: warning: lazy fetching disabled; some objects may not be available        ",
+    "2026-12-11T01:27:47.1939345Z remote: fatal: could not fetch 80934962933c265b4641c67f2c582a94575d6712 from promisor remote        ",
+    "2026-12-11T01:27:47.1939793Z error: git upload-pack: git-pack-objects died with error.",
+    "2026-12-11T01:27:47.1940338Z fatal: git upload-pack: aborting due to possible repository corruption on the remote side.",
+    "2026-12-11T01:27:47.1941125Z fatal: early EOF",
+    "2026-12-11T01:27:47.1941364Z fatal: fetch-pack: invalid index-pack output",
+    "2026-12-11T01:27:47.1941651Z Traceback (most recent call last):"
+  ],
+  "correction": "Fetch the complete unfiltered object population for exactly pinned donor8a5cab55 before running its frozen --shared clone recipe. Retain every exact-source/archive check."
+}
