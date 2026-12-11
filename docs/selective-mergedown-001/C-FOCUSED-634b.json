@@ -1,0 +1,149 @@
+{
+  "result": "PASS",
+  "classification": "native witness",
+  "physical": "PHYSICAL NOT RUN",
+  "qualification_commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+  "qualification_tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+  "event": "local",
+  "run_id": null,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "commands": [
+    {
+      "label": "checkout-baseline",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "/dev/shm/cyd-selective-001/c/focused-independent/worktrees/baseline",
+        "d830740d24ecd5405d8491469dba0b25e634b03a"
+      ],
+      "cwd": "/workspace/scratch/f7647ce6d7ab/c-qualification",
+      "exit": 0,
+      "host_elapsed_seconds": 0.04769769700214965,
+      "log_sha256": "80bcbb58c9308de8e223f728576db5a0c7c193acdecf8adb1d0a322a198baf39"
+    },
+    {
+      "label": "baseline-frames-compile",
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-pthread",
+        "-I/dev/shm/cyd-selective-001/c/focused-independent/worktrees/baseline/experiments/voxel-frontiers-003",
+        "-I/dev/shm/cyd-selective-001/c/focused-independent/worktrees/baseline/experiments/voxel-frontiers-003/vendor/visions/include",
+        "-DCANDIDATE_PATH=0",
+        "/workspace/scratch/f7647ce6d7ab/c-qualification/tools/selective_independent/frames.cpp",
+        "/dev/shm/cyd-selective-001/c/focused-independent/worktrees/baseline/experiments/voxel-frontiers-003/cavern/cavern.cpp",
+        "-o",
+        "/dev/shm/cyd-selective-001/c/focused-independent/baseline-frames"
+      ],
+      "cwd": "/dev/shm/cyd-selective-001/c/focused-independent/worktrees/baseline/experiments/voxel-frontiers-003",
+      "exit": 0,
+      "host_elapsed_seconds": 0.9905368920008186,
+      "log_sha256": "32380f2e2d679aabbf8c265dc583d1765ea31930fac3b553fc9435e2f354660c"
+    },
+    {
+      "label": "baseline-frames-run",
+      "argv": [
+        "/dev/shm/cyd-selective-001/c/focused-independent/baseline-frames",
+        "/dev/shm/cyd-selective-001/c/focused-independent/baseline.rgb565-rays-journal.bin"
+      ],
+      "cwd": "/dev/shm/cyd-selective-001/c/focused-independent/worktrees/baseline/experiments/voxel-frontiers-003",
+      "exit": 0,
+      "host_elapsed_seconds": 0.3640518920001341,
+      "log_sha256": "bf8488bc50879e078ce5692ca88932cf9de93e4a2a551075226d726af2bd2ccb"
+    },
+    {
+      "label": "fetch-candidate",
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "origin",
+        "634b4686dcc6a03a96eec3d1f661dad17c66cb02"
+      ],
+      "cwd": "/workspace/scratch/f7647ce6d7ab/c-qualification",
+      "exit": 0,
+      "host_elapsed_seconds": 7.308376223001687,
+      "log_sha256": "fdfcefacbe3671af7417b130b65017916ce0c883c4790eb28dab202b186e2354"
+    },
+    {
+      "label": "checkout-candidate",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "/dev/shm/cyd-selective-001/c/focused-independent/worktrees/candidate",
+        "634b4686dcc6a03a96eec3d1f661dad17c66cb02"
+      ],
+      "cwd": "/workspace/scratch/f7647ce6d7ab/c-qualification",
+      "exit": 0,
+      "host_elapsed_seconds": 0.07001946599484654,
+      "log_sha256": "e7a6f76b2792f8cebd130c2ca272cd3f3376b3aee9f24019a295010c081069df"
+    },
+    {
+      "label": "candidate-frames-compile",
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-pthread",
+        "-I/dev/shm/cyd-selective-001/c/focused-independent/worktrees/candidate/experiments/voxel-frontiers-003",
+        "-I/dev/shm/cyd-selective-001/c/focused-independent/worktrees/candidate/experiments/voxel-frontiers-003/vendor/visions/include",
+        "-DCANDIDATE_PATH=1",
+        "/workspace/scratch/f7647ce6d7ab/c-qualification/tools/selective_independent/frames.cpp",
+        "/dev/shm/cyd-selective-001/c/focused-independent/worktrees/candidate/experiments/voxel-frontiers-003/cavern/cavern.cpp",
+        "-o",
+        "/dev/shm/cyd-selective-001/c/focused-independent/candidate-frames"
+      ],
+      "cwd": "/dev/shm/cyd-selective-001/c/focused-independent/worktrees/candidate/experiments/voxel-frontiers-003",
+      "exit": 0,
+      "host_elapsed_seconds": 1.272724461996404,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "candidate-frames-run",
+      "argv": [
+        "/dev/shm/cyd-selective-001/c/focused-independent/candidate-frames",
+        "/dev/shm/cyd-selective-001/c/focused-independent/candidate.rgb565-rays-journal.bin"
+      ],
+      "cwd": "/dev/shm/cyd-selective-001/c/focused-independent/worktrees/candidate/experiments/voxel-frontiers-003",
+      "exit": 0,
+      "host_elapsed_seconds": 1.7493882190028671,
+      "log_sha256": "6134d9a2ae4cd7bc666e12d4ee0235f8934f42d25ee1649cc8521586c0b4d37e"
+    }
+  ],
+  "sources": {
+    "baseline": {
+      "commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+      "witness_binary_sha256": "2332fa6737fe0821e2461542fe3b842b9191874d6aa7bcd6462ce43f5a1640dc"
+    },
+    "candidate": {
+      "commit": "634b4686dcc6a03a96eec3d1f661dad17c66cb02",
+      "tree": "ff46330264a2cd93c9eeb6f47544e44c1df5e8fc",
+      "witness_binary_sha256": "6dd893874daa41e9ffc5f36db55f1e622cd8173f4e21e4484c654cd9fbc889cd"
+    }
+  },
+  "witness_sha256": "092f74ad17b0c65091373fff2527a3d8125586a7b74c01dc484f1767f3e9e03e",
+  "skip_campaigns": true,
+  "transcript": {
+    "bytes": 91873431,
+    "sha256": "49f2326d6de08570f0f7aa1612999b7667f9296cf61f21cc29510e81a92ae7e3",
+    "byte_for_byte_equal": true
+  },
+  "utc": "2026-12-11T23:41:37Z",
+  "qualification_dirty": true,
+  "note": "Local test source was not yet committed; witness bytes are bound by witness_sha256. No claim that frozen #6 contains this new witness."
+}

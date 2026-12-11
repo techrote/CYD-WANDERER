@@ -1,0 +1,128 @@
+name: Selective mergedown - independent qualification and custody
+on:
+  push:
+    branches: ['research/selective-qualification-001']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: selective-independent-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  independent-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact-source baseline and candidate; every affected host consumer
+        env:
+          CXX: g++-13
+        run: python tools/selective_independent/core.py --candidate bf9dc27dabb87164baa7c28006404723b76c4449 --candidate-tree 8f29920fbc9df726d10d6794a6a316bd57060fbb --output qualification/core
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selective-independent-core-${{ github.sha }}
+          path: |
+            qualification/core/RESULT.json
+            qualification/core/*.log
+            qualification/core/receipts
+          if-no-files-found: error
+  historical-custody-and-native-evaluator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Read back previous exact custody result with unchanged custody source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile
+          base='95aeb036a526aa5e6e1da8149ed8b43429f385e1'
+          subprocess.run(['git','diff','--exit-code',base,'HEAD','--','tools/selective_independent/custody.py'],check=True)
+          out=pathlib.Path('qualification/custody-reused');out.mkdir(parents=True)
+          archive=out/'prior-custody.zip'
+          with archive.open('wb') as f:subprocess.run(['gh','api','repos/techrote/CYD-WANDERER/actions/artifacts/16584500067/zip'],stdout=f,check=True)
+          digest=hashlib.sha256(archive.read_bytes()).hexdigest()
+          assert digest=='6d44561c952cefb7dabcf6f8e8c008236e045029d43531876f8be2bd34581808'
+          with zipfile.ZipFile(archive) as z:
+              assert not z.testzip()
+              for i in z.infolist():assert (out/i.filename).resolve().is_relative_to(out.resolve())
+              z.extractall(out)
+          result=json.loads((out/'custody.json').read_text())
+          assert result['result']=='PASS' and len(result['artifacts'])==4
+          assert {b['browser']:len(b['cases']) for b in result['offline_browser_observations']}=={'firefox':14,'chromium':14}
+          assert all(b['status']=='PASS' and not b['network_requests'] and not b['page_errors'] for b in result['offline_browser_observations'])
+          isolation=json.loads((out/'native012-isolation.json').read_text())
+          assert isolation['strict_unrelated_renderer_exclusion'].startswith('HOLD')
+          report={'result':'PASS','classification':'authenticated prior-result source join and artifact readback','qualification_commit':os.environ['GITHUB_SHA'],'prior_commit':base,'prior_run':48900245729,'prior_artifact':16584500067,'artifact_sha256':digest,'unchanged_custody_script':True,'prior_browser_cases':{'firefox':14,'chromium':14},'native_strict_renderer_isolation':'HOLD','physical':'PHYSICAL NOT RUN'}
+          (out/'current-readback.json').write_text(json.dumps(report,indent=2)+'\n')
+          archive.unlink()
+          print(json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selective-independent-custody-readback-${{ github.sha }}
+          path: qualification/custody-reused/
+          if-no-files-found: error
+  candidate-wasm-consumers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bf9dc27dabb87164baa7c28006404723b76c4449
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate candidate head and tree
+        run: |
+          test "$(git rev-parse HEAD)" = bf9dc27dabb87164baa7c28006404723b76c4449
+          test "$(git rev-parse HEAD^{tree})" = 8f29920fbc9df726d10d6794a6a316bd57060fbb
+      - name: Install pinned Emscripten
+        run: |
+          git init "${RUNNER_TEMP}/selective-emsdk"
+          git -C "${RUNNER_TEMP}/selective-emsdk" remote add origin https://github.com/emscripten-core/emsdk.git
+          git -C "${RUNNER_TEMP}/selective-emsdk" fetch --depth 1 origin 3d6d8ee910466516a53e665b86458faa81dae9ba
+          git -C "${RUNNER_TEMP}/selective-emsdk" checkout --detach FETCH_HEAD
+          "${RUNNER_TEMP}/selective-emsdk/emsdk" install 3.1.74
+          "${RUNNER_TEMP}/selective-emsdk/emsdk" activate 3.1.74
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps firefox chromium
+      - name: Build actual C++ native references and both WASM modules
+        working-directory: experiments/voxel-frontiers-003
+        env:
+          CXX: g++-13
+        run: |
+          python tools/build.py host
+          python tools/build.py web --emxx "${RUNNER_TEMP}/selective-emsdk/upstream/emscripten/em++"
+      - name: Original routes and Roofed controls in both real browsers
+        working-directory: experiments/voxel-frontiers-003
+        run: |
+          python tools/test_browser_expeditions.py --browser firefox
+          python tools/test_browser_frontiers.py --browser firefox
+          python tools/test_browser_expeditions.py --browser chromium
+          python tools/test_browser_frontiers.py --browser chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selective-independent-wasm-bf9dc27d-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/web/build-receipt.json
+            experiments/voxel-frontiers-003/build/browser-firefox
+            experiments/voxel-frontiers-003/build/browser-chromium
+            experiments/voxel-frontiers-003/build/frontier-browser-firefox
+            experiments/voxel-frontiers-003/build/frontier-browser-chromium
+          if-no-files-found: error
