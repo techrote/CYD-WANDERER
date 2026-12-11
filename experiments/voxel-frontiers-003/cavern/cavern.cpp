@@ -114,6 +114,20 @@ void Cavern::reset(){
  for(unsigned m=0;m<8;++m)for(unsigned a=0;a<4;++a)for(unsigned fog=0;fog<8;++fog){
   const unsigned k=lights[a]*(256-fog*22)/256;
   palette_[m*32+a*8+fog]=rgb565(colors[m][0]*k/256,colors[m][1]*k/256,colors[m][2]*k/256);
+  // Alternate namespace: 1..144 three tint ramps per lit material,
+  // 145..240 original pixel-exact ink, backing and rung palettes.
+  if(m==0){if(a==0&&fog==0)accentPalette_[0]=palette_[0];}
+  else{
+   const unsigned legacy=m==1?0:m==3?1:m==6?2:3;
+   if(legacy<3)accentPalette_[145+legacy*32+a*8+fog]=palette_[m*32+a*8+fog];
+   if(m!=6&&a<3){
+    constexpr unsigned tint[3][3]={{49,111,180},{195,152,98},{255,166,56}};
+    constexpr unsigned mix[3]={160,117,183};
+    const unsigned v=256-fog*23;
+    const auto channel=[&](unsigned c){return ((colors[m][c]*(256-mix[a])+tint[a][c]*mix[a])/256)*v/256;};
+    accentPalette_[1+(m-1-(m>6))*24+a*8+fog]=rgb565(channel(0),channel(1),channel(2));
+   }
+  }
  }
  prepare(1);
 }
@@ -370,6 +384,22 @@ uint8_t Cavern::shadeSurfaceVertexLit(const RayHit& hit,float x,float y,float z,
   const int lo=light();++corner[u];const int right=light();++corner[v];const int hi=light();--corner[u];const int left=light();
   lit=s>=t?(lo*(256-s)+right*(s-t)+hi*t)/256:(lo*(256-t)+left*(t-s)+hi*s)/256;
  }
+ if(surface&SurfaceAccent){
+  // Closed-form accent in world quarter-cell units, anchored to the existing
+  // lower nave survey lamp (21.5, 1.75, 12.5). No view-dependent screen mask.
+  int tone=0;
+  if(hit.x>=14&&hit.x<=28&&hit.z>=5&&hit.z<=19&&hit.y<=6){
+   int q[3]={int(hit.x)*4,int(hit.y)*4,int(hit.z)*4};
+   if(direction[axis]<0)q[axis]+=4;
+   q[u]+=(s+32)>>6;q[v]+=(t+32)>>6;
+   const int ax=q[0]-86,ay=(q[1]-7)*2,az=q[2]-50;
+   const int d=ax*ax+ay*ay+az*az;
+   tone=d<169?2:d<529?1:0;
+  }
+  const int band=clamp((fog+lit*2-256+128+relief-tone*150+int(axis==2)*140)/256,0,7);
+  const unsigned m=std::min<unsigned>(7,hit.material);
+  return m?uint8_t(1+(m-1-(m>6))*24+unsigned(tone*8+band)):0;
+ }
  const int band=clamp((fog+lit*2-256+128+relief)/256,0,7);
  return uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+unsigned(band));
 }
@@ -379,7 +409,8 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
  projectThrough(f,RenderHeight);
 }
 void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows,uint8_t surface){
- surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps)):uint8_t(SurfaceNone);
+ surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps|SurfaceAccent)):uint8_t(SurfaceNone);
+ accentFrame_=(surface&SurfaceAccent)!=0;
  if((surface&SurfaceLamps)&&cornerOcclusionDirty_)bakeOcclusion();
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
  const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
@@ -417,12 +448,20 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     const auto hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz):job.cave->ray(f.x_,f.eye_,f.z_,dx,dy,dz);
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
-    const uint8_t color=f.vertexLight_&&hit.hit&&hit.material!=6&&hit.steps?
+    const bool gouraud=f.vertexLight_&&hit.hit&&hit.material!=6&&hit.steps;
+    uint8_t color=gouraud?
       (f.surface_?job.cave->shadeSurfaceVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_,f.surface_)
                  :shadeVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_)):f.flat_&&hit.material!=6
      ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
                        unsigned(clamp(int(hit.distance/3.f),0,7))):uint8_t(0))
      : job.cave->rayColor(hit,f.x_,f.eye_,f.z_,dx,dy,dz);
+    if(!gouraud&&(f.surface_&SurfaceAccent)){
+     const unsigned m=color/32, i=color%32;
+     // A material-6 ladder uses rock and copper too. Preserve their
+     // original face and fog colours, not just the mint rail index.
+     if(m==1||m==3||m==6)color=uint8_t(145+(m==1?0:m==3?1:2)*32+i);
+     else if(m)color=uint8_t(1+(m-1-(m>6))*24+(i&7));
+    }
     job.cave->image_[py*RenderWidth+px]=color;
    }
    job.sum[rowIndex]=total;job.max[rowIndex]=maximum;
@@ -439,7 +478,8 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 }
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
  if(!out||count<=0||x<0||y<0||y>=Height||x>=Width||count>Width-x)return;
- for(int i=0;i<count;++i)out[i]=palette_[image_[(y/2)*RenderWidth+(x+i)/2]];
+ const auto* activePalette=accentFrame_?accentPalette_:palette_;
+ for(int i=0;i<count;++i)out[i]=activePalette[image_[(y/2)*RenderWidth+(x+i)/2]];
 }
 Status Cavern::status()const{
  Status s;s.title="THE ROOFED ATLAS";s.ticks=ticks_;s.total=3;s.collected=(restored_&1)+((restored_>>1)&1)+((restored_>>2)&1);s.complete=complete_;s.collisions=collisions_;

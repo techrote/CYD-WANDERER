@@ -10,7 +10,7 @@ public:
  static constexpr int SizeX=32,SizeZ=32,SizeY=12;
  static constexpr int RenderWidth=160,RenderHeight=120;
  static constexpr size_t WorldBytes=SizeX*SizeZ*SizeY/2,ImageBytes=RenderWidth*RenderHeight,SaveBytes=64;
- enum Surface : uint8_t { SurfaceNone=0, SurfaceMasks=1, SurfaceLamps=2 };
+ enum Surface : uint8_t { SurfaceNone=0, SurfaceMasks=1, SurfaceLamps=2, SurfaceAccent=4 };
  struct Pose {float x=4.5f,z=4.5f,feet=1,heading=1.57079632679f,pitch=0,speed=0;};
  struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;int8_t x=0,y=0,z=0;float distance=0;};
  void reset();void tick(const Input&);void cancelInput();
@@ -59,7 +59,8 @@ private:
  void bakeOcclusion();
  int cornerOcclusion(const int (&p)[3])const;
  uint8_t shadeSurfaceVertexLit(const RayHit&,float,float,float,float,float,float,bool,uint8_t)const;
- uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{};
+ uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
+ bool accentFrame_=false;
  Pose state_{},previous_{};float cruise_=2.1f;
  uint32_t ticks_=0,revision_=0,frameSteps_=0;uint16_t collisions_=0;
  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;
