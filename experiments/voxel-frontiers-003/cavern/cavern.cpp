@@ -290,6 +290,11 @@ uint8_t shadeVertexLit(const Cavern::RayHit& hit,float x,float y,float z,float d
 }
 }
 void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows){
+ Projection f;
+ startProjection(f,alpha,service,context,flatFaces,compute,vertexLight,cornerCache,jobRows);
+ projectThrough(f,RenderHeight);
+}
+void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows){
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
  const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
  const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
@@ -298,52 +303,51 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
  const bool validOrigin=std::isfinite(sh)&&std::isfinite(ch)&&std::isfinite(sp)&&std::isfinite(cp)&&std::isfinite(x)&&std::isfinite(eye)&&std::isfinite(z)&&x>=0&&eye>=0&&z>=0&&x<SizeX&&eye<SizeY&&z<SizeZ;
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
- // A single frame snapshot is published to each synchronous job. Every
- // callback owns disjoint indexed rows and its per-row counters. Only the
- // caller reduces counters and runs input service, after the worker joins.
- struct Snapshot {
-  const Cavern* cave;uint8_t* image;
-  const RayOrigin* origin;
-  float x,eye,z,sh,ch,sp,cp;
-  bool valid,flat,vertexLight,cache;
- };
- const Snapshot frame{this,image_,&origin,x,eye,z,sh,ch,sp,cp,validOrigin,flatFaces,vertexLight,cornerCache};
+ f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
+ f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;
+ f.service_=service;f.context_=context;f.compute_=compute;
+ frameSteps_=0;maxRaySteps_=0;
+}
+void Cavern::projectThrough(Projection& f,unsigned internalEnd){
+ if(f.owner_!=this)return;
  constexpr unsigned MaxRows=8;
- const unsigned quantum=jobRows==MaxRows?MaxRows:4;
- struct Batch {const Snapshot* s;unsigned first,rows;bool interleave;uint32_t sum[MaxRows]{};uint8_t max[MaxRows]{};};
+ const auto quantum=f.quantum_,end=std::min(unsigned(RenderHeight),internalEnd);
+ // Per-job output belongs to disjoint indexed rows. Both cores join
+ // before the caller reduces counters, polls touch, or converts those rows.
+ struct Batch {const Projection* s;Cavern* cave;unsigned first,rows;bool interleave;uint32_t sum[MaxRows]{};uint8_t max[MaxRows]{};};
  const auto paint=[](void* data,unsigned begin,unsigned end){
-  auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=*f.origin;
+  auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=f.origin_;
   for(unsigned slot=begin;slot<end;++slot){
    const auto half=(job.rows+1)/2;
    const auto rowIndex=job.interleave?(slot<half?slot*2:(slot-half)*2+1):slot;
    const int py=int(job.first+rowIndex);
-   const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=f.cp-v*f.sp,dy=f.sp+v*f.cp;
+   const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
    RayY row{};row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
     row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
    }
    uint32_t total=0;uint8_t maximum=0;
    for(int px=0;px<RenderWidth;++px){
-    const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=f.sh*forward+f.ch*u,dz=f.ch*forward-f.sh*u;
-    const auto hit=f.valid?f.cave->rayPrepared(o,row,dx,dz):f.cave->ray(f.x,f.eye,f.z,dx,dy,dz);
+    const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=f.sh_*forward+f.ch_*u,dz=f.ch_*forward-f.sh_*u;
+    const auto hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz):job.cave->ray(f.x_,f.eye_,f.z_,dx,dy,dz);
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
-    const uint8_t color=f.vertexLight&&hit.hit&&hit.material!=6&&hit.steps?
-      shadeVertexLit(hit,f.x,f.eye,f.z,dx,dy,dz,f.cache):f.flat&&hit.material!=6
+    const uint8_t color=f.vertexLight_&&hit.hit&&hit.material!=6&&hit.steps?
+      shadeVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_):f.flat_&&hit.material!=6
      ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
                        unsigned(clamp(int(hit.distance/3.f),0,7))):uint8_t(0))
-     : f.cave->rayColor(hit,f.x,f.eye,f.z,dx,dy,dz);
-    f.image[py*RenderWidth+px]=color;
+     : job.cave->rayColor(hit,f.x_,f.eye_,f.z_,dx,dy,dz);
+    job.cave->image_[py*RenderWidth+px]=color;
    }
    job.sum[rowIndex]=total;job.max[rowIndex]=maximum;
   }
  };
- frameSteps_=0;maxRaySteps_=0;
- for(unsigned first=0;first<RenderHeight;first+=quantum){
-  const unsigned rows=std::min(quantum,unsigned(RenderHeight)-first);
-  Batch batch{&frame,first,rows,quantum==MaxRows};
-  if(compute)compute->forRows(rows,paint,&batch);else paint(&batch,0,rows);
+ for(;f.next_<end;){
+  const auto first=f.next_,rows=std::min(quantum,unsigned(RenderHeight)-first);
+  Batch batch{&f,this,first,rows,quantum==MaxRows};
+  if(f.compute_)f.compute_->forRows(rows,paint,&batch);else paint(&batch,0,rows);
   for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
-  if(service&&rows==quantum)service(context);
+  f.next_+=rows;
+  if(f.service_&&rows==quantum)f.service_(f.context_);
  }
 }
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
