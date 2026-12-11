@@ -2,7 +2,7 @@
 
 This is an optional experimental successor for the classic ESP32-2432S028R CYD.
 It uses the actual 32×32×12 volumetric game, collision, renderer and input router
-from Voxel Frontiers 003. The three established game images remain separate.
+from Voxel Frontiers 004. The three established game images remain separate.
 Disposition: **Draft / HOLD. Physical touchscreen, display cadence, heap margin,
 watchdog behaviour and power-loss acceptance are NOT RUN.**
 
@@ -55,7 +55,7 @@ components for an explicitly authorized installation. `firmware.elf`, its linker
 map, `resources.json` and `build-receipt.json` establish actual target resources.
 `SOURCE.json` names the selected source commit/tree, pinned predecessor and the
 full production-input fingerprint printed by the running application.
-`SOURCE.patch` reconstructs the complete cumulative 003 source from the pinned
+`SOURCE.patch` reconstructs the complete cumulative 004 source from the pinned
 Voxel Expeditions 002 predecessor. `SHA256SUMS.txt` and `package-manifest.json`
 cover the file inventory. `evidence/` contains native and sanitizer software
 witness receipts; their peripheral doubles do not constitute physical evidence.
@@ -138,8 +138,11 @@ Session size, packed volume, 160×120 indexed image, two 5,120-byte DMA strips,
 from heap allocations, driver state, allocator overhead and runtime free heap.
 Application partition capacity is flash space, not available runtime RAM.
 
-At 115200 baud, `?` prints JSON status, `p` pauses/resumes and `t` selects the
-existing joined row worker or serial row conversion. The status separates:
+At 115200 baud, `?` prints JSON status, `p` pauses/resumes, `t` selects the
+existing joined row worker or serial row conversion, and `s` toggles the default
+8 ms elapsed-work service policy against the retained every-callback yield policy.
+Both policies use the current acquisition checks; the latter is not a byte-identical
+003 adapter. The status separates:
 
 - `simulation_us`: the measured simulation-advance call;
 - `input_dispatch_us`: acquisition, dispatch, menu/BOOT and serial handling,
@@ -153,8 +156,16 @@ existing joined row worker or serial row conversion. The status separates:
 - input gaps/drops, dropped simulation ticks, ray steps, free/minimum heap,
   largest internal block and row-worker stack high-water.
 
-Projection services acquisition after every four internal rows. It invokes
-30 `delay(1)` calls per frame; those scheduling delays are included in timing.
+Projection services acquisition after every four internal rows, including the
+last row block. There are still 30 callbacks per frame. The default policy invokes
+`delay(1)` after at least 8 ms of observed work since the previous wake; a slow
+four-row chunk can exceed that budget. The comparison policy delays at all 30
+callbacks. Status includes `projection_yields`, `projection_yield_us`,
+`projection_run_us_max`, `projection_service_legacy`, `input_acquired_samples`,
+`projection_acquired_samples`, `input_queue_occupancy` and `input_queue_highwater`.
+These separate actual acquisition populations from sleeping and queue pressure.
+Dispatch still waits until the owned projection/display frame ends, so the 8 ms
+service budget is not an input-to-motion latency guarantee.
 No simulation mutation or NVS write is allowed within the frame fence. A hard
 96-step DDA limit per pixel bounds ray traversal, but neither this bound nor
 hosted execution speed establishes useful physical FPS. Matched physical poses,
@@ -168,7 +179,7 @@ moving and paused cases, and wall-contact state must accompany measurements.
    steering with forward, reverse and each cruise setting.
 3. Adjust pitch, release, then steer and move again. Test STOP, menu transitions,
    BOOT pause and scene-independent release recovery.
-4. Traverse both complete ordinary routes, all three ladders, the roofed bridge,
+4. Traverse all three complete ordinary routes, all three ladders, the roofed bridge,
    the passage beneath it, instruments, optional archives and camp ending.
 5. Compare identical moving, paused, dense and wall-contact views with row worker
    on/off. Record each timing phase, completed intervals, queue gaps and drops.

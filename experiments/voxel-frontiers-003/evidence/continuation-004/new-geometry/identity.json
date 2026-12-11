@@ -1,0 +1,26 @@
+{
+  "candidate_commit": "efa7d68ee2dde41837fb2c6aecfd4b0171763906",
+  "candidate_tree": "e35cfe854fb0795eee37aefe129482c12e6c750e",
+  "reference_method_commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+  "reference_method_full_file_sha256": "b0e139df9a61160cf018a684e4b36d237363e0e753ea822a1f32ee413e6544b5",
+  "reference_method_sha256": "dc7c041062c1f07f24f1818f5fa7a13487369aac9538164bba969be1477b5a46",
+  "candidate_method_sha256": "d5056c9d7073b57ad1a910ad733a295b5fb37cfb4357b14ed21e56bf0280cf78",
+  "source_inputs": {
+    "cavern/cavern.cpp": "1284d48cb78e4639e0b28047e0b1f67b0bf6576c98306f87df82688b592aaa27",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9",
+    "cavern/fixtures.hpp": "67ee74f07dea66604c9c4088c0f386316c0add4484350b4e6c6c6ce57af8a803",
+    "cavern/compare_ray_setup.cpp": "3a955180fd3e9423994a1062972927594764e95b05b6cf929119b0536b96e726"
+  },
+  "reference_recipe": "Exact004 source with ONLY rayPrepared substituted from authenticated final003; separate namespace; default004 geometry in both. No CAVERN_RETAINED_GEOMETRY flag.",
+  "driver_transform": "Three routes, route1 lower-first, route2 Crown Return, pan IDs3..5; all other comparator code retained.",
+  "physical_operations": [],
+  "physical_fps": "NOT MEASURED",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "load_before": [
+    1.24072265625,
+    0.67138671875,
+    0.83056640625
+  ]
+}

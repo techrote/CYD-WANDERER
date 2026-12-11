@@ -40,7 +40,7 @@ def main():
     parser.add_argument('--native', type=Path, default=ROOT / 'build/cavern-adapter-native')
     parser.add_argument('--sanitize', type=Path, default=ROOT / 'build/cavern-adapter-sanitize')
     parser.add_argument('--comparison', type=Path, default=ROOT / 'build/ray-setup')
-    parser.add_argument('--output', type=Path, default=ROOT / 'build/distributions/CYD-ROOFED-ATLAS-003-RESEARCH.zip')
+    parser.add_argument('--output', type=Path, default=ROOT / 'build/distributions/CYD-ROOFED-ATLAS-004-RESEARCH.zip')
     args = parser.parse_args()
     if git('status', '--porcelain', '--untracked-files=all'):
         raise RuntimeError('Commit the complete candidate before packaging; dirty source is not deliverable')
@@ -68,13 +68,16 @@ def main():
         raise RuntimeError('Unexpected pinned boot_app0 bytes')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cave-package-', dir=args.output.parent) as temporary:
-        root = Path(temporary) / 'CYD-ROOFED-ATLAS-003-RESEARCH'
+        root = Path(temporary) / 'CYD-ROOFED-ATLAS-004-RESEARCH'
         (root / 'firmware').mkdir(parents=True)
         for name in ('firmware.bin', 'bootloader.bin', 'partitions.bin', 'firmware.elf',
                      'firmware.map', 'resources.json', 'build-receipt.json'):
             shutil.copy2(args.build / name, root / 'firmware' / name)
         shutil.copy2(args.boot_app0, root / 'firmware/boot_app0.bin')
         shutil.copy2(ROOT / 'distribution/CAVERN-RESEARCH-GUIDE.md', root / 'START-HERE.md')
+        (root / 'docs').mkdir()
+        for name in ('CROWN-RETURN.md', 'SERVICE-POLICY.md', 'INCREMENTAL-RAYS.md'):
+            shutil.copy2(ROOT / 'docs/continuation-004' / name, root / 'docs' / name)
         shutil.copytree(args.native, root / 'evidence/native')
         shutil.copytree(args.sanitize, root / 'evidence/sanitize')
         shutil.copytree(args.comparison, root / 'evidence/ray-setup')

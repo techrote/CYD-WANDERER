@@ -9,7 +9,7 @@ for folder,value in reports:
  assert value['status']=='PASS' and not value['http_requests'] and not value['page_errors']
  assert value['build_receipt']['commit']==first['build_receipt']['commit'] and value['build_receipt']['source_sha256']==first['build_receipt']['source_sha256']
  for module in ('tangents.js','cavern.js'):assert value['web_files'][module]==first['web_files'][module]
- assert len(value['routes'])==4
+ assert len(value['routes'])==5
 for i,route in enumerate(first['routes']):
  pixels=None;state=None
  for folder,value in reports:

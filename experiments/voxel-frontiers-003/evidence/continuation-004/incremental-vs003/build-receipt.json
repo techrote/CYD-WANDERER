@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "target": "cavern-ray-setup-comparison",
+  "result": "PASS",
+  "commit": "77b99204335213e2f4ee2f93c42febb75ae8de9b",
+  "tree": "a2c06ffdbf9dc2767a2c35098ace0000f31c7aaf",
+  "dirty": true,
+  "inputs": {
+    "cavern/cavern.cpp": "12646a8870498ae60bbef9c22a02dd6a20b91b45d293e5c3c451c3adf2eb42df",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9",
+    "cavern/fixtures.hpp": "7a71f3abe1395444bd497252bc2b555f1f6f7d456615c4db8340bde9c524e80c",
+    "cavern/compare_ray_setup.cpp": "3a955180fd3e9423994a1062972927594764e95b05b6cf929119b0536b96e726",
+    "cavern/run_ray_setup_comparison.py": "82da9e863e50b5629b7f0720e138bf4c8c89748cb416605e76bcd3fd07d981fa"
+  },
+  "source_sha256": "4730e646778422c8c04091e0c56620bf9c61d74daa2ab450a745c12e2075da91",
+  "reference_commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+  "reference_tree": "c1f546898f2745ec9e615a10b43dba925af2cd94",
+  "reference_inputs": {
+    "cavern/cavern.cpp": "b0e139df9a61160cf018a684e4b36d237363e0e753ea822a1f32ee413e6544b5",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "compare.cpp",
+      "reference/cavern.cpp",
+      "candidate/cavern.cpp",
+      "-o",
+      "/tmp/cyd004-voxel-evidence/incremental-vs003/compare"
+    ],
+    [
+      "/tmp/cyd004-voxel-evidence/incremental-vs003/compare",
+      "/tmp/cyd004-voxel-evidence/incremental-vs003/trials.csv"
+    ]
+  ],
+  "physical_operations": [],
+  "physical_fps": "NOT MEASURED",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "utc": "2026-12-10T23:42:59Z",
+  "outputs": {
+    "candidate/cavern.cpp": "c713cc8c0f150547ee04e9c6619ea4fa689a5a29d2911680a735ec09ea0e6002",
+    "candidate/cavern.hpp": "7aecc08cb6098920fc70a92b21de781241d9c498ddcfe2845f67363a70bbce2f",
+    "candidate/common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "candidate/common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9",
+    "compare": "378d29dc777b456ed0c68ca35bf71b0a88c16ebda03eb80c7619ad8e15e4e984",
+    "compare.cpp": "3a955180fd3e9423994a1062972927594764e95b05b6cf929119b0536b96e726",
+    "fixtures.hpp": "c8f546196cd87fbb18b7e75999f1969d9e27ec5bb0873e9ce3fde7dd7b8722e7",
+    "native-comparison.stderr": "b234b62026c517fece8f4370ccb89c21253cb71e1fbdf0dd2a63024dfa50c14d",
+    "native-comparison.stdout": "cf97f9afa005b55e02ffbf86489ad7494452f2aba8a6f18ff552ea1d2eeeffb3",
+    "native-compile.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-compile.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reference/cavern.cpp": "101d2b5061431af54658c397201e2404577515f507b106c8ae21b005146ece01",
+    "reference/cavern.hpp": "b634276457cdf48007a9298d9ee30e81183efceef30466489b66be990056a12a",
+    "reference/common/contracts.hpp": "b3be471a80eedaa46d134bad29076316a072d66fdc84fd141778ee199548039e",
+    "reference/common/progress.hpp": "a0c29f0a1f7bb5ba6d7a74902ae74d7570bfc743e3d7d9330ac7130b0cced19b",
+    "result.json": "9f6d2861f6f6c00afb034e28832b4876fafab62a27bad54be4992925b05b1a6d",
+    "source-identity.json": "d9ac662ce6216aeb8a5b2c5d6c2c4d34fb70d43cb6b9be7763573b141a7a5b1c",
+    "summary.json": "69a061a741edbd8b89d21f4fba7019f50201c7a184425e9b7042a729ffcaf692",
+    "trials.csv": "1f970720ae5294b687f4393b3d4fffc187b9b2f593b69d21ed238eead2b67470"
+  }
+}

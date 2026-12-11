@@ -56,6 +56,25 @@ void Cavern::build(){
  for(int z=6;z<=13;++z)for(int x=23;x<=29;++x){set(x,4,z,4);set(x,8,z,1);}
  // Third ladder reaches a separate roofed loft over the eastern pump chamber.
  carve(21,5,21,29,7,28);
+#if !defined(CAVERN_RETAINED_GEOMETRY)
+ // Crown Return connects that loft back to the west upper room. Its balcony
+ // and the old lower return share horizontal space but have independent floors.
+ // The central rainwell is a real vertical void through the balcony slab.
+ carve(10,5,9,12,7,26);carve(12,5,24,22,7,26);
+ carve(9,1,14,16,3,21);carve(9,5,14,16,8,21);
+ carve(5,1,19,10,2,21);carve(13,4,16,14,7,19);
+ // A solid rail makes the open shaft legible and prevents walking into an
+ // unsupported edge; the west balcony remains a continuous two-cell route.
+ for(int z=16;z<=19;++z)set(12,5,z,4);
+ for(int x=13;x<=14;++x){set(x,5,15,4);set(x,5,20,4);}
+ for(int z=15;z<=20;++z){set(9,7,z,3);set(16,7,z,3);}
+ for(int x=10;x<=15;++x)set(x,8,18,4);
+ // The existing pump restoration opens actual occupied shutter cells, making
+ // a new high return possible without adding a mechanism bit or journal byte.
+ for(int y=5;y<=7;++y)for(int z=24;z<=26;++z)set(18,y,z,(restored_&4)?0:7);
+ for(int x=13;x<=21;++x)set(x,4,25,(restored_&4)?6:7);
+ set(17,7,25,(restored_&4)?6:5);
+#endif
  for(const auto& l:Ladders){const int x=int(l[0]),z=int(l[1]);carve(x,1,z,x,7,z);
   for(int y=1;y<=7;++y){set(x-1,y,z,6);set(x-1,y,z+1,6);}}
  // Mineral buttress and a perforated high slab: occupied surfaces with air on
@@ -82,7 +101,13 @@ void Cavern::build(){
 void Cavern::reset(){
  state_=Pose{};previous_=state_;cruise_=2.1f;ticks_=revision_=frameSteps_=0;collisions_=0;
  restored_=discoveries_=checkpoint_=maxRaySteps_=0;climbDirection_=0;ladder_=-1;complete_=collisionLast_=false;build();
- constexpr unsigned colors[8][3]={{8,14,23},{91,127,146},{79,102,113},{184,118,79},{122,106,164},{248,184,88},{104,225,184},{178,94,74}};
+ // The controlled 003 renderer comparison keeps its original scene palette.
+#ifdef CAVERN_RETAINED_GEOMETRY
+ constexpr unsigned floorR=79,floorG=102,floorB=113;
+#else
+ constexpr unsigned floorR=138,floorG=111,floorB=77;
+#endif
+ constexpr unsigned colors[8][3]={{8,14,23},{91,127,146},{floorR,floorG,floorB},{184,118,79},{122,106,164},{248,184,88},{104,225,184},{178,94,74}};
  constexpr unsigned lights[4]={213,255,177,135};
  for(unsigned m=0;m<8;++m)for(unsigned a=0;a<4;++a)for(unsigned fog=0;fog<8;++fog){
   const unsigned k=lights[a]*(256-fog*22)/256;
@@ -184,13 +209,20 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  for(unsigned a=0;a<3;a+=2){step[a]=direction[a]>=0?1:-1;
   if(std::abs(direction[a])<1e-7f){delta[a]=next[a]=1e30f;continue;}
   delta[a]=std::abs(1.f/direction[a]);next[a]=(direction[a]>0?origin.high[a]:origin.low[a])*delta[a];}
+ // The validated origin starts inside the packed volume. A DDA step changes
+ // one coordinate only, so its bound check is sufficient; the other two keep
+ // their previous validity. Increment the flat address instead of recomputing
+ // three coordinates through material() at every empty-cell visit.
+ int index=(cell[1]*SizeZ+cell[2])*SizeX+cell[0];
+ const int increment[3]={step[0],step[1]*SizeX*SizeZ,step[2]*SizeX};
+ const unsigned limit[3]={SizeX,SizeY,SizeZ};
  const auto fill=[&](uint8_t material){hit.hit=true;hit.material=material;hit.x=int8_t(cell[0]);hit.y=int8_t(cell[1]);hit.z=int8_t(cell[2]);};
  if(origin.material){fill(origin.material);return hit;}
  for(unsigned count=0;count<96;++count){
   const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
   const float distance=next[axis];if(distance>48)break;
-  cell[axis]+=step[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
-  const uint8_t value=material(cell[0],cell[1],cell[2]);
+  cell[axis]+=step[axis];index+=increment[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
+  const uint8_t value=unsigned(cell[axis])>=limit[axis]?1:uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
   if(value){fill(value);hit.axis=uint8_t(axis);hit.distance=distance;return hit;}
  }return hit;
 }
@@ -237,7 +269,7 @@ Status Cavern::status()const{
  s.x=state_.x;s.y=state_.feet;s.z=state_.z;s.heading=state_.heading;s.pitch=state_.pitch;s.speed=state_.speed;s.grounded=!climbing();
  s.objective=suspendedClimbDirection()>0?"LADDER PAUSED - INSPECT TO RESUME UP":suspendedClimbDirection()<0?"LADDER PAUSED - INSPECT TO RESUME DOWN":
   complete_?"ATLAS RESTORED - FREE EXPLORATION":climbing()?"LADDER - KEEP LOOKING AROUND WHILE YOU CLIMB":
-  restored_==7?"RETURN TO THE MINT CAMP TILE AND INSPECT":!(restored_&1)?"CLIMB THE WEST LADDER - DIVERT THE HIGH REGULATOR":
+  restored_==7?(state_.feet>=5&&state_.z>=19?"PUMP RESTORED - FOLLOW THE HIGH WESTERN RETURN":"RETURN TO THE MINT CAMP TILE AND INSPECT"):!(restored_&1)?"CLIMB THE WEST LADDER - DIVERT THE HIGH REGULATOR":
   !(restored_&2)?"INSPECT THE MINERAL INSTRUMENT BELOW THE BRIDGE":"FOLLOW THE EAST TUNNEL TO THE PUMP CHAMBER";
  return s;
 }

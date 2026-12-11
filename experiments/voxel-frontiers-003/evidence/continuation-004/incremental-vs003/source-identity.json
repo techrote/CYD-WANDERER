@@ -1,0 +1,23 @@
+{
+  "reference_commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+  "reference_tree": "c1f546898f2745ec9e615a10b43dba925af2cd94",
+  "reference_inputs": {
+    "cavern/cavern.cpp": "b0e139df9a61160cf018a684e4b36d237363e0e753ea822a1f32ee413e6544b5",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+  },
+  "candidate_inputs": {
+    "cavern/cavern.cpp": "12646a8870498ae60bbef9c22a02dd6a20b91b45d293e5c3c451c3adf2eb42df",
+    "cavern/cavern.hpp": "f2fc53399aa9433f35e6f23d5bc09a63941f2ec5672855f098eddef1d807b130",
+    "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+    "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9",
+    "cavern/fixtures.hpp": "7a71f3abe1395444bd497252bc2b555f1f6f7d456615c4db8340bde9c524e80c",
+    "cavern/compare_ray_setup.cpp": "3a955180fd3e9423994a1062972927594764e95b05b6cf929119b0536b96e726",
+    "cavern/run_ray_setup_comparison.py": "82da9e863e50b5629b7f0720e138bf4c8c89748cb416605e76bcd3fd07d981fa"
+  },
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "dirty": true,
+  "namespace_note": "Old and new common headers are independently compiled; only ordinary Input fields cross namespaces"
+}

@@ -143,7 +143,7 @@ def finish(destination, kind, source, output):
 def browser(staging, output, candidate):
     built = ROOT / 'build/web'
     source = source_document(candidate, {'web': source_target(built, candidate)})
-    destination = staging / 'CYD-VOXEL-FRONTIERS-003-BROWSER'
+    destination = staging / 'CYD-VOXEL-FRONTIERS-004-BROWSER'
     destination.mkdir()
     source['_package_root'] = str(destination)
     receipt = json.loads((built / 'build-receipt.json').read_text())
@@ -162,7 +162,7 @@ def browser(staging, output, candidate):
         path = destination / 'media' / name
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(media_source / name, path)
-    for name in ('OPERATOR-GUIDE.md', 'AUTHORING.md'):
+    for name in ('OPERATOR-GUIDE.md', 'AUTHORING.md', 'docs/continuation-004/CROWN-RETURN.md', 'docs/continuation-004/SERVICE-POLICY.md', 'docs/continuation-004/INCREMENTAL-RAYS.md'):
         copy_committed(name, destination / name, source)
     return finish(destination, 'browser', source, output)
 
@@ -184,7 +184,7 @@ def firmware(staging, output, candidate, boot_argument):
     source = source_document(candidate, targets, {'framework_boot_app0': {
         'sha256': sha(boot), 'bytes': boot.stat().st_size, 'framework': FRAMEWORK,
         'source_path': 'tools/partitions/boot_app0.bin'}})
-    destination = staging / 'CYD-VOXEL-FRONTIERS-003-FIRMWARE'
+    destination = staging / 'CYD-VOXEL-FRONTIERS-004-FIRMWARE'
     destination.mkdir()
     source['_package_root'] = str(destination)
     for mode in MODES:

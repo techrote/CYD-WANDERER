@@ -1,0 +1,23 @@
+cavern.cpp:197:9:uint8_t reference_tangents::cavern_reference::Cavern::rayColor(const reference_tangents::cavern_reference::Cavern::RayHit&, float, float, float, float, float, float) const	80	static
+cavern.cpp:19:9:uint8_t reference_tangents::cavern_reference::Cavern::material(int, int, int) const	32	static
+cavern.cpp:166:22:reference_tangents::cavern_reference::Cavern::ray(float, float, float, float, float, float) const::<lambda()>	32	static
+cavern.cpp:23:6:void reference_tangents::cavern_reference::Cavern::set(int, int, int, uint8_t)	32	static
+cavern.cpp:28:6:void reference_tangents::cavern_reference::Cavern::carve(int, int, int, int, int, int)	64	static
+cavern.cpp:31:6:void reference_tangents::cavern_reference::Cavern::build()	64	static
+cavern.cpp:93:5:int reference_tangents::cavern_reference::Cavern::nearLadder(float, float) const	32	static
+cavern.cpp:97:6:bool reference_tangents::cavern_reference::Cavern::traversable(float, float, float, bool) const	80	static
+cavern.cpp:108:6:void reference_tangents::cavern_reference::Cavern::cruiseSpeed(float)	32	static
+cavern.cpp:109:6:void reference_tangents::cavern_reference::Cavern::cancelInput()	32	static
+cavern.cpp:110:6:void reference_tangents::cavern_reference::Cavern::recover()	32	static
+cavern.cpp:111:6:void reference_tangents::cavern_reference::Cavern::inspect(const reference_tangents::Input&)	32	static
+cavern.cpp:123:6:void reference_tangents::cavern_reference::Cavern::tick(const reference_tangents::Input&)	80	static
+cavern.cpp:157:16:reference_tangents::cavern_reference::Cavern::RayHit reference_tangents::cavern_reference::Cavern::ray(float, float, float, float, float, float) const	176	static
+cavern.cpp:179:16:reference_tangents::cavern_reference::Cavern::RayHit reference_tangents::cavern_reference::Cavern::rayPrepared(const reference_tangents::cavern_reference::Cavern::RayOrigin&, const reference_tangents::cavern_reference::Cavern::RayY&, float, float) const	128	static
+cavern.cpp:197:9:uint8_t reference_tangents::cavern_reference::Cavern::rayColor(const reference_tangents::cavern_reference::Cavern::RayHit&, float, float, float, float, float, float) const	48	static
+cavern.cpp:212:6:void reference_tangents::cavern_reference::Cavern::prepare(float, void (*)(void*), void*)	176	static
+cavern.cpp:82:6:void reference_tangents::cavern_reference::Cavern::reset()	176	static
+cavern.cpp:231:6:void reference_tangents::cavern_reference::Cavern::renderRow(int, int, int, uint16_t*) const	32	static
+cavern.cpp:235:8:reference_tangents::Status reference_tangents::cavern_reference::Cavern::status() const	32	static
+cavern.cpp:244:10:uint32_t reference_tangents::cavern_reference::Cavern::stateHash() const	64	static
+cavern.cpp:249:6:bool reference_tangents::cavern_reference::Cavern::exportProgress(uint8_t*, size_t) const	32	static
+cavern.cpp:254:6:bool reference_tangents::cavern_reference::Cavern::importProgress(const uint8_t*, size_t)	32	static

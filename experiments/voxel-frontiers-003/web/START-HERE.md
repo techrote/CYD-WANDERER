@@ -1,6 +1,16 @@
 # Frontier Lab — controls, routes and journals
 
-**Voxel Frontiers 003 · Experimental / Draft / HOLD**
+
+## New in 004: Crown Return
+
+The restored eastern pump opens a physical shutter on the high western return.
+From the pump loft, follow the mint floor line across the upper gallery, pass the
+rainwell balcony and descend the original camp ladder. The lower return remains
+available and holds a separate optional archive. The 64-byte journals, exported
+progress formats and CAV3 device namespace remain compatible with final 003.
+Rendering and service changes do not establish physical performance acceptance.
+
+**Voxel Frontiers 004 · Experimental / Draft / HOLD**
 
 Extract the complete package. Double-click **000PLAY.bat** on Windows, or open
 **index.html** on Linux. Firefox is a first-class target. Both the main evaluator
@@ -297,7 +307,7 @@ The retained 002 roofed-cave movie shows the original small native occupancy
 prototype; that historical movie has no corresponding fourth device image.
 The new **Roofed Atlas** recordings show the separate, fully traversable 003
 game and its two complete ordinary-control routes. That game now also has the
-separately compiled **CYD-ROOFED-ATLAS-003-RESEARCH.zip** firmware candidate.
+separately compiled **CYD-ROOFED-ATLAS-004-RESEARCH.zip** firmware candidate.
 Its target build and software witnesses are qualified independently; physical
 timing, touch feel, heap margin and owner acceptance remain unrun. Neither cave
 implementation claims general voxel terrain destruction.

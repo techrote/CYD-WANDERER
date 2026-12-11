@@ -129,6 +129,7 @@ def host(args):
         ('sideworld/test_ending_presentation.cpp', ['common/engine.cpp','sideworld/sideworld.cpp'], ['-DTANGENT_ONLY=1'], True),
         ('cavern/test_cavern.cpp', ['cavern/cavern.cpp'], [], True),
         ('cavern/test_ladder_resume.cpp', ['cavern/cavern.cpp'], [], True),
+        ('cavern/test_crown_return.cpp', ['cavern/cavern.cpp'], [], False),
         ('aviator/test_stripe_band.cpp', [], [], False),
     ]
     outputs = []

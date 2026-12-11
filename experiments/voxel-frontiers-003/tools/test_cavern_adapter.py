@@ -14,7 +14,7 @@ from cavern_identity import ROOT, inputs, fingerprint, digest, git
 def source_inputs():
     values = inputs()
     paths = [Path(__file__), ROOT / 'tests/cavern_esp32_test.cpp',
-             ROOT / 'tests/cavern_progress_test.cpp']
+             ROOT / 'tests/cavern_progress_test.cpp', ROOT / 'tests/cavern_service_budget_test.cpp']
     for directory in ('tests/cavern_esp32_mocks', 'tests/esp32_review_mocks'):
         paths.extend(p for p in (ROOT / directory).rglob('*') if p.is_file())
     values.update({str(p.relative_to(ROOT)): digest(p) for p in paths})
@@ -43,6 +43,7 @@ def main():
         environment['UBSAN_OPTIONS'] = 'halt_on_error=1:print_stacktrace=1'
     commands, results = [], []
     cases = (
+        ('service-budget', ['tests/cavern_service_budget_test.cpp']),
         ('progress', ['tests/cavern_progress_test.cpp', 'cavern/cavern.cpp']),
         ('adapter', ['tests/cavern_esp32_test.cpp', 'cavern/cavern.cpp',
                      'vendor/visions/src/pipeline.cpp', 'platform/cavern_esp32/resource_descriptor.cpp']),

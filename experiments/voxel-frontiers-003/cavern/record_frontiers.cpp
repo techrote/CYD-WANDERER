@@ -26,10 +26,10 @@ std::array<char,Width*Height*3> rgb(const Frame& f){std::array<char,Width*Height
 void still(const Frame& f,const std::filesystem::path& path){const auto bytes=rgb(f);std::ofstream s(path,std::ios::binary);s<<"P6\n320 240\n255\n";s.write(bytes.data(),bytes.size());}
 }
 int main(int argc,char**argv){
- if(argc<4){std::cerr<<"usage: record_frontiers sideworld|cavern 0|1 output-dir\n";return 2;}
- const bool cave=std::string(argv[1])=="cavern",alternate=std::stoi(argv[2])!=0;const std::filesystem::path out=argv[3];std::filesystem::create_directories(out);
+ if(argc<4){std::cerr<<"usage: record_frontiers sideworld|cavern 0|1|2 output-dir\n";return 2;}
+ const bool cave=std::string(argv[1])=="cavern";const int variant=std::stoi(argv[2]);const bool alternate=variant!=0;const std::filesystem::path out=argv[3];std::filesystem::create_directories(out);
  auto e=std::make_unique<Engine>();cavern::Session c;sideworld::frontier_fixtures::Pilot sPilot;cavern::fixtures::Pilot cPilot;
- e->select(Mode::Sideworld,8,sideworld::frontier_fixtures::Seed);sPilot.reset(alternate);cPilot.reset(true,alternate);
+ e->select(Mode::Sideworld,8,sideworld::frontier_fixtures::Seed);sPilot.reset(alternate);cPilot.reset(true,variant==1,variant==2);
  std::ofstream trace(out/"ordinary-keys.csv"),frames(out/"frames.jsonl"),phases(out/"frame-phases.csv"),ticks(out/"tick-phases.csv");phases<<"frame,tick,prepare_us,rows_us,travel_cells,dda_steps,max_ray_steps\n";ticks<<"tick,tick_us,travel_cells\n";trace<<"tick,x,y,throttle,held,pressed,player_x,player_y,player_z,collected,complete\n";Frame frame;unsigned tick=0,frameCount=0,shots=0,lastStep=0,pan=0,panSite=0,endingLook=0;bool bridgeView=false,basinView=false;
  const auto status=[&](){return cave?c.game().status():e->status();};
  for(;tick<20000;++tick){const auto before=status();Input in;
@@ -55,6 +55,6 @@ int main(int argc,char**argv){
   if(cave&&!alternate&&changed&&(step==5||step==13||step==18||step==22)&&panSite!=step){panSite=step;pan=1;}
   lastStep=step;if(state.complete)break;
  }
- const auto final=status();std::ofstream result(out/"journey.json");result<<"{\"status\":\""<<(final.complete?"PASS":"FAIL")<<"\",\"app\":\""<<(cave?"cavern":"sideworld")<<"\",\"variant\":"<<alternate<<",\"ticks\":"<<final.ticks<<",\"frames\":"<<frameCount<<",\"capture_fps\":15,\"simulation_hz\":60,\"ordinary_look_pans\":"<<(cave&&!alternate?"true":"false")<<",\"ordinary_camp_observation_ticks\":"<<endingLook<<",\"collected\":"<<final.collected<<",\"complete\":"<<(final.complete?"true":"false")<<",\"physical_operations\":[],\"authority\":\"production key dispatcher and fixed 60Hz C++ simulation\"}\n";
+ const auto final=status();std::ofstream result(out/"journey.json");result<<"{\"status\":\""<<(final.complete?"PASS":"FAIL")<<"\",\"app\":\""<<(cave?"cavern":"sideworld")<<"\",\"variant\":"<<variant<<",\"ticks\":"<<final.ticks<<",\"frames\":"<<frameCount<<",\"capture_fps\":15,\"simulation_hz\":60,\"ordinary_look_pans\":"<<(cave&&!alternate?"true":"false")<<",\"ordinary_camp_observation_ticks\":"<<endingLook<<",\"collected\":"<<final.collected<<",\"complete\":"<<(final.complete?"true":"false")<<",\"physical_operations\":[],\"authority\":\"production key dispatcher and fixed 60Hz C++ simulation\"}\n";
  std::cerr<<(cave?"cavern":"sideworld")<<" complete="<<final.complete<<" ticks="<<final.ticks<<" frames="<<frameCount<<'\n';return final.complete?0:1;
 }

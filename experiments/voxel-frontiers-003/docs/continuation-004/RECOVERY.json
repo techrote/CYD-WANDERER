@@ -1,0 +1,88 @@
+{
+  "mission": "EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
+  "track": "B",
+  "repository": "techrote/CYD-WANDERER",
+  "branch": "renaissance/voxel-frontiers-004",
+  "qualified_predecessor": {
+    "commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+    "tree": "c1f546898f2745ec9e615a10b43dba925af2cd94"
+  },
+  "state": "Source publication checkpoint: warm lower-floor presentation candidate; its exact-source qualification is pending. Qualified f64 remains selected fallback.",
+  "implemented": [
+    "Acquisition retains four-row frame-fenced callbacks; cooperative sleep now follows an 8,000us elapsed work budget.",
+    "Serial s provides retained every-callback yield comparison; adds yield time/count, maximum observed run interval and queue high-water telemetry.",
+    "Production adapter software witness covers identical pixels, actual queue/fence/overflow, budgeted and legacy scheduling; counter rollover checked.",
+    "Camera DDA advances the packed address incrementally and checks only the changed axis; no persistent mode growth.",
+    "Crown Return: connected upper west gallery, real two-level rainwell/shaft rail, actual pump-controlled high shutter; no volume/image/journal growth.",
+    "Third full key and single-contact route, ordinary blocked-gate witness, genuine prior-source journal compatibility producer, third gameplay movie and five-route cross-runtime comparison.",
+    "004 package/UI labels; compatible storage keys and NVS namespace retained intentionally.",
+    "Actual acquisition population and queue occupancy telemetry complements yield accounting.",
+    "Warmer lower-floor palette in normal rendering; original palette retained only under the existing controlled003 scene comparison define."
+  ],
+  "qualification": {
+    "current_candidate": "PENDING; normal runtime differs from f64 only in lower-floor palette constants",
+    "selected_fallback": {
+      "commit": "f64a370c22f233f34c713420aed079364655c328",
+      "tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
+      "run": 48679731637,
+      "jobs_passed": 15,
+      "independent_review_commit": "08cc10a4e9e8b219fdb6e5b0cd78922031dc4f3b",
+      "independent_review_run": 48686980997
+    },
+    "palette_research": {
+      "commit": "c5a91ae0f840b03cfc08c56bb3b16633efdb6a0f",
+      "run": 48691242131,
+      "status": "PASS bounded native research; parent approved warm-only admission to full qualification; upper recolour rejected",
+      "artifact": 16476148011
+    },
+    "physical": "NOT RUN"
+  },
+  "next": [
+    "Run complete exact-source fifteen-job qualification for the warm-lower checkpoint.",
+    "Independently inspect downloaded current-source owner archives, application/ELF, WASM, source reconstruction and fresh media.",
+    "Select new palette only if all applicable gates pass; otherwise retain qualifiedf64. Physical acceptance remains NOT RUN."
+  ],
+  "limitations": [
+    "No ESP32 scheduler, watchdog, physical input or display timing has been measured.",
+    "The maximum cooperative interval includes one four-row chunk beyond the elapsed budget; no hard wall-time bound is claimed."
+  ],
+  "physical_operations": [],
+  "executor": "Offline during acquisition telemetry edit; known source edits reconstructed through supported GitHub interfaces. Original uncommitted local bytes not claimed recovered.",
+  "artifacts": {
+    "selected_f64_packages": 16471651541,
+    "selected_f64_cave": 16472195661,
+    "selected_f64_native": 16471842332,
+    "selected_f64_media": 16472245620,
+    "selected_f64_cross_runtime": 16472204223,
+    "selected_f64_review": 16474501777,
+    "warm_palette_research": 16476148011
+  },
+  "retained_development_receipts": {
+    "adapter_native": "PASS: 33 budget, 148 NVS, 71 adapter checks; mocked peripherals and explicit scheduling clock",
+    "target": "PASS all four linked ESP32 images; physical NOT RUN",
+    "sanitizers": "PASS hosted default ASan/UBSan/float-cast checks; earlier local LSan-disabled receipt retained separately.",
+    "physical": "NOT RUN",
+    "incremental_rendering": "PASS 5,619 matched frames / 431,539,200 RGB565 pixels / 337,140 service callbacks; 1,873 paired samples directly against final003 e4c1ebc0. Median ratio0.874540; p95ratio1.016816;124 adverse samples. Host only.",
+    "target_objects": "Actual pinned Xtensa8.4.0 compiles both. rayPrepared static frame128->144bytes; complete task high-water unmeasured.",
+    "geometry_development": "Before executor outage: 67,938 cavern checks, old routes5155/5963, Crown Return4810; gate1407. Reconstructed candidate requires its own hosted qualification.",
+    "candidate_commit": "efa7d68ee2dde41837fb2c6aecfd4b0171763906",
+    "candidate_tree": "e35cfe854fb0795eee37aefe129482c12e6c750e",
+    "hosted_run": 48677664811,
+    "passed_jobs": [
+      "firmware",
+      "threading",
+      "sanitize",
+      "native",
+      "lineage",
+      "browser-firefox",
+      "browser-chromium",
+      "media",
+      "cavern-research"
+    ],
+    "threadsanitizer": "PASS actual supported runtime:5359checks/21scenes/189framepairs/237joinednativejobs",
+    "geometry": "PASS exact hosted67938checks; original routes5155/5963ticks and CrownReturn4810ticks; closedgate1407checks;71actual predecessor journals retained exact safe checkpoints",
+    "new_geometry_comparison": "PASS 8148frames/625766400pixels/18808ticks/488880callbacks;2716pairs median0.8815147082 p951.0393252640,226adverse. Host only.",
+    "cave_archive_independent": "PASS74files/source reconstruction/app-ELF/partitions; inner7357041bytes SHA256af149ee50d0a8816d0947f3433935f76ae26805cc74a09824dc1e0ba1cabe650",
+    "package_failure": "Archive integrity and63adversarial checks passed, flash guard looked for obsolete003filename; corrected without changing production controls/geometry. Downstream extracted browsers skipped in this failed run."
+  }
+}

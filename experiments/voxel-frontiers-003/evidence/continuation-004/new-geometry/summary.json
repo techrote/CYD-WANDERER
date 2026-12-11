@@ -1,0 +1,84 @@
+{
+  "result": "PASS",
+  "matched_frames": 8148,
+  "compared_pixels": 625766400,
+  "ordinary_ticks": 18808,
+  "service_callbacks": 488880,
+  "reference_bytes": 25932,
+  "candidate_bytes": 25932,
+  "physical_fps": "NOT MEASURED",
+  "pairs": 2716,
+  "median_ratio": 0.8815147081925728,
+  "p05_ratio": 0.7729692210138043,
+  "p95_ratio": 1.039325264044548,
+  "adverse_pairs": 226,
+  "median_reference_us": 1505.95575,
+  "median_candidate_us": 1324.8029999999999,
+  "by_route": {
+    "0": {
+      "pairs": 646,
+      "median_ratio": 0.8848526211045784,
+      "p05_ratio": 0.7702308083030964,
+      "p95_ratio": 1.0402832975767593,
+      "adverse_pairs": 57,
+      "median_reference_us": 1591.88425,
+      "median_candidate_us": 1402.85825
+    },
+    "1": {
+      "pairs": 747,
+      "median_ratio": 0.8826952549107765,
+      "p05_ratio": 0.7870506473535691,
+      "p95_ratio": 1.019538336485794,
+      "adverse_pairs": 53,
+      "median_reference_us": 1579.244,
+      "median_candidate_us": 1385.126
+    },
+    "2": {
+      "pairs": 603,
+      "median_ratio": 0.8830539880141584,
+      "p05_ratio": 0.7848102691068916,
+      "p95_ratio": 1.0504483793082147,
+      "adverse_pairs": 65,
+      "median_reference_us": 1553.214,
+      "median_candidate_us": 1377.485
+    },
+    "3": {
+      "pairs": 240,
+      "median_ratio": 0.8825332782229297,
+      "p05_ratio": 0.7553517132788586,
+      "p95_ratio": 1.0572759150919326,
+      "adverse_pairs": 19,
+      "median_reference_us": 1336.5430000000001,
+      "median_candidate_us": 1157.386
+    },
+    "4": {
+      "pairs": 240,
+      "median_ratio": 0.8836970133970699,
+      "p05_ratio": 0.7729692210138043,
+      "p95_ratio": 1.0632917892992466,
+      "adverse_pairs": 19,
+      "median_reference_us": 1354.46,
+      "median_candidate_us": 1195.6087499999999
+    },
+    "5": {
+      "pairs": 240,
+      "median_ratio": 0.8661252756272673,
+      "p05_ratio": 0.7625877055487474,
+      "p95_ratio": 1.010057079127339,
+      "adverse_pairs": 13,
+      "median_reference_us": 1235.6415,
+      "median_candidate_us": 1099.912
+    }
+  },
+  "geometry": "Actual004 Crown Return default volume on both sides",
+  "comparison": "Only rayPrepared replaced by authenticated final003 implementation in reference; common current geometry and ordinary controls",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "load_after": [
+    1.15576171875,
+    0.84814453125,
+    0.88623046875
+  ],
+  "physical_operations": [],
+  "utc": "2026-12-11T00:08:44Z"
+}
