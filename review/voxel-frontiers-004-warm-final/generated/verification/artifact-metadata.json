@@ -1,0 +1,325 @@
+{
+  "total_count": 16,
+  "artifacts": [
+    {
+      "id": 16478450525,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3ODQ1MDUyNQ==",
+      "name": "frontiers-extracted-windows-latest-chromium-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 2378322,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16478450525",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16478450525/zip",
+      "expired": false,
+      "digest": "sha256:6604d3c5020e02d5a49e480c23c482435a82757c6105ca99c8496367a9f59e28",
+      "created_at": "2026-12-11T01:54:58Z",
+      "updated_at": "2026-12-11T01:54:58Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16478038034,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3ODAzODAzNA==",
+      "name": "frontiers-extracted-windows-latest-firefox-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 2898439,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16478038034",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16478038034/zip",
+      "expired": false,
+      "digest": "sha256:12990195d851251a416c86113e239f26e157a831c1413e79fce19d7e7e8f64a6",
+      "created_at": "2026-12-11T01:52:11Z",
+      "updated_at": "2026-12-11T01:52:11Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16477892079,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3Nzg5MjA3OQ==",
+      "name": "frontiers-native-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 9053083,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477892079",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477892079/zip",
+      "expired": false,
+      "digest": "sha256:71c91d5f9d825c6df053d36e9e4e2a9fdd5d8f00e5361769dcd7d4d172999611",
+      "created_at": "2026-12-11T01:45:34Z",
+      "updated_at": "2026-12-11T01:45:34Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16477712836,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NzcxMjgzNg==",
+      "name": "frontiers-cross-runtime-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 8165,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477712836",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477712836/zip",
+      "expired": false,
+      "digest": "sha256:10f519934fef6766c296b2e29e5ea4ef7b4e8b8ca7e96592081d5a65caf05418",
+      "created_at": "2026-12-11T01:55:15Z",
+      "updated_at": "2026-12-11T01:55:15Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16477656994,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NzY1Njk5NA==",
+      "name": "frontiers-firefox-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 3427787,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477656994",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477656994/zip",
+      "expired": false,
+      "digest": "sha256:fb9d4442d2894766458aa519a1a566685ec0b47361e6bb722dc4af1b8c37a40a",
+      "created_at": "2026-12-11T01:48:41Z",
+      "updated_at": "2026-12-11T01:48:41Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16477512084,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NzUxMjA4NA==",
+      "name": "frontiers-media-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 42647206,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477512084",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477512084/zip",
+      "expired": false,
+      "digest": "sha256:4225a11279e540b377fdaef0aceeb360193816e2a2c706cb23997a6132635bb1",
+      "created_at": "2026-12-11T01:47:53Z",
+      "updated_at": "2026-12-11T01:47:53Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16477497110,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NzQ5NzExMA==",
+      "name": "frontiers-chromium-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 2769239,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477497110",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477497110/zip",
+      "expired": false,
+      "digest": "sha256:f6f29f1141e0f95e0a3908b643df069e65ca9f76dd87911bc1047274100c7f93",
+      "created_at": "2026-12-11T01:47:37Z",
+      "updated_at": "2026-12-11T01:47:37Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16477258094,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NzI1ODA5NA==",
+      "name": "frontiers-extracted-ubuntu-24.04-chromium-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 2615478,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477258094",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477258094/zip",
+      "expired": false,
+      "digest": "sha256:65e60d0dc11fed25e61b6a2d1bffebdad6ab7d9e273f5eecd5f7b469fa534541",
+      "created_at": "2026-12-11T01:51:46Z",
+      "updated_at": "2026-12-11T01:51:46Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16477197502,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NzE5NzUwMg==",
+      "name": "frontiers-measurement-guard-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 1170,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477197502",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477197502/zip",
+      "expired": false,
+      "digest": "sha256:4102a3d7e934260c2e8bb446e37fbc078863a3129fe2adb272b2170dc8301c2a",
+      "created_at": "2026-12-11T01:46:30Z",
+      "updated_at": "2026-12-11T01:46:30Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16477103485,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NzEwMzQ4NQ==",
+      "name": "frontiers-extracted-ubuntu-24.04-firefox-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 3274228,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477103485",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16477103485/zip",
+      "expired": false,
+      "digest": "sha256:4543f9ce27c689a48c16f557aff6a6fc75222c03ff47d9f3afeeae09857bb163",
+      "created_at": "2026-12-11T01:52:33Z",
+      "updated_at": "2026-12-11T01:52:33Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16476871965,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3Njg3MTk2NQ==",
+      "name": "frontiers-threading-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 506451,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16476871965",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16476871965/zip",
+      "expired": false,
+      "digest": "sha256:27b089459f19bb531dd24c6cc11e40084655dfbf317afd9d3a14a23055a0e8d1",
+      "created_at": "2026-12-11T01:43:18Z",
+      "updated_at": "2026-12-11T01:43:18Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16476687303,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NjY4NzMwMw==",
+      "name": "frontiers-lineage-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 67974817,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16476687303",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16476687303/zip",
+      "expired": false,
+      "digest": "sha256:fd9900344cb930e20b7f82945569a7292af9630f7a1a5a1541c4646b4905996e",
+      "created_at": "2026-12-11T01:43:30Z",
+      "updated_at": "2026-12-11T01:43:30Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16476134911,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NjEzNDkxMQ==",
+      "name": "frontiers-packages-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 60104241,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16476134911",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16476134911/zip",
+      "expired": false,
+      "digest": "sha256:1310b08bed03ae1eab3f375038c4a69a21661950140d9777b5a3a84b119dab05",
+      "created_at": "2026-12-11T01:49:50Z",
+      "updated_at": "2026-12-11T01:49:50Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16476114163,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NjExNDE2Mw==",
+      "name": "frontiers-firmware-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 17599379,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16476114163",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16476114163/zip",
+      "expired": false,
+      "digest": "sha256:9c15bc8cb72e3866ed7dcbe864db1211871ce9434b0dfb6dce3982d3fefcff2e",
+      "created_at": "2026-12-11T01:44:40Z",
+      "updated_at": "2026-12-11T01:44:40Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16476059547,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NjA1OTU0Nw==",
+      "name": "frontiers-cavern-research-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 7403011,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16476059547",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16476059547/zip",
+      "expired": false,
+      "digest": "sha256:ac960e019764f713c9bb358f7cf52195db83b8fc1af94780ed6f3d58b58fcd1d",
+      "created_at": "2026-12-11T01:46:39Z",
+      "updated_at": "2026-12-11T01:46:39Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    },
+    {
+      "id": 16475979660,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQ3NTk3OTY2MA==",
+      "name": "frontiers-sanitize-d830740d24ecd5405d8491469dba0b25e634b03a",
+      "size_in_bytes": 88356,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16475979660",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16475979660/zip",
+      "expired": false,
+      "digest": "sha256:9ca5db099272f2af6e8ce4cf677c2c6357ba1026f281181f99967b57ec2e6240",
+      "created_at": "2026-12-11T01:46:04Z",
+      "updated_at": "2026-12-11T01:46:04Z",
+      "expires_at": "2027-03-11T01:42:54Z",
+      "workflow_run": {
+        "id": 48692383645,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/voxel-frontiers-004",
+        "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a"
+      }
+    }
+  ]
+}

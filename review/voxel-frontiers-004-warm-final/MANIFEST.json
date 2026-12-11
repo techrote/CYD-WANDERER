@@ -1,0 +1,301 @@
+{
+  "product_commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+  "product_tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2635,
+      "sha256": "aac511fa7944b07cc2756d278c9a58196ba59fc63477abf6e0ea5c1edb7a9828"
+    },
+    {
+      "path": "capture.cpp",
+      "bytes": 3624,
+      "sha256": "50543274f37cc5c3fc69ec93ac3df73792c5a6ee0a9917fe7d51820f683e7373"
+    },
+    {
+      "path": "generated/RESULT.json",
+      "bytes": 811,
+      "sha256": "007f8d9e39f49a5acc7962546249538ee21b13fa7b2807637e7535d743b02788"
+    },
+    {
+      "path": "generated/captures/along-western-gallery.png",
+      "bytes": 2658,
+      "sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74"
+    },
+    {
+      "path": "generated/captures/balcony-look-down.png",
+      "bytes": 1975,
+      "sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40"
+    },
+    {
+      "path": "generated/captures/balcony-open-edge-look-down.png",
+      "bytes": 2565,
+      "sha256": "747d23df1cc2b78dad5693859f74adf2037d770e79058328829c76b36a546d0e"
+    },
+    {
+      "path": "generated/captures/balcony-rail-look-down.png",
+      "bytes": 1883,
+      "sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4"
+    },
+    {
+      "path": "generated/captures/camp-opening.png",
+      "bytes": 2865,
+      "sha256": "adf4a40429d5bb66056ccca939a6b9cb746e9ebf012aca51d7dc48464fbe32cc"
+    },
+    {
+      "path": "generated/captures/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/captures/compile.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/captures/high-return-gallery.png",
+      "bytes": 2589,
+      "sha256": "27f14dba660bd1e498bd8ac2e3df2dfba95fb61b07964b25b6f7a9c58c5cc04e"
+    },
+    {
+      "path": "generated/captures/lower-nave.png",
+      "bytes": 2323,
+      "sha256": "2d29d720c91a1dcf9a59c3515aa9f17627aea991929c837237a071ea87e39684"
+    },
+    {
+      "path": "generated/captures/lower-pump.png",
+      "bytes": 2749,
+      "sha256": "f810a7772e6201a0b35f836e5aac7b625380a6ff65b148a988c3e38f0b396c93"
+    },
+    {
+      "path": "generated/captures/ordinary-input.csv",
+      "bytes": 269503,
+      "sha256": "f6f2fcd6e44c91efeb67dd660be488d0313ec5bb092ef487aeaac50e05dca457"
+    },
+    {
+      "path": "generated/captures/receipt.json",
+      "bytes": 4460,
+      "sha256": "4f196d67726e39dabe38287b54a988bb5a04ddbb2f9fb52130334fec8f8276dc"
+    },
+    {
+      "path": "generated/captures/views.jsonl",
+      "bytes": 1391,
+      "sha256": "70b7e8e7db50aa5491ed35ac272eaa74cf4a8422912e8f949f4d064e530f26b2"
+    },
+    {
+      "path": "generated/captures/views.jsonl.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/hosted-final/cross-runtime-comparison.json",
+      "bytes": 53182,
+      "sha256": "a5de369aa58177c2e0dd69adb92895ac2c505a84a0a0aa130f9ac26f5ce6cca9"
+    },
+    {
+      "path": "generated/hosted-final/cross-runtime-frontiers.json",
+      "bytes": 3623,
+      "sha256": "7d2a9ffb940915a1847e08756e093947475779d05cb75e7876f565ba9a38b4d4"
+    },
+    {
+      "path": "generated/hosted-final/crown-compatibility/receipt.json",
+      "bytes": 4514,
+      "sha256": "8603cede1344651dcf0227ee700941940ee31c04f288510a83daaf5914736652"
+    },
+    {
+      "path": "generated/hosted-final/native/cavern-test_cavern.log",
+      "bytes": 187,
+      "sha256": "c72a7346079fa7613c4c087f2fd4fcb0853c11204e484e7aadee94788edeab5a"
+    },
+    {
+      "path": "generated/hosted-final/native/cavern-test_crown_return.log",
+      "bytes": 112,
+      "sha256": "6eb921000376b60c69db50f6b5e42570f2e0584f1eab63ef79e646c1815be68b"
+    },
+    {
+      "path": "generated/hosted-final/native/cavern-test_ladder_resume-captures/ladder-resume.json",
+      "bytes": 218,
+      "sha256": "3cd54332a2640777b7fdb9aa523b99f9dd966b9f11e8308b1534da4a8fbc843c"
+    },
+    {
+      "path": "generated/hosted-final/native/sideworld-test_ending_presentation.log",
+      "bytes": 161,
+      "sha256": "5e30a84e6174bfe0783ea46f78aee24d122c98cbe44f1c5e2b416b1e209acff3"
+    },
+    {
+      "path": "generated/hosted-final/native/sideworld-test_frontier.log",
+      "bytes": 321,
+      "sha256": "c337c60c93608b1c8d28321ccb73071ffbe497a42bbe885fdc9669e705d59bdd"
+    },
+    {
+      "path": "generated/hosted-final/ray-setup/source-identity.json",
+      "bytes": 1522,
+      "sha256": "392815e1c01eafc2d07332c80ce17166e1b7f4227dd82693d5b70674c5399f19"
+    },
+    {
+      "path": "generated/hosted-final/ray-setup/summary.json",
+      "bytes": 646,
+      "sha256": "825bbf2cfcc9ae097e7e60d6a3104b82e97f88c155a92da9b537e5c942bf745b"
+    },
+    {
+      "path": "generated/hosted-final/ray-setup/trials.csv",
+      "bytes": 184220,
+      "sha256": "b077321ef97da0381b3916a6b2749cb84252732f3f3bdca7c19999eedaf1778f"
+    },
+    {
+      "path": "generated/resources-and-runtime.json",
+      "bytes": 27453,
+      "sha256": "c03a9bea02fe9953aa5cf685e974b076c32c4a52a2d1868dc0ca683486452a93"
+    },
+    {
+      "path": "generated/retained-palette-tails.json",
+      "bytes": 283,
+      "sha256": "b3fdfacb38e241acc54ddc65e811662f966c5dcca4afa23fbe4199f293690466"
+    },
+    {
+      "path": "generated/verification/archives-and-inventory.json",
+      "bytes": 225275,
+      "sha256": "2be7a91c093ffaf5f6f8a02022ea64df992e71b4c83ed7eb008301c656f6da44"
+    },
+    {
+      "path": "generated/verification/artifact-metadata.json",
+      "bytes": 14885,
+      "sha256": "693446f1ddf5176e227f7fd16cd10a137e8fca0c67744c4c0bd2477576015e6a"
+    },
+    {
+      "path": "generated/verification/browser-and-firmware.json",
+      "bytes": 34879,
+      "sha256": "de52f57aa4f69a948f1e34e1b98a68a721eb104a5cabe7fdbafe88df30269289"
+    },
+    {
+      "path": "generated/verification/cave.log",
+      "bytes": 228,
+      "sha256": "f635f845c1e5b818eb75973a2be80240c3f6f464b6ab979186d33aa16be5bca1"
+    },
+    {
+      "path": "generated/verification/cave.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/verification/cavern-research.json",
+      "bytes": 6736,
+      "sha256": "19ca6010fb2e39382f68c26fd3834ea7ce2d44ea3adac4b483de0cc11cf38570"
+    },
+    {
+      "path": "generated/verification/f64-to-candidate.patch",
+      "bytes": 16735,
+      "sha256": "cff4311721185158d0ccb36a2c5a248c7c38168c5cb5b22d3269288f4a43e5de"
+    },
+    {
+      "path": "generated/verification/portfolio.log",
+      "bytes": 34879,
+      "sha256": "de52f57aa4f69a948f1e34e1b98a68a721eb104a5cabe7fdbafe88df30269289"
+    },
+    {
+      "path": "generated/verification/portfolio.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/verification/source-boundary.json",
+      "bytes": 605,
+      "sha256": "43d9af1925f48315212031ab5fd2d396f537cdbdb16466c95e7694426d7ba7bd"
+    },
+    {
+      "path": "generated/verification/target-palette-observation.json",
+      "bytes": 549,
+      "sha256": "ec4a93526758b97f6c4b58cc7a8a9726d7eeb423b9ef058e5059566514b00b38"
+    },
+    {
+      "path": "generated/verification/workflow-jobs.json",
+      "bytes": 69409,
+      "sha256": "4cfb64f27c85fc95c90b38ff3a2976c70f4ef6fc8900574cbd3ad6a3c09e38a2"
+    },
+    {
+      "path": "generated/verification/workflow.json",
+      "bytes": 14468,
+      "sha256": "a97de63f3f5708237bb99abb05013422e0aee3724632b3ba59e99ceb58a59b70"
+    },
+    {
+      "path": "generated/warm-palette-research/summary.json",
+      "bytes": 1230,
+      "sha256": "52215f7c2e0484e4cdb4f2873931fe46402ad461b357e026f5331fad0a9849ad"
+    },
+    {
+      "path": "generated/warm-palette-research/trials.csv",
+      "bytes": 66386,
+      "sha256": "64e1a3443c3dc029699597adc9f12fc2a0dd1ab83f4aff51fec7ec09fc0052d0"
+    },
+    {
+      "path": "generated/wasm-captures/RESULT.json",
+      "bytes": 8820,
+      "sha256": "3a8c72deaf3936925f0f47ec0685adfdb9f3053875bb902181525dc1cd6674fc"
+    },
+    {
+      "path": "generated/wasm-captures/along-western-gallery.png",
+      "bytes": 2658,
+      "sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74"
+    },
+    {
+      "path": "generated/wasm-captures/balcony-look-down.png",
+      "bytes": 1975,
+      "sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40"
+    },
+    {
+      "path": "generated/wasm-captures/balcony-open-edge-look-down.png",
+      "bytes": 2565,
+      "sha256": "747d23df1cc2b78dad5693859f74adf2037d770e79058328829c76b36a546d0e"
+    },
+    {
+      "path": "generated/wasm-captures/balcony-rail-look-down.png",
+      "bytes": 1883,
+      "sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4"
+    },
+    {
+      "path": "generated/wasm-captures/camp-opening.png",
+      "bytes": 2865,
+      "sha256": "adf4a40429d5bb66056ccca939a6b9cb746e9ebf012aca51d7dc48464fbe32cc"
+    },
+    {
+      "path": "generated/wasm-captures/high-return-gallery.png",
+      "bytes": 2589,
+      "sha256": "27f14dba660bd1e498bd8ac2e3df2dfba95fb61b07964b25b6f7a9c58c5cc04e"
+    },
+    {
+      "path": "generated/wasm-captures/lower-nave.png",
+      "bytes": 2323,
+      "sha256": "2d29d720c91a1dcf9a59c3515aa9f17627aea991929c837237a071ea87e39684"
+    },
+    {
+      "path": "generated/wasm-captures/lower-pump.png",
+      "bytes": 2749,
+      "sha256": "f810a7772e6201a0b35f836e5aac7b625380a6ff65b148a988c3e38f0b396c93"
+    },
+    {
+      "path": "generated/wasm-captures/normal-page-at-open-edge.png",
+      "bytes": 310401,
+      "sha256": "d27868a1fa9da0e41d96bfd2b0a7d5624b8e23cdc7e942ab1ba8d03be8b72204"
+    },
+    {
+      "path": "generated/wasm-review.log",
+      "bytes": 119,
+      "sha256": "3f14c32feafa1017790abb850880936e31893617d9a31c9475d8db24c88510f2"
+    },
+    {
+      "path": "generated/wasm-review.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run_review.py",
+      "bytes": 12203,
+      "sha256": "5391a8f2b1e18096e03422ee1826479f39301d2ac86993f2c296d84afe583618"
+    },
+    {
+      "path": "verify_wasm.py",
+      "bytes": 4613,
+      "sha256": "94e25ce11f155269f3aba2de96355cb857248bf90713939c29726adf3e0f0c5f"
+    }
+  ]
+}

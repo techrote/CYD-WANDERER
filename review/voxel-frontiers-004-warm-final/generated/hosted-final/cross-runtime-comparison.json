@@ -1,0 +1,2123 @@
+{
+  "result": "PASS",
+  "source_commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+  "runtimes": [
+    {
+      "path": "build/extracted-comparisons/frontiers-extracted-ubuntu-24.04-chromium-d830740d24ecd5405d8491469dba0b25e634b03a/extracted-report",
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+    },
+    {
+      "path": "build/extracted-comparisons/frontiers-extracted-ubuntu-24.04-firefox-d830740d24ecd5405d8491469dba0b25e634b03a/extracted-report",
+      "browser": "firefox",
+      "version": "153.0",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0"
+    },
+    {
+      "path": "build/extracted-comparisons/frontiers-extracted-windows-latest-chromium-d830740d24ecd5405d8491469dba0b25e634b03a/extracted-report",
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+    },
+    {
+      "path": "build/extracted-comparisons/frontiers-extracted-windows-latest-firefox-d830740d24ecd5405d8491469dba0b25e634b03a/extracted-report",
+      "browser": "firefox",
+      "version": "153.0",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0"
+    }
+  ],
+  "cross_runtime_exact_frames": 96,
+  "native_browser_exact_openings": 14,
+  "captures": [
+    {
+      "name": "mode0-scene0-complete-320x240.png",
+      "rgb_sha256": "fb6ab966d0a98f8c16579320d475259aeed4991664b59b4ca5ac1d98a971b754",
+      "state": {
+        "mode": 0,
+        "scene": 0,
+        "seed": 305419896,
+        "ticks": 1102,
+        "x": 73.776505,
+        "y": 27.989151,
+        "z": 104.121994,
+        "heading": 6.155385,
+        "pitch": 0,
+        "speed": 5.499481,
+        "clearance": 19.989151,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene0-middle-320x240.png",
+      "rgb_sha256": "a280b4ce1ea831b9a5f438655d036373a5325a21edce21b4ce931ee650b8ee77",
+      "state": {
+        "mode": 0,
+        "scene": 0,
+        "seed": 305419896,
+        "ticks": 551,
+        "x": 70.694641,
+        "y": 32.989151,
+        "z": 54.251099,
+        "heading": 0.182448,
+        "pitch": 0,
+        "speed": 5.499481,
+        "clearance": 24.989151,
+        "collected": 2,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene0-opening-320x240.png",
+      "rgb_sha256": "16e0f9076eadc5dcfb594d7f16fb0fff1913a793ba7e5eb1ba0b1d95db5aa657",
+      "state": {
+        "mode": 0,
+        "scene": 0,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 57,
+        "y": 21,
+        "z": 8,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 14,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene1-complete-320x240.png",
+      "rgb_sha256": "00384501bc4d90490ea1600718dea93497c05bd9e290c9d91ce181840773b5f2",
+      "state": {
+        "mode": 0,
+        "scene": 1,
+        "seed": 305419896,
+        "ticks": 1330,
+        "x": 68.955856,
+        "y": 30.010986,
+        "z": 105.632202,
+        "heading": 0.743405,
+        "pitch": 0,
+        "speed": 5.499481,
+        "clearance": 19.010986,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene1-middle-320x240.png",
+      "rgb_sha256": "de98e1043e7912ee591f4b7f0bdee2d4e6a8d88ee41a778fe47d3e9a92edb0ce",
+      "state": {
+        "mode": 0,
+        "scene": 1,
+        "seed": 305419896,
+        "ticks": 665,
+        "x": 46.982086,
+        "y": 25.010651,
+        "z": 54.152161,
+        "heading": 5.843892,
+        "pitch": 0,
+        "speed": 5.499481,
+        "clearance": 6.010651,
+        "collected": 2,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene1-opening-320x240.png",
+      "rgb_sha256": "5ee661f61cf23e2bde09f4d91d833ad3f644025c143875d6430cf3bdf7087d74",
+      "state": {
+        "mode": 0,
+        "scene": 1,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 83,
+        "y": 17,
+        "z": 8,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 14,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene2-complete-320x240.png",
+      "rgb_sha256": "7b33b407c6522ea3145953e9ec3a9716e2999a87001a79946d8871eda9d1087f",
+      "state": {
+        "mode": 0,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 1135,
+        "x": 48.456741,
+        "y": 37.011139,
+        "z": 104.251831,
+        "heading": 6.031421,
+        "pitch": 0,
+        "speed": 5.499481,
+        "clearance": 23.011139,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene2-middle-320x240.png",
+      "rgb_sha256": "7cb4f6c527198b2bc1b54fd17540de1142d425602879067ab9dfc77db094be58",
+      "state": {
+        "mode": 0,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 567,
+        "x": 66.899414,
+        "y": 31.010864,
+        "z": 55.777756,
+        "heading": 5.875051,
+        "pitch": 0,
+        "speed": 5.499481,
+        "clearance": 19.010864,
+        "collected": 2,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene2-opening-320x240.png",
+      "rgb_sha256": "a234fd9591ec244c217b3d3598e4039b625905508594d18f8a9bbb8a330f4153",
+      "state": {
+        "mode": 0,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 81,
+        "y": 22,
+        "z": 8,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 14,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene3-keyboard-complete-320x240.png",
+      "rgb_sha256": "8f39dc4ac10e3526410f59244fb2d17ac541dc0f0353e9edb2030b67f7bf4003",
+      "state": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 2583,
+        "x": 24.0896,
+        "y": 11,
+        "z": 85.707016,
+        "heading": 4.125162,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 3,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene3-keyboard-middle-320x240.png",
+      "rgb_sha256": "fe2d81aa8692b77a862a0298406fb715f0fa0749b56c043c15aa4be9a1cc21d9",
+      "state": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 1291,
+        "x": 94.219101,
+        "y": 15.994705,
+        "z": 72.870422,
+        "heading": 5.841495,
+        "pitch": 0,
+        "speed": 6,
+        "clearance": 7.994705,
+        "collected": 2,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene3-opening-320x240.png",
+      "rgb_sha256": "5d2ce9fc40f67943f12e66893ed40c0f6d5ed66b7570abf66de14504f2ea0aa1",
+      "state": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 25,
+        "y": 18,
+        "z": 14,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene3-pointer-landed-320x240.png",
+      "rgb_sha256": "9f847d710f3e1d899cd2288f17cfad6c4e6154db1638bfcbf210dd18f13b3e85",
+      "state": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 2621,
+        "x": 24.109192,
+        "y": 11.013428,
+        "z": 85.751556,
+        "heading": 4.113657,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 3.013428,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene4-keyboard-complete-320x240.png",
+      "rgb_sha256": "624cb670c57fc7b4521279e55a16c5848b046ba82ff2944f0ca10e52df5fdc35",
+      "state": {
+        "mode": 0,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 3819,
+        "x": 27.077469,
+        "y": 9,
+        "z": 71.315109,
+        "heading": 5.288974,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 3,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene4-keyboard-middle-320x240.png",
+      "rgb_sha256": "dd5846dc475dcd56f34f48b0eb9ad9bd43305f81603accfc8561063555abc0f4",
+      "state": {
+        "mode": 0,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 1909,
+        "x": 36.068176,
+        "y": 26.993637,
+        "z": 93.449402,
+        "heading": 2.478242,
+        "pitch": 0,
+        "speed": 6,
+        "clearance": 23.993637,
+        "collected": 3,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene4-opening-320x240.png",
+      "rgb_sha256": "ba2d5a6d961e564bf3921513d94ad17e379f9b436e16bba856d65eeea6fa4ce0",
+      "state": {
+        "mode": 0,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 18,
+        "y": 13,
+        "z": 18,
+        "heading": 1.570796,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene4-pointer-landed-320x240.png",
+      "rgb_sha256": "96abc88ed89ecc8e9969288ca58af92e8034c980a5b52ae522f8c1968a1a9cfc",
+      "state": {
+        "mode": 0,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 3849,
+        "x": 27.055557,
+        "y": 9.013702,
+        "z": 71.284012,
+        "heading": 5.3116,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 3.013702,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene5-keyboard-complete-320x240.png",
+      "rgb_sha256": "02a44d1009f5e28075acbfbc75ae382c7ca1a0d809129d97d199f6ab47fdee69",
+      "state": {
+        "mode": 0,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 3903,
+        "x": 86.919342,
+        "y": 33,
+        "z": 16.897476,
+        "heading": 3.928429,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 3,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene5-keyboard-middle-320x240.png",
+      "rgb_sha256": "9c4df4f03b1548448823e12200d2b52b3e02f2d498c29bb6053dd0a7c7faf052",
+      "state": {
+        "mode": 0,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 1951,
+        "x": 44.142395,
+        "y": 19.994705,
+        "z": 84.457169,
+        "heading": 5.464807,
+        "pitch": 0,
+        "speed": 6,
+        "clearance": 7.994705,
+        "collected": 2,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene5-opening-320x240.png",
+      "rgb_sha256": "9e7b999c9a920987b262b18a53280d94d1f18f8950985163b46ef7a60cffd957",
+      "state": {
+        "mode": 0,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 18,
+        "y": 22,
+        "z": 20,
+        "heading": 0.896037,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene5-pointer-landed-320x240.png",
+      "rgb_sha256": "a969149ab999ed8bd5bf90fba476467426bf6b97ac50e2354a09e92e375629de",
+      "state": {
+        "mode": 0,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 3936,
+        "x": 86.888519,
+        "y": 33.012604,
+        "z": 16.964127,
+        "heading": 3.889696,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 3.012604,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene6-keyboard-complete-320x240.png",
+      "rgb_sha256": "e3a720f20bb4deddafcbcd22edaddf336a5dc176063a8a19932cf0505fa521e1",
+      "state": {
+        "mode": 0,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 3844,
+        "x": 89.681213,
+        "y": 11,
+        "z": 57.087234,
+        "heading": 1.625444,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 3,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene6-keyboard-middle-320x240.png",
+      "rgb_sha256": "64200151e31dbaacf7dd2f2236a64c11e5c4a081dd2f4f4900e1ff006c5cb9f7",
+      "state": {
+        "mode": 0,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 1922,
+        "x": 88.025665,
+        "y": 15.994705,
+        "z": 91.391434,
+        "heading": 4.710663,
+        "pitch": 0,
+        "speed": 6,
+        "clearance": 7.994705,
+        "collected": 2,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene6-opening-320x240.png",
+      "rgb_sha256": "7755ac130fa9d898c2a772644cb3f0ed2b3a648823a869150d522e49cc2e5806",
+      "state": {
+        "mode": 0,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 17,
+        "y": 18,
+        "z": 25,
+        "heading": 1.570796,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene6-pointer-landed-320x240.png",
+      "rgb_sha256": "eb8bef5f16f4d71bc3052fe0bf94ec8e8586c30bdbdc51fe2a156d99699724fa",
+      "state": {
+        "mode": 0,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 3960,
+        "x": 89.726761,
+        "y": 11.013351,
+        "z": 57.054321,
+        "heading": 1.610201,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 3.013351,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene7-keyboard-complete-320x240.png",
+      "rgb_sha256": "81afd1d79001defd5a56cecc5fb2845731ecf3186306393db43e661fcf9b6bbe",
+      "state": {
+        "mode": 0,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 3469,
+        "x": 66.420563,
+        "y": 81,
+        "z": 68.884232,
+        "heading": 0.489244,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 3,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene7-keyboard-middle-320x240.png",
+      "rgb_sha256": "c43e3c4aa8b8bb62010ca4f4444c4ee25f07fe1b4c6d01e9057e66b0082762d4",
+      "state": {
+        "mode": 0,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 1734,
+        "x": 100.446106,
+        "y": 25.994873,
+        "z": 57.015137,
+        "heading": 2.898361,
+        "pitch": 0,
+        "speed": 6,
+        "clearance": 7.994873,
+        "collected": 2,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene7-opening-320x240.png",
+      "rgb_sha256": "966a5055799813d2e46bc819de1af41e34aff5cab098ef050ac9f22a0dc59e98",
+      "state": {
+        "mode": 0,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 20,
+        "y": 28,
+        "z": 112,
+        "heading": 2.709106,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode0-scene7-pointer-landed-320x240.png",
+      "rgb_sha256": "64f705fc8c93940ff6d6ef41fef59649bf6be42193e09b0b09e95fdb4e248717",
+      "state": {
+        "mode": 0,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 3493,
+        "x": 66.373718,
+        "y": 81.01358,
+        "z": 68.871155,
+        "heading": 0.509953,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 3.01358,
+        "collected": 5,
+        "total": 5,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene0-complete-320x240.png",
+      "rgb_sha256": "b10a7dd826c590f4ca73992c076f23e69554376cadfeef8ae907af2b81f904bb",
+      "state": {
+        "mode": 1,
+        "scene": 0,
+        "seed": 305419896,
+        "ticks": 1335,
+        "x": 182.065277,
+        "y": 44,
+        "z": -44,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene0-middle-320x240.png",
+      "rgb_sha256": "d78e98ae8436377df6e2dfd7eec0421522c60105660e4e79723c1bcb3be64b2c",
+      "state": {
+        "mode": 1,
+        "scene": 0,
+        "seed": 305419896,
+        "ticks": 667,
+        "x": 92.999962,
+        "y": 48,
+        "z": -48,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 2,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene0-opening-320x240.png",
+      "rgb_sha256": "f0cd65d5b49266603bf2a3af82aef9bd42571e494f8fc5e79e9f1794bc01812b",
+      "state": {
+        "mode": 1,
+        "scene": 0,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5,
+        "y": 48,
+        "z": -48,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene1-complete-320x240.png",
+      "rgb_sha256": "110fdd11237b973349f303059447932465175e8aa5a4d1fd1726843a939a9a52",
+      "state": {
+        "mode": 1,
+        "scene": 1,
+        "seed": 305419896,
+        "ticks": 1335,
+        "x": 182.065277,
+        "y": 34.077782,
+        "z": -34.077782,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 1,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene1-middle-320x240.png",
+      "rgb_sha256": "5f7bbddd3c37576fd28b5714116aef61dee8d19d0885ab699139e3cee858aa17",
+      "state": {
+        "mode": 1,
+        "scene": 1,
+        "seed": 305419896,
+        "ticks": 667,
+        "x": 92.999962,
+        "y": 47,
+        "z": -47,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 2,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene1-opening-320x240.png",
+      "rgb_sha256": "165db5116f282ae84b0e9e3e9213e1c2f2d8b1745dcec342c958ecfe984643f5",
+      "state": {
+        "mode": 1,
+        "scene": 1,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5,
+        "y": 30,
+        "z": -30,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene2-complete-320x240.png",
+      "rgb_sha256": "967cc93068f72583ccbf0488697d4accd714ff870f181ab21b07c1dcd401fe37",
+      "state": {
+        "mode": 1,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 1343,
+        "x": 182.065231,
+        "y": 34,
+        "z": -34,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 1
+      }
+    },
+    {
+      "name": "mode1-scene2-middle-320x240.png",
+      "rgb_sha256": "41bc17b2120a2405f8c915f85dc8d12091ac730a3030f37a336411776e88c8c1",
+      "state": {
+        "mode": 1,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 671,
+        "x": 92.466599,
+        "y": 35,
+        "z": -35,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 1,
+        "total": 3,
+        "complete": false,
+        "collisions": 1
+      }
+    },
+    {
+      "name": "mode1-scene2-opening-320x240.png",
+      "rgb_sha256": "83f41304ac63b31a1fc0c117cfda1ab4a5fb20f84d0611a62c35b2faef5c0936",
+      "state": {
+        "mode": 1,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5,
+        "y": 49,
+        "z": -49,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene2-service-tunnel-complete-320x240.png",
+      "rgb_sha256": "967cc93068f72583ccbf0488697d4accd714ff870f181ab21b07c1dcd401fe37",
+      "state": {
+        "mode": 1,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 1359,
+        "x": 182.051956,
+        "y": 34,
+        "z": -34,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 8
+      }
+    },
+    {
+      "name": "mode1-scene2-service-tunnel-middle-320x240.png",
+      "rgb_sha256": "93ffcaf1195563ff9686753d25594c676c1ed247cdff3a8f97aeb70a078b13b4",
+      "state": {
+        "mode": 1,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 679,
+        "x": 91.386665,
+        "y": 55,
+        "z": -55,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 1,
+        "total": 3,
+        "complete": false,
+        "collisions": 8
+      }
+    },
+    {
+      "name": "mode1-scene3-exploration-keyboard-complete-320x240.png",
+      "rgb_sha256": "a87419790dace414bb8910ce2501654bf3c765be586232949154da3c7090e003",
+      "state": {
+        "mode": 1,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 3984,
+        "x": 470.097626,
+        "y": 66,
+        "z": -66,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene3-exploration-keyboard-middle-320x240.png",
+      "rgb_sha256": "49c7c05ab980f58e2e3c39d0f36e794326350e798003a76d2f81e2a6e3ea358b",
+      "state": {
+        "mode": 1,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 1992,
+        "x": 204.517776,
+        "y": 48.800011,
+        "z": -48.800011,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 1,
+        "collected": 1,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene3-exploration-pointer-complete-320x240.png",
+      "rgb_sha256": "a87419790dace414bb8910ce2501654bf3c765be586232949154da3c7090e003",
+      "state": {
+        "mode": 1,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 3984,
+        "x": 470.097626,
+        "y": 66,
+        "z": -66,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene3-keyboard-complete-320x240.png",
+      "rgb_sha256": "a49ae2f141a2811ab95c38c3811fffa6f0f0a7cdace59ccb6849b1c07f2c0502",
+      "state": {
+        "mode": 1,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 3768,
+        "x": 470.062103,
+        "y": 66,
+        "z": -66,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene3-keyboard-middle-320x240.png",
+      "rgb_sha256": "e0ba3c03cd95a4439c33d25cf43160024e066e75d2e10776e4787b4ef6119092",
+      "state": {
+        "mode": 1,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 1884,
+        "x": 218.865921,
+        "y": 52,
+        "z": -52,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 2,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene3-opening-320x240.png",
+      "rgb_sha256": "6d78b4f274738b43a7f434d998304f95ab4c2d4c50bbad15b633b24ecd6ed9d7",
+      "state": {
+        "mode": 1,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5,
+        "y": 78,
+        "z": -78,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene3-pointer-complete-320x240.png",
+      "rgb_sha256": "a49ae2f141a2811ab95c38c3811fffa6f0f0a7cdace59ccb6849b1c07f2c0502",
+      "state": {
+        "mode": 1,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 3768,
+        "x": 470.062103,
+        "y": 66,
+        "z": -66,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene4-exploration-keyboard-complete-320x240.png",
+      "rgb_sha256": "08bb6364da79c4187f45fae4d3fffd7cdba1413facdeaaf748e562ca1dc05b71",
+      "state": {
+        "mode": 1,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 4591,
+        "x": 502.039062,
+        "y": 66,
+        "z": -66,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene4-exploration-keyboard-middle-320x240.png",
+      "rgb_sha256": "dc2308abedbbea369852321481673f34eea632d51b792d0a3a08bc502aaf719d",
+      "state": {
+        "mode": 1,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 2295,
+        "x": 213.050095,
+        "y": 84,
+        "z": -84,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 1,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene4-exploration-pointer-complete-320x240.png",
+      "rgb_sha256": "08bb6364da79c4187f45fae4d3fffd7cdba1413facdeaaf748e562ca1dc05b71",
+      "state": {
+        "mode": 1,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 4591,
+        "x": 502.039062,
+        "y": 66,
+        "z": -66,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene4-keyboard-complete-320x240.png",
+      "rgb_sha256": "08bb6364da79c4187f45fae4d3fffd7cdba1413facdeaaf748e562ca1dc05b71",
+      "state": {
+        "mode": 1,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 4345,
+        "x": 502.043549,
+        "y": 66,
+        "z": -66,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene4-keyboard-middle-320x240.png",
+      "rgb_sha256": "2ab72deef3f9efca7dd06ce156ed5f558a9381261bac65d2a61ce58710bf0264",
+      "state": {
+        "mode": 1,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 2172,
+        "x": 229.414322,
+        "y": 81,
+        "z": -81,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 1,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene4-opening-320x240.png",
+      "rgb_sha256": "7626057eee331d49d8b463170f8a94043f54ccd9e63c0e282c41bee843e75371",
+      "state": {
+        "mode": 1,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5,
+        "y": 70,
+        "z": -70,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene4-pointer-complete-320x240.png",
+      "rgb_sha256": "08bb6364da79c4187f45fae4d3fffd7cdba1413facdeaaf748e562ca1dc05b71",
+      "state": {
+        "mode": 1,
+        "scene": 4,
+        "seed": 305419896,
+        "ticks": 4345,
+        "x": 502.043549,
+        "y": 66,
+        "z": -66,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene5-exploration-keyboard-complete-320x240.png",
+      "rgb_sha256": "a795720c63fa539dd5c5de4cdb36612a9d62dc9d2648e238b943666288947054",
+      "state": {
+        "mode": 1,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 4100,
+        "x": 438.096863,
+        "y": 64,
+        "z": -64,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene5-exploration-keyboard-middle-320x240.png",
+      "rgb_sha256": "c16c69f075942fff55af3e2602f9997e1fe76b394f6faeaf2ed3fb5ccf24fc03",
+      "state": {
+        "mode": 1,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 2050,
+        "x": 164.783813,
+        "y": 40,
+        "z": -40,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 1,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene5-exploration-pointer-complete-320x240.png",
+      "rgb_sha256": "a795720c63fa539dd5c5de4cdb36612a9d62dc9d2648e238b943666288947054",
+      "state": {
+        "mode": 1,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 4100,
+        "x": 438.096863,
+        "y": 64,
+        "z": -64,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene5-keyboard-complete-320x240.png",
+      "rgb_sha256": "585503ddb721e4e4f18a4b7edc13b7412c8c6299a0fd2e2b6da813e422351d3b",
+      "state": {
+        "mode": 1,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 3748,
+        "x": 438.06134,
+        "y": 64,
+        "z": -64,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene5-keyboard-middle-320x240.png",
+      "rgb_sha256": "6f125a6129574731ba80e0823e1acaee8c6a7600ed617f3531ec5cd3c3abe871",
+      "state": {
+        "mode": 1,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 1874,
+        "x": 188.214584,
+        "y": 40,
+        "z": -40,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 2,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene5-opening-320x240.png",
+      "rgb_sha256": "a3bc56470b5608e36c16318b6f5cb864b1c6685ca68fc7d0b37738d3d8e956c0",
+      "state": {
+        "mode": 1,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5,
+        "y": 76,
+        "z": -76,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene5-pointer-complete-320x240.png",
+      "rgb_sha256": "585503ddb721e4e4f18a4b7edc13b7412c8c6299a0fd2e2b6da813e422351d3b",
+      "state": {
+        "mode": 1,
+        "scene": 5,
+        "seed": 305419896,
+        "ticks": 3748,
+        "x": 438.06134,
+        "y": 64,
+        "z": -64,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene6-exploration-keyboard-complete-320x240.png",
+      "rgb_sha256": "f3888f9593d8237ae1b2778911bf1dd7f42cf99ea197e4d70df1dfb8721aca60",
+      "state": {
+        "mode": 1,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 4390,
+        "x": 502.079926,
+        "y": 58,
+        "z": -58,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene6-exploration-keyboard-middle-320x240.png",
+      "rgb_sha256": "368a75ff14aa424f1a5d516f780987e49fc4f21822777f0fbeb5816724aadad5",
+      "state": {
+        "mode": 1,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 2195,
+        "x": 259.081085,
+        "y": 54,
+        "z": -54,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 2,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene6-exploration-pointer-complete-320x240.png",
+      "rgb_sha256": "f3888f9593d8237ae1b2778911bf1dd7f42cf99ea197e4d70df1dfb8721aca60",
+      "state": {
+        "mode": 1,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 4390,
+        "x": 502.079926,
+        "y": 58,
+        "z": -58,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene6-high-road-keyboard-complete-320x240.png",
+      "rgb_sha256": "bf87f7fa154cdce2f74488d6638454b0ebf8010c3b6b2e394889a46c75a7256a",
+      "state": {
+        "mode": 1,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 3735,
+        "x": 502.061157,
+        "y": 58,
+        "z": -58,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene6-high-road-keyboard-middle-320x240.png",
+      "rgb_sha256": "46680dab2b49de4edc729055cfcebc1948caa6b5ffb7298930612e332ce7bca1",
+      "state": {
+        "mode": 1,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 1867,
+        "x": 252.997528,
+        "y": 54,
+        "z": -54,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 2,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene6-high-road-pointer-complete-320x240.png",
+      "rgb_sha256": "bf87f7fa154cdce2f74488d6638454b0ebf8010c3b6b2e394889a46c75a7256a",
+      "state": {
+        "mode": 1,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 3735,
+        "x": 502.061157,
+        "y": 58,
+        "z": -58,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene6-keyboard-complete-320x240.png",
+      "rgb_sha256": "f3888f9593d8237ae1b2778911bf1dd7f42cf99ea197e4d70df1dfb8721aca60",
+      "state": {
+        "mode": 1,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 4390,
+        "x": 502.079926,
+        "y": 58,
+        "z": -58,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene6-keyboard-middle-320x240.png",
+      "rgb_sha256": "368a75ff14aa424f1a5d516f780987e49fc4f21822777f0fbeb5816724aadad5",
+      "state": {
+        "mode": 1,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 2195,
+        "x": 259.081085,
+        "y": 54,
+        "z": -54,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 2,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene6-opening-320x240.png",
+      "rgb_sha256": "879aae291df7000942586a4bb1b29fa53eed576961eff45609dbf2c9061359d9",
+      "state": {
+        "mode": 1,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5,
+        "y": 54,
+        "z": -54,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene6-pointer-complete-320x240.png",
+      "rgb_sha256": "f3888f9593d8237ae1b2778911bf1dd7f42cf99ea197e4d70df1dfb8721aca60",
+      "state": {
+        "mode": 1,
+        "scene": 6,
+        "seed": 305419896,
+        "ticks": 4390,
+        "x": 502.079926,
+        "y": 58,
+        "z": -58,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene7-exploration-keyboard-complete-320x240.png",
+      "rgb_sha256": "7110231ba9a31f0a2e779d7e9079863e0d32235878263b528fd21191e413e180",
+      "state": {
+        "mode": 1,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 5466,
+        "x": 502.120392,
+        "y": 70,
+        "z": -70,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 78
+      }
+    },
+    {
+      "name": "mode1-scene7-exploration-keyboard-middle-320x240.png",
+      "rgb_sha256": "783ce849722d4321660863f5de87b334ab92c77625dec067130a9a0b9e8c6029",
+      "state": {
+        "mode": 1,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 2733,
+        "x": 259.450928,
+        "y": 80,
+        "z": -80,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 1,
+        "total": 3,
+        "complete": false,
+        "collisions": 61
+      }
+    },
+    {
+      "name": "mode1-scene7-exploration-pointer-complete-320x240.png",
+      "rgb_sha256": "7110231ba9a31f0a2e779d7e9079863e0d32235878263b528fd21191e413e180",
+      "state": {
+        "mode": 1,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 5466,
+        "x": 502.120392,
+        "y": 70,
+        "z": -70,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 78
+      }
+    },
+    {
+      "name": "mode1-scene7-keyboard-complete-320x240.png",
+      "rgb_sha256": "7110231ba9a31f0a2e779d7e9079863e0d32235878263b528fd21191e413e180",
+      "state": {
+        "mode": 1,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 4615,
+        "x": 502.119904,
+        "y": 70,
+        "z": -70,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 75
+      }
+    },
+    {
+      "name": "mode1-scene7-keyboard-middle-320x240.png",
+      "rgb_sha256": "20e882339641a3bf378016b3d40dda08db3aa2be38fd10d4a14fa6d1286bb6e6",
+      "state": {
+        "mode": 1,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 2307,
+        "x": 255.451019,
+        "y": 80,
+        "z": -80,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 1,
+        "total": 3,
+        "complete": false,
+        "collisions": 59
+      }
+    },
+    {
+      "name": "mode1-scene7-opening-320x240.png",
+      "rgb_sha256": "affadde227c0bd2feb6239e834f54bb179ec2eeb8b4066836705dd7ed5a290ae",
+      "state": {
+        "mode": 1,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5,
+        "y": 80,
+        "z": -80,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 3,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode1-scene7-pointer-complete-320x240.png",
+      "rgb_sha256": "7110231ba9a31f0a2e779d7e9079863e0d32235878263b528fd21191e413e180",
+      "state": {
+        "mode": 1,
+        "scene": 7,
+        "seed": 305419896,
+        "ticks": 4615,
+        "x": 502.119904,
+        "y": 70,
+        "z": -70,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 3,
+        "total": 3,
+        "complete": true,
+        "collisions": 75
+      }
+    },
+    {
+      "name": "mode1-scene8-opening-320x240.png",
+      "rgb_sha256": "783e19e2564e3b6371100309430b798b380bf0661ffaf0ab951bae4d26b118bc",
+      "state": {
+        "mode": 1,
+        "scene": 8,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 8,
+        "y": 80,
+        "z": -80,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene0-complete-320x240.png",
+      "rgb_sha256": "5db8f163f46fc54104bdb13a21e4b2e95e84d373b2136aba4bfc0ba276b4519e",
+      "state": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 2037,
+        "x": 5.503714,
+        "y": 2,
+        "z": 5.609988,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene0-keyboard-complete-320x240.png",
+      "rgb_sha256": "60701d97e4b77e2cb2d7fa2e855cdd1b92f8261e9560f2d86a4e2e843064629b",
+      "state": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 2034,
+        "x": 5.581454,
+        "y": 2,
+        "z": 5.62162,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene0-keyboard-middle-320x240.png",
+      "rgb_sha256": "364a006ed91ae51f8a5d214c8a714e6ac67bf4bbfa5d60157fab80017abe82b0",
+      "state": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 1017,
+        "x": 20.72221,
+        "y": 4,
+        "z": 21.472878,
+        "heading": 3.141593,
+        "pitch": 0,
+        "speed": 3,
+        "clearance": 0,
+        "collected": 3,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene0-middle-320x240.png",
+      "rgb_sha256": "01895d6085b78a8caf8116da37d8dcb3e582688b8eaea664c6a9018d0373b486",
+      "state": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 1018,
+        "x": 20.464743,
+        "y": 4,
+        "z": 21.499924,
+        "heading": 3.141567,
+        "pitch": 0,
+        "speed": 3,
+        "clearance": 0,
+        "collected": 3,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene0-opening-320x240.png",
+      "rgb_sha256": "d3bc504a1b9bbbe4a33c5c1c4448065982304683dc46474b955e9f803285d45f",
+      "state": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 0,
+        "x": 5.5,
+        "y": 2,
+        "z": 5.5,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene1-keyboard-complete-320x240.png",
+      "rgb_sha256": "f96e554c72f2a546f084d3e66779e037335ed56c0e0c7c263827c74f3375252b",
+      "state": {
+        "mode": 2,
+        "scene": 1,
+        "seed": 103,
+        "ticks": 3138,
+        "x": 5.549985,
+        "y": 2,
+        "z": 5.648428,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene1-keyboard-middle-320x240.png",
+      "rgb_sha256": "f1e3a51c383634e4d55016ee96d493fdd8e823f376ee48ce71cf5e8f50fc7a9f",
+      "state": {
+        "mode": 2,
+        "scene": 1,
+        "seed": 103,
+        "ticks": 1569,
+        "x": 27.441732,
+        "y": 6,
+        "z": 12.987982,
+        "heading": -1.570796,
+        "pitch": 0,
+        "speed": 3,
+        "clearance": 0,
+        "collected": 3,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene1-opening-320x240.png",
+      "rgb_sha256": "fa3a253c4a6359b42fbb58edc84b8c16fc30d4df67dd016b032d2eae314b46ce",
+      "state": {
+        "mode": 2,
+        "scene": 1,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5.5,
+        "y": 2,
+        "z": 5.5,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene1-pointer-complete-320x240.png",
+      "rgb_sha256": "04dcea49183e99c42c41e2c6ddfc9b9330602d91cd73af452841534b3e38b4f2",
+      "state": {
+        "mode": 2,
+        "scene": 1,
+        "seed": 103,
+        "ticks": 3815,
+        "x": 5.58472,
+        "y": 2,
+        "z": 5.584707,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene2-keyboard-complete-320x240.png",
+      "rgb_sha256": "30f121c45404ac3a5ad1c3e8b8b7459e97c1bdf8e48f3cd107795c2a39695526",
+      "state": {
+        "mode": 2,
+        "scene": 2,
+        "seed": 103,
+        "ticks": 4333,
+        "x": 5.637337,
+        "y": 2,
+        "z": 5.55054,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene2-keyboard-middle-320x240.png",
+      "rgb_sha256": "a790dd13a5b18caf257cbc933578b968cc7fa706dacfa94d33170dae5a887229",
+      "state": {
+        "mode": 2,
+        "scene": 2,
+        "seed": 103,
+        "ticks": 2166,
+        "x": 16.633345,
+        "y": 6,
+        "z": 21.201731,
+        "heading": 1.570796,
+        "pitch": 0,
+        "speed": 3,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene2-opening-320x240.png",
+      "rgb_sha256": "2fd76095d8f8d1ff43bec3e0a114fdd939101f0aff6e004e8e1eea795f362f9b",
+      "state": {
+        "mode": 2,
+        "scene": 2,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5.5,
+        "y": 2,
+        "z": 5.5,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene2-pointer-complete-320x240.png",
+      "rgb_sha256": "52b3c99307eb0a4a697ed08fb8336108b14b277d5cd22f1c460cb297b08b8585",
+      "state": {
+        "mode": 2,
+        "scene": 2,
+        "seed": 103,
+        "ticks": 5275,
+        "x": 5.499999,
+        "y": 2,
+        "z": 5.500004,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene3-keyboard-complete-320x240.png",
+      "rgb_sha256": "4518aa19a6205d89120989b7e655de4b6a440c638eb4dcfbb3a49d26cacfc5f6",
+      "state": {
+        "mode": 2,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 2557,
+        "x": 5.616598,
+        "y": 2,
+        "z": 5.5821,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene3-keyboard-middle-320x240.png",
+      "rgb_sha256": "064ebb7892771d562cdc0fe9d8f303df87ba5100cd2adb569c73aaf4e77ecbe0",
+      "state": {
+        "mode": 2,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 1278,
+        "x": 19.665609,
+        "y": 5,
+        "z": 24.476482,
+        "heading": 3.141593,
+        "pitch": 0,
+        "speed": 0.32132,
+        "clearance": 0,
+        "collected": 3,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene3-opening-320x240.png",
+      "rgb_sha256": "f3cc07a7d46b3100727d16ccd137845fea3d5ddde8703174b4209e44562fe0a5",
+      "state": {
+        "mode": 2,
+        "scene": 3,
+        "seed": 305419896,
+        "ticks": 0,
+        "x": 5.5,
+        "y": 2,
+        "z": 5.5,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "mode2-scene3-pointer-complete-320x240.png",
+      "rgb_sha256": "f6aae22ef6b5c2c4b412ecc463ec5ff891d275ad3076544a4e4a3362a21aafeb",
+      "state": {
+        "mode": 2,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 3027,
+        "x": 5.500001,
+        "y": 2,
+        "z": 5.500019,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 4,
+        "total": 4,
+        "complete": true,
+        "collisions": 0
+      }
+    }
+  ],
+  "native": [
+    {
+      "mode": 0,
+      "scene": 3,
+      "rgb_sha256": "5d2ce9fc40f67943f12e66893ed40c0f6d5ed66b7570abf66de14504f2ea0aa1"
+    },
+    {
+      "mode": 0,
+      "scene": 4,
+      "rgb_sha256": "ba2d5a6d961e564bf3921513d94ad17e379f9b436e16bba856d65eeea6fa4ce0"
+    },
+    {
+      "mode": 0,
+      "scene": 5,
+      "rgb_sha256": "9e7b999c9a920987b262b18a53280d94d1f18f8950985163b46ef7a60cffd957"
+    },
+    {
+      "mode": 0,
+      "scene": 6,
+      "rgb_sha256": "7755ac130fa9d898c2a772644cb3f0ed2b3a648823a869150d522e49cc2e5806"
+    },
+    {
+      "mode": 0,
+      "scene": 7,
+      "rgb_sha256": "966a5055799813d2e46bc819de1af41e34aff5cab098ef050ac9f22a0dc59e98"
+    },
+    {
+      "mode": 1,
+      "scene": 3,
+      "rgb_sha256": "6d78b4f274738b43a7f434d998304f95ab4c2d4c50bbad15b633b24ecd6ed9d7"
+    },
+    {
+      "mode": 1,
+      "scene": 4,
+      "rgb_sha256": "7626057eee331d49d8b463170f8a94043f54ccd9e63c0e282c41bee843e75371"
+    },
+    {
+      "mode": 1,
+      "scene": 5,
+      "rgb_sha256": "a3bc56470b5608e36c16318b6f5cb864b1c6685ca68fc7d0b37738d3d8e956c0"
+    },
+    {
+      "mode": 1,
+      "scene": 6,
+      "rgb_sha256": "879aae291df7000942586a4bb1b29fa53eed576961eff45609dbf2c9061359d9"
+    },
+    {
+      "mode": 1,
+      "scene": 7,
+      "rgb_sha256": "affadde227c0bd2feb6239e834f54bb179ec2eeb8b4066836705dd7ed5a290ae"
+    },
+    {
+      "mode": 1,
+      "scene": 8,
+      "rgb_sha256": "783e19e2564e3b6371100309430b798b380bf0661ffaf0ab951bae4d26b118bc"
+    },
+    {
+      "mode": 2,
+      "scene": 1,
+      "rgb_sha256": "fa3a253c4a6359b42fbb58edc84b8c16fc30d4df67dd016b032d2eae314b46ce"
+    },
+    {
+      "mode": 2,
+      "scene": 2,
+      "rgb_sha256": "2fd76095d8f8d1ff43bec3e0a114fdd939101f0aff6e004e8e1eea795f362f9b"
+    },
+    {
+      "mode": 2,
+      "scene": 3,
+      "rgb_sha256": "f3cc07a7d46b3100727d16ccd137845fea3d5ddde8703174b4209e44562fe0a5"
+    }
+  ],
+  "scope": "actual decoded320x240 RGB pixels and deterministic state; not compressed PNG byte identity or device timing"
+}

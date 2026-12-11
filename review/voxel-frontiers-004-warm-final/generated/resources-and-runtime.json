@@ -1,0 +1,1025 @@
+{
+  "cavern": {
+    "application": {
+      "bytes": 419648,
+      "sha256": "e7f4e6df96a0ac38f7eca2eb54ac7b971c34901a4b2a8f88b863c1ee07be6638",
+      "chip_id": 0,
+      "flash_mode": "dio",
+      "flash_mhz": 40,
+      "flash_bytes": 4194304,
+      "entry": 1074277916,
+      "segments": [
+        {
+          "address": 1061158944,
+          "bytes": 101228
+        },
+        {
+          "address": 1073470304,
+          "bytes": 17232
+        },
+        {
+          "address": 1074266112,
+          "bytes": 12588
+        },
+        {
+          "address": 1074593824,
+          "bytes": 238276
+        },
+        {
+          "address": 1074278700,
+          "bytes": 50216
+        }
+      ],
+      "checksums": "PASS"
+    },
+    "linked_resources": {
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 26016,
+        "mode_storage_bytes": 25932,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061165652
+      },
+      "allocated_sections": {
+        ".rtc_noinit": 16,
+        ".iram0.vectors": 1027,
+        ".iram0.text": 61775,
+        ".dram0.data": 17232,
+        ".dram0.bss": 8136,
+        ".flash.appdesc": 256,
+        ".flash.rodata": 100972,
+        ".flash.text": 238275,
+        ".iram0.text_end": 1
+      },
+      "elf_sha256": "cac9353daf92cd057aa251389d13eb60c4bf7ef83b99bb8c03c8301404b6a0c7",
+      "static_dram_bytes": 25368,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 36256,
+      "explicit_game_dma_and_task_stack_payload_bytes": 48544
+    },
+    "partitions": [
+      {
+        "name": "nvs",
+        "type": 1,
+        "subtype": 2,
+        "offset": 36864,
+        "bytes": 20480
+      },
+      {
+        "name": "otadata",
+        "type": 1,
+        "subtype": 0,
+        "offset": 57344,
+        "bytes": 8192
+      },
+      {
+        "name": "app0",
+        "type": 0,
+        "subtype": 16,
+        "offset": 65536,
+        "bytes": 1310720
+      },
+      {
+        "name": "app1",
+        "type": 0,
+        "subtype": 17,
+        "offset": 1376256,
+        "bytes": 1310720
+      },
+      {
+        "name": "spiffs",
+        "type": 1,
+        "subtype": 130,
+        "offset": 2686976,
+        "bytes": 1441792
+      },
+      {
+        "name": "coredump",
+        "type": 1,
+        "subtype": 3,
+        "offset": 4128768,
+        "bytes": 65536
+      }
+    ]
+  },
+  "browser": {
+    "required_files": 12,
+    "local_runtime_resources_checked": 34,
+    "documentation_links_allowed": 0,
+    "embedded_wasm": {
+      "bytes": 184815,
+      "sha256": "da694b2ba7ad437678c7b63322231e99dafdc06626f72acaeedabba10f55371e",
+      "function_count": 102,
+      "export_count": 32,
+      "memory": {
+        "initial_pages": 256,
+        "maximum_pages": 256,
+        "shared": false
+      }
+    },
+    "cavern_embedded_wasm": {
+      "bytes": 50371,
+      "sha256": "bf166da7a06094f52d9adf7861e6913855c286c5a8c5e19d553455d94dfbff15",
+      "function_count": 50,
+      "export_count": 20,
+      "memory": {
+        "initial_pages": 256,
+        "maximum_pages": 256,
+        "shared": false
+      }
+    },
+    "offline_static_path": "PASS; real extracted browser execution is a separate gate"
+  },
+  "firmware": {
+    "aviator": {
+      "bootloader": {
+        "bytes": 17536,
+        "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+        "chip_id": 0,
+        "flash_mode": "dio",
+        "flash_mhz": 40,
+        "flash_bytes": 4194304,
+        "entry": 1074267620,
+        "segments": [
+          {
+            "address": 1073676336,
+            "bytes": 1184
+          },
+          {
+            "address": 1074233344,
+            "bytes": 13232
+          },
+          {
+            "address": 1074267136,
+            "bytes": 3028
+          }
+        ],
+        "checksums": "PASS"
+      },
+      "application": {
+        "bytes": 439904,
+        "sha256": "63fcebc79ddd736e941719137846363c5722e80c8d6bc1301d581fdfe94c9824",
+        "chip_id": 0,
+        "flash_mode": "dio",
+        "flash_mhz": 40,
+        "flash_bytes": 4194304,
+        "entry": 1074277916,
+        "segments": [
+          {
+            "address": 1061158944,
+            "bytes": 103388
+          },
+          {
+            "address": 1073470304,
+            "bytes": 17236
+          },
+          {
+            "address": 1074266112,
+            "bytes": 10424
+          },
+          {
+            "address": 1074593824,
+            "bytes": 256372
+          },
+          {
+            "address": 1074276536,
+            "bytes": 52380
+          }
+        ],
+        "checksums": "PASS"
+      },
+      "partitions": [
+        {
+          "name": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": 36864,
+          "bytes": 20480
+        },
+        {
+          "name": "otadata",
+          "type": 1,
+          "subtype": 0,
+          "offset": 57344,
+          "bytes": 8192
+        },
+        {
+          "name": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": 65536,
+          "bytes": 1310720
+        },
+        {
+          "name": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": 1376256,
+          "bytes": 1310720
+        },
+        {
+          "name": "spiffs",
+          "type": 1,
+          "subtype": 130,
+          "offset": 2686976,
+          "bytes": 1441792
+        },
+        {
+          "name": "coredump",
+          "type": 1,
+          "subtype": 3,
+          "offset": 4128768,
+          "bytes": 65536
+        }
+      ],
+      "application_partition_free_bytes": 870816,
+      "elf": {
+        "machine": "Xtensa",
+        "class_bits": 32,
+        "bytes": 13190616,
+        "sha256": "e160c71b662d4c9d21ad3bc0bc9804f57a0d184fe4fc93a9545217064818aad2",
+        "sections": {
+          ".rtc.text": {
+            "bytes": 0,
+            "address": 1074528256,
+            "type": 1,
+            "flags": 1
+          },
+          ".rtc.dummy": {
+            "bytes": 0,
+            "address": 1073217536,
+            "type": 1,
+            "flags": 1
+          },
+          ".rtc.force_fast": {
+            "bytes": 0,
+            "address": 1073217536,
+            "type": 1,
+            "flags": 1
+          },
+          ".rtc_noinit": {
+            "bytes": 16,
+            "address": 1342177792,
+            "type": 8,
+            "flags": 3
+          },
+          ".rtc.force_slow": {
+            "bytes": 0,
+            "address": 1342177808,
+            "type": 1,
+            "flags": 1
+          },
+          ".iram0.vectors": {
+            "bytes": 1027,
+            "address": 1074266112,
+            "type": 1,
+            "flags": 6
+          },
+          ".iram0.text": {
+            "bytes": 61775,
+            "address": 1074267140,
+            "type": 1,
+            "flags": 6
+          },
+          ".dram0.data": {
+            "bytes": 17236,
+            "address": 1073470304,
+            "type": 1,
+            "flags": 3
+          },
+          ".dram0.bss": {
+            "bytes": 8080,
+            "address": 1073487544,
+            "type": 8,
+            "flags": 3
+          },
+          ".flash.appdesc": {
+            "bytes": 256,
+            "address": 1061158944,
+            "type": 1,
+            "flags": 2
+          },
+          ".flash.rodata": {
+            "bytes": 103132,
+            "address": 1061159200,
+            "type": 1,
+            "flags": 3
+          },
+          ".flash.rodata_noload": {
+            "bytes": 0,
+            "address": 1061262332,
+            "type": 1,
+            "flags": 1
+          },
+          ".flash.text": {
+            "bytes": 256371,
+            "address": 1074593824,
+            "type": 1,
+            "flags": 6
+          },
+          ".iram0.text_end": {
+            "bytes": 1,
+            "address": 1074328915,
+            "type": 8,
+            "flags": 3
+          },
+          ".iram0.data": {
+            "bytes": 0,
+            "address": 1074328916,
+            "type": 1,
+            "flags": 1
+          },
+          ".iram0.bss": {
+            "bytes": 0,
+            "address": 1074328916,
+            "type": 1,
+            "flags": 1
+          },
+          ".dram0.heap_start": {
+            "bytes": 0,
+            "address": 1073495624,
+            "type": 1,
+            "flags": 1
+          }
+        },
+        "resource_facts": {
+          "compiler_sizeof": {
+            "magic": 1413959217,
+            "version": 1,
+            "mode": 0,
+            "engine_bytes": 109008,
+            "mode_storage_bytes": 108624,
+            "dma_strip_bytes": 5120,
+            "dma_strip_count": 2,
+            "worker_stack_bytes": 4096,
+            "loop_stack_bytes": 8192,
+            "touch_queue_bytes": 384,
+            "elf_section": ".flash.rodata",
+            "elf_section_flags": 3,
+            "address": 1061168124
+          },
+          "allocated_sections": {
+            ".rtc_noinit": 16,
+            ".iram0.vectors": 1027,
+            ".iram0.text": 61775,
+            ".dram0.data": 17236,
+            ".dram0.bss": 8080,
+            ".flash.appdesc": 256,
+            ".flash.rodata": 103132,
+            ".flash.text": 256371,
+            ".iram0.text_end": 1
+          },
+          "static_dram_bytes": 25316,
+          "iram_sections_bytes": 62803,
+          "startup_game_allocations_bytes": 119248,
+          "explicit_game_dma_and_task_stack_payload_bytes": 131536
+        }
+      },
+      "resources": {
+        "format": 1,
+        "elf_sha256": "e160c71b662d4c9d21ad3bc0bc9804f57a0d184fe4fc93a9545217064818aad2",
+        "target": "classic ESP32 / Xtensa ELF32",
+        "compiler_sizeof": {
+          "magic": 1413959217,
+          "version": 1,
+          "mode": 0,
+          "engine_bytes": 109008,
+          "mode_storage_bytes": 108624,
+          "dma_strip_bytes": 5120,
+          "dma_strip_count": 2,
+          "worker_stack_bytes": 4096,
+          "loop_stack_bytes": 8192,
+          "touch_queue_bytes": 384,
+          "elf_section": ".flash.rodata",
+          "elf_section_flags": 3,
+          "address": 1061168124
+        },
+        "static_dram_bytes": 25316,
+        "iram_sections_bytes": 62803,
+        "startup_game_allocations_bytes": 119248,
+        "explicit_game_dma_and_task_stack_payload_bytes": 131536,
+        "allocated_sections": {
+          ".rtc_noinit": 16,
+          ".iram0.vectors": 1027,
+          ".iram0.text": 61775,
+          ".dram0.data": 17236,
+          ".dram0.bss": 8080,
+          ".flash.appdesc": 256,
+          ".flash.rodata": 103132,
+          ".flash.text": 256371,
+          ".iram0.text_end": 1
+        },
+        "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+        "additional_runtime_costs": [
+          "RTOS task control blocks and worker semaphore",
+          "Arduino/ESP-IDF and peripheral driver allocations",
+          "LovyanGFX SPI DMA descriptors and driver state",
+          "allocator alignment/metadata and maximum simultaneous temporary storage"
+        ],
+        "physical_operations": []
+      },
+      "flash_layout": {
+        "4096": "bootloader.bin",
+        "32768": "partitions.bin",
+        "57344": "boot_app0.bin",
+        "65536": "firmware.bin"
+      }
+    },
+    "sideworld": {
+      "bootloader": {
+        "bytes": 17536,
+        "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+        "chip_id": 0,
+        "flash_mode": "dio",
+        "flash_mhz": 40,
+        "flash_bytes": 4194304,
+        "entry": 1074267620,
+        "segments": [
+          {
+            "address": 1073676336,
+            "bytes": 1184
+          },
+          {
+            "address": 1074233344,
+            "bytes": 13232
+          },
+          {
+            "address": 1074267136,
+            "bytes": 3028
+          }
+        ],
+        "checksums": "PASS"
+      },
+      "application": {
+        "bytes": 448064,
+        "sha256": "a3ffcff4c2c3cc178769d5aa97705a55dac08c35b50553ff30573298546c0693",
+        "chip_id": 0,
+        "flash_mode": "dio",
+        "flash_mhz": 40,
+        "flash_bytes": 4194304,
+        "entry": 1074277916,
+        "segments": [
+          {
+            "address": 1061158944,
+            "bytes": 102788
+          },
+          {
+            "address": 1073470304,
+            "bytes": 17236
+          },
+          {
+            "address": 1074266112,
+            "bytes": 11024
+          },
+          {
+            "address": 1074593824,
+            "bytes": 265132
+          },
+          {
+            "address": 1074277136,
+            "bytes": 51780
+          }
+        ],
+        "checksums": "PASS"
+      },
+      "partitions": [
+        {
+          "name": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": 36864,
+          "bytes": 20480
+        },
+        {
+          "name": "otadata",
+          "type": 1,
+          "subtype": 0,
+          "offset": 57344,
+          "bytes": 8192
+        },
+        {
+          "name": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": 65536,
+          "bytes": 1310720
+        },
+        {
+          "name": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": 1376256,
+          "bytes": 1310720
+        },
+        {
+          "name": "spiffs",
+          "type": 1,
+          "subtype": 130,
+          "offset": 2686976,
+          "bytes": 1441792
+        },
+        {
+          "name": "coredump",
+          "type": 1,
+          "subtype": 3,
+          "offset": 4128768,
+          "bytes": 65536
+        }
+      ],
+      "application_partition_free_bytes": 862656,
+      "elf": {
+        "machine": "Xtensa",
+        "class_bits": 32,
+        "bytes": 13299564,
+        "sha256": "104be31e590da6f85ef2ebaf7d95e4377691fb584c3fa1d3fa782c33141f7d7a",
+        "sections": {
+          ".rtc.text": {
+            "bytes": 0,
+            "address": 1074528256,
+            "type": 1,
+            "flags": 1
+          },
+          ".rtc.dummy": {
+            "bytes": 0,
+            "address": 1073217536,
+            "type": 1,
+            "flags": 1
+          },
+          ".rtc.force_fast": {
+            "bytes": 0,
+            "address": 1073217536,
+            "type": 1,
+            "flags": 1
+          },
+          ".rtc_noinit": {
+            "bytes": 16,
+            "address": 1342177792,
+            "type": 8,
+            "flags": 3
+          },
+          ".rtc.force_slow": {
+            "bytes": 0,
+            "address": 1342177808,
+            "type": 1,
+            "flags": 1
+          },
+          ".iram0.vectors": {
+            "bytes": 1027,
+            "address": 1074266112,
+            "type": 1,
+            "flags": 6
+          },
+          ".iram0.text": {
+            "bytes": 61775,
+            "address": 1074267140,
+            "type": 1,
+            "flags": 6
+          },
+          ".dram0.data": {
+            "bytes": 17236,
+            "address": 1073470304,
+            "type": 1,
+            "flags": 3
+          },
+          ".dram0.bss": {
+            "bytes": 8080,
+            "address": 1073487544,
+            "type": 8,
+            "flags": 3
+          },
+          ".flash.appdesc": {
+            "bytes": 256,
+            "address": 1061158944,
+            "type": 1,
+            "flags": 2
+          },
+          ".flash.rodata": {
+            "bytes": 102532,
+            "address": 1061159200,
+            "type": 1,
+            "flags": 3
+          },
+          ".flash.rodata_noload": {
+            "bytes": 0,
+            "address": 1061261732,
+            "type": 1,
+            "flags": 1
+          },
+          ".flash.text": {
+            "bytes": 265131,
+            "address": 1074593824,
+            "type": 1,
+            "flags": 6
+          },
+          ".iram0.text_end": {
+            "bytes": 1,
+            "address": 1074328915,
+            "type": 8,
+            "flags": 3
+          },
+          ".iram0.data": {
+            "bytes": 0,
+            "address": 1074328916,
+            "type": 1,
+            "flags": 1
+          },
+          ".iram0.bss": {
+            "bytes": 0,
+            "address": 1074328916,
+            "type": 1,
+            "flags": 1
+          },
+          ".dram0.heap_start": {
+            "bytes": 0,
+            "address": 1073495624,
+            "type": 1,
+            "flags": 1
+          }
+        },
+        "resource_facts": {
+          "compiler_sizeof": {
+            "magic": 1413959217,
+            "version": 1,
+            "mode": 1,
+            "engine_bytes": 27936,
+            "mode_storage_bytes": 27608,
+            "dma_strip_bytes": 5120,
+            "dma_strip_count": 2,
+            "worker_stack_bytes": 4096,
+            "loop_stack_bytes": 8192,
+            "touch_queue_bytes": 384,
+            "elf_section": ".flash.rodata",
+            "elf_section_flags": 3,
+            "address": 1061164932
+          },
+          "allocated_sections": {
+            ".rtc_noinit": 16,
+            ".iram0.vectors": 1027,
+            ".iram0.text": 61775,
+            ".dram0.data": 17236,
+            ".dram0.bss": 8080,
+            ".flash.appdesc": 256,
+            ".flash.rodata": 102532,
+            ".flash.text": 265131,
+            ".iram0.text_end": 1
+          },
+          "static_dram_bytes": 25316,
+          "iram_sections_bytes": 62803,
+          "startup_game_allocations_bytes": 38176,
+          "explicit_game_dma_and_task_stack_payload_bytes": 50464
+        }
+      },
+      "resources": {
+        "format": 1,
+        "elf_sha256": "104be31e590da6f85ef2ebaf7d95e4377691fb584c3fa1d3fa782c33141f7d7a",
+        "target": "classic ESP32 / Xtensa ELF32",
+        "compiler_sizeof": {
+          "magic": 1413959217,
+          "version": 1,
+          "mode": 1,
+          "engine_bytes": 27936,
+          "mode_storage_bytes": 27608,
+          "dma_strip_bytes": 5120,
+          "dma_strip_count": 2,
+          "worker_stack_bytes": 4096,
+          "loop_stack_bytes": 8192,
+          "touch_queue_bytes": 384,
+          "elf_section": ".flash.rodata",
+          "elf_section_flags": 3,
+          "address": 1061164932
+        },
+        "static_dram_bytes": 25316,
+        "iram_sections_bytes": 62803,
+        "startup_game_allocations_bytes": 38176,
+        "explicit_game_dma_and_task_stack_payload_bytes": 50464,
+        "allocated_sections": {
+          ".rtc_noinit": 16,
+          ".iram0.vectors": 1027,
+          ".iram0.text": 61775,
+          ".dram0.data": 17236,
+          ".dram0.bss": 8080,
+          ".flash.appdesc": 256,
+          ".flash.rodata": 102532,
+          ".flash.text": 265131,
+          ".iram0.text_end": 1
+        },
+        "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+        "additional_runtime_costs": [
+          "RTOS task control blocks and worker semaphore",
+          "Arduino/ESP-IDF and peripheral driver allocations",
+          "LovyanGFX SPI DMA descriptors and driver state",
+          "allocator alignment/metadata and maximum simultaneous temporary storage"
+        ],
+        "physical_operations": []
+      },
+      "flash_layout": {
+        "4096": "bootloader.bin",
+        "32768": "partitions.bin",
+        "57344": "boot_app0.bin",
+        "65536": "firmware.bin"
+      }
+    },
+    "isometric": {
+      "bootloader": {
+        "bytes": 17536,
+        "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+        "chip_id": 0,
+        "flash_mode": "dio",
+        "flash_mhz": 40,
+        "flash_bytes": 4194304,
+        "entry": 1074267620,
+        "segments": [
+          {
+            "address": 1073676336,
+            "bytes": 1184
+          },
+          {
+            "address": 1074233344,
+            "bytes": 13232
+          },
+          {
+            "address": 1074267136,
+            "bytes": 3028
+          }
+        ],
+        "checksums": "PASS"
+      },
+      "application": {
+        "bytes": 423728,
+        "sha256": "133c48c30f905dddaf3b73597ac3aca535bed3d51f59ef0cbc6a412c46548f0f",
+        "chip_id": 0,
+        "flash_mode": "dio",
+        "flash_mhz": 40,
+        "flash_bytes": 4194304,
+        "entry": 1074277916,
+        "segments": [
+          {
+            "address": 1061158944,
+            "bytes": 100996
+          },
+          {
+            "address": 1073470304,
+            "bytes": 17236
+          },
+          {
+            "address": 1074266112,
+            "bytes": 12816
+          },
+          {
+            "address": 1074593824,
+            "bytes": 242588
+          },
+          {
+            "address": 1074278928,
+            "bytes": 49988
+          }
+        ],
+        "checksums": "PASS"
+      },
+      "partitions": [
+        {
+          "name": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": 36864,
+          "bytes": 20480
+        },
+        {
+          "name": "otadata",
+          "type": 1,
+          "subtype": 0,
+          "offset": 57344,
+          "bytes": 8192
+        },
+        {
+          "name": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": 65536,
+          "bytes": 1310720
+        },
+        {
+          "name": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": 1376256,
+          "bytes": 1310720
+        },
+        {
+          "name": "spiffs",
+          "type": 1,
+          "subtype": 130,
+          "offset": 2686976,
+          "bytes": 1441792
+        },
+        {
+          "name": "coredump",
+          "type": 1,
+          "subtype": 3,
+          "offset": 4128768,
+          "bytes": 65536
+        }
+      ],
+      "application_partition_free_bytes": 886992,
+      "elf": {
+        "machine": "Xtensa",
+        "class_bits": 32,
+        "bytes": 12990328,
+        "sha256": "fe7f7fa58c6db2ddcd52f2ac68f2b2cef2a10ca4ee107c20d436c45f45c96300",
+        "sections": {
+          ".rtc.text": {
+            "bytes": 0,
+            "address": 1074528256,
+            "type": 1,
+            "flags": 1
+          },
+          ".rtc.dummy": {
+            "bytes": 0,
+            "address": 1073217536,
+            "type": 1,
+            "flags": 1
+          },
+          ".rtc.force_fast": {
+            "bytes": 0,
+            "address": 1073217536,
+            "type": 1,
+            "flags": 1
+          },
+          ".rtc_noinit": {
+            "bytes": 16,
+            "address": 1342177792,
+            "type": 8,
+            "flags": 3
+          },
+          ".rtc.force_slow": {
+            "bytes": 0,
+            "address": 1342177808,
+            "type": 1,
+            "flags": 1
+          },
+          ".iram0.vectors": {
+            "bytes": 1027,
+            "address": 1074266112,
+            "type": 1,
+            "flags": 6
+          },
+          ".iram0.text": {
+            "bytes": 61775,
+            "address": 1074267140,
+            "type": 1,
+            "flags": 6
+          },
+          ".dram0.data": {
+            "bytes": 17236,
+            "address": 1073470304,
+            "type": 1,
+            "flags": 3
+          },
+          ".dram0.bss": {
+            "bytes": 8080,
+            "address": 1073487544,
+            "type": 8,
+            "flags": 3
+          },
+          ".flash.appdesc": {
+            "bytes": 256,
+            "address": 1061158944,
+            "type": 1,
+            "flags": 2
+          },
+          ".flash.rodata": {
+            "bytes": 100740,
+            "address": 1061159200,
+            "type": 1,
+            "flags": 3
+          },
+          ".flash.rodata_noload": {
+            "bytes": 0,
+            "address": 1061259940,
+            "type": 1,
+            "flags": 1
+          },
+          ".flash.text": {
+            "bytes": 242587,
+            "address": 1074593824,
+            "type": 1,
+            "flags": 6
+          },
+          ".iram0.text_end": {
+            "bytes": 1,
+            "address": 1074328915,
+            "type": 8,
+            "flags": 3
+          },
+          ".iram0.data": {
+            "bytes": 0,
+            "address": 1074328916,
+            "type": 1,
+            "flags": 1
+          },
+          ".iram0.bss": {
+            "bytes": 0,
+            "address": 1074328916,
+            "type": 1,
+            "flags": 1
+          },
+          ".dram0.heap_start": {
+            "bytes": 0,
+            "address": 1073495624,
+            "type": 1,
+            "flags": 1
+          }
+        },
+        "resource_facts": {
+          "compiler_sizeof": {
+            "magic": 1413959217,
+            "version": 1,
+            "mode": 2,
+            "engine_bytes": 10840,
+            "mode_storage_bytes": 10512,
+            "dma_strip_bytes": 5120,
+            "dma_strip_count": 2,
+            "worker_stack_bytes": 4096,
+            "loop_stack_bytes": 8192,
+            "touch_queue_bytes": 384,
+            "elf_section": ".flash.rodata",
+            "elf_section_flags": 3,
+            "address": 1061165884
+          },
+          "allocated_sections": {
+            ".rtc_noinit": 16,
+            ".iram0.vectors": 1027,
+            ".iram0.text": 61775,
+            ".dram0.data": 17236,
+            ".dram0.bss": 8080,
+            ".flash.appdesc": 256,
+            ".flash.rodata": 100740,
+            ".flash.text": 242587,
+            ".iram0.text_end": 1
+          },
+          "static_dram_bytes": 25316,
+          "iram_sections_bytes": 62803,
+          "startup_game_allocations_bytes": 21080,
+          "explicit_game_dma_and_task_stack_payload_bytes": 33368
+        }
+      },
+      "resources": {
+        "format": 1,
+        "elf_sha256": "fe7f7fa58c6db2ddcd52f2ac68f2b2cef2a10ca4ee107c20d436c45f45c96300",
+        "target": "classic ESP32 / Xtensa ELF32",
+        "compiler_sizeof": {
+          "magic": 1413959217,
+          "version": 1,
+          "mode": 2,
+          "engine_bytes": 10840,
+          "mode_storage_bytes": 10512,
+          "dma_strip_bytes": 5120,
+          "dma_strip_count": 2,
+          "worker_stack_bytes": 4096,
+          "loop_stack_bytes": 8192,
+          "touch_queue_bytes": 384,
+          "elf_section": ".flash.rodata",
+          "elf_section_flags": 3,
+          "address": 1061165884
+        },
+        "static_dram_bytes": 25316,
+        "iram_sections_bytes": 62803,
+        "startup_game_allocations_bytes": 21080,
+        "explicit_game_dma_and_task_stack_payload_bytes": 33368,
+        "allocated_sections": {
+          ".rtc_noinit": 16,
+          ".iram0.vectors": 1027,
+          ".iram0.text": 61775,
+          ".dram0.data": 17236,
+          ".dram0.bss": 8080,
+          ".flash.appdesc": 256,
+          ".flash.rodata": 100740,
+          ".flash.text": 242587,
+          ".iram0.text_end": 1
+        },
+        "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+        "additional_runtime_costs": [
+          "RTOS task control blocks and worker semaphore",
+          "Arduino/ESP-IDF and peripheral driver allocations",
+          "LovyanGFX SPI DMA descriptors and driver state",
+          "allocator alignment/metadata and maximum simultaneous temporary storage"
+        ],
+        "physical_operations": []
+      },
+      "flash_layout": {
+        "4096": "bootloader.bin",
+        "32768": "partitions.bin",
+        "57344": "boot_app0.bin",
+        "65536": "firmware.bin"
+      }
+    }
+  }
+}

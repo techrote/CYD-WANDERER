@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "product_commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+  "product_tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+  "run_id": 48692383645,
+  "jobs_passed": 15,
+  "review_workflow_commit": "5aab9350596d428e59e5413771addf5aa327779c",
+  "utc": "2026-12-11T01:56:57Z",
+  "qualified_fallback": "f64a370c22f233f34c713420aed079364655c328",
+  "owner_files": {
+    "browser": 856,
+    "firmware": 43,
+    "cavern": 74
+  },
+  "warm_only_research_views_exact": 8,
+  "normal_extracted_firefox_wasm_views_exact": 8,
+  "browser_clock": "CONTROLLED ACCELERATED fixed-step ordinary DOM replay; NOT real-time RAF",
+  "geometry_controls_service_unchanged_from_f64": true,
+  "firmware_or_wasm_recompiled_by_this_reviewer": false,
+  "physical_acceptance": "NOT RUN",
+  "physical_operations": []
+}

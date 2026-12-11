@@ -1,0 +1,14 @@
+{
+  "product_commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+  "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+  "qualified_fallback": "f64a370c22f233f34c713420aed079364655c328",
+  "changed_files": [
+    "experiments/voxel-frontiers-003/README.md",
+    "experiments/voxel-frontiers-003/cavern/cavern.cpp",
+    "experiments/voxel-frontiers-003/docs/continuation-004/RECOVERY.json",
+    "experiments/voxel-frontiers-003/docs/continuation-004/WARM-LOWER-FLOOR.md",
+    "experiments/voxel-frontiers-003/tools/build_media.py"
+  ],
+  "workflow_and_tests_unchanged": true,
+  "physical_operations": []
+}

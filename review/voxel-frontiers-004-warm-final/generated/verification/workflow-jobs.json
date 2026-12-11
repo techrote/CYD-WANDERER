@@ -1,0 +1,1977 @@
+{
+  "total_count": 15,
+  "jobs": [
+    {
+      "id": 149670817908,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2RNwdA",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149670817908",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149670817908",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:42:55Z",
+      "started_at": "2026-12-11T01:42:57Z",
+      "completed_at": "2026-12-11T01:44:41Z",
+      "name": "firmware",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:42:58Z",
+          "completed_at": "2026-12-11T01:42:59Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:42:59Z",
+          "completed_at": "2026-12-11T01:43:00Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:43:00Z",
+          "completed_at": "2026-12-11T01:43:00Z"
+        },
+        {
+          "name": "Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:43:00Z",
+          "completed_at": "2026-12-11T01:43:07Z"
+        },
+        {
+          "name": "Run python -m pip install platformio==6.1.18",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:43:07Z",
+          "completed_at": "2026-12-11T01:43:13Z"
+        },
+        {
+          "name": "Compile three separate stock classic ESP32 images",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:43:13Z",
+          "completed_at": "2026-12-11T01:44:34Z"
+        },
+        {
+          "name": "Bounded cave target-object resource feasibility, explicitly not fourth firmware",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:44:34Z",
+          "completed_at": "2026-12-11T01:44:34Z"
+        },
+        {
+          "name": "Inspect actual Xtensa arithmetic and static stack metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:44:34Z",
+          "completed_at": "2026-12-11T01:44:37Z"
+        },
+        {
+          "name": "Print target-owned resource descriptors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:44:37Z",
+          "completed_at": "2026-12-11T01:44:37Z"
+        },
+        {
+          "name": "Retain pinned OTA selection bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:44:37Z",
+          "completed_at": "2026-12-11T01:44:37Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:44:37Z",
+          "completed_at": "2026-12-11T01:44:40Z"
+        },
+        {
+          "name": "Post Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-11T01:44:40Z",
+          "completed_at": "2026-12-11T01:44:40Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T01:44:40Z",
+          "completed_at": "2026-12-11T01:44:40Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-11T01:44:40Z",
+          "completed_at": "2026-12-11T01:44:40Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-11T01:44:40Z",
+          "completed_at": "2026-12-11T01:44:40Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149670817908",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208369,
+      "runner_name": "GitHub Actions 1000208369",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149670818250,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2RNxyg",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149670818250",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149670818250",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:42:55Z",
+      "started_at": "2026-12-11T01:42:57Z",
+      "completed_at": "2026-12-11T01:43:32Z",
+      "name": "lineage",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:42:58Z",
+          "completed_at": "2026-12-11T01:42:59Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:42:59Z",
+          "completed_at": "2026-12-11T01:43:00Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:43:00Z",
+          "completed_at": "2026-12-11T01:43:01Z"
+        },
+        {
+          "name": "Complete retained 002 source inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:43:01Z",
+          "completed_at": "2026-12-11T01:43:01Z"
+        },
+        {
+          "name": "Protected baseline, original004, donor pins and original001 archive custody",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:43:01Z",
+          "completed_at": "2026-12-11T01:43:26Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:43:26Z",
+          "completed_at": "2026-12-11T01:43:30Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:43:30Z",
+          "completed_at": "2026-12-11T01:43:30Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-11T01:43:30Z",
+          "completed_at": "2026-12-11T01:43:30Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-11T01:43:30Z",
+          "completed_at": "2026-12-11T01:43:30Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149670818250",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208370,
+      "runner_name": "GitHub Actions 1000208370",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149670818311,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2RNyBw",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149670818311",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149670818311",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:42:55Z",
+      "started_at": "2026-12-11T01:42:58Z",
+      "completed_at": "2026-12-11T01:43:20Z",
+      "name": "threading",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:42:59Z",
+          "completed_at": "2026-12-11T01:43:00Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:43:00Z",
+          "completed_at": "2026-12-11T01:43:03Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:43:03Z",
+          "completed_at": "2026-12-11T01:43:03Z"
+        },
+        {
+          "name": "Actual concurrent Engine projection and row spans, plus ThreadSanitizer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:43:03Z",
+          "completed_at": "2026-12-11T01:43:18Z"
+        },
+        {
+          "name": "Independent Clang runtime when GCC TSan cannot start",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:43:18Z",
+          "completed_at": "2026-12-11T01:43:18Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:43:18Z",
+          "completed_at": "2026-12-11T01:43:19Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:43:19Z",
+          "completed_at": "2026-12-11T01:43:19Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-11T01:43:19Z",
+          "completed_at": "2026-12-11T01:43:19Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-11T01:43:19Z",
+          "completed_at": "2026-12-11T01:43:19Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149670818311",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208371,
+      "runner_name": "GitHub Actions 1000208371",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149670818411,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2RNyaw",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149670818411",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149670818411",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:42:55Z",
+      "started_at": "2026-12-11T01:42:58Z",
+      "completed_at": "2026-12-11T01:46:07Z",
+      "name": "sanitize",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:42:59Z",
+          "completed_at": "2026-12-11T01:43:01Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:43:01Z",
+          "completed_at": "2026-12-11T01:43:06Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:43:06Z",
+          "completed_at": "2026-12-11T01:43:07Z"
+        },
+        {
+          "name": "Address, undefined behavior and float-cast checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:43:07Z",
+          "completed_at": "2026-12-11T01:46:03Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:46:03Z",
+          "completed_at": "2026-12-11T01:46:05Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:46:05Z",
+          "completed_at": "2026-12-11T01:46:05Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:46:05Z",
+          "completed_at": "2026-12-11T01:46:05Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:46:05Z",
+          "completed_at": "2026-12-11T01:46:05Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149670818411",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208372,
+      "runner_name": "GitHub Actions 1000208372",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149670818477,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2RNyrQ",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149670818477",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149670818477",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:42:55Z",
+      "started_at": "2026-12-11T01:42:58Z",
+      "completed_at": "2026-12-11T01:45:37Z",
+      "name": "native",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:42:59Z",
+          "completed_at": "2026-12-11T01:43:01Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:43:01Z",
+          "completed_at": "2026-12-11T01:43:05Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:43:05Z",
+          "completed_at": "2026-12-11T01:43:05Z"
+        },
+        {
+          "name": "Native campaigns, original routes, and actual adapter witnesses",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:43:05Z",
+          "completed_at": "2026-12-11T01:44:16Z"
+        },
+        {
+          "name": "Genuine final003 journals retain exact safe checkpoints in Crown Return",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:44:16Z",
+          "completed_at": "2026-12-11T01:44:17Z"
+        },
+        {
+          "name": "Install native visual review dependency",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:44:17Z",
+          "completed_at": "2026-12-11T01:44:20Z"
+        },
+        {
+          "name": "Actual native RGB565 visual review",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:44:20Z",
+          "completed_at": "2026-12-11T01:44:21Z"
+        },
+        {
+          "name": "Matched twenty-one-scene phase benchmarks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:44:21Z",
+          "completed_at": "2026-12-11T01:44:36Z"
+        },
+        {
+          "name": "Isolated Sideworld rolling coverage comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:44:36Z",
+          "completed_at": "2026-12-11T01:44:57Z"
+        },
+        {
+          "name": "Exact retained-source Aviator stripe comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:44:57Z",
+          "completed_at": "2026-12-11T01:45:01Z"
+        },
+        {
+          "name": "Exact retained-source cave ray setup and full-work paired projection comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:45:01Z",
+          "completed_at": "2026-12-11T01:45:21Z"
+        },
+        {
+          "name": "Independent Mesa row-cache comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-11T01:45:21Z",
+          "completed_at": "2026-12-11T01:45:29Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-11T01:45:29Z",
+          "completed_at": "2026-12-11T01:45:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-11T01:45:34Z",
+          "completed_at": "2026-12-11T01:45:34Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-11T01:45:34Z",
+          "completed_at": "2026-12-11T01:45:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-11T01:45:34Z",
+          "completed_at": "2026-12-11T01:45:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149670818477",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208373,
+      "runner_name": "GitHub Actions 1000208373",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149672055965,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2SZUnQ",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149672055965",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149672055965",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:45:37Z",
+      "started_at": "2026-12-11T01:45:40Z",
+      "completed_at": "2026-12-11T01:46:41Z",
+      "name": "cavern-research",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:45:40Z",
+          "completed_at": "2026-12-11T01:45:43Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:45:43Z",
+          "completed_at": "2026-12-11T01:45:47Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:45:47Z",
+          "completed_at": "2026-12-11T01:45:48Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:45:48Z",
+          "completed_at": "2026-12-11T01:45:49Z"
+        },
+        {
+          "name": "Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:45:49Z",
+          "completed_at": "2026-12-11T01:45:54Z"
+        },
+        {
+          "name": "Actual board adapter and alternating NVS transport with peripheral doubles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:45:54Z",
+          "completed_at": "2026-12-11T01:46:02Z"
+        },
+        {
+          "name": "Address, undefined, float-cast and leak sanitizer qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:46:02Z",
+          "completed_at": "2026-12-11T01:46:08Z"
+        },
+        {
+          "name": "Run python -m pip install platformio==6.1.18",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:46:08Z",
+          "completed_at": "2026-12-11T01:46:15Z"
+        },
+        {
+          "name": "Compile optional separate classic ESP32 research image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:46:15Z",
+          "completed_at": "2026-12-11T01:46:36Z"
+        },
+        {
+          "name": "Inspect actual old/new Xtensa objects and per-function stack frames",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:46:36Z",
+          "completed_at": "2026-12-11T01:46:36Z"
+        },
+        {
+          "name": "Reject rechecksummed application/ELF mismatches",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:46:36Z",
+          "completed_at": "2026-12-11T01:46:36Z"
+        },
+        {
+          "name": "Package exact source, components, linked resources and software witnesses",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-11T01:46:36Z",
+          "completed_at": "2026-12-11T01:46:37Z"
+        },
+        {
+          "name": "Fresh independent Git, image, partition, ELF, source and archive verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-11T01:46:37Z",
+          "completed_at": "2026-12-11T01:46:38Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-11T01:46:38Z",
+          "completed_at": "2026-12-11T01:46:39Z"
+        },
+        {
+          "name": "Post Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-11T01:46:39Z",
+          "completed_at": "2026-12-11T01:46:39Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-11T01:46:39Z",
+          "completed_at": "2026-12-11T01:46:39Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-11T01:46:39Z",
+          "completed_at": "2026-12-11T01:46:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-11T01:46:39Z",
+          "completed_at": "2026-12-11T01:46:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149672055965",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208412,
+      "runner_name": "GitHub Actions 1000208412",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149672055978,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2SZUqg",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149672055978",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149672055978",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:45:37Z",
+      "started_at": "2026-12-11T01:45:40Z",
+      "completed_at": "2026-12-11T01:47:57Z",
+      "name": "media",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:45:41Z",
+          "completed_at": "2026-12-11T01:45:44Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:45:44Z",
+          "completed_at": "2026-12-11T01:45:48Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:45:48Z",
+          "completed_at": "2026-12-11T01:45:49Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:45:49Z",
+          "completed_at": "2026-12-11T01:45:52Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:45:52Z",
+          "completed_at": "2026-12-11T01:45:55Z"
+        },
+        {
+          "name": "Native image and movie tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:45:55Z",
+          "completed_at": "2026-12-11T01:46:28Z"
+        },
+        {
+          "name": "Reject stale measurement sources and changed raw data",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:46:28Z",
+          "completed_at": "2026-12-11T01:46:29Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:46:29Z",
+          "completed_at": "2026-12-11T01:46:30Z"
+        },
+        {
+          "name": "Actual ordinary-input films, camera comparisons and source-bound media",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:46:30Z",
+          "completed_at": "2026-12-11T01:47:50Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:47:50Z",
+          "completed_at": "2026-12-11T01:47:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-11T01:47:53Z",
+          "completed_at": "2026-12-11T01:47:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-11T01:47:53Z",
+          "completed_at": "2026-12-11T01:47:54Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T01:47:54Z",
+          "completed_at": "2026-12-11T01:47:54Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149672055978",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208414,
+      "runner_name": "GitHub Actions 1000208414",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149672056029,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2SZU3Q",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149672056029",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149672056029",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:45:37Z",
+      "started_at": "2026-12-11T01:45:40Z",
+      "completed_at": "2026-12-11T01:48:45Z",
+      "name": "browser (firefox)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:45:41Z",
+          "completed_at": "2026-12-11T01:45:44Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:45:44Z",
+          "completed_at": "2026-12-11T01:45:48Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:45:48Z",
+          "completed_at": "2026-12-11T01:45:48Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:45:48Z",
+          "completed_at": "2026-12-11T01:45:50Z"
+        },
+        {
+          "name": "Install pinned Emscripten",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:45:50Z",
+          "completed_at": "2026-12-11T01:46:13Z"
+        },
+        {
+          "name": "Build shared C++ core as offline embedded WASM",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:46:13Z",
+          "completed_at": "2026-12-11T01:46:20Z"
+        },
+        {
+          "name": "Install real browser and pinned driver",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:46:20Z",
+          "completed_at": "2026-12-11T01:46:58Z"
+        },
+        {
+          "name": "Qualify original routes and new ordinary-control campaigns",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:46:58Z",
+          "completed_at": "2026-12-11T01:48:22Z"
+        },
+        {
+          "name": "Tideworks routes and genuine volumetric cave through DOM controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:48:22Z",
+          "completed_at": "2026-12-11T01:48:39Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:48:39Z",
+          "completed_at": "2026-12-11T01:48:41Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-11T01:48:41Z",
+          "completed_at": "2026-12-11T01:48:42Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-11T01:48:42Z",
+          "completed_at": "2026-12-11T01:48:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T01:48:42Z",
+          "completed_at": "2026-12-11T01:48:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149672056029",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208413,
+      "runner_name": "GitHub Actions 1000208413",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149672056076,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2SZVDA",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149672056076",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149672056076",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:45:37Z",
+      "started_at": "2026-12-11T01:45:40Z",
+      "completed_at": "2026-12-11T01:47:39Z",
+      "name": "browser (chromium)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:45:40Z",
+          "completed_at": "2026-12-11T01:45:43Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:45:43Z",
+          "completed_at": "2026-12-11T01:45:46Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:45:46Z",
+          "completed_at": "2026-12-11T01:45:47Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:45:47Z",
+          "completed_at": "2026-12-11T01:45:48Z"
+        },
+        {
+          "name": "Install pinned Emscripten",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:45:48Z",
+          "completed_at": "2026-12-11T01:46:09Z"
+        },
+        {
+          "name": "Build shared C++ core as offline embedded WASM",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:46:09Z",
+          "completed_at": "2026-12-11T01:46:16Z"
+        },
+        {
+          "name": "Install real browser and pinned driver",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:46:16Z",
+          "completed_at": "2026-12-11T01:46:56Z"
+        },
+        {
+          "name": "Qualify original routes and new ordinary-control campaigns",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:46:56Z",
+          "completed_at": "2026-12-11T01:47:30Z"
+        },
+        {
+          "name": "Tideworks routes and genuine volumetric cave through DOM controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:47:30Z",
+          "completed_at": "2026-12-11T01:47:36Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:47:36Z",
+          "completed_at": "2026-12-11T01:47:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-11T01:47:37Z",
+          "completed_at": "2026-12-11T01:47:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-11T01:47:37Z",
+          "completed_at": "2026-12-11T01:47:37Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T01:47:37Z",
+          "completed_at": "2026-12-11T01:47:37Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149672056076",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208415,
+      "runner_name": "GitHub Actions 1000208415",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149673474779,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2Tv62w",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149673474779",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149673474779",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:48:45Z",
+      "started_at": "2026-12-11T01:48:48Z",
+      "completed_at": "2026-12-11T01:49:53Z",
+      "name": "packages",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:48:49Z",
+          "completed_at": "2026-12-11T01:48:50Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:48:50Z",
+          "completed_at": "2026-12-11T01:48:52Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:48:52Z",
+          "completed_at": "2026-12-11T01:48:52Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:48:52Z",
+          "completed_at": "2026-12-11T01:48:54Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:48:54Z",
+          "completed_at": "2026-12-11T01:48:56Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:48:56Z",
+          "completed_at": "2026-12-11T01:49:04Z"
+        },
+        {
+          "name": "Assemble exact-source offline browser and separate firmware ZIPs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:49:04Z",
+          "completed_at": "2026-12-11T01:49:17Z"
+        },
+        {
+          "name": "Independent source, image, resource and inventory verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:49:17Z",
+          "completed_at": "2026-12-11T01:49:20Z"
+        },
+        {
+          "name": "Adversarial receipts, archives and no-device flash tooling",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:49:20Z",
+          "completed_at": "2026-12-11T01:49:47Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:49:47Z",
+          "completed_at": "2026-12-11T01:49:50Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-11T01:49:50Z",
+          "completed_at": "2026-12-11T01:49:50Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-11T01:49:50Z",
+          "completed_at": "2026-12-11T01:49:50Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T01:49:50Z",
+          "completed_at": "2026-12-11T01:49:50Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149673474779",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208422,
+      "runner_name": "GitHub Actions 1000208422",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149673990909,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2UPa_Q",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149673990909",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149673990909",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:49:53Z",
+      "started_at": "2026-12-11T01:49:56Z",
+      "completed_at": "2026-12-11T01:52:34Z",
+      "name": "extracted-browser (ubuntu-24.04, firefox)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:49:57Z",
+          "completed_at": "2026-12-11T01:49:59Z"
+        },
+        {
+          "name": "Preserve exact source bytes on Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 2,
+          "started_at": "2026-12-11T01:49:59Z",
+          "completed_at": "2026-12-11T01:49:59Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:49:59Z",
+          "completed_at": "2026-12-11T01:50:03Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:50:03Z",
+          "completed_at": "2026-12-11T01:50:03Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:50:03Z",
+          "completed_at": "2026-12-11T01:50:04Z"
+        },
+        {
+          "name": "Fresh extraction and independent Git, ELF, application and media checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:50:04Z",
+          "completed_at": "2026-12-11T01:50:08Z"
+        },
+        {
+          "name": "Install pinned real browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:50:08Z",
+          "completed_at": "2026-12-11T01:50:47Z"
+        },
+        {
+          "name": "Run full campaigns and every packaged replay from extracted file URLs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:50:47Z",
+          "completed_at": "2026-12-11T01:52:15Z"
+        },
+        {
+          "name": "New full journeys from extracted package traces and modules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:52:15Z",
+          "completed_at": "2026-12-11T01:52:32Z"
+        },
+        {
+          "name": "Actual Windows batch launcher smoke",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-11T01:52:32Z",
+          "completed_at": "2026-12-11T01:52:32Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:52:32Z",
+          "completed_at": "2026-12-11T01:52:33Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T01:52:33Z",
+          "completed_at": "2026-12-11T01:52:33Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-11T01:52:33Z",
+          "completed_at": "2026-12-11T01:52:33Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-11T01:52:33Z",
+          "completed_at": "2026-12-11T01:52:33Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149673990909",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208428,
+      "runner_name": "GitHub Actions 1000208428",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149673990928,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2UPbEA",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149673990928",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149673990928",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:49:53Z",
+      "started_at": "2026-12-11T01:49:57Z",
+      "completed_at": "2026-12-11T01:51:49Z",
+      "name": "extracted-browser (ubuntu-24.04, chromium)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:49:58Z",
+          "completed_at": "2026-12-11T01:50:00Z"
+        },
+        {
+          "name": "Preserve exact source bytes on Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 2,
+          "started_at": "2026-12-11T01:50:00Z",
+          "completed_at": "2026-12-11T01:50:00Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:50:00Z",
+          "completed_at": "2026-12-11T01:50:04Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:50:04Z",
+          "completed_at": "2026-12-11T01:50:05Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:50:05Z",
+          "completed_at": "2026-12-11T01:50:10Z"
+        },
+        {
+          "name": "Fresh extraction and independent Git, ELF, application and media checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:50:10Z",
+          "completed_at": "2026-12-11T01:50:14Z"
+        },
+        {
+          "name": "Install pinned real browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:50:14Z",
+          "completed_at": "2026-12-11T01:50:58Z"
+        },
+        {
+          "name": "Run full campaigns and every packaged replay from extracted file URLs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:50:58Z",
+          "completed_at": "2026-12-11T01:51:38Z"
+        },
+        {
+          "name": "New full journeys from extracted package traces and modules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:51:38Z",
+          "completed_at": "2026-12-11T01:51:44Z"
+        },
+        {
+          "name": "Actual Windows batch launcher smoke",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-11T01:51:44Z",
+          "completed_at": "2026-12-11T01:51:44Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:51:44Z",
+          "completed_at": "2026-12-11T01:51:46Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T01:51:46Z",
+          "completed_at": "2026-12-11T01:51:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-11T01:51:46Z",
+          "completed_at": "2026-12-11T01:51:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-11T01:51:47Z",
+          "completed_at": "2026-12-11T01:51:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149673990928",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208427,
+      "runner_name": "GitHub Actions 1000208427",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149673991015,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2UPbZw",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149673991015",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149673991015",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:49:53Z",
+      "started_at": "2026-12-11T01:49:56Z",
+      "completed_at": "2026-12-11T01:52:15Z",
+      "name": "extracted-browser (windows-latest, firefox)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:49:57Z",
+          "completed_at": "2026-12-11T01:49:58Z"
+        },
+        {
+          "name": "Preserve exact source bytes on Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:49:58Z",
+          "completed_at": "2026-12-11T01:49:59Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:49:59Z",
+          "completed_at": "2026-12-11T01:50:04Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:50:04Z",
+          "completed_at": "2026-12-11T01:50:04Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:50:04Z",
+          "completed_at": "2026-12-11T01:50:06Z"
+        },
+        {
+          "name": "Fresh extraction and independent Git, ELF, application and media checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:50:06Z",
+          "completed_at": "2026-12-11T01:50:16Z"
+        },
+        {
+          "name": "Install pinned real browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:50:16Z",
+          "completed_at": "2026-12-11T01:50:30Z"
+        },
+        {
+          "name": "Run full campaigns and every packaged replay from extracted file URLs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:50:30Z",
+          "completed_at": "2026-12-11T01:51:53Z"
+        },
+        {
+          "name": "New full journeys from extracted package traces and modules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:51:53Z",
+          "completed_at": "2026-12-11T01:52:09Z"
+        },
+        {
+          "name": "Actual Windows batch launcher smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:52:09Z",
+          "completed_at": "2026-12-11T01:52:09Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:52:09Z",
+          "completed_at": "2026-12-11T01:52:11Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T01:52:11Z",
+          "completed_at": "2026-12-11T01:52:12Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-11T01:52:12Z",
+          "completed_at": "2026-12-11T01:52:13Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-11T01:52:13Z",
+          "completed_at": "2026-12-11T01:52:13Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149673991015",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000208429,
+      "runner_name": "GitHub Actions 1000208429",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149673991162,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2UPb-g",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149673991162",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149673991162",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:49:53Z",
+      "started_at": "2026-12-11T01:49:56Z",
+      "completed_at": "2026-12-11T01:55:03Z",
+      "name": "extracted-browser (windows-latest, chromium)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:49:57Z",
+          "completed_at": "2026-12-11T01:49:59Z"
+        },
+        {
+          "name": "Preserve exact source bytes on Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:49:59Z",
+          "completed_at": "2026-12-11T01:50:00Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:50:00Z",
+          "completed_at": "2026-12-11T01:50:06Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:50:06Z",
+          "completed_at": "2026-12-11T01:50:06Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:50:06Z",
+          "completed_at": "2026-12-11T01:50:09Z"
+        },
+        {
+          "name": "Fresh extraction and independent Git, ELF, application and media checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:50:09Z",
+          "completed_at": "2026-12-11T01:50:23Z"
+        },
+        {
+          "name": "Install pinned real browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:50:23Z",
+          "completed_at": "2026-12-11T01:53:54Z"
+        },
+        {
+          "name": "Run full campaigns and every packaged replay from extracted file URLs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:53:54Z",
+          "completed_at": "2026-12-11T01:54:46Z"
+        },
+        {
+          "name": "New full journeys from extracted package traces and modules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:54:46Z",
+          "completed_at": "2026-12-11T01:54:55Z"
+        },
+        {
+          "name": "Actual Windows batch launcher smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:54:55Z",
+          "completed_at": "2026-12-11T01:54:55Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:54:55Z",
+          "completed_at": "2026-12-11T01:54:58Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T01:54:58Z",
+          "completed_at": "2026-12-11T01:54:58Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-11T01:54:58Z",
+          "completed_at": "2026-12-11T01:55:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-11T01:55:02Z",
+          "completed_at": "2026-12-11T01:55:02Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149673991162",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000208430,
+      "runner_name": "GitHub Actions 1000208430",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149676322163,
+      "run_id": 48692383645,
+      "workflow_name": "Voxel Frontiers 004 \u2014 exact-source qualification",
+      "head_branch": "renaissance/voxel-frontiers-004",
+      "run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/runs/48692383645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWI1x9s8AAAAi2Wdtcw",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/jobs/149676322163",
+      "html_url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48692383645/job/149676322163",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T01:55:04Z",
+      "started_at": "2026-12-11T01:55:06Z",
+      "completed_at": "2026-12-11T01:55:17Z",
+      "name": "compare-extracted",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:55:07Z",
+          "completed_at": "2026-12-11T01:55:08Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:55:08Z",
+          "completed_at": "2026-12-11T01:55:09Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:55:09Z",
+          "completed_at": "2026-12-11T01:55:09Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:55:09Z",
+          "completed_at": "2026-12-11T01:55:11Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:55:11Z",
+          "completed_at": "2026-12-11T01:55:12Z"
+        },
+        {
+          "name": "Run python -m pip install Pillow==11.3.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:55:12Z",
+          "completed_at": "2026-12-11T01:55:14Z"
+        },
+        {
+          "name": "Exact Linux, Windows, Chromium, Firefox and native RGB565 comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:55:14Z",
+          "completed_at": "2026-12-11T01:55:14Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:55:14Z",
+          "completed_at": "2026-12-11T01:55:15Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-11T01:55:15Z",
+          "completed_at": "2026-12-11T01:55:15Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-11T01:55:15Z",
+          "completed_at": "2026-12-11T01:55:16Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-11T01:55:16Z",
+          "completed_at": "2026-12-11T01:55:16Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/CYD-WANDERER/check-runs/149676322163",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000208483,
+      "runner_name": "GitHub Actions 1000208483",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

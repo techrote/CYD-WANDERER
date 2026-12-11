@@ -1,0 +1,10 @@
+{
+  "samples": 1873,
+  "median": 0.6872680848,
+  "p05": 0.6146097401,
+  "p95": 0.765844133,
+  "p99": 0.7916869235,
+  "maximum": 0.8967253698,
+  "slower_pairs": 0,
+  "scope": "Actual candidate retained003 geometry and palette versus frozen30e5e2ff renderer. No physical FPS claim."
+}

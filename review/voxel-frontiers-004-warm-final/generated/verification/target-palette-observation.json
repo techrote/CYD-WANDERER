@@ -1,0 +1,16 @@
+{
+  "application": {
+    "sha256": "e7f4e6df96a0ac38f7eca2eb54ac7b971c34901a4b2a8f88b863c1ee07be6638",
+    "warm_table_occurrences": 1,
+    "warm_table_first_file_offset": 2556,
+    "legacy_table_occurrences": 0,
+    "scope": "Read-only compiled bytes; no device execution"
+  },
+  "elf": {
+    "sha256": "cac9353daf92cd057aa251389d13eb60c4bf7ef83b99bb8c03c8301404b6a0c7",
+    "warm_table_occurrences": 1,
+    "warm_table_first_file_offset": 6652,
+    "legacy_table_occurrences": 0,
+    "scope": "Read-only compiled bytes; no device execution"
+  }
+}

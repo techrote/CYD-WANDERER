@@ -1,0 +1,239 @@
+diff --git a/experiments/voxel-frontiers-003/README.md b/experiments/voxel-frontiers-003/README.md
+index 6506e87..721bc81 100644
+--- a/experiments/voxel-frontiers-003/README.md
++++ b/experiments/voxel-frontiers-003/README.md
+@@ -26,6 +26,7 @@ renderer films, lossless native images, ordinary-input traces and measurement
+ receipts.
+ 
+ - [Crown Return, compatibility and the 004 continuation](docs/continuation-004/CROWN-RETURN.md)
++- [Warmer lower-floor candidate, comparison and qualified fallback](docs/continuation-004/WARM-LOWER-FLOOR.md)
+ - [Cooperative service policy and physical comparison](docs/continuation-004/SERVICE-POLICY.md)
+ - [Complete controls and ordinary routes](OPERATOR-GUIDE.md)
+ - [Authoring and save contracts](AUTHORING.md)
+@@ -61,7 +62,10 @@ bridge crosses a vaulted mineral nave; tunnels continue beneath it. Three swept
+ ladders connect the bridge and a separate loft above the pump chamber. Restoring
+ the high regulator opens a physical western return shutter. Three instruments,
+ two optional archives and the camp return support upper-first and lower-first
+-journeys. Camp, nave and pump chamber have distinct physical and material cues.
++journeys. Camp, nave and pump chamber have distinct physical and material cues. The lower
++floor now uses a warmer earth tone, making it easier to distinguish from the blue
++grey walls and from the upper level when looking through the open rainwell edge.
++The exact candidate qualification and retained f64 fallback are documented below.
+ 
+ The real C++ game, collision, DDA visibility and controls run in a separate WASM
+ module. The same production InputRouter is used for native witnesses and browser
+diff --git a/experiments/voxel-frontiers-003/cavern/cavern.cpp b/experiments/voxel-frontiers-003/cavern/cavern.cpp
+index 6511b99..767d883 100644
+--- a/experiments/voxel-frontiers-003/cavern/cavern.cpp
++++ b/experiments/voxel-frontiers-003/cavern/cavern.cpp
+@@ -101,7 +101,13 @@ void Cavern::build(){
+ void Cavern::reset(){
+  state_=Pose{};previous_=state_;cruise_=2.1f;ticks_=revision_=frameSteps_=0;collisions_=0;
+  restored_=discoveries_=checkpoint_=maxRaySteps_=0;climbDirection_=0;ladder_=-1;complete_=collisionLast_=false;build();
+- constexpr unsigned colors[8][3]={{8,14,23},{91,127,146},{79,102,113},{184,118,79},{122,106,164},{248,184,88},{104,225,184},{178,94,74}};
++ // The controlled 003 renderer comparison keeps its original scene palette.
++#ifdef CAVERN_RETAINED_GEOMETRY
++ constexpr unsigned floorR=79,floorG=102,floorB=113;
++#else
++ constexpr unsigned floorR=138,floorG=111,floorB=77;
++#endif
++ constexpr unsigned colors[8][3]={{8,14,23},{91,127,146},{floorR,floorG,floorB},{184,118,79},{122,106,164},{248,184,88},{104,225,184},{178,94,74}};
+  constexpr unsigned lights[4]={213,255,177,135};
+  for(unsigned m=0;m<8;++m)for(unsigned a=0;a<4;++a)for(unsigned fog=0;fog<8;++fog){
+   const unsigned k=lights[a]*(256-fog*22)/256;
+diff --git a/experiments/voxel-frontiers-003/docs/continuation-004/RECOVERY.json b/experiments/voxel-frontiers-003/docs/continuation-004/RECOVERY.json
+index d6ad8fc..5bc16a5 100644
+--- a/experiments/voxel-frontiers-003/docs/continuation-004/RECOVERY.json
++++ b/experiments/voxel-frontiers-003/docs/continuation-004/RECOVERY.json
+@@ -7,7 +7,7 @@
+     "commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+     "tree": "c1f546898f2745ec9e615a10b43dba925af2cd94"
+   },
+-  "state": "Production candidate validated at efa7d68e; package harness filename and stale resource description corrected, successor exact-source qualification pending",
++  "state": "Source publication checkpoint: warm lower-floor presentation candidate; its exact-source qualification is pending. Qualified f64 remains selected fallback.",
+   "implemented": [
+     "Acquisition retains four-row frame-fenced callbacks; cooperative sleep now follows an 8,000us elapsed work budget.",
+     "Serial s provides retained every-callback yield comparison; adds yield time/count, maximum observed run interval and queue high-water telemetry.",
+@@ -16,9 +16,48 @@
+     "Crown Return: connected upper west gallery, real two-level rainwell/shaft rail, actual pump-controlled high shutter; no volume/image/journal growth.",
+     "Third full key and single-contact route, ordinary blocked-gate witness, genuine prior-source journal compatibility producer, third gameplay movie and five-route cross-runtime comparison.",
+     "004 package/UI labels; compatible storage keys and NVS namespace retained intentionally.",
+-    "Actual acquisition population and queue occupancy telemetry complements yield accounting."
++    "Actual acquisition population and queue occupancy telemetry complements yield accounting.",
++    "Warmer lower-floor palette in normal rendering; original palette retained only under the existing controlled003 scene comparison define."
+   ],
+   "qualification": {
++    "current_candidate": "PENDING; normal runtime differs from f64 only in lower-floor palette constants",
++    "selected_fallback": {
++      "commit": "f64a370c22f233f34c713420aed079364655c328",
++      "tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
++      "run": 48679731637,
++      "jobs_passed": 15,
++      "independent_review_commit": "08cc10a4e9e8b219fdb6e5b0cd78922031dc4f3b",
++      "independent_review_run": 48686980997
++    },
++    "palette_research": {
++      "commit": "c5a91ae0f840b03cfc08c56bb3b16633efdb6a0f",
++      "run": 48691242131,
++      "status": "PASS bounded native research; parent approved warm-only admission to full qualification; upper recolour rejected",
++      "artifact": 16476148011
++    },
++    "physical": "NOT RUN"
++  },
++  "next": [
++    "Run complete exact-source fifteen-job qualification for the warm-lower checkpoint.",
++    "Independently inspect downloaded current-source owner archives, application/ELF, WASM, source reconstruction and fresh media.",
++    "Select new palette only if all applicable gates pass; otherwise retain qualifiedf64. Physical acceptance remains NOT RUN."
++  ],
++  "limitations": [
++    "No ESP32 scheduler, watchdog, physical input or display timing has been measured.",
++    "The maximum cooperative interval includes one four-row chunk beyond the elapsed budget; no hard wall-time bound is claimed."
++  ],
++  "physical_operations": [],
++  "executor": "Offline during acquisition telemetry edit; known source edits reconstructed through supported GitHub interfaces. Original uncommitted local bytes not claimed recovered.",
++  "artifacts": {
++    "selected_f64_packages": 16471651541,
++    "selected_f64_cave": 16472195661,
++    "selected_f64_native": 16471842332,
++    "selected_f64_media": 16472245620,
++    "selected_f64_cross_runtime": 16472204223,
++    "selected_f64_review": 16474501777,
++    "warm_palette_research": 16476148011
++  },
++  "retained_development_receipts": {
+     "adapter_native": "PASS: 33 budget, 148 NVS, 71 adapter checks; mocked peripherals and explicit scheduling clock",
+     "target": "PASS all four linked ESP32 images; physical NOT RUN",
+     "sanitizers": "PASS hosted default ASan/UBSan/float-cast checks; earlier local LSan-disabled receipt retained separately.",
+@@ -45,22 +84,5 @@
+     "new_geometry_comparison": "PASS 8148frames/625766400pixels/18808ticks/488880callbacks;2716pairs median0.8815147082 p951.0393252640,226adverse. Host only.",
+     "cave_archive_independent": "PASS74files/source reconstruction/app-ELF/partitions; inner7357041bytes SHA256af149ee50d0a8816d0947f3433935f76ae26805cc74a09824dc1e0ba1cabe650",
+     "package_failure": "Archive integrity and63adversarial checks passed, flash guard looked for obsolete003filename; corrected without changing production controls/geometry. Downstream extracted browsers skipped in this failed run."
+-  },
+-  "next": [
+-    "Run complete exact-source hosted qualification after test-path/resource-metadata correction.",
+-    "Independently download packages and inspect source/ELF/WASM/media/controls.",
+-    "Parent independently evaluates normal extracted pages; physical acceptance remains NOT RUN."
+-  ],
+-  "limitations": [
+-    "No ESP32 scheduler, watchdog, physical input or display timing has been measured.",
+-    "The maximum cooperative interval includes one four-row chunk beyond the elapsed budget; no hard wall-time bound is claimed."
+-  ],
+-  "physical_operations": [],
+-  "executor": "Offline during acquisition telemetry edit; known source edits reconstructed through supported GitHub interfaces. Original uncommitted local bytes not claimed recovered.",
+-  "artifacts": {
+-    "failed_run_packages": 16471855149,
+-    "native": 16470910928,
+-    "cave": 16470711880,
+-    "media": 16470476793
+   }
+ }
+diff --git a/experiments/voxel-frontiers-003/docs/continuation-004/WARM-LOWER-FLOOR.md b/experiments/voxel-frontiers-003/docs/continuation-004/WARM-LOWER-FLOOR.md
+new file mode 100644
+index 0000000..03dd290
+--- /dev/null
++++ b/experiments/voxel-frontiers-003/docs/continuation-004/WARM-LOWER-FLOOR.md
+@@ -0,0 +1,91 @@
++# Warmer lower floor — bounded presentation candidate
++
++**Experimental / Draft / HOLD. Physical acceptance is NOT RUN.**
++
++This checkpoint changes only the lower-floor palette in normal Roofed Atlas
++rendering: material 2's base RGB changes from (79, 102, 113) to (138, 111, 77).
++The parent selected this small candidate for full qualification after independently
++viewing matched camp, nave and open eastern balcony captures. It does not become
++the recommended package until its own source-bound qualification and independent
++archive inspection pass.
++
++## Qualified fallback and preservation
++
++Keep the fully qualified 004 source
++`f64a370c22f233f34c713420aed079364655c328`, tree
++`0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad`, independently recoverable.
++[Run 48679731637](https://github.com/techrote/CYD-WANDERER/actions/runs/48679731637)
++passed all fifteen jobs. Its
++[combined browser and firmware package](https://github.com/techrote/CYD-WANDERER/actions/runs/48679731637/artifacts/16471651541)
++and [separate cave research image](https://github.com/techrote/CYD-WANDERER/actions/runs/48679731637/artifacts/16472195661)
++remain valid fallbacks. Their outer SHA-256 identities are respectively
++`82b14cddd7ec4309459664bdaaadfbcd7b0ed5b55b1ee044aa356a95d2275831`
++and `bd82b76074e73b32fa62e8dc41cc24532b65ed67c26a25676ea21a877fa10048`.
++
++The exact current candidate identity is written by its generated SOURCE.json,
++build receipts and final Draft PR record. This source document records the
++admission decision and the known qualified fallback; it does not assert that
++a future workflow has already passed.
++
++## What the matched experiment established
++
++The [research source and actual captures](https://github.com/techrote/CYD-WANDERER/blob/c5a91ae0f840b03cfc08c56bb3b16633efdb6a0f/research/roofed-atlas-depth-cues-004) preserve eight matched
++production Session keyboard views. The images contain actual 320 × 240 output
++from the same 160 × 120 internal projection. Reference, warm lower and combined
++lower/upper recolours use identical geometry, controls, poses and camera values.
++
++The warmer lower floor is easier to distinguish from blue-grey walls at camp,
++beside the lower pump and through the eastern rainwell opening. It leaves the
++western rail-occluded views unchanged; colour cannot reveal hidden geometry.
++The floor approaches the camp portal's brown family, so the improvement is a
++specific floor/wall and level cue rather than a universal increase in contrast.
++
++The combined experimental upper recolour is **rejected**. It makes the broad
++upper floor purple like the protective rail and weakens their boundary in the
++western look-down view. It is not included in this candidate.
++
++[Run 48691242131](https://github.com/techrote/CYD-WANDERER/actions/runs/48691242131)
++preserves the raw comparison. The warm-only native projection population covers
++683 adjacent ABBA/BAAB pairs, 2,049 frames, 157,363,200 compared output pixels,
++18,808 ordinary ticks and 122,940 service callbacks. Candidate/reference ratios:
++median 0.9993765519, p05 0.9853414666, p95 1.014447735, p99 1.066141043,
++maximum 1.202179399; 320 pairs were slower. The median is effectively unchanged
++for this hosted population. These measurements are not ESP32 frame-rate or
++responsiveness evidence.
++
++All 32 restoration/archive configurations retained identical material cells and
++occupancy. No geometry, camera, route, controls, service policy, collision,
++journal or simulation rule changes in this palette candidate.
++
++## Controlled historical comparison
++
++The existing `CAVERN_RETAINED_GEOMETRY` comparison builds retain both the
++003 geometry and its original lower-floor palette. This keeps the unchanged
++every-pixel, state, ray-work and callback assertions against the frozen historical
++renderer meaningful. Its timing remains a controlled old-scene comparison;
++it is not presented as measurement of the new palette.
++
++Normal native tests, target firmware, browser WASM, route movies and owner
++packages do not set that comparison define and use the warmer palette. The
++separate research above compares the actual new palette at identical current
++Crown Return geometry. Neither comparison weakens geometry or pixel assertions
++to manufacture a pass.
++
++## Resource and qualification boundary
++
++The colour components are compile-time constants in the existing palette
++initialization. No per-frame operation, palette slot, persistent image, occupancy
++cell, task, heap allocation or saved field is added. The expected representation
++remains 6,144-byte volume, 19,200-byte image and 25,932-byte native Cavern object;
++the compiled target receipts must independently establish actual application,
++ELF and memory results for this checkpoint.
++
++The existing exact-source fifteen-job pipeline is required, including native,
++sanitizers, target firmware, optional cave research, actual threading,
++lineage, fresh media, packages and four extracted Linux/Windows Firefox/Chromium
++runs. The parent must independently verify the delivered owner archives before
++selecting the candidate. Any material regression keeps f64 selected.
++
++No device has been flashed, reset, erased or accessed. Physical colour appearance,
++touchscreen response, scheduler behaviour, yield duration and completed display
++intervals still require separately authorized owner evaluation.
+diff --git a/experiments/voxel-frontiers-003/tools/build_media.py b/experiments/voxel-frontiers-003/tools/build_media.py
+index 33a532e..8415bed 100644
+--- a/experiments/voxel-frontiers-003/tools/build_media.py
++++ b/experiments/voxel-frontiers-003/tools/build_media.py
+@@ -278,7 +278,7 @@ def gallery(replays):
+     for item in replays:
+         rel=html.escape(item["file"],quote=True)
+         parts.append('<li><a download href="'+rel+'">'+html.escape(Path(item["file"]).stem)+'</a> — '+str(item["ticks"])+' fixed ticks, '+str(item["events"])+' input/presentation events</li>')
+-    parts.append('</ul><h2>Matched renderer experiment</h2><p>The Roofed Atlas frame-setup comparison preserves the same RGB565 pixels, simulation state and ray work on the retained 003 geometry against a frozen source reference. The new Crown Return is independently traversed in the game routes; its additional geometry is not included in this controlled legacy-scene speed comparison. These hosted timings include adverse samples and establish no physical CYD frame rate. <a href="evidence/ray-setup/summary.json">Measured summary</a> · <a href="evidence/ray-setup/trials.csv">Every paired sample</a> · <a href="evidence/ray-setup/build-receipt.json">Exact comparison inputs</a></p><p><a href="build-receipt.json">Exact-source media receipt</a> · <a href="../SOURCE.json">Package source identity</a></p></body></html>')
++    parts.append('</ul><h2>Matched renderer experiment</h2><p>The Roofed Atlas frame-setup comparison preserves the same RGB565 pixels, simulation state and ray work on the retained 003 geometry and palette against a frozen source reference. Normal gameplay and the route films use the warmer lower-floor palette. The new Crown Return is independently traversed in the game routes; its additional geometry is not included in this controlled legacy-scene speed comparison. These hosted timings include adverse samples and establish no physical CYD frame rate. <a href="evidence/ray-setup/summary.json">Measured summary</a> · <a href="evidence/ray-setup/trials.csv">Every paired sample</a> · <a href="evidence/ray-setup/build-receipt.json">Exact comparison inputs</a></p><p><a href="build-receipt.json">Exact-source media receipt</a> · <a href="../SOURCE.json">Package source identity</a></p></body></html>')
+     (OUT/"index.html").write_text("\n".join(parts)+"\n")
+ 
+ 

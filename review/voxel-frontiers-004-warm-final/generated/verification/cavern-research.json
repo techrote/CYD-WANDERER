@@ -1,0 +1,231 @@
+{
+  "result": "PASS",
+  "archive": "/home/runner/work/_temp/voxel004-warm-review-t2349pxe/CYD-ROOFED-ATLAS-004-RESEARCH.zip",
+  "sha256": "312ea3cbc588bf815c7d8e8ba4fdb4602fdd87f196c9e5cb9e64f1fe70944d29",
+  "extracted_root": "/home/runner/work/_temp/voxel004-warm-review-t2349pxe/cave-verification/extracted-xoyl8yf1/CYD-ROOFED-ATLAS-004-RESEARCH",
+  "files": 74,
+  "uncompressed_bytes": 31755154,
+  "commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+  "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+  "source_sha256": "a48d52548e8d84e3c5c9ec878ee42daab8d5999e35a4adde0831b491645b7cab",
+  "application": {
+    "bytes": 419648,
+    "sha256": "e7f4e6df96a0ac38f7eca2eb54ac7b971c34901a4b2a8f88b863c1ee07be6638",
+    "chip_id": 0,
+    "flash_mode": "dio",
+    "flash_mhz": 40,
+    "flash_bytes": 4194304,
+    "entry": 1074277916,
+    "segments": [
+      {
+        "address": 1061158944,
+        "bytes": 101228
+      },
+      {
+        "address": 1073470304,
+        "bytes": 17232
+      },
+      {
+        "address": 1074266112,
+        "bytes": 12588
+      },
+      {
+        "address": 1074593824,
+        "bytes": 238276
+      },
+      {
+        "address": 1074278700,
+        "bytes": 50216
+      }
+    ],
+    "checksums": "PASS"
+  },
+  "bootloader": {
+    "bytes": 17536,
+    "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+    "chip_id": 0,
+    "flash_mode": "dio",
+    "flash_mhz": 40,
+    "flash_bytes": 4194304,
+    "entry": 1074267620,
+    "segments": [
+      {
+        "address": 1073676336,
+        "bytes": 1184
+      },
+      {
+        "address": 1074233344,
+        "bytes": 13232
+      },
+      {
+        "address": 1074267136,
+        "bytes": 3028
+      }
+    ],
+    "checksums": "PASS"
+  },
+  "partitions": [
+    {
+      "name": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "bytes": 20480
+    },
+    {
+      "name": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "bytes": 8192
+    },
+    {
+      "name": "app0",
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "bytes": 1310720
+    },
+    {
+      "name": "app1",
+      "type": 0,
+      "subtype": 17,
+      "offset": 1376256,
+      "bytes": 1310720
+    },
+    {
+      "name": "spiffs",
+      "type": 1,
+      "subtype": 130,
+      "offset": 2686976,
+      "bytes": 1441792
+    },
+    {
+      "name": "coredump",
+      "type": 1,
+      "subtype": 3,
+      "offset": 4128768,
+      "bytes": 65536
+    }
+  ],
+  "linked_resources": {
+    "compiler_sizeof": {
+      "magic": 1413959217,
+      "version": 1,
+      "mode": 3,
+      "engine_bytes": 26016,
+      "mode_storage_bytes": 25932,
+      "dma_strip_bytes": 5120,
+      "dma_strip_count": 2,
+      "worker_stack_bytes": 4096,
+      "loop_stack_bytes": 8192,
+      "touch_queue_bytes": 384,
+      "elf_section": ".flash.rodata",
+      "elf_section_flags": 3,
+      "address": 1061165652
+    },
+    "allocated_sections": {
+      ".rtc_noinit": 16,
+      ".iram0.vectors": 1027,
+      ".iram0.text": 61775,
+      ".dram0.data": 17232,
+      ".dram0.bss": 8136,
+      ".flash.appdesc": 256,
+      ".flash.rodata": 100972,
+      ".flash.text": 238275,
+      ".iram0.text_end": 1
+    },
+    "elf_sha256": "cac9353daf92cd057aa251389d13eb60c4bf7ef83b99bb8c03c8301404b6a0c7",
+    "static_dram_bytes": 25368,
+    "iram_sections_bytes": 62803,
+    "startup_game_allocations_bytes": 36256,
+    "explicit_game_dma_and_task_stack_payload_bytes": 48544
+  },
+  "witnesses": {
+    "native": {
+      "results": [
+        {
+          "result": "PASS",
+          "checks": 33,
+          "counter_wrap": true,
+          "budget_us": 8000,
+          "physical_hardware": false
+        },
+        {
+          "result": "PASS",
+          "checks": 148,
+          "actual_transport": true,
+          "separate_namespace": true,
+          "physical_power_loss": "NOT RUN"
+        },
+        {
+          "result": "PASS",
+          "checks": 71,
+          "actual_setup_poll_dispatch_loop": true,
+          "real_projection_service": true,
+          "physical_hardware": false
+        }
+      ],
+      "leak_sanitizer_disabled": false
+    },
+    "sanitize": {
+      "results": [
+        {
+          "result": "PASS",
+          "checks": 33,
+          "counter_wrap": true,
+          "budget_us": 8000,
+          "physical_hardware": false
+        },
+        {
+          "result": "PASS",
+          "checks": 148,
+          "actual_transport": true,
+          "separate_namespace": true,
+          "physical_power_loss": "NOT RUN"
+        },
+        {
+          "result": "PASS",
+          "checks": 71,
+          "actual_setup_poll_dispatch_loop": true,
+          "real_projection_service": true,
+          "physical_hardware": false
+        }
+      ],
+      "leak_sanitizer_disabled": false
+    }
+  },
+  "ray_setup_comparison": {
+    "result": "PASS",
+    "reference_commit": "30e5e2ff0087b68e9b1b1d540323aeb16b867350",
+    "matched_frames": 5619,
+    "compared_pixels": 431539200,
+    "ordinary_ticks": 13038,
+    "service_callbacks": 337140,
+    "reference_bytes": 25932,
+    "candidate_bytes": 25932,
+    "physical_fps": "NOT MEASURED",
+    "median_candidate_over_reference": 0.6872680848003164,
+    "p05_ratio": 0.6146097401383437,
+    "p95_ratio": 0.7661957831462636,
+    "median_reference_us": 1165.4545,
+    "median_candidate_us": 803.2145,
+    "paired_samples": 1873,
+    "adverse_samples": 0,
+    "target_stack_frames": {
+      "reference": [
+        "cavern.cpp:156:22:reference_tangents::cavern_reference::Cavern::ray(float, float, float, float, float, float) const::<lambda()>\t32\tstatic",
+        "cavern.cpp:147:16:reference_tangents::cavern_reference::Cavern::RayHit reference_tangents::cavern_reference::Cavern::ray(float, float, float, float, float, float) const\t176\tstatic",
+        "cavern.cpp:180:6:void reference_tangents::cavern_reference::Cavern::prepare(float, void (*)(void*), void*)\t128\tstatic"
+      ],
+      "candidate": [
+        "cavern.cpp:191:22:tangents::cavern_candidate::Cavern::ray(float, float, float, float, float, float) const::<lambda()>\t32\tstatic",
+        "cavern.cpp:182:16:tangents::cavern_candidate::Cavern::RayHit tangents::cavern_candidate::Cavern::ray(float, float, float, float, float, float) const\t176\tstatic",
+        "cavern.cpp:204:16:tangents::cavern_candidate::Cavern::RayHit tangents::cavern_candidate::Cavern::rayPrepared(const tangents::cavern_candidate::Cavern::RayOrigin&, const tangents::cavern_candidate::Cavern::RayY&, float, float) const\t144\tstatic",
+        "cavern.cpp:244:6:void tangents::cavern_candidate::Cavern::prepare(float, void (*)(void*), void*)\t176\tstatic"
+      ]
+    }
+  },
+  "physical_acceptance": "NOT RUN",
+  "physical_operations": []
+}
