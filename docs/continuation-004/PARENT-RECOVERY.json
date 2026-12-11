@@ -1,8 +1,6 @@
 {
   "mission": "CYD-WANDER & CYD-WANDERER — EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "updated": {
-    "current_time": "2026-12-11 00:01:53 UTC"
-  },
+  "updated": "2026-12-11 00:11:44 UTC",
   "status": "ACTIVE; retained003/011 remain selected; all successors experimental until qualification",
   "physical_acceptance": "NOT RUN",
   "physical_operations": [],
@@ -14,10 +12,18 @@
       "qualified_commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0",
       "qualified_tree": "3812af4c2b02fc90ccd16269fd5fe8f43c77534c",
       "branch": "renaissance/native-exploration-012",
-      "development_commit": "6745ed9a049489e3cfe0c494a6a0e4060ab389b9",
-      "development_tree": "b93fd949c235322d5e0fd05f401c2dbd2029ffc7",
+      "development_commit": "3ce5fb5270d10e960b92a89074423d6a40e93ca5",
+      "development_tree": "870142d1db1e8534ff603c47f7c6a4d76b640413",
       "specialist": "native_exploration",
-      "next": "Complete actual target qualification, inspect a fourth authentic native landscape and independently review exported evaluators."
+      "next": "Verify full hosted firmware, ELF, native Windows and offline WASM artifacts; independently compare ordinary012/011 UI",
+      "pr": 7,
+      "workflow": 48678837812,
+      "status": "Hosted exact-source qualification running",
+      "completed": [
+        "Bounded fractional fine-turn carry",
+        "Lumenopolis traversal",
+        "Exact forest projection table"
+      ]
     },
     {
       "track": "voxel",
@@ -25,10 +31,18 @@
       "qualified_commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
       "qualified_tree": "c1f546898f2745ec9e615a10b43dba925af2cd94",
       "branch": "renaissance/voxel-frontiers-004",
-      "development_commit": "a85832ce978fb2302bf859c28f81838a36b1ef7b",
-      "development_tree": "1fc9e41489a27dc63d07beab63e8a9d4731c69fb",
+      "development_commit": "efa7d68ee2dde41837fb2c6aecfd4b0171763906",
+      "development_tree": "e35cfe854fb0795eee37aefe129482c12e6c750e",
       "specialist": "voxel_frontiers",
-      "next": "Qualify bounded cooperative servicing, test connected volumetric route and compare incremental cell addressing directly with final003."
+      "next": "Resolve package failure without gate relaxation, rerun applicable package/extracted qualification and verify final downloads",
+      "pr": 6,
+      "workflow": 48677664811,
+      "status": "9 upstream jobs PASS; package job failed; extracted comparison skipped",
+      "completed": [
+        "Crown Return connected volumetric loop",
+        "Bounded cooperative service alternative",
+        "Equivalent incremental packed-cell ray traversal"
+      ]
     },
     {
       "track": "living",
@@ -36,10 +50,25 @@
       "qualified_commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0",
       "qualified_tree": "7e49b4d9b77df81eb155873e706e280ec4959e14",
       "branch": "renaissance/living-landscapes-004",
-      "development_commit": "ae2712371cec9da7b94a7db99d0b79461e40933e",
-      "development_tree": "82b58da58f398cbe8d3eaa8d20a19424c9d766ed",
+      "development_commit": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
+      "development_tree": "745f1733713a3da5623821759ec17a7e2b87617a",
       "specialist": "living_landscapes",
-      "next": "Deepen linked-water feedback within 573440-byte image budget; complete paired traversal, persistence and browser qualification."
+      "next": "Confirm corrected browser gate and strict hosted application size; independently review exact owner package",
+      "pr": 4,
+      "status": "Native and target packaging passed on612ceec6; browser title assertion corrected in a290; rerun pending",
+      "completed": [
+        "Row/column renderer reuse",
+        "Actual supply-depth and restoration feedback",
+        "All9post-ending water cases with174open-route visits/196journal roundtrips"
+      ],
+      "performance_replay": {
+        "branch": "research/living-004-render-setup-replay",
+        "commit": "0334dbcd",
+        "run": 48678900964,
+        "artifact": 16470027556,
+        "sha256": "5ba22f954f46243575045cb1b4393822a7f69254351b7bad50f9b9ca8069cd59",
+        "note": "Fresh authenticated-source replay; original executor-only raw bytes unavailable"
+      }
     }
   ],
   "predecessor_runs": [
@@ -68,6 +97,29 @@
     "living_paired_projection": "Recovered original archive and raw studies; no general moving projection speedup claimed",
     "living_postending": "Recovered original327journals and witness; no validator defect found"
   },
-  "next_parent": "Run independent downloaded normal-page review on hosted Linux/Windows Firefox; inspect published source and captures; select successors only after complete applicable qualification.",
-  "execution": "Workspace offline; continuing authenticated GitHub publication and hosted qualification. No new executor, Codex or schedules."
+  "next_parent": "Complete successor source/package reviews; strengthen normal-page Living traversal; run downloaded successor versus preserved baseline Firefox interfaces on Linux and Windows; select only after complete applicable gates.",
+  "execution": "Executor reconnected after interruption; compilation and browser qualification primarily hosted. No Codex, new schedules, or physical device operations.",
+  "parent_review": {
+    "branch": "handoff/exploration-definitive-004",
+    "source": "03610836f41ab8465852a1d6c699be9f02c58e08",
+    "tree": "8b372210a22689eff4c20c3c0f1516bd1f719e47",
+    "run": 48677977475,
+    "result": "Linux and Windows Firefox PASS",
+    "artifacts": [
+      {
+        "id": 16471090946,
+        "sha256": "09393ca4bff6cd638e0a4d3b57376460c56f90e13d9e5f442d83acdac84c1b37"
+      },
+      {
+        "id": 16470268861,
+        "sha256": "110261ec1ff939496c0e0d424730ff17f50bc979b2c7024cd36f1d5247b6ab17"
+      }
+    ],
+    "findings": [
+      "011zero-turn atminimumturn/sensitivity reproduced",
+      "OriginalVIEWsequence passedboth",
+      "Living initialsequence remainedonFIELD RECORD; extendparentreviewtoassertactualmovement"
+    ],
+    "evidence_branch": "evidence/exploration-definitive-004"
+  }
 }
