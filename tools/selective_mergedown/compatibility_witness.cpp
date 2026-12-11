@@ -17,6 +17,7 @@
 using namespace tangents;
 using Bytes = std::array<uint8_t, 64>;
 static unsigned checks = 0;
+static unsigned frontierRoundtrips = 0, frontierMigrations = 0;
 static void require(bool ok, const char* label) {
   ++checks;
   if (!ok) { std::cerr << "FAIL: " << label << '\n'; std::exit(1); }
@@ -112,7 +113,30 @@ static void populate(Game& game) {
   }
 }
 static bool load(Game& game, const Bytes& bytes) { return game.importProgress(bytes.data(), bytes.size()); }
+static void newestJournal() {
+  if (Game::sceneCountFor(Mode::Sideworld) <= 8) return;
+  auto source = std::make_unique<Game>(), restored = std::make_unique<Game>();
+  require(source->select(Mode::Sideworld, 8, 91), "Frontiers scene selected by public API");
+  source->step({});
+  const auto bytes = saved(*source);
+  require(bytes[4] == 2 && bytes[44] == 'F' && bytes[45] == 'R' && bytes[47] == 2, "actual latest VEX2/FR recipe2 producer");
+  require(load(*restored, bytes), "latest frontier journal imports");
+  const auto again = saved(*restored);
+  for (size_t i = 0; i < 60; ++i) if (i < 40 || i >= 44) require(again[i] == bytes[i], "frontier roundtrip preserves fields");
+  require(CampaignProgress::get(again.data()+40) == CampaignProgress::get(bytes.data()+40)+1u, "frontier import increments revision once");
+  ++frontierRoundtrips;
+  // Serialized historical recipe1 fixture, not a claimed gameplay traversal.
+  // East checkpoint2 with closed west shutters migrates to reachable west1.
+  auto old = bytes; old[47] = 1; old[48] = 0; old[49] = 1; old[50] = old[51] = 0; old[52] = 2;
+  CampaignProgress::put(old.data()+60, CampaignProgress::crc(old.data(), 60));
+  require(load(*restored, old), "supported historical FR recipe1 imports");
+  const auto migrated = saved(*restored);
+  require(migrated[47] == 2 && migrated[48] == 0 && migrated[49] == 1 && migrated[52] == 1, "closed-gate historical checkpoint migrates safely without losing relay");
+  require(restored->status().scene == 8 && restored->status().ticks == 0, "migration restores scene entrance without replay");
+  ++frontierMigrations;
+}
 static void boundaries() {
+  newestJournal();
   auto game = std::make_unique<Game>();
   for (unsigned mode = 0; mode < 3; ++mode) {
     require(game->select(Mode(mode), 0, 17), "target selected without reboot");
@@ -147,5 +171,5 @@ int main(int argc, char** argv) {
   for (size_t i = 0; i < 60; ++i) if (i < 40 || i >= 44) require(again[i] == bytes[i], "VEX2 fields roundtrip except declared revision and CRC");
   require(CampaignProgress::get(again.data()+40) == CampaignProgress::get(bytes.data()+40)+1u, "VEX2 import increments revision once");
 #endif
-  std::cout << "{\"result\":\"PASS\",\"checks\":" << checks << ",\"record_bytes\":64,\"core\":\"" << (PROBE_CAVERN ? "CAV3" : "VEX2") << "\",\"clean_world_available\":" << (HAS_CLEAN_WORLD ? "true" : "false") << ",\"classification\":\"native witness\",\"physical\":\"NOT RUN\"}\n";
+  std::cout << "{\"result\":\"PASS\",\"checks\":" << checks << ",\"record_bytes\":64,\"core\":\"" << (PROBE_CAVERN ? "CAV3" : "VEX2") << "\",\"clean_world_available\":" << (HAS_CLEAN_WORLD ? "true" : "false") << ",\"frontier_v2_roundtrips\":" << frontierRoundtrips << ",\"frontier_recipe1_migrations\":" << frontierMigrations << ",\"classification\":\"native witness\",\"physical\":\"NOT RUN\"}\n";
 }
