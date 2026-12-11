@@ -7,12 +7,22 @@ namespace tangents::cavern {
 class Cavern {
  struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;};
 public:
+#if defined(CAVERN_NIGHT_FOREST)
+ static constexpr bool NightForest=true;
+#else
+ static constexpr bool NightForest=false;
+#endif
  static constexpr int SizeX=32,SizeZ=32,SizeY=12;
  static constexpr int RenderWidth=160,RenderHeight=120;
  static constexpr size_t WorldBytes=SizeX*SizeZ*SizeY/2,ImageBytes=RenderWidth*RenderHeight,SaveBytes=64;
  enum Surface : uint8_t { SurfaceNone=0, SurfaceMasks=1, SurfaceLamps=2, SurfaceAccent=4, SurfaceStrata=8, SurfaceScanline=16, SurfaceReworked=32 };
  struct Pose {float x=4.5f,z=4.5f,feet=1,heading=1.57079632679f,pitch=0,speed=0;};
  struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;int8_t x=0,y=0,z=0;float distance=0;};
+ static unsigned rangePreset(unsigned);
+ unsigned drawDistance()const{return drawDistance_;}
+ unsigned lastDrawDistance()const{return lastDrawDistance_;}
+ void drawDistance(unsigned);
+ bool forestView(unsigned);
  void reset();void tick(const Input&);void cancelInput();
  // Optional acquisition-only service after every four completed internal rows.
  // No render/simulation state may be mutated by the callback. Session fences
@@ -26,7 +36,7 @@ public:
   float x_=0,eye_=0,z_=0,sh_=0,ch_=0,sp_=0,cp_=0;
   unsigned next_=0,quantum_=4;
   bool valid_=false,flat_=false,vertexLight_=false,cache_=true;
-  uint8_t surface_=SurfaceNone;
+  uint8_t surface_=SurfaceNone, limit_=48;
   void (*service_)(void*)=nullptr;
   void* context_=nullptr;
   visions::ComputeExecutor* compute_=nullptr;
@@ -51,8 +61,9 @@ public:
 private:
  struct RayY {float delta,next;int step;};
  struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };
- bool certifyScanSpan(const RayOrigin&,const RayY&,float,float,float,float,ScanSpan&)const;
- RayHit rayPrepared(const RayOrigin&,const RayY&,float,float)const;
+ bool certifyScanSpan(const RayOrigin&,const RayY&,float,float,float,float,float,ScanSpan&)const;
+ RayHit rayPrepared(const RayOrigin&,const RayY&,float,float,float)const;
+ RayHit rayLimited(float,float,float,float,float,float,float)const;
  // One bit per corner, generated from current packed geometry only before
  // an opt-in lighting frame; frozen for both projection lanes thereafter.
  static constexpr int CornerX=SizeX+1,CornerY=SizeY+1,CornerZ=SizeZ+1;
@@ -62,7 +73,7 @@ private:
  int cornerOcclusion(const int (&p)[3])const;
  uint8_t shadeSurfaceVertexLit(const RayHit&,float,float,float,float,float,float,bool,uint8_t)const;
  uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
- bool accentFrame_=false;
+ bool accentFrame_=false;uint8_t drawDistance_=48,lastDrawDistance_=48;
  Pose state_{},previous_{};float cruise_=2.1f;
  uint32_t ticks_=0,revision_=0,frameSteps_=0,scanReused_=0;uint16_t collisions_=0;
  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;

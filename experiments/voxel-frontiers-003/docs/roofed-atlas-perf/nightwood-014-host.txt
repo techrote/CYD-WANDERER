@@ -1,0 +1,21 @@
+view=0 cap=12 steps=185681 peak=21 host_ms=2.500
+view=0 cap=18 steps=208861 peak=31 host_ms=2.855
+view=0 cap=24 steps=220996 peak=37 host_ms=3.204
+view=0 cap=32 steps=225862 peak=42 host_ms=3.372
+view=0 cap=48 steps=225862 peak=42 host_ms=3.287
+view=1 cap=12 steps=194796 peak=21 host_ms=2.814
+view=1 cap=18 steps=203351 peak=26 host_ms=2.949
+view=1 cap=24 steps=203351 peak=26 host_ms=2.928
+view=1 cap=32 steps=203351 peak=26 host_ms=2.809
+view=1 cap=48 steps=203351 peak=26 host_ms=2.971
+view=2 cap=12 steps=195761 peak=20 host_ms=2.298
+view=2 cap=18 steps=195761 peak=20 host_ms=2.499
+view=2 cap=24 steps=195761 peak=20 host_ms=3.062
+view=2 cap=32 steps=195761 peak=20 host_ms=2.471
+view=2 cap=48 steps=195761 peak=20 host_ms=2.368
+view=3 cap=12 steps=198437 peak=21 host_ms=2.830
+view=3 cap=18 steps=202504 peak=28 host_ms=2.756
+view=3 cap=24 steps=203677 peak=35 host_ms=2.913
+view=3 cap=32 steps=203679 peak=35 host_ms=2.856
+view=3 cap=48 steps=203679 peak=35 host_ms=3.071
+75 trunks; 16036 changed display pixels at the long trail 48 vs 12

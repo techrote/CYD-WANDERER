@@ -48,13 +48,14 @@ constexpr bool strataDemo = true;
 #else
 constexpr bool strataDemo = false;
 #endif
-bool vertexLightRequested = strataDemo, lastVertexLight = false, lastCleanView = false;
-bool projectionParallelRequested = strataDemo, lastProjectionParallel = false;
+constexpr bool nightwood=tangents::cavern::Cavern::NightForest;
+bool vertexLightRequested = strataDemo||nightwood, lastVertexLight = false, lastCleanView = false;
+bool projectionParallelRequested = strataDemo||nightwood, lastProjectionParallel = false;
 uint32_t lastProjectionJobs = 0;
-bool bandedProjectionRequested=strataDemo,lastBandedProjection=false;
+bool bandedProjectionRequested=strataDemo||nightwood,lastBandedProjection=false;
 unsigned lastProjectionStrips=0;
 bool cornerCache = true;
-uint8_t surfaceMode = strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : 0, lastSurfaceMode = 0;
+uint8_t surfaceMode = strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
 uint32_t clockLeaseStart = 0;
 uint32_t lcdHz = TANGENTS_LCD_HZ;
@@ -242,8 +243,8 @@ void status() {
     projectionParallelRequested ? "true" : "false",
     lastProjectionParallel ? "true" : "false",unsigned(lastProjectionJobs),
     vertexLightRequested ? "true" : "false",lastVertexLight ? "true" : "false",lastCleanView ? "true" : "false");
-  Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"surface_requested\":%u,\"surface_last_present\":%u,\"scan_span_pixels\":%u,\"lcd_hz\":%u}\n",
-    cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(surfaceMode),unsigned(lastSurfaceMode), game->game().scanReused(),unsigned(lcdHz));
+  Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"surface_requested\":%u,\"surface_last_present\":%u,\"scan_span_pixels\":%u,\"nightwood\":%s,\"draw_cells_requested\":%u,\"draw_cells_presented\":%u,\"lcd_hz\":%u}\n",
+    cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(surfaceMode),unsigned(lastSurfaceMode), game->game().scanReused(),nightwood?"true":"false",game->game().drawDistance(),game->game().lastDrawDistance(),unsigned(lcdHz));
   Serial.printf("{\"type\":\"cavern-strip-profile\",\"projection_banded_requested\":%s,\"projection_banded_last_present\":%s,\"projection_strips\":%u,\"present_includes_projection\":%s,\"present_service_gap_us\":%llu}\n",
     bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips,
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);
@@ -275,13 +276,16 @@ void setup() {
 #endif
   touchReady = touch.begin();
   if (!touchReady) { fail("Touch controller initialization failed"); return; }
+  if (!nightwood){
   if (!progressStore.begin(*game, millis())) Serial.println("Cave NVS unavailable; play remains available without durable save.");
   else if (progressStore.error() != tangents::cavern_board::ProgressStore::Error::None)
     Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
+  }
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
-  Serial.println(strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
+  Serial.println(nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
+  Serial.println("R cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; Nightwood A/B/C/E select matched views");
   status();
 }
 void loop() {
@@ -295,7 +299,13 @@ void loop() {
   if(lcdHz!=40000000 && uint32_t(millis()-clockLeaseStart)>=90000)displayClock(40000000);
   while (Serial.available()) {
     const char c = char(Serial.read());
-    if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
+    const auto range=[&](unsigned i){game->drawDistance(tangents::cavern::Cavern::rangePreset(i));};
+    if(c=='R'){
+      unsigned i=0;for(;i<5&&game->game().drawDistance()!=tangents::cavern::Cavern::rangePreset(i);++i){}
+      range((i+1)%5);
+    }else if(c=='0'||c=='1'||c=='2'||c=='3'||c=='5')range(c=='5'?4:unsigned(c-'0'));
+    else if(nightwood&&(c=='A'||c=='B'||c=='C'||c=='E'))game->forestView(c=='E'?3:unsigned(c-'A'));
+    else if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
     else if (c == 's') legacyProjectionService = !legacyProjectionService;
     else if (c == 'g') { flatFacesRequested = !flatFacesRequested; vertexLightRequested = false; }
     else if (c == 'l') { vertexLightRequested = !vertexLightRequested; if(vertexLightRequested)flatFacesRequested=false; }

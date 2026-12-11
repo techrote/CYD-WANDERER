@@ -24,6 +24,8 @@ class Session {
 public:
  Session(){reset();}
  const Cavern& game()const{return game_;}bool paused()const{return paused_;}bool frameActive()const{return frame_;}uint32_t dropped()const{return dropped_;}
+ bool drawDistance(unsigned value){if(frame_)return false;game_.drawDistance(value);return game_.drawDistance()==value;}
+ bool forestView(unsigned id){if(frame_||!game_.forestView(id))return false;phase_=0;input_.fence();return true;}
  float alpha()const{return float(phase_)/1000000.f;}
  bool reset(){if(frame_)return false;game_.reset();phase_=0;paused_=help_=restartArmed_=cleanView_=false;input_.mode(Mode::Aviator);input_.cleanWorld(false);input_.modal(false);return true;}
  bool cleanView()const{return cleanView_;}
@@ -63,16 +65,16 @@ public:
   using namespace overlay;
   constexpr auto panel=rgb565(7,18,27),ink=rgb565(211,234,225),mint=rgb565(116,231,183);
   const auto s=game_.status();
-  if(y<16){fill(y,x,n,out,0,0,320,16,panel);text(y,x,n,out,6,4,s.complete?"ATLAS RESTORED - CAMP REACHED":"THE ROOFED ATLAS",s.complete?mint:ink);text(y,x,n,out,279,4,"MENU",mint);}
-  if(y>=203&&y<216){fill(y,x,n,out,0,203,320,13,panel);char line[52];std::snprintf(line,sizeof(line),"LEVEL %u  INSTRUMENTS %u/3  ARCHIVES %u/2",s.y<3?1:2,unsigned(s.collected),unsigned((game_.discoveries()&1)+((game_.discoveries()>>1)&1)));text(y,x,n,out,5,206,line,mint,51);}
+  if(y<16){fill(y,x,n,out,0,0,320,16,panel);text(y,x,n,out,6,4,Cavern::NightForest?"NIGHTWOOD":s.complete?"ATLAS RESTORED - CAMP REACHED":"THE ROOFED ATLAS",s.complete?mint:ink);text(y,x,n,out,279,4,"MENU",mint);}
+  if(y>=203&&y<216){fill(y,x,n,out,0,203,320,13,panel);char line[52];if constexpr(Cavern::NightForest)std::snprintf(line,sizeof(line),"NIGHT TRAIL  /  RANGE %u",game_.lastDrawDistance());else std::snprintf(line,sizeof(line),"LEVEL %u  INSTRUMENTS %u/3  ARCHIVES %u/2",s.y<3?1:2,unsigned(s.collected),unsigned((game_.discoveries()&1)+((game_.discoveries()>>1)&1)));text(y,x,n,out,5,206,line,mint,51);}
   if(y>=216){fill(y,x,n,out,0,216,320,24,panel);const int suspended=game_.suspendedClimbDirection();const char* labels[]={"LOOK DOWN",suspended>0?"RESUME UP":suspended<0?"RESUME DOWN":"INSPECT","STOP","LOOK UP"};for(int i=0;i<4;++i){fill(y,x,n,out,i*80,216,1,24,mint);text(y,x,n,out,i*80+8,225,labels[i],ink);}}
   if(s.complete&&s.speed==0&&s.y<2&&(s.x-4.5f)*(s.x-4.5f)+(s.z-4.5f)*(s.z-4.5f)<4){
    fill(y,x,n,out,38,84,244,55,panel);text(y,x,n,out,54,94,"THREE INSTRUMENTS RESTORED",mint);text(y,x,n,out,54,112,"THE WESTERN WAY IS OPEN",ink);text(y,x,n,out,54,128,"MOVE TO CONTINUE EXPLORING",ink);
   }
   if(!paused_)return;
   for(int i=0;i<n;++i)out[i]=dim(out[i]);
-  if(help_){fill(y,x,n,out,16,24,288,180,panel);const char* lines[]={"THE ROOFED ATLAS - NATIVE RESEARCH","W/S FORWARD/REVERSE; A/D TURN","PLUS/MINUS: LOOK UP/DOWN","SPACE: INSTRUMENT OR LADDER","W+SPACE ASCEND; S+SPACE DESCEND","FRESH INSPECT RESUMES A PAUSED CLIMB","HOLD WORLD: DRAG TO STEER/DRIVE","FOOTER: LOOK / INSPECT / STOP","E: LAST INSTRUMENT; ESC: PAUSE"};for(int i=0;i<9;++i)text(y,x,n,out,22,35+i*20,lines[i],ink,47);return;}
-  const char* rows[]={"RESUME","RETURN CHECKPOINT",restartArmed_?"TAP AGAIN TO RESTART":"RESTART ATLAS","CRUISE SPEED","LEVEL VIEW","CONTROLS"};
+  if(help_){fill(y,x,n,out,16,24,288,180,panel);const char* lines[]={Cavern::NightForest?"NIGHTWOOD - ROAM THE NIGHT TRAIL":"THE ROOFED ATLAS - NATIVE RESEARCH","W/S FORWARD/REVERSE; A/D TURN","PLUS/MINUS: LOOK UP/DOWN","SPACE: INSTRUMENT OR LADDER","W+SPACE ASCEND; S+SPACE DESCEND","FRESH INSPECT RESUMES A PAUSED CLIMB","HOLD WORLD: DRAG TO STEER/DRIVE","FOOTER: LOOK / INSPECT / STOP","E: LAST INSTRUMENT; ESC: PAUSE"};for(int i=0;i<9;++i)text(y,x,n,out,22,35+i*20,lines[i],ink,47);return;}
+  const char* rows[]={"RESUME","RETURN CHECKPOINT",restartArmed_?"TAP AGAIN TO RESTART":Cavern::NightForest?"RESTART NIGHTWOOD":"RESTART ATLAS","CRUISE SPEED","LEVEL VIEW","CONTROLS"};
   for(int i=0;i<6;++i){fill(y,x,n,out,30,32+i*32,260,28,panel);text(y,x,n,out,44,42+i*32,rows[i],ink);if(i==3){char v[16];std::snprintf(v,sizeof(v),"%.1f",double(game_.cruiseSpeed()));text(y,x,n,out,235,138,v,mint);}}
  }
 };
