@@ -1,0 +1,5 @@
+# Reconstruction and source fingerprints require the committed LF bytes on Windows too.
+* text=auto eol=lf
+*.gz -text
+*.png -text
+*.zip -text

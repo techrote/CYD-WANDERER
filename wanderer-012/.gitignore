@@ -1,0 +1,5 @@
+/browser/wanderer.js
+/browser/build-receipt.json
+/evidence/generated/
+__pycache__/
+*.pyc

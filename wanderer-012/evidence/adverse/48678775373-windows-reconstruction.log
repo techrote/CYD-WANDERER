@@ -1,0 +1,229 @@
+﻿2026-12-11T00:08:46.2442986Z Current runner version: '2.338.2'
+2026-12-11T00:08:46.2464012Z ##[group]Runner Image Provisioner
+2026-12-11T00:08:46.2464860Z Hosted Compute Agent
+2026-12-11T00:08:46.2465523Z Version: 20261111.635
+2026-12-11T00:08:46.2466202Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T00:08:46.2467025Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T00:08:46.2467769Z Worker ID: {2ddd3bdc-41f3-408b-b091-1a4837d2e37b}
+2026-12-11T00:08:46.2468540Z Region: eastus2
+2026-12-11T00:08:46.2469138Z Cloud: Azure
+2026-12-11T00:08:46.2469687Z ##[endgroup]
+2026-12-11T00:08:46.2471654Z ##[group]Operating System
+2026-12-11T00:08:46.2472153Z Microsoft Windows Server 2022
+2026-12-11T00:08:46.2472587Z 10.0.20348
+2026-12-11T00:08:46.2472973Z Datacenter
+2026-12-11T00:08:46.2473339Z ##[endgroup]
+2026-12-11T00:08:46.2473712Z ##[group]Runner Image
+2026-12-11T00:08:46.2474133Z Image: windows-2022
+2026-12-11T00:08:46.2474521Z Version: 20261129.381.1
+2026-12-11T00:08:46.2475672Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-11T00:08:46.2476814Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-11T00:08:46.2477617Z ##[endgroup]
+2026-12-11T00:08:46.2478500Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T00:08:46.2480196Z Contents: read
+2026-12-11T00:08:46.2480610Z Metadata: read
+2026-12-11T00:08:46.2481039Z ##[endgroup]
+2026-12-11T00:08:46.2482687Z Secret source: Actions
+2026-12-11T00:08:46.2483340Z Cache mode: write
+2026-12-11T00:08:46.2483826Z Prepare workflow directory
+2026-12-11T00:08:46.2743743Z Prepare all required actions
+2026-12-11T00:08:46.2799474Z Getting action download info
+2026-12-11T00:08:46.6006008Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T00:08:46.6921824Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-11T00:08:46.8007594Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-11T00:08:47.0392870Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T00:08:47.3633456Z Complete job name: Offline evaluator (windows-2022, firefox)
+2026-12-11T00:08:47.5001077Z ##[group]Run actions/checkout@v4
+2026-12-11T00:08:47.5002071Z with:
+2026-12-11T00:08:47.5002432Z   ref: 3ce5fb5270d10e960b92a89074423d6a40e93ca5
+2026-12-11T00:08:47.5002916Z   repository: techrote/CYD-WANDERER
+2026-12-11T00:08:47.5006200Z   token: ***
+2026-12-11T00:08:47.5006530Z   ssh-strict: true
+2026-12-11T00:08:47.5006865Z   ssh-user: git
+2026-12-11T00:08:47.5007205Z   persist-credentials: true
+2026-12-11T00:08:47.5007578Z   clean: true
+2026-12-11T00:08:47.5007921Z   sparse-checkout-cone-mode: true
+2026-12-11T00:08:47.5008331Z   fetch-depth: 1
+2026-12-11T00:08:47.5008655Z   fetch-tags: false
+2026-12-11T00:08:47.5008991Z   show-progress: true
+2026-12-11T00:08:47.5009370Z   lfs: false
+2026-12-11T00:08:47.5009697Z   submodules: false
+2026-12-11T00:08:47.5010040Z   set-safe-directory: true
+2026-12-11T00:08:47.5010423Z   allow-unsafe-pr-checkout: false
+2026-12-11T00:08:47.5010989Z ##[endgroup]
+2026-12-11T00:08:47.6332371Z Syncing repository: techrote/CYD-WANDERER
+2026-12-11T00:08:47.6333857Z ##[group]Getting Git version info
+2026-12-11T00:08:47.6334425Z Working directory is 'D:\a\CYD-WANDERER\CYD-WANDERER'
+2026-12-11T00:08:47.6828597Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-11T00:08:47.9595746Z git version 2.56.1.windows.1
+2026-12-11T00:08:47.9628010Z ##[endgroup]
+2026-12-11T00:08:47.9642546Z Temporarily overriding HOME='D:\a\_temp\802137c5-f9fb-4e6a-a94e-a62fc2287816' before making global git config changes
+2026-12-11T00:08:47.9644477Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T00:08:47.9651485Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\CYD-WANDERER\CYD-WANDERER
+2026-12-11T00:08:48.0185949Z Deleting the contents of 'D:\a\CYD-WANDERER\CYD-WANDERER'
+2026-12-11T00:08:48.0190127Z ##[group]Initializing the repository
+2026-12-11T00:08:48.0197487Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\CYD-WANDERER\CYD-WANDERER
+2026-12-11T00:08:48.1042352Z Initialized empty Git repository in D:/a/CYD-WANDERER/CYD-WANDERER/.git/
+2026-12-11T00:08:48.1075764Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/techrote/CYD-WANDERER
+2026-12-11T00:08:48.1591961Z ##[endgroup]
+2026-12-11T00:08:48.1593688Z ##[group]Disabling automatic garbage collection
+2026-12-11T00:08:48.1599409Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-11T00:08:48.1823492Z ##[endgroup]
+2026-12-11T00:08:48.1824718Z ##[group]Setting up auth
+2026-12-11T00:08:48.1832607Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:08:48.2077181Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-11T00:08:49.5051467Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:08:49.5284550Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-11T00:08:49.9476637Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:08:49.9711605Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-11T00:08:50.3677617Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-11T00:08:50.3920781Z ##[endgroup]
+2026-12-11T00:08:50.3921390Z ##[group]Fetching the repository
+2026-12-11T00:08:50.3932484Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 3ce5fb5270d10e960b92a89074423d6a40e93ca5
+2026-12-11T00:08:51.2944868Z From https://github.com/techrote/CYD-WANDERER
+2026-12-11T00:08:51.2945473Z  * branch            3ce5fb5270d10e960b92a89074423d6a40e93ca5 -> FETCH_HEAD
+2026-12-11T00:08:51.2974495Z ##[endgroup]
+2026-12-11T00:08:51.2974828Z ##[group]Determining the checkout info
+2026-12-11T00:08:51.2976404Z ##[endgroup]
+2026-12-11T00:08:51.2987406Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-11T00:08:51.3375944Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-11T00:08:51.3659960Z ##[group]Checking out the ref
+2026-12-11T00:08:51.3667918Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 3ce5fb5270d10e960b92a89074423d6a40e93ca5
+2026-12-11T00:08:51.4562469Z Note: switching to '3ce5fb5270d10e960b92a89074423d6a40e93ca5'.
+2026-12-11T00:08:51.4562975Z 
+2026-12-11T00:08:51.4563497Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T00:08:51.4564008Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T00:08:51.4564375Z state without impacting any branches by switching back to a branch.
+2026-12-11T00:08:51.4564586Z 
+2026-12-11T00:08:51.4564747Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T00:08:51.4565135Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T00:08:51.4565333Z 
+2026-12-11T00:08:51.4565428Z   git switch -c <new-branch-name>
+2026-12-11T00:08:51.4565632Z 
+2026-12-11T00:08:51.4565718Z Or undo this operation with:
+2026-12-11T00:08:51.4565887Z 
+2026-12-11T00:08:51.4565975Z   git switch -
+2026-12-11T00:08:51.4566819Z 
+2026-12-11T00:08:51.4566983Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T00:08:51.4567215Z 
+2026-12-11T00:08:51.4568199Z HEAD is now at 3ce5fb5 Refine native exploration with accurate fine steering and playable Lumenopolis
+2026-12-11T00:08:51.4656403Z ##[endgroup]
+2026-12-11T00:08:51.4993769Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-11T00:08:51.5201876Z 3ce5fb5270d10e960b92a89074423d6a40e93ca5
+2026-12-11T00:08:51.5525134Z ##[group]Run actions/setup-python@v5
+2026-12-11T00:08:51.5525400Z with:
+2026-12-11T00:08:51.5525557Z   python-version: 3.12
+2026-12-11T00:08:51.5525746Z   check-latest: false
+2026-12-11T00:08:51.5527616Z   token: ***
+2026-12-11T00:08:51.5527775Z   update-environment: true
+2026-12-11T00:08:51.5527960Z   allow-prereleases: false
+2026-12-11T00:08:51.5528123Z   freethreaded: false
+2026-12-11T00:08:51.5528282Z ##[endgroup]
+2026-12-11T00:08:51.6702695Z ##[group]Installed versions
+2026-12-11T00:08:51.6864876Z (node:2544) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:08:51.6865735Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:08:51.6866272Z Successfully set up CPython (3.12.10)
+2026-12-11T00:08:51.6866808Z ##[endgroup]
+2026-12-11T00:08:51.7060275Z ##[group]Run python wanderer-012/reconstruct.py --output engine
+2026-12-11T00:08:51.7060741Z [36;1mpython wanderer-012/reconstruct.py --output engine[0m
+2026-12-11T00:08:51.7195060Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T00:08:51.7195335Z env:
+2026-12-11T00:08:51.7195551Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T00:08:51.7195912Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T00:08:51.7196254Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T00:08:51.7196584Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T00:08:51.7196877Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T00:08:51.7197109Z ##[endgroup]
+2026-12-11T00:08:53.1945897Z Initialized empty Git repository in D:/a/CYD-WANDERER/CYD-WANDERER/engine/.git/
+2026-12-11T00:08:53.4118437Z From https://github.com/techrote/CYD-VISI0NS
+2026-12-11T00:08:53.4118821Z  * branch            8a5cab55e814993361ba0aa3724746eacaa110a4 -> FETCH_HEAD
+2026-12-11T00:08:54.1870587Z HEAD is now at 8a5cab5 Merge pull request #27 from techrote/renaissance/native-rendering-001
+2026-12-11T00:08:54.2395098Z error: patch failed: CMakeLists.txt:1
+2026-12-11T00:08:54.2395399Z error: CMakeLists.txt: patch does not apply
+2026-12-11T00:08:54.2396388Z error: patch failed: include/visions/app.h:1
+2026-12-11T00:08:54.2396716Z error: include/visions/app.h: patch does not apply
+2026-12-11T00:08:54.2397068Z error: patch failed: include/visions/build.h:1
+2026-12-11T00:08:54.2397417Z error: include/visions/build.h: patch does not apply
+2026-12-11T00:08:54.2398634Z error: patch failed: include/visions/scene.h:1
+2026-12-11T00:08:54.2398953Z error: include/visions/scene.h: patch does not apply
+2026-12-11T00:08:54.2399752Z error: patch failed: platformio.ini:1
+2026-12-11T00:08:54.2400041Z error: platformio.ini: patch does not apply
+2026-12-11T00:08:54.2401403Z error: patch failed: src/app/app.cpp:1
+2026-12-11T00:08:54.2401698Z error: src/app/app.cpp: patch does not apply
+2026-12-11T00:08:54.2402370Z error: patch failed: src/app/overlay.cpp:1
+2026-12-11T00:08:54.2402669Z error: src/app/overlay.cpp: patch does not apply
+2026-12-11T00:08:54.2403645Z error: patch failed: src/platform/esp32/board.h:1
+2026-12-11T00:08:54.2403982Z error: src/platform/esp32/board.h: patch does not apply
+2026-12-11T00:08:54.2406872Z error: patch failed: src/platform/esp32/main.cpp:1
+2026-12-11T00:08:54.2407367Z error: src/platform/esp32/main.cpp: patch does not apply
+2026-12-11T00:08:54.2408230Z error: patch failed: src/platform/native/host.h:1
+2026-12-11T00:08:54.2408852Z error: src/platform/native/host.h: patch does not apply
+2026-12-11T00:08:54.2410022Z error: patch failed: src/platform/native/main.cpp:1
+2026-12-11T00:08:54.2410519Z error: src/platform/native/main.cpp: patch does not apply
+2026-12-11T00:08:54.2413078Z error: patch failed: src/platform/native/window_win32.cpp:1
+2026-12-11T00:08:54.2413693Z error: src/platform/native/window_win32.cpp: patch does not apply
+2026-12-11T00:08:54.2416289Z error: patch failed: src/population/canopy_voxel.cpp:1
+2026-12-11T00:08:54.2416789Z error: src/population/canopy_voxel.cpp: patch does not apply
+2026-12-11T00:08:54.2417261Z error: patch failed: src/population/canopy_voxel.h:1
+2026-12-11T00:08:54.2417725Z error: src/population/canopy_voxel.h: patch does not apply
+2026-12-11T00:08:54.2419504Z error: patch failed: src/population/stormglass_v2b.cpp:1
+2026-12-11T00:08:54.2420049Z error: src/population/stormglass_v2b.cpp: patch does not apply
+2026-12-11T00:08:54.2423352Z error: patch failed: src/population/worlds.cpp:1
+2026-12-11T00:08:54.2423804Z error: src/population/worlds.cpp: patch does not apply
+2026-12-11T00:08:54.2425004Z error: patch failed: tests/firmware/model.cpp:1
+2026-12-11T00:08:54.2425392Z error: tests/firmware/model.cpp: patch does not apply
+2026-12-11T00:08:54.2427463Z error: patch failed: tests/firmware/model.h:1
+2026-12-11T00:08:54.2427787Z error: tests/firmware/model.h: patch does not apply
+2026-12-11T00:08:54.2497539Z Traceback (most recent call last):
+2026-12-11T00:08:54.2502134Z   File "D:\a\CYD-WANDERER\CYD-WANDERER\wanderer-012\reconstruct.py", line 25, in <module>
+2026-12-11T00:08:54.2502546Z     if __name__=='__main__':main()
+2026-12-11T00:08:54.2622418Z                             ^^^^^^
+2026-12-11T00:08:54.2622893Z   File "D:\a\CYD-WANDERER\CYD-WANDERER\wanderer-012\reconstruct.py", line 21, in main
+2026-12-11T00:08:54.2624129Z     patch=here/'native-exploration-012.patch';run(['git','apply','--check',str(patch)],out);run(['git','apply',str(patch)],out)
+2026-12-11T00:08:54.2624675Z                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T00:08:54.2625124Z   File "D:\a\CYD-WANDERER\CYD-WANDERER\wanderer-012\reconstruct.py", line 6, in run
+2026-12-11T00:08:54.2626135Z     def run(args,cwd=None,**kw):return subprocess.run(args,cwd=cwd,check=True,**kw)
+2026-12-11T00:08:54.2626582Z                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T00:08:54.2627040Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 571, in run
+2026-12-11T00:08:54.2711457Z     raise CalledProcessError(retcode, process.args,
+2026-12-11T00:08:54.2712135Z subprocess.CalledProcessError: Command '['git', 'apply', '--check', 'D:\\a\\CYD-WANDERER\\CYD-WANDERER\\wanderer-012\\native-exploration-012.patch']' returned non-zero exit status 1.
+2026-12-11T00:08:54.3749035Z ##[error]Process completed with exit code 1.
+2026-12-11T00:08:54.3921821Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T00:08:54.3922099Z with:
+2026-12-11T00:08:54.3922272Z   name: wanderer-012-browser-Windows-firefox
+2026-12-11T00:08:54.3922535Z   path: browser-evidence
+evaluator.zip
+
+2026-12-11T00:08:54.3922755Z   if-no-files-found: warn
+2026-12-11T00:08:54.3922924Z   compression-level: 6
+2026-12-11T00:08:54.3923083Z   overwrite: false
+2026-12-11T00:08:54.3923244Z   include-hidden-files: false
+2026-12-11T00:08:54.3923419Z env:
+2026-12-11T00:08:54.3923625Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T00:08:54.3923967Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T00:08:54.3924300Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T00:08:54.3924598Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T00:08:54.3924891Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T00:08:54.3925150Z ##[endgroup]
+2026-12-11T00:08:54.5360206Z (node:1480) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:08:54.5360760Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:08:54.5394236Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-11T00:08:54.5396602Z The least common ancestor is D:\a\CYD-WANDERER\CYD-WANDERER. This will be the root directory of the artifact
+2026-12-11T00:08:54.5406218Z ##[warning]No files were found with the provided path: browser-evidence
+evaluator.zip. No artifacts will be uploaded.
+2026-12-11T00:08:54.5642604Z Post job cleanup.
+2026-12-11T00:08:54.6944792Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-11T00:08:54.7226599Z git version 2.56.1.windows.1
+2026-12-11T00:08:54.7280382Z Temporarily overriding HOME='D:\a\_temp\08fa4c98-3310-4010-a421-f29917c69830' before making global git config changes
+2026-12-11T00:08:54.7281271Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T00:08:54.7290086Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\CYD-WANDERER\CYD-WANDERER
+2026-12-11T00:08:54.7543509Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:08:54.7789551Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-11T00:08:55.1773072Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:08:55.1991187Z http.https://github.com/.extraheader
+2026-12-11T00:08:55.2025132Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T00:08:55.2278591Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-11T00:08:55.6590211Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:08:55.6821799Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-11T00:08:56.0816074Z Cleaning up orphan processes
+2026-12-11T00:08:56.0895606Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
