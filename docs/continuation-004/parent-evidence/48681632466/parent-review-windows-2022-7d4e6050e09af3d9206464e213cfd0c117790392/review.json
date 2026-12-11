@@ -1,0 +1,744 @@
+{
+  "format": 1,
+  "scope": "Downloaded normal offline pages; ordinary DOM keyboard/pointer controls; no game-state setters or accelerated ticks",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "selection": {
+    "format": 2,
+    "purpose": "Independent normal-page review of the preserved products and any explicitly selected successor; no physical device access.",
+    "native_reference": {
+      "repository": "techrote/CYD-WANDERER",
+      "run": 48637321587,
+      "artifact": 16452620458,
+      "zip": "WANDERER-011-experimental.zip",
+      "sha256": "6d7d1b0dd53a2a23f917aa5b4514486639a3e2f428eac9c2d620eafce097c1ef",
+      "commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0"
+    },
+    "voxel_reference": {
+      "repository": "techrote/CYD-WANDERER",
+      "run": 48649995658,
+      "artifact": 16459430822,
+      "zip": "CYD-VOXEL-FRONTIERS-003-BROWSER.zip",
+      "sha256": "dbbd4542dec0610d0b9895e2b855f33b1bcbf15ca801107869058dcdaf2c16ee",
+      "commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263"
+    },
+    "living_reference": {
+      "repository": "techrote/CYD-WANDER",
+      "run": 48636109875,
+      "artifact": 16452040318,
+      "zip": "CYD-WANDER-Browser-1b17d3523ab3.zip",
+      "sha256": "e6254734dbeef4e2860db5b407509d01633e322239c1a0872bfe8920f6e43324",
+      "commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0"
+    },
+    "native_candidate": null,
+    "voxel_candidate": null,
+    "living_candidate": null,
+    "native_windows_reference": {
+      "repository": "techrote/CYD-WANDERER",
+      "run": 48637321587,
+      "artifact": 16449819749,
+      "zip": "WANDERER-011-Windows.zip",
+      "sha256": "6ba9cc790c2d07c4db388eb01805d50f7e91321b48da22d9c0d7772d5c8f7e47",
+      "commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0"
+    },
+    "native_windows_candidate": null
+  },
+  "packages": {
+    "native_reference": {
+      "archive_bytes": 5981927,
+      "sha256": "6d7d1b0dd53a2a23f917aa5b4514486639a3e2f428eac9c2d620eafce097c1ef",
+      "files": 85,
+      "commit": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0"
+    },
+    "voxel_reference": {
+      "archive_bytes": 41159441,
+      "sha256": "dbbd4542dec0610d0b9895e2b855f33b1bcbf15ca801107869058dcdaf2c16ee",
+      "files": 798,
+      "commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263"
+    },
+    "living_reference": {
+      "archive_bytes": 5891392,
+      "sha256": "e6254734dbeef4e2860db5b407509d01633e322239c1a0872bfe8920f6e43324",
+      "files": 258,
+      "commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0"
+    }
+  },
+  "interfaces": {
+    "native_reference": {
+      "opening": {
+        "scene": "canopy",
+        "x_q8": 17165,
+        "y_q8": 2560,
+        "heading": 62266,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "56e0b311cb810ae3",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      },
+      "turning": {
+        "scene": "canopy",
+        "x_q8": 17165,
+        "y_q8": 2560,
+        "heading": 57366,
+        "throttle_q8": 0,
+        "steer_q8": -256,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "steering",
+        "key_mask": 1,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "b59b79a9406bce01",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      },
+      "forward": {
+        "scene": "canopy",
+        "x_q8": 16793,
+        "y_q8": 2934,
+        "heading": 57366,
+        "throttle_q8": 256,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "495a7e5793887fcc",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      },
+      "reverse": {
+        "scene": "canopy",
+        "x_q8": 16962,
+        "y_q8": 2764,
+        "heading": 57366,
+        "throttle_q8": -256,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "689b04028601eb05",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      },
+      "view": {
+        "scene": "canopy",
+        "x_q8": 16962,
+        "y_q8": 2764,
+        "heading": 57366,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 2230,
+        "hud": false,
+        "state_hash": "cbb626c5ff573d02",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      },
+      "fine_before": {
+        "scene": "canopy",
+        "x_q8": 17165,
+        "y_q8": 2560,
+        "heading": 62266,
+        "throttle_q8": 0,
+        "steer_q8": 10,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "steering",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "1066c456522b728f",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      },
+      "fine_held": {
+        "scene": "canopy",
+        "x_q8": 17165,
+        "y_q8": 2560,
+        "heading": 62266,
+        "throttle_q8": 0,
+        "steer_q8": 10,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "steering",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "df030ee902240e27",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      },
+      "fine_release_anchor": {
+        "scene": "canopy",
+        "x_q8": 17165,
+        "y_q8": 2560,
+        "heading": 62266,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "99e425fb2e55cd19",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      },
+      "fine_released": {
+        "scene": "canopy",
+        "x_q8": 17165,
+        "y_q8": 2560,
+        "heading": 62266,
+        "throttle_q8": 0,
+        "steer_q8": 0,
+        "speed_percent": 100,
+        "terrain_occlusion": false,
+        "owner": "none",
+        "key_mask": 0,
+        "pitch_q8": 3584,
+        "hud": false,
+        "state_hash": "2b42cb5e415ddbb2",
+        "arena_bytes": 101376,
+        "physical": "NOT-RUN"
+      },
+      "fine_result": "REPRODUCED_ZERO_TURN_DEFECT",
+      "result": "PASS"
+    },
+    "voxel_reference": {
+      "tideworks_opening": {
+        "mode": 1,
+        "scene": 8,
+        "seed": 305419896,
+        "ticks": 9,
+        "x": 8,
+        "y": 80,
+        "z": -80,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 27608,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 616320,
+        "faces": 55,
+        "hash": 1686907373,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 6,
+        "progress_revision": 6,
+        "grounded": true,
+        "prepare_us": 0,
+        "rows_convert_us": 15000,
+        "simulation_us": 0,
+        "spans": 240,
+        "pixels": 76800,
+        "optional_count": 0,
+        "optional_total": 4
+      },
+      "tideworks_walked": {
+        "mode": 1,
+        "scene": 8,
+        "seed": 305419896,
+        "ticks": 89,
+        "x": 14.66666,
+        "y": 80,
+        "z": -80,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 8,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 27608,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 616320,
+        "faces": 55,
+        "hash": 1457574057,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 6,
+        "progress_revision": 6,
+        "grounded": true,
+        "prepare_us": 0,
+        "rows_convert_us": 14000,
+        "simulation_us": 0,
+        "spans": 240,
+        "pixels": 76800,
+        "optional_count": 0,
+        "optional_total": 4
+      },
+      "cave_opening": {
+        "x": 4.5,
+        "y": 1,
+        "z": 4.5,
+        "heading": 1.570796,
+        "pitch": 0,
+        "speed": 0,
+        "cruise": 2.1,
+        "ticks": 1,
+        "mask": 0,
+        "archives": 0,
+        "complete": false,
+        "climbing": false,
+        "paused": false,
+        "collisions": 0,
+        "revision": 0,
+        "state_hash": 2164668627,
+        "hash": 552386229,
+        "frame_steps": 162519,
+        "max_ray_steps": 34,
+        "mode_bytes": 25932,
+        "world_bytes": 6144,
+        "image_bytes": 19200,
+        "prepare_us": 9000,
+        "rows_us": 1000,
+        "dropped_ticks": 0
+      },
+      "cave_released": {
+        "x": 4.5,
+        "y": 1,
+        "z": 4.5,
+        "heading": 1.020796,
+        "pitch": 0,
+        "speed": 0,
+        "cruise": 2.1,
+        "ticks": 33,
+        "mask": 0,
+        "archives": 0,
+        "complete": false,
+        "climbing": false,
+        "paused": false,
+        "collisions": 0,
+        "revision": 0,
+        "state_hash": 393067600,
+        "hash": 562347213,
+        "frame_steps": 153641,
+        "max_ray_steps": 33,
+        "mode_bytes": 25932,
+        "world_bytes": 6144,
+        "image_bytes": 19200,
+        "prepare_us": 10000,
+        "rows_us": 2000,
+        "dropped_ticks": 0
+      },
+      "cave_walk_and_pitch": {
+        "x": 5.111689,
+        "y": 1,
+        "z": 4.875031,
+        "heading": 1.020796,
+        "pitch": 0.151667,
+        "speed": 2.1,
+        "cruise": 2.1,
+        "ticks": 88,
+        "mask": 0,
+        "archives": 0,
+        "complete": false,
+        "climbing": false,
+        "paused": false,
+        "collisions": 0,
+        "revision": 0,
+        "state_hash": 426934896,
+        "hash": 627607009,
+        "frame_steps": 145346,
+        "max_ray_steps": 32,
+        "mode_bytes": 25932,
+        "world_bytes": 6144,
+        "image_bytes": 19200,
+        "prepare_us": 7000,
+        "rows_us": 2000,
+        "dropped_ticks": 0
+      },
+      "result": "PASS"
+    },
+    "living_reference": {
+      "title": "WANDER \u2014 Four Quiet Journeys",
+      "opening": {
+        "screen": 0,
+        "region": 0,
+        "x": 6144,
+        "lane": 0,
+        "heading": 0,
+        "blocked": 0,
+        "edge": 0,
+        "choices": 7,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "Survey Moonwell",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "earlier_endings": [
+          0,
+          0,
+          0
+        ]
+      },
+      "first_record": {
+        "screen": 6,
+        "region": 0,
+        "x": 6144,
+        "lane": 0,
+        "heading": 0,
+        "blocked": 0,
+        "edge": 0,
+        "choices": 7,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "Survey Moonwell",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "earlier_endings": [
+          0,
+          0,
+          0
+        ]
+      },
+      "explore": {
+        "screen": 1,
+        "region": 0,
+        "x": 6144,
+        "lane": 0,
+        "heading": 0,
+        "blocked": 0,
+        "edge": 0,
+        "choices": 7,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "Survey Moonwell",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "earlier_endings": [
+          0,
+          0,
+          0
+        ]
+      },
+      "walked": {
+        "screen": 1,
+        "region": 0,
+        "x": 7024,
+        "lane": 0,
+        "heading": 1536,
+        "blocked": 0,
+        "edge": 0,
+        "choices": 7,
+        "action": "WALK / STOP",
+        "mechanism": "",
+        "objective": "Survey Moonwell",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "earlier_endings": [
+          0,
+          0,
+          0
+        ]
+      },
+      "paused": {
+        "screen": 2,
+        "region": 0,
+        "x": 7024,
+        "lane": 0,
+        "heading": 986,
+        "blocked": 0,
+        "edge": 0,
+        "choices": 7,
+        "action": "WALK / STOP",
+        "mechanism": "",
+        "objective": "Survey Moonwell",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "earlier_endings": [
+          0,
+          0,
+          0
+        ]
+      },
+      "imported_fixture": {
+        "bytes": 176,
+        "sha256": "23be01f8fa7d6e78f2ff147681a6a71d5a549fda90aa1490d579b4f4eedd4955",
+        "method": "Normal Restore file input and explicit confirmation; authentic prior progress; no injected state"
+      },
+      "restored_v3": {
+        "screen": 0,
+        "region": 10,
+        "x": 6656,
+        "lane": -252,
+        "heading": 0,
+        "blocked": 0,
+        "edge": 0,
+        "choices": 7,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "Find The Upper Bearing",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rainward_entry": {
+        "screen": 1,
+        "region": 14,
+        "x": 6144,
+        "lane": 0,
+        "heading": 0,
+        "blocked": 0,
+        "edge": 0,
+        "choices": 7,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "Find The Pressure Scale",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rainward_walked": {
+        "screen": 1,
+        "region": 14,
+        "x": 8480,
+        "lane": 0,
+        "heading": 0,
+        "blocked": 0,
+        "edge": 0,
+        "choices": 7,
+        "action": "WALK / STOP",
+        "mechanism": "",
+        "objective": "Find The Pressure Scale",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      },
+      "before_backup": {
+        "screen": 2,
+        "region": 14,
+        "x": 8480,
+        "lane": 0,
+        "heading": 0,
+        "blocked": 0,
+        "edge": 0,
+        "choices": 7,
+        "action": "WALK / STOP",
+        "mechanism": "",
+        "objective": "Find The Pressure Scale",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      },
+      "exported_v4": {
+        "bytes": 192,
+        "sha256": "25f66440c3f6d00630132fa2d174079d0a375785dc57197e8b33326e11b84858",
+        "method": "Normal Back up journal button"
+      },
+      "reloaded": {
+        "screen": 1,
+        "region": 14,
+        "x": 8480,
+        "lane": 0,
+        "heading": 0,
+        "blocked": 0,
+        "edge": 0,
+        "choices": 7,
+        "action": "WALK / STOP",
+        "mechanism": "",
+        "objective": "Find The Pressure Scale",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      },
+      "result": "PASS"
+    }
+  },
+  "physical_acceptance": "NOT RUN",
+  "physical_operations": [],
+  "result": "PASS",
+  "page_errors": [],
+  "network_requests": [],
+  "images": {
+    "living_reference-actual-traversal.png": {
+      "bytes": 247577,
+      "sha256": "8425ffafa2ce08f266b4f89ce657b9f49cb2980169d0732611a5cdd77e42674d"
+    },
+    "living_reference-entry.png": {
+      "bytes": 221688,
+      "sha256": "ccb6652b38613513c6152039255428686ca89caff3e9d304bf747eb8078e71e6"
+    },
+    "living_reference-hidden-ways-atlas.png": {
+      "bytes": 211203,
+      "sha256": "9f1502e27227927799f2f20b913232877f8da29017e0816e652273ff278065ea"
+    },
+    "living_reference-rainward-atlas.png": {
+      "bytes": 208105,
+      "sha256": "a6b6c5d797857f0fb19de6768cd0717854a533993015dd8f4ca9a1f9628b074c"
+    },
+    "living_reference-rainward-entry.png": {
+      "bytes": 244708,
+      "sha256": "b96ad9b0e3545d68bc6c281ff9ee54cca879dc17dce6965d2cba574a8cf3f14c"
+    },
+    "living_reference-rainward-reloaded.png": {
+      "bytes": 246860,
+      "sha256": "a873cba5ea034c40dfe13ea5279be404f890e9040c942261320d62f1b31592ee"
+    },
+    "living_reference-rainward-traversal.png": {
+      "bytes": 246860,
+      "sha256": "a873cba5ea034c40dfe13ea5279be404f890e9040c942261320d62f1b31592ee"
+    },
+    "living_reference-title.png": {
+      "bytes": 204884,
+      "sha256": "38b965b00995ecbb7d702b5232782235d26f9355bef4d29d14e6b2c4b09f6057"
+    },
+    "native_reference-amber-rift.png": {
+      "bytes": 25025,
+      "sha256": "9d331ad5733d5ba1d951bfd842b424e0d934c54c71145e54a80c4bbc746c2ce6"
+    },
+    "native_reference-fine-steering-settings.png": {
+      "bytes": 12696,
+      "sha256": "83d33efc99c9a0ef052126812ded12b422d5697af938db29ea38b9d6944a840a"
+    },
+    "native_reference-fine-steering.png": {
+      "bytes": 23505,
+      "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0"
+    },
+    "native_reference-forest-opening.png": {
+      "bytes": 23505,
+      "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0"
+    },
+    "native_reference-forest-travel.png": {
+      "bytes": 24162,
+      "sha256": "dfa9d4fa5dd2818b5da17bfdd66ad437a21d4b59154115ed1212be4f88b5ad05"
+    },
+    "native_reference-low-squall.png": {
+      "bytes": 21774,
+      "sha256": "aacde0c6ccc0b7f95c9241cab252261e5ff2eae3d1bc3555d8cd88e9eab0c9ed"
+    },
+    "native_reference-view-after-turn-travel-reverse.png": {
+      "bytes": 26321,
+      "sha256": "9e741ae8773502def744ea9ed141dc6fb33ac4d26e7d63eb6437cd0bc9aa4794"
+    },
+    "voxel_reference-aviator.png": {
+      "bytes": 25720,
+      "sha256": "58f76af5106a2a62a55c248530a1061fdade1fb8744d856105db7f8c43be9c97"
+    },
+    "voxel_reference-cave-opening.png": {
+      "bytes": 23469,
+      "sha256": "67b4e6afe82f91c496a08d12d6f5e87bb38a483986ded89b8918dc5dd7b5c786"
+    },
+    "voxel_reference-cave-walk-and-pitch.png": {
+      "bytes": 28142,
+      "sha256": "6893f2ee8b7bdddea3866ffe1ecbb61d7251a2cbb8b20671f2e17cdc30ec89dc"
+    },
+    "voxel_reference-mesa.png": {
+      "bytes": 28857,
+      "sha256": "2daeaa453ddcf48adaad31e12537d9f4ef80a825c8750d99e03478ae11ded0c2"
+    },
+    "voxel_reference-tideworks-opening.png": {
+      "bytes": 17594,
+      "sha256": "9ddeabe300bcab5e2b4fa9a1637255f85dd8cc96082acdc49d5067138da722b9"
+    },
+    "voxel_reference-tideworks-walk.png": {
+      "bytes": 17722,
+      "sha256": "f6e1eaf2ab4b560ffe4f1d97c525cbe8f573aeb531fcb8df0196b0115952df34"
+    }
+  },
+  "browser": "153.0"
+}
