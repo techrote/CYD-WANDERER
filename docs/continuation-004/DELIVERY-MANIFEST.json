@@ -63,6 +63,20 @@
         "partitions": "0x8000",
         "boot_app0": "0xe000",
         "application": "0x10000"
+      },
+      "forest_visibility_study": {
+        "poses": 512,
+        "adjacent_trials_per_variant": 21,
+        "scope": "Same-process host projection; no display transfer",
+        "unoptimized_correction_over_reference": 1.050485451518576,
+        "selected_optimized_over_reference": 1.0318368997948308,
+        "job": 149641134469
+      },
+      "forest_projection_table_study": {
+        "poses": 384,
+        "ref_paired_median": 0.89292484798238,
+        "fix_paired_median": 0.9122009846363444,
+        "scope": "Separate matched projection-table population; not the visibility overhead study"
       }
     },
     {

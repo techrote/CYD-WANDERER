@@ -166,7 +166,7 @@ These are matched **host work measurements**, not ESP32 FPS estimates. No physic
 
 | Work measured | Supported result | Limitation retained |
 | --- | --- | --- |
-| Native Forest exact projection table | Paired median ratios **0.892925 REF** and **0.912201 FIX**, about **10.7% / 8.8% lower host projection cost** | FIX maximum worsened from 138.407 to **150.466 µs**. FIX remains roughly 5% dearer than REF; REF stays default. |
+| Native Forest exact projection table | Paired median ratios **0.892925 REF** and **0.912201 FIX**, about **10.7% / 8.8% lower host projection cost** | FIX maximum worsened from 138.407 to **150.466 µs**. Selected FIX had **3.18% paired-median overhead** in the separate 512-pose visibility study; REF stays default. |
 | Cave packed-address traversal on identical Crown Return geometry | **0.881515 median**, about **11.8% lower host projection cost**, over 2,716 pairs | p95 ratio **1.039325**, p99 **1.266434**, worst **2.448150**; **226 slower pairs** retained. |
 | Living six routed reaches, setup-only equivalent pixels | Moving forward/reverse/steering roughly **17–20% lower CPU cost**; Rainward moving roughly **15–17% lower** | Whole sixteen-reach results were mixed, approximately −2.6% to +1.2% across order/population; untouched ten reaches were roughly 1–2.4% slower. No universal renderer speedup. |
 
