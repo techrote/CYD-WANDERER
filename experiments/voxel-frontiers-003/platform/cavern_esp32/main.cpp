@@ -43,13 +43,18 @@ bool legacyProjectionService = false;
 // Mode attached to timing evidence is the last completed present, not the
 // requested mode just toggled from serial before the next frame.
 bool flatFacesRequested = false, lastFlatFaces = false;
-bool vertexLightRequested = false, lastVertexLight = false, lastCleanView = false;
-bool projectionParallelRequested = false, lastProjectionParallel = false;
+#if CAVERN_STRATA_DEMO
+constexpr bool strataDemo = true;
+#else
+constexpr bool strataDemo = false;
+#endif
+bool vertexLightRequested = strataDemo, lastVertexLight = false, lastCleanView = false;
+bool projectionParallelRequested = strataDemo, lastProjectionParallel = false;
 uint32_t lastProjectionJobs = 0;
-bool bandedProjectionRequested=false,lastBandedProjection=false;
+bool bandedProjectionRequested=strataDemo,lastBandedProjection=false;
 unsigned lastProjectionStrips=0;
 bool cornerCache = true;
-uint8_t surfaceMode = 0, lastSurfaceMode = 0;
+uint8_t surfaceMode = strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : 0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
 uint32_t clockLeaseStart = 0;
 uint32_t lcdHz = TANGENTS_LCD_HZ;
@@ -237,8 +242,8 @@ void status() {
     projectionParallelRequested ? "true" : "false",
     lastProjectionParallel ? "true" : "false",unsigned(lastProjectionJobs),
     vertexLightRequested ? "true" : "false",lastVertexLight ? "true" : "false",lastCleanView ? "true" : "false");
-  Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"surface_requested\":%u,\"surface_last_present\":%u,\"lcd_hz\":%u}\n",
-    cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(surfaceMode),unsigned(lastSurfaceMode),unsigned(lcdHz));
+  Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"surface_requested\":%u,\"surface_last_present\":%u,\"scan_span_pixels\":%u,\"lcd_hz\":%u}\n",
+    cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(surfaceMode),unsigned(lastSurfaceMode), game->scanReused(),unsigned(lcdHz));
   Serial.printf("{\"type\":\"cavern-strip-profile\",\"projection_banded_requested\":%s,\"projection_banded_last_present\":%s,\"projection_strips\":%u,\"present_includes_projection\":%s,\"present_service_gap_us\":%llu}\n",
     bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips,
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);
@@ -274,9 +279,9 @@ void setup() {
   else if (progressStore.error() != tangents::cavern_board::ProgressStore::Error::None)
     Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
-  Serial.println("THE ROOFED ATLAS / OPTIONAL CYD RESEARCH / DRAFT HOLD");
+  Serial.println(strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
-  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y wall strata/floor seams | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
+  Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
   status();
 }
 void loop() {
@@ -301,6 +306,8 @@ void loop() {
     else if (c == 'x') surfaceMode ^= tangents::cavern::Cavern::SurfaceMasks;
     else if (c == 'o') surfaceMode ^= tangents::cavern::Cavern::SurfaceLamps;
     else if (c == 'w') surfaceMode ^= tangents::cavern::Cavern::SurfaceAccent;
+    else if (c == 'q') surfaceMode ^= tangents::cavern::Cavern::SurfaceReworked;
+    else if (c == 'z') surfaceMode ^= tangents::cavern::Cavern::SurfaceScanline;
     else if (c == 'y') surfaceMode ^= tangents::cavern::Cavern::SurfaceStrata;
     else if (c == '8') qualifyClock();
     else if (c == '4') displayClock(40000000);

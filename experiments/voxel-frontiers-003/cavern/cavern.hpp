@@ -10,7 +10,7 @@ public:
  static constexpr int SizeX=32,SizeZ=32,SizeY=12;
  static constexpr int RenderWidth=160,RenderHeight=120;
  static constexpr size_t WorldBytes=SizeX*SizeZ*SizeY/2,ImageBytes=RenderWidth*RenderHeight,SaveBytes=64;
- enum Surface : uint8_t { SurfaceNone=0, SurfaceMasks=1, SurfaceLamps=2, SurfaceAccent=4, SurfaceStrata=8 };
+ enum Surface : uint8_t { SurfaceNone=0, SurfaceMasks=1, SurfaceLamps=2, SurfaceAccent=4, SurfaceStrata=8, SurfaceScanline=16, SurfaceReworked=32 };
  struct Pose {float x=4.5f,z=4.5f,feet=1,heading=1.57079632679f,pitch=0,speed=0;};
  struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;int8_t x=0,y=0,z=0;float distance=0;};
  void reset();void tick(const Input&);void cancelInput();
@@ -46,10 +46,12 @@ public:
  int suspendedClimbDirection()const{return climbDirection_==2?1:climbDirection_==-2?-1:0;}
  float cruiseSpeed()const{return cruise_;}
  void cruiseSpeed(float);uint32_t stateHash()const;uint32_t revision()const{return revision_;}
- uint32_t frameSteps()const{return frameSteps_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
+ uint32_t frameSteps()const{return frameSteps_;}uint32_t scanReused()const{return scanReused_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
 private:
  struct RayY {float delta,next;int step;};
+ struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };
+ bool certifyScanSpan(const RayOrigin&,const RayY&,float,float,float,float,ScanSpan&)const;
  RayHit rayPrepared(const RayOrigin&,const RayY&,float,float)const;
  // One bit per corner, generated from current packed geometry only before
  // an opt-in lighting frame; frozen for both projection lanes thereafter.
@@ -62,7 +64,7 @@ private:
  uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
  bool accentFrame_=false;
  Pose state_{},previous_{};float cruise_=2.1f;
- uint32_t ticks_=0,revision_=0,frameSteps_=0;uint16_t collisions_=0;
+ uint32_t ticks_=0,revision_=0,frameSteps_=0,scanReused_=0;uint16_t collisions_=0;
  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;
  // ±1 is active, ±2 is suspended intent awaiting a fresh action, 0 is idle.
  int8_t climbDirection_=0,ladder_=-1;bool complete_=false,collisionLast_=false;

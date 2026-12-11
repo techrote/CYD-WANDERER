@@ -242,6 +242,46 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   if(value){fill(value);hit.axis=uint8_t(axis);hit.distance=distance;return hit;}
  }return hit;
 }
+// The shared ordered grid walk is a conservative visibility certificate for a
+// horizontal span. With fixed component signs, each pairwise event ordering
+// cross-multiplies to an affine inequality in screen x. If both endpoints
+// satisfy it, the interior does too. Reject float near-ties and steep slope
+// ratios rather than assuming two matching endpoint hits imply visibility.
+bool Cavern::certifyScanSpan(const RayOrigin& o,const RayY& row,float ax,float az,float bx,float bz,ScanSpan& span)const{
+ if(o.material||row.delta>100.f)return false;
+ const float left[3]={ax,0,az},right[3]={bx,0,bz};
+ float a[3]={0,row.next,0},b[3]={0,row.next,0},invA[3]={0,row.delta,0},invB[3]={0,row.delta,0};
+ int step[3]={0,row.step,0},cell[3]={o.cell[0],o.cell[1],o.cell[2]};
+ for(unsigned axis=0;axis<3;axis+=2){
+  const float la=std::abs(left[axis]),lb=std::abs(right[axis]);
+  if(la<.01f||lb<.01f||(left[axis]>0)!=(right[axis]>0)||la>4*lb||lb>4*la)return false;
+  step[axis]=left[axis]>0?1:-1;
+  const float first=step[axis]>0?o.high[axis]:o.low[axis];
+  invA[axis]=1.f/la;invB[axis]=1.f/lb;
+  a[axis]=first*invA[axis];b[axis]=first*invB[axis];
+ }
+ int index=(cell[1]*SizeZ+cell[2])*SizeX+cell[0];
+ const int increment[3]={step[0],step[1]*SizeX*SizeZ,step[2]*SizeX};
+ const unsigned limit[3]={SizeX,SizeY,SizeZ};
+ uint8_t crosses[3]={};
+ for(unsigned i=0;i<40;++i){
+  const unsigned axis=a[0]<a[1]?(a[0]<a[2]?0:2):(a[1]<a[2]?1:2);
+  const auto m=(axis+1)%3,n=(axis+2)%3;
+  constexpr float gap=.001f;
+  if(a[axis]>47.99f||b[axis]>47.99f||a[axis]+gap>=a[m]||a[axis]+gap>=a[n]||
+     b[axis]+gap>=b[m]||b[axis]+gap>=b[n])return false;
+  cell[axis]+=step[axis];index+=increment[axis];++crosses[axis];
+  if(unsigned(cell[axis])>=limit[axis])return false;
+  const uint8_t value=uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
+  if(value){
+   if(value==6)return false;
+   span.face={true,value,uint8_t(axis),uint8_t(i+1),int8_t(cell[0]),int8_t(cell[1]),int8_t(cell[2]),0};
+   span.axisCrossings=crosses[axis];return true;
+  }
+  a[axis]+=invA[axis];b[axis]+=invB[axis];
+ }
+ return false;
+}
 uint8_t Cavern::rayColor(const RayHit& h,float x,float y,float z,float dx,float dy,float dz)const{
  if(!h.hit)return 0;
  const float p[3]={x+dx*h.distance,y+dy*h.distance,z+dz*h.distance};bool edge=false;
@@ -358,6 +398,43 @@ int wallTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,int s
  const int macro=clamp(1792-fog,0,1024),fine=clamp(900-fog,0,512);
  return (coarse*macro)/1024+(detail*fine)/512;
 }
+// Refined draft: continuous bedding with narrow mineral seams and larger
+// asymmetrical patches. 64x32 table; compute/interpolate at the first hit.
+constexpr auto makeWeathering(){
+ std::array<int8_t,64*32> a{};
+ constexpr int ridge[16]={0,1,2,2,3,3,2,1,0,-1,-2,-3,-4,-3,-2,-1};
+ constexpr int bed[32]={-6,-9,-14,-24,-35,-24,-12,-3,5,11,16,22,30,21,13,8,
+  4,-1,-6,-11,-19,-29,-21,-12,-6,2,8,15,21,13,6,0};
+ for(int y=0;y<32;++y)for(int x=0;x<64;++x){
+  const int wave=ridge[x>>2]+ridge[((x+(y&24))>>2)&15];
+  const int seam=(x+((y+8)&31)*3+ridge[x>>2])&31;
+  const int fleck=((x*173+y*113)^((x>>2)*99+y*17))&7;
+  a[y*64+x]=int8_t(bed[(y+wave)&31]+(seam==8?19:seam==9?10:seam==10?-15:0)+fleck-3);
+ }
+ return a;
+}
+alignas(4) constexpr auto WeatherLut=makeWeathering();
+int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,int s,int t,int fog){
+ if(fog>=1792||h.material==6||!h.material)return 0;
+ int q[]={corner[0]*32,corner[1]*32,corner[2]*32};
+ q[u]+=(s+4)>>3;q[v]+=(t+4)>>3;
+ int relief;
+ if(h.axis!=1){
+  const unsigned side=h.axis==0?2:0;
+  const unsigned ux=unsigned(q[side]+corner[h.axis]*5)&255u,vy=unsigned(q[1]+corner[h.axis]*7)&127u;
+  const unsigned x=ux>>2,y=vy>>2,xx=(x+1)&63u,yy=(y+1)&31u;
+  const int a=WeatherLut[y*64+x],b=WeatherLut[y*64+xx],c=WeatherLut[yy*64+x],d=WeatherLut[yy*64+xx];
+  const int i=a*4+(b-a)*int(ux&3u),j=c*4+(d-c)*int(ux&3u);
+  relief=(i*4+(j-i)*int(vy&3u))*26/16;
+  if(h.material==3||h.material==5||h.material==7)relief/=2;
+ }else{
+  const unsigned z=unsigned(q[2]),x=unsigned(q[0])+((z>>6)&1u)*32u;
+  const unsigned r=x&63u,c=z&63u;
+  relief=(r<2||c<2)?390:(r<5||c<5)?-315:((x^z)&64u)?135:-175;
+  relief+=WeatherLut[((z>>4)&31u)*64+((x>>3)&63u)]*5;
+ }
+ return (relief*clamp(1792-fog,0,1024))/1024;
+}
 struct Lamp { int x,y,z,r,power; };
 // Established fixtures and their immediate pools. Visibility beyond corners
 // is not solved: this is a local falloff preview, not shadowed direct light.
@@ -408,7 +485,8 @@ uint8_t Cavern::shadeSurfaceVertexLit(const RayHit& hit,float x,float y,float z,
  const int t=clamp(int((origin[v]+direction[v]*hit.distance-float(corner[v]))*256.f),0,256);
  const int fog=clamp(int(hit.distance*(256.f/3.f)),0,1792);
  const int relief=((surface&SurfaceMasks)?surfaceMask(hit,s,t,corner[u],corner[v],fog):0)
-     +((surface&SurfaceStrata)?wallTexture(hit,corner,u,v,s,t,fog):0);
+     +((surface&SurfaceReworked)?reworkedTexture(hit,corner,u,v,s,t,fog):
+       (surface&SurfaceStrata)?wallTexture(hit,corner,u,v,s,t,fog):0);
  int lit;
  if(cache){
   const auto light=[&](){const int base=cachedCorner(corner[0],corner[1],corner[2]);return (surface&SurfaceLamps)?base+cornerOcclusion(corner):base;};
@@ -447,7 +525,7 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
  projectThrough(f,RenderHeight);
 }
 void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows,uint8_t surface){
- surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps|SurfaceAccent|SurfaceStrata)):uint8_t(SurfaceNone);
+ surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps|SurfaceAccent|SurfaceStrata|SurfaceScanline|SurfaceReworked)):uint8_t(SurfaceNone);
  accentFrame_=(surface&SurfaceAccent)!=0;
  if((surface&SurfaceLamps)&&cornerOcclusionDirty_)bakeOcclusion();
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
@@ -461,7 +539,7 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
  f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;
  f.service_=service;f.context_=context;f.compute_=compute;
- frameSteps_=0;maxRaySteps_=0;
+ frameSteps_=0;maxRaySteps_=0;scanReused_=0;
 }
 void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  if(f.owner_!=this)return;
@@ -469,7 +547,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  const auto quantum=f.quantum_,end=std::min(unsigned(RenderHeight),internalEnd);
  // Per-job output belongs to disjoint indexed rows. Both cores join
  // before the caller reduces counters, polls touch, or converts those rows.
- struct Batch {const Projection* s;Cavern* cave;unsigned first,rows;bool interleave;uint32_t sum[MaxRows]{};uint8_t max[MaxRows]{};};
+ struct Batch {const Projection* s;Cavern* cave;unsigned first,rows;bool interleave;uint32_t sum[MaxRows]{},reused[MaxRows]{};uint8_t max[MaxRows]{};};
  const auto paint=[](void* data,unsigned begin,unsigned end){
   auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=f.origin_;
   for(unsigned slot=begin;slot<end;++slot){
@@ -480,15 +558,39 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    RayY row{};row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
     row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
    }
-   uint32_t total=0;uint8_t maximum=0;
+   uint32_t total=0,reused=0;uint8_t maximum=0;
+   constexpr int block=8;
+   static_assert(RenderWidth%block==0,"no partial span at end");
+   const auto scan=(f.surface_&SurfaceScanline)&&f.valid_;
+   const uint8_t features=f.surface_&~SurfaceScanline;
+   bool certified=false;
+   ScanSpan span{};
    for(int px=0;px<RenderWidth;++px){
     const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=f.sh_*forward+f.ch_*u,dz=f.ch_*forward-f.sh_*u;
-    const auto hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz):job.cave->ray(f.x_,f.eye_,f.z_,dx,dy,dz);
+    if(scan&&!(px&(block-1))){
+     const float edge=(px+block-1+.5f-RenderWidth*.5f)/110.f;
+     certified=job.cave->certifyScanSpan(o,row,dx,dz,f.sh_*forward+f.ch_*edge,f.ch_*forward-f.sh_*edge,span);
+    }
+    RayHit hit{};
+    if(certified){
+     hit=span.face;
+     float next=row.next,delta=row.delta;
+     if(hit.axis!=1){
+      const float d=hit.axis==0?dx:dz;
+      delta=std::abs(1.f/d);next=(d>0?o.high[hit.axis]:o.low[hit.axis])*delta;
+     }
+     // Only accumulate along the proven hit axis. Preserves the prepared DDA
+     // floating-point result bit-for-bit, including texture/fog thresholds.
+     // The original per-pixel face UV is still perspective-correct; do not
+     // affine-interpolate colors or texture coordinates across the screen.
+     for(unsigned a=1;a<span.axisCrossings;++a)next+=delta;
+     hit.distance=next;++reused;
+    }else hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz):job.cave->ray(f.x_,f.eye_,f.z_,dx,dy,dz);
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
     const bool gouraud=f.vertexLight_&&hit.hit&&hit.material!=6&&hit.steps;
     uint8_t color=gouraud?
-      (f.surface_?job.cave->shadeSurfaceVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_,f.surface_)
+      (features?job.cave->shadeSurfaceVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_,features)
                  :shadeVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_)):f.flat_&&hit.material!=6
      ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
                        unsigned(clamp(int(hit.distance/3.f),0,7))):uint8_t(0))
@@ -502,14 +604,14 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     }
     job.cave->image_[py*RenderWidth+px]=color;
    }
-   job.sum[rowIndex]=total;job.max[rowIndex]=maximum;
+   job.sum[rowIndex]=total;job.reused[rowIndex]=reused;job.max[rowIndex]=maximum;
   }
  };
  for(;f.next_<end;){
   const auto first=f.next_,rows=std::min(quantum,unsigned(RenderHeight)-first);
   Batch batch{&f,this,first,rows,quantum==MaxRows};
   if(f.compute_)f.compute_->forRows(rows,paint,&batch);else paint(&batch,0,rows);
-  for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
+  for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];scanReused_+=batch.reused[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
   f.next_+=rows;
   if(f.service_&&rows==quantum)f.service_(f.context_);
  }
