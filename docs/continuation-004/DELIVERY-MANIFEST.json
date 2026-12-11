@@ -1,7 +1,7 @@
 {
   "format": 1,
   "mission": "EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "generated_utc": "2026-12-11 01:21:54 UTC",
+  "generated_utc": "2026-12-11 01:57:08 UTC",
   "selection_status": "Software-qualified owner evaluation candidates; physical acceptance NOT RUN",
   "selected": [
     {
@@ -250,7 +250,7 @@
     "artifacts_rehashed": 6,
     "limitations": [
       "Minimum fine-turn numeric comparison uses ordinary Firefox input; actual Win32 GUI separately covers normal travel, VIEW, menus, city and F1.",
-      "Living exports192-byte journal and reloads browser storage; this short parent pass does not re-import that export or complete the full fourth journey.",
+      "The initial short pass reloaded browser storage; its missing full journey and file-reimport coverage is now closed by additional_parent_review, without relabeling the earlier run.",
       "Host timings do not establish physical ESP32 FPS or touch latency."
     ]
   },
@@ -332,5 +332,35 @@
         "expires": "2027-03-11T00:10:31Z"
       }
     ]
+  },
+  "additional_parent_review": {
+    "result": "2/2 PASS",
+    "run": 48693396502,
+    "source": "8c668c76bad12b36223e330392f77f438c0e5602",
+    "tree": "bf91d15e48d81624566cf38da0f5792890a09b53",
+    "evidence_commit": "5c0ebad4a882639f6c693a953fd48ad066440adb",
+    "evidence_tree": "52d651193831a772af43acea75dea535eb31a164",
+    "stages": 41,
+    "files": 26,
+    "pngs": 24,
+    "parent_byte_readback": "26/26 PASS",
+    "browser": "Windows Firefox153.0",
+    "clock": "normal real RAF; no accelerated ticking",
+    "page_errors": 0,
+    "http_requests": 0,
+    "export": {
+      "bytes": 192,
+      "sha256": "c9d070bd3234ceb0442796712a5855f6f8e845c48e61555a95dc0b59e65d91fe",
+      "fresh004_restore": "PASS",
+      "preserved003_restore": "PASS"
+    },
+    "artifact": {
+      "id": 16478086132,
+      "bytes": 4292643,
+      "hosted_sha256": "e325971dc4bc7e60301d1aaebf18f2258811f17c19e9fced4229efec8f8eeef9",
+      "outer_bytes_redownloaded": false,
+      "note": "All individual Git-published output bytes independently downloaded and rehashed by parent; outer Actions artifact identity from API metadata."
+    },
+    "physical_acceptance": "NOT RUN"
   }
 }

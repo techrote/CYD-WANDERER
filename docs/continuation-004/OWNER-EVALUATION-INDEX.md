@@ -96,7 +96,7 @@ For the small-turn comparison, choose Forest, minimum TURN SPEED and 50% SENSITI
 | --- | --- |
 | Roofed Atlas | A/D or arrows turn; W/S moves forward/reverse; +/− looks up/down; Space/INSPECT uses instruments and ladders; Shift/STOP brakes and suspends a ladder; C levels view; Escape/MENU pauses. |
 | Tideworks / Sideworld | A/D walks; Space operates or jumps; W/S supplies ladder direction; Shift precision-walks. Single-contact LEFT/RIGHT and fresh ACTION remain available. |
-| Aviator | A/D turns; W/S climbs/descends; Space cruise/hover; Shift brake; +/− throttle; E confirms an eligible settled landing; C settles view. |
+| Aviator | A/D turns; W/S climbs/descends; Space toggles persistent cruise/hover; Shift holds a temporary brake and resumes existing cruise on release; +/− changes forward throttle; E confirms an eligible settled landing; C settles view. |
 | Mesa | WASD/arrows steer relative to screen; Space surveys; Shift stops; E camp; C camera. Tap a visible terrain top for a direct destination. A drag remains a drag. |
 
 For Crown Return, restore the three instruments, climb the pump ladder, walk west along the opened high gallery past the rainwell, descend the original camp ladder and inspect the mint camp tile. STOP suspends climbing immediately. Releasing STOP does not restart it; a **fresh INSPECT/Space** resumes remembered direction, and explicit direction can override it.
@@ -156,11 +156,28 @@ The parent's [separate normal-interface review 48686082869](https://github.com/t
 
 That review confirms signed movement, STOP, VIEW, release ownership, all native landscapes and the measured fine-turn correction. It also launches both real 011/012 Win32 windows, performs ordinary movement and menu actions, captures their rendered output and opens the actual F1 dialog. The minimum-rate numeric comparison is a Firefox test; it is not mislabeled as a separate numeric Win32-window trace.
 
-For Living, it imports the genuine v3 fixture, enters Rainward normally, selects HOLD → MILL → GARDENS → HOLD → MILL, exports a 192-byte journal and reloads non-default saved hydraulic state with prior endings intact. **This short parent test reloads browser storage; it does not re-import its newly exported file or complete the full fourth journey.** Those broader contracts have separate product qualification.
+The earlier Living parent pass imports the genuine v3 fixture, enters Rainward normally, changes the headgate, exports a 192-byte journal and reloads saved browser storage. It did not itself complete the fourth journey or re-import that export. The subsequent focused review below closes those two coverage gaps.
 
-For Voxel, normal pages cover Aviator, Mesa, Tideworks walking, and cave turn/pitch/travel. Complete expeditions and all ladder/restoration cases are covered by the product routes and independent native ordinary-input review.
+The initial Voxel parent pass inspects Aviator/Mesa opening views, walks Tideworks, and exercises cave turn/pitch/travel. Complete expeditions and ladder/restoration cases have separate product witnesses. The subsequent focused review now exercises Aviator/Mesa controls and navigation as well.
 
 Both Firefox receipts report zero page errors and zero HTTP(S) requests. [Actual parent evidence](https://github.com/techrote/CYD-WANDERER/tree/59398a45b09aa74d920c3c5c9730e5e24e530c98/docs/continuation-004/parent-evidence) preserves **245 PNGs and 262 total review files** across three review stages. The inherited PNG ignore omission was corrected from the original six downloaded archives; every published file's Git blob and size was independently checked. No product test needed rerunning for that publication repair.
+
+### Additional ordinary Windows Firefox completion and rollback
+
+[Run48693396502 — 2/2 jobs PASS](https://github.com/techrote/CYD-WANDERER/actions/runs/48693396502), at parent harness **8c668c76bad12b36223e330392f77f438c0e5602**, opens the authenticated extracted f64 voxel portfolio, selected a290 Living004 and preserved1b17 Living003. It uses normal DOM keyboard/mouse/file controls and real RAF time, with read-only telemetry and no accelerated ticks, pose setters or internal replay.
+
+Its **41 recorded stages** establish:
+
+- Aviator forward throttle changes, temporary held Brake and release back to cruise, persistent Space hover, yaw, ascent/descent and stable released controls.
+- Mesa's actual visible orange marker at logical(140,125) selects the relay at(6.5,8.5). STOP cancels the pending destination; release does not restart it. A fresh tap reaches and surveys the relay.
+- Short actual visits and movement in Crystal Floodlands, Aether Terraces and Broken Meridian. These are retained-journey visits, not another full replay of those three journeys.
+- Complete mill-first Rainward: both information prerequisites, both permanent repairs, actual high-road traversal and fourth ending.
+- Post-ending MILL/HOLD changes preserve all four endings. The restored counterweight crossing remains traversable with current water supply off.
+- The actual192-byte exported file restores the same region, route edge, position, lateral offset, settings, repairs, discoveries and four endings in a **fresh004 context and a fresh preserved003 context**.
+
+There were **zero page errors and zero HTTP(S) requests**. The parent independently retrieved and recomputed SHA-256 and byte counts for **all26 published output files**, including **24 actual PNGs** and the actual journal. [Exact rendered evidence and receipts](https://github.com/techrote/CYD-WANDERER/tree/5c0ebad4a882639f6c693a953fd48ad066440adb/docs/continuation-004/parent-evidence/48693396502) · [parent byte-readback verification](REMAINING-REVIEW-READBACK.json).
+
+The journal SHA-256 is **c9d070bd3234ceb0442796712a5855f6f8e845c48e61555a95dc0b59e65d91fe**. The capture named meridian-vault depicts **Broken Meridian**; that filename is a cosmetic harness label, not a different reach. These measurements establish host controls and save behavior, not physical ESP32 responsiveness.
 
 ## 6. Performance evidence and adverse results
 
@@ -194,7 +211,7 @@ Application changes from qualified predecessors are **+6,432 bytes Native**, **+
 
 Living retains the full **192-byte v4 journal** and imports complete **96-byte v1, 144-byte v2 and 176-byte v3** records. The production boot-slot regression witness for genuine176-byte v3 records remains. Mixed-slot newest selection, corrupt-current fallback, semantic validation and all four endings survive reversible water changes.
 
-**Rollback from Living004 to the preserved Rainward003 uses the full192-byte v4 backup; both readers support that format.** For a rollback to a genuine pre-Rainward v3 reader, use **Export Hidden Ways only** and keep a separate full v4 backup. The deliberate176-byte downgrade preserves the first three journeys and relocates later-region travel to Meridian camp; it omits Rainward by design. Earlier explicit exports retain their own reader semantics. Browser backup/restore is separate from physical serial/NVS transfer.
+**Rollback from Living004 to the preserved Rainward003 uses the full192-byte v4 backup; both readers support that format.** For a rollback to a genuine pre-Rainward v3 reader, use **Export Hidden Ways only** and keep a separate full v4 backup. The deliberate176-byte downgrade preserves the first three journeys and relocates later-region travel to Meridian camp; it omits Rainward by design. Earlier explicit exports retain their own reader semantics. Browser backup/restore is separate from physical serial/NVS transfer. The additional normal-page review above directly executed full-v4 rollback into003. Its [completed four-journey evaluation journal](https://raw.githubusercontent.com/techrote/CYD-WANDERER/5c0ebad4a882639f6c693a953fd48ad066440adb/docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-four-endings-actual-v4.wander) is available for post-ending evaluation. It contains generated evaluation progress, not owner data; preserve your own backup before restoring it.
 
 Voxel retains the64-byte journal and authored checkpoint indices. Seventy-one genuine final003 route journals import in the candidate. The separate32-state compatibility experiment checks the changed volume with unchanged collision and validator contracts; its generated protocol records are not mislabeled as ordinary-play saves.
 

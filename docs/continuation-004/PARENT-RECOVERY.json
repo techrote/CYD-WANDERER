@@ -1,6 +1,6 @@
 {
   "mission": "CYD-WANDER & CYD-WANDERER — EXPLORATION-AND-VOXEL-DEFINITIVE-CONTINUATION-004",
-  "updated": "2026-12-11T01:55:00Z",
+  "updated": "2026-12-11 01:57:08 UTC",
   "status": "All three frozen software candidates selected after their full product matrices, actual normal Windows/Firefox review and independent archive/source inspection. Physical acceptance NOT RUN. Isolated optional cave depth-cue research pending decision.",
   "physical_acceptance": "NOT RUN",
   "physical_operations": [],
@@ -52,10 +52,10 @@
       "qualified_commit": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
       "qualified_tree": "c1f546898f2745ec9e615a10b43dba925af2cd94",
       "branch": "renaissance/voxel-frontiers-004",
-      "development_commit": "f64a370c22f233f34c713420aed079364655c328",
-      "development_tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
+      "development_commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "development_tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
       "specialist": "voxel_frontiers",
-      "next": "Selected f64 remains frozen; optional depth-cue research isolated.",
+      "next": "d830 full15 PASS; independent warm archive review48694124148 running; f64 selected until final admission.",
       "pr": 6,
       "workflow": 48679731637,
       "status": "15/15 PASS; parent exact-source browser/firmware/cave archive verifiers PASS",
@@ -116,7 +116,37 @@
           "bytes": 26822141
         }
       ],
-      "concurrency_run": 48683107218
+      "concurrency_run": 48683107218,
+      "parent_full_journey_and_rollback": {
+        "result": "2/2 PASS",
+        "run": 48693396502,
+        "source": "8c668c76bad12b36223e330392f77f438c0e5602",
+        "tree": "bf91d15e48d81624566cf38da0f5792890a09b53",
+        "evidence_commit": "5c0ebad4a882639f6c693a953fd48ad066440adb",
+        "evidence_tree": "52d651193831a772af43acea75dea535eb31a164",
+        "stages": 41,
+        "files": 26,
+        "pngs": 24,
+        "parent_byte_readback": "26/26 PASS",
+        "browser": "Windows Firefox153.0",
+        "clock": "normal real RAF; no accelerated ticking",
+        "page_errors": 0,
+        "http_requests": 0,
+        "export": {
+          "bytes": 192,
+          "sha256": "c9d070bd3234ceb0442796712a5855f6f8e845c48e61555a95dc0b59e65d91fe",
+          "fresh004_restore": "PASS",
+          "preserved003_restore": "PASS"
+        },
+        "artifact": {
+          "id": 16478086132,
+          "bytes": 4292643,
+          "hosted_sha256": "e325971dc4bc7e60301d1aaebf18f2258811f17c19e9fced4229efec8f8eeef9",
+          "outer_bytes_redownloaded": false,
+          "note": "All individual Git-published output bytes independently downloaded and rehashed by parent; outer Actions artifact identity from API metadata."
+        },
+        "physical_acceptance": "NOT RUN"
+      }
     }
   ],
   "predecessor_runs": [
@@ -145,7 +175,7 @@
     "living_paired_projection": "Recovered original archive and raw studies; no general moving projection speedup claimed",
     "living_postending": "Recovered original327journals and witness; no validator defect found"
   },
-  "next_parent": "Execute the additional ordinary Windows Firefox Aviator/Mesa/full-Rainward review, including actual full-v4 exported-file reimport into fresh004 and preserved003. Await d830 warm-lower cave full15 qualification and independent current archive review; f64 remains selected.",
+  "next_parent": "Finish independent d830 warm-floor archive/WASM admission, select only if all current artifacts match; update master selected-source/download index and frozen final handoff. No further broad runtime tests needed.",
   "execution": "Execution host failed withHTTP502; authenticated GitHub and hosted work continue. Allselectedproducts andsourcepublished;Living004copies saved. Additional native/voxel attachment upload failed before first file and is not claimed created.",
   "parent_review": {
     "branch": "handoff/exploration-definitive-004",
@@ -279,7 +309,7 @@
     "product_changes": []
   },
   "remaining_interface_review": {
-    "status": "prepared and independently source-reviewed",
+    "status": "complete and independently byte-verified",
     "harness": "docs/continuation-004/review_remaining_interfaces.py",
     "scope": [
       "Aviator ordinary cruise/throttle/held brake/persistent hover/yaw/climb/release",
@@ -298,17 +328,45 @@
       "native_exploration (flight/Mesa and failure evidence lifetime)",
       "living_landscapes (route/restore UI semantics)"
     ],
-    "run": null
+    "run": 48693396502,
+    "result": "2/2 PASS",
+    "source": "8c668c76bad12b36223e330392f77f438c0e5602",
+    "tree": "bf91d15e48d81624566cf38da0f5792890a09b53",
+    "evidence_commit": "5c0ebad4a882639f6c693a953fd48ad066440adb",
+    "evidence_tree": "52d651193831a772af43acea75dea535eb31a164",
+    "stages": 41,
+    "files": 26,
+    "pngs": 24,
+    "parent_byte_readback": "26/26 PASS",
+    "browser": "Windows Firefox153.0",
+    "clock": "normal real RAF; no accelerated ticking",
+    "page_errors": 0,
+    "http_requests": 0,
+    "export": {
+      "bytes": 192,
+      "sha256": "c9d070bd3234ceb0442796712a5855f6f8e845c48e61555a95dc0b59e65d91fe",
+      "fresh004_restore": "PASS",
+      "preserved003_restore": "PASS"
+    },
+    "artifact": {
+      "id": 16478086132,
+      "bytes": 4292643,
+      "hosted_sha256": "e325971dc4bc7e60301d1aaebf18f2258811f17c19e9fced4229efec8f8eeef9",
+      "outer_bytes_redownloaded": false,
+      "note": "All individual Git-published output bytes independently downloaded and rehashed by parent; outer Actions artifact identity from API metadata."
+    },
+    "physical_acceptance": "NOT RUN"
   },
   "cave_palette_admission": {
     "candidate": "d830740d24ecd5405d8491469dba0b25e634b03a",
     "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
     "run": 48692383645,
-    "status": "full qualification running; not yet selected",
+    "status": "full15 qualification PASS; independent actual archive and delivered-WASM review running",
     "fallback": "f64a370c22f233f34c713420aed079364655c328",
     "change": "warm material2 lower-floor palette only",
     "rejected": "combined upper-floor purple contrast loses rail boundary",
     "research_run": 48691242131,
-    "independent_review_branch": "evidence/voxel-frontiers-004-warm-final"
+    "independent_review_branch": "evidence/voxel-frontiers-004-warm-final",
+    "review_run": 48694124148
   }
 }
