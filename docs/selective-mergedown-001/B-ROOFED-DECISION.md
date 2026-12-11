@@ -68,3 +68,7 @@ The general browser/media package consumers also carry strict ray-comparison and
 ## Package names and stack numbers
 
 The internal matrix label `frozen006` means **PR #6 / Frontiers 004 at d830740d**, not a Roofed 006 revision. New package filenames and START-HERE use `PR6-Frontiers004-baseline`, `Roofed008-selective-performance-candidate`, `Roofed008-full-historical-source`, or `Roofed009-warm-cool-opt-in-source`. Historical source refs, prior archives and existing receipt labels are not renamed. Native 012 and Roofed research 012 remain unrelated targets.
+
+## Compilation-database ordering failure
+
+Run 48900845215 compiled all three firmware sources, then the new `pio ... -t compiledb` stage reconfigured the build directory and removed the normal build receipt. Strict packaging correctly rejected all three instead of delivering unbound images. The workflow now generates and saves the compilation database first, removes that untracked root file, performs the final normal image build with its exact receipt, and only then recompiles supplementary stack objects outside `.pio`. Receipt validation is unchanged; the failed run is retained.

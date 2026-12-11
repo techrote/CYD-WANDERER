@@ -99,6 +99,12 @@ jobs:
           git cat-file -e e4c1ebc0b7634cd96e2f226e806f2dc767860263:experiments/voxel-frontiers-003/cavern/cavern.cpp
           git cat-file -e 30e5e2ff0087b68e9b1b1d540323aeb16b867350:experiments/voxel-frontiers-003/cavern/cavern.cpp
           git rev-parse HEAD HEAD^{tree}
+      - name: Generate compilation database before the final normal image build
+        working-directory: source/experiments/voxel-frontiers-003
+        run: |
+          pio run -e cyd-cavern-research -t compiledb
+          mkdir -p build/selective-stack
+          mv compile_commands.json build/selective-stack/compile_commands.json
       - name: Build only the separate Roofed image from the selected exact source
         working-directory: source/experiments/voxel-frontiers-003
         run: pio run -e cyd-cavern-research
@@ -113,9 +119,7 @@ jobs:
       - name: Record exact production-flag stack frames without relinking the image
         working-directory: source/experiments/voxel-frontiers-003
         run: |
-          pio run -e cyd-cavern-research -t compiledb
-          python ../../../driver/experiments/voxel-frontiers-003/tools/inspect_selective_stack.py --source . --database compile_commands.json --output "build/selective-stack"
-          rm compile_commands.json
+          python ../../../driver/experiments/voxel-frontiers-003/tools/inspect_selective_stack.py --source . --database build/selective-stack/compile_commands.json --output "build/selective-stack"
       - name: Read back source, partition, ELF, symbols, resources and package bytes
         run: |
           python driver/experiments/voxel-frontiers-003/tools/package_selective_firmware.py --source source --label "${{ matrix.label }}" --nm "$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-nm" --output "packages/${{ matrix.label }}"
