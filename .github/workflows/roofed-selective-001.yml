@@ -91,6 +91,14 @@ jobs:
       - name: Build only the separate Roofed image from the selected exact source
         working-directory: source/experiments/voxel-frontiers-003
         run: pio run -e cyd-cavern-research
+      - name: Verify newly introduced compute dependency in target consumers
+        if: matrix.label == 'candidate008'
+        working-directory: source/experiments/voxel-frontiers-003
+        run: |
+          python tools/test_crown_compatibility.py
+          python cavern/inspect_target.py
+          python cavern/run_ray_setup_comparison.py
+          python cavern/run_ray_setup_comparison.py --target-only --target-compiler "$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-g++"
       - name: Read back source, partition, ELF, symbols, resources and package bytes
         run: |
           python driver/experiments/voxel-frontiers-003/tools/package_selective_firmware.py --source source --label "${{ matrix.label }}" --nm "$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-nm" --output "packages/${{ matrix.label }}"
@@ -102,3 +110,6 @@ jobs:
           path: |
             packages/${{ matrix.label }}
             source/experiments/voxel-frontiers-003/.pio/build/cyd-cavern-research/*.json
+            source/experiments/voxel-frontiers-003/build/cavern-target
+            source/experiments/voxel-frontiers-003/build/ray-setup
+            source/experiments/voxel-frontiers-003/build/crown-compatibility

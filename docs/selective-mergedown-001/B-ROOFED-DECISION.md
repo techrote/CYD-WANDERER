@@ -35,3 +35,18 @@ Review this narrow performance-path PR against the exact frozen #6 base, before 
 A future authorized #9 session must identify the actual board and preserve its accepted application plus overwritten span first. Use the candidate's own package receipt and SHA-256. Compare default/reference, v only, b only, then v+b in paired order at identical camp, close-wall, grazing, long-view, ladder, room-restore and moving-turn poses. Keep 40 MHz, fixed render size, the same display/HUD/input conditions and sparse telemetry. Require no RGB565/scene/save drift, no stale or unintended motion, no queue drops, no worse touch service gaps or optical seams, and no recurring hitch. Roofed ambitions remain 12 FPS with 10 FPS floor for accepted ambitious routes; retain below-floor true-3D research with its measured failure.
 
 On any corruption, gesture regression, persistent seam/hitch or unsafe save behavior, restore the exact pre-test app bytes and read back their hash. Reboot disables v/b; source rollback is `d830740d24ecd5405d8491469dba0b25e634b03a`. Do not claim a newly compiled same-source binary is the historical rollback image. Issue #10's edge-look proposal is not implemented here.
+
+## Compute-contract consumer correction
+
+Independent review of the first published head found a real dependency regression: the prepared-ray comparison and old-save import materializers could not find `visions/compute.h`; the isolated Xtensa object inspector had the same missing include. This failure remains part of the record. The correction inventories and materializes the exact header, adds the include path in native and target compiles, and extends the strict package verifier to check the materialized contract against Git.
+
+| Consumer | Required evidence |
+| --- | --- |
+| normal host / real adapter / selected threaded witness | existing vendor include; exact-source native tests |
+| separate cavern WASM | vendor include in `tools/build.py`; browser build gate |
+| prepared-ray native and Xtensa comparison | explicit candidate compute header and inventory, native comparison, target supplement |
+| old final003 save import | separate old/current materialized compute header and exact journal roundtrip |
+| isolated target object resource inspector | compute input hash and target include; no linked-firmware or hardware claim |
+| strict historical package verifier on candidate packages | exact expected dependency set and materialized-header byte equality |
+
+Historical donor commits are unchanged. Fresh exact-head CI and independent readback must cover these corrected consumers before software qualification.
