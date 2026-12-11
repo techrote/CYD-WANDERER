@@ -1,0 +1,51 @@
+name: CYD 004 preserve executed parent media
+
+on:
+  push:
+    branches: [handoff/exploration-definitive-004]
+    paths:
+      - '.github/workflows/cyd004-preserve-parent-media.yml'
+      - 'docs/continuation-004/preserve_parent_media.py'
+      - 'docs/continuation-004/parent-media-artifacts.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: cyd004-parent-media-publication
+  cancel-in-progress: false
+
+jobs:
+  preserve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: source
+      - uses: actions/checkout@v4
+        with:
+          ref: evidence/exploration-definitive-004
+          path: evidence
+      - name: Rehash original artifacts and complete bounded evidence directories
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_PUBLICATION_SOURCE: ${{ github.sha }}
+        run: python source/docs/continuation-004/preserve_parent_media.py --inventory source/docs/continuation-004/parent-media-artifacts.json --repository evidence
+      - name: Commit verified missing media only
+        working-directory: evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m "Preserve and verify actual parent review media omitted by image ignore"
+            git push origin HEAD:evidence/exploration-definitive-004
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parent-media-publication-verification
+          path: evidence/docs/continuation-004/parent-evidence/MEDIA-PUBLICATION-VERIFICATION.json
+          if-no-files-found: error
