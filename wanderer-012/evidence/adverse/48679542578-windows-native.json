@@ -1,0 +1,12 @@
+{
+  "run": 48679542578,
+  "job": 149627815409,
+  "source_commit": "e82ae45fd8f8100d0c23a55745f152fef5c11472",
+  "source_tree": "6fd6f1792f57f42deb86afaba0423b9f79d9cccd",
+  "result": "9 of 10 jobs PASS; Windows native compilation FAILED",
+  "failure": "tests/wanderer_city.cpp uses std::to_string without an explicit <string> include; MSVC C2039/C3861",
+  "original_log_bytes": 32393,
+  "original_log_sha256": "2b1b1cce2d0c8b9410eb5abd6ba121afadc0f2855637bfc5fe9ea038703de743",
+  "gzip_sha256": "1a04aabd262ac26143d7e957f1ad1b56d3083c5a3abd4183d5304b9b2af6b14b",
+  "followup": "Add explicit <string>; correct independently observed native F1 version/landscape help; requalify exact successor"
+}

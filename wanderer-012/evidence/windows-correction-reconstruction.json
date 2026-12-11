@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "Two fresh sparse donor reconstructions; complete source file population compared byte-for-byte with working source; excludes generated Python bytecode, receipt and Git metadata",
+  "donor_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+  "prior_repository_commit": "e82ae45fd8f8100d0c23a55745f152fef5c11472",
+  "prior_receipt": {
+    "donor_repository": "techrote/CYD-VISI0NS",
+    "donor_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "patch_sha256": "3355040c0ead5b6e34499208f77c1d80d8f4e6d03f0f3a81704185b57b80e43a",
+    "firmware_source_tree_sha256": "9a0700b882908059d29ed310e13070693a17a3eb53b9aa9feb24020476a0477f",
+    "source_form": "pinned donor with complete012 patch; intentionally dirty donor worktree",
+    "physical": "NOT-RUN"
+  },
+  "new_receipt": {
+    "donor_repository": "techrote/CYD-VISI0NS",
+    "donor_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "patch_sha256": "932ac94d53aaaf6751560b16578cae469ba3e5e4d02adf9ddf893d8bc8531d1a",
+    "firmware_source_tree_sha256": "3e1b432ebd6ec5496e93921274ad0ddf6a3c0b819183326947ccc06a30a5ed62",
+    "source_form": "pinned donor with complete012 patch; intentionally dirty donor worktree",
+    "physical": "NOT-RUN"
+  },
+  "compared_files": 327,
+  "changed_files": [
+    {
+      "path": "src/platform/native/window_win32.cpp",
+      "old_sha256": "562da46f10e29100835ee6b0820fb7f8757a0182a7252226cdf655e75a8462ee",
+      "new_sha256": "01ad7ee3997569a5858192ed65345afed0552d383d7b3fe4fdce93aeaa7d6889",
+      "diff": "--- e82/src/platform/native/window_win32.cpp\n+++ corrected/src/platform/native/window_win32.cpp\n@@ -199,13 +199,13 @@\n       if(wp>='1'&&wp<='4'){cancelContact(hwnd,*s);s->app.selectTravel(unsigned(wp-'1'));return 0;}\n       if(wp=='P'||wp=='C'||wp=='M'||wp=='R')return 0;\n       if(wp==VK_F1){MessageBoxA(hwnd,\n-        \"WANDERER011: hold Left/Right to steer; heading persists on release.\\n\"\n-        \"Up = forward, Down = reverse, Space = stop. 1/2/3 choose retained environments.\\n\"\n+        \"WANDERER012: hold Left/Right to steer; heading persists on release.\\n\"\n+        \"Up = forward, Down = reverse, Space = stop. 1/2/3/4 choose Amber Rift, Forest, Low Squall and Lumenopolis.\\n\"\n         \"Pointer: landscape steering; bottom throttle; right VIEW; top STOP/MENU.\\n\"\n         \"MENU exposes speed, turn rate, sensitivity and legacy controls. H toggles MENU.\\n\"\n         \"Focus/capture loss stops motion. Intentional pointer release retains throttle.\\n\"\n         \"Forest VIEW = actual8-15 degree pitch; other scenes = horizon framing.\\n\"\n-        \"Physical touchscreen acceptance is NOT-RUN.\",\"WANDERER011 controls\",MB_OK|MB_ICONINFORMATION);return 0;}\n+        \"Physical touchscreen acceptance is NOT-RUN.\",\"WANDERER012 controls\",MB_OK|MB_ICONINFORMATION);return 0;}\n     }\n     switch(wp) {\n       case VK_LEFT:s->app.action(Action::Previous);break;\n"
+    },
+    {
+      "path": "tests/wanderer_city.cpp",
+      "old_sha256": "8a46214cb7ea2ea445a11d65e09e16f610297174c044dc371e92bded3af9ed21",
+      "new_sha256": "74cd813e580beed69065f6fc04176b90004de2d5c7091057bf072b111714e4d0",
+      "diff": "--- e82/tests/wanderer_city.cpp\n+++ corrected/tests/wanderer_city.cpp\n@@ -7,6 +7,7 @@\n #include <cstdlib>\n #include <filesystem>\n #include <queue>\n+#include <string>\n #include <vector>\n #define CHECK(c) do{if(!(c)){std::fprintf(stderr,\"FAIL city line %d: %s\\n\",__LINE__,#c);std::abort();}}while(0)\n using namespace visions;\n"
+    }
+  ]
+}
