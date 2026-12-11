@@ -27,6 +27,7 @@ int main() {
   CHECK(esp32_review::lcdClock == 40000000 && esp32_review::displayRotation == 5);
   CHECK(cavern_nvs_review::lastNamespace == "cydcave003");
   CHECK(tangent_resource_descriptor.mode == 3);
+  CHECK(!projectionParallelRequested && !bandedProjectionRequested);
   CHECK(esp32_review::serialMessages.find("host-witness") != std::string::npos);
 
   // Ordinary raw contact down and displacement traverse the real sensor
@@ -76,6 +77,20 @@ int main() {
   CHECK(!legacyProjectionService && serviceCalls == 30);
   CHECK(serviceBudget.yields() == 0 && yieldUs == 0 && serviceUs == 0);
   CHECK(esp32_review::displayHash == image);
+  // Every opt-in projection/strip combination traverses the actual adapter.
+  // Same paused state and final RGB565 must survive mode switches both ways.
+  for(const char* switches : {"v?", "b?", "v?", "b?"}) {
+    const auto before=game->game().stateHash();
+    const auto projections=esp32_review::projectionJobs;
+    esp32_review::serialInput=switches; reviewed_cavern_loop();
+    CHECK(esp32_review::displayHash == image && game->game().stateHash() == before);
+    CHECK(!game->frameActive() && serviceCalls == 30);
+    CHECK(lastProjectionParallel == projectionParallelRequested);
+    CHECK(lastBandedProjection == bandedProjectionRequested);
+    CHECK(lastProjectionStrips == (bandedProjectionRequested ? 30u : 0u));
+    CHECK(esp32_review::projectionJobs-projections == (projectionParallelRequested ? 30u : 0u));
+  }
+  CHECK(!projectionParallelRequested && !bandedProjectionRequested);
   // Use the real callback, acquisition queue and frame fence with explicit
   // simulated compute costs. This is a scheduling model, not ESP32 timing.
   for (const uint32_t chunkUs : {50u, 500u, 2000u, 9000u}) {

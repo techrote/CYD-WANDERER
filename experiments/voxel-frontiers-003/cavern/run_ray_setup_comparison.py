@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = '30e5e2ff0087b68e9b1b1d540323aeb16b867350'
 PREFIX = 'experiments/voxel-frontiers-003/'
 REFERENCE = ('cavern/cavern.cpp', 'cavern/cavern.hpp', 'common/contracts.hpp', 'common/progress.hpp')
-DEPENDENCIES = (*REFERENCE, 'cavern/fixtures.hpp', 'cavern/compare_ray_setup.cpp', 'cavern/run_ray_setup_comparison.py')
+COMPUTE = 'vendor/visions/include/visions/compute.h'
+DEPENDENCIES = (*REFERENCE, COMPUTE, 'cavern/fixtures.hpp', 'cavern/compare_ray_setup.cpp', 'cavern/run_ray_setup_comparison.py')
 
 
 def sha(data):
@@ -58,6 +59,9 @@ def materialize(out, reference):
                     value = re.sub(r'\btangents\b', 'reference_tangents', value)
                 destination = folder / name
             destination.write_text(value)
+    compute = out / 'candidate' / COMPUTE
+    compute.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / COMPUTE, compute)
     (out / 'fixtures.hpp').write_text((ROOT / 'cavern/fixtures.hpp').read_text().replace('../common/', 'candidate/common/'))
     shutil.copy2(ROOT / 'cavern/compare_ray_setup.cpp', out / 'compare.cpp')
 
@@ -68,12 +72,13 @@ def target_comparison(compiler, out):
     for variant in ('reference', 'candidate'):
         object_path = out / (variant + '-xtensa.o')
         command = [str(compiler), '-std=gnu++17', '-O2', '-DCAVERN_RETAINED_GEOMETRY=1', '-fno-fast-math', '-ffp-contract=off',
-                   '-fno-exceptions', '-fno-rtti', '-mlongcalls', '-fstack-usage', '-c',
+                   '-fno-exceptions', '-fno-rtti', '-mlongcalls', '-fstack-usage',
+                   '-I' + str(out / 'candidate/vendor/visions/include'), '-c',
                    str(out / variant / 'cavern.cpp'), '-o', str(object_path)]
         commands.append(command); run(command, out, variant + '-xtensa-compile')
         stack_file = out / (variant + '-xtensa.su')
         stacks[variant] = [line for line in stack_file.read_text().splitlines()
-                           if 'prepare(' in line or 'ray(' in line or 'rayPrepared(' in line]
+                           if any(name in line for name in ('prepare(', 'startProjection(', 'projectThrough(', 'ray(', 'rayPrepared('))]
         objects[variant] = {'bytes': object_path.stat().st_size, 'sha256': sha(object_path.read_bytes())}
     result = {'result': 'PASS', 'compiler': version, 'commands': commands, 'function_stack_frames': stacks,
               'objects': objects, 'scope': 'Compiler per-function stack frames; not complete transitive call depth or physical high-water',
@@ -124,6 +129,7 @@ def main():
         (out / 'source-identity.json').write_text(json.dumps(source_identity, indent=2) + '\n')
         cxx = shlex.split(args.cxx); binary = out / ('compare.exe' if os.name == 'nt' else 'compare')
         command = cxx + ['-std=c++17', '-O2', '-DCAVERN_RETAINED_GEOMETRY=1', '-Wall', '-Wextra', '-fno-fast-math', '-ffp-contract=off',
+                         '-I' + str(out / 'candidate/vendor/visions/include'),
                          'compare.cpp', 'reference/cavern.cpp', 'candidate/cavern.cpp', '-o', str(binary)]
         run(command, out, 'native-compile')
         result = json.loads(run([binary, out / 'trials.csv'], out, 'native-comparison').strip().splitlines()[-1])

@@ -126,12 +126,16 @@ def verify_comparison(folder, repo, commit, tree):
     require(receipt.get('commit') == commit and receipt.get('tree') == tree, 'Stale ray-setup candidate')
     require(receipt.get('physical_operations') == [] and receipt.get('physical_fps') == 'NOT MEASURED', 'Unsupported comparison physical claim')
     names = {'cavern/cavern.cpp', 'cavern/cavern.hpp', 'common/contracts.hpp', 'common/progress.hpp',
-             'cavern/fixtures.hpp', 'cavern/compare_ray_setup.cpp', 'cavern/run_ray_setup_comparison.py'}
+             'cavern/fixtures.hpp', 'cavern/compare_ray_setup.cpp', 'cavern/run_ray_setup_comparison.py',
+             'vendor/visions/include/visions/compute.h'}
     require(verify_inputs(receipt['inputs'], names, repo, commit) == receipt['source_sha256'], 'Comparison candidate fingerprint differs')
     reference_commit = '30e5e2ff0087b68e9b1b1d540323aeb16b867350'
     require(receipt.get('reference_commit') == reference_commit and receipt.get('reference_tree') ==
             git(repo, 'rev-parse', reference_commit + '^{tree}').decode().strip(), 'Comparison reference identity differs')
     verify_inputs(receipt['reference_inputs'], {'cavern/cavern.cpp', 'cavern/cavern.hpp', 'common/contracts.hpp', 'common/progress.hpp'}, repo, reference_commit)
+    compute_name = 'vendor/visions/include/visions/compute.h'
+    require((folder / 'candidate' / compute_name).read_bytes() == git(repo, 'show', commit + ':' + PREFIX + compute_name),
+            'Materialized compute contract differs from exact candidate source')
     source_identity = json_document(folder / 'source-identity.json')
     for name, value in {'reference_commit': reference_commit, 'reference_tree': receipt['reference_tree'],
                         'reference_inputs': receipt['reference_inputs'], 'candidate_inputs': receipt['inputs'],

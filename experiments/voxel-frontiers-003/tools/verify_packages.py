@@ -426,7 +426,8 @@ def verify_ray_setup_measurement(folder, source, inputs, binding, repo, prefix, 
     reference_commit="30e5e2ff0087b68e9b1b1d540323aeb16b867350"
     reference_tree="0245630c5d2376f417381ec41d49de0f5d12f5b5"
     reference_names={"cavern/cavern.cpp","cavern/cavern.hpp","common/contracts.hpp","common/progress.hpp"}
-    candidate_names=reference_names|{"cavern/fixtures.hpp","cavern/compare_ray_setup.cpp","cavern/run_ray_setup_comparison.py"}
+    candidate_names=reference_names|{"cavern/fixtures.hpp","cavern/compare_ray_setup.cpp","cavern/run_ray_setup_comparison.py",
+                                     "vendor/visions/include/visions/compute.h"}
     name="evidence/ray-setup/build-receipt.json";path=folder/name;producer=json_document(path)
     require(isinstance(binding,dict) and binding.get("path")==name and
             binding.get("receipt_sha256")==sha(path.read_bytes()),"Cave comparison custody binding differs")
@@ -462,6 +463,9 @@ def verify_ray_setup_measurement(folder, source, inputs, binding, repo, prefix, 
         require(HEX64.fullmatch(str(expected)) and output.is_file() and sha(output.read_bytes())==expected,
                 "Cave comparison bound output differs: "+relative)
         if isinstance(item,dict):require(item.get("bytes")==output.stat().st_size,"Cave comparison output byte count differs")
+    compute="vendor/visions/include/visions/compute.h"
+    require(sha((path.parent/"candidate"/compute).read_bytes())==dependencies[compute],
+            "Materialized cave compute contract differs from candidate source")
     identity=json_document(path.parent/"source-identity.json")
     require(identity.get("candidate_commit")==source["commit"] and identity.get("candidate_tree")==source["tree"] and
             identity.get("dirty") is False and identity.get("candidate_inputs")==dependencies and
@@ -656,7 +660,7 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
     require(all(inputs.get(name)==digest for name,digest in target_receipt.get("inputs",{}).items()),"Cave target-object inputs differ")
     for name,item in target_receipt["outputs"].items():require(sha((target/safe_relative(name)).read_bytes())==item["sha256"],"Cave target-object output differs")
     descriptor=struct.unpack("<6I",(target/"descriptor.bin").read_bytes())
-    require(descriptor==(25932,26016,6144,19200,64,0x003ca7e0),"Actual cave target size descriptor differs")
+    require(descriptor==(25932,26020,6144,19200,64,0x003ca7e0),"Actual cave target size descriptor differs")
     stripe=folder/"evidence/stripe-comparison";comparison=json_document(stripe/"report.json")
     require(comparison.get("status")=="PASS" and comparison.get("candidate_commit")==source["commit"] and comparison.get("physical_timing") is False and comparison.get("raw_csv_sha256")==sha((stripe/"abba.csv").read_bytes()),"Aviator comparator source/raw identity differs")
     require(all(inputs.get(name.removeprefix("candidate/"))==digest for name,digest in comparison["source_inputs"].items() if name.startswith("candidate/")),"Aviator comparator candidate inputs differ")
@@ -666,7 +670,7 @@ def verify_generated_media(root, source, repo, prefix, no_git, tree_paths):
     require(compat.get("runner_sha256")==inputs.get("tools/test_crown_compatibility.py") and compat.get("driver_sha256")==sha((compat_root/"driver.cpp").read_bytes()),"Crown compatibility producer input differs")
     prior=(compat_root/"final003-journals.bin").read_bytes()
     require(len(prior)%64==0 and 50<=len(prior)//64<=256 and sha(prior)==compat.get("journals_sha256"),"Crown genuine prior journal population differs")
-    require(all(inputs.get(name)==digest for name,digest in compat.get("candidate_inputs",{}).items()) and len(compat.get("candidate_inputs",{}))==8,"Crown current source inventory differs")
+    require(all(inputs.get(name)==digest for name,digest in compat.get("candidate_inputs",{}).items()) and len(compat.get("candidate_inputs",{}))==9,"Crown current source inventory differs")
     require(compat.get("physical_operations")==[] and compat["results"]["reference"]==compat["results"]["candidate"] and compat["results"]["candidate"].get("result")=="PASS" and compat["results"]["candidate"].get("records")==len(prior)//64,"Crown compatibility results differ")
     if not no_git:
         for name,digest in compat["reference_inputs"].items():

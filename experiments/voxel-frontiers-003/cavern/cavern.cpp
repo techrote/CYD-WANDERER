@@ -241,7 +241,12 @@ uint8_t Cavern::rayColor(const RayHit& h,float x,float y,float z,float dx,float 
  }
  return uint8_t(std::min<unsigned>(7,material)*32+(edge?3:h.axis)*8+unsigned(clamp(int(h.distance/3.f),0,7)));
 }
-void Cavern::prepare(float alpha,void (*service)(void*),void* context){
+void Cavern::prepare(float alpha,void (*service)(void*),void* context,visions::ComputeExecutor* compute){
+ Projection projection;
+ startProjection(projection,alpha,service,context,compute);
+ projectThrough(projection,RenderHeight);
+}
+void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,visions::ComputeExecutor* compute){
  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
  const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
  const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
@@ -250,14 +255,42 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context){
  const bool validOrigin=std::isfinite(sh)&&std::isfinite(ch)&&std::isfinite(sp)&&std::isfinite(cp)&&std::isfinite(x)&&std::isfinite(eye)&&std::isfinite(z)&&x>=0&&eye>=0&&z>=0&&x<SizeX&&eye<SizeY&&z<SizeZ;
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
+ f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
+ f.next_=0;f.valid_=validOrigin;f.service_=service;f.context_=context;f.compute_=compute;
  frameSteps_=0;maxRaySteps_=0;
- for(int py=0;py<RenderHeight;++py){const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=cp-v*sp,dy=sp+v*cp;
-  RayY row{};row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{row.delta=std::abs(1.f/dy);row.next=(dy>0?origin.high[1]:origin.low[1])*row.delta;}
-  for(int px=0;px<RenderWidth;++px){const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=sh*forward+ch*u,dz=ch*forward-sh*u;
-   const auto hit=validOrigin?rayPrepared(origin,row,dx,dz):ray(x,eye,z,dx,dy,dz);frameSteps_+=hit.steps;maxRaySteps_=std::max(maxRaySteps_,hit.steps);
-   image_[py*RenderWidth+px]=rayColor(hit,x,eye,z,dx,dy,dz);
+}
+void Cavern::projectThrough(Projection& f,unsigned internalEnd){
+ if(f.owner_!=this)return;
+ constexpr unsigned Quantum=4;
+ const auto end=std::min(unsigned(RenderHeight),internalEnd);
+ // Every worker owns disjoint indexed rows. Synchronous executor completion
+ // joins before counter reduction, touch service, RGB565 conversion or DMA.
+ struct Batch {const Projection* frame;Cavern* cave;unsigned first;uint32_t sum[Quantum]{};uint8_t max[Quantum]{};};
+ const auto paint=[](void* data,unsigned begin,unsigned end){
+  auto& job=*static_cast<Batch*>(data);const auto& f=*job.frame;const auto& origin=f.origin_;
+  for(unsigned slot=begin;slot<end;++slot){
+   const int py=int(job.first+slot);
+   const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
+   RayY row{};row.step=dy>=0?1:-1;
+   if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;
+   else{row.delta=std::abs(1.f/dy);row.next=(dy>0?origin.high[1]:origin.low[1])*row.delta;}
+   uint32_t total=0;uint8_t maximum=0;
+   for(int px=0;px<RenderWidth;++px){
+    const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=f.sh_*forward+f.ch_*u,dz=f.ch_*forward-f.sh_*u;
+    const auto hit=f.valid_?job.cave->rayPrepared(origin,row,dx,dz):job.cave->ray(f.x_,f.eye_,f.z_,dx,dy,dz);
+    total+=hit.steps;maximum=std::max(maximum,hit.steps);
+    job.cave->image_[py*RenderWidth+px]=job.cave->rayColor(hit,f.x_,f.eye_,f.z_,dx,dy,dz);
+   }
+   job.sum[slot]=total;job.max[slot]=maximum;
   }
-  if(service&&(py&3)==3)service(context);
+ };
+ while(f.next_<end){
+  const auto rows=std::min(Quantum,unsigned(RenderHeight)-f.next_);
+  Batch batch{&f,this,f.next_};
+  if(f.compute_)f.compute_->forRows(rows,paint,&batch);else paint(&batch,0,rows);
+  for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
+  f.next_+=rows;
+  if(f.service_&&rows==Quantum)f.service_(f.context_);
  }
 }
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{

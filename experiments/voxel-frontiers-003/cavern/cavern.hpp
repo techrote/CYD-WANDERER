@@ -1,9 +1,11 @@
 #pragma once
 #include "../common/contracts.hpp"
+#include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
 namespace tangents::cavern {
 class Cavern {
+ struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;};
 public:
  static constexpr int SizeX=32,SizeZ=32,SizeY=12;
  static constexpr int RenderWidth=160,RenderHeight=120;
@@ -14,7 +16,24 @@ public:
  // Optional acquisition-only service after every four completed internal rows.
  // No render/simulation state may be mutated by the callback. Session fences
  // production mutation for the whole prepare/present lifetime.
- void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr);
+ // Caller-owned projection storage stays alive through the joined frame.
+ // Prepared camera values are immutable while rows are owned by workers.
+ class Projection {
+  friend class Cavern;
+  const Cavern* owner_=nullptr;
+  RayOrigin origin_{};
+  float x_=0,eye_=0,z_=0,sh_=0,ch_=0,sp_=0,cp_=0;
+  unsigned next_=0;
+  bool valid_=false;
+  void (*service_)(void*)=nullptr;
+  void* context_=nullptr;
+  visions::ComputeExecutor* compute_=nullptr;
+ public:
+  unsigned readyRows()const{return next_;}
+ };
+ void startProjection(Projection&,float,void (*)(void*),void*,visions::ComputeExecutor*);
+ void projectThrough(Projection&,unsigned internalEnd);
+ void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr,visions::ComputeExecutor* compute=nullptr);
  void renderRow(int y,int x,int count,uint16_t*)const;
  uint8_t material(int x,int y,int z)const;
  bool traversable(float x,float feet,float z,bool requireSupport=true)const;
@@ -28,7 +47,6 @@ public:
  uint32_t frameSteps()const{return frameSteps_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
 private:
- struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;};
  struct RayY {float delta,next;int step;};
  RayHit rayPrepared(const RayOrigin&,const RayY&,float,float)const;
  uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{};

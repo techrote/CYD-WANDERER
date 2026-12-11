@@ -27,7 +27,8 @@ OUT=ROOT/"build/media"
 COMMANDS=[]
 RAY_REFERENCE="30e5e2ff0087b68e9b1b1d540323aeb16b867350"
 RAY_INPUTS={"cavern/cavern.cpp","cavern/cavern.hpp","common/contracts.hpp","common/progress.hpp",
-            "cavern/fixtures.hpp","cavern/compare_ray_setup.cpp","cavern/run_ray_setup_comparison.py"}
+            "cavern/fixtures.hpp","cavern/compare_ray_setup.cpp","cavern/run_ray_setup_comparison.py",
+            "vendor/visions/include/visions/compute.h"}
 RAY_REFERENCE_INPUTS={"cavern/cavern.cpp","cavern/cavern.hpp","common/contracts.hpp","common/progress.hpp"}
 
 def run(command, **kwargs):
@@ -112,6 +113,9 @@ def ray_setup_dependency(base=ROOT/"build/ray-setup"):
     if set(inputs)!=RAY_INPUTS or hashlib.sha256(json.dumps(inputs,sort_keys=True).encode()).hexdigest()!=value.get("source_sha256"):
         raise ValueError("Cave ray-setup candidate dependency inventory differs")
     count=verify_hash_map(inputs,ROOT,"cave ray-setup source")
+    compute="vendor/visions/include/visions/compute.h"
+    if digest(base/"candidate"/compute)!=inputs[compute]:
+        raise ValueError("Materialized cave compute contract differs from source")
     if value.get("geometry_recipe")!="retained-003":raise ValueError("Cave comparator geometry recipe is not the fixed retained scene")
     reference=value.get("reference_inputs",{})
     if value.get("reference_commit")!=RAY_REFERENCE or set(reference)!=RAY_REFERENCE_INPUTS or value.get("reference_tree")!=git_value("rev-parse",RAY_REFERENCE+"^{tree}"):

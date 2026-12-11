@@ -6,7 +6,8 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE='e4c1ebc0b7634cd96e2f226e806f2dc767860263'
 PREFIX='experiments/voxel-frontiers-003/'
 NAMES=('cavern/cavern.cpp','cavern/cavern.hpp','cavern/session.hpp','cavern/fixtures.hpp',
-       'common/contracts.hpp','common/input.hpp','common/overlay.hpp','common/progress.hpp')
+       'common/contracts.hpp','common/input.hpp','common/overlay.hpp','common/progress.hpp',
+       'vendor/visions/include/visions/compute.h')
 DRIVER=r'''#include "cavern/session.hpp"
 #include "cavern/fixtures.hpp"
 #include <cstdio>
@@ -52,7 +53,7 @@ def main():
   folder=out/variant;folder.mkdir(exist_ok=True)
   for n,b in values.items():dest=folder/n;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
   binary=out/variant/'witness'
-  cmd=cxx+['-std=c++17','-O2','-fno-fast-math','-ffp-contract=off','-I'+str(folder),str(driver),str(folder/'cavern/cavern.cpp'),'-o',str(binary)]
+  cmd=cxx+['-std=c++17','-O2','-fno-fast-math','-ffp-contract=off','-I'+str(folder),'-I'+str(folder/'vendor/visions/include'),str(driver),str(folder/'cavern/cavern.cpp'),'-o',str(binary)]
   commands.append(cmd);subprocess.run(cmd,cwd=ROOT,check=True)
   action='produce' if variant=='reference' else 'consume'
   cmd=[str(binary),action,str(out/'final003-journals.bin')];commands.append(cmd)
