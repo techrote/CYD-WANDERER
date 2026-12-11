@@ -1,0 +1,137 @@
+{
+  "renderer_sha256": "1284d48cb78e4639e0b28047e0b1f67b0bf6576c98306f87df82688b592aaa27",
+  "capture_driver_sha256": "50543274f37cc5c3fc69ec93ac3df73792c5a6ee0a9917fe7d51820f683e7373",
+  "ordinary_input_sha256": "f6f2fcd6e44c91efeb67dd660be488d0313ec5bb092ef487aeaac50e05dca457",
+  "views": [
+    {
+      "view": "camp-opening",
+      "tick": 0,
+      "x": 4.5,
+      "y": 1,
+      "z": 4.5,
+      "heading": 1.5708,
+      "pitch": 0,
+      "rgb565_fnv1a": 552386229,
+      "authority": "ordinary Session keyboard controls"
+    },
+    {
+      "view": "lower-nave",
+      "tick": 1662,
+      "x": 22.9946,
+      "y": 1,
+      "z": 13.677,
+      "heading": -1.5642,
+      "pitch": 0,
+      "rgb565_fnv1a": 3967411681,
+      "authority": "ordinary Session keyboard controls"
+    },
+    {
+      "view": "lower-pump",
+      "tick": 2347,
+      "x": 26.6559,
+      "y": 1,
+      "z": 22.0177,
+      "heading": 0.360796,
+      "pitch": 0,
+      "rgb565_fnv1a": 389897377,
+      "authority": "ordinary Session keyboard controls"
+    },
+    {
+      "view": "high-return-gallery",
+      "tick": 3244,
+      "x": 16.9759,
+      "y": 5,
+      "z": 25.5033,
+      "heading": -1.5917,
+      "pitch": 0,
+      "rgb565_fnv1a": 3085675117,
+      "authority": "ordinary Session keyboard controls"
+    },
+    {
+      "view": "balcony-look-down",
+      "tick": 4041,
+      "x": 10.4575,
+      "y": 5,
+      "z": 18.1761,
+      "heading": 1.58399,
+      "pitch": -0.6,
+      "rgb565_fnv1a": 2904729897,
+      "authority": "ordinary Session keyboard controls"
+    },
+    {
+      "view": "balcony-rail-look-down",
+      "tick": 4261,
+      "x": 11.7796,
+      "y": 5,
+      "z": 18.1576,
+      "heading": 1.58399,
+      "pitch": -0.6,
+      "rgb565_fnv1a": 131693761,
+      "authority": "ordinary Session keyboard controls"
+    },
+    {
+      "view": "along-western-gallery",
+      "tick": 4411,
+      "x": 11.7796,
+      "y": 5,
+      "z": 18.1576,
+      "heading": 3.12398,
+      "pitch": 0,
+      "rgb565_fnv1a": 2006082217,
+      "authority": "ordinary Session keyboard controls"
+    },
+    {
+      "view": "balcony-open-edge-look-down",
+      "tick": 5063,
+      "x": 15.4952,
+      "y": 5,
+      "z": 18.2841,
+      "heading": -1.55101,
+      "pitch": -0.6,
+      "rgb565_fnv1a": 2086759749,
+      "authority": "ordinary Session keyboard controls"
+    }
+  ],
+  "frames": [
+    {
+      "view": "along-western-gallery",
+      "rgb_sha256": "fd441db9c101184d0694df68369d44515e3a1b92c36f726ab009de77916e92d1",
+      "png_sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74"
+    },
+    {
+      "view": "balcony-look-down",
+      "rgb_sha256": "8ec26df3e4fd922c70d40f66f1e0b7ccc854b3fd3892851babebca9ba0e238e9",
+      "png_sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40"
+    },
+    {
+      "view": "balcony-open-edge-look-down",
+      "rgb_sha256": "e33245c3578756080c2b540d8ca1a4da79ee70ab0ecb60e7c0b498d507acfc41",
+      "png_sha256": "3bb82109cb640fc8bd347d7405eacffa256c0769bfe5ccd3c51b54be25defbb5"
+    },
+    {
+      "view": "balcony-rail-look-down",
+      "rgb_sha256": "db8f6efda4c03c5c5ddf724fd76c044a7d7fbc20ce5ddaa4e90521299b524592",
+      "png_sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4"
+    },
+    {
+      "view": "camp-opening",
+      "rgb_sha256": "17eb1369bcb8f3e3e652fccec05e674e0d139caa790f59c03e30f35b56f91e25",
+      "png_sha256": "6d629fb67b0a98589c562efde6a6f815f6cc9f26d6d21c80d443c2c5a127cf5b"
+    },
+    {
+      "view": "high-return-gallery",
+      "rgb_sha256": "2cf30a9194484b67826a472c0615ef288f01daa708f2057aa7d6d5eba7f89bcf",
+      "png_sha256": "27f14dba660bd1e498bd8ac2e3df2dfba95fb61b07964b25b6f7a9c58c5cc04e"
+    },
+    {
+      "view": "lower-nave",
+      "rgb_sha256": "2e4b909dbb28161e4aeacf7f4c5f6c0b9a57d9b7b11c25b36c2a652897ffac7f",
+      "png_sha256": "909500f889f1c578c53b2d5c0da310488db8b25d5fca066fda7e3796cbb612a0"
+    },
+    {
+      "view": "lower-pump",
+      "rgb_sha256": "b1da2f76522387431ec67f4caa2cf82e33abeec5ee2e810806841ac411fcd2e1",
+      "png_sha256": "e007131c0de3e0fc9317aad1a80ec517ff76f13e24a1fcd8e78a191b1208d75c"
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "status": "PASS",
+  "research_only": true,
+  "selected_product_unchanged": "f64a370c22f233f34c713420aed079364655c328",
+  "tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
+  "variants": {
+    "reference": "Qualified unchanged palette and rayColor",
+    "warm-lower": "Only lower-floor material2 RGB79,102,113 ->138,111,77",
+    "warm-and-upper": "Warm lower floor plus downward hits on y4 material1 mapped to existing upper-floor material4"
+  },
+  "captures": {
+    "reference": {
+      "renderer_sha256": "1284d48cb78e4639e0b28047e0b1f67b0bf6576c98306f87df82688b592aaa27",
+      "capture_driver_sha256": "50543274f37cc5c3fc69ec93ac3df73792c5a6ee0a9917fe7d51820f683e7373",
+      "ordinary_input_sha256": "f6f2fcd6e44c91efeb67dd660be488d0313ec5bb092ef487aeaac50e05dca457",
+      "views": [
+        {
+          "view": "camp-opening",
+          "tick": 0,
+          "x": 4.5,
+          "y": 1,
+          "z": 4.5,
+          "heading": 1.5708,
+          "pitch": 0,
+          "rgb565_fnv1a": 552386229,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "lower-nave",
+          "tick": 1662,
+          "x": 22.9946,
+          "y": 1,
+          "z": 13.677,
+          "heading": -1.5642,
+          "pitch": 0,
+          "rgb565_fnv1a": 3967411681,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "lower-pump",
+          "tick": 2347,
+          "x": 26.6559,
+          "y": 1,
+          "z": 22.0177,
+          "heading": 0.360796,
+          "pitch": 0,
+          "rgb565_fnv1a": 389897377,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "high-return-gallery",
+          "tick": 3244,
+          "x": 16.9759,
+          "y": 5,
+          "z": 25.5033,
+          "heading": -1.5917,
+          "pitch": 0,
+          "rgb565_fnv1a": 3085675117,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "balcony-look-down",
+          "tick": 4041,
+          "x": 10.4575,
+          "y": 5,
+          "z": 18.1761,
+          "heading": 1.58399,
+          "pitch": -0.6,
+          "rgb565_fnv1a": 2904729897,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "balcony-rail-look-down",
+          "tick": 4261,
+          "x": 11.7796,
+          "y": 5,
+          "z": 18.1576,
+          "heading": 1.58399,
+          "pitch": -0.6,
+          "rgb565_fnv1a": 131693761,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "along-western-gallery",
+          "tick": 4411,
+          "x": 11.7796,
+          "y": 5,
+          "z": 18.1576,
+          "heading": 3.12398,
+          "pitch": 0,
+          "rgb565_fnv1a": 2006082217,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "balcony-open-edge-look-down",
+          "tick": 5063,
+          "x": 15.4952,
+          "y": 5,
+          "z": 18.2841,
+          "heading": -1.55101,
+          "pitch": -0.6,
+          "rgb565_fnv1a": 2086759749,
+          "authority": "ordinary Session keyboard controls"
+        }
+      ],
+      "frames": [
+        {
+          "view": "along-western-gallery",
+          "rgb_sha256": "fd441db9c101184d0694df68369d44515e3a1b92c36f726ab009de77916e92d1",
+          "png_sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74"
+        },
+        {
+          "view": "balcony-look-down",
+          "rgb_sha256": "8ec26df3e4fd922c70d40f66f1e0b7ccc854b3fd3892851babebca9ba0e238e9",
+          "png_sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40"
+        },
+        {
+          "view": "balcony-open-edge-look-down",
+          "rgb_sha256": "e33245c3578756080c2b540d8ca1a4da79ee70ab0ecb60e7c0b498d507acfc41",
+          "png_sha256": "3bb82109cb640fc8bd347d7405eacffa256c0769bfe5ccd3c51b54be25defbb5"
+        },
+        {
+          "view": "balcony-rail-look-down",
+          "rgb_sha256": "db8f6efda4c03c5c5ddf724fd76c044a7d7fbc20ce5ddaa4e90521299b524592",
+          "png_sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4"
+        },
+        {
+          "view": "camp-opening",
+          "rgb_sha256": "17eb1369bcb8f3e3e652fccec05e674e0d139caa790f59c03e30f35b56f91e25",
+          "png_sha256": "6d629fb67b0a98589c562efde6a6f815f6cc9f26d6d21c80d443c2c5a127cf5b"
+        },
+        {
+          "view": "high-return-gallery",
+          "rgb_sha256": "2cf30a9194484b67826a472c0615ef288f01daa708f2057aa7d6d5eba7f89bcf",
+          "png_sha256": "27f14dba660bd1e498bd8ac2e3df2dfba95fb61b07964b25b6f7a9c58c5cc04e"
+        },
+        {
+          "view": "lower-nave",
+          "rgb_sha256": "2e4b909dbb28161e4aeacf7f4c5f6c0b9a57d9b7b11c25b36c2a652897ffac7f",
+          "png_sha256": "909500f889f1c578c53b2d5c0da310488db8b25d5fca066fda7e3796cbb612a0"
+        },
+        {
+          "view": "lower-pump",
+          "rgb_sha256": "b1da2f76522387431ec67f4caa2cf82e33abeec5ee2e810806841ac411fcd2e1",
+          "png_sha256": "e007131c0de3e0fc9317aad1a80ec517ff76f13e24a1fcd8e78a191b1208d75c"
+        }
+      ]
+    },
+    "warm-lower": {
+      "renderer_sha256": "3f1369ae7ba4e0b9a9cf3b7d50c2224acac91bef0c9dbfb66a3c0844f1326991",
+      "capture_driver_sha256": "50543274f37cc5c3fc69ec93ac3df73792c5a6ee0a9917fe7d51820f683e7373",
+      "ordinary_input_sha256": "f6f2fcd6e44c91efeb67dd660be488d0313ec5bb092ef487aeaac50e05dca457",
+      "views": [
+        {
+          "view": "camp-opening",
+          "tick": 0,
+          "x": 4.5,
+          "y": 1,
+          "z": 4.5,
+          "heading": 1.5708,
+          "pitch": 0,
+          "rgb565_fnv1a": 3301535001,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "lower-nave",
+          "tick": 1662,
+          "x": 22.9946,
+          "y": 1,
+          "z": 13.677,
+          "heading": -1.5642,
+          "pitch": 0,
+          "rgb565_fnv1a": 1481971637,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "lower-pump",
+          "tick": 2347,
+          "x": 26.6559,
+          "y": 1,
+          "z": 22.0177,
+          "heading": 0.360796,
+          "pitch": 0,
+          "rgb565_fnv1a": 1221520405,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "high-return-gallery",
+          "tick": 3244,
+          "x": 16.9759,
+          "y": 5,
+          "z": 25.5033,
+          "heading": -1.5917,
+          "pitch": 0,
+          "rgb565_fnv1a": 3085675117,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "balcony-look-down",
+          "tick": 4041,
+          "x": 10.4575,
+          "y": 5,
+          "z": 18.1761,
+          "heading": 1.58399,
+          "pitch": -0.6,
+          "rgb565_fnv1a": 2904729897,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "balcony-rail-look-down",
+          "tick": 4261,
+          "x": 11.7796,
+          "y": 5,
+          "z": 18.1576,
+          "heading": 1.58399,
+          "pitch": -0.6,
+          "rgb565_fnv1a": 131693761,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "along-western-gallery",
+          "tick": 4411,
+          "x": 11.7796,
+          "y": 5,
+          "z": 18.1576,
+          "heading": 3.12398,
+          "pitch": 0,
+          "rgb565_fnv1a": 2006082217,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "balcony-open-edge-look-down",
+          "tick": 5063,
+          "x": 15.4952,
+          "y": 5,
+          "z": 18.2841,
+          "heading": -1.55101,
+          "pitch": -0.6,
+          "rgb565_fnv1a": 2420123513,
+          "authority": "ordinary Session keyboard controls"
+        }
+      ],
+      "frames": [
+        {
+          "view": "along-western-gallery",
+          "rgb_sha256": "fd441db9c101184d0694df68369d44515e3a1b92c36f726ab009de77916e92d1",
+          "png_sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74"
+        },
+        {
+          "view": "balcony-look-down",
+          "rgb_sha256": "8ec26df3e4fd922c70d40f66f1e0b7ccc854b3fd3892851babebca9ba0e238e9",
+          "png_sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40"
+        },
+        {
+          "view": "balcony-open-edge-look-down",
+          "rgb_sha256": "3ed548635db8c7ccfe1124e43d5fbb259f2c236fb99b377de5a6a816701792c2",
+          "png_sha256": "747d23df1cc2b78dad5693859f74adf2037d770e79058328829c76b36a546d0e"
+        },
+        {
+          "view": "balcony-rail-look-down",
+          "rgb_sha256": "db8f6efda4c03c5c5ddf724fd76c044a7d7fbc20ce5ddaa4e90521299b524592",
+          "png_sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4"
+        },
+        {
+          "view": "camp-opening",
+          "rgb_sha256": "e7e0a1accfc0d7e61b040a3f35f82cef2395d55db7f0201a028308ea83fcabb2",
+          "png_sha256": "adf4a40429d5bb66056ccca939a6b9cb746e9ebf012aca51d7dc48464fbe32cc"
+        },
+        {
+          "view": "high-return-gallery",
+          "rgb_sha256": "2cf30a9194484b67826a472c0615ef288f01daa708f2057aa7d6d5eba7f89bcf",
+          "png_sha256": "27f14dba660bd1e498bd8ac2e3df2dfba95fb61b07964b25b6f7a9c58c5cc04e"
+        },
+        {
+          "view": "lower-nave",
+          "rgb_sha256": "615231cf83117309954362ca35cb8a81ac84e07e5e8e7cefcd5e632fe6679290",
+          "png_sha256": "2d29d720c91a1dcf9a59c3515aa9f17627aea991929c837237a071ea87e39684"
+        },
+        {
+          "view": "lower-pump",
+          "rgb_sha256": "b91eb4136c808144a05a9472edfaf4ba440e6e4c77caa24cc7970b29e860ae6a",
+          "png_sha256": "f810a7772e6201a0b35f836e5aac7b625380a6ff65b148a988c3e38f0b396c93"
+        }
+      ]
+    },
+    "warm-and-upper": {
+      "renderer_sha256": "fa9af48f288f5da268fac0fe157ba63ef723092b6add972c228a3e047b9df58f",
+      "capture_driver_sha256": "50543274f37cc5c3fc69ec93ac3df73792c5a6ee0a9917fe7d51820f683e7373",
+      "ordinary_input_sha256": "f6f2fcd6e44c91efeb67dd660be488d0313ec5bb092ef487aeaac50e05dca457",
+      "views": [
+        {
+          "view": "camp-opening",
+          "tick": 0,
+          "x": 4.5,
+          "y": 1,
+          "z": 4.5,
+          "heading": 1.5708,
+          "pitch": 0,
+          "rgb565_fnv1a": 3301535001,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "lower-nave",
+          "tick": 1662,
+          "x": 22.9946,
+          "y": 1,
+          "z": 13.677,
+          "heading": -1.5642,
+          "pitch": 0,
+          "rgb565_fnv1a": 1481971637,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "lower-pump",
+          "tick": 2347,
+          "x": 26.6559,
+          "y": 1,
+          "z": 22.0177,
+          "heading": 0.360796,
+          "pitch": 0,
+          "rgb565_fnv1a": 1221520405,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "high-return-gallery",
+          "tick": 3244,
+          "x": 16.9759,
+          "y": 5,
+          "z": 25.5033,
+          "heading": -1.5917,
+          "pitch": 0,
+          "rgb565_fnv1a": 4112640777,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "balcony-look-down",
+          "tick": 4041,
+          "x": 10.4575,
+          "y": 5,
+          "z": 18.1761,
+          "heading": 1.58399,
+          "pitch": -0.6,
+          "rgb565_fnv1a": 334295033,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "balcony-rail-look-down",
+          "tick": 4261,
+          "x": 11.7796,
+          "y": 5,
+          "z": 18.1576,
+          "heading": 1.58399,
+          "pitch": -0.6,
+          "rgb565_fnv1a": 3244865153,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "along-western-gallery",
+          "tick": 4411,
+          "x": 11.7796,
+          "y": 5,
+          "z": 18.1576,
+          "heading": 3.12398,
+          "pitch": 0,
+          "rgb565_fnv1a": 2368531541,
+          "authority": "ordinary Session keyboard controls"
+        },
+        {
+          "view": "balcony-open-edge-look-down",
+          "tick": 5063,
+          "x": 15.4952,
+          "y": 5,
+          "z": 18.2841,
+          "heading": -1.55101,
+          "pitch": -0.6,
+          "rgb565_fnv1a": 2420123513,
+          "authority": "ordinary Session keyboard controls"
+        }
+      ],
+      "frames": [
+        {
+          "view": "along-western-gallery",
+          "rgb_sha256": "0a5a27d771eb16bfb62fc2eafc8197372e21024f37811b38ef8686649284a037",
+          "png_sha256": "4f77d87ab2ce98fe23dd298f6ae1323059274dd34af2fd472140312632e92801"
+        },
+        {
+          "view": "balcony-look-down",
+          "rgb_sha256": "108707153b0068d92d70090c5cc1abf90ab279d43c794a15ff7c64d0515a58be",
+          "png_sha256": "a29612aa5ed631bed9ff7576d2b789a4001c3135578d35642f53d1976d4bda7b"
+        },
+        {
+          "view": "balcony-open-edge-look-down",
+          "rgb_sha256": "3ed548635db8c7ccfe1124e43d5fbb259f2c236fb99b377de5a6a816701792c2",
+          "png_sha256": "747d23df1cc2b78dad5693859f74adf2037d770e79058328829c76b36a546d0e"
+        },
+        {
+          "view": "balcony-rail-look-down",
+          "rgb_sha256": "af0594cff3f121c8985b26b41f4cd67c2599507e9e8a5e1d932e92c7321ae98b",
+          "png_sha256": "9cd21950b0d6b18b5587eda3870267bd12a2dd74b829961cd53ead5bac51687c"
+        },
+        {
+          "view": "camp-opening",
+          "rgb_sha256": "e7e0a1accfc0d7e61b040a3f35f82cef2395d55db7f0201a028308ea83fcabb2",
+          "png_sha256": "adf4a40429d5bb66056ccca939a6b9cb746e9ebf012aca51d7dc48464fbe32cc"
+        },
+        {
+          "view": "high-return-gallery",
+          "rgb_sha256": "27211e62cc3522200f839d00956f19b12f395f198586e0f0db7b1c448cb3c4bc",
+          "png_sha256": "add1de21d0a8c24743d46e664ad30157baf43894bf005941ce151e24d68f4997"
+        },
+        {
+          "view": "lower-nave",
+          "rgb_sha256": "615231cf83117309954362ca35cb8a81ac84e07e5e8e7cefcd5e632fe6679290",
+          "png_sha256": "2d29d720c91a1dcf9a59c3515aa9f17627aea991929c837237a071ea87e39684"
+        },
+        {
+          "view": "lower-pump",
+          "rgb_sha256": "b91eb4136c808144a05a9472edfaf4ba440e6e4c77caa24cc7970b29e860ae6a",
+          "png_sha256": "f810a7772e6201a0b35f836e5aac7b625380a6ff65b148a988c3e38f0b396c93"
+        }
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "view": "along-western-gallery",
+      "changed_pixels": {
+        "warm-lower": 0,
+        "warm-and-upper": 4854
+      },
+      "reference_pixels": 76800
+    },
+    {
+      "view": "balcony-look-down",
+      "changed_pixels": {
+        "warm-lower": 0,
+        "warm-and-upper": 18112
+      },
+      "reference_pixels": 76800
+    },
+    {
+      "view": "balcony-open-edge-look-down",
+      "changed_pixels": {
+        "warm-lower": 12478,
+        "warm-and-upper": 12478
+      },
+      "reference_pixels": 76800
+    },
+    {
+      "view": "balcony-rail-look-down",
+      "changed_pixels": {
+        "warm-lower": 0,
+        "warm-and-upper": 1896
+      },
+      "reference_pixels": 76800
+    },
+    {
+      "view": "camp-opening",
+      "changed_pixels": {
+        "warm-lower": 10660,
+        "warm-and-upper": 10660
+      },
+      "reference_pixels": 76800
+    },
+    {
+      "view": "high-return-gallery",
+      "changed_pixels": {
+        "warm-lower": 0,
+        "warm-and-upper": 5750
+      },
+      "reference_pixels": 76800
+    },
+    {
+      "view": "lower-nave",
+      "changed_pixels": {
+        "warm-lower": 1622,
+        "warm-and-upper": 1622
+      },
+      "reference_pixels": 76800
+    },
+    {
+      "view": "lower-pump",
+      "changed_pixels": {
+        "warm-lower": 2406,
+        "warm-and-upper": 2406
+      },
+      "reference_pixels": 76800
+    }
+  ],
+  "benchmarks": {
+    "warm-lower": {
+      "result": "PASS",
+      "compared_frames": 2049,
+      "compared_pixels": 157363200,
+      "changed_pixels": 19729308,
+      "changed_frames": 1243,
+      "ordinary_ticks": 18808,
+      "service_callbacks": 122940,
+      "reference_bytes": 25932,
+      "candidate_bytes": 25932,
+      "physical_fps": "NOT MEASURED",
+      "geometry": {
+        "result": "PASS",
+        "configuration_pairs": 32,
+        "voxel_classifications": 393216,
+        "air_to_solid": 0,
+        "solid_to_air": 0,
+        "removed_old_support_faces": 0,
+        "sampled_supported_poses": 589824,
+        "valid_old_supported_poses": 235008,
+        "ladder_height_samples": 3168,
+        "old_pose_clearance_regressions": 0,
+        "exact_64byte_record_roundtrips": 32,
+        "physical": "NOT RUN"
+      },
+      "pairs": 683,
+      "median_ratio": 0.9993765519,
+      "p05_ratio": 0.9853414666,
+      "p95_ratio": 1.014447735,
+      "p99_ratio": 1.066141043,
+      "maximum_ratio": 1.202179399,
+      "adverse_pairs": 320,
+      "source_product": "f64a370c22f233f34c713420aed079364655c328",
+      "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "scope": "Adjacent ABBA/BAAB host projection; all three ordinary routes plus braked pitch/yaw. Same geometry, authority, image dimensions, callbacks and ray-work. Pixels intentionally differ. No ESP32 timing."
+    },
+    "warm-and-upper": {
+      "result": "PASS",
+      "compared_frames": 2049,
+      "compared_pixels": 157363200,
+      "changed_pixels": 22753232,
+      "changed_frames": 1531,
+      "ordinary_ticks": 18808,
+      "service_callbacks": 122940,
+      "reference_bytes": 25932,
+      "candidate_bytes": 25932,
+      "physical_fps": "NOT MEASURED",
+      "geometry": {
+        "result": "PASS",
+        "configuration_pairs": 32,
+        "voxel_classifications": 393216,
+        "air_to_solid": 0,
+        "solid_to_air": 0,
+        "removed_old_support_faces": 0,
+        "sampled_supported_poses": 589824,
+        "valid_old_supported_poses": 235008,
+        "ladder_height_samples": 3168,
+        "old_pose_clearance_regressions": 0,
+        "exact_64byte_record_roundtrips": 32,
+        "physical": "NOT RUN"
+      },
+      "pairs": 683,
+      "median_ratio": 1.007870851,
+      "p05_ratio": 0.9929982654,
+      "p95_ratio": 1.026715379,
+      "p99_ratio": 1.037287187,
+      "maximum_ratio": 1.12408109,
+      "adverse_pairs": 570,
+      "source_product": "f64a370c22f233f34c713420aed079364655c328",
+      "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "scope": "Adjacent ABBA/BAAB host projection; all three ordinary routes plus braked pitch/yaw. Same geometry, authority, image dimensions, callbacks and ray-work. Pixels intentionally differ. No ESP32 timing."
+    }
+  },
+  "physical_acceptance": "NOT RUN",
+  "firmware_or_wasm_built": false,
+  "new_buffers": false,
+  "projection_resolution": [
+    160,
+    120
+  ],
+  "review_workflow_commit": "0b0ab050f6afb7d7e8da66bda39c90ef09ea6586",
+  "utc": "2026-12-11T01:35:02Z"
+}

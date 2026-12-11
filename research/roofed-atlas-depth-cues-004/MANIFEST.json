@@ -1,0 +1,501 @@
+{
+  "product_commit": "f64a370c22f233f34c713420aed079364655c328",
+  "product_tree": "0a9c40e99724e67e8ed2a64168e6d7c1f8c003ad",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1840,
+      "sha256": "8cc6ca3e57006f90f9d55a967a999de546e764b17a2f7c21e20c030b1cd36123"
+    },
+    {
+      "path": "capture.cpp",
+      "bytes": 3624,
+      "sha256": "50543274f37cc5c3fc69ec93ac3df73792c5a6ee0a9917fe7d51820f683e7373"
+    },
+    {
+      "path": "generated/RESULT.json",
+      "bytes": 19075,
+      "sha256": "9868b53bbab96cd65ace4d2c0702865a0015a79d44090f86780aa4968ebb8384"
+    },
+    {
+      "path": "generated/along-western-gallery-comparison.png",
+      "bytes": 5411,
+      "sha256": "c2ce6b3af0e0fb1767644965bdb3eb8b5b06121c2180c994fc4fc95d6bf85e96"
+    },
+    {
+      "path": "generated/balcony-look-down-comparison.png",
+      "bytes": 4443,
+      "sha256": "8d530d033ac9d6f803b25662c603fa17b1a6f07d2217b215377b5aaaba994b2e"
+    },
+    {
+      "path": "generated/balcony-open-edge-look-down-comparison.png",
+      "bytes": 5584,
+      "sha256": "b7c263d32befd51af3021b60b55bf85ea7cda2990f064d5a1c9ce52f15318fa7"
+    },
+    {
+      "path": "generated/balcony-rail-look-down-comparison.png",
+      "bytes": 3712,
+      "sha256": "592c21388f887773c94b749caf7187441bf7662b1705088dc58f17465c42946b"
+    },
+    {
+      "path": "generated/camp-opening-comparison.png",
+      "bytes": 5935,
+      "sha256": "117f710de8c517de672f175cd4e424d0fbaf734a33366b25429c0cfeef0c9330"
+    },
+    {
+      "path": "generated/high-return-gallery-comparison.png",
+      "bytes": 5410,
+      "sha256": "6422b13965ff0fc1e991c19ba305f9da9aaa2e562634af2e6b9b40bc1e6c3682"
+    },
+    {
+      "path": "generated/lower-nave-comparison.png",
+      "bytes": 5005,
+      "sha256": "bf05ca23af463212b569806c7df894a816119f50fc5f585b65e9a4f854984868"
+    },
+    {
+      "path": "generated/lower-pump-comparison.png",
+      "bytes": 5490,
+      "sha256": "86f9ae0c92087274f69f3a1eb0cb1912bfa6a7fdddd26a1647cb864bfeede429"
+    },
+    {
+      "path": "generated/reference/along-western-gallery.png",
+      "bytes": 2658,
+      "sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74"
+    },
+    {
+      "path": "generated/reference/balcony-look-down.png",
+      "bytes": 1975,
+      "sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40"
+    },
+    {
+      "path": "generated/reference/balcony-open-edge-look-down.png",
+      "bytes": 2569,
+      "sha256": "3bb82109cb640fc8bd347d7405eacffa256c0769bfe5ccd3c51b54be25defbb5"
+    },
+    {
+      "path": "generated/reference/balcony-rail-look-down.png",
+      "bytes": 1883,
+      "sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4"
+    },
+    {
+      "path": "generated/reference/camp-opening.png",
+      "bytes": 2853,
+      "sha256": "6d629fb67b0a98589c562efde6a6f815f6cc9f26d6d21c80d443c2c5a127cf5b"
+    },
+    {
+      "path": "generated/reference/capture-receipt.json",
+      "bytes": 4148,
+      "sha256": "ecd90fec4730e1e598b3fac0dc6550e4e5f7bfb5f80651c82614a0179ce9650e"
+    },
+    {
+      "path": "generated/reference/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/reference/compile.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/reference/high-return-gallery.png",
+      "bytes": 2589,
+      "sha256": "27f14dba660bd1e498bd8ac2e3df2dfba95fb61b07964b25b6f7a9c58c5cc04e"
+    },
+    {
+      "path": "generated/reference/lower-nave.png",
+      "bytes": 2324,
+      "sha256": "909500f889f1c578c53b2d5c0da310488db8b25d5fca066fda7e3796cbb612a0"
+    },
+    {
+      "path": "generated/reference/lower-pump.png",
+      "bytes": 2748,
+      "sha256": "e007131c0de3e0fc9317aad1a80ec517ff76f13e24a1fcd8e78a191b1208d75c"
+    },
+    {
+      "path": "generated/reference/ordinary-input.csv",
+      "bytes": 269503,
+      "sha256": "f6f2fcd6e44c91efeb67dd660be488d0313ec5bb092ef487aeaac50e05dca457"
+    },
+    {
+      "path": "generated/reference/renderer.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/reference/views.jsonl",
+      "bytes": 1389,
+      "sha256": "b11b8b5811e7c9b2e93022d3782bacd10ca3dc430def1d86ec6117e4f451d286"
+    },
+    {
+      "path": "generated/reference/views.jsonl.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-and-upper/along-western-gallery.png",
+      "bytes": 2652,
+      "sha256": "4f77d87ab2ce98fe23dd298f6ae1323059274dd34af2fd472140312632e92801"
+    },
+    {
+      "path": "generated/warm-and-upper/balcony-look-down.png",
+      "bytes": 1962,
+      "sha256": "a29612aa5ed631bed9ff7576d2b789a4001c3135578d35642f53d1976d4bda7b"
+    },
+    {
+      "path": "generated/warm-and-upper/balcony-open-edge-look-down.png",
+      "bytes": 2565,
+      "sha256": "747d23df1cc2b78dad5693859f74adf2037d770e79058328829c76b36a546d0e"
+    },
+    {
+      "path": "generated/warm-and-upper/balcony-rail-look-down.png",
+      "bytes": 1878,
+      "sha256": "9cd21950b0d6b18b5587eda3870267bd12a2dd74b829961cd53ead5bac51687c"
+    },
+    {
+      "path": "generated/warm-and-upper/camp-opening.png",
+      "bytes": 2865,
+      "sha256": "adf4a40429d5bb66056ccca939a6b9cb746e9ebf012aca51d7dc48464fbe32cc"
+    },
+    {
+      "path": "generated/warm-and-upper/capture-receipt.json",
+      "bytes": 4150,
+      "sha256": "c2834cedfd8a08ff7c7eb27f21486b64c11fd9c43b668c13571150dc00cd128a"
+    },
+    {
+      "path": "generated/warm-and-upper/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-and-upper/compile.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/admission.cpp",
+      "bytes": 2863,
+      "sha256": "7b5c72c56e1df61e15e2f95443cba19d18f2063effaac2b593cd4fb761db2b21"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/candidate/cavern.cpp",
+      "bytes": 18720,
+      "sha256": "e6b53f7fa42565b5982fd4a7ce15f52b674c5796ef678985fcc334c783dc8f28"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/candidate/cavern.hpp",
+      "bytes": 2862,
+      "sha256": "7aecc08cb6098920fc70a92b21de781241d9c498ddcfe2845f67363a70bbce2f"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/candidate/common/contracts.hpp",
+      "bytes": 2732,
+      "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/candidate/common/progress.hpp",
+      "bytes": 2788,
+      "sha256": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/cell-changes.csv",
+      "bytes": 64,
+      "sha256": "6d43408a99c817fc836847e8128d9786d919cba71e29c7e2b33fc86d4b09d42b"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/compare.cpp",
+      "bytes": 4186,
+      "sha256": "7e40a9f02ebdf6489878e8e08c44df9ce4012528887c09ff1de663670c2ca5f3"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/compile.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/fixtures.hpp",
+      "bytes": 2368,
+      "sha256": "1df690b14444721e9d3e2ba4d194b188a7c860e86e29b50ebf969f31c34db4a4"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/geometry-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/geometry-compile.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/geometry.json",
+      "bytes": 327,
+      "sha256": "10175f46cb6f5d756acd5f6fa49fc936aa2cbb4f9f2c85f6e1a58262c11ed4bd"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/geometry.json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/reference/cavern.cpp",
+      "bytes": 18675,
+      "sha256": "358d666920efc081e7213dc56de6120a845272f6eec27ad80be8af42761b6468"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/reference/cavern.hpp",
+      "bytes": 2872,
+      "sha256": "b634276457cdf48007a9298d9ee30e81183efceef30466489b66be990056a12a"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/reference/common/contracts.hpp",
+      "bytes": 2742,
+      "sha256": "b3be471a80eedaa46d134bad29076316a072d66fdc84fd141778ee199548039e"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/reference/common/progress.hpp",
+      "bytes": 2798,
+      "sha256": "a0c29f0a1f7bb5ba6d7a74902ae74d7570bfc743e3d7d9330ac7130b0cced19b"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/result.json",
+      "bytes": 245,
+      "sha256": "6cdbb4f2105361159e7aabed88e4e0774c63f2212264b6c33221017019645f77"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/result.json.stderr",
+      "bytes": 57,
+      "sha256": "9133e0b3277bf032ede5612efefed3316695ceb123e7cbeca2f8f7d802e90168"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/summary.json",
+      "bytes": 1228,
+      "sha256": "679a0509aff688009921b5c2211a7dc4a51cbc950a90e0742e3e442f0c4055f1"
+    },
+    {
+      "path": "generated/warm-and-upper/equivalence/trials.csv",
+      "bytes": 66119,
+      "sha256": "320de8559120aef5f1d8fe805ef4bf040cec6b5060af36e2ca7ee8df45484aac"
+    },
+    {
+      "path": "generated/warm-and-upper/high-return-gallery.png",
+      "bytes": 2609,
+      "sha256": "add1de21d0a8c24743d46e664ad30157baf43894bf005941ce151e24d68f4997"
+    },
+    {
+      "path": "generated/warm-and-upper/lower-nave.png",
+      "bytes": 2323,
+      "sha256": "2d29d720c91a1dcf9a59c3515aa9f17627aea991929c837237a071ea87e39684"
+    },
+    {
+      "path": "generated/warm-and-upper/lower-pump.png",
+      "bytes": 2749,
+      "sha256": "f810a7772e6201a0b35f836e5aac7b625380a6ff65b148a988c3e38f0b396c93"
+    },
+    {
+      "path": "generated/warm-and-upper/renderer.patch",
+      "bytes": 1327,
+      "sha256": "cc36cfdab830dd50c5b476f510dd93688ad35367697a05bb560119de03f04c8c"
+    },
+    {
+      "path": "generated/warm-and-upper/views.jsonl",
+      "bytes": 1391,
+      "sha256": "61a07102f154973291e4dadeb31bb5d45404dbabacef345ca06055cfc27c56b7"
+    },
+    {
+      "path": "generated/warm-and-upper/views.jsonl.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-lower/along-western-gallery.png",
+      "bytes": 2658,
+      "sha256": "f7618f4d410472e9124093f6b8cc3865ff6e120a682c94128e006b663e4f1d74"
+    },
+    {
+      "path": "generated/warm-lower/balcony-look-down.png",
+      "bytes": 1975,
+      "sha256": "71eb45a286674ee7fd593202bc5161cc49033d8bc31e765298e08f574cbc2c40"
+    },
+    {
+      "path": "generated/warm-lower/balcony-open-edge-look-down.png",
+      "bytes": 2565,
+      "sha256": "747d23df1cc2b78dad5693859f74adf2037d770e79058328829c76b36a546d0e"
+    },
+    {
+      "path": "generated/warm-lower/balcony-rail-look-down.png",
+      "bytes": 1883,
+      "sha256": "16e6970f7851a7044e5b63e6b95640555a29151d065025b0e092fd7895bad3a4"
+    },
+    {
+      "path": "generated/warm-lower/camp-opening.png",
+      "bytes": 2865,
+      "sha256": "adf4a40429d5bb66056ccca939a6b9cb746e9ebf012aca51d7dc48464fbe32cc"
+    },
+    {
+      "path": "generated/warm-lower/capture-receipt.json",
+      "bytes": 4150,
+      "sha256": "8113904985c2df89647268c17b362f08a9e032953c6bd691a48b05f4c0394689"
+    },
+    {
+      "path": "generated/warm-lower/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-lower/compile.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/admission.cpp",
+      "bytes": 2863,
+      "sha256": "7b5c72c56e1df61e15e2f95443cba19d18f2063effaac2b593cd4fb761db2b21"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/candidate/cavern.cpp",
+      "bytes": 18665,
+      "sha256": "6729760dcb6a93860ab51cba28db79c19e61bfdf726e6e2bb0e1b986498fa681"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/candidate/cavern.hpp",
+      "bytes": 2862,
+      "sha256": "7aecc08cb6098920fc70a92b21de781241d9c498ddcfe2845f67363a70bbce2f"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/candidate/common/contracts.hpp",
+      "bytes": 2732,
+      "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/candidate/common/progress.hpp",
+      "bytes": 2788,
+      "sha256": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/cell-changes.csv",
+      "bytes": 64,
+      "sha256": "6d43408a99c817fc836847e8128d9786d919cba71e29c7e2b33fc86d4b09d42b"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/compare.cpp",
+      "bytes": 4186,
+      "sha256": "7e40a9f02ebdf6489878e8e08c44df9ce4012528887c09ff1de663670c2ca5f3"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/compile.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/fixtures.hpp",
+      "bytes": 2368,
+      "sha256": "1df690b14444721e9d3e2ba4d194b188a7c860e86e29b50ebf969f31c34db4a4"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/geometry-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/geometry-compile.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/geometry.json",
+      "bytes": 327,
+      "sha256": "10175f46cb6f5d756acd5f6fa49fc936aa2cbb4f9f2c85f6e1a58262c11ed4bd"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/geometry.json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/reference/cavern.cpp",
+      "bytes": 18675,
+      "sha256": "358d666920efc081e7213dc56de6120a845272f6eec27ad80be8af42761b6468"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/reference/cavern.hpp",
+      "bytes": 2872,
+      "sha256": "b634276457cdf48007a9298d9ee30e81183efceef30466489b66be990056a12a"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/reference/common/contracts.hpp",
+      "bytes": 2742,
+      "sha256": "b3be471a80eedaa46d134bad29076316a072d66fdc84fd141778ee199548039e"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/reference/common/progress.hpp",
+      "bytes": 2798,
+      "sha256": "a0c29f0a1f7bb5ba6d7a74902ae74d7570bfc743e3d7d9330ac7130b0cced19b"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/result.json",
+      "bytes": 245,
+      "sha256": "c37ed4cc2eb647cd995412fa2d00feb0a9b38170c596255fbf7129300a0cd0ac"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/result.json.stderr",
+      "bytes": 57,
+      "sha256": "9133e0b3277bf032ede5612efefed3316695ceb123e7cbeca2f8f7d802e90168"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/summary.json",
+      "bytes": 1230,
+      "sha256": "52215f7c2e0484e4cdb4f2873931fe46402ad461b357e026f5331fad0a9849ad"
+    },
+    {
+      "path": "generated/warm-lower/equivalence/trials.csv",
+      "bytes": 66386,
+      "sha256": "64e1a3443c3dc029699597adc9f12fc2a0dd1ab83f4aff51fec7ec09fc0052d0"
+    },
+    {
+      "path": "generated/warm-lower/high-return-gallery.png",
+      "bytes": 2589,
+      "sha256": "27f14dba660bd1e498bd8ac2e3df2dfba95fb61b07964b25b6f7a9c58c5cc04e"
+    },
+    {
+      "path": "generated/warm-lower/lower-nave.png",
+      "bytes": 2323,
+      "sha256": "2d29d720c91a1dcf9a59c3515aa9f17627aea991929c837237a071ea87e39684"
+    },
+    {
+      "path": "generated/warm-lower/lower-pump.png",
+      "bytes": 2749,
+      "sha256": "f810a7772e6201a0b35f836e5aac7b625380a6ff65b148a988c3e38f0b396c93"
+    },
+    {
+      "path": "generated/warm-lower/renderer.patch",
+      "bytes": 772,
+      "sha256": "5e62f7a523ad88082c2db913da83c26d152993ce16b568a0a4fc193a0fbf9b71"
+    },
+    {
+      "path": "generated/warm-lower/views.jsonl",
+      "bytes": 1391,
+      "sha256": "70b7e8e7db50aa5491ed35ac272eaa74cf4a8422912e8f949f4d064e530f26b2"
+    },
+    {
+      "path": "generated/warm-lower/views.jsonl.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run_visual.py",
+      "bytes": 9666,
+      "sha256": "404e9163d6e4cdc96b1a98cd91a7fb5f14680c1efbef89dce232cd33a7b12656"
+    }
+  ]
+}
