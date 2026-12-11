@@ -1,4 +1,4 @@
-# Authoring Voxel Frontiers 003
+# Authoring Voxel Frontiers 004
 
 The three games share a controller, fixed-step lifecycle and row output contract,
 but retain distinct authoritative geometry. Add content to its own mode instead

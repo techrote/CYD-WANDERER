@@ -20,3 +20,14 @@ prepare remains 176 bytes. That 16-byte local-frame increase is explicit. Comple
 call depth, task stack high-water, physical cycle counts and displayed FPS are
 unmeasured. No persistent buffer, allocation, task or task-stack allocation was
 added. The smaller target object is not a linked application-size claim.
+
+
+A later independent comparison keeps the actual Crown Return volume on both sides,
+changing only the reference rayPrepared to authenticated final003 arithmetic.
+It matches 8,148 frames / 625,766,400 pixels / 18,808 ordinary ticks and 488,880
+callbacks across all three routes and full braked views. Its 2,716 paired trials
+have median ratio0.881515, p05 0.772969, p95 1.039325 and 226 adverse pairs.
+The complete source recipe, raw distributions, host identity and authority checks
+are in evidence/continuation-004/new-geometry. The exact tested product was efa7d68e;
+this counterfactual is explicitly separate from original-source retained-geometry
+qualification. Neither comparison measures the new scheduler policy physically.

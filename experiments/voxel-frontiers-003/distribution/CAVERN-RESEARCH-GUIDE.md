@@ -55,7 +55,7 @@ components for an explicitly authorized installation. `firmware.elf`, its linker
 map, `resources.json` and `build-receipt.json` establish actual target resources.
 `SOURCE.json` names the selected source commit/tree, pinned predecessor and the
 full production-input fingerprint printed by the running application.
-`SOURCE.patch` reconstructs the complete cumulative 003 source from the pinned
+`SOURCE.patch` reconstructs the complete cumulative 004 source from the pinned
 Voxel Expeditions 002 predecessor. `SHA256SUMS.txt` and `package-manifest.json`
 cover the file inventory. `evidence/` contains native and sanitizer software
 witness receipts; their peripheral doubles do not constitute physical evidence.
@@ -179,7 +179,7 @@ moving and paused cases, and wall-contact state must accompany measurements.
    steering with forward, reverse and each cruise setting.
 3. Adjust pitch, release, then steer and move again. Test STOP, menu transitions,
    BOOT pause and scene-independent release recovery.
-4. Traverse both complete ordinary routes, all three ladders, the roofed bridge,
+4. Traverse all three complete ordinary routes, all three ladders, the roofed bridge,
    the passage beneath it, instruments, optional archives and camp ending.
 5. Compare identical moving, paused, dense and wall-contact views with row worker
    on/off. Record each timing phase, completed intervals, queue gaps and drops.

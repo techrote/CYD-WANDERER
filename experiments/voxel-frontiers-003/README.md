@@ -123,7 +123,7 @@ python tests/inspect_target_arithmetic.py
 ```
 
 Pinned tools are PlatformIO 6.1.18, Espressif32 7.1.3, the framework/toolchain in
-platformio.ini, and Emscripten 3.1.74. The [003 workflow](../../.github/workflows/voxel-frontiers.yml)
+platformio.ini, and Emscripten 3.1.74. The [004 workflow](../../.github/workflows/voxel-frontiers.yml)
 performs source-bound native, sanitizer, browser, firmware, lineage, threaded,
 media, package and fresh-extraction qualification. Windows Firefox is an explicit
 matrix entry. A workflow's presence is not evidence of an executed pass; inspect

@@ -1,0 +1,66 @@
+{
+  "summary.json": {
+    "bytes": 2525,
+    "sha256": "449d2d1a1dfc61f09ae342780e880b1bf946512467ef88f43015396151e6134f"
+  },
+  "trials.csv": {
+    "bytes": 269547,
+    "sha256": "57aec0b111f4f76cedfd0753e61c3d66dca7c7b3bc82f3e7cf86eec7e69cd6b6"
+  },
+  "run.log": {
+    "bytes": 57,
+    "sha256": "9133e0b3277bf032ede5612efefed3316695ceb123e7cbeca2f8f7d802e90168"
+  },
+  "result.json": {
+    "bytes": 196,
+    "sha256": "4c0a797628fe805a046a149c1298bb723f779d304897caee678a879c7004488d"
+  },
+  "compare": {
+    "bytes": 60048,
+    "sha256": "f3c14cc861adaca45460d66575db6b7ed554aac9ec980213f9879857eadfcf06"
+  },
+  "identity.json": {
+    "bytes": 1616,
+    "sha256": "5d17ff2021eb414ad1090921a136168dda12c06813722c79b3baea8a74fed49d"
+  },
+  "compare.cpp": {
+    "bytes": 3971,
+    "sha256": "81566ea3b50aa6209cf42ef7ce3a20adb20eb11a1d259c6097503da990cf5672"
+  },
+  "fixtures.hpp": {
+    "bytes": 2368,
+    "sha256": "1df690b14444721e9d3e2ba4d194b188a7c860e86e29b50ebf969f31c34db4a4"
+  },
+  "candidate/cavern.hpp": {
+    "bytes": 2862,
+    "sha256": "7aecc08cb6098920fc70a92b21de781241d9c498ddcfe2845f67363a70bbce2f"
+  },
+  "candidate/cavern.cpp": {
+    "bytes": 18665,
+    "sha256": "ef910fe23f69d6244be17606b346c978a9ca869d8a86a3a7e35759c7b5ddf718"
+  },
+  "reference/cavern.hpp": {
+    "bytes": 2872,
+    "sha256": "b634276457cdf48007a9298d9ee30e81183efceef30466489b66be990056a12a"
+  },
+  "reference/cavern.cpp": {
+    "bytes": 18128,
+    "sha256": "4386b7d5a977b24a4115c622351d31a9db7dcbc332d80231d0121e17982b7d15"
+  },
+  "candidate/common/progress.hpp": {
+    "bytes": 2788,
+    "sha256": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+  },
+  "candidate/common/contracts.hpp": {
+    "bytes": 2732,
+    "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+  },
+  "reference/common/progress.hpp": {
+    "bytes": 2798,
+    "sha256": "a0c29f0a1f7bb5ba6d7a74902ae74d7570bfc743e3d7d9330ac7130b0cced19b"
+  },
+  "reference/common/contracts.hpp": {
+    "bytes": 2742,
+    "sha256": "b3be471a80eedaa46d134bad29076316a072d66fdc84fd141778ee199548039e"
+  }
+}
