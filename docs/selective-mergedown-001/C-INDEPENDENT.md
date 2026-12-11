@@ -7,7 +7,7 @@
 | Subject | Exact source | Tree |
 |---|---|---|
 | Roofed base #6 | d830740d24ecd5405d8491469dba0b25e634b03a | 53878ffbd48dfea922ca06c543ccde8edd56f0fb |
-| Performance extraction under independent qualification | 634b4686dcc6a03a96eec3d1f661dad17c66cb02 | ff46330264a2cd93c9eeb6f47544e44c1df5e8fc |
+| Performance extraction under independent qualification | bf9dc27dabb87164baa7c28006404723b76c4449 | 8f29920fbc9df726d10d6794a6a316bd57060fbb |
 | First common-infrastructure readback | 4cd29fb1ec76f0123f9c57d5adc8fc561aa0417a | c65934630ef4c868b2e2fba3773f1f3d401eecfd |
 | Native012 historical source | 38d90e7ac1bfb149c77f94e0fc65c147fb64da58 | 324b217bfb0af8ada7effcba2d9a454e6ddd99a0 |
 
@@ -34,3 +34,8 @@ The classic CYD reference is 240 MHz per core, no PSRAM, 4 MB flash, 320×240 RG
 
 Historical 008's sparse wall throughput near 12.47 FPS corresponds to approximately 80.19 ms per counted frame, while its dense displayed-interval medians were approximately 77.10 ms. They are different measurements. Fixed-pose projection near 64 ms is not a route-wide p95/p99, input-age, or owner-acceptance result. Continuous status logging caused adverse hitches in the historical record. Every new image remains PHYSICAL NOT RUN; do not promote 80 MHz or convert host timing into CYD FPS.
 
+## Follow-up after broad consumer qualification
+
+Initial independent run48900245729 at95aeb036a526aa5e6e1da8149ed8b43429f385e1 passed allfour historical custody archives and14offline native012 cases in each browser. The original fullhost campaign exposed a stale Session-size assertion: the new projection pointer and64-bit alignment make the host Session26032bytes versus the historical26016. Candidate corrections retain an explicit architecture-aware guard; target Session is26020bytes and Cavern remains25932bytes. This was a test-contract update reflecting declared pointer cost, not removal of a resource gate.
+
+The finalcore/WASM jobs are now pinned tobf9dc27dabb87164baa7c28006404723b76c4449. The custody source is unchanged from95aeb036; its separate job re-downloads artifact16584500067, verifies SHA2566d44561c952cefb7dabcf6f8e8c008236e045029d43531876f8be2bd34581808, verifies the actualfour artifact results and both14-case browser results, and preserves the strictnative renderer HOLD. It does not silently describe the earlier browser execution as a new run.

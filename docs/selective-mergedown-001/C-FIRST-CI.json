@@ -1,0 +1,29 @@
+{
+  "qualification_commit": "95aeb036a526aa5e6e1da8149ed8b43429f385e1",
+  "run_id": 48900245729,
+  "event": "push",
+  "candidate": "634b4686dcc6a03a96eec3d1f661dad17c66cb02",
+  "classification": "independent native and emulator qualification",
+  "physical": "PHYSICAL NOT RUN",
+  "jobs": [
+    {
+      "id": 150389138039,
+      "result": "PASS",
+      "scope": "Four authenticated historical artifacts; actual native012 ELF; 14 offline Firefox and 14 Chromium cases",
+      "artifact_id": 16584500067,
+      "sha256": "6d44561c952cefb7dabcf6f8e8c008236e045029d43531876f8be2bd34581808"
+    },
+    {
+      "id": 150389137591,
+      "result": "FAIL",
+      "scope": "Full candidate host suite",
+      "reason": "Historical sizeof(Session)==26016 assertion failed: actual host 26032 after new projection pointer and alignment. Baseline full suite, old-save importer and prepared-ray comparison passed."
+    },
+    {
+      "id": 150389138082,
+      "result": "FAIL",
+      "scope": "Candidate WASM prerequisites",
+      "reason": "Same full-host size assertion failed before emcc; WASM build and browser tests NOT RUN."
+    }
+  ]
+}
