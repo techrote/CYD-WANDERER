@@ -1,0 +1,2249 @@
+{
+  "format": 1,
+  "scope": "Actual extracted offline Windows Firefox pages, ordinary DOM controls and real RAF; read-only telemetry",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "selection": {
+    "voxel_candidate": {
+      "repository": "techrote/CYD-WANDERER",
+      "run": 48679731637,
+      "artifact": 16471651541,
+      "zip": "CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+      "sha256": "28db2423286ec161ed3ba24413d19e86aafaf9523a1da0f79298998a7bef9c59",
+      "commit": "f64a370c22f233f34c713420aed079364655c328"
+    },
+    "living_candidate": {
+      "repository": "techrote/CYD-WANDER",
+      "run": 48679193811,
+      "artifact": 16469819157,
+      "zip": "CYD-WANDER-Browser-004-a290b78f8fd3.zip",
+      "sha256": "02711c14d5e4eeb7265820ca5fc0dc306bcbbeeb6b94907def5c25c52bea54ff",
+      "commit": "a290b78f8fd3a9e03188447d1f00f34af3080a7e"
+    },
+    "living_reference": {
+      "repository": "techrote/CYD-WANDER",
+      "run": 48636109875,
+      "artifact": 16452040318,
+      "zip": "CYD-WANDER-Browser-1b17d3523ab3.zip",
+      "sha256": "e6254734dbeef4e2860db5b407509d01633e322239c1a0872bfe8920f6e43324",
+      "commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0"
+    }
+  },
+  "packages": {
+    "voxel_candidate": {
+      "archive_bytes": 43498334,
+      "sha256": "28db2423286ec161ed3ba24413d19e86aafaf9523a1da0f79298998a7bef9c59",
+      "files": 856,
+      "commit": "f64a370c22f233f34c713420aed079364655c328"
+    },
+    "living_candidate": {
+      "archive_bytes": 6025699,
+      "sha256": "02711c14d5e4eeb7265820ca5fc0dc306bcbbeeb6b94907def5c25c52bea54ff",
+      "files": 272,
+      "commit": "a290b78f8fd3a9e03188447d1f00f34af3080a7e"
+    },
+    "living_reference": {
+      "archive_bytes": 5891392,
+      "sha256": "e6254734dbeef4e2860db5b407509d01633e322239c1a0872bfe8920f6e43324",
+      "files": 258,
+      "commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0"
+    }
+  },
+  "stages": [
+    {
+      "name": "aviator-forward-throttle-selection",
+      "entry": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 4,
+        "x": 25,
+        "y": 18,
+        "z": 14.013885,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0.333313,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 21480,
+        "faces": 0,
+        "hash": 2346065893,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 2000,
+        "rows_convert_us": 2000,
+        "simulation_us": 0,
+        "spans": 7653,
+        "pixels": 58429,
+        "optional_count": 0,
+        "optional_total": 2
+      },
+      "cruise": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 79,
+        "x": 25,
+        "y": 18,
+        "z": 18.349243,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 6,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 21004,
+        "faces": 0,
+        "hash": 1640512053,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 2000,
+        "rows_convert_us": 2000,
+        "simulation_us": 0,
+        "spans": 7410,
+        "pixels": 58239,
+        "optional_count": 0,
+        "optional_total": 2
+      },
+      "faster": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 110,
+        "x": 25,
+        "y": 18,
+        "z": 21.724548,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 7.033081,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 20533,
+        "faces": 0,
+        "hash": 2736565225,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 2000,
+        "rows_convert_us": 3000,
+        "simulation_us": 0,
+        "spans": 7035,
+        "pixels": 58070,
+        "optional_count": 0,
+        "optional_total": 2
+      },
+      "slower": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 170,
+        "x": 25,
+        "y": 18,
+        "z": 27.740845,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 5.033569,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 19516,
+        "faces": 0,
+        "hash": 1537595653,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 3000,
+        "rows_convert_us": 3000,
+        "simulation_us": 0,
+        "spans": 6753,
+        "pixels": 57090,
+        "optional_count": 0,
+        "optional_total": 2
+      }
+    },
+    {
+      "name": "aviator-held-brake-release-resumes-cruise",
+      "brake": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 202,
+        "x": 25,
+        "y": 18,
+        "z": 29.258026,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 19531,
+        "faces": 0,
+        "hash": 1460812882,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 2000,
+        "rows_convert_us": 4000,
+        "simulation_us": 0,
+        "spans": 6625,
+        "pixels": 59373,
+        "optional_count": 0,
+        "optional_total": 2
+      },
+      "resumed": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 247,
+        "x": 25,
+        "y": 18,
+        "z": 30.695175,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 3.749771,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 19521,
+        "faces": 0,
+        "hash": 1024573642,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 2000,
+        "rows_convert_us": 3000,
+        "simulation_us": 0,
+        "spans": 6651,
+        "pixels": 59225,
+        "optional_count": 0,
+        "optional_total": 2
+      }
+    },
+    {
+      "name": "aviator-persistent-hover-yaw-climb-release",
+      "hover": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 267,
+        "x": 25,
+        "y": 18,
+        "z": 31.249985,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 19485,
+        "faces": 0,
+        "hash": 1979179855,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 2000,
+        "rows_convert_us": 4000,
+        "simulation_us": 0,
+        "spans": 6504,
+        "pixels": 59116,
+        "optional_count": 0,
+        "optional_total": 2
+      },
+      "still": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 327,
+        "x": 25,
+        "y": 18,
+        "z": 31.249985,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 19485,
+        "faces": 0,
+        "hash": 1979179855,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 2000,
+        "rows_convert_us": 2000,
+        "simulation_us": 0,
+        "spans": 6504,
+        "pixels": 59116,
+        "optional_count": 0,
+        "optional_total": 2
+      },
+      "turned": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 362,
+        "x": 25,
+        "y": 18,
+        "z": 31.249985,
+        "heading": 0.643601,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 22129,
+        "faces": 0,
+        "hash": 1106142424,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 3000,
+        "rows_convert_us": 3000,
+        "simulation_us": 0,
+        "spans": 8328,
+        "pixels": 60160,
+        "optional_count": 0,
+        "optional_total": 2
+      },
+      "released": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 412,
+        "x": 25,
+        "y": 18,
+        "z": 31.249985,
+        "heading": 0.763539,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 10,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 22153,
+        "faces": 0,
+        "hash": 2967331240,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 3000,
+        "rows_convert_us": 3000,
+        "simulation_us": 0,
+        "spans": 8152,
+        "pixels": 59779,
+        "optional_count": 0,
+        "optional_total": 2
+      },
+      "climbed": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 442,
+        "x": 25,
+        "y": 20.583099,
+        "z": 31.249985,
+        "heading": 0.763539,
+        "pitch": 0.244382,
+        "speed": 0,
+        "clearance": 12.583099,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 24145,
+        "faces": 0,
+        "hash": 689989437,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 2000,
+        "rows_convert_us": 2000,
+        "simulation_us": 0,
+        "spans": 6018,
+        "pixels": 36788,
+        "optional_count": 0,
+        "optional_total": 2
+      },
+      "vertical_released": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 512,
+        "x": 25,
+        "y": 22.999542,
+        "z": 31.249985,
+        "heading": 0.763539,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 14.999542,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 24425,
+        "faces": 0,
+        "hash": 282131673,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 3000,
+        "rows_convert_us": 3000,
+        "simulation_us": 0,
+        "spans": 7731,
+        "pixels": 55732,
+        "optional_count": 0,
+        "optional_total": 2
+      },
+      "descended": {
+        "mode": 0,
+        "scene": 3,
+        "seed": 103,
+        "ticks": 532,
+        "x": 25,
+        "y": 21.833023,
+        "z": 31.249985,
+        "heading": 0.763539,
+        "pitch": -0.244382,
+        "speed": 0,
+        "clearance": 13.833023,
+        "collected": 0,
+        "total": 5,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 108624,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 20753,
+        "faces": 0,
+        "hash": 1682772536,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 5,
+        "progress_revision": 5,
+        "grounded": false,
+        "prepare_us": 3000,
+        "rows_convert_us": 3000,
+        "simulation_us": 0,
+        "spans": 9136,
+        "pixels": 67635,
+        "optional_count": 0,
+        "optional_total": 2
+      }
+    },
+    {
+      "name": "mesa-marker-stop-cancels-destination",
+      "marker_rgba": [
+        255,
+        178,
+        74,
+        255
+      ],
+      "start": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 4,
+        "x": 5.5,
+        "y": 2,
+        "z": 5.5,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 10512,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 1024,
+        "faces": 1577,
+        "hash": 3693664310,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 3,
+        "progress_revision": 8,
+        "grounded": true,
+        "prepare_us": 1000,
+        "rows_convert_us": 7000,
+        "simulation_us": 0,
+        "spans": 23023,
+        "pixels": 76800,
+        "optional_count": 0,
+        "optional_total": 0
+      },
+      "moving": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 28,
+        "x": 5.657021,
+        "y": 2,
+        "z": 5.7275,
+        "heading": 1.148097,
+        "pitch": 0,
+        "speed": 2.138193,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 10512,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 1024,
+        "faces": 1580,
+        "hash": 1562792646,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 3,
+        "progress_revision": 8,
+        "grounded": true,
+        "prepare_us": 1000,
+        "rows_convert_us": 6000,
+        "simulation_us": 0,
+        "spans": 23299,
+        "pixels": 76800,
+        "optional_count": 0,
+        "optional_total": 0
+      },
+      "stopped": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 41,
+        "x": 5.692616,
+        "y": 2,
+        "z": 5.9225,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 10512,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 1024,
+        "faces": 1583,
+        "hash": 914208160,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 3,
+        "progress_revision": 8,
+        "grounded": true,
+        "prepare_us": 0,
+        "rows_convert_us": 6000,
+        "simulation_us": 0,
+        "spans": 23576,
+        "pixels": 76800,
+        "optional_count": 0,
+        "optional_total": 0
+      },
+      "after_release": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 101,
+        "x": 5.692616,
+        "y": 2,
+        "z": 5.9225,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 0,
+        "total": 4,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 10512,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 1024,
+        "faces": 1588,
+        "hash": 582563149,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 3,
+        "progress_revision": 8,
+        "grounded": true,
+        "prepare_us": 0,
+        "rows_convert_us": 8000,
+        "simulation_us": 0,
+        "spans": 23851,
+        "pixels": 76800,
+        "optional_count": 0,
+        "optional_total": 0
+      }
+    },
+    {
+      "name": "mesa-visible-head-tap-reaches-relay",
+      "state": {
+        "mode": 2,
+        "scene": 0,
+        "seed": 103,
+        "ticks": 91,
+        "x": 6.425857,
+        "y": 2,
+        "z": 8.469626,
+        "heading": 0,
+        "pitch": 0,
+        "speed": 0,
+        "clearance": 0,
+        "collected": 1,
+        "total": 4,
+        "complete": false,
+        "paused": false,
+        "help": false,
+        "collisions": 0,
+        "arena_bytes": 10512,
+        "engine_bytes": 109008,
+        "dropped_ticks": 0,
+        "quality": 1,
+        "calm": true,
+        "guidance": true,
+        "samples": 1024,
+        "faces": 1736,
+        "hash": 3240097421,
+        "completed_mask": 0,
+        "campaign_done": 0,
+        "campaign_total": 3,
+        "progress_revision": 11,
+        "grounded": true,
+        "prepare_us": 1000,
+        "rows_convert_us": 9000,
+        "simulation_us": 0,
+        "spans": 27717,
+        "pixels": 76800,
+        "optional_count": 0,
+        "optional_total": 0
+      }
+    },
+    {
+      "name": "living-genuine-v3-ui-import",
+      "bytes": 176,
+      "sha256": "23be01f8fa7d6e78f2ff147681a6a71d5a549fda90aa1490d579b4f4eedd4955",
+      "state": {
+        "screen": 1,
+        "region": 10,
+        "x": 6656,
+        "lane": -252,
+        "edge": 0,
+        "lateral": -252,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 2,
+        "selected_region": 10,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "Find The Upper Bearing",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "atlas-travel",
+      "page": 0,
+      "region": 0,
+      "state": {
+        "screen": 1,
+        "region": 0,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 0,
+        "selected_region": 0,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "The atlas is complete. Wander freely.",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "living-retained-journey-movement-crystal-floodlands",
+      "before": {
+        "screen": 1,
+        "region": 0,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 0,
+        "selected_region": 0,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "The atlas is complete. Wander freely.",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      },
+      "after": {
+        "screen": 1,
+        "region": 0,
+        "x": 7696,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 0,
+        "selected_region": 0,
+        "action": "READ AGAIN",
+        "mechanism": "",
+        "objective": "The atlas is complete. Wander freely.",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "atlas-travel",
+      "page": 1,
+      "region": 6,
+      "state": {
+        "screen": 1,
+        "region": 6,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 62981,
+        "blocked": 0,
+        "atlas_page": 1,
+        "selected_region": 6,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "The atlas is complete. Wander freely.",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "living-retained-journey-movement-aether-terraces",
+      "before": {
+        "screen": 1,
+        "region": 6,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 62981,
+        "blocked": 0,
+        "atlas_page": 1,
+        "selected_region": 6,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "The atlas is complete. Wander freely.",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      },
+      "after": {
+        "screen": 1,
+        "region": 6,
+        "x": 7712,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 63139,
+        "blocked": 0,
+        "atlas_page": 1,
+        "selected_region": 6,
+        "action": "WALK / STOP",
+        "mechanism": "",
+        "objective": "The atlas is complete. Wander freely.",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "atlas-travel",
+      "page": 2,
+      "region": 10,
+      "state": {
+        "screen": 1,
+        "region": 10,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 2,
+        "selected_region": 10,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "Find The Upper Bearing",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "living-retained-journey-movement-meridian-vault",
+      "before": {
+        "screen": 1,
+        "region": 10,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 2,
+        "selected_region": 10,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "Find The Upper Bearing",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      },
+      "after": {
+        "screen": 1,
+        "region": 10,
+        "x": 7696,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 2,
+        "selected_region": 10,
+        "action": "WALK / STOP",
+        "mechanism": "",
+        "objective": "Find The Upper Bearing",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 0,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "atlas-travel",
+      "page": 3,
+      "region": 14,
+      "state": {
+        "screen": 1,
+        "region": 14,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "REST AT CAMP",
+        "mechanism": "",
+        "objective": "Find The Pressure Scale",
+        "setting": [
+          0,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          0,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-headgate-mill",
+      "state": {
+        "screen": 10,
+        "region": 14,
+        "x": 7680,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "USE INSTRUMENT",
+        "mechanism": "Mill supply flowing down to the valley.",
+        "objective": "Find The Pressure Scale",
+        "setting": [
+          1,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          1,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fork",
+      "junction": 38,
+      "key": "a",
+      "state": {
+        "screen": 1,
+        "region": 14,
+        "x": 9760,
+        "lane": -18,
+        "edge": 1,
+        "lateral": -17,
+        "heading": 64743,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "WALK / STOP",
+        "mechanism": "Mill supply flowing down to the valley.",
+        "objective": "Find The Pressure Scale",
+        "setting": [
+          1,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          1,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-pressure-scale",
+      "state": {
+        "screen": 6,
+        "region": 14,
+        "x": 12544,
+        "lane": -4138,
+        "edge": 1,
+        "lateral": -17,
+        "heading": 55410,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "READ AGAIN",
+        "mechanism": "Mill supply flowing down to the valley.",
+        "objective": "Atlas: The Willow Engine",
+        "setting": [
+          1,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "atlas-travel",
+      "page": 3,
+      "region": 15,
+      "state": {
+        "screen": 1,
+        "region": 15,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "REST AT CAMP",
+        "mechanism": "Mill supply flowing down to the valley.",
+        "objective": "Find The Wheel Bearings",
+        "setting": [
+          1,
+          0
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          0
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-distribution-return",
+      "state": {
+        "screen": 10,
+        "region": 15,
+        "x": 7680,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "USE INSTRUMENT",
+        "mechanism": "Wheel supplied. Lift crossing raised.",
+        "objective": "Find The Wheel Bearings",
+        "setting": [
+          1,
+          1
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          1
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fork",
+      "junction": 38,
+      "key": "a",
+      "state": {
+        "screen": 1,
+        "region": 15,
+        "x": 9744,
+        "lane": -15,
+        "edge": 1,
+        "lateral": -15,
+        "heading": 65133,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "WALK / STOP",
+        "mechanism": "Wheel supplied. Lift crossing raised.",
+        "objective": "Find The Wheel Bearings",
+        "setting": [
+          1,
+          1
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          1
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-wheel-bearings",
+      "state": {
+        "screen": 6,
+        "region": 15,
+        "x": 12544,
+        "lane": -4136,
+        "edge": 1,
+        "lateral": -15,
+        "heading": 55410,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "READ AGAIN",
+        "mechanism": "Wheel supplied. Lift crossing raised.",
+        "objective": "Inspect Counterweight Catch",
+        "setting": [
+          1,
+          1
+        ],
+        "repairs": 0,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          3
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-counterweight-pinned",
+      "state": {
+        "screen": 10,
+        "region": 15,
+        "x": 24576,
+        "lane": -15,
+        "edge": 5,
+        "lateral": -15,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "USE INSTRUMENT",
+        "mechanism": "Catch pinned. Lift and maintenance stair stay open.",
+        "objective": "Atlas: Raincatcher Crown",
+        "setting": [
+          1,
+          1
+        ],
+        "repairs": 1,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          11
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "atlas-travel",
+      "page": 3,
+      "region": 14,
+      "state": {
+        "screen": 1,
+        "region": 14,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "REST AT CAMP",
+        "mechanism": "Catch pinned. Lift and maintenance stair stay open.",
+        "objective": "Inspect Raincatcher Headgate",
+        "setting": [
+          1,
+          1
+        ],
+        "repairs": 1,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          11
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-headgate-gardens",
+      "state": {
+        "screen": 10,
+        "region": 14,
+        "x": 7696,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "USE INSTRUMENT",
+        "mechanism": "Garden supply flowing down to the valley.",
+        "objective": "Atlas: The Willow Engine",
+        "setting": [
+          2,
+          1
+        ],
+        "repairs": 1,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          11
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "atlas-travel",
+      "page": 3,
+      "region": 15,
+      "state": {
+        "screen": 1,
+        "region": 15,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "REST AT CAMP",
+        "mechanism": "Garden supply flowing down to the valley.",
+        "objective": "Find The Thirsty Bank",
+        "setting": [
+          2,
+          1
+        ],
+        "repairs": 1,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          11
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-distribution-terraces",
+      "state": {
+        "screen": 10,
+        "region": 15,
+        "x": 7680,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "USE INSTRUMENT",
+        "mechanism": "Terraces watered. Garden steps exposed.",
+        "objective": "Find The Thirsty Bank",
+        "setting": [
+          2,
+          2
+        ],
+        "repairs": 1,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          11
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fork",
+      "junction": 38,
+      "key": "d",
+      "state": {
+        "screen": 1,
+        "region": 15,
+        "x": 10048,
+        "lane": 95,
+        "edge": 2,
+        "lateral": 80,
+        "heading": 1026,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "WALK / STOP",
+        "mechanism": "Terraces watered. Garden steps exposed.",
+        "objective": "Find The Thirsty Bank",
+        "setting": [
+          2,
+          2
+        ],
+        "repairs": 1,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          11
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-thirsty-bank",
+      "state": {
+        "screen": 6,
+        "region": 15,
+        "x": 13312,
+        "lane": 1445,
+        "edge": 2,
+        "lateral": 80,
+        "heading": 5602,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "READ AGAIN",
+        "mechanism": "Terraces watered. Garden steps exposed.",
+        "objective": "Inspect Garden Retaining Wall",
+        "setting": [
+          2,
+          2
+        ],
+        "repairs": 1,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          15
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fork",
+      "junction": 78,
+      "key": "d",
+      "state": {
+        "screen": 1,
+        "region": 15,
+        "x": 19984,
+        "lane": 4191,
+        "edge": 8,
+        "lateral": 95,
+        "heading": 64,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "WALK / STOP",
+        "mechanism": "Terraces watered. Garden steps exposed.",
+        "objective": "Inspect Garden Retaining Wall",
+        "setting": [
+          2,
+          2
+        ],
+        "repairs": 1,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          15
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-garden-wall-seated",
+      "state": {
+        "screen": 10,
+        "region": 15,
+        "x": 24832,
+        "lane": 6228,
+        "edge": 8,
+        "lateral": 95,
+        "heading": 4410,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "USE INSTRUMENT",
+        "mechanism": "Wall seated. Garden steps stay open in dry weather.",
+        "objective": "Atlas: Raincatcher Crown",
+        "setting": [
+          2,
+          2
+        ],
+        "repairs": 3,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "atlas-travel",
+      "page": 3,
+      "region": 14,
+      "state": {
+        "screen": 1,
+        "region": 14,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "REST AT CAMP",
+        "mechanism": "Wall seated. Garden steps stay open in dry weather.",
+        "objective": "Inspect Rainward Lookout",
+        "setting": [
+          2,
+          2
+        ],
+        "repairs": 3,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-both-repairs-hold",
+      "state": {
+        "screen": 10,
+        "region": 14,
+        "x": 7680,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "USE INSTRUMENT",
+        "mechanism": "Spillway dry. Valley supply resting.",
+        "objective": "Inspect Rainward Lookout",
+        "setting": [
+          0,
+          2
+        ],
+        "repairs": 3,
+        "complete": 0,
+        "started": 1,
+        "found": [
+          3,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-actual-fourth-ending",
+      "state": {
+        "screen": 7,
+        "region": 14,
+        "x": 27136,
+        "lane": 0,
+        "edge": 5,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "WALK THE RAINWARD ROAD",
+        "mechanism": "Spillway dry. Valley supply resting.",
+        "objective": "Find A Cup for the Rain",
+        "setting": [
+          0,
+          2
+        ],
+        "repairs": 3,
+        "complete": 1,
+        "started": 1,
+        "found": [
+          7,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "atlas-travel",
+      "page": 3,
+      "region": 14,
+      "state": {
+        "screen": 1,
+        "region": 14,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "REST AT CAMP",
+        "mechanism": "Spillway dry. Valley supply resting.",
+        "objective": "Find A Cup for the Rain",
+        "setting": [
+          0,
+          2
+        ],
+        "repairs": 3,
+        "complete": 1,
+        "started": 1,
+        "found": [
+          7,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-post-ending-mill",
+      "state": {
+        "screen": 10,
+        "region": 14,
+        "x": 7680,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "USE INSTRUMENT",
+        "mechanism": "Mill supply flowing down to the valley.",
+        "objective": "Find A Cup for the Rain",
+        "setting": [
+          1,
+          2
+        ],
+        "repairs": 3,
+        "complete": 1,
+        "started": 1,
+        "found": [
+          7,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-post-ending-hold",
+      "state": {
+        "screen": 10,
+        "region": 14,
+        "x": 7680,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 14,
+        "action": "USE INSTRUMENT",
+        "mechanism": "Spillway dry. Valley supply resting.",
+        "objective": "Find A Cup for the Rain",
+        "setting": [
+          0,
+          2
+        ],
+        "repairs": 3,
+        "complete": 1,
+        "started": 1,
+        "found": [
+          7,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "atlas-travel",
+      "page": 3,
+      "region": 15,
+      "state": {
+        "screen": 1,
+        "region": 15,
+        "x": 6144,
+        "lane": 0,
+        "edge": 0,
+        "lateral": 0,
+        "heading": 0,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "REST AT CAMP",
+        "mechanism": "Spillway dry. Valley supply resting.",
+        "objective": "Find The Willow Spindle",
+        "setting": [
+          0,
+          2
+        ],
+        "repairs": 3,
+        "complete": 1,
+        "started": 1,
+        "found": [
+          7,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fork",
+      "junction": 38,
+      "key": "a",
+      "state": {
+        "screen": 1,
+        "region": 15,
+        "x": 9744,
+        "lane": -15,
+        "edge": 1,
+        "lateral": -15,
+        "heading": 65133,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "WALK / STOP",
+        "mechanism": "Spillway dry. Valley supply resting.",
+        "objective": "Find The Willow Spindle",
+        "setting": [
+          0,
+          2
+        ],
+        "repairs": 3,
+        "complete": 1,
+        "started": 1,
+        "found": [
+          7,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rainward-restored-crossing-with-supply-off",
+      "state": {
+        "screen": 1,
+        "region": 15,
+        "x": 17920,
+        "lane": -3250,
+        "edge": 3,
+        "lateral": -15,
+        "heading": 6999,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "WALK / STOP",
+        "mechanism": "Spillway dry. Valley supply resting.",
+        "objective": "Find The Willow Spindle",
+        "setting": [
+          0,
+          2
+        ],
+        "repairs": 3,
+        "complete": 1,
+        "started": 1,
+        "found": [
+          7,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "living-actual-ui-v4-export",
+      "bytes": 192,
+      "sha256": "c9d070bd3234ceb0442796712a5855f6f8e845c48e61555a95dc0b59e65d91fe",
+      "binding": {
+        "region": 15,
+        "x": 17920,
+        "lane": -3250,
+        "edge": 3,
+        "lateral": -15,
+        "setting": [
+          0,
+          2
+        ],
+        "repairs": 3,
+        "complete": 1,
+        "started": 1,
+        "found": [
+          7,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "living-fresh-ui-file-restore-living_candidate",
+      "source": "a290b78f8fd3a9e03188447d1f00f34af3080a7e",
+      "state": {
+        "screen": 1,
+        "region": 15,
+        "x": 17920,
+        "lane": -3250,
+        "edge": 3,
+        "lateral": -15,
+        "heading": 6999,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "WALK / STOP",
+        "mechanism": "",
+        "objective": "Find The Willow Spindle",
+        "setting": [
+          0,
+          2
+        ],
+        "repairs": 3,
+        "complete": 1,
+        "started": 1,
+        "found": [
+          7,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      },
+      "export_sha256": "c9d070bd3234ceb0442796712a5855f6f8e845c48e61555a95dc0b59e65d91fe"
+    },
+    {
+      "name": "living-fresh-ui-file-restore-living_reference",
+      "source": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0",
+      "state": {
+        "screen": 1,
+        "region": 15,
+        "x": 17920,
+        "lane": -3250,
+        "edge": 3,
+        "lateral": -15,
+        "heading": 6999,
+        "blocked": 0,
+        "atlas_page": 3,
+        "selected_region": 15,
+        "action": "WALK / STOP",
+        "mechanism": "",
+        "objective": "Find The Willow Spindle",
+        "setting": [
+          0,
+          2
+        ],
+        "repairs": 3,
+        "complete": 1,
+        "started": 1,
+        "found": [
+          7,
+          31
+        ],
+        "earlier_endings": [
+          1,
+          1,
+          1
+        ]
+      },
+      "export_sha256": "c9d070bd3234ceb0442796712a5855f6f8e845c48e61555a95dc0b59e65d91fe"
+    }
+  ],
+  "physical_acceptance": "NOT RUN",
+  "physical_operations": [],
+  "result": "PASS",
+  "page_errors": [],
+  "network_requests": [],
+  "files": {
+    "aether-terraces.png": {
+      "bytes": 234214,
+      "sha256": "a604af1ecccfcfdf34c421860af0b67fefebc18a0ed66fe4a93bd957d5e10010"
+    },
+    "aviator-cruise-and-speed.png": {
+      "bytes": 24962,
+      "sha256": "f49e68400b5382691f76c0e4960387af3169dcd96653ed41ed822c789d7e8c0a"
+    },
+    "aviator-hover-after-turn-and-altitude.png": {
+      "bytes": 31125,
+      "sha256": "974a55ee09facdb0e10a2a9ac5a25d89d585a317bc1bd446513610f4a4996e59"
+    },
+    "crystal-floodlands.png": {
+      "bytes": 244610,
+      "sha256": "c6e6d6b93f50d625e8ac66bd74b78b4bc912f8396b061ee90bfab59b0aa8349d"
+    },
+    "four-endings-restored-living_candidate.png": {
+      "bytes": 231566,
+      "sha256": "8187737bd32b8076f8c83ae8b6a17fceb18a2a0f3c08681cc3d3d3855e660b51"
+    },
+    "four-endings-restored-living_reference.png": {
+      "bytes": 231512,
+      "sha256": "7c85fa758dc64bdcd985c11d3c7f9440bc77df747178875fd8d06dead77025b2"
+    },
+    "meridian-vault.png": {
+      "bytes": 247875,
+      "sha256": "a0d2bbe7b96edef51a305b31063ab7306fbfaac25af8af1941d9afefed8f0349"
+    },
+    "mesa-relay-reached.png": {
+      "bytes": 32335,
+      "sha256": "f95326b520f1ec935a8cd3be9e8450a4e2e65f6e23f2fca82543a7f912aad172"
+    },
+    "mesa-stop-cleared-destination.png": {
+      "bytes": 29559,
+      "sha256": "8c5bbfd395bd83f6320a58089fb2adb841d8ef789b41946b7ae30cef8f7a5ad8"
+    },
+    "mesa-visible-marker-head.png": {
+      "bytes": 28825,
+      "sha256": "bfc0036bfd4f607ce12671e2c1dbf9d4618a7fda2729644bb876a27e851c12ac"
+    },
+    "rainward-both-repairs-hold.png": {
+      "bytes": 207247,
+      "sha256": "4aa817b9a37fa668c1e636835e8f9a8f292799710aef90dbc5af6bd75d50a7c5"
+    },
+    "rainward-counterweight-pinned.png": {
+      "bytes": 208746,
+      "sha256": "ea29b1b1ad06ebb2cf3a2c3f8dde7d95faaf85940ad044fcf98652cddc4e5bb8"
+    },
+    "rainward-distribution-return.png": {
+      "bytes": 206964,
+      "sha256": "2902a3b5e2d04de6a44c534880a64b1e9cad42fc64c859b5849a706129347538"
+    },
+    "rainward-distribution-terraces.png": {
+      "bytes": 207225,
+      "sha256": "ce98d7b80a90b1c6cf079d3584641750b0139ec0a0d5c321338ec284f70689ee"
+    },
+    "rainward-four-endings-actual-v4.wander": {
+      "bytes": 192,
+      "sha256": "c9d070bd3234ceb0442796712a5855f6f8e845c48e61555a95dc0b59e65d91fe"
+    },
+    "rainward-fourth-ending.png": {
+      "bytes": 213139,
+      "sha256": "792a0c474e130e8be6066ca0a4f40ad90f50ff5c183c7917a05657d26a46ca32"
+    },
+    "rainward-garden-wall-seated.png": {
+      "bytes": 208824,
+      "sha256": "561115e2dcf9466a98ca9e6689be51b05dc0c5417364e98e7acff9dd5df64a9d"
+    },
+    "rainward-headgate-gardens.png": {
+      "bytes": 207707,
+      "sha256": "173dc94877126e14e7af62bc0cc4938684126d9aa144009e97b55cf45c01988e"
+    },
+    "rainward-headgate-mill.png": {
+      "bytes": 207193,
+      "sha256": "0eb26f71302ca3ffbd524d0bdbf885153ac389d10c73067d4e08f2a319cec242"
+    },
+    "rainward-permanent-crossing.png": {
+      "bytes": 236921,
+      "sha256": "102a1aa277cef5bde4980e99c9743ebd56bab74ef9d89696217f9c529207b260"
+    },
+    "rainward-post-ending-hold.png": {
+      "bytes": 207247,
+      "sha256": "4aa817b9a37fa668c1e636835e8f9a8f292799710aef90dbc5af6bd75d50a7c5"
+    },
+    "rainward-post-ending-mill.png": {
+      "bytes": 207193,
+      "sha256": "0eb26f71302ca3ffbd524d0bdbf885153ac389d10c73067d4e08f2a319cec242"
+    },
+    "rainward-pressure-scale.png": {
+      "bytes": 223418,
+      "sha256": "92fd894fc36bae46627e78a25d90368a425ec734b3af27dd85defc4d5a954554"
+    },
+    "rainward-thirsty-bank.png": {
+      "bytes": 216593,
+      "sha256": "d0003534e5470b5e5b5f8fc6e9854434d6d43f474a9523eb6508943c2cff148c"
+    },
+    "rainward-wheel-bearings.png": {
+      "bytes": 212735,
+      "sha256": "c7796d4521f1df87992c7fb0fb5bd5c553c80d9fd9a71a7c556e35e957866bb2"
+    }
+  },
+  "browser": "153.0"
+}

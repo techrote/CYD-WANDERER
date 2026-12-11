@@ -1,0 +1,138 @@
+{
+  "run": "48693396502",
+  "source": "8c668c76bad12b36223e330392f77f438c0e5602",
+  "scope": "Remaining ordinary interfaces; actual exported-file reimport and full-v4 rollback",
+  "files": [
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/aether-terraces.png",
+      "bytes": 234214,
+      "sha256": "a604af1ecccfcfdf34c421860af0b67fefebc18a0ed66fe4a93bd957d5e10010"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/aviator-cruise-and-speed.png",
+      "bytes": 24962,
+      "sha256": "f49e68400b5382691f76c0e4960387af3169dcd96653ed41ed822c789d7e8c0a"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/aviator-hover-after-turn-and-altitude.png",
+      "bytes": 31125,
+      "sha256": "974a55ee09facdb0e10a2a9ac5a25d89d585a317bc1bd446513610f4a4996e59"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/crystal-floodlands.png",
+      "bytes": 244610,
+      "sha256": "c6e6d6b93f50d625e8ac66bd74b78b4bc912f8396b061ee90bfab59b0aa8349d"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/four-endings-restored-living_candidate.png",
+      "bytes": 231566,
+      "sha256": "8187737bd32b8076f8c83ae8b6a17fceb18a2a0f3c08681cc3d3d3855e660b51"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/four-endings-restored-living_reference.png",
+      "bytes": 231512,
+      "sha256": "7c85fa758dc64bdcd985c11d3c7f9440bc77df747178875fd8d06dead77025b2"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/meridian-vault.png",
+      "bytes": 247875,
+      "sha256": "a0d2bbe7b96edef51a305b31063ab7306fbfaac25af8af1941d9afefed8f0349"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/mesa-relay-reached.png",
+      "bytes": 32335,
+      "sha256": "f95326b520f1ec935a8cd3be9e8450a4e2e65f6e23f2fca82543a7f912aad172"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/mesa-stop-cleared-destination.png",
+      "bytes": 29559,
+      "sha256": "8c5bbfd395bd83f6320a58089fb2adb841d8ef789b41946b7ae30cef8f7a5ad8"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/mesa-visible-marker-head.png",
+      "bytes": 28825,
+      "sha256": "bfc0036bfd4f607ce12671e2c1dbf9d4618a7fda2729644bb876a27e851c12ac"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-both-repairs-hold.png",
+      "bytes": 207247,
+      "sha256": "4aa817b9a37fa668c1e636835e8f9a8f292799710aef90dbc5af6bd75d50a7c5"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-counterweight-pinned.png",
+      "bytes": 208746,
+      "sha256": "ea29b1b1ad06ebb2cf3a2c3f8dde7d95faaf85940ad044fcf98652cddc4e5bb8"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-distribution-return.png",
+      "bytes": 206964,
+      "sha256": "2902a3b5e2d04de6a44c534880a64b1e9cad42fc64c859b5849a706129347538"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-distribution-terraces.png",
+      "bytes": 207225,
+      "sha256": "ce98d7b80a90b1c6cf079d3584641750b0139ec0a0d5c321338ec284f70689ee"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-four-endings-actual-v4.wander",
+      "bytes": 192,
+      "sha256": "c9d070bd3234ceb0442796712a5855f6f8e845c48e61555a95dc0b59e65d91fe"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-fourth-ending.png",
+      "bytes": 213139,
+      "sha256": "792a0c474e130e8be6066ca0a4f40ad90f50ff5c183c7917a05657d26a46ca32"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-garden-wall-seated.png",
+      "bytes": 208824,
+      "sha256": "561115e2dcf9466a98ca9e6689be51b05dc0c5417364e98e7acff9dd5df64a9d"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-headgate-gardens.png",
+      "bytes": 207707,
+      "sha256": "173dc94877126e14e7af62bc0cc4938684126d9aa144009e97b55cf45c01988e"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-headgate-mill.png",
+      "bytes": 207193,
+      "sha256": "0eb26f71302ca3ffbd524d0bdbf885153ac389d10c73067d4e08f2a319cec242"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-permanent-crossing.png",
+      "bytes": 236921,
+      "sha256": "102a1aa277cef5bde4980e99c9743ebd56bab74ef9d89696217f9c529207b260"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-post-ending-hold.png",
+      "bytes": 207247,
+      "sha256": "4aa817b9a37fa668c1e636835e8f9a8f292799710aef90dbc5af6bd75d50a7c5"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-post-ending-mill.png",
+      "bytes": 207193,
+      "sha256": "0eb26f71302ca3ffbd524d0bdbf885153ac389d10c73067d4e08f2a319cec242"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-pressure-scale.png",
+      "bytes": 223418,
+      "sha256": "92fd894fc36bae46627e78a25d90368a425ec734b3af27dd85defc4d5a954554"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-thirsty-bank.png",
+      "bytes": 216593,
+      "sha256": "d0003534e5470b5e5b5f8fc6e9854434d6d43f474a9523eb6508943c2cff148c"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/rainward-wheel-bearings.png",
+      "bytes": 212735,
+      "sha256": "c7796d4521f1df87992c7fb0fb5bd5c553c80d9fd9a71a7c556e35e957866bb2"
+    },
+    {
+      "path": "docs/continuation-004/parent-evidence/48693396502/remaining-review-windows-8c668c76bad12b36223e330392f77f438c0e5602/review.json",
+      "bytes": 54037,
+      "sha256": "e71a64140794dc1ea63902c702f862ef56f677cdd0bf3eda393d5bfe68236dfe"
+    }
+  ],
+  "physical_acceptance": "NOT RUN"
+}
