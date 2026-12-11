@@ -1,0 +1,7 @@
+2026-12-11T00:41:47.3749949Z   "scope": "same-process hosted projection; 512 matched poses, 21 adjacent rotating trials per variant; no display transfer",
+2026-12-11T00:41:47.3750333Z   "raw_trials": 32256,
+2026-12-11T00:41:47.3750544Z   "raw_sha256": "25ce3da37eb61bc356b77a518133a190894487938b44490965f8f29bca674b1b",
+2026-12-11T00:41:47.3768941Z   "median_paired_ratios": {
+2026-12-11T00:41:47.3769092Z     "correction/reference": 1.050485451518576,
+2026-12-11T00:41:47.3769263Z     "optimized/reference": 1.0318368997948308,
+2026-12-11T00:41:47.3769426Z     "optimized/correction": 0.9868974123428766

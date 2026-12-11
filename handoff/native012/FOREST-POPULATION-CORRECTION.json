@@ -1,0 +1,24 @@
+{
+  "source_commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+  "workflow_run": 48683779544,
+  "job": 149641134469,
+  "artifact": 16471519609,
+  "source_receipt_path": "forest-evidence/timing-summary.json",
+  "raw_csv_path": "forest-evidence/trials.csv",
+  "raw_csv_sha256": "25ce3da37eb61bc356b77a518133a190894487938b44490965f8f29bca674b1b",
+  "scope": "512 matched poses; 21 adjacent rotating trials per variant; 32256 total raw trials; host projection without display transfer",
+  "ratios": {
+    "unoptimized_correction/reference": 1.050485451518576,
+    "selected_empty_column_specialization/reference": 1.0318368997948308,
+    "selected/unoptimized_correction": 0.9868974123428766
+  },
+  "selected_production_FIX": "skipsEmptyTreeColumns() returns true in production; host profileSkipEmpty_ also defaults true",
+  "separate_projection_table_study": {
+    "poses": 384,
+    "REF_ratio": 0.89292484798238,
+    "FIX_ratio": 0.9122009846363444,
+    "unchanged": true
+  },
+  "correction": "Earlier delivery shorthand described the unoptimized 5.05% comparison as selected FIX. Corrected to 3.18% for the selected path in the 512-pose population. No source, binary, default or qualification changes.",
+  "physical": "NOT-RUN"
+}
