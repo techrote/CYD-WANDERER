@@ -1,0 +1,5 @@
+# COM9 warm/cool 009 handoff
+
+[Exact source 7c60facb13d1e231f5d9c6dae0314ba02574874e](https://github.com/techrote/CYD-WANDERER/commit/7c60facb13d1e231f5d9c6dae0314ba02574874e), tree `674923b134238fd92a7559b88b1d6932c645901c`. App SHA-256 `3377f7d67a330c42de64e291b9d3a80671c8cbba617ada875052847ba0261928` (475,536 B), app-only written at 0x10000 and exact-read verified. 008 rollback saved with the whole overwritten span; all bytes below app start, including NVS and table, unchanged before reboot. No other board touched.
+
+009 off baseline at the 008 pose yielded 12.47 FPS over one sparse window. The camera moved during the on-window; this is **not** a matched FPS comparison. Confirmed active option bit 4 and 40 MHz, banded dual mode, then closed serial. 009 boots with the option off if rebooted subsequently. Owner saw the yellow light but reported featureless blue wall areas remain difficult to navigate; a separate texture prototype is the next art task. This is not proof of the earlier mask/texture approach.
