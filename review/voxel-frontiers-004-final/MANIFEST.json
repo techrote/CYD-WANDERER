@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 16247,
-      "sha256": "cc5c55212b703ab7c42475aeb208b032f016b00485f016ba02eb42f887aa9716"
+      "bytes": 16814,
+      "sha256": "211221dcaf1d2710e249261fe4c1e40e1afc442abbeba69167ae00cd1b587152"
     },
     {
       "path": "admission.cpp",
@@ -200,7 +200,7 @@
     {
       "path": "generated/receipt.json",
       "bytes": 883,
-      "sha256": "68cdc7e0ef67d90ce6c6e10924a32bf285f63adb1a4a904a31244eab5368740f"
+      "sha256": "a37a5d57d1412b4c018121918da7bff8d7afd9bf24bd6d1e10e86a88cd866262"
     },
     {
       "path": "generated/verification/archives-and-inventory.json",
@@ -210,12 +210,12 @@
     {
       "path": "generated/verification/browser-and-firmware.json",
       "bytes": 34859,
-      "sha256": "61670e6ca1cb7858b9a5bcec0e83fd67a288ef76f4578eba1ec604a9069efeec"
+      "sha256": "cb3a38165e8bf2a7408c54f33864e2d082028728248f76959091342edadd49ed"
     },
     {
       "path": "generated/verification/cavern-research.json",
       "bytes": 6726,
-      "sha256": "50863c507d60427bc6ae39744490547d61a084e5716d40c0a1d42d7a1881b9c8"
+      "sha256": "8d58301eb52cf40b3b8a52ad4c3ff15043fed81c6591b57518f39c1be609de46"
     },
     {
       "path": "generated/verification/workflow-jobs.json",

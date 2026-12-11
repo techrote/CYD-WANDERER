@@ -1,15 +1,15 @@
 {
   "format": 1,
-  "utc": "2026-12-11T01:00:41Z",
+  "utc": "2026-12-11T01:03:58Z",
   "verifier_sha256": "3ccb8376acd95b26efc1d1c19f359bd663dd700df6d6942318922968c6007fbc",
   "status": "PASS",
   "packages": [
     {
-      "archive": "/home/runner/work/_temp/voxel004-review-u2md91bh/CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
+      "archive": "/home/runner/work/_temp/voxel004-review-8z3p7hc_/CYD-VOXEL-FRONTIERS-004-BROWSER.zip",
       "sha256": "28db2423286ec161ed3ba24413d19e86aafaf9523a1da0f79298998a7bef9c59",
       "kind": "browser",
       "status": "PASS",
-      "extracted_root": "/home/runner/work/_temp/voxel004-review-u2md91bh/packages/extracted-s8mt3c_j/CYD-VOXEL-FRONTIERS-004-BROWSER",
+      "extracted_root": "/home/runner/work/_temp/voxel004-review-8z3p7hc_/packages/extracted-vffdo600/CYD-VOXEL-FRONTIERS-004-BROWSER",
       "files": 856,
       "uncompressed_bytes": 68557885,
       "zip_crc": "PASS",
@@ -156,11 +156,11 @@
       "serial_access": false
     },
     {
-      "archive": "/home/runner/work/_temp/voxel004-review-u2md91bh/CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip",
+      "archive": "/home/runner/work/_temp/voxel004-review-8z3p7hc_/CYD-VOXEL-FRONTIERS-004-FIRMWARE.zip",
       "sha256": "c5ee7df3dee6bb158a5902c121f59367bbf5486a5c39b21e0bf89f22b9ca091e",
       "kind": "firmware",
       "status": "PASS",
-      "extracted_root": "/home/runner/work/_temp/voxel004-review-u2md91bh/packages/extracted-_x9dzmia/CYD-VOXEL-FRONTIERS-004-FIRMWARE",
+      "extracted_root": "/home/runner/work/_temp/voxel004-review-8z3p7hc_/packages/extracted-o3h7qg9w/CYD-VOXEL-FRONTIERS-004-FIRMWARE",
       "files": 43,
       "uncompressed_bytes": 77502329,
       "zip_crc": "PASS",

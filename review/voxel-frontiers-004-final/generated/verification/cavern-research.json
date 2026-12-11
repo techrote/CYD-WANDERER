@@ -1,8 +1,8 @@
 {
   "result": "PASS",
-  "archive": "/home/runner/work/_temp/voxel004-review-u2md91bh/CYD-ROOFED-ATLAS-004-RESEARCH.zip",
+  "archive": "/home/runner/work/_temp/voxel004-review-8z3p7hc_/CYD-ROOFED-ATLAS-004-RESEARCH.zip",
   "sha256": "cc2d0b301a31b49639440981e2c3faaaaeb3bd61da77c17bfbb5118e4f185612",
-  "extracted_root": "/home/runner/work/_temp/voxel004-review-u2md91bh/cave-verification/extracted-a15v9sov/CYD-ROOFED-ATLAS-004-RESEARCH",
+  "extracted_root": "/home/runner/work/_temp/voxel004-review-8z3p7hc_/cave-verification/extracted-3zelu2ys/CYD-ROOFED-ATLAS-004-RESEARCH",
   "files": 74,
   "uncompressed_bytes": 31748118,
   "commit": "f64a370c22f233f34c713420aed079364655c328",
