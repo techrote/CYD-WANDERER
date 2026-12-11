@@ -1,0 +1,1652 @@
+{
+  "result": "PASS",
+  "scope": "Existing exact hosted outputs; no product rerun or alteration",
+  "publication_source": "8246240b50405e779d12e82784f4663e03896f97",
+  "physical_acceptance": "NOT RUN",
+  "artifacts": [
+    {
+      "artifact": {
+        "id": 16471090946,
+        "run": 48677977475,
+        "name": "parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08",
+        "bytes": 895191,
+        "sha256": "09393ca4bff6cd638e0a4d3b57376460c56f90e13d9e5f442d83acdac84c1b37",
+        "source": "03610836f41ab8465852a1d6c699be9f02c58e08"
+      },
+      "files": [
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/living_reference-entry.png",
+          "bytes": 221579,
+          "sha256": "01eebbdfe0c32c285b930695b19ec5f11344432adc77380ff1c5d95647487db1",
+          "git_blob": "75655334c55cc470a7631aabe51382f423146b75"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/living_reference-traversal.png",
+          "bytes": 221579,
+          "sha256": "01eebbdfe0c32c285b930695b19ec5f11344432adc77380ff1c5d95647487db1",
+          "git_blob": "75655334c55cc470a7631aabe51382f423146b75"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-amber-rift.png",
+          "bytes": 25024,
+          "sha256": "2b6e626c0069a75f2afb5fb2d7359488cba3e0fcff297a43a8ccebf2ae770dd4",
+          "git_blob": "37b1192682e0e1aca1c09b78ce4eeb9ab683bee1"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/living_reference-title.png",
+          "bytes": 204813,
+          "sha256": "506d17669e5326c6ad4681ddf55baf469cc9e62d9066eb6538848a8b7ac106ba",
+          "git_blob": "098b21c33ec3e2900b33281b5e9a5a2affa5a47b"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-fine-steering-settings.png",
+          "bytes": 12696,
+          "sha256": "83d33efc99c9a0ef052126812ded12b422d5697af938db29ea38b9d6944a840a",
+          "git_blob": "11b2d6af89bb2dd971ee4e1d5ea93ff9c48ff902"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-forest-opening.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-fine-steering.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-forest-travel.png",
+          "bytes": 24491,
+          "sha256": "3d6903c6c9b3d750ff6f3a826e1228a4ecc94ebd9d50e62c975365354244d600",
+          "git_blob": "22ad9b19e7bde50e917a36044eaffa6d2a2882e0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-low-squall.png",
+          "bytes": 21774,
+          "sha256": "aacde0c6ccc0b7f95c9241cab252261e5ff2eae3d1bc3555d8cd88e9eab0c9ed",
+          "git_blob": "da61930317fedce8334a9e08664f32167c9d4920"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-view-after-turn-travel-reverse.png",
+          "bytes": 25546,
+          "sha256": "edddae70603c0630f4088322f6ff3f31cc1553ca65d495e2d6ba16dbdb7e169c",
+          "git_blob": "afe3ebb059b17d1c992551950f916f2b2a715d6d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/review.json",
+          "bytes": 12698,
+          "sha256": "d4ffe5dde57ecd3a814bab3b9d2d00ef260acb49313c581f367aacebbbc054ce",
+          "git_blob": "1ce6f228683f6bbbcc4f3172beecdcc1b88026dc"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-aviator.png",
+          "bytes": 25720,
+          "sha256": "58f76af5106a2a62a55c248530a1061fdade1fb8744d856105db7f8c43be9c97",
+          "git_blob": "6b9163be1cdfcebf48d6320486ae87146e026815"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-cave-opening.png",
+          "bytes": 23487,
+          "sha256": "ae1e11731a9ddf60879748ca9c509631f61e0816785fb89a90c8f482641cfe72",
+          "git_blob": "7d357e7aadb1eaaea1fd480ce69b74255f12efda"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-cave-walk-and-pitch.png",
+          "bytes": 28002,
+          "sha256": "fe2faeb3daa32f95ed05ddf50f82bd76d2b296404fd64c01d90a8bfac755fbc7",
+          "git_blob": "3215d9828f7be8630991962540d7cb9738b21c89"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-mesa.png",
+          "bytes": 28857,
+          "sha256": "2daeaa453ddcf48adaad31e12537d9f4ef80a825c8750d99e03478ae11ded0c2",
+          "git_blob": "0f55f78a25ac9e3ae48da06995c7d001c58451be"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-tideworks-opening.png",
+          "bytes": 17594,
+          "sha256": "9ddeabe300bcab5e2b4fa9a1637255f85dd8cc96082acdc49d5067138da722b9",
+          "git_blob": "db7f7abde05ddcb102a869bae9ad82a21d94963d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-ubuntu-24.04-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-tideworks-walk.png",
+          "bytes": 17722,
+          "sha256": "e168a15d17c50f722f91169fbf421349e423d6d4bb0efd56ca76b1d83244b9ab",
+          "git_blob": "5372215e2e0118cb742ea29a5b1d0c5724b24191"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16470268861,
+        "run": 48677977475,
+        "name": "parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08",
+        "bytes": 895049,
+        "sha256": "110261ec1ff939496c0e0d424730ff17f50bc979b2c7024cd36f1d5247b6ab17",
+        "source": "03610836f41ab8465852a1d6c699be9f02c58e08"
+      },
+      "files": [
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/living_reference-traversal.png",
+          "bytes": 221688,
+          "sha256": "ccb6652b38613513c6152039255428686ca89caff3e9d304bf747eb8078e71e6",
+          "git_blob": "638ca19328ea1616fed3a87cef12e295fad6eded"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/living_reference-title.png",
+          "bytes": 204884,
+          "sha256": "38b965b00995ecbb7d702b5232782235d26f9355bef4d29d14e6b2c4b09f6057",
+          "git_blob": "afb9024d5a4518a20107e867993aacf3c829264c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/living_reference-entry.png",
+          "bytes": 221688,
+          "sha256": "ccb6652b38613513c6152039255428686ca89caff3e9d304bf747eb8078e71e6",
+          "git_blob": "638ca19328ea1616fed3a87cef12e295fad6eded"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-amber-rift.png",
+          "bytes": 25024,
+          "sha256": "2b6e626c0069a75f2afb5fb2d7359488cba3e0fcff297a43a8ccebf2ae770dd4",
+          "git_blob": "37b1192682e0e1aca1c09b78ce4eeb9ab683bee1"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-fine-steering-settings.png",
+          "bytes": 12696,
+          "sha256": "83d33efc99c9a0ef052126812ded12b422d5697af938db29ea38b9d6944a840a",
+          "git_blob": "11b2d6af89bb2dd971ee4e1d5ea93ff9c48ff902"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-fine-steering.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-forest-opening.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-forest-travel.png",
+          "bytes": 24491,
+          "sha256": "3d6903c6c9b3d750ff6f3a826e1228a4ecc94ebd9d50e62c975365354244d600",
+          "git_blob": "22ad9b19e7bde50e917a36044eaffa6d2a2882e0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-low-squall.png",
+          "bytes": 21774,
+          "sha256": "aacde0c6ccc0b7f95c9241cab252261e5ff2eae3d1bc3555d8cd88e9eab0c9ed",
+          "git_blob": "da61930317fedce8334a9e08664f32167c9d4920"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/native_reference-view-after-turn-travel-reverse.png",
+          "bytes": 25897,
+          "sha256": "ca1e9c0c9dd9be9561678ee288b23a28ecd103426759bf7bb01470c3aecc3283",
+          "git_blob": "ef356f7bf2eead0b64b40992674d2d56120faed3"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/review.json",
+          "bytes": 13128,
+          "sha256": "46f592a10ca5b5dd46d43aaba32b012407ccb460cc18099044d2c62f967b9c65",
+          "git_blob": "92d6f27f49979b28c1363edef95bdcb69ea51e62"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-aviator.png",
+          "bytes": 25720,
+          "sha256": "58f76af5106a2a62a55c248530a1061fdade1fb8744d856105db7f8c43be9c97",
+          "git_blob": "6b9163be1cdfcebf48d6320486ae87146e026815"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-cave-opening.png",
+          "bytes": 23469,
+          "sha256": "67b4e6afe82f91c496a08d12d6f5e87bb38a483986ded89b8918dc5dd7b5c786",
+          "git_blob": "fa97b17c0db8b2bc158dff92f56baa92f052f268"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-cave-walk-and-pitch.png",
+          "bytes": 28223,
+          "sha256": "d6765acbfce49bcff037ac8aa82fba9d9787f422736707baf0a1c81afde55485",
+          "git_blob": "bfe806eb6447b34ad51bec320f94c0cec83e1179"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-mesa.png",
+          "bytes": 28857,
+          "sha256": "2daeaa453ddcf48adaad31e12537d9f4ef80a825c8750d99e03478ae11ded0c2",
+          "git_blob": "0f55f78a25ac9e3ae48da06995c7d001c58451be"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-tideworks-opening.png",
+          "bytes": 17594,
+          "sha256": "9ddeabe300bcab5e2b4fa9a1637255f85dd8cc96082acdc49d5067138da722b9",
+          "git_blob": "db7f7abde05ddcb102a869bae9ad82a21d94963d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48677977475/parent-review-windows-2022-03610836f41ab8465852a1d6c699be9f02c58e08/voxel_reference-tideworks-walk.png",
+          "bytes": 17723,
+          "sha256": "279bce5201cdac51f11c3f1b06b7f4200a7c949d9c509fe6b63e0aee181d6ddb",
+          "git_blob": "472f283693b050e1fb01667bce8a5f0002d67917"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16472445750,
+        "run": 48681632466,
+        "name": "parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392",
+        "bytes": 2075461,
+        "sha256": "278f9bf7fbe8175b3f9186a9a50eb77d94a1a971031a4034735e8e37eb4f4a4b",
+        "source": "7d4e6050e09af3d9206464e213cfd0c117790392"
+      },
+      "files": [
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-actual-export-v4.wander",
+          "bytes": 192,
+          "sha256": "fcefb14cf8c9385491b514f6234b5f269429e5e751a0769c58697e81bcef2d75",
+          "git_blob": "77fbd5f053ba800639884d3d6d24b55139c220ba"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-entry.png",
+          "bytes": 221579,
+          "sha256": "01eebbdfe0c32c285b930695b19ec5f11344432adc77380ff1c5d95647487db1",
+          "git_blob": "75655334c55cc470a7631aabe51382f423146b75"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-actual-traversal.png",
+          "bytes": 241520,
+          "sha256": "bf0f4b7546b54f781c267b1cea43678021d1cd22cd37d2e16c3bb5d0c273552a",
+          "git_blob": "be17f564c8e7cb1ac37687bfd53e4a7efc9dac8c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-hidden-ways-atlas.png",
+          "bytes": 211208,
+          "sha256": "d67970d7efea23840aae42372dd8494a9169f8c737234ddc03448acd13c0d73c",
+          "git_blob": "361babd8f992955d20e49c05557c97abe0a40143"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-rainward-atlas.png",
+          "bytes": 208101,
+          "sha256": "5735c8e3182a1b86813bae9a97d7c62094f2e56e1319b335327818267fb433e7",
+          "git_blob": "694c292c6097fdb67ad6f9dea632289fb27bcbdf"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-rainward-entry.png",
+          "bytes": 244672,
+          "sha256": "4408d04ec305ea2d0531a84247ace40470c45ac7b6409395bfb55511f740ea57",
+          "git_blob": "06a7ba5b7574910cf0a74aeb076c3306504dba57"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-rainward-reloaded.png",
+          "bytes": 247224,
+          "sha256": "dd0c4ac4021f06359ad44692856efeca7ed712f0b18b7909d421237183c2163e",
+          "git_blob": "001df5db6bf0778ba9de0336eaf38f9ef3b435ec"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-rainward-traversal.png",
+          "bytes": 247224,
+          "sha256": "dd0c4ac4021f06359ad44692856efeca7ed712f0b18b7909d421237183c2163e",
+          "git_blob": "001df5db6bf0778ba9de0336eaf38f9ef3b435ec"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-title.png",
+          "bytes": 204813,
+          "sha256": "506d17669e5326c6ad4681ddf55baf469cc9e62d9066eb6538848a8b7ac106ba",
+          "git_blob": "098b21c33ec3e2900b33281b5e9a5a2affa5a47b"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-amber-rift.png",
+          "bytes": 25024,
+          "sha256": "2b6e626c0069a75f2afb5fb2d7359488cba3e0fcff297a43a8ccebf2ae770dd4",
+          "git_blob": "37b1192682e0e1aca1c09b78ce4eeb9ab683bee1"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-fine-steering-settings.png",
+          "bytes": 12696,
+          "sha256": "83d33efc99c9a0ef052126812ded12b422d5697af938db29ea38b9d6944a840a",
+          "git_blob": "11b2d6af89bb2dd971ee4e1d5ea93ff9c48ff902"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-fine-steering.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-forest-opening.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-forest-travel.png",
+          "bytes": 24305,
+          "sha256": "26a23449a7efe59acf19f36017730229cd8d5d316868c0100fe8953d21f232c3",
+          "git_blob": "4128de118f477ed8c9456e2f780920090ee014a3"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-low-squall.png",
+          "bytes": 21774,
+          "sha256": "aacde0c6ccc0b7f95c9241cab252261e5ff2eae3d1bc3555d8cd88e9eab0c9ed",
+          "git_blob": "da61930317fedce8334a9e08664f32167c9d4920"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-view-after-turn-travel-reverse.png",
+          "bytes": 26555,
+          "sha256": "e2e5518a9c2a6c077d82cd1d0a898e1b40828756a8cb3d325cfb5fd996ae4a9b",
+          "git_blob": "945d1e7d9b805ef51a96dec17425188b2ebb08ad"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/review.json",
+          "bytes": 19699,
+          "sha256": "ffa6091bf27f557cc4f9d9fe96bedacaf493c754d3ac790d13699563185de6ce",
+          "git_blob": "8fc660ccf340f2ca58be4d62b35d5cc14aaf3f57"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-aviator.png",
+          "bytes": 25720,
+          "sha256": "58f76af5106a2a62a55c248530a1061fdade1fb8744d856105db7f8c43be9c97",
+          "git_blob": "6b9163be1cdfcebf48d6320486ae87146e026815"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-cave-opening.png",
+          "bytes": 23487,
+          "sha256": "ae1e11731a9ddf60879748ca9c509631f61e0816785fb89a90c8f482641cfe72",
+          "git_blob": "7d357e7aadb1eaaea1fd480ce69b74255f12efda"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-cave-walk-and-pitch.png",
+          "bytes": 27612,
+          "sha256": "d55b8f7bebca8265d6d47c17720c30ffc6a47272d5b069823a5122d9277b420f",
+          "git_blob": "dc71dbdcb46ef71f7ec8992da1fb20c2e863a36c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-mesa.png",
+          "bytes": 28857,
+          "sha256": "2daeaa453ddcf48adaad31e12537d9f4ef80a825c8750d99e03478ae11ded0c2",
+          "git_blob": "0f55f78a25ac9e3ae48da06995c7d001c58451be"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-tideworks-opening.png",
+          "bytes": 17594,
+          "sha256": "9ddeabe300bcab5e2b4fa9a1637255f85dd8cc96082acdc49d5067138da722b9",
+          "git_blob": "db7f7abde05ddcb102a869bae9ad82a21d94963d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-ubuntu-24.04-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-tideworks-walk.png",
+          "bytes": 17725,
+          "sha256": "ae685929196e210283f1bc723628613af7277c516ffebd736f178d70ce28e458",
+          "git_blob": "46b9d0de55a7bc52a2cf73d2ada09a5532104869"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16472366507,
+        "run": 48681632466,
+        "name": "parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392",
+        "bytes": 2371824,
+        "sha256": "6b4a14ad30f903b478972602fe9041b083b588eab241627ad938578ef52e3100",
+        "source": "7d4e6050e09af3d9206464e213cfd0c117790392"
+      },
+      "files": [
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-entry.png",
+          "bytes": 221688,
+          "sha256": "ccb6652b38613513c6152039255428686ca89caff3e9d304bf747eb8078e71e6",
+          "git_blob": "638ca19328ea1616fed3a87cef12e295fad6eded"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-actual-export-v4.wander",
+          "bytes": 192,
+          "sha256": "25f66440c3f6d00630132fa2d174079d0a375785dc57197e8b33326e11b84858",
+          "git_blob": "36b1952c190dc484cc7380ccdfc4271f937cbbb1"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-actual-traversal.png",
+          "bytes": 247577,
+          "sha256": "8425ffafa2ce08f266b4f89ce657b9f49cb2980169d0732611a5cdd77e42674d",
+          "git_blob": "2237fef1486a9116b1de7a8ba13910af0c087192"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-hidden-ways-atlas.png",
+          "bytes": 211203,
+          "sha256": "9f1502e27227927799f2f20b913232877f8da29017e0816e652273ff278065ea",
+          "git_blob": "895be815906e2e3f3114c499cf6dc92086183655"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-rainward-atlas.png",
+          "bytes": 208105,
+          "sha256": "a6b6c5d797857f0fb19de6768cd0717854a533993015dd8f4ca9a1f9628b074c",
+          "git_blob": "9e11e6b3356eadcae14cabebae72796e0ac8d348"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-rainward-entry.png",
+          "bytes": 244708,
+          "sha256": "b96ad9b0e3545d68bc6c281ff9ee54cca879dc17dce6965d2cba574a8cf3f14c",
+          "git_blob": "651ad942823b4146e215eb2ebe9e79b7e377a9da"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-rainward-reloaded.png",
+          "bytes": 246860,
+          "sha256": "a873cba5ea034c40dfe13ea5279be404f890e9040c942261320d62f1b31592ee",
+          "git_blob": "ea9be4357712b8e40887d721e06d4b4ee24c94e5"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-rainward-traversal.png",
+          "bytes": 246860,
+          "sha256": "a873cba5ea034c40dfe13ea5279be404f890e9040c942261320d62f1b31592ee",
+          "git_blob": "ea9be4357712b8e40887d721e06d4b4ee24c94e5"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/living_reference-title.png",
+          "bytes": 204884,
+          "sha256": "38b965b00995ecbb7d702b5232782235d26f9355bef4d29d14e6b2c4b09f6057",
+          "git_blob": "afb9024d5a4518a20107e867993aacf3c829264c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/actual-help-window.png",
+          "bytes": 13001,
+          "sha256": "5574fc60d2b811fc1950e7cbd9c2e380699eb4a9ed542dea993e99e1a099494d",
+          "git_blob": "bd12487118501797adff2f6108377a54b7d994ed"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/amber-rift-frame.png",
+          "bytes": 9610,
+          "sha256": "f392a05ea7ad408b951d06b8ee4ab492432b6cba0bb1390cbdf486863bda7737",
+          "git_blob": "9b9dfd4f020ee6a460ae46224d22eed929232084"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/amber-rift-window.png",
+          "bytes": 28732,
+          "sha256": "7a6a08ca36d15248935053cfff85ee9b0f3a54cdd8f2db661b90b4bf3cb9ef0c",
+          "git_blob": "76588d35a45e07b93f7e21cf7fe3bba1b07e1ef4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/amberbreak-forest-frame.png",
+          "bytes": 8673,
+          "sha256": "bb0ccd34d31a61a96840867356ee3d86add46b5659d91634ef1f4eefc60fa18c",
+          "git_blob": "2574356960e0e98e31821b941eed3377fb0059e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/amberbreak-forest-window.png",
+          "bytes": 28730,
+          "sha256": "bc3ddbba7b66fceb40b313ad84b00e38accdc7f4e3e1b675afbf1a6e92758597",
+          "git_blob": "110e30351144ed8fd0f12692874d7b21f08eee7c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/controls-menu-frame.png",
+          "bytes": 2821,
+          "sha256": "28f12379b6864a16e67772564223a0651664394bde369f91c5745a28b461db63",
+          "git_blob": "9bd5cfe1a7c6fc43c55b683fd48cb0390127211f"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/controls-menu-window.png",
+          "bytes": 20798,
+          "sha256": "970700ec397e51dfb73a12254d0581d40ef0df0615cd0b68340dcaea75094188",
+          "git_blob": "c9e0e6b2b1373a0a5ba588a3476efdd55cd74931"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/execution.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/forest-independent-view-frame.png",
+          "bytes": 9527,
+          "sha256": "639874828d3880a1a6db154fc0e927ce5fb3518ac25eed10dbbdeacdc933e784",
+          "git_blob": "149a7baff3151ebfb897bd0d16abd409cd2498c4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/forest-independent-view-window.png",
+          "bytes": 29731,
+          "sha256": "dc2e4325cacdedcf53022ad58bd0281bcb4479b17530721b11040026f77cc4ba",
+          "git_blob": "737eefb53248ef2827e34ab0fe67697476593c6e"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/forest-opening-frame.png",
+          "bytes": 8673,
+          "sha256": "bb0ccd34d31a61a96840867356ee3d86add46b5659d91634ef1f4eefc60fa18c",
+          "git_blob": "2574356960e0e98e31821b941eed3377fb0059e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/forest-opening-window.png",
+          "bytes": 28730,
+          "sha256": "bc3ddbba7b66fceb40b313ad84b00e38accdc7f4e3e1b675afbf1a6e92758597",
+          "git_blob": "110e30351144ed8fd0f12692874d7b21f08eee7c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/forest-reverse-and-stop-frame.png",
+          "bytes": 8641,
+          "sha256": "a92f9f9804e240f5064bf5a182ce054186ff6eaf617c52e343e453a42b71fa20",
+          "git_blob": "9322d1fa4abb05cccbe7baac062141918f3a4f42"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/forest-reverse-and-stop-window.png",
+          "bytes": 28523,
+          "sha256": "e82e4191eb5908554881312e0c05436f7d22f14305345f5bc51c1072e3d6d6a4",
+          "git_blob": "0c040f25a9b37b04a9d5d2900f61f246be256bd9"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/forest-turn-and-forward-frame.png",
+          "bytes": 8677,
+          "sha256": "0cf6c606d69e1f37043876b0b5ec52126a828b912f2469efca15f87c7f93f5ab",
+          "git_blob": "e78261217a27a8de266fd8e5f6a2b1e0ab82bfac"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/forest-turn-and-forward-window.png",
+          "bytes": 28662,
+          "sha256": "dc678c67dcc45bb38511e5578e6bb9b4f4857aa3e9fc137ebd13f684e1dc2981",
+          "git_blob": "391d566fd0f7700930b22cb24529867ffb46db24"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/low-squall-frame.png",
+          "bytes": 9831,
+          "sha256": "7f3986639b1ce17ad43ed99f4d6915a1b3443d1ea974554fcef05c769d300bb8",
+          "git_blob": "3a556262865cb0133ed9306f42b467d8a4c36edc"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/native_windows_reference/low-squall-window.png",
+          "bytes": 29194,
+          "sha256": "b5464dcb516bd01f1af1a51a2e26e89c036779b98c8505a7239222553c994200",
+          "git_blob": "31e462f75492ede1be5df6a42a9815a04a58eb9e"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native-windows/review.json",
+          "bytes": 22937,
+          "sha256": "553c578db8a248d04312e11b416bd7cda4db5539b2ea1e95c0786c195d3d648d",
+          "git_blob": "151e166438c2391a6903fa6523cf8138237536f1"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-amber-rift.png",
+          "bytes": 25025,
+          "sha256": "9d331ad5733d5ba1d951bfd842b424e0d934c54c71145e54a80c4bbc746c2ce6",
+          "git_blob": "d1e5e5a819b6040c9931bdfb7e221d90caf2e6aa"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-fine-steering-settings.png",
+          "bytes": 12696,
+          "sha256": "83d33efc99c9a0ef052126812ded12b422d5697af938db29ea38b9d6944a840a",
+          "git_blob": "11b2d6af89bb2dd971ee4e1d5ea93ff9c48ff902"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-fine-steering.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-forest-opening.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-forest-travel.png",
+          "bytes": 24162,
+          "sha256": "dfa9d4fa5dd2818b5da17bfdd66ad437a21d4b59154115ed1212be4f88b5ad05",
+          "git_blob": "9b2ed340106205a6b64eb55a5c9c9d5af6679a9d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-low-squall.png",
+          "bytes": 21774,
+          "sha256": "aacde0c6ccc0b7f95c9241cab252261e5ff2eae3d1bc3555d8cd88e9eab0c9ed",
+          "git_blob": "da61930317fedce8334a9e08664f32167c9d4920"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/native_reference-view-after-turn-travel-reverse.png",
+          "bytes": 26321,
+          "sha256": "9e741ae8773502def744ea9ed141dc6fb33ac4d26e7d63eb6437cd0bc9aa4794",
+          "git_blob": "b8da5cfa4a122d33515dc220a72e84a7592e1a6f"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-aviator.png",
+          "bytes": 25720,
+          "sha256": "58f76af5106a2a62a55c248530a1061fdade1fb8744d856105db7f8c43be9c97",
+          "git_blob": "6b9163be1cdfcebf48d6320486ae87146e026815"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/review.json",
+          "bytes": 20434,
+          "sha256": "daa18c7d45a7403c63bb9870bafb3920efdbec0ca0583606d9eafe7b2d897def",
+          "git_blob": "d69ace000b0fed1c9ba98c5e12e368b1862eaa00"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-cave-opening.png",
+          "bytes": 23469,
+          "sha256": "67b4e6afe82f91c496a08d12d6f5e87bb38a483986ded89b8918dc5dd7b5c786",
+          "git_blob": "fa97b17c0db8b2bc158dff92f56baa92f052f268"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-cave-walk-and-pitch.png",
+          "bytes": 28142,
+          "sha256": "6893f2ee8b7bdddea3866ffe1ecbb61d7251a2cbb8b20671f2e17cdc30ec89dc",
+          "git_blob": "b61c5b60e34cd9f0a7041752ca48e4c006e32301"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-mesa.png",
+          "bytes": 28857,
+          "sha256": "2daeaa453ddcf48adaad31e12537d9f4ef80a825c8750d99e03478ae11ded0c2",
+          "git_blob": "0f55f78a25ac9e3ae48da06995c7d001c58451be"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-tideworks-opening.png",
+          "bytes": 17594,
+          "sha256": "9ddeabe300bcab5e2b4fa9a1637255f85dd8cc96082acdc49d5067138da722b9",
+          "git_blob": "db7f7abde05ddcb102a869bae9ad82a21d94963d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48681632466/parent-review-windows-2022-7d4e6050e09af3d9206464e213cfd0c117790392/voxel_reference-tideworks-walk.png",
+          "bytes": 17722,
+          "sha256": "f6e1eaf2ab4b560ffe4f1d97c525cbe8f573aeb531fcb8df0196b0115952df34",
+          "git_blob": "a818ae229efceee6b6c48d7c52113ddca7bdc67e"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16473013727,
+        "run": 48686082869,
+        "name": "parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095",
+        "bytes": 8370575,
+        "sha256": "356469e0941c70b482fb9ee8470a5628eb14ffd7ce044b584665c2e99df501df",
+        "source": "1f265efaecc2c82bcbe94adea9dd641094c7d095"
+      },
+      "files": [
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-actual-export-v4.wander",
+          "bytes": 192,
+          "sha256": "40f082e2bc36e35c4a3c6cce73e028dcc2922567d3258cc7c5b7099ba61e8d09",
+          "git_blob": "3f74d48d515485eaec6c42e49177dfea2b40dbc5"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-actual-traversal.png",
+          "bytes": 242617,
+          "sha256": "279532c1d73e4a35e0cd837b67c6225afc229553297d9839ac80b0122ecfb14f",
+          "git_blob": "87deb9bf2d5e7c6b172b527e0b72d553b067360e"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-entry.png",
+          "bytes": 221688,
+          "sha256": "ccb6652b38613513c6152039255428686ca89caff3e9d304bf747eb8078e71e6",
+          "git_blob": "638ca19328ea1616fed3a87cef12e295fad6eded"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-headgate-gardens.png",
+          "bytes": 207707,
+          "sha256": "173dc94877126e14e7af62bc0cc4938684126d9aa144009e97b55cf45c01988e",
+          "git_blob": "49a9dbdc6fece5590e7da60702fbf1e9f5a928f5"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-headgate-hold-return.png",
+          "bytes": 207247,
+          "sha256": "4aa817b9a37fa668c1e636835e8f9a8f292799710aef90dbc5af6bd75d50a7c5",
+          "git_blob": "846b6be064e3cba4534654ee01767909be600118"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-headgate-mill-saved.png",
+          "bytes": 207193,
+          "sha256": "0eb26f71302ca3ffbd524d0bdbf885153ac389d10c73067d4e08f2a319cec242",
+          "git_blob": "1010e58e99d8c9c800d498c279b49dbd86a411a0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-headgate-mill.png",
+          "bytes": 207193,
+          "sha256": "0eb26f71302ca3ffbd524d0bdbf885153ac389d10c73067d4e08f2a319cec242",
+          "git_blob": "1010e58e99d8c9c800d498c279b49dbd86a411a0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-hidden-ways-atlas.png",
+          "bytes": 211203,
+          "sha256": "9f1502e27227927799f2f20b913232877f8da29017e0816e652273ff278065ea",
+          "git_blob": "895be815906e2e3f3114c499cf6dc92086183655"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-atlas.png",
+          "bytes": 208105,
+          "sha256": "a6b6c5d797857f0fb19de6768cd0717854a533993015dd8f4ca9a1f9628b074c",
+          "git_blob": "9e11e6b3356eadcae14cabebae72796e0ac8d348"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-entry.png",
+          "bytes": 244599,
+          "sha256": "5cf0ca147b51b566ed4b90cc55839d32e756a4a6dd2355348235aaa8c973bc85",
+          "git_blob": "f0342c2b8491072a290bfb1a953e8ef52da1191d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-gardens.png",
+          "bytes": 242574,
+          "sha256": "e2f3eded723c8e06908313f999a9a507a47e115eafee672eb3e37b37cd759b94",
+          "git_blob": "3e1affc91bc0c4478a8bfacaacb7731fc8688a02"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-hold-return.png",
+          "bytes": 244923,
+          "sha256": "ed018f17b7982baf79b9e69da7b036c3016886e135c36bc5486bb7d6a2f691d8",
+          "git_blob": "b5825c0d7d011b13f28a07f774c11e4ec7377a6b"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-hold.png",
+          "bytes": 249267,
+          "sha256": "18b6e32f6edcefb20b81d93a781cb87f1a40e26656a5dfb772eea53acc0f50f3",
+          "git_blob": "3d63f8c8c456d07a2751a4b55487ec1f92fe31b3"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-mill-saved.png",
+          "bytes": 243105,
+          "sha256": "47c9dd8624a689dbd6546a625963c63e5ba99b417b56afd5887aac4184d713b9",
+          "git_blob": "14919831e451a5bc90a55fccd6eb4b9adf317623"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-mill.png",
+          "bytes": 243105,
+          "sha256": "47c9dd8624a689dbd6546a625963c63e5ba99b417b56afd5887aac4184d713b9",
+          "git_blob": "14919831e451a5bc90a55fccd6eb4b9adf317623"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-reloaded.png",
+          "bytes": 247262,
+          "sha256": "109d006f79c710f170b4450795b036c8bdc2c48ceac2cda003140f562b8a40a6",
+          "git_blob": "ec7c1b1c27f8170e716279eab0ead8606aa51d82"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-title.png",
+          "bytes": 204884,
+          "sha256": "38b965b00995ecbb7d702b5232782235d26f9355bef4d29d14e6b2c4b09f6057",
+          "git_blob": "afb9024d5a4518a20107e867993aacf3c829264c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-actual-export-v4.wander",
+          "bytes": 192,
+          "sha256": "dc9630a6734b635370710a6231f071ea1a1d56d5c7375b51c375c39a5e82440d",
+          "git_blob": "41547559a49166b60e60062ae095a931253f6cc0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-actual-traversal.png",
+          "bytes": 247573,
+          "sha256": "315aa2bc2c1d0607c6e1358083139c8e6f630e2775d4a0f0697503f57a72e77c",
+          "git_blob": "e8d178f2bbd18f914e51092c5574bd274d2590a8"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-entry.png",
+          "bytes": 221688,
+          "sha256": "ccb6652b38613513c6152039255428686ca89caff3e9d304bf747eb8078e71e6",
+          "git_blob": "638ca19328ea1616fed3a87cef12e295fad6eded"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-headgate-gardens.png",
+          "bytes": 207707,
+          "sha256": "173dc94877126e14e7af62bc0cc4938684126d9aa144009e97b55cf45c01988e",
+          "git_blob": "49a9dbdc6fece5590e7da60702fbf1e9f5a928f5"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-headgate-hold-return.png",
+          "bytes": 207247,
+          "sha256": "4aa817b9a37fa668c1e636835e8f9a8f292799710aef90dbc5af6bd75d50a7c5",
+          "git_blob": "846b6be064e3cba4534654ee01767909be600118"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-headgate-mill-saved.png",
+          "bytes": 207193,
+          "sha256": "0eb26f71302ca3ffbd524d0bdbf885153ac389d10c73067d4e08f2a319cec242",
+          "git_blob": "1010e58e99d8c9c800d498c279b49dbd86a411a0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-headgate-mill.png",
+          "bytes": 207193,
+          "sha256": "0eb26f71302ca3ffbd524d0bdbf885153ac389d10c73067d4e08f2a319cec242",
+          "git_blob": "1010e58e99d8c9c800d498c279b49dbd86a411a0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-hidden-ways-atlas.png",
+          "bytes": 211203,
+          "sha256": "9f1502e27227927799f2f20b913232877f8da29017e0816e652273ff278065ea",
+          "git_blob": "895be815906e2e3f3114c499cf6dc92086183655"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-atlas.png",
+          "bytes": 208105,
+          "sha256": "a6b6c5d797857f0fb19de6768cd0717854a533993015dd8f4ca9a1f9628b074c",
+          "git_blob": "9e11e6b3356eadcae14cabebae72796e0ac8d348"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-entry.png",
+          "bytes": 244708,
+          "sha256": "b96ad9b0e3545d68bc6c281ff9ee54cca879dc17dce6965d2cba574a8cf3f14c",
+          "git_blob": "651ad942823b4146e215eb2ebe9e79b7e377a9da"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-gardens.png",
+          "bytes": 242205,
+          "sha256": "75c9fe0708bbf06844dee817bccc62cc5e2caf4d5719b21f2c8de5c2af713c9d",
+          "git_blob": "3660f6ee772946ab75407223c403438a40c9eaf5"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-hold-return.png",
+          "bytes": 244756,
+          "sha256": "e6375f536992ca7f621dc2d5828fa0140368dcd04a0ba34e1e8c4b335622e1fb",
+          "git_blob": "4066a749bad7408d9ccfe647795621c56bd3f7d3"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-hold.png",
+          "bytes": 249339,
+          "sha256": "fa1e09c0e63977e22a8c5cbad0bedc04b5d64345d59857e855d481e0ac1210ba",
+          "git_blob": "926df23410022de8c561ec378b9eda3e02908f59"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-mill-saved.png",
+          "bytes": 242798,
+          "sha256": "167bb4676bf67966df204668ce33ca6538706894f988fc7d151e29cb61f60d41",
+          "git_blob": "9c35cab0be45ea16702b2e286a7bbba6d453c0e1"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-mill.png",
+          "bytes": 242798,
+          "sha256": "167bb4676bf67966df204668ce33ca6538706894f988fc7d151e29cb61f60d41",
+          "git_blob": "9c35cab0be45ea16702b2e286a7bbba6d453c0e1"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-reloaded.png",
+          "bytes": 247097,
+          "sha256": "9f21bafafe91c55b448be571611a99ec22c8a1675dbfd7f28bb2fdc2ed4e4e53",
+          "git_blob": "f8598bb1da0e558ab0c853b82ef7524636e51c23"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-title.png",
+          "bytes": 204884,
+          "sha256": "38b965b00995ecbb7d702b5232782235d26f9355bef4d29d14e6b2c4b09f6057",
+          "git_blob": "afb9024d5a4518a20107e867993aacf3c829264c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/actual-help-window.png",
+          "bytes": 13516,
+          "sha256": "d32b9abc838d18db3958766f669fe5afa4dc4aef448eff6f5b7b52b96efaedf5",
+          "git_blob": "bfc86031e63fcaaa50a195e3fbbf3e19704579cd"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/amber-rift-frame.png",
+          "bytes": 9618,
+          "sha256": "3caf823e21a509cb202b32b466eec83040ef812ef51b9a2773f8cf881766e475",
+          "git_blob": "47e05be65c0c7062d2cfb4fe9cdcae48fa416d65"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/amber-rift-window.png",
+          "bytes": 28915,
+          "sha256": "1a918068ed4d678cab41e6aeeaa98b3b4b725699f53561979634298580c3decc",
+          "git_blob": "cf05010666b4f36b919a24c821df1d5d6ca3d2a7"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/amberbreak-forest-frame.png",
+          "bytes": 8681,
+          "sha256": "fa544e38a96c7472cfeab3c39c349bdc0cb81fbf2e1589866f5b4f028c111950",
+          "git_blob": "414bcb2cfee191d6889131b74108364342ac8c5c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/amberbreak-forest-window.png",
+          "bytes": 28912,
+          "sha256": "b272095b79671b820d97e92dcb450814f36c279533a554e70fa97cb45cb518e7",
+          "git_blob": "7df103c5dc7e4254ac13b891cd92749635c47685"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/controls-menu-window.png",
+          "bytes": 20449,
+          "sha256": "b6a76405790d670df25d5dc9a0d35d78febbe598ca38a617e79b2f2ea37be9d9",
+          "git_blob": "b7ce2ff2dc246286ce07ff95ab40c8673b8671cd"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/controls-menu-frame.png",
+          "bytes": 2786,
+          "sha256": "4e7f124aaa9458c6315c619181b17d92e0c0b54a15a9fd74f766fa168e644437",
+          "git_blob": "0bbeacf708ef2226343ebb4c7153b5a511ec93dd"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/execution.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/forest-independent-view-frame.png",
+          "bytes": 9318,
+          "sha256": "c278a8a7d2a33f9381cbf50fecce937d17abcf552444a7e1c15f89b953933339",
+          "git_blob": "9615ebac3d08d916ab9b35b342e7864d34ce067d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/forest-independent-view-window.png",
+          "bytes": 29624,
+          "sha256": "b8f6ca8c42bf8808fbe29b0984201ef448b5487d8c5639f5910dd0615841087a",
+          "git_blob": "ab21f678e92a55ee229dbac8678c779ca9600eb8"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/forest-opening-frame.png",
+          "bytes": 8681,
+          "sha256": "fa544e38a96c7472cfeab3c39c349bdc0cb81fbf2e1589866f5b4f028c111950",
+          "git_blob": "414bcb2cfee191d6889131b74108364342ac8c5c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/forest-opening-window.png",
+          "bytes": 28912,
+          "sha256": "b272095b79671b820d97e92dcb450814f36c279533a554e70fa97cb45cb518e7",
+          "git_blob": "7df103c5dc7e4254ac13b891cd92749635c47685"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/forest-reverse-and-stop-frame.png",
+          "bytes": 8516,
+          "sha256": "a8f957a7d7ae2569338d3f20137db01109101fdc118ec94afe5d1ce7dde09aa9",
+          "git_blob": "21d8cdfdd7b7b250edc7f4249cc0cacb8b4f539d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/forest-reverse-and-stop-window.png",
+          "bytes": 28465,
+          "sha256": "a92cd234deb63e73a8bfe874d5149a9d5c540895b8023c2c62ed74d4716a7b66",
+          "git_blob": "b52980431217c057b8c2abd6a775164ade167e1b"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/forest-turn-and-forward-frame.png",
+          "bytes": 8810,
+          "sha256": "9d3a806044ea8193a09536c4dfc9981c2582ce904a5d8129abf4aa99bd5d7fd0",
+          "git_blob": "a6420cd21c1e8153187a58c32a0c3170858182ea"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/forest-turn-and-forward-window.png",
+          "bytes": 28863,
+          "sha256": "e0c380974e02841a6a7585debdd4558d06cfe772c24d8cfb42018f8eea6865ca",
+          "git_blob": "38d74739d5e922ad82cb6a43bb7f1b5de81517f3"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/low-squall-frame.png",
+          "bytes": 9840,
+          "sha256": "f515cfef0759ec70aafb420907ffd42f3c664513de1f90af58e157588400a412",
+          "git_blob": "3c91ed9cf1ae82c004ec191428b14cc367d13006"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/low-squall-window.png",
+          "bytes": 29374,
+          "sha256": "d079731bfc50ac2075bf770dfca6b7c3a53ba6e7679fb3ad1cb44448c879b602",
+          "git_blob": "f5848a29778b122d75f5a2d113207920c9bb7a0e"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/lumenopolis-frame.png",
+          "bytes": 5303,
+          "sha256": "4f9a811ed44551c20a2665ec8f572e3b74b91ee21eb68e8ada770e5a78078d19",
+          "git_blob": "f3488925f703f63fb2887ae49d7fa106a2eeda22"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_candidate/lumenopolis-window.png",
+          "bytes": 23760,
+          "sha256": "21264efacc84dab143f4e659b0ec0edd00d0bd45fd6ca9a2b92b7f6d6f472f73",
+          "git_blob": "d3cfb52fafc438fbc140ed528d2cba9f2f2960b3"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/actual-help-window.png",
+          "bytes": 2046,
+          "sha256": "3be506b9df622611e78de96ab9bf7c4e5708102884dd09220597ab64eb1c5305",
+          "git_blob": "6d17d07625b85f5b021a8a13cd251ab58b3e967a"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/amber-rift-frame.png",
+          "bytes": 9610,
+          "sha256": "79caeffab24002f6d839df50fd23801d7bf0dc665762ea41910d2e8086d5aaeb",
+          "git_blob": "d311a1b5635d83667ef00ec46ea6b9c05f805c54"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/amber-rift-window.png",
+          "bytes": 28732,
+          "sha256": "7a6a08ca36d15248935053cfff85ee9b0f3a54cdd8f2db661b90b4bf3cb9ef0c",
+          "git_blob": "76588d35a45e07b93f7e21cf7fe3bba1b07e1ef4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/amberbreak-forest-frame.png",
+          "bytes": 8673,
+          "sha256": "bb0ccd34d31a61a96840867356ee3d86add46b5659d91634ef1f4eefc60fa18c",
+          "git_blob": "2574356960e0e98e31821b941eed3377fb0059e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/amberbreak-forest-window.png",
+          "bytes": 28730,
+          "sha256": "bc3ddbba7b66fceb40b313ad84b00e38accdc7f4e3e1b675afbf1a6e92758597",
+          "git_blob": "110e30351144ed8fd0f12692874d7b21f08eee7c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/controls-menu-frame.png",
+          "bytes": 2821,
+          "sha256": "28f12379b6864a16e67772564223a0651664394bde369f91c5745a28b461db63",
+          "git_blob": "9bd5cfe1a7c6fc43c55b683fd48cb0390127211f"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/controls-menu-window.png",
+          "bytes": 20798,
+          "sha256": "970700ec397e51dfb73a12254d0581d40ef0df0615cd0b68340dcaea75094188",
+          "git_blob": "c9e0e6b2b1373a0a5ba588a3476efdd55cd74931"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/execution.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/forest-independent-view-frame.png",
+          "bytes": 9615,
+          "sha256": "90557671a9d3b0953926048e90dfaa543631d47ec3996ce1ce784ef2cf542db7",
+          "git_blob": "e99246a6ff6808564ff2c574a0dde78c4f442849"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/forest-independent-view-window.png",
+          "bytes": 29823,
+          "sha256": "e223777d7d7006759fac5d52f7228e5de5d6dfa70f2384c140a0b993657da46d",
+          "git_blob": "4513e5aa3691cbb8872d26914a62d4394dd94863"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/forest-opening-frame.png",
+          "bytes": 8673,
+          "sha256": "bb0ccd34d31a61a96840867356ee3d86add46b5659d91634ef1f4eefc60fa18c",
+          "git_blob": "2574356960e0e98e31821b941eed3377fb0059e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/forest-opening-window.png",
+          "bytes": 28730,
+          "sha256": "bc3ddbba7b66fceb40b313ad84b00e38accdc7f4e3e1b675afbf1a6e92758597",
+          "git_blob": "110e30351144ed8fd0f12692874d7b21f08eee7c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/forest-reverse-and-stop-frame.png",
+          "bytes": 8672,
+          "sha256": "87c409e65503ee024dbb59d033ee0c28cd0198e14183fdec1a01e51ec6fa383a",
+          "git_blob": "fe4efd4ec5b746561e6b8b9fb082803d1a820eb7"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/forest-reverse-and-stop-window.png",
+          "bytes": 28646,
+          "sha256": "ed293198e4df55cf9ff89189737c0d3c097a1cea25ddd226d60da933b4745365",
+          "git_blob": "682f2d0ee9b9c52de8518729077c6d529e8ef43d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/forest-turn-and-forward-frame.png",
+          "bytes": 8717,
+          "sha256": "c7286baea9658226505529d188801bd89752e183d91efeb0c76d766910dc5b15",
+          "git_blob": "7740637db705d62df1112865bf613af8f7c10f54"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/forest-turn-and-forward-window.png",
+          "bytes": 28641,
+          "sha256": "3b782384f38be200d02c054e4af09433f9923829e7d332af356362a69562b987",
+          "git_blob": "042133e0a1c3c0339f1a951c094b308a530e833d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/low-squall-frame.png",
+          "bytes": 9831,
+          "sha256": "7f3986639b1ce17ad43ed99f4d6915a1b3443d1ea974554fcef05c769d300bb8",
+          "git_blob": "3a556262865cb0133ed9306f42b467d8a4c36edc"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/review.json",
+          "bytes": 45783,
+          "sha256": "1e2057a00bbfc64b46a58af5c20ce1ee1deef886c2d1638745dda96e101157a4",
+          "git_blob": "d1797f720ee2c8ff6a2b1ef83ceb4044e1f1a2e0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native-windows/native_windows_reference/low-squall-window.png",
+          "bytes": 29162,
+          "sha256": "a6ff0b5579d65da8f8d1c826926727f4880dcdd984e80b82a25fcf0806a7f1f3",
+          "git_blob": "883920206621de80fe84469d3c983e9ded0cf3f6"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-amber-rift.png",
+          "bytes": 25049,
+          "sha256": "7d0f158c39486298b25cf4fa76b05bf13144a57816dc56b78f04b54d90eed7f8",
+          "git_blob": "a70bfe23b5f3213b763f5ed7519d20300498af7e"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-city.png",
+          "bytes": 17369,
+          "sha256": "c49b313668a2bda83768c315ac9a08443b09faa8a95d6cbd4e97ecdb5803a50d",
+          "git_blob": "36059b43bdfb2459427b75d22e253f893c9e3fed"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-fine-steering-settings.png",
+          "bytes": 12487,
+          "sha256": "9312cd7e8041f3e6297785324cf26b99adaeb63bbc15fbcdda79a0f37f1962bf",
+          "git_blob": "ee7d3783a1b7d544f9f2cb36de79d02d90df9bfe"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-fine-steering.png",
+          "bytes": 23764,
+          "sha256": "1439230a1ae67486c02de50805e0a4d38f42598d9261ea2d05a8848ad34530c8",
+          "git_blob": "a9f012d5a77c6915f04f72d95b24b8520059d20a"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-forest-opening.png",
+          "bytes": 23521,
+          "sha256": "67d561808c400bbfa0715878f2eb98b0ea386b7c83002c59d06701127b762249",
+          "git_blob": "2392497d012cf8c97787130b4edf6473ab8fe95b"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-forest-travel.png",
+          "bytes": 24160,
+          "sha256": "281a882ed5c3c2a716d587e10632497db1662c537c9ac1c4de0f2e6c6ce86976",
+          "git_blob": "604e82b58988e7f86a6e570bc3376cb1295f4f20"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-low-squall.png",
+          "bytes": 21798,
+          "sha256": "ead5ad2f218788a21f9a3a38dce2355b6bbfc84953c1722aa671b2e04b5bbbb6",
+          "git_blob": "90a07b8fc744649cc62431527680a0a6f5de4ea0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-view-after-turn-travel-reverse.png",
+          "bytes": 25916,
+          "sha256": "c500de1de7a397ac1557c5e3bc7196573073bb6d330a35b3fe945e5731c57814",
+          "git_blob": "257d957704a017db6648a31e6f1026bfc823f539"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-amber-rift.png",
+          "bytes": 25025,
+          "sha256": "9d331ad5733d5ba1d951bfd842b424e0d934c54c71145e54a80c4bbc746c2ce6",
+          "git_blob": "d1e5e5a819b6040c9931bdfb7e221d90caf2e6aa"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-fine-steering-settings.png",
+          "bytes": 12696,
+          "sha256": "83d33efc99c9a0ef052126812ded12b422d5697af938db29ea38b9d6944a840a",
+          "git_blob": "11b2d6af89bb2dd971ee4e1d5ea93ff9c48ff902"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-fine-steering.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-forest-opening.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-low-squall.png",
+          "bytes": 21777,
+          "sha256": "1622256c5e4c25c8cdde035673f47511e22bdbd3b6f414d310616c47147fe8d5",
+          "git_blob": "40a650c5bec9f2b01b32b0f2ee49bf8e41a0c482"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-forest-travel.png",
+          "bytes": 24517,
+          "sha256": "0387dde665c1f57c8fd700a41184bee158d7194a87be7d98057e5249244c55d0",
+          "git_blob": "d6ed8a3d79718cfba125fe7265b8c3a1d7263471"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-view-after-turn-travel-reverse.png",
+          "bytes": 25546,
+          "sha256": "edddae70603c0630f4088322f6ff3f31cc1553ca65d495e2d6ba16dbdb7e169c",
+          "git_blob": "afe3ebb059b17d1c992551950f916f2b2a715d6d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/review.json",
+          "bytes": 50081,
+          "sha256": "9364c931c767d4a9654bfa7aa8d92063bcb6c4f8bcba2f6a57587b553474c64f",
+          "git_blob": "acf31443ba1dcc0603b3ecef5a816293ed95f6bc"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-aviator.png",
+          "bytes": 18620,
+          "sha256": "62eab9a12737715ba8f9712514184c49c05de729fde10c5ee6a18811a6c19b0e",
+          "git_blob": "6aa9cdb924d0af3f35b7ae0bee6b58a523909a9b"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-cave-opening.png",
+          "bytes": 23469,
+          "sha256": "67b4e6afe82f91c496a08d12d6f5e87bb38a483986ded89b8918dc5dd7b5c786",
+          "git_blob": "fa97b17c0db8b2bc158dff92f56baa92f052f268"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-cave-walk-and-pitch.png",
+          "bytes": 28332,
+          "sha256": "7cfb7df3be83f247bc968b0a5a675c0f8452dd159eb350899579dcd137ec3ce5",
+          "git_blob": "ae07323332b211f56def5da2f9c4259000ab8ae8"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-mesa.png",
+          "bytes": 28857,
+          "sha256": "2daeaa453ddcf48adaad31e12537d9f4ef80a825c8750d99e03478ae11ded0c2",
+          "git_blob": "0f55f78a25ac9e3ae48da06995c7d001c58451be"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-tideworks-opening.png",
+          "bytes": 17594,
+          "sha256": "9ddeabe300bcab5e2b4fa9a1637255f85dd8cc96082acdc49d5067138da722b9",
+          "git_blob": "db7f7abde05ddcb102a869bae9ad82a21d94963d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-tideworks-walk.png",
+          "bytes": 17724,
+          "sha256": "47ee8baf16968ad214eca9f98f2b44303f0c147e034fc95dc9c2001f24dc0a27",
+          "git_blob": "eaa560099e402e95ca7c78641ae9476a9febe291"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-aviator.png",
+          "bytes": 25720,
+          "sha256": "58f76af5106a2a62a55c248530a1061fdade1fb8744d856105db7f8c43be9c97",
+          "git_blob": "6b9163be1cdfcebf48d6320486ae87146e026815"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-cave-opening.png",
+          "bytes": 23469,
+          "sha256": "67b4e6afe82f91c496a08d12d6f5e87bb38a483986ded89b8918dc5dd7b5c786",
+          "git_blob": "fa97b17c0db8b2bc158dff92f56baa92f052f268"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-cave-walk-and-pitch.png",
+          "bytes": 28186,
+          "sha256": "a0eacfe8f8a24a13a8ff6116ca863fca8c96519b6dd98ba9c9a39bed38ffc204",
+          "git_blob": "76ab3b3975c6447272d8809f1bd77804a4835584"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-mesa.png",
+          "bytes": 28857,
+          "sha256": "2daeaa453ddcf48adaad31e12537d9f4ef80a825c8750d99e03478ae11ded0c2",
+          "git_blob": "0f55f78a25ac9e3ae48da06995c7d001c58451be"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-tideworks-opening.png",
+          "bytes": 17594,
+          "sha256": "9ddeabe300bcab5e2b4fa9a1637255f85dd8cc96082acdc49d5067138da722b9",
+          "git_blob": "db7f7abde05ddcb102a869bae9ad82a21d94963d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-windows-2022-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-tideworks-walk.png",
+          "bytes": 17724,
+          "sha256": "47ee8baf16968ad214eca9f98f2b44303f0c147e034fc95dc9c2001f24dc0a27",
+          "git_blob": "eaa560099e402e95ca7c78641ae9476a9febe291"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16472764233,
+        "run": 48686082869,
+        "name": "parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095",
+        "bytes": 7703959,
+        "sha256": "b09f54e39398256dd6a698961ee91833b01f449c1ac0d0a17d6bb2571c31f3f5",
+        "source": "1f265efaecc2c82bcbe94adea9dd641094c7d095"
+      },
+      "files": [
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-actual-traversal.png",
+          "bytes": 242162,
+          "sha256": "391a885358b42e8ddcb0839a80488d1824f810ee08d8bbc64b75e93e50f7ff36",
+          "git_blob": "2f4a2d5c31c322a923fded04a21bfc7b1d563762"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-actual-export-v4.wander",
+          "bytes": 192,
+          "sha256": "8420f61ddbb4e0a75b8b87a6ccf82351fcb8103e0214e1d0bf42814403963c7e",
+          "git_blob": "8ac65514178efeeaae91fe2ab712af5e6aa092e5"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-entry.png",
+          "bytes": 221579,
+          "sha256": "01eebbdfe0c32c285b930695b19ec5f11344432adc77380ff1c5d95647487db1",
+          "git_blob": "75655334c55cc470a7631aabe51382f423146b75"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-headgate-gardens.png",
+          "bytes": 207634,
+          "sha256": "652f07be929d2fa615edce488cf1e5889be03f95e72601ad86dfd687ba8f25f5",
+          "git_blob": "10a9322c334c383c09d58040ecc82df1515fcdcc"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-headgate-hold-return.png",
+          "bytes": 207454,
+          "sha256": "04af5d96b10e2f10ddf52774e578a14936d447ea3acd1ed53bb225e69045d271",
+          "git_blob": "14cc56204a746254437ce9ed34f64e8757b3fc29"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-hidden-ways-atlas.png",
+          "bytes": 211208,
+          "sha256": "d67970d7efea23840aae42372dd8494a9169f8c737234ddc03448acd13c0d73c",
+          "git_blob": "361babd8f992955d20e49c05557c97abe0a40143"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-headgate-mill.png",
+          "bytes": 207066,
+          "sha256": "a5c6986aa24c13760c7a97c349d4ea837dc140cde44ecf99f0a3b7009892e500",
+          "git_blob": "7e81b5c9569db6062627c3461a648d305e80c1c9"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-headgate-mill-saved.png",
+          "bytes": 207066,
+          "sha256": "a5c6986aa24c13760c7a97c349d4ea837dc140cde44ecf99f0a3b7009892e500",
+          "git_blob": "7e81b5c9569db6062627c3461a648d305e80c1c9"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-atlas.png",
+          "bytes": 208101,
+          "sha256": "5735c8e3182a1b86813bae9a97d7c62094f2e56e1319b335327818267fb433e7",
+          "git_blob": "694c292c6097fdb67ad6f9dea632289fb27bcbdf"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-entry.png",
+          "bytes": 244567,
+          "sha256": "a39360b6b91153876fcdc9eee6c8f259fc53d5fab6fac249b3a34c7d003ce25c",
+          "git_blob": "3a0c9b32d10d303e5b8ea66f54e76fd73df9d0db"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-gardens.png",
+          "bytes": 242518,
+          "sha256": "6c4d5ca2a2a53d4097fdc1e7f737cf1a2abf547fef9bec82b0177d61b2358715",
+          "git_blob": "b8a3dac812cb1ac26ea58b93dd958bb4583f5be3"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-hold-return.png",
+          "bytes": 244851,
+          "sha256": "026332806177eb52799e4c1d5b17f7d69e1fbf49651f9ec429917ee59eaddb2a",
+          "git_blob": "902961ff302161540496204f404974a7cd19c75d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-hold.png",
+          "bytes": 249452,
+          "sha256": "48e44b84cf8984c7e5d3973dcd0aa3a257b431895f6fb629d90e2a25b6ea46c9",
+          "git_blob": "3dce04550943e003a6536c7f0b847af86104f917"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-mill-saved.png",
+          "bytes": 207066,
+          "sha256": "a5c6986aa24c13760c7a97c349d4ea837dc140cde44ecf99f0a3b7009892e500",
+          "git_blob": "7e81b5c9569db6062627c3461a648d305e80c1c9"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-mill.png",
+          "bytes": 207066,
+          "sha256": "a5c6986aa24c13760c7a97c349d4ea837dc140cde44ecf99f0a3b7009892e500",
+          "git_blob": "7e81b5c9569db6062627c3461a648d305e80c1c9"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-rainward-reloaded.png",
+          "bytes": 247327,
+          "sha256": "1515e1a406ce53e5517dac456ad974c9fa7d9d3e4ed2f8811ac0012ee98fa10a",
+          "git_blob": "45052663987646b35d44a7925404a65b1cd8f310"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_candidate-title.png",
+          "bytes": 204813,
+          "sha256": "506d17669e5326c6ad4681ddf55baf469cc9e62d9066eb6538848a8b7ac106ba",
+          "git_blob": "098b21c33ec3e2900b33281b5e9a5a2affa5a47b"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-actual-export-v4.wander",
+          "bytes": 192,
+          "sha256": "90f8637f8a631c0bd48c538961c8722762f4cd7e29634ad92518d10d275d5259",
+          "git_blob": "6092be103ec09d446ddb17df85c8b2f189b9fae2"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-actual-traversal.png",
+          "bytes": 242541,
+          "sha256": "7f76fd87f3d5aa2a997294e56655a9cb398e6c0accdd74e9432e65715344db3d",
+          "git_blob": "788ab388f1536262a4994efb683bd9a4d7072609"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-entry.png",
+          "bytes": 221579,
+          "sha256": "01eebbdfe0c32c285b930695b19ec5f11344432adc77380ff1c5d95647487db1",
+          "git_blob": "75655334c55cc470a7631aabe51382f423146b75"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-headgate-gardens.png",
+          "bytes": 207634,
+          "sha256": "652f07be929d2fa615edce488cf1e5889be03f95e72601ad86dfd687ba8f25f5",
+          "git_blob": "10a9322c334c383c09d58040ecc82df1515fcdcc"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-headgate-hold-return.png",
+          "bytes": 207175,
+          "sha256": "7fa2dcf30fa1990ae004eb196a904aa03726d90855bed4daacd003a2b73dca9c",
+          "git_blob": "1e0e4fa4c120f77360f8c89ce22273657555f46c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-headgate-mill-saved.png",
+          "bytes": 207066,
+          "sha256": "a5c6986aa24c13760c7a97c349d4ea837dc140cde44ecf99f0a3b7009892e500",
+          "git_blob": "7e81b5c9569db6062627c3461a648d305e80c1c9"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-headgate-mill.png",
+          "bytes": 207066,
+          "sha256": "a5c6986aa24c13760c7a97c349d4ea837dc140cde44ecf99f0a3b7009892e500",
+          "git_blob": "7e81b5c9569db6062627c3461a648d305e80c1c9"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-hidden-ways-atlas.png",
+          "bytes": 211208,
+          "sha256": "d67970d7efea23840aae42372dd8494a9169f8c737234ddc03448acd13c0d73c",
+          "git_blob": "361babd8f992955d20e49c05557c97abe0a40143"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-atlas.png",
+          "bytes": 211208,
+          "sha256": "d67970d7efea23840aae42372dd8494a9169f8c737234ddc03448acd13c0d73c",
+          "git_blob": "361babd8f992955d20e49c05557c97abe0a40143"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-entry.png",
+          "bytes": 244672,
+          "sha256": "4408d04ec305ea2d0531a84247ace40470c45ac7b6409395bfb55511f740ea57",
+          "git_blob": "06a7ba5b7574910cf0a74aeb076c3306504dba57"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-gardens.png",
+          "bytes": 242340,
+          "sha256": "d0f23d62902259e08023ddfda0714f05e3de451f809473f8e8f759694c54ff30",
+          "git_blob": "63bf57489b6320aaf84168bef3fd58ac9c45ea03"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-hold-return.png",
+          "bytes": 244903,
+          "sha256": "16953c17dddcec5189b4478e4269308f6cff12e3a0994d517ef8d39b1620a395",
+          "git_blob": "3b01f524121256a82fd8c11e0d6ad7c460b7ae26"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-hold.png",
+          "bytes": 249505,
+          "sha256": "d19373647f2cdd94b8d6aa8fbe51464888beb8ba56efde245f724e3d80287c70",
+          "git_blob": "cf5775b8865f0afd6969457dd6796cbccfae4d84"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-mill-saved.png",
+          "bytes": 242889,
+          "sha256": "e373deb4f835ec6de2e449b9b8b07b6d2b85bd70d2389cad9b8760a87e51e9fa",
+          "git_blob": "55150d0ab13ec0bd084ff2458f9ce12623422cd4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-mill.png",
+          "bytes": 242889,
+          "sha256": "e373deb4f835ec6de2e449b9b8b07b6d2b85bd70d2389cad9b8760a87e51e9fa",
+          "git_blob": "55150d0ab13ec0bd084ff2458f9ce12623422cd4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-rainward-reloaded.png",
+          "bytes": 247191,
+          "sha256": "79ff49f86521567a99ff6bfb4cb1afbeee5b04340728f84aae083e8b8951615b",
+          "git_blob": "f83f46db34ec0e65018c3db84c0b289cd8788474"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/living_reference-title.png",
+          "bytes": 204813,
+          "sha256": "506d17669e5326c6ad4681ddf55baf469cc9e62d9066eb6538848a8b7ac106ba",
+          "git_blob": "098b21c33ec3e2900b33281b5e9a5a2affa5a47b"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-amber-rift.png",
+          "bytes": 25047,
+          "sha256": "c51713209361391c9f591c0e704779e1f57d2119e7b40c1bd473c27dbd6f8b4a",
+          "git_blob": "eea2d2fdb9d80ab72df83c5e2fdaf65dc75fb8bf"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-city.png",
+          "bytes": 17319,
+          "sha256": "1328c8d01b16fd9cc8ea370d9c9bf6d45c7aeb731766c817ae9d605bf901531a",
+          "git_blob": "4e74888d34972d15a2380e615c922adfb5664a18"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-fine-steering-settings.png",
+          "bytes": 12487,
+          "sha256": "9312cd7e8041f3e6297785324cf26b99adaeb63bbc15fbcdda79a0f37f1962bf",
+          "git_blob": "ee7d3783a1b7d544f9f2cb36de79d02d90df9bfe"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-fine-steering.png",
+          "bytes": 23764,
+          "sha256": "1439230a1ae67486c02de50805e0a4d38f42598d9261ea2d05a8848ad34530c8",
+          "git_blob": "a9f012d5a77c6915f04f72d95b24b8520059d20a"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-forest-opening.png",
+          "bytes": 23521,
+          "sha256": "67d561808c400bbfa0715878f2eb98b0ea386b7c83002c59d06701127b762249",
+          "git_blob": "2392497d012cf8c97787130b4edf6473ab8fe95b"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-forest-travel.png",
+          "bytes": 24304,
+          "sha256": "bfe93a6e70f0257a5202e25fd7fc1c7912b23f1501f0f1952a32ce43db3aa5a2",
+          "git_blob": "e9b1e484cba1dc42a7ffd1c344023695a6c37cdd"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-low-squall.png",
+          "bytes": 21795,
+          "sha256": "df74209cf54fa105c8ab62100373cc3db3fe571ea72c4807debf6988142e4730",
+          "git_blob": "da9c8f5b8c3b0b8dd6d11c802f86b4634d3df9b0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_candidate-view-after-turn-travel-reverse.png",
+          "bytes": 26457,
+          "sha256": "c743242e23c125ecf07d362aa23115bd98cfcb22ee1a74566e4abccd70f7c517",
+          "git_blob": "fdf04d34cbcd8d81a723555fcfd870b77d931af5"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-amber-rift.png",
+          "bytes": 25024,
+          "sha256": "2b6e626c0069a75f2afb5fb2d7359488cba3e0fcff297a43a8ccebf2ae770dd4",
+          "git_blob": "37b1192682e0e1aca1c09b78ce4eeb9ab683bee1"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-fine-steering-settings.png",
+          "bytes": 12696,
+          "sha256": "83d33efc99c9a0ef052126812ded12b422d5697af938db29ea38b9d6944a840a",
+          "git_blob": "11b2d6af89bb2dd971ee4e1d5ea93ff9c48ff902"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-fine-steering.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-forest-opening.png",
+          "bytes": 23505,
+          "sha256": "d84791ae203d4bec08820c5090ee4cd6a6a65406d7e8147f5e60fa0c4658e3d0",
+          "git_blob": "bddbe51a346ac8246804b689ac515365934461e4"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-forest-travel.png",
+          "bytes": 24491,
+          "sha256": "3d6903c6c9b3d750ff6f3a826e1228a4ecc94ebd9d50e62c975365354244d600",
+          "git_blob": "22ad9b19e7bde50e917a36044eaffa6d2a2882e0"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-low-squall.png",
+          "bytes": 21788,
+          "sha256": "8b2cbfc225382f34c60cb673125ba04785de6288bfdc63249679bc730e551844",
+          "git_blob": "11f5152cf862a9a4dad462bc5ec33866876ce493"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/native_reference-view-after-turn-travel-reverse.png",
+          "bytes": 25897,
+          "sha256": "da2e1914a0a70272aa4261501a54b1297d638a8a78d0fe0cf18fd6327d7f0ea0",
+          "git_blob": "fc9fba12db0d5738682e83e2581205eea488c61f"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/review.json",
+          "bytes": 48278,
+          "sha256": "7f1dd87b22c23257e4c75150f77001fb6561e0c7a1ce58ac39094a465d86ed17",
+          "git_blob": "437ba98f23ba1bba39d808a656737e14acf0369b"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-cave-opening.png",
+          "bytes": 23487,
+          "sha256": "ae1e11731a9ddf60879748ca9c509631f61e0816785fb89a90c8f482641cfe72",
+          "git_blob": "7d357e7aadb1eaaea1fd480ce69b74255f12efda"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-aviator.png",
+          "bytes": 18436,
+          "sha256": "c9bf32a52ac440bc307e1e6c1340a1e1591fe93e07c94a115b5512f158dc19ee",
+          "git_blob": "fe1a07b7aeaa0b8357a4b9addff02ef9ddc1ee7c"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-cave-walk-and-pitch.png",
+          "bytes": 27933,
+          "sha256": "d51af4938ec9ff6853e21f48fe6aa755018b8b58b1d074046dd2b56a45e2cc12",
+          "git_blob": "406d3c367ea81e2a9e95c76dc3e14acb33b105d3"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-mesa.png",
+          "bytes": 28857,
+          "sha256": "2daeaa453ddcf48adaad31e12537d9f4ef80a825c8750d99e03478ae11ded0c2",
+          "git_blob": "0f55f78a25ac9e3ae48da06995c7d001c58451be"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-tideworks-walk.png",
+          "bytes": 17714,
+          "sha256": "b1ea144f0ff9c65bb810b51382df15243be28eacc965b8c5258cc30b55bf50a2",
+          "git_blob": "fd75f4588fe2e518e94079349487f515328d23ca"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_candidate-tideworks-opening.png",
+          "bytes": 17594,
+          "sha256": "9ddeabe300bcab5e2b4fa9a1637255f85dd8cc96082acdc49d5067138da722b9",
+          "git_blob": "db7f7abde05ddcb102a869bae9ad82a21d94963d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-aviator.png",
+          "bytes": 25720,
+          "sha256": "58f76af5106a2a62a55c248530a1061fdade1fb8744d856105db7f8c43be9c97",
+          "git_blob": "6b9163be1cdfcebf48d6320486ae87146e026815"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-cave-opening.png",
+          "bytes": 23487,
+          "sha256": "ae1e11731a9ddf60879748ca9c509631f61e0816785fb89a90c8f482641cfe72",
+          "git_blob": "7d357e7aadb1eaaea1fd480ce69b74255f12efda"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-cave-walk-and-pitch.png",
+          "bytes": 27912,
+          "sha256": "b6ef1d23c82170a221398849a6909169b4850722c5e1a949b40ce8c8eaae8c53",
+          "git_blob": "903a01c161cc76056f1714e53d7f62474849a1e3"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-mesa.png",
+          "bytes": 28857,
+          "sha256": "2daeaa453ddcf48adaad31e12537d9f4ef80a825c8750d99e03478ae11ded0c2",
+          "git_blob": "0f55f78a25ac9e3ae48da06995c7d001c58451be"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-tideworks-opening.png",
+          "bytes": 17594,
+          "sha256": "9ddeabe300bcab5e2b4fa9a1637255f85dd8cc96082acdc49d5067138da722b9",
+          "git_blob": "db7f7abde05ddcb102a869bae9ad82a21d94963d"
+        },
+        {
+          "path": "docs/continuation-004/parent-evidence/48686082869/parent-review-ubuntu-24.04-1f265efaecc2c82bcbe94adea9dd641094c7d095/voxel_reference-tideworks-walk.png",
+          "bytes": 17714,
+          "sha256": "b1ea144f0ff9c65bb810b51382df15243be28eacc965b8c5258cc30b55bf50a2",
+          "git_blob": "fd75f4588fe2e518e94079349487f515328d23ca"
+        }
+      ]
+    }
+  ]
+}
