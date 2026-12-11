@@ -57,6 +57,8 @@ def main():
     assert not unexpected, 'Unrelated linked renderer/console symbols: '+repr(unexpected)
     assert any('Cavern::project' in line or 'Cavern::prepare' in line for line in defined)
     (out/'defined-symbols.txt').write_text(symbols)
+    dwarf=subprocess.check_output(['readelf','--debug-dump=info',str(build/'firmware.elf')],text=True)
+    projection_sizes=sorted(set(int(x) for x in re.findall(r'DW_AT_name\s*: [^\n]*\bProjection\s*\n[^\n]*DW_AT_byte_size\s*:\s*(\d+)',dwarf)))
     resources=json.loads((build/'resources.json').read_text())
     assert resources['compiler_sizeof']['mode']==3
     identity={
@@ -69,6 +71,10 @@ def main():
         'source_inputs':receipt['inputs'],'toolchain':receipt['resolved_packages'],
         'compiler':receipt['compiler'],'resource_manifest':resources,
         'linked_defined_symbols':len(defined),'unrelated_renderer_console_matches':unexpected,
+        'projection_object_dwarf_bytes':projection_sizes,
+        'projection_declared_copy_budget':{'maximum_declared_copies':2 if projection_sizes else 0,
+            'bytes':2*max(projection_sizes) if projection_sizes else 0,
+            'scope':'Conservative source-level declaration budget for loop plus nonbanded prepare; optimizer lifetime reuse and true call-chain high-water are not measured.'},
         'definition': 'Symbol gate examines definitions in the linked ELF; map is retained for separate object review.',
         'normal_clock_hz':40000000,'render_dimensions':[160,120],'panel_dimensions':[320,240],
         'peak_heap_stack':'NOT MEASURED. Accounted payload and unresolved RTOS/driver/allocator costs are in resources.json.',

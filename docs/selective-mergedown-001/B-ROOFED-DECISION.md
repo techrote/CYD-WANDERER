@@ -50,3 +50,11 @@ Independent review of the first published head found a real dependency regressio
 | strict historical package verifier on candidate packages | exact expected dependency set and materialized-header byte equality |
 
 Historical donor commits are unchanged. Fresh exact-head CI and independent readback must cover these corrected consumers before software qualification.
+
+## Source-history and resource readback correction
+
+The first corrected CI run compiled the image but the newly added old-save test failed because the firmware matrix checkout was shallow. The checkout now fetches full source history; this is required to materialize the exact frozen predecessors rather than relaxing the old-save gate. The adverse run is retained.
+
+Initial exact-head `cdec75b2a8b97931fee68c14b635390558913498` package artifact `16582212571` was downloaded and its outer SHA-256 `56de31b64252bb2a325e686faa6f3316e6f12e1dbfc89dd48d6f2a895bb9626d` matched. Its app was 422,032 bytes in the actual 1,310,720-byte app0 partition; app SHA-256 `23b2076ed3ba966dc211c6e2706ce78e8fc444693eeb6f050d7ad05d864aef81`. The linked resource descriptor reported 25,376 static DRAM bytes, 62,803 IRAM bytes, 26,020 Session bytes, two 5,120-byte DMA strips and 4,096/8,192-byte worker/loop stacks. Accounted game/DMA/task payload was 48,548 bytes; driver/RTOS/allocator costs and actual peak heap remain unmeasured.
+
+The actual target DWARF reported a 92-byte Projection object. Nonbanded source declares one in the loop and one in prepare: a conservative 184-byte object declaration budget before other frames. This is not physical stack high-water. The CI now recompiles only the cave and adapter translation units from PlatformIO's exact compilation database with `-fstack-usage`; the final firmware is not relinked or altered by that measurement. Target object inspectors remain separate witnesses. Later heads require their own binary receipts before these initial-head values can be reused.
