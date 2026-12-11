@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "Independent inspection of actual final hosted owner archives, completed before a later executor disconnect",
+  "source": {
+    "repository": "techrote/CYD-WANDERER",
+    "commit": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+    "tree": "324b217bfb0af8ada7effcba2d9a454e6ddd99a0",
+    "donor": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "patch_sha256": "932ac94d53aaaf6751560b16578cae469ba3e5e4d02adf9ddf893d8bc8531d1a",
+    "firmware_source_tree_sha256": "3e1b432ebd6ec5496e93921274ad0ddf6a3c0b819183326947ccc06a30a5ed62"
+  },
+  "workflow": {
+    "run": 48683779544,
+    "jobs_passed": 10,
+    "jobs_total": 10
+  },
+  "packages": {
+    "firmware": {
+      "artifact": 16471579701,
+      "outer": {
+        "bytes": 23620973,
+        "sha256": "1b8204c43a453fb1ec0c0c37e8003d93e0dca53e3985550688dd93f80b67257b"
+      },
+      "inner": {
+        "name": "WANDERER-012-experimental.zip",
+        "bytes": 17270251,
+        "sha256": "4e50652bfadf4036eb39e26f153c907a7f440167dfa8c0368e9a3318bc6badd5"
+      },
+      "files": 67,
+      "inventory_entries": 65,
+      "checksum_entries": 66
+    },
+    "windows": {
+      "artifact": 16474080015,
+      "outer": {
+        "bytes": 11140601,
+        "sha256": "6b8aabd325d0f9dd26194f80ad43b2e7b7d13b1ad84e0f4c25a3e6c375e42153"
+      },
+      "inner": {
+        "name": "WANDERER-012-Windows.zip",
+        "bytes": 10375136,
+        "sha256": "324ca74e08e8658f6bab594c7019cd9fe9dec7fd95f21a97756ef89738221a7f"
+      },
+      "files": 94,
+      "inventory_entries": 92,
+      "checksum_entries": 93
+    }
+  },
+  "binaries": {
+    "application": {
+      "bytes": 727728,
+      "sha256": "229a1de5a70f83d7b12e0f045c1624d7a4af0ae32fd0983a26216543e0a7bec1"
+    },
+    "elf": {
+      "bytes": 17577316,
+      "sha256": "4117e4ec0cc7e9df8203d369d94331d14ee8dd9d3b71d114ebdcfedb3c938781"
+    },
+    "executable": {
+      "bytes": 1888768,
+      "sha256": "c601942f6d78043b4a158e20fec1ed43acb3b50ddca0d8cd227e168e2aa314de",
+      "architecture": "AMD64 PE32+",
+      "imports": [
+        "USER32.dll",
+        "GDI32.dll",
+        "KERNEL32.dll"
+      ]
+    },
+    "javascript": {
+      "bytes": 349694,
+      "sha256": "eb00fb7f96fb20c664502cc2ec843c70161b706ff72d41723f75a9accf360c93"
+    },
+    "embedded_wasm": {
+      "bytes": 254436,
+      "sha256": "e88285d55f6d5fd41ab30236d578ba8e18612ad32413bc941c53cfedfe6c0df3"
+    }
+  },
+  "checks": [
+    "Archive CRC and unique safe path population",
+    "Every inventory byte count and SHA-256",
+    "Every checksum and complete payload population",
+    "Fresh reconstructed browser input population",
+    "Compiled JavaScript and actual embedded WASM",
+    "Packaged source commit/tree/patch/fingerprint",
+    "ESP32 image checksum and appended SHA-256",
+    "Application-embedded ELF digest and exact packaged ELF",
+    "Outer/inner ELF, native EXE and linked-resource receipt equality",
+    "Historical boot component hashes and partition MD5/layout",
+    "Stock target linked resources and flash-only4224-byte table",
+    "Both000PLAY launchers and actual gameplay/gallery paths",
+    "Seventeen passed actual Win32 event stages bound to exact EXE",
+    "Correct012/four-landscape F1 strings in actual executable"
+  ],
+  "resources": {
+    "application_delta_from_qualified011": 6432,
+    "static_dram_bytes": 40836,
+    "arena_bytes": 101376,
+    "indexed_image_inside_arena_bytes": 76800,
+    "lcd_strips_bytes": [
+      10240,
+      10240
+    ],
+    "projection_table": {
+      "bytes": 4224,
+      "storage": ".flash.rodata"
+    },
+    "objects": {
+      "App": 640,
+      "CourseControl": 48,
+      "CanopyVoxel": 6596,
+      "StormglassV2b": 1300,
+      "Worlds": 116
+    },
+    "max_travel_scene_admission_objects": 13192,
+    "worker_stack_request_bytes": 4096,
+    "app_partition": {
+      "offset": "0x10000",
+      "bytes": 3145728
+    }
+  },
+  "original_local_receipt": {
+    "path": "/tmp/cyd004-native/final-evidence/package-verification.json",
+    "sha256": "7acc12aa82a3ad4f7b46b421585ae1788b1c94b5ab6eb53cc27d05e9d86b2bc6",
+    "note": "This document is a compact observation record, not a byte-for-byte reconstruction of that larger receipt."
+  },
+  "physical": "NOT-RUN",
+  "disposition": "Experimental / Draft / HOLD",
+  "owner_review": "Parent independent normal-interface review pending"
+}

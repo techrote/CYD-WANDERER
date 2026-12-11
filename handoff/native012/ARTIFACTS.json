@@ -1,0 +1,213 @@
+{
+  "artifacts": [
+    {
+      "id": 16474080015,
+      "name": "wanderer-012-native-Windows",
+      "size_in_bytes": 11140601,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16474080015",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16474080015/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:45:25Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:45:25Z",
+      "digest": "sha256:6b8aabd325d0f9dd26194f80ad43b2e7b7d13b1ad84e0f4c25a3e6c375e42153",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    },
+    {
+      "id": 16473657961,
+      "name": "wanderer-012-browser-Linux-chromium",
+      "size_in_bytes": 514400,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473657961",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473657961/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:43:03Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:43:03Z",
+      "digest": "sha256:8cf483c986dfe2d88440ce35874e91833d70ea70acddf081f858f1431405c8d5",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    },
+    {
+      "id": 16473286496,
+      "name": "wanderer-012-sanitizers",
+      "size_in_bytes": 74011,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473286496",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473286496/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:42:52Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:42:52Z",
+      "digest": "sha256:72b9c96b19cf4ac9afb6a98cf75beea260f45f599240f17a738286db52e327de",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    },
+    {
+      "id": 16473127205,
+      "name": "wanderer-012-browser-Linux-firefox",
+      "size_in_bytes": 589479,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473127205",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473127205/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:43:47Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:43:47Z",
+      "digest": "sha256:11720cc59437a4d70ee3661edfa290e0ba6319bb3f59b4ba7ca97f2524611ccf",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    },
+    {
+      "id": 16473124675,
+      "name": "wanderer-012-native-Linux",
+      "size_in_bytes": 1201320,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473124675",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473124675/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:44:34Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:44:34Z",
+      "digest": "sha256:f43d1ad518e650bf7742992235d2fdcd209cdafd97b53408ac5a172e0f98fd48",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    },
+    {
+      "id": 16473057325,
+      "name": "wanderer-012-media",
+      "size_in_bytes": 8904425,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473057325",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16473057325/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:43:46Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:43:46Z",
+      "digest": "sha256:e347575cd381a598f104d8a20790cf38c629e3b4d5e332eee0bfae956d35e35b",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    },
+    {
+      "id": 16472612538,
+      "name": "wanderer-012-wasm",
+      "size_in_bytes": 142478,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16472612538",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16472612538/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:42:18Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:42:18Z",
+      "digest": "sha256:57f82d07dd1c6a212cefae2e51ca2243daf5704c07309f2c49c56d9157168980",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    },
+    {
+      "id": 16472143989,
+      "name": "wanderer-012-browser-Windows-chromium",
+      "size_in_bytes": 371135,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16472143989",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16472143989/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:43:10Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:43:10Z",
+      "digest": "sha256:da195fb4bc3d562628eee4727316958d1682e1d84b576d9c9fe2550a05a3bef3",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    },
+    {
+      "id": 16471649411,
+      "name": "wanderer-012-browser-Windows-firefox",
+      "size_in_bytes": 366937,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16471649411",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16471649411/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:43:02Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:43:02Z",
+      "digest": "sha256:f8811672d8ce8b590f425afe6a8a24d8ac5be1d3c440c81bfaaa4554cf07bfac",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    },
+    {
+      "id": 16471579701,
+      "name": "WANDERER-012-experimental-evaluation",
+      "size_in_bytes": 23620973,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16471579701",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16471579701/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:44:54Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:44:54Z",
+      "digest": "sha256:1b8204c43a453fb1ec0c0c37e8003d93e0dca53e3985550688dd93f80b67257b",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    },
+    {
+      "id": 16471519609,
+      "name": "wanderer-012-forest-visibility",
+      "size_in_bytes": 872572,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16471519609",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDERER/actions/artifacts/16471519609/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:41:53Z",
+      "expires_at": "2027-03-11T00:41:25Z",
+      "updated_at": "2026-12-11T00:41:53Z",
+      "digest": "sha256:3dd08931302a3ecca844148a95cef320a45dbeb9132076ea840ae346dd63a2c1",
+      "workflow_run": {
+        "id": 48683779544,
+        "repository_id": 1485664758,
+        "head_repository_id": 1485664758,
+        "head_branch": "renaissance/native-exploration-012",
+        "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58"
+      }
+    }
+  ]
+}
