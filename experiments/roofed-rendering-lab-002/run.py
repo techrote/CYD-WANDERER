@@ -21,7 +21,13 @@ SCENES={"crystal":["CAVERN_NIGHT_FOREST","CAVERN_NIGHTWOOD_LONG","CAVERN_SHAPE_L
 VARIANTS={"u-table":("prefix","CAVERN_LAB_NATIVE_U_TABLE"),
           "xz-cache":("prefix","CAVERN_LAB_XZ_CACHE"),
           "cost-prefix":("prefix","CAVERN_LAB_COST"),
-          "cost-scalar":("scalar","CAVERN_LAB_COST")}
+          "cost-scalar":("scalar","CAVERN_LAB_COST"),
+          "shared-y":("prefix","CAVERN_LAB_SHARED_Y"),
+          "grouped-prefix":("prefix","CAVERN_LAB_GROUPED_PREFIX"),
+          "axis-shade":("prefix","CAVERN_LAB_AXIS_SHADE"),
+          "material-lut":("prefix","CAVERN_LAB_MATERIAL_LUT"),
+          "mixed-dda":("prefix","CAVERN_LAB_MIXED_DDA"),
+          **{"lean-"+str(i):("prefix","CAVERN_LAB_LEAN_COST="+str(i)) for i in range(8)}}
 CASES={"crystal":812,"atlas":284,"nightwood":260}
 
 def git(*args):
@@ -56,6 +62,17 @@ def build(source, label, flags, out, cxx):
         run(cmd,cwd=out,stdout=log,stderr=subprocess.STDOUT)
     return {"command":[str(x) for x in cmd],"sha256":sha(out/label),"bytes":(out/label).stat().st_size}
 
+def build_check(name, source, flags, out, cxx, source_file, extra=()):
+    cmd=[cxx,"-O2","-std=c++17","-fno-fast-math","-ffp-contract=off","-fno-access-control",
+         "-DCAVERN_LAB_NATIVE=1","-DCAVERN_SCALAR_DDA=1",*flags,*extra,
+         "-I"+str(source/PROJECT),"-I"+str(source/PROJECT/"vendor/visions/include"),
+         source/PROJECT/"cavern/cavern.cpp",source/source_file,"-o",out/name]
+    with (out/(name+"-build.log")).open("w") as log:
+        run(cmd,cwd=out,stdout=log,stderr=subprocess.STDOUT)
+    with (out/(name+".json")).open("w") as log:
+        run([out/name],cwd=out,stdout=log)
+    return {"command":[str(x) for x in cmd],"sha256":sha(out/name)}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--scene",choices=SCENES,required=True)
@@ -64,6 +81,9 @@ def main():
     p.add_argument("--smoke",action="store_true")
     p.add_argument("--timing",action="store_true")
     p.add_argument("--timing-full",action="store_true")
+    p.add_argument("--adversarial",action="store_true")
+    p.add_argument("--threaded",action="store_true")
+    p.add_argument("--kernels",action="store_true")
     p.add_argument("--cpu",type=int)
     p.add_argument("--cxx",default="g++")
     a=p.parse_args()
@@ -82,7 +102,8 @@ def main():
         "candidate_inputs":{str(path.relative_to(ROOT)):sha(path) for folder in [PROJECT/"cavern",PROJECT/"common",PROJECT/"vendor/visions/include",LAB/"shared"] for path in sorted((ROOT/folder).rglob("*")) if path.is_file() and path.suffix in (".cpp",".hpp",".h",".inc")},
         "builds":{}}
     (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
-    for label,source,extra in (("reference",staged,[]),("candidate",ROOT,["-D"+variant+"=1"])):
+    variant_flags=["-D"+part+("" if "=" in part else "=1") for part in variant.split(",")]
+    for label,source,extra in (("reference",staged,[]),("candidate",ROOT,variant_flags)):
         receipt["builds"][label]=build(source,label,flags+extra,out,a.cxx)
         (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     cmp=[sys.executable,ROOT/LAB/"tools/compare_streams.py","--reference",out/"reference","--candidate",out/"candidate"]
@@ -102,6 +123,31 @@ def main():
         summary={k:statistics.median(int(row[k]) for row in rows) for k in columns}
         (out/"cost-summary.json").write_text(json.dumps({"host_only":True,"frames":len(rows),"sampled_rays":1200,
           "median_raw_phase_totals_ns":summary,"note":"Suffix includes shaped intersection. Sample sums are not projection wall time. Frame setup includes clock calibration; compare full projection against uninstrumented matched arm to quantify observer effect."},indent=2)+"\n")
+    if a.variant.startswith("lean-"):
+        with (out/"equality/candidate/lean-cost.csv").open() as f:
+            rows=list(csv.DictReader(f))
+        phase=int(a.variant.split("-")[1])
+        if len(rows)!=comparison["frames"] or any(int(row["phase"])!=phase or int(row["samples"])!=(1200 if phase<=5 else 0) or int(row["rows"])!=240 or int(row["jobs"])!=60 for row in rows):
+            raise RuntimeError("Incomplete lean sample coverage")
+        totals=[int(row["phase_ns"]) for row in rows]
+        probes=[int(row["probes"]) for row in rows]
+        samples=[int(row["samples"]) for row in rows]
+        summary={"host_only":True,"phase":phase,"frames":len(rows),"median_raw_phase_ns":statistics.median(totals),
+                 "median_probes":statistics.median(probes),"median_samples":statistics.median(samples),
+                 "median_ns_per_probe":statistics.median(int(row["phase_ns"])/int(row["probes"]) for row in rows if int(row["probes"])),
+                 "median_clock_pair_ns":statistics.median(int(row["clock_pair_32_ns"])/32 for row in rows),
+                 "note":"Independent phase builds; raw time, not overhead-subtracted cycle fractions."}
+        (out/"lean-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+        print(json.dumps(summary))
+    checks={}
+    if a.adversarial:
+        checks["adversarial"]=build_check("adversarial",ROOT,flags+variant_flags,out,a.cxx,LAB/"lane-a/adversarial.cpp",["-DCAVERN_LAB_FORCE_EMPTY=1"])
+    if a.threaded:
+        checks["threaded"]=build_check("threaded",ROOT,flags+variant_flags,out,a.cxx,LAB/"lane-a/threaded-witness.cpp",["-pthread"])
+    if a.kernels:
+        checks["kernels"]=build_check("kernels",ROOT,flags+variant_flags,out,a.cxx,Path("experiments/roofed-rendering-lab-002/kernels2.cpp"))
+    receipt["additional_checks"]=checks
+    (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     if a.timing or a.timing_full:
         cpu=min(os.sched_getaffinity(0)) if a.cpu is None else a.cpu
         if a.timing_full and a.smoke:raise RuntimeError("Full timing requires full equality")

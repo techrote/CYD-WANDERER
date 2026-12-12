@@ -51,6 +51,9 @@ int main(){try{
    Cavern::RayY row{};row.dy=dy;row.step=dy>=0?1:-1;
    if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;
    else{row.delta=std::abs(1.f/dy);row.next=(dy>0?f.origin_.high[1]:f.origin_.low[1])*row.delta;}
+#if defined(CAVERN_LAB_SHARED_Y)
+   Cavern::prepareLabY(row);
+#endif
    const float limits[]={0.f,std::nextafter(1.f,0.f),1.f,std::nextafter(1.f,2.f),12.f,32.f,64.f,128.f};
    const float limit=limits[r%8];unsigned checks=0;
    const auto got=c.rayPrepared(f.origin_,row,dx,dz,limit,c.geometryMode(),checks);

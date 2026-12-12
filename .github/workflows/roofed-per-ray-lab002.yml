@@ -1,7 +1,5 @@
 name: Roofed per-ray lab 002 — isolated source qualification
 on:
-  push:
-    branches: [research/roofed-per-ray-cost-reduction-002]
   workflow_dispatch:
 permissions:
   contents: read

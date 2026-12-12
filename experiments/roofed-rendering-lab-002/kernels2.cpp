@@ -1,0 +1,75 @@
+// Independent operation-level adversaries. This is not a performance test.
+#include "../roofed-rendering-lab-001/shared/workloads.hpp"
+#include "cavern/ray_traversal_lab.hpp"
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <iostream>
+using namespace rooflab;
+using namespace tangents::cavern::raylab;
+static uint32_t rng=0x73e58129u;
+static uint32_t random32(){rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;return rng;}
+static float unit(){return float(random32()>>8)*(1.f/16777216.f);}
+static uint32_t bits(float f){uint32_t u;std::memcpy(&u,&f,4);return u;}
+static unsigned scalar(float& n,float d,float stop){unsigned count=0;while(n<stop){n+=d;++count;}return count;}
+int main(){try{
+ uint64_t group=0,shared=0,mixed=0,material=0,shade=0;
+ for(unsigned i=0;i<1000000;++i){
+  const float delta=.001f+unit()*1024.f;
+  float initial=unit()*delta;
+  if(i%47==0)initial=0.f;
+  if(i%101==0)initial=1e30f;
+  float target=initial;
+  for(unsigned k=0;k<i%145;++k)target+=delta;
+  const float stop=i%3==0?target:i%3==1?std::nextafter(target,0.f):std::nextafter(target,std::numeric_limits<float>::infinity());
+  // A saturated sentinel or a delta too small to change a huge float
+  // must never be asked to advance past itself (outside renderer range).
+  if(initial>128.f&&initial+delta==initial)continue;
+  float a=initial,b=initial,c=initial;float events[13];events[0]=initial;
+  for(unsigned k=1;k<13;++k)events[k]=events[k-1]+delta;
+  const auto expected=scalar(a,delta,stop),got=groupedAdvance(b,delta,stop);
+  require(expected==got&&bits(a)==bits(b),"grouped recurrence mismatch");++group;
+  const auto fromRow=sharedAdvance(events,c,delta,stop);
+  require(expected==fromRow&&bits(a)==bits(c),"shared recurrence mismatch");++shared;
+  float x=unit()*128.f,y=unit()*128.f,z=unit()*128.f;
+  if(i%4==0)y=std::nextafter(x,0.f);
+  if(i%5==0)z=x;
+  if(i%7==0)x=1e30f;
+  if(i%11==0)y=-0.f;
+  if(i%13==0)z=0.f;
+  MixedTimes m;m.begin(x,y,z);
+  require(m.axis(x,y,z)==floatAxis(x,y,z),"mixed order mismatch");++mixed;
+  const unsigned axis=floatAxis(x,y,z);
+  if(axis==0)x+=delta;else if(axis==1)y+=delta;else z+=delta;
+  m.refresh(axis,axis==0?x:axis==1?y:z);
+  require(m.axis(x,y,z)==floatAxis(x,y,z),"mixed refresh mismatch");++mixed;
+ }
+ require(FixedTimes<16>::encode(1e30f)==FixedTimes<16>::Max,"Q16 sentinel");
+ require(FixedTimes<20>::encode(1e30f)==FixedTimes<20>::Max,"Q20 sentinel");
+ FixedTimes<20> ft;ft.begin(1e30f,1e30f,1e30f,1e30f,1e30f,1e30f);ft.advance(2);
+ require(ft.next[2]==FixedTimes<20>::Max,"saturating add");
+ Cavern c;c.reset();
+ if constexpr(Cavern::LongForest){
+  for(unsigned trait=0;trait<256;++trait)for(int y=0;y<Cavern::SizeY;++y)for(unsigned present=0;present<2;++present){
+   c.cells_[0]=uint8_t(trait);c.occupied_[0]=present?uint16_t(1u<<y):0;
+   const unsigned expected=!present?0:!y?trait&7:(trait&64)&&y>=2&&y<=4?5:y<=3?(trait>>3)&7:(trait&128)&&y<=7?3:7;
+   require(c.columnMaterial(0,y)==expected,"column decode mismatch");++material;
+  }
+ }
+ // Cached and uncached corner fields are mathematically identical; the
+ // uncached generic shade path is an independent reference for the
+ // specialised cached surface32 route (no lamp/accent features).
+ for(unsigned i=0;i<1000000;++i){
+  Cavern::RayHit h;h.hit=true;h.steps=1;h.material=uint8_t(1+i%7);h.axis=uint8_t((i/7)%3);
+  h.x=Cavern::RayCell(int(random32()%Cavern::SizeX));h.y=Cavern::RayCell(int(random32()%Cavern::SizeY));h.z=Cavern::RayCell(int(random32()%Cavern::SizeZ));
+  h.diagonal=(i&1)!=0;h.triangulated=(i&2)!=0;
+  h.distance=i%11==0?21.5f:unit()*128.f;
+  const float dx=unit()*2-1,dy=unit()*2-1,dz=unit()*2-1;
+  const float x=float(h.x)+unit()-dx*h.distance,y=float(h.y)+unit()-dy*h.distance,z=float(h.z)+unit()-dz*h.distance;
+  const auto a=c.shadeSurfaceVertexLit(h,x,y,z,dx,dy,dz,true,Cavern::SurfaceReworked);
+  const auto b=c.shadeSurfaceVertexLit(h,x,y,z,dx,dy,dz,false,Cavern::SurfaceReworked);
+  require(a==b,"specialised shade mismatch");++shade;
+ }
+ std::cout<<"{\"grouped_recurrence\":"<<group<<",\"shared_recurrence\":"<<shared<<",\"mixed_order\":"<<mixed<<",\"material_decode\":"<<material<<",\"shade\":"<<shade<<",\"mismatches\":0,\"host_only\":true}\n";
+ return 0;
+}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

@@ -582,6 +582,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    // interior stop excludes every box boundary, including diagonal ties.
    // Per-axis additions remain in their original order and precision.
    const float stop=std::min(limitDepth,bound-bound*(1.f/4096.f));
+#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX)
    unsigned ax=0,ay=0,az=0;
 #if defined(CAVERN_LAB_GROUPED_PREFIX)
    ax=raylab::groupedAdvance(nx,tx,stop);
@@ -598,6 +599,12 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
     ay=raylab::groupedAdvance(ny,ty,stop);
 #else
     while(ny<stop){ny+=ty;++ay;}
+#endif
+#else
+   unsigned ax=0,ay=0,az=0;
+   while(nx<stop){nx+=tx;++ax;}
+   while(ny<stop){ny+=ty;++ay;}
+   while(nz<stop){nz+=tz;++az;}
 #endif
 #if defined(CAVERN_LAB_SHARED_Y)
    yIndex=ay;
@@ -996,13 +1003,8 @@ constexpr auto makeWeathering(){
 alignas(4) constexpr auto WeatherLut=makeWeathering();
 #if defined(CAVERN_LAB_AXIS_SHADE)
 template<int Axis=-1>
-#endif
 int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,int s,int t,int fog){
-#if defined(CAVERN_LAB_AXIS_SHADE)
  const int face=Axis>=0?Axis:h.axis;
-#else
- const int face=h.axis;
-#endif
  if(fog>=1792||(h.material==6&&!Cavern::LongForest)||!h.material)return 0;
  if constexpr(Cavern::NightForest){
   const int a=corner[u]*32+(s>>3),b=corner[v]*32+(t>>3);
@@ -1056,7 +1058,6 @@ int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,i
  }
  return (relief*clamp(1792-fog,0,1024))/1024;
 }
-#if defined(CAVERN_LAB_AXIS_SHADE)
 template<int Axis>
 uint8_t shadeReworkedAxis(const Cavern::RayHit& hit,float x,float y,float z,float dx,float dy,float dz){
  constexpr int u=(Axis+1)%3,v=(Axis+2)%3;
@@ -1074,6 +1075,61 @@ uint8_t shadeReworkedAxis(const Cavern::RayHit& hit,float x,float y,float z,floa
  const int lit=(lo*(256-major)+mid*(major-minor)+hi*minor)/256;
  const int band=clamp((fog+lit*2-256+128+relief)/256,0,7);
  return uint8_t(std::min<unsigned>(7,hit.material)*32+Axis*8+unsigned(band));
+}
+#else
+int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,int s,int t,int fog){
+ if(fog>=1792||(h.material==6&&!Cavern::LongForest)||!h.material)return 0;
+ if constexpr(Cavern::NightForest){
+  const int a=corner[u]*32+(s>>3),b=corner[v]*32+(t>>3);
+  const unsigned x=unsigned(a),y=unsigned(b);
+  const unsigned n=(x*113u^y*37u^(x>>3)*137u^(y>>4)*79u);
+  const int fine=int((n^(n>>5))&31u)-15;
+  if constexpr(Cavern::CrystalRun){
+   const unsigned seam=(x+(y>>1)*3u+(x>>4)*7u)&31u;
+   int crystal=(seam<2?-245:seam<5?200:0)+fine*7;
+   if(h.material==3){
+    const unsigned ray=(x+(y>>1)+((y>>3)&4u))&31u;
+    crystal+=(ray<2?-740:ray<5?-405:ray<9?240:0);
+    if(h.diagonal)crystal-=210;
+   }else if(h.material==6)crystal+=((y+(x>>2))&15u)<2?-245:70;
+   return (crystal*clamp(1792-fog,0,1024))/1024;
+  }
+  int relief;
+  if(h.axis==1){
+   const unsigned lo=(x>>3)+(y>>3)*61u;
+   relief=(int((lo^(lo>>3))&15u)-7)*29+fine*8;
+   if constexpr(Cavern::LongForest)if(h.material==6){
+    const unsigned ripple=(y+(x>>2)+(x>>4)*3u)&31u;relief=(ripple<2?315:ripple<5?105:-77)+fine*4;
+   }
+  }else if(h.material==3){
+   const unsigned ridged=(x+unsigned(h.y*7)+(y>>4))&15u;
+   relief=(ridged<2?-440:ridged<6?165:-90)+fine*12;
+  }else if(Cavern::LongForest&&h.material==4){
+   const unsigned lenticel=(y+(x>>4)*7u)&31u;
+   relief=(lenticel<2&&((x>>2)&7u)<6?-430:115)+fine*10;
+  }else{
+   relief=(int(WeatherLut[((y>>2)&31u)*64+((x>>2)&63u)])*17)+fine*7;
+  }
+  return (relief*clamp(1792-fog,0,1024))/1024;
+ }
+ int q[]={corner[0]*32,corner[1]*32,corner[2]*32};
+ q[u]+=(s+4)>>3;q[v]+=(t+4)>>3;
+ int relief;
+ if(h.axis!=1){
+  const unsigned side=h.axis==0?2:0;
+  const unsigned ux=unsigned(q[side]+corner[h.axis]*5)&255u,vy=unsigned(q[1]+corner[h.axis]*7)&127u;
+  const unsigned x=ux>>2,y=vy>>2,xx=(x+1)&63u,yy=(y+1)&31u;
+  const int a=WeatherLut[y*64+x],b=WeatherLut[y*64+xx],c=WeatherLut[yy*64+x],d=WeatherLut[yy*64+xx];
+  const int i=a*4+(b-a)*int(ux&3u),j=c*4+(d-c)*int(ux&3u);
+  relief=(i*4+(j-i)*int(vy&3u))*26/16;
+  if(h.material==3||h.material==5||h.material==7)relief/=2;
+ }else{
+  const unsigned z=unsigned(q[2]),x=unsigned(q[0])+((z>>6)&1u)*32u;
+  const unsigned r=x&63u,c=z&63u;
+  relief=(r<2||c<2)?390:(r<5||c<5)?-315:((x^z)&64u)?135:-175;
+  relief+=WeatherLut[((z>>4)&31u)*64+((x>>3)&63u)]*5;
+ }
+ return (relief*clamp(1792-fog,0,1024))/1024;
 }
 #endif
 struct Lamp { int x,y,z,r,power; };
