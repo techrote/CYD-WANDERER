@@ -306,8 +306,35 @@ void status() {
   Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"surface_requested\":%u,\"surface_last_present\":%u,\"scan_span_pixels\":%u,\"nightwood\":%s,\"shape_lab\":%s,\"geometry_requested\":%u,\"geometry_presented\":%u,\"shape_checks\":%u,\"draw_cells_requested\":%u,\"draw_cells_presented\":%u,\"lcd_hz\":%u}\n",
     cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(surfaceMode),unsigned(lastSurfaceMode), game->game().scanReused(),nightwood?"true":"false",shapeLab?"true":"false",game->game().geometryMode(),game->game().lastGeometryMode(),game->game().shapeChecks(),game->game().drawDistance(),game->game().lastDrawDistance(),unsigned(lcdHz));
 #if defined(CAVERN_EMPTY_BRICKS)
-  Serial.printf("{\"type\":\"cavern-empty-prefix\",\"logical_events\":%u,\"scalar_events\":%u,\"prefix_events\":%u,\"material_queries_avoided\":%u,\"fp_additions_avoided\":0,\"certificate_material_queries\":%u,\"certificate_cells\":%u}\n",
+  Serial.printf("{\"type\":\"cavern-empty-prefix\",\"logical_events\":%u,\"scalar_events\":%u,\"prefix_events\":%u,\"material_queries_avoided\":%u,"
+#if defined(CAVERN_LAB_SHARED_Y)
+    "\"fp_additions_avoided\":null,\"y_recurrence\":\"row-shared\","
+#else
+    "\"fp_additions_avoided\":0,"
+#endif
+    "\"certificate_material_queries\":%u,\"certificate_cells\":%u}\n",
     game->game().frameSteps(),game->game().frameSteps()-game->game().emptySkipped(),game->game().emptySkipped(),game->game().emptySkipped(),game->game().emptyBoxChecks(),game->game().emptyBoxCells());
+#endif
+#if defined(CAVERN_LAB_COST)
+  // Status is requested after the joined presentation; never emit from workers.
+  const auto& cost=game->game().labCost();
+  Serial.printf("{\"type\":\"roofed-lab002-cost\",\"unit\":\"core_cycles\",\"rays\":%u,\"dda_rays\":%u,\"material_reads\":%u,\"shaped_calls\":%u,\"logical_events\":%u,\"prefix_events\":%u,\"rows\":%u,\"jobs\":%u,\"phase_order\":\"direction,reciprocal,prefix,suffix_inclusive,shape_nested,shade,row_setup,frame_setup,job_wall,clock_pair_32\",\"ticks\":[",
+    unsigned(cost.rays),unsigned(cost.ddaRays),unsigned(cost.materialReads),unsigned(cost.shapedCalls),unsigned(cost.logical),unsigned(cost.skipped),unsigned(cost.rows),unsigned(cost.jobs));
+  for(unsigned i=0;i<tangents::cavern::raylab::Phases;++i)Serial.printf("%s%llu",i?",":"",(unsigned long long)cost.ticks[i]);
+  Serial.println("]}");
+#endif
+#if defined(CAVERN_LAB_FIXED_DDA)
+  Serial.printf("{\"type\":\"roofed-lab002-dda\",\"classification\":\"approximate-fixed-suffix\",\"fraction_bits\":%u}\n",unsigned(CAVERN_LAB_FIXED_DDA));
+#elif defined(CAVERN_LAB_MIXED_DDA)
+  Serial.println("{\"type\":\"roofed-lab002-dda\",\"classification\":\"exact-mixed-candidate\",\"fraction_bits\":16}");
+#elif defined(CAVERN_LAB_BIT_DDA)
+  Serial.println("{\"type\":\"roofed-lab002-dda\",\"classification\":\"exact-binary32-bit-order-candidate\"}");
+#elif defined(CAVERN_LAB_EVENT_DDA)
+  Serial.println("{\"type\":\"roofed-lab002-dda\",\"classification\":\"exact-binade-event-candidate\"}");
+#endif
+#if defined(CAVERN_LAB_LEAN_COST)
+  const auto& lean=game->game().leanCost();
+  Serial.printf("{\"type\":\"roofed-lab002-lean-cost\",\"unit\":\"core_cycles\",\"phase\":%u,\"sampled_rays\":%u,\"probes\":%u,\"phase_ticks\":%llu,\"clock_pair_32\":%llu,\"job_wall_ticks\":%llu,\"rows\":%u,\"jobs\":%u}\n",unsigned(CAVERN_LAB_LEAN_COST),unsigned(lean.samples),unsigned(lean.probes),(unsigned long long)lean.ticks,(unsigned long long)lean.clockPair,(unsigned long long)lean.jobWall,unsigned(lean.rows),unsigned(lean.jobs));
 #endif
   Serial.printf("{\"type\":\"cavern-strip-profile\",\"projection_banded_requested\":%s,\"projection_banded_last_present\":%s,\"projection_strips\":%u,\"present_includes_projection\":%s,\"present_service_gap_us\":%llu}\n",
     bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips,

@@ -17,6 +17,11 @@ int main(){try{
  require(std::numeric_limits<float>::is_iec559&&sizeof(float)==4,"binary32 required");
  require(std::fegetround()==FE_TONEAREST,"round-to-nearest required");
  uint64_t total=0,skipped=0,geometryDigest=14695981039346656037ull,hitDigest=geometryDigest;
+#if defined(CAVERN_LAB_FIXED_DDA)
+ uint64_t differences=0,presenceErrors=0,identityErrors=0,depthErrors=0,stepErrors=0,sameHit=0;
+ double maxSameDepth=0,maxBothDepth=0;
+ uint64_t depthBins[7]{};
+#endif
  unsigned emptyBoxes=0,negativeCaught=0,scalarFallback=0;uint64_t certifiedCells=0;
  const auto population=cases(true);
  for(unsigned sample=0;sample<1024;++sample){
@@ -51,13 +56,32 @@ int main(){try{
    Cavern::RayY row{};row.dy=dy;row.step=dy>=0?1:-1;
    if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;
    else{row.delta=std::abs(1.f/dy);row.next=(dy>0?f.origin_.high[1]:f.origin_.low[1])*row.delta;}
+#if defined(CAVERN_LAB_SHARED_Y)
+   Cavern::prepareLabY(row,&f.origin_);
+#endif
    const float limits[]={0.f,std::nextafter(1.f,0.f),1.f,std::nextafter(1.f,2.f),12.f,32.f,64.f,128.f};
    const float limit=limits[r%8];unsigned checks=0;
    const auto got=c.rayPrepared(f.origin_,row,dx,dz,limit,c.geometryMode(),checks);
    const auto expected=c.rayLimited(f.x_,f.eye_,f.z_,dx,dy,dz,limit);
+#if defined(CAVERN_LAB_FIXED_DDA)
+   differences+=!equal(got,expected);
+   presenceErrors+=got.hit!=expected.hit;
+   stepErrors+=got.steps!=expected.steps;
+   if(got.hit&&expected.hit){
+    const bool same=got.material==expected.material&&got.axis==expected.axis&&got.x==expected.x&&got.y==expected.y&&got.z==expected.z&&got.diagonal==expected.diagonal&&got.triangulated==expected.triangulated;
+    identityErrors+=!same;depthErrors+=bits(got.distance)!=bits(expected.distance);
+    const double err=std::abs(double(got.distance)-double(expected.distance));maxBothDepth=std::max(maxBothDepth,err);
+    if(same){
+     ++sameHit;maxSameDepth=std::max(maxSameDepth,err);
+     unsigned bin=err==0?0:err<=1e-6?1:err<=1e-5?2:err<=1e-4?3:err<=1e-3?4:err<=1e-2?5:6;
+     ++depthBins[bin];
+    }
+   }
+#else
    if(!equal(got,expected)){
     std::cerr<<"mismatch origin="<<sample<<" ray="<<r<<" xyz="<<std::setprecision(9)<<f.x_<<','<<f.eye_<<','<<f.z_<<" direction="<<dx<<','<<dy<<','<<dz<<" limit="<<limit<<" got="<<got.hit<<','<<unsigned(got.axis)<<','<<unsigned(got.steps)<<','<<got.x<<','<<got.y<<','<<got.z<<','<<bits(got.distance)<<" expected="<<expected.hit<<','<<unsigned(expected.axis)<<','<<unsigned(expected.steps)<<','<<expected.x<<','<<expected.y<<','<<expected.z<<','<<bits(expected.distance)<<'\n';return 1;
    }
+#endif
    require(got.emptySkipped<=got.steps,"skip exceeds logical steps");skipped+=got.emptySkipped;++total;
    uint32_t values[]={got.hit,got.material,got.axis,got.steps,uint32_t(got.x),uint32_t(got.y),uint32_t(got.z),bits(got.distance),got.diagonal,got.triangulated};
    fnv(hitDigest,values,sizeof(values));
@@ -87,6 +111,10 @@ int main(){try{
 #if defined(CAVERN_EMPTY_BRICKS)
  require(negativeCaught>0,"overbroad-empty negative control was not caught");
 #endif
- std::cout<<"{\"rays\":"<<total<<",\"empty_boxes\":"<<emptyBoxes<<",\"certified_cells_checked\":"<<certifiedCells<<",\"scalar_steps_skipped\":"<<skipped<<",\"near_zero_directions_adjusted\":"<<scalarFallback<<",\"roundoff_bounds_checked\":"<<boundChecks<<",\"overbroad_empty_negative_rejected\":"<<negativeCaught<<",\"naive_add_bits\":"<<bits(naive)<<",\"multiply_bits\":"<<bits(multiplied)<<",\"scene_digest\":"<<geometryDigest<<",\"hit_digest\":"<<hitDigest<<",\"host_only\":true}\n";
+ std::cout<<"{\"rays\":"<<total<<",\"empty_boxes\":"<<emptyBoxes<<",\"certified_cells_checked\":"<<certifiedCells<<",\"scalar_steps_skipped\":"<<skipped<<",\"near_zero_directions_adjusted\":"<<scalarFallback<<",\"roundoff_bounds_checked\":"<<boundChecks<<",\"overbroad_empty_negative_rejected\":"<<negativeCaught<<",\"naive_add_bits\":"<<bits(naive)<<",\"multiply_bits\":"<<bits(multiplied)<<",\"scene_digest\":"<<geometryDigest<<",\"hit_digest\":"<<hitDigest<<",\"host_only\":true"
+#if defined(CAVERN_LAB_FIXED_DDA)
+ <<",\"approximate_only\":true,\"fraction_bits\":"<<CAVERN_LAB_FIXED_DDA<<",\"ray_record_differences\":"<<differences<<",\"hit_presence_errors\":"<<presenceErrors<<",\"both_hit_identity_errors\":"<<identityErrors<<",\"both_hit_depth_bit_errors\":"<<depthErrors<<",\"step_errors\":"<<stepErrors<<",\"same_hit_count\":"<<sameHit<<",\"max_same_hit_depth_error\":"<<std::setprecision(9)<<maxSameDepth<<",\"max_both_hit_depth_error\":"<<maxBothDepth<<",\"same_hit_depth_bins_0_1e6_1e5_1e4_1e3_1e2_gt\":["<<depthBins[0]<<','<<depthBins[1]<<','<<depthBins[2]<<','<<depthBins[3]<<','<<depthBins[4]<<','<<depthBins[5]<<','<<depthBins[6]<<']'
+#endif
+ <<"}\n";
  return 0;
 }catch(const std::exception& e){std::cerr<<"FAIL: "<<e.what()<<'\n';return 1;}}

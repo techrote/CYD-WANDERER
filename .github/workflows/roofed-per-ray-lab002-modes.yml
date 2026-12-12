@@ -1,0 +1,50 @@
+name: Roofed lab 002 — cross-mode ownership and fallback parity
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-modes.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-modes-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  mode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {scene: crystal, variant: u-table}
+          - {scene: crystal, variant: xz-cache, extra: '--direct-probe'}
+          - {scene: crystal, variant: fast-y}
+          - {scene: crystal, variant: axis-shade}
+          - {scene: crystal, variant: corner-stride}
+          - {scene: atlas, variant: mixed-dda}
+          - {scene: atlas, variant: fast-y}
+          - {scene: atlas, variant: axis-shade}
+          - {scene: atlas, variant: corner-stride}
+          - {scene: nightwood, variant: material-lut}
+          - {scene: nightwood, variant: u-table}
+          - {scene: nightwood, variant: corner-stride}
+          - {scene: crystal, variant: combined-crystal}
+          - {scene: atlas, variant: combined-atlas}
+          - {scene: nightwood, variant: combined-nightwood}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Adapter-style transitions, controls, geometry, ownership and alternate modes
+        run: python experiments/roofed-rendering-lab-002/mode_matrix.py --scene ${{ matrix.scene }} --variant ${{ matrix.variant }} --out build/roofed002-modes ${{ matrix.extra }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-modes-${{ matrix.scene }}-${{ matrix.variant }}-${{ github.sha }}
+          path: |
+            build/roofed002-modes/*.json
+            build/roofed002-modes/*.tsv
+            build/roofed002-modes/*.log
+            build/roofed002-modes/*.first-mismatch-*.rgb

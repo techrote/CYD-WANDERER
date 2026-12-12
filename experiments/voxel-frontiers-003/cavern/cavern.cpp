@@ -7,6 +7,17 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#if defined(CAVERN_LAB_GUARDED_RECIP)
+#define CAVERN_ABS_RECIP(d) raylab::guardedAbsReciprocal<CAVERN_LAB_GUARDED_RECIP>(d)
+#else
+#define CAVERN_ABS_RECIP(d) std::abs(1.f/(d))
+#endif
+#if defined(CAVERN_LAB_HOST_TRACE)
+#if defined(__XTENSA__)
+#error Host-only offline material trace is forbidden in firmware
+#endif
+namespace tangents::cavern::raylab {void traceMaterial(unsigned index,int y);}
+#endif
 namespace tangents::cavern {
 namespace {
 constexpr float Pi=3.14159265358979323846f,Eye=1.35f,Radius=.22f,Body=1.65f;
@@ -19,9 +30,29 @@ float approach(float a,float b,float d){return a<b?std::min(a+d,b):std::max(a-d,
 float dist2(float x,float z,float a,float b){return (x-a)*(x-a)+(z-b)*(z-b);}
 float sane(float x){return std::isfinite(x)?clamp(x,-1.f,1.f):0;}
 }
+#if defined(CAVERN_LAB_MATERIAL_LUT)
+namespace {
+constexpr uint8_t decodeColumnTrait(uint8_t trait,int y){
+ if(!y)return trait&7;
+ if((trait&64)&&y>=2&&y<=4)return 5;
+ if(y<=3)return (trait>>3)&7;
+ return (trait&128)&&y<=7?3:7;
+}
+constexpr auto makeColumnTraitTable(){
+ std::array<uint8_t,Cavern::SizeY*256> table{};
+ for(int y=0;y<Cavern::SizeY;++y)for(unsigned trait=0;trait<256;++trait)
+  table[unsigned(y)*256+trait]=decodeColumnTrait(uint8_t(trait),y);
+ return table;
+}
+alignas(4) constexpr auto ColumnTraitTable=makeColumnTraitTable();
+}
+#endif
 uint8_t Cavern::columnMaterial(unsigned column,int y)const{
  if(!(occupied_[column]&(1u<<y)))return 0;
  const uint8_t trait=cells_[column];
+#if defined(CAVERN_LAB_MATERIAL_LUT)
+ if(unsigned(y)<SizeY)return ColumnTraitTable[unsigned(y)*256+trait];
+#endif
  if(!y)return trait&7;
  if((trait&64)&&y>=2&&y<=4)return 5;
  if(y<=3)return (trait>>3)&7;
@@ -466,7 +497,31 @@ Cavern::RayHit Cavern::rayLimited(float x,float y,float z,float dx,float dy,floa
 // under Session ownership. Finite sine/cosine and the fixed image plane bound
 // every generated direction well below the public ray guard; ray() remains the
 // conservative external oracle and the defensive invalid-frame fallback.
-Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float dx,float dz,float limitDepth,unsigned mode,unsigned& checks)const{
+#if defined(CAVERN_LAB_XZ_CACHE)
+raylab::XZ Cavern::readLabXZ(unsigned px)const{
+ raylab::XZ value;
+ std::memcpy(&value,image_+LabXZOffset+px*sizeof(value),sizeof(value));
+ return value;
+}
+#endif
+Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float dx,float dz,float limitDepth,unsigned mode,unsigned& checks
+#if defined(CAVERN_LAB_XZ_CACHE)
+ ,const raylab::XZ* horizontal
+#endif
+#if defined(CAVERN_LAB_COST)
+ ,raylab::Cost* cost
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ ,raylab::LeanRow* lean
+#endif
+ )const{
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ raylab::LeanTraversal leanTraversal(lean);
+#endif
+#if defined(CAVERN_LAB_COST)
+ if(cost)++cost->ddaRays;
+ raylab::Scope phase(cost,raylab::Reciprocal);
+#endif
 #if defined(CAVERN_SCALAR_DDA)
  // Isolated Longwood/Crystal experiment: scalar axis state and explicit
  // updates. Retain the exact old axis tie rule, step count, clipping and
@@ -477,57 +532,194 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   int cell[3]={origin.cell[0],origin.cell[1],origin.cell[2]};
   float nx=0,ny=row.next,nz=0,tx=0,ty=row.delta,tz=0;
   const int sx=dx>=0?1:-1,sy=row.step,sz=dz>=0?1:-1;
+#if defined(CAVERN_LAB_XZ_CACHE)
+  if(horizontal){tx=horizontal->tx;nx=horizontal->nx;tz=horizontal->tz;nz=horizontal->nz;}
+  else
+#endif
+  {
   if(std::abs(dx)<1e-7f)tx=nx=1e30f;else{
-   tx=std::abs(1.f/dx);nx=(dx>0?origin.high[0]:origin.low[0])*tx;
+   tx=CAVERN_ABS_RECIP(dx);nx=(dx>0?origin.high[0]:origin.low[0])*tx;
   }
   if(std::abs(dz)<1e-7f)tz=nz=1e30f;else{
-   tz=std::abs(1.f/dz);nz=(dz>0?origin.high[2]:origin.low[2])*tz;
+   tz=CAVERN_ABS_RECIP(dz);nz=(dz>0?origin.high[2]:origin.low[2])*tz;
   }
+  }
+#if defined(CAVERN_LAB_COST)
+  phase.mark(raylab::Suffix);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Suffix>();
+#endif
   int index=cell[2]*SizeX+cell[0];
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+  #if defined(CAVERN_LAB_BIT_DDA)
+  raylab::BitTimes fixed;
+#elif defined(CAVERN_LAB_EVENT_DDA)
+  raylab::ExactEventTimes fixed;
+#else
+  raylab::FixedTimes<CAVERN_LAB_FIXED_DDA> fixed;
+#endif
+#endif
   const auto fill=[&](uint8_t material,float t)->bool{
-   if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material))
+   if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material)){
+#if defined(CAVERN_LAB_COST)
+    if(cost)++cost->shapedCalls;
+    raylab::Scope shape(cost,raylab::Shape);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==4
+ raylab::LeanProbe<raylab::Shape> leanShape(lean);
+#endif
     return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
-                     origin.cell[2]+origin.low[2],dx,row.dy,dz,t,std::min({nx,ny,nz,limitDepth}),mode,checks);
+                     origin.cell[2]+origin.low[2],dx,row.dy,dz,t,
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+                     fixed.active?fixed.leave(limitDepth):
+#endif
+                     std::min({nx,ny,nz,limitDepth}),mode,checks);
+   }
    hit.hit=true;hit.material=material;hit.x=RayCell(cell[0]);hit.y=RayCell(cell[1]);hit.z=RayCell(cell[2]);hit.distance=t;return true;
   };
   if(origin.material&&fill(origin.material,0))return hit;
   unsigned count=0;
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
+  unsigned yIndex=0;
+#endif
+#if defined(CAVERN_LAB_COST)
+  phase.mark(raylab::Prefix);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Prefix>();
+#endif
 #if defined(CAVERN_EMPTY_BRICKS)
   if(origin.emptyCertified){
    const unsigned ex=unsigned(sx>0?origin.emptyHigh[0]-cell[0]+1:cell[0]-origin.emptyLow[0]+1);
    const unsigned ey=unsigned(sy>0?origin.emptyHigh[1]-cell[1]+1:cell[1]-origin.emptyLow[1]+1);
    const unsigned ez=unsigned(sz>0?origin.emptyHigh[2]-cell[2]+1:cell[2]-origin.emptyLow[2]+1);
+#if defined(CAVERN_LAB_FAST_Y)
+   const float boundY=row.boundPrepared?row.prefixBound:ny+float(ey-1)*ty;
+   const float bound=std::min({nx+float(ex-1)*tx,boundY,nz+float(ez-1)*tz});
+#else
    const float bound=std::min({nx+float(ex-1)*tx,ny+float(ey-1)*ty,nz+float(ez-1)*tz});
+#endif
    // 2^-12 exceeds gamma_144 plus product/sum rounding error. The strict
    // interior stop excludes every box boundary, including diagonal ties.
    // Per-axis additions remain in their original order and precision.
    const float stop=std::min(limitDepth,bound-bound*(1.f/4096.f));
+#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_BIN_PREFIX)
+   unsigned ax=0,ay=0,az=0;
+#if defined(CAVERN_LAB_BIN_PREFIX)
+   ax=raylab::binadeAdvance(nx,tx,stop);
+   az=raylab::binadeAdvance(nz,tz,stop);
+#elif defined(CAVERN_LAB_GROUPED_PREFIX)
+   ax=raylab::groupedAdvance(nx,tx,stop);
+   az=raylab::groupedAdvance(nz,tz,stop);
+#else
+   while(nx<stop){nx+=tx;++ax;}
+   while(nz<stop){nz+=tz;++az;}
+#endif
+#if defined(CAVERN_LAB_SHARED_Y)
+   if(row.prepared)
+#if defined(CAVERN_LAB_FAST_Y)
+    ay=raylab::fastSharedAdvance(row.events,ny,ty,stop);
+#else
+    ay=raylab::sharedAdvance(row.events,ny,ty,stop);
+#endif
+   else
+#endif
+#if defined(CAVERN_LAB_BIN_PREFIX)
+    ay=raylab::binadeAdvance(ny,ty,stop);
+#elif defined(CAVERN_LAB_GROUPED_PREFIX)
+    ay=raylab::groupedAdvance(ny,ty,stop);
+#else
+    while(ny<stop){ny+=ty;++ay;}
+#endif
+#else
    unsigned ax=0,ay=0,az=0;
    while(nx<stop){nx+=tx;++ax;}
    while(ny<stop){ny+=ty;++ay;}
    while(nz<stop){nz+=tz;++az;}
+#endif
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
+   yIndex=ay;
+#endif
    cell[0]+=sx*int(ax);cell[1]+=sy*int(ay);cell[2]+=sz*int(az);
    index+=sx*int(ax)+sz*int(az)*SizeX;count=ax+ay+az;hit.steps=uint8_t(count);hit.emptySkipped=uint8_t(count);
   }
 #endif
+#if defined(CAVERN_LAB_COST)
+  phase.mark(raylab::Suffix);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Suffix>();
+#endif
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+  // Independent integer event suffixes: the approximate arm uses Q
+  // recurrence; exact bit/event arms preserve each binary32 time. Range
+  // tests compare ordered keys, hit and shape depths decode as floats.
+  fixed.begin(nx,ny,nz,tx,ty,tz);
+  const auto qLimit=fixed.encode(limitDepth);
+  for(;count<MaxSteps;++count){
+   const unsigned axis=fixed.axis();const auto event=fixed.next[axis];
+   #if defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+   if(fixed.exceeds(event,qLimit))break;
+#else
+   if(event>qLimit)break;
+#endif
+   bool inside;
+   if(axis==0){cell[0]+=sx;index+=sx;inside=unsigned(cell[0])<SizeX;}
+   else if(axis==1){cell[1]+=sy;inside=unsigned(cell[1])<SizeY;}
+   else{cell[2]+=sz;index+=sz*SizeX;inside=unsigned(cell[2])<SizeZ;}
+   fixed.advance(axis);hit.steps=uint8_t(count+1);
+   if(!inside)return hit;
+   const uint8_t value=columnMaterial(unsigned(index),cell[1]);
+   if(value){hit.axis=uint8_t(axis);if(fill(value,fixed.decode(event)))return hit;hit.axis=0;}
+  }
+#else
+#if defined(CAVERN_LAB_MIXED_DDA)
+  raylab::MixedTimes mixed;mixed.begin(nx,ny,nz);
+#endif
   for(;count<MaxSteps;++count){
    unsigned axis;float distance;bool inside;
    // Exactly equivalent to nx<ny?(nx<nz?0:2):(ny<nz?1:2).
+#if defined(CAVERN_LAB_MIXED_DDA)
+   const unsigned selected=mixed.axis(nx,ny,nz);
+   if(selected==0){
+#else
    if(nx<ny&&nx<nz){
+#endif
     axis=0;distance=nx;if(distance>limitDepth)break;
     cell[0]+=sx;index+=sx;nx+=tx;inside=unsigned(cell[0])<SizeX;
+#if defined(CAVERN_LAB_MIXED_DDA)
+   }else if(selected==1){
+#else
    }else if(!(nx<ny)&&ny<nz){
+#endif
     axis=1;distance=ny;if(distance>limitDepth)break;
-    cell[1]+=sy;ny+=ty;inside=unsigned(cell[1])<SizeY;
+    cell[1]+=sy;
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
+    if(row.prepared&&yIndex<SizeY)ny=row.events[++yIndex];else ny+=ty;
+#else
+    ny+=ty;
+#endif
+    inside=unsigned(cell[1])<SizeY;
    }else{
     axis=2;distance=nz;if(distance>limitDepth)break;
     cell[2]+=sz;index+=sz*SizeX;nz+=tz;inside=unsigned(cell[2])<SizeZ;
    }
+#if defined(CAVERN_LAB_MIXED_DDA)
+   mixed.refresh(axis,axis==0?nx:axis==1?ny:nz);
+#endif
    hit.steps=uint8_t(count+1);
    if(!inside)return hit;
+#if defined(CAVERN_LAB_COST)
+   if(cost)++cost->materialReads;
+#endif
+#if defined(CAVERN_LAB_HOST_TRACE)
+   raylab::traceMaterial(unsigned(index),cell[1]);
+#endif
    const uint8_t value=columnMaterial(unsigned(index),cell[1]);
    if(value){hit.axis=uint8_t(axis);if(fill(value,distance))return hit;hit.axis=0;}
   }
+#endif // integer-only approximate / exact float or mixed suffix
   return hit;
  }
 #endif
@@ -536,24 +728,69 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  int cell[3]={origin.cell[0],origin.cell[1],origin.cell[2]};
  float next[3]={0,row.next,0},delta[3]={0,row.delta,0};int step[3]={0,row.step,0};
  const float direction[3]={dx,0,dz};
+#if defined(CAVERN_LAB_XZ_CACHE)
+ if(horizontal){
+  step[0]=dx>=0?1:-1;step[2]=dz>=0?1:-1;
+  delta[0]=horizontal->tx;next[0]=horizontal->nx;
+  delta[2]=horizontal->tz;next[2]=horizontal->nz;
+ }else
+#endif
+ {
  for(unsigned a=0;a<3;a+=2){step[a]=direction[a]>=0?1:-1;
   if(std::abs(direction[a])<1e-7f){delta[a]=next[a]=1e30f;continue;}
-  delta[a]=std::abs(1.f/direction[a]);next[a]=(direction[a]>0?origin.high[a]:origin.low[a])*delta[a];}
+  delta[a]=CAVERN_ABS_RECIP(direction[a]);next[a]=(direction[a]>0?origin.high[a]:origin.low[a])*delta[a];}
+ }
  // The validated origin starts inside the packed volume. A DDA step changes
  // one coordinate only, so its bound check is sufficient; the other two keep
  // their previous validity. Increment the flat address instead of recomputing
  // three coordinates through material() at every empty-cell visit.
+#if defined(CAVERN_LAB_COST)
+ phase.mark(raylab::Suffix);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Suffix>();
+#endif
  int index=((LongForest?0:cell[1]*SizeZ)+cell[2])*SizeX+cell[0];
  const int increment[3]={step[0],LongForest?0:step[1]*SizeX*SizeZ,step[2]*SizeX};
  const unsigned limit[3]={SizeX,SizeY,SizeZ};
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+ #if defined(CAVERN_LAB_BIT_DDA)
+  raylab::BitTimes fixed;
+#elif defined(CAVERN_LAB_EVENT_DDA)
+  raylab::ExactEventTimes fixed;
+#else
+  raylab::FixedTimes<CAVERN_LAB_FIXED_DDA> fixed;
+#endif
+#endif
  const auto fill=[&](uint8_t material,float t){
-  if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material))
+  if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material)){
+#if defined(CAVERN_LAB_COST)
+   if(cost)++cost->shapedCalls;
+   raylab::Scope shape(cost,raylab::Shape);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==4
+ raylab::LeanProbe<raylab::Shape> leanShape(lean);
+#endif
    return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
-                    origin.cell[2]+origin.low[2],dx,row.dy,dz,t,std::min({next[0],next[1],next[2],limitDepth}),mode,checks);
+                    origin.cell[2]+origin.low[2],dx,row.dy,dz,t,
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+                    fixed.active?fixed.leave(limitDepth):
+#endif
+                    std::min({next[0],next[1],next[2],limitDepth}),mode,checks);
+  }
   hit.hit=true;hit.material=material;hit.x=RayCell(cell[0]);hit.y=RayCell(cell[1]);hit.z=RayCell(cell[2]);hit.distance=t;return true;
  };
  if(origin.material&&fill(origin.material,0))return hit;
  unsigned count=0;
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
+ unsigned yIndex=0;
+#endif
+#if defined(CAVERN_LAB_COST)
+ phase.mark(raylab::Prefix);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Prefix>();
+#endif
 #if defined(CAVERN_EMPTY_BRICKS)
  if(origin.emptyCertified){
   // Same certified prefix as the scalar specialization, including its strict
@@ -561,23 +798,101 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   float bound=limitDepth;
   for(unsigned a=0;a<3;++a){
    const unsigned n=unsigned(step[a]>0?origin.emptyHigh[a]-cell[a]+1:cell[a]-origin.emptyLow[a]+1);
+#if defined(CAVERN_LAB_FAST_Y)
+   const float eventBound=a==1&&row.boundPrepared?row.prefixBound:next[a]+float(n-1)*delta[a];
+   bound=std::min(bound,eventBound);
+#else
    bound=std::min(bound,next[a]+float(n-1)*delta[a]);
+#endif
   }
   const float stop=bound-bound*(1.f/4096.f);
-  for(unsigned a=0;a<3;++a)while(next[a]<stop){next[a]+=delta[a];cell[a]+=step[a];++count;}
+  for(unsigned a=0;a<3;++a){
+#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_BIN_PREFIX)
+   unsigned n=0;
+#if defined(CAVERN_LAB_SHARED_Y)
+   if(a==1&&row.prepared)
+#if defined(CAVERN_LAB_FAST_Y)
+    n=raylab::fastSharedAdvance(row.events,next[a],delta[a],stop);
+#else
+    n=raylab::sharedAdvance(row.events,next[a],delta[a],stop);
+#endif
+   else
+#endif
+#if defined(CAVERN_LAB_BIN_PREFIX)
+    n=raylab::binadeAdvance(next[a],delta[a],stop);
+#elif defined(CAVERN_LAB_GROUPED_PREFIX)
+    n=raylab::groupedAdvance(next[a],delta[a],stop);
+#else
+    while(next[a]<stop){next[a]+=delta[a];++n;}
+#endif
+   cell[a]+=step[a]*int(n);count+=n;
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
+   if(a==1)yIndex=n;
+#endif
+#else
+   while(next[a]<stop){next[a]+=delta[a];cell[a]+=step[a];++count;}
+#endif
+  }
   index=((LongForest?0:cell[1]*SizeZ)+cell[2])*SizeX+cell[0];
   hit.steps=hit.emptySkipped=uint8_t(count);
  }
 #endif
+#if defined(CAVERN_LAB_COST)
+ phase.mark(raylab::Suffix);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Suffix>();
+#endif
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+ fixed.begin(next[0],next[1],next[2],delta[0],delta[1],delta[2]);
+ const auto qLimit=fixed.encode(limitDepth);
  for(;count<MaxSteps;++count){
-  const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
-  const float distance=next[axis];if(distance>limitDepth)break;
-  cell[axis]+=step[axis];index+=increment[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
+  const unsigned axis=fixed.axis();const auto event=fixed.next[axis];
+  #if defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+   if(fixed.exceeds(event,qLimit))break;
+#else
+   if(event>qLimit)break;
+#endif
+  cell[axis]+=step[axis];index+=increment[axis];fixed.advance(axis);hit.steps=uint8_t(count+1);
   if constexpr(NightForest){if(unsigned(cell[axis])>=limit[axis])return hit;}
   const uint8_t value=LongForest?columnMaterial(unsigned(index),cell[1]):
     unsigned(cell[axis])>=limit[axis]?1:uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
+  if(value){hit.axis=uint8_t(axis);if(fill(value,fixed.decode(event)))return hit;hit.axis=0;}
+ }
+#else
+#if defined(CAVERN_LAB_MIXED_DDA)
+ raylab::MixedTimes mixed;mixed.begin(next[0],next[1],next[2]);
+#endif
+ for(;count<MaxSteps;++count){
+#if defined(CAVERN_LAB_MIXED_DDA)
+  const unsigned axis=mixed.axis(next[0],next[1],next[2]);
+#else
+  const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
+#endif
+  const float distance=next[axis];if(distance>limitDepth)break;
+  cell[axis]+=step[axis];index+=increment[axis];
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
+  if(axis==1&&row.prepared&&yIndex<SizeY)next[1]=row.events[++yIndex];
+  else
+#endif
+  next[axis]+=delta[axis];
+#if defined(CAVERN_LAB_MIXED_DDA)
+  mixed.refresh(axis,next[axis]);
+#endif
+  hit.steps=uint8_t(count+1);
+  if constexpr(NightForest){if(unsigned(cell[axis])>=limit[axis])return hit;}
+#if defined(CAVERN_LAB_COST)
+  if(cost&&unsigned(cell[axis])<limit[axis])++cost->materialReads;
+#endif
+#if defined(CAVERN_LAB_HOST_TRACE)
+  if(unsigned(cell[axis])<limit[axis])raylab::traceMaterial(unsigned(index),cell[1]);
+#endif
+  const uint8_t value=LongForest?columnMaterial(unsigned(index),cell[1]):
+    unsigned(cell[axis])>=limit[axis]?1:uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
   if(value){hit.axis=uint8_t(axis);if(fill(value,distance))return hit;hit.axis=0;}
- }return hit;
+ }
+#endif
+ return hit;
 }
 // The shared ordered grid walk is a conservative visibility certificate for a
 // horizontal span. With fixed component signs, each pairwise event ordering
@@ -653,6 +968,16 @@ inline int cachedCorner(int x,int y,int z){
  if(unsigned(y+1)>=Cavern::SizeY+3)return vertexDark(x,y,z);
  return CornerLight[(y+1)*1024+(z&31)*32+(x&31)];
 }
+#if defined(CAVERN_LAB_CORNER_STRIDE)
+inline bool cornerTriangle(const int (&corner)[3],int u,int v,int s,int t,int& lo,int& mid,int& hi){
+ const int y=corner[1]+1,top=y+int(u==1||v==1);
+ if(unsigned(y)>=Cavern::SizeY+3||unsigned(top)>=Cavern::SizeY+3)return false;
+ const int x=corner[0]&31,z=corner[2]&31;
+ const int stride[3]={x==31?-31:1,1024,z==31?-992:32};
+ const int du=stride[u],dv=stride[v],base=y*1024+z*32+x;
+ lo=CornerLight[base];mid=CornerLight[base+(s>=t?du:dv)];hi=CornerLight[base+du+dv];return true;
+}
+#endif
 uint8_t shadeVertexLit(const Cavern::RayHit& hit,float x,float y,float z,float dx,float dy,float dz,bool cache){
  // A face's four shared grid vertices carry an inexpensive baked light
  // field. Interpolate on the two face triangles, then quantize only at
@@ -751,6 +1076,91 @@ constexpr auto makeWeathering(){
  return a;
 }
 alignas(4) constexpr auto WeatherLut=makeWeathering();
+#if defined(CAVERN_LAB_AXIS_SHADE)
+template<int Axis=-1>
+int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,int s,int t,int fog){
+ const int face=Axis>=0?Axis:h.axis;
+ if(fog>=1792||(h.material==6&&!Cavern::LongForest)||!h.material)return 0;
+ if constexpr(Cavern::NightForest){
+  const int a=corner[u]*32+(s>>3),b=corner[v]*32+(t>>3);
+  const unsigned x=unsigned(a),y=unsigned(b);
+  const unsigned n=(x*113u^y*37u^(x>>3)*137u^(y>>4)*79u);
+  const int fine=int((n^(n>>5))&31u)-15;
+  if constexpr(Cavern::CrystalRun){
+   const unsigned seam=(x+(y>>1)*3u+(x>>4)*7u)&31u;
+   int crystal=(seam<2?-245:seam<5?200:0)+fine*7;
+   if(h.material==3){
+    const unsigned ray=(x+(y>>1)+((y>>3)&4u))&31u;
+    crystal+=(ray<2?-740:ray<5?-405:ray<9?240:0);
+    if(h.diagonal)crystal-=210;
+   }else if(h.material==6)crystal+=((y+(x>>2))&15u)<2?-245:70;
+   return (crystal*clamp(1792-fog,0,1024))/1024;
+  }
+  int relief;
+  if(face==1){
+   const unsigned lo=(x>>3)+(y>>3)*61u;
+   relief=(int((lo^(lo>>3))&15u)-7)*29+fine*8;
+   if constexpr(Cavern::LongForest)if(h.material==6){
+    const unsigned ripple=(y+(x>>2)+(x>>4)*3u)&31u;relief=(ripple<2?315:ripple<5?105:-77)+fine*4;
+   }
+  }else if(h.material==3){
+   const unsigned ridged=(x+unsigned(h.y*7)+(y>>4))&15u;
+   relief=(ridged<2?-440:ridged<6?165:-90)+fine*12;
+  }else if(Cavern::LongForest&&h.material==4){
+   const unsigned lenticel=(y+(x>>4)*7u)&31u;
+   relief=(lenticel<2&&((x>>2)&7u)<6?-430:115)+fine*10;
+  }else{
+   relief=(int(WeatherLut[((y>>2)&31u)*64+((x>>2)&63u)])*17)+fine*7;
+  }
+  return (relief*clamp(1792-fog,0,1024))/1024;
+ }
+ int q[]={corner[0]*32,corner[1]*32,corner[2]*32};
+ q[u]+=(s+4)>>3;q[v]+=(t+4)>>3;
+ int relief;
+ if(face!=1){
+  const unsigned side=face==0?2:0;
+  const unsigned ux=unsigned(q[side]+corner[face]*5)&255u,vy=unsigned(q[1]+corner[face]*7)&127u;
+  const unsigned x=ux>>2,y=vy>>2,xx=(x+1)&63u,yy=(y+1)&31u;
+  const int a=WeatherLut[y*64+x],b=WeatherLut[y*64+xx],c=WeatherLut[yy*64+x],d=WeatherLut[yy*64+xx];
+  const int i=a*4+(b-a)*int(ux&3u),j=c*4+(d-c)*int(ux&3u);
+  relief=(i*4+(j-i)*int(vy&3u))*26/16;
+  if(h.material==3||h.material==5||h.material==7)relief/=2;
+ }else{
+  const unsigned z=unsigned(q[2]),x=unsigned(q[0])+((z>>6)&1u)*32u;
+  const unsigned r=x&63u,c=z&63u;
+  relief=(r<2||c<2)?390:(r<5||c<5)?-315:((x^z)&64u)?135:-175;
+  relief+=WeatherLut[((z>>4)&31u)*64+((x>>3)&63u)]*5;
+ }
+ return (relief*clamp(1792-fog,0,1024))/1024;
+}
+template<int Axis>
+uint8_t shadeReworkedAxis(const Cavern::RayHit& hit,float x,float y,float z,float dx,float dy,float dz){
+ constexpr int u=(Axis+1)%3,v=(Axis+2)%3;
+ const float direction[3]={dx,dy,dz},origin[3]={x,y,z};
+ int corner[3]={hit.x,hit.y,hit.z};
+ if(direction[Axis]<0)++corner[Axis];
+ const int s=clamp(int((origin[u]+direction[u]*hit.distance-float(corner[u]))*256.f),0,256);
+ const int t=clamp(int((origin[v]+direction[v]*hit.distance-float(corner[v]))*256.f),0,256);
+ const int fog=clamp(int(hit.distance*(256.f/3.f)),0,1792);
+ const int relief=reworkedTexture<Axis>(hit,corner,u,v,s,t,fog);
+#if defined(CAVERN_LAB_CORNER_STRIDE)
+ int lo,mid,hi;
+ if(!cornerTriangle(corner,u,v,s,t,lo,mid,hi)){
+  lo=cachedCorner(corner[0],corner[1],corner[2]);
+  ++corner[s>=t?u:v];mid=cachedCorner(corner[0],corner[1],corner[2]);
+  ++corner[s>=t?v:u];hi=cachedCorner(corner[0],corner[1],corner[2]);
+ }
+#else
+ const int lo=cachedCorner(corner[0],corner[1],corner[2]);
+ ++corner[s>=t?u:v];const int mid=cachedCorner(corner[0],corner[1],corner[2]);
+ ++corner[s>=t?v:u];const int hi=cachedCorner(corner[0],corner[1],corner[2]);
+#endif
+ const int major=std::max(s,t),minor=std::min(s,t);
+ const int lit=(lo*(256-major)+mid*(major-minor)+hi*minor)/256;
+ const int band=clamp((fog+lit*2-256+128+relief)/256,0,7);
+ return uint8_t(std::min<unsigned>(7,hit.material)*32+Axis*8+unsigned(band));
+}
+#else
 int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,int s,int t,int fog){
  if(fog>=1792||(h.material==6&&!Cavern::LongForest)||!h.material)return 0;
  if constexpr(Cavern::NightForest){
@@ -805,6 +1215,7 @@ int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,i
  }
  return (relief*clamp(1792-fog,0,1024))/1024;
 }
+#endif
 struct Lamp { int x,y,z,r,power; };
 // Established fixtures and their immediate pools. Visibility beyond corners
 // is not solved: this is a local falloff preview, not shadowed direct light.
@@ -848,6 +1259,27 @@ int Cavern::cornerOcclusion(const int (&p)[3])const{
  return ((cornerOcclusion_[i>>3]>>(i&7))&1u)*36-int(LampLight[i]);
 }
 uint8_t Cavern::shadeSurfaceVertexLit(const RayHit& hit,float x,float y,float z,float dx,float dy,float dz,bool cache,uint8_t surface)const{
+#if defined(CAVERN_LAB_FOG_SHORTCUT)
+ // At distance>=21 fog is clamped to1792, reworked relief is zero.
+ // All three interpolated vertex heights <=4 imply vertexDark>=72,
+ // so the original integer band is already saturated at 7. Restrict
+ // to cached surface32 and a valid axis; the generic path stays intact.
+ static_assert(21.f*(256.f/3.f)>=1792.f,"fog threshold must be conservative");
+ if(cache&&surface==SurfaceReworked&&hit.axis<=2&&hit.distance>=21.f){
+  const int maxY=int(hit.y)+(hit.axis==1?int(dy<0):1);
+  if(maxY<=4)return uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+7);
+ }
+#endif
+#if defined(CAVERN_LAB_AXIS_SHADE)
+ if(cache&&surface==SurfaceReworked){
+  switch(hit.axis){
+   case 0:return shadeReworkedAxis<0>(hit,x,y,z,dx,dy,dz);
+   case 1:return shadeReworkedAxis<1>(hit,x,y,z,dx,dy,dz);
+   case 2:return shadeReworkedAxis<2>(hit,x,y,z,dx,dy,dz);
+   default:break;
+  }
+ }
+#endif
  // All effects share the first-hit world UV, so neither effect adds a ray.
  const int axis=hit.axis,u=(axis+1)%3,v=(axis+2)%3;
  const float direction[3]={dx,dy,dz},origin[3]={x,y,z};
@@ -862,9 +1294,18 @@ uint8_t Cavern::shadeSurfaceVertexLit(const RayHit& hit,float x,float y,float z,
  int lit;
  if(cache){
   const auto light=[&](){const int base=cachedCorner(corner[0],corner[1],corner[2]);return (surface&SurfaceLamps)?base+cornerOcclusion(corner):base;};
+#if defined(CAVERN_LAB_CORNER_STRIDE)
+  int lo,mid,hi;
+  if(surface!=SurfaceReworked||!cornerTriangle(corner,u,v,s,t,lo,mid,hi)){
+   lo=light();
+   ++corner[s>=t?u:v];mid=light();
+   ++corner[s>=t?v:u];hi=light();
+  }
+#else
   const int lo=light();
   ++corner[s>=t?u:v];const int mid=light();
   ++corner[s>=t?v:u];const int hi=light();
+#endif
   const int major=std::max(s,t),minor=std::min(s,t);
   lit=(lo*(256-major)+mid*(major-minor)+hi*minor)/256;
  }else{
@@ -897,6 +1338,18 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
  projectThrough(f,RenderHeight);
 }
 void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows,uint8_t surface,int field,Raster raster){
+#if defined(CAVERN_LAB_COST)
+ labCost_={};raylab::Scope frameSetup(&labCost_,raylab::FrameSetup);
+ // Measure the overhead floor without subtracting it from phases.
+ for(unsigned i=0;i<32;++i){const auto t=raylab::now();labCost_.ticks[raylab::ClockPair]+=uint32_t(raylab::now()-t);}
+#endif
+#if defined(CAVERN_LAB_LEAN_COST)
+ leanCost_={};
+ for(unsigned i=0;i<32;++i){const auto t=raylab::now();leanCost_.clockPair+=uint32_t(raylab::now()-t);}
+#if CAVERN_LAB_LEAN_COST==7
+ const auto leanFrameStart=raylab::now();
+#endif
+#endif
  surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps|SurfaceAccent|SurfaceStrata|SurfaceScanline|SurfaceReworked)):uint8_t(SurfaceNone);
  if constexpr(NightForest)surface&=~(SurfaceAccent|SurfaceLamps);
  accentFrame_=(surface&SurfaceAccent)!=0;
@@ -963,7 +1416,21 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  f.focalY_=native?220.f:half&&!portrait?55.f:110.f;
  f.field_=CrystalRun&&f.raster_==Raster::Full&&(field==0||field==1)?field:-1;f.next_=f.edgeNext_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
  f.service_=service;f.context_=context;f.compute_=compute;
+#if defined(CAVERN_LAB_XZ_CACHE)
+ // Native landscape uses only the first 8*320 image bytes. Session freezes
+ // the frame and joins all writers before reuse. memcpy avoids aliasing and
+ // alignment UB; the cache is overwritten each eligible frame, never temporal.
+ f.xzCached_=f.raster_==Raster::Native&&f.valid_&&f.sp_==0.f&&f.cp_==1.f&&!(f.surface_&SurfaceScanline);
+ if(f.xzCached_)for(unsigned px=0;px<Width;++px){
+  const float u=(px+.5f-f.width_*.5f)/220.f;
+  const auto value=raylab::horizontal(f.sh_,f.ch_,1.f,u,origin.low[0],origin.high[0],origin.low[2],origin.high[2]);
+  std::memcpy(image_+LabXZOffset+px*sizeof(value),&value,sizeof(value));
+ }
+#endif
  frameSteps_=0;maxRaySteps_=0;scanReused_=0;shapeChecks_=0;edgeRays_=0;
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==7
+ leanCost_.ticks+=uint32_t(raylab::now()-leanFrameStart);++leanCost_.probes;
+#endif
 }
 void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  if(f.owner_!=this)return;
@@ -975,6 +1442,12 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #if defined(CAVERN_EMPTY_BRICKS)
  uint32_t emptySkipped[MaxRows]{};
 #endif
+#if defined(CAVERN_LAB_COST)
+ raylab::Cost cost[MaxRows]{};
+#endif
+#if defined(CAVERN_LAB_LEAN_COST)
+ raylab::LeanRow lean[MaxRows]{};
+#endif
  uint8_t max[MaxRows]{};};
  const auto paint=[](void* data,unsigned begin,unsigned end){
   auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=f.origin_;
@@ -982,10 +1455,23 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    const auto half=(job.rows+1)/2;
    const auto rowIndex=f.field_>=0?slot*2+job.parityOffset:job.interleave?(slot<half?slot*2:(slot-half)*2+1):slot;
    const int py=int(job.first+rowIndex);
+#if defined(CAVERN_LAB_COST)
+   auto& rowCost=job.cost[rowIndex];++rowCost.rows;
+   const auto rowStart=raylab::now();
+#endif
+#if defined(CAVERN_LAB_LEAN_COST)
+   auto& leanRow=job.lean[rowIndex];
+#if CAVERN_LAB_LEAN_COST==6
+   const auto leanRowStart=raylab::now();
+#endif
+#endif
    const float v=(f.height_*.5f-py-.5f)/f.focalY_;
    const float forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
+#if defined(CAVERN_LAB_ROW_BASE)
+   const float baseX=f.sh_*forward,baseZ=f.ch_*forward;
+#endif
    RayY row{};row.dy=dy;row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
-    row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
+    row.delta=CAVERN_ABS_RECIP(dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
    }
    uint32_t total=0,reused=0,shapeChecks=0;uint8_t maximum=0;
 #if defined(CAVERN_EMPTY_BRICKS)
@@ -994,23 +1480,69 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    constexpr int block=8;
    static_assert(RenderWidth%block==0,"no partial span at end");
    const bool native=nativeRaster(f.raster_),portrait=portraitRaster(f.raster_),edges=edgeRaster(f.raster_);
+#if defined(CAVERN_LAB_SHARED_Y)
+   if(native&&!portrait&&f.valid_)prepareLabY(row,&o);
+#endif
    const bool noise=noiseRaster(f.raster_),phase=f.raster_==Raster::Noise1||f.raster_==Raster::PortraitNoise1;
    const float portraitU=(py+.5f-f.height_*.5f)/f.focalY_;
    const auto scan=(f.surface_&SurfaceScanline)&&f.valid_&&!f.geometry_&&!noise&&!portrait;
    const uint8_t features=f.surface_&~SurfaceScanline;
    bool certified=false;
    ScanSpan span{};
+#if defined(CAVERN_LAB_COST)
+   rowCost.ticks[raylab::RowSetup]+=uint32_t(raylab::now()-rowStart);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==6
+   leanRow.ticks+=uint32_t(raylab::now()-leanRowStart);++leanRow.probes;
+#endif
    for(int px=0;px<int(f.width_);++px){
     if(noise&&retainNoise(unsigned(px),unsigned(py),phase))continue;
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST<=5
+    auto* lean=((unsigned(px)+17u*unsigned(py))&63u)==0?&leanRow:nullptr;
+    if(lean)++lean->samples;
+#if CAVERN_LAB_LEAN_COST==0
+    const auto leanDirectionStart=lean?raylab::now():0;
+#endif
+#endif
+#if defined(CAVERN_LAB_COST)
+    // Rotate sample phase per row; for landscape native exactly five of
+    // 320 pixels per row. No per-ray logging, no shared worker writes.
+    auto* cost=((unsigned(px)+17u*unsigned(py))&63u)==0?&rowCost:nullptr;
+    const uint32_t directionStart=cost?raylab::now():0;
+    if(cost)++cost->rays;
+#endif
+    float dx,dz,rayDy;
+#if defined(CAVERN_LAB_XZ_CACHE)
+    raylab::XZ horizontal{};
+    if(f.xzCached_){horizontal=job.cave->readLabXZ(unsigned(px));dx=horizontal.dx;dz=horizontal.dz;rayDy=dy;}
+    else
+#endif
+    {
+#if defined(CAVERN_LAB_NATIVE_U_TABLE)
+    const float u=portrait?portraitU:native?raylab::NativeU[unsigned(px)]:(px+.5f-f.width_*.5f)/110.f;
+#else
     const float u=portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f);
+#endif
     const float vp=portrait?(px+.5f-f.width_*.5f)/(native?220.f:halfRaster(f.raster_)?55.f:110.f):v;
     const float fw=portrait?f.cp_-vp*f.sp_:forward;
-    const float dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u,rayDy=portrait?f.sp_+vp*f.cp_:dy;
+#if defined(CAVERN_LAB_ROW_BASE)
+    if(native&&!portrait){dx=baseX+f.ch_*u;dz=baseZ-f.sh_*u;}
+    else
+#endif
+    {dx=f.sh_*fw+f.ch_*u;dz=f.ch_*fw-f.sh_*u;}
+    rayDy=portrait?f.sp_+vp*f.cp_:dy;
+    }
     if(portrait){
      row.dy=rayDy;row.step=rayDy>=0?1:-1;
      if(std::abs(rayDy)<1e-7f)row.delta=row.next=1e30f;
-     else{row.delta=std::abs(1.f/rayDy);row.next=(rayDy>0?o.high[1]:o.low[1])*row.delta;}
+     else{row.delta=CAVERN_ABS_RECIP(rayDy);row.next=(rayDy>0?o.high[1]:o.low[1])*row.delta;}
     }
+#if defined(CAVERN_LAB_COST)
+    if(cost)cost->ticks[raylab::Direction]+=uint32_t(raylab::now()-directionStart);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==0
+    if(lean){lean->ticks+=uint32_t(raylab::now()-leanDirectionStart);++lean->probes;}
+#endif
     if(scan&&!(px&(block-1))){
      const float edge=(px+block-1+.5f-f.width_*.5f)/(native?220.f:110.f);
      certified=job.cave->certifyScanSpan(o,row,dx,dz,f.sh_*forward+f.ch_*edge,f.ch_*forward-f.sh_*edge,float(f.limit_),span);
@@ -1021,7 +1553,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      float next=row.next,delta=row.delta;
      if(hit.axis!=1){
       const float d=hit.axis==0?dx:dz;
-      delta=std::abs(1.f/d);next=(d>0?o.high[hit.axis]:o.low[hit.axis])*delta;
+      delta=CAVERN_ABS_RECIP(d);next=(d>0?o.high[hit.axis]:o.low[hit.axis])*delta;
      }
      // Only accumulate along the proven hit axis. Preserves the prepared DDA
      // floating-point result bit-for-bit, including texture/fog thresholds.
@@ -1029,14 +1561,48 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      // affine-interpolate colors or texture coordinates across the screen.
      for(unsigned a=1;a<span.axisCrossings;++a)next+=delta;
      hit.distance=next;++reused;
-    }else hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,shapeChecks):job.cave->rayLimited(f.x_,f.eye_,f.z_,dx,rayDy,dz,float(f.limit_));
+    }else hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,shapeChecks
+#if defined(CAVERN_LAB_XZ_CACHE)
+     ,f.xzCached_?&horizontal:nullptr
+#endif
+#if defined(CAVERN_LAB_COST)
+     ,cost
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+     ,lean
+#endif
+     ):job.cave->rayLimited(f.x_,f.eye_,f.z_,dx,rayDy,dz,float(f.limit_));
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
 #if defined(CAVERN_EMPTY_BRICKS)
     emptySkipped+=hit.emptySkipped;
 #endif
+#if defined(CAVERN_LAB_COST)
+    if(cost){
+     cost->logical+=hit.steps;
+#if defined(CAVERN_EMPTY_BRICKS)
+     cost->skipped+=hit.emptySkipped;
+#endif
+    }
+    const auto shadeStart=cost?raylab::now():0;
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==5
+    const auto leanShadeStart=lean?raylab::now():0;
+#endif
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
+#if defined(CAVERN_LAB_FADE_BYPASS)
+    uint8_t color;
+    // The established distant NightForest fade overwrites all prior
+    // shade, palette and diagonal computations. Preserve its expression.
+    if(NightForest&&hit.hit&&hit.distance>float(f.limit_-5))
+     color=uint8_t(8+clamp(int((hit.distance-(f.limit_-5))*8.f/5),0,7));
+    else{
+#endif
     const bool gouraud=f.vertexLight_&&hit.hit&&(hit.material!=6||LongForest)&&hit.steps;
+#if defined(CAVERN_LAB_FADE_BYPASS)
+    color=gouraud?
+#else
     uint8_t color=gouraud?
+#endif
       (features?job.cave->shadeSurfaceVertexLit(hit,f.x_,f.eye_,f.z_,dx,rayDy,dz,f.cache_,features)
                  :shadeVertexLit(hit,f.x_,f.eye_,f.z_,dx,rayDy,dz,f.cache_)):f.flat_&&hit.material!=6
      ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
@@ -1064,6 +1630,15 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
       color=uint8_t(8+clamp(int((hit.distance-(f.limit_-fade))*8.f/fade),0,7));
      }
     }
+#if defined(CAVERN_LAB_FADE_BYPASS)
+    }
+#endif
+#if defined(CAVERN_LAB_COST)
+    if(cost)cost->ticks[raylab::Shade]+=uint32_t(raylab::now()-shadeStart);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==5
+    if(lean){lean->ticks+=uint32_t(raylab::now()-leanShadeStart);++lean->probes;}
+#endif
     if(edges){
      const auto index=EdgeWitnessBase+2*((unsigned(py)%EdgeWitnessRows)*f.width_+unsigned(px));
      job.cave->image_[index]=hit.hit?uint8_t(hit.material+1):0;
@@ -1082,7 +1657,21 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
   const unsigned offset=fieldSelects(f.field_,first)?0:1;
   const unsigned tasks=f.field_>=0?(rows+1-offset)/2:rows;
   Batch batch{&f,this,first,rows,offset,quantum==MaxRows};
+#if defined(CAVERN_LAB_COST)
+  const auto jobStart=raylab::now();
+#endif
+#if defined(CAVERN_LAB_LEAN_COST)
+  const auto leanJobStart=raylab::now();
+#endif
   if(f.compute_)f.compute_->forRows(tasks,paint,&batch);else paint(&batch,0,tasks);
+#if defined(CAVERN_LAB_LEAN_COST)
+  leanCost_.jobWall+=uint32_t(raylab::now()-leanJobStart);++leanCost_.jobs;leanCost_.rows+=tasks;
+  for(unsigned i=0;i<rows;++i)leanCost_.add(batch.lean[i]);
+#endif
+#if defined(CAVERN_LAB_COST)
+  labCost_.ticks[raylab::JobWall]+=uint32_t(raylab::now()-jobStart);++labCost_.jobs;
+  for(unsigned i=0;i<rows;++i)labCost_.add(batch.cost[i]);
+#endif
   for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];scanReused_+=batch.reused[i];shapeChecks_+=batch.shapeChecks[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
 #if defined(CAVERN_EMPTY_BRICKS)
   for(unsigned i=0;i<rows;++i)emptySkipped_+=batch.emptySkipped[i];
@@ -1126,7 +1715,7 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
    const float fw=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_,dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u;
    RayY row{};row.dy=dy;row.step=dy>=0?1:-1;
    if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;
-   else {row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;}
+   else {row.delta=CAVERN_ABS_RECIP(dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;}
    unsigned checks=0;
    const auto h2=f.valid_?rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,checks):rayLimited(f.x_,f.eye_,f.z_,dx,dy,dz,float(f.limit_));
    #if defined(CAVERN_EMPTY_BRICKS)
