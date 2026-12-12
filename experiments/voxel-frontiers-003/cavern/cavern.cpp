@@ -1,5 +1,6 @@
 #include "field_rows.hpp"
 #include "cavern.hpp"
+#include <new>
 #include "local_shape.hpp"
 #include "../common/progress.hpp"
 #include <algorithm>
@@ -1413,8 +1414,9 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  f.service_=service;f.context_=context;f.compute_=compute;
 #if defined(CAVERN_PORTRAIT_DEMO)
  if(f.raster_==Raster::PortraitNative){
+  auto* cache=new(static_cast<void*>(image_+PortraitCacheOffset)) PortraitCache{};
   for(unsigned i=0;i<f.width_;++i){
-   auto & axis=portraitAxis_[i];
+   auto & axis=cache->axes[i];
    const float v=(i+.5f-f.width_*.5f)/220.f;
    axis.forward=f.cp_-v*f.sp_;
    auto & y=axis.vertical;
@@ -1497,6 +1499,12 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #endif
    const bool noise=noiseRaster(f.raster_),phase=f.raster_==Raster::Noise1||f.raster_==Raster::PortraitNoise1;
    const float portraitU=(py+.5f-f.height_*.5f)/f.focalY_;
+#if defined(CAVERN_PORTRAIT_DEMO)
+   const bool demoNative=f.raster_==Raster::PortraitNative;
+   const auto* portraitCache=demoNative?std::launder(reinterpret_cast<const PortraitCache*>(job.cave->image_+PortraitCacheOffset)):nullptr;
+   const bool levelPortrait=demoNative&&f.sp_==0.f&&f.cp_==1.f&&f.valid_;
+   const auto rowHorizontal=levelPortrait?raylab::horizontal(f.sh_,f.ch_,1.f,portraitU,o.low[0],o.high[0],o.low[2],o.high[2]):raylab::XZ{};
+#endif
    const auto scan=(f.surface_&SurfaceScanline)&&f.valid_&&!f.geometry_&&!noise&&!portrait;
    const uint8_t features=f.surface_&~SurfaceScanline;
    bool certified=false;
@@ -1526,8 +1534,8 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     float dx,dz,rayDy;
     const RayY* rayY=&row;
 #if defined(CAVERN_PORTRAIT_DEMO)
-    if(f.raster_==Raster::PortraitNative){
-     const auto& axis=job.cave->portraitAxis_[px];
+    if(demoNative){
+     const auto& axis=portraitCache->axes[px];
      rayY=&axis.vertical;
      rayDy=rayY->dy;
      dx=f.sh_*axis.forward+f.ch_*portraitU;
@@ -1588,7 +1596,11 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      hit.distance=next;++reused;
     }else hit=f.valid_?job.cave->rayPrepared(o,*rayY,dx,dz,float(f.limit_),f.geometry_,shapeChecks
 #if defined(CAVERN_LAB_XZ_CACHE)
-     ,f.xzCached_?&horizontal:nullptr
+     ,f.xzCached_?&horizontal:
+#if defined(CAVERN_PORTRAIT_DEMO)
+      levelPortrait?&rowHorizontal:
+#endif
+      nullptr
 #endif
 #if defined(CAVERN_LAB_COST)
      ,cost

@@ -219,7 +219,10 @@ private:
 #endif
 #if defined(CAVERN_PORTRAIT_DEMO)
  struct PortraitAxis {RayY vertical;float forward;};
- PortraitAxis portraitAxis_[PortraitView]{};
+ struct PortraitCache {PortraitAxis axes[PortraitView];};
+ static constexpr unsigned PortraitCacheOffset=NativeStripRows*PortraitView;
+ static_assert(PortraitCacheOffset+sizeof(PortraitCache)<=ImageBytes,"Native portrait cache fits unused indexed buffer");
+ static_assert(PortraitCacheOffset%alignof(PortraitCache)==0,"Aligned portrait cache");
 #endif
  struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };
  uint8_t columnMaterial(unsigned,int)const;
@@ -255,7 +258,7 @@ private:
  uint16_t occupied_[LongForest?SizeX*SizeZ:1]{};
  unsigned edgeRays_=0;
  Raster imageRaster_=Raster::Full;
- uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
+ alignas(float) uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
  bool accentFrame_=false;uint8_t drawDistance_=48,lastDrawDistance_=48,geometryMode_=0,lastGeometryMode_=0;uint32_t shapeChecks_=0;
  Pose state_{},previous_{};float cruise_=2.1f;
 #if defined(CAVERN_EMPTY_BRICKS)
