@@ -97,4 +97,5 @@ int main(){
   assert(r.panel.image[y*Width+x]==((y&2u)?b[y*Width+x]:a[y*Width+x]));
  r.draw(-1,4);assert(r.panel.image==b);
  std::printf("%u exact field pairs, 60 raster rows and 38400 panel pixels per field; moving-pose weave and full refresh pass\n",pairs);
+  return 0;
 }

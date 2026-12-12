@@ -3,6 +3,7 @@
 #include "../esp32/resource_descriptor.hpp"
 #include "progress_store.hpp"
 #include "service_budget.hpp"
+#include "native_input.hpp"
 #include "../../common/resources.hpp"
 #include "../../cavern/strip_projection.hpp"
 #include "visions/display/esp32.h"
@@ -66,6 +67,10 @@ bool interlaceRequested=false,lastPaused=false;
 int nextField=0,lastField=-1;
 uint32_t fieldCount=0,fieldFailures=0;
 Raster rasterRequested=Raster::Full,lastRaster=Raster::Full;
+bool adaptiveNative=false;
+uint32_t nativeAborts=0,coalescedAcquisitions=0;
+tangents::cavern_board::InputEdges<tangents::board::TouchSample> inputEdges;
+tangents::cavern_board::NativeDemand nativeDemand;
 bool rasterDirty=false;
 unsigned lastSamples=19200;
 uint32_t conversionUs=0;
@@ -185,6 +190,13 @@ void poll(void*) {
   if (!touchReady) return;
   const auto sample = touch.sample();
   ++acquiredSamples;
+  if constexpr(crystalRun){
+   if(rasterRequested==Raster::Native){
+    const bool changed=inputEdges.offer(sample);
+    nativeDemand.observe(now,sample.valid,sample.down,changed&&sample.down);
+    if(!changed){++coalescedAcquisitions;return;}
+   }
+  }
   const uint8_t next = uint8_t((wr + 1) % tangents::board::TouchQueueCapacity);
   if (next == rd) { ++inputDrops; overflow = true; return; }
   queue[wr] = sample; wr = next;
@@ -215,7 +227,7 @@ void dispatch() {
     game->pause(true);
     // Overflow does not prove that a physical finger lifted. Keep the router's
     // invalid-acquisition fence until a real valid release sample arrives.
-    game->pointer(false, 0, 0, false); rd = wr; overflow = false; return;
+    game->pointer(false, 0, 0, false); rd = wr; overflow = false;inputEdges.recover(); return;
   }
   while (rd != wr) {
     const auto sample = queue[rd]; rd = uint8_t((rd + 1) % tangents::board::TouchQueueCapacity);
@@ -268,9 +280,9 @@ void status() {
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);
   if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-interlace\",\"requested\":%s,\"last_field\":%d,\"fields\":%u,\"pixels\":%u,\"windows\":%u,\"field_failures\":%u}\n",
      interlaceRequested?"true":"false",lastField,unsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions),unsigned(fieldFailures));
-  if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-raster\",\"requested\":\"%s\",\"presented\":\"%s\",\"samples\":%u,\"projection_us\":%u,\"conversion_us\":%u,\"submit_us\":%llu,\"dma_wait_us\":%llu,\"spi_ownership_us\":%llu}\n",
+  if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-raster\",\"requested\":\"%s\",\"presented\":\"%s\",\"samples\":%u,\"projection_us\":%u,\"conversion_us\":%u,\"submit_us\":%llu,\"dma_wait_us\":%llu,\"spi_ownership_us\":%llu,\"adaptive\":%s,\"native_aborts\":%u,\"coalesced_touch\":%u}\n",
     rasterName(rasterRequested),rasterName(lastRaster),lastSamples,unsigned(projectionUs),unsigned(conversionUs),
-    (unsigned long long)stats.submit_us,(unsigned long long)stats.wait_us,(unsigned long long)stats.transfer_ownership_us);
+    (unsigned long long)stats.submit_us,(unsigned long long)stats.wait_us,(unsigned long long)stats.transfer_ownership_us,adaptiveNative?"true":"false",unsigned(nativeAborts),unsigned(coalescedAcquisitions));
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
@@ -306,11 +318,11 @@ void setup() {
     Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
   }
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
-  Serial.println(crystalRun ? "CRYSTAL RUN 020 / RASTER LAB / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
+  Serial.println(crystalRun ? "CRYSTAL RUN 021 / NATIVE PLAY / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
   Serial.println("R / RANGE: cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; A/B/C/E select Nightwood views");
-  if(crystalRun)Serial.println("Crystal views A/B/C/E/F/G/H; J hybrid; S cruise 12 / W cruise 8; I alternate fields/full; D noise / L 160x60 / N native / O full");
+  if(crystalRun)Serial.println("Crystal views A/B/C/E/F/G/H; J hybrid; S cruise 12 / W cruise 8; I alternate fields/full; D noise / L 160x60 / N native / P adaptive native / O full");
   else if(nightwoodLong)Serial.println("6 selects 64; 9 selects 96; F selects far clearing midpoint, G the moonpool");
   if(shapeLab)Serial.println("7 selects 128; H the cut-trunk grove; K cubes / V wedges / M two-triangle cut faces");
   status();
@@ -334,10 +346,10 @@ void loop() {
       range((i+1)%n);
     }else if(c=='0'||c=='1'||c=='2'||c=='3'||c=='5')range(c=='5'?4:unsigned(c-'0'));
     else if(shapeLab&&c=='7')range(7);
-    else if(crystalRun&&c=='I'){rasterRequested=Raster::Full;interlaceRequested=!interlaceRequested;nextField=0;}
-    else if(crystalRun&&(c=='D'||c=='L'||c=='N'||c=='O')){
-      interlaceRequested=false;nextField=0;
-      rasterRequested=c=='D'?Raster::Noise0:c=='L'?Raster::Half:c=='N'?Raster::Native:Raster::Full;
+    else if(crystalRun&&c=='I'){inputEdges.recover();adaptiveNative=false;rasterRequested=Raster::Full;interlaceRequested=!interlaceRequested;nextField=0;}
+    else if(crystalRun&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='O')){
+      inputEdges.recover();adaptiveNative=c=='P';interlaceRequested=false;nextField=0;
+      rasterRequested=c=='D'?Raster::Noise0:c=='L'?Raster::Half:(c=='N'||c=='P')?Raster::Native:Raster::Full;
     }
     else if(crystalRun&&c=='J')game->geometryMode(3);
     else if(crystalRun&&(c=='S'||c=='W')){game->speed(c=='S'?12.f:8.f);Serial.printf("cruise=%.1f\n",double(game->game().cruiseSpeed()));}
@@ -377,6 +389,9 @@ void loop() {
   const int field=crystalRun&&interlaceRequested&&!fullRefresh?nextField:-1;
   Raster raster=fullRefresh?Raster::Full:rasterRequested;
   if(raster==Raster::Noise0&&nextField)raster=Raster::Noise1;
+  if(adaptiveNative&&raster==Raster::Native&&
+     (nativeDemand.wantsFast(millis(),inputEdges.held())||game->game().pose().speed!=0))raster=Raster::Half;
+  nativeDemand.cancelled=false;nativeDemand.armed=adaptiveNative&&raster==Raster::Native;
   const auto& windows=field==0?evenWindows:oddWindows;
   const bool banded=bandedProjectionRequested||field>=0||raster!=Raster::Full;
   // The same worker handles projection and conversion sequentially, with
@@ -394,18 +409,27 @@ void loop() {
   tangents::cavern::StripProjection pull(*game,rows);
   auto& executor=banded?static_cast<visions::display::RowExecutor&>(pull):rows;
   auto& output=field>=0?static_cast<visions::display::Sink&>(fieldSink):static_cast<visions::display::Sink&>(sink);
-  const bool presented = pipeline.present(scene, {palette, {}, -1}, output, executor, stats,
+  tangents::cavern_board::InterruptibleSink interruptible(output,nativeDemand.cancelled);
+  auto& frameSink=nativeDemand.armed?static_cast<visions::display::Sink&>(interruptible):output;
+  const bool presented = pipeline.present(scene, {palette, {}, -1}, frameSink, executor, stats,
     {visions::display::esp32Micros, nullptr}, nullptr, {poll, nullptr},
     field>=0?windows.data():nullptr,field>=0?windows.size():0);
   // Even fields end at LCD row 238; certify the final skipped raster
   // row without touching GRAM. No new rays run for that skipped row.
   if(presented&&field==0)game->projectDisplayRowsThrough(240);
+  const bool expectedAbort=nativeDemand.armed&&nativeDemand.cancelled&&!presented;
+  nativeDemand.armed=false;
   const bool ok=presented&&(!banded||(pull.valid&&game->projectionComplete()));
   projectionUs+=uint32_t(pull.projectionUs);
   conversionUs=stats.raster_us>=pull.projectionUs?uint32_t(stats.raster_us-pull.projectionUs):0;
   game->endFrame();
   lastBandedProjection=banded;lastProjectionStrips=pull.successfulStrips;
   if (!ok) {
+    if(expectedAbort){
+      // DMA has drained and Session is no longer fenced. Dispatch queued
+      // touches immediately on the next loop, with no stale projection work.
+      ++nativeAborts;return;
+    }
     if(field>=0||raster!=Raster::Full){
       // Pipeline has released DMA; next loop restores all rows from a new
       // coherent frame. Do not let an optional field stop the application.
