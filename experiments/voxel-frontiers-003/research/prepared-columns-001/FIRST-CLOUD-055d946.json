@@ -1,0 +1,395 @@
+{
+  "classification": "prior cloud experiment before timing-selector coverage correction",
+  "research_commit": "055d94662078b3529dd7b8690b3dcb6391822aa3",
+  "run": 48902621858,
+  "scope_correction": "All203 correctness poses passed, but34 stratified timed poses omitted the labelled close-blue-wall,grazing,long-view,ladder and moving-turn cases. Preserve, do not silently reinterpret as full requested timing coverage.",
+  "variants": {
+    "columns": {
+      "artifact_id": 16584027989,
+      "outer_sha256": "ccdf74421529ce5df0a6c7e1d59c4f5fcd600950b4a1df6e006cfe9903844583",
+      "result": {
+        "result": "PASS",
+        "source_identity": {
+          "variant": "columns",
+          "baseline_commit": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+          "baseline_tree": "29cac65e708a6e7ce023f02482317ab1066135f0",
+          "reference_inputs": {
+            "cavern/cavern.cpp": "6abcd35e4ddd6747d9eb33e83f284825d36eac1da70bff2380c7c3365841ade1",
+            "cavern/cavern.hpp": "d8b64c0c9221a2a08ccba75da905089f04c7e68b2e96055413c464e4e7438e3a",
+            "cavern/fixtures.hpp": "67ee74f07dea66604c9c4088c0f386316c0add4484350b4e6c6c6ce57af8a803",
+            "cavern/session.hpp": "67cbe37980f1f3cfc1a8d30e60b0f3840f7fe0fcc19d2b6fdd5cb747ceb8c3c8",
+            "cavern/strip_projection.hpp": "c98ce6331710321ef81ce4b0b09c1b2a6e8101302b5417df5a3c7a2775614925",
+            "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+            "common/engine.hpp": "6b15aede7742ea6f05c5509475ca70c969f2fddded51e876ace894b8bc3bc72d",
+            "common/input.hpp": "2740874d162bc48a733434b6d1aee83832ba0355e3250b15bc48c82d1d4f0e19",
+            "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+            "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9",
+            "common/resources.hpp": "684dce9ceb65e716317ccf7a0156495e66c4655dffa1e517690d276e0ee30c34"
+          },
+          "candidate_inputs": {
+            "cavern/cavern.cpp": "704596bf8b892de035a82d836e781c96d31f2fce4dacd162eea3d5f587c7dcaa",
+            "cavern/cavern.hpp": "31d17a6c5f63829ef2828854dd8a1a9193a10184a6c2d800abcfaf12b736bb0b",
+            "cavern/fixtures.hpp": "67ee74f07dea66604c9c4088c0f386316c0add4484350b4e6c6c6ce57af8a803",
+            "cavern/session.hpp": "67cbe37980f1f3cfc1a8d30e60b0f3840f7fe0fcc19d2b6fdd5cb747ceb8c3c8",
+            "cavern/strip_projection.hpp": "c98ce6331710321ef81ce4b0b09c1b2a6e8101302b5417df5a3c7a2775614925",
+            "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+            "common/engine.hpp": "6b15aede7742ea6f05c5509475ca70c969f2fddded51e876ace894b8bc3bc72d",
+            "common/input.hpp": "2740874d162bc48a733434b6d1aee83832ba0355e3250b15bc48c82d1d4f0e19",
+            "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+            "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9",
+            "common/resources.hpp": "684dce9ceb65e716317ccf7a0156495e66c4655dffa1e517690d276e0ee30c34"
+          },
+          "only_change_patch_sha256": "1361a01c40c3427f978f5fdf0171edf8f6a77ac97e0516fc3bfaeafb09e4eac3",
+          "changed_files": [
+            "cavern/cavern.cpp",
+            "cavern/cavern.hpp"
+          ],
+          "arithmetic": "Identical float u expression and multiply/add association; two horizontal products reused across rows. No quantization or relaxed FP flags."
+        },
+        "driver_sha256": "23768b64b7200f819c9c0261d03aed17cc2e0b13edee1469a3ed64cd4b15aa80",
+        "runner_sha256": "38c969a9448bc37ec609d574d59954db8f3a3c8f00678f74d74c178a6dfe1ad1",
+        "research_commit": "055d94662078b3529dd7b8690b3dcb6391822aa3",
+        "research_dirty": false,
+        "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "physical": "PHYSICAL NOT RUN",
+        "replicas": [
+          {
+            "result": "PASS",
+            "poses": 203,
+            "measured_poses": 34,
+            "rgb565_comparisons": 817,
+            "compared_pixels": 62745600,
+            "checks": 34388,
+            "frame_identity": 3452486697223936460,
+            "host_projection_bytes": {
+              "baseline": 120,
+              "candidate": 1400
+            },
+            "named_route_witnesses": {
+              "close_blue_wall": true,
+              "grazing": true,
+              "long_view": true,
+              "ladder": true,
+              "restoration": true
+            },
+            "physical": "PHYSICAL NOT RUN",
+            "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+          },
+          {
+            "result": "PASS",
+            "poses": 203,
+            "measured_poses": 34,
+            "rgb565_comparisons": 817,
+            "compared_pixels": 62745600,
+            "checks": 34388,
+            "frame_identity": 3452486697223936460,
+            "host_projection_bytes": {
+              "baseline": 120,
+              "candidate": 1400
+            },
+            "named_route_witnesses": {
+              "close_blue_wall": true,
+              "grazing": true,
+              "long_view": true,
+              "ladder": true,
+              "restoration": true
+            },
+            "physical": "PHYSICAL NOT RUN",
+            "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+          },
+          {
+            "result": "PASS",
+            "poses": 203,
+            "measured_poses": 34,
+            "rgb565_comparisons": 817,
+            "compared_pixels": 62745600,
+            "checks": 34388,
+            "frame_identity": 3452486697223936460,
+            "host_projection_bytes": {
+              "baseline": 120,
+              "candidate": 1400
+            },
+            "named_route_witnesses": {
+              "close_blue_wall": true,
+              "grazing": true,
+              "long_view": true,
+              "ladder": true,
+              "restoration": true
+            },
+            "physical": "PHYSICAL NOT RUN",
+            "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+          }
+        ],
+        "performance": {
+          "variants": {
+            "prepared-baseline": {
+              "host_projection_us": {
+                "p50": 1433.4805000000001,
+                "p95": 1808.136,
+                "p99": 1877.698
+              },
+              "host_rgb565_rows_us": {
+                "p50": 58.5145,
+                "p95": 66.765,
+                "p99": 71.517
+              },
+              "samples": 3264
+            },
+            "candidate": {
+              "host_projection_us": {
+                "p50": 1348.9650000000001,
+                "p95": 1707.613,
+                "p99": 1782.018
+              },
+              "host_rgb565_rows_us": {
+                "p50": 60.7355,
+                "p95": 69.086,
+                "p99": 74.429
+              },
+              "samples": 3264
+            }
+          },
+          "paired_groups": 1632,
+          "median_candidate_over_prepared": 0.9422232664274341,
+          "p05_ratio": 0.9212823352130912,
+          "p95_ratio": 0.9608399741179176,
+          "slower_pairs": 6
+        },
+        "target_objects": {
+          "compiler": "xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
+          "variants": {
+            "reference": {
+              "object_bytes": 92464,
+              "object_sha256": "231029ecd1da5caffeebe37c4922709d877ac06a69e5efc155b5fd7a18fd9588",
+              "stack_frames": [
+                "cavern.cpp:404:60:reference_tangents::cavern::Cavern::projectThrough(reference_tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>\t208\tstatic",
+                "cavern.cpp:404:60:static void reference_tangents::cavern::Cavern::projectThrough(reference_tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t32\tstatic",
+                "cavern.cpp:381:6:void reference_tangents::cavern::Cavern::startProjection(reference_tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, uint8_t)\t160\tstatic",
+                "cavern.cpp:397:6:void reference_tangents::cavern::Cavern::projectThrough(reference_tangents::cavern::Cavern::Projection&, unsigned int)\t128\tstatic",
+                "cavern.cpp:376:6:void reference_tangents::cavern::Cavern::prepare(float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, uint8_t)\t192\tstatic"
+              ]
+            },
+            "candidate": {
+              "object_bytes": 92568,
+              "object_sha256": "2a94aabaa1c8d8ebc252e6a55341a31d733b5a262bd8fe88c51992d2c4c8167f",
+              "stack_frames": [
+                "cavern.cpp:405:60:candidate_tangents::cavern::Cavern::projectThrough(candidate_tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>\t224\tstatic",
+                "cavern.cpp:405:60:static void candidate_tangents::cavern::Cavern::projectThrough(candidate_tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t32\tstatic",
+                "cavern.cpp:381:6:void candidate_tangents::cavern::Cavern::startProjection(candidate_tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, uint8_t)\t176\tstatic",
+                "cavern.cpp:398:6:void candidate_tangents::cavern::Cavern::projectThrough(candidate_tangents::cavern::Cavern::Projection&, unsigned int)\t128\tstatic",
+                "cavern.cpp:376:6:void candidate_tangents::cavern::Cavern::prepare(float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, uint8_t)\t1456\tstatic"
+              ]
+            }
+          },
+          "sizeof_from_compiled_object": {
+            "reference_projection": 100,
+            "candidate_projection": 1380,
+            "reference_session": 27796,
+            "candidate_session": 27796,
+            "reference_cavern": 27704,
+            "candidate_cavern": 27704
+          },
+          "screen_u_symbols": []
+        },
+        "utc": "2026-12-12T00:02:39Z",
+        "boundary": "Hosted exact prepared-ray comparison. No SPI DMA, board cycles, physical input age, board FPS or physical stack highwater measured.",
+        "resource_note": "Two 160-float arrays add1280B per caller-owned Projection; no framebuffer/world duplication. Actual target .su is a per-function estimate, not transitive peak stack. Normal firmware source is untouched."
+      }
+    },
+    "u-table": {
+      "artifact_id": 16584207767,
+      "outer_sha256": "e1e65c9a6a1628bb7e110cb31dec277aeff50e717a9f80d90c9460a93e2b5d22",
+      "result": {
+        "result": "PASS",
+        "source_identity": {
+          "variant": "u-table",
+          "baseline_commit": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+          "baseline_tree": "29cac65e708a6e7ce023f02482317ab1066135f0",
+          "reference_inputs": {
+            "cavern/cavern.cpp": "6abcd35e4ddd6747d9eb33e83f284825d36eac1da70bff2380c7c3365841ade1",
+            "cavern/cavern.hpp": "d8b64c0c9221a2a08ccba75da905089f04c7e68b2e96055413c464e4e7438e3a",
+            "cavern/fixtures.hpp": "67ee74f07dea66604c9c4088c0f386316c0add4484350b4e6c6c6ce57af8a803",
+            "cavern/session.hpp": "67cbe37980f1f3cfc1a8d30e60b0f3840f7fe0fcc19d2b6fdd5cb747ceb8c3c8",
+            "cavern/strip_projection.hpp": "c98ce6331710321ef81ce4b0b09c1b2a6e8101302b5417df5a3c7a2775614925",
+            "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+            "common/engine.hpp": "6b15aede7742ea6f05c5509475ca70c969f2fddded51e876ace894b8bc3bc72d",
+            "common/input.hpp": "2740874d162bc48a733434b6d1aee83832ba0355e3250b15bc48c82d1d4f0e19",
+            "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+            "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9",
+            "common/resources.hpp": "684dce9ceb65e716317ccf7a0156495e66c4655dffa1e517690d276e0ee30c34"
+          },
+          "candidate_inputs": {
+            "cavern/cavern.cpp": "97fb895f6f885e37367b03c8e6da52be7dd2573b1077bb99c52bec9a451ff0ce",
+            "cavern/cavern.hpp": "d8b64c0c9221a2a08ccba75da905089f04c7e68b2e96055413c464e4e7438e3a",
+            "cavern/fixtures.hpp": "67ee74f07dea66604c9c4088c0f386316c0add4484350b4e6c6c6ce57af8a803",
+            "cavern/session.hpp": "67cbe37980f1f3cfc1a8d30e60b0f3840f7fe0fcc19d2b6fdd5cb747ceb8c3c8",
+            "cavern/strip_projection.hpp": "c98ce6331710321ef81ce4b0b09c1b2a6e8101302b5417df5a3c7a2775614925",
+            "common/contracts.hpp": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68",
+            "common/engine.hpp": "6b15aede7742ea6f05c5509475ca70c969f2fddded51e876ace894b8bc3bc72d",
+            "common/input.hpp": "2740874d162bc48a733434b6d1aee83832ba0355e3250b15bc48c82d1d4f0e19",
+            "common/overlay.hpp": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a",
+            "common/progress.hpp": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9",
+            "common/resources.hpp": "684dce9ceb65e716317ccf7a0156495e66c4655dffa1e517690d276e0ee30c34"
+          },
+          "only_change_patch_sha256": "665f9d148bbbfe5d2fcca1c03ad9877adaa3ec179ecffcd106504b2dc5df9827",
+          "changed_files": [
+            "cavern/cavern.cpp"
+          ],
+          "arithmetic": "Identical160 screen-X float expressions baked into a constexpr flash table; no multiply/add reassociation. No quantization or relaxed FP flags."
+        },
+        "driver_sha256": "23768b64b7200f819c9c0261d03aed17cc2e0b13edee1469a3ed64cd4b15aa80",
+        "runner_sha256": "38c969a9448bc37ec609d574d59954db8f3a3c8f00678f74d74c178a6dfe1ad1",
+        "research_commit": "055d94662078b3529dd7b8690b3dcb6391822aa3",
+        "research_dirty": false,
+        "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "physical": "PHYSICAL NOT RUN",
+        "replicas": [
+          {
+            "result": "PASS",
+            "poses": 203,
+            "measured_poses": 34,
+            "rgb565_comparisons": 817,
+            "compared_pixels": 62745600,
+            "checks": 34388,
+            "frame_identity": 3452486697223936460,
+            "host_projection_bytes": {
+              "baseline": 120,
+              "candidate": 120
+            },
+            "named_route_witnesses": {
+              "close_blue_wall": true,
+              "grazing": true,
+              "long_view": true,
+              "ladder": true,
+              "restoration": true
+            },
+            "physical": "PHYSICAL NOT RUN",
+            "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+          },
+          {
+            "result": "PASS",
+            "poses": 203,
+            "measured_poses": 34,
+            "rgb565_comparisons": 817,
+            "compared_pixels": 62745600,
+            "checks": 34388,
+            "frame_identity": 3452486697223936460,
+            "host_projection_bytes": {
+              "baseline": 120,
+              "candidate": 120
+            },
+            "named_route_witnesses": {
+              "close_blue_wall": true,
+              "grazing": true,
+              "long_view": true,
+              "ladder": true,
+              "restoration": true
+            },
+            "physical": "PHYSICAL NOT RUN",
+            "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+          },
+          {
+            "result": "PASS",
+            "poses": 203,
+            "measured_poses": 34,
+            "rgb565_comparisons": 817,
+            "compared_pixels": 62745600,
+            "checks": 34388,
+            "frame_identity": 3452486697223936460,
+            "host_projection_bytes": {
+              "baseline": 120,
+              "candidate": 120
+            },
+            "named_route_witnesses": {
+              "close_blue_wall": true,
+              "grazing": true,
+              "long_view": true,
+              "ladder": true,
+              "restoration": true
+            },
+            "physical": "PHYSICAL NOT RUN",
+            "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+          }
+        ],
+        "performance": {
+          "variants": {
+            "prepared-baseline": {
+              "host_projection_us": {
+                "p50": 1324.4175,
+                "p95": 1750.743,
+                "p99": 1889.353
+              },
+              "host_rgb565_rows_us": {
+                "p50": 39.6745,
+                "p95": 45.408,
+                "p99": 52.568
+              },
+              "samples": 3264
+            },
+            "candidate": {
+              "host_projection_us": {
+                "p50": 1254.4945,
+                "p95": 1673.893,
+                "p99": 1813.708
+              },
+              "host_rgb565_rows_us": {
+                "p50": 38.192,
+                "p95": 45.497,
+                "p99": 54.331
+              },
+              "samples": 3264
+            }
+          },
+          "paired_groups": 1632,
+          "median_candidate_over_prepared": 0.9510543904770612,
+          "p05_ratio": 0.9153742349403363,
+          "p95_ratio": 0.9817606684806405,
+          "slower_pairs": 22
+        },
+        "target_objects": {
+          "compiler": "xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
+          "variants": {
+            "reference": {
+              "object_bytes": 92464,
+              "object_sha256": "231029ecd1da5caffeebe37c4922709d877ac06a69e5efc155b5fd7a18fd9588",
+              "stack_frames": [
+                "cavern.cpp:404:60:reference_tangents::cavern::Cavern::projectThrough(reference_tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>\t208\tstatic",
+                "cavern.cpp:404:60:static void reference_tangents::cavern::Cavern::projectThrough(reference_tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t32\tstatic",
+                "cavern.cpp:381:6:void reference_tangents::cavern::Cavern::startProjection(reference_tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, uint8_t)\t160\tstatic",
+                "cavern.cpp:397:6:void reference_tangents::cavern::Cavern::projectThrough(reference_tangents::cavern::Cavern::Projection&, unsigned int)\t128\tstatic",
+                "cavern.cpp:376:6:void reference_tangents::cavern::Cavern::prepare(float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, uint8_t)\t192\tstatic"
+              ]
+            },
+            "candidate": {
+              "object_bytes": 93192,
+              "object_sha256": "393d4a723c7d72a22970a2b1c0412a7b56c7be09c5e67dbd8a0d4fa4d89bf63d",
+              "stack_frames": [
+                "cavern.cpp:412:60:candidate_tangents::cavern::Cavern::projectThrough(candidate_tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>\t208\tstatic",
+                "cavern.cpp:412:60:static void candidate_tangents::cavern::Cavern::projectThrough(candidate_tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t32\tstatic",
+                "cavern.cpp:381:6:void candidate_tangents::cavern::Cavern::startProjection(candidate_tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, uint8_t)\t160\tstatic",
+                "cavern.cpp:405:6:void candidate_tangents::cavern::Cavern::projectThrough(candidate_tangents::cavern::Cavern::Projection&, unsigned int)\t128\tstatic",
+                "cavern.cpp:376:6:void candidate_tangents::cavern::Cavern::prepare(float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, uint8_t)\t192\tstatic"
+              ]
+            }
+          },
+          "sizeof_from_compiled_object": {
+            "reference_projection": 100,
+            "candidate_projection": 100,
+            "reference_session": 27796,
+            "candidate_session": 27796,
+            "reference_cavern": 27704,
+            "candidate_cavern": 27704
+          },
+          "screen_u_symbols": [
+            "00000124 l     O .rodata\t00000280 _ZN18candidate_tangents6cavern12_GLOBAL__N_1L7ScreenUE"
+          ]
+        },
+        "utc": "2026-12-12T00:02:29Z",
+        "boundary": "Hosted exact prepared-ray comparison. No SPI DMA, board cycles, physical input age, board FPS or physical stack highwater measured.",
+        "resource_note": "One160-float constexpr table adds640B flash; no Projection/Session/world/framebuffer size change. Actual target .su is a per-function estimate, not transitive peak stack. Normal firmware source is untouched."
+      }
+    }
+  }
+}
