@@ -1,0 +1,320 @@
+{
+  "windows": [
+    {
+      "case": "spatial-edges",
+      "warmup": 1,
+      "query_spacing_s": 2.8,
+      "rows": [
+        {
+          "frame": 32,
+          "projection_us": 136953,
+          "period_us": 151000,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 276,
+          "dropped_ticks": 21
+        },
+        {
+          "frame": 51,
+          "projection_us": 137030,
+          "period_us": 151159,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 276,
+          "dropped_ticks": 35
+        },
+        {
+          "frame": 70,
+          "projection_us": 136955,
+          "period_us": 151016,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 276,
+          "dropped_ticks": 48
+        },
+        {
+          "frame": 89,
+          "projection_us": 137030,
+          "period_us": 151159,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 276,
+          "dropped_ticks": 62
+        },
+        {
+          "frame": 108,
+          "projection_us": 136957,
+          "period_us": 151016,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 276,
+          "dropped_ticks": 75
+        },
+        {
+          "frame": 127,
+          "projection_us": 137030,
+          "period_us": 151159,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 276,
+          "dropped_ticks": 88
+        }
+      ],
+      "median": {
+        "projection_us": 137030,
+        "period_us": 151159,
+        "samples": 20536,
+        "edge_rays": 1336,
+        "steps": 344908,
+        "input_gap_ms_max": 276,
+        "dropped_ticks": 62
+      }
+    },
+    {
+      "case": "native",
+      "warmup": 1,
+      "query_spacing_s": 2.8,
+      "rows": [
+        {
+          "frame": 136,
+          "projection_us": 327632,
+          "period_us": 342000,
+          "samples": 76800,
+          "edge_rays": 0,
+          "steps": 1275608,
+          "input_gap_ms_max": 276,
+          "dropped_ticks": 170
+        },
+        {
+          "frame": 145,
+          "projection_us": 327609,
+          "period_us": 342000,
+          "samples": 76800,
+          "edge_rays": 0,
+          "steps": 1275608,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 262
+        },
+        {
+          "frame": 154,
+          "projection_us": 326637,
+          "period_us": 341118,
+          "samples": 76800,
+          "edge_rays": 0,
+          "steps": 1275608,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 354
+        },
+        {
+          "frame": 163,
+          "projection_us": 327719,
+          "period_us": 342000,
+          "samples": 76800,
+          "edge_rays": 0,
+          "steps": 1275608,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 446
+        },
+        {
+          "frame": 172,
+          "projection_us": 326637,
+          "period_us": 341118,
+          "samples": 76800,
+          "edge_rays": 0,
+          "steps": 1275608,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 538
+        },
+        {
+          "frame": 181,
+          "projection_us": 327719,
+          "period_us": 342000,
+          "samples": 76800,
+          "edge_rays": 0,
+          "steps": 1275608,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 630
+        }
+      ],
+      "median": {
+        "projection_us": 327609,
+        "period_us": 342000,
+        "samples": 76800,
+        "edge_rays": 0,
+        "steps": 1275608,
+        "input_gap_ms_max": 277,
+        "dropped_ticks": 446
+      }
+    },
+    {
+      "case": "full",
+      "warmup": 1,
+      "query_spacing_s": 2.8,
+      "rows": [
+        {
+          "frame": 208,
+          "projection_us": 91093,
+          "period_us": 102000,
+          "samples": 19200,
+          "edge_rays": 0,
+          "steps": 318441,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 655
+        },
+        {
+          "frame": 236,
+          "projection_us": 90155,
+          "period_us": 100995,
+          "samples": 19200,
+          "edge_rays": 0,
+          "steps": 318441,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 665
+        },
+        {
+          "frame": 264,
+          "projection_us": 91130,
+          "period_us": 102031,
+          "samples": 19200,
+          "edge_rays": 0,
+          "steps": 318441,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 674
+        },
+        {
+          "frame": 292,
+          "projection_us": 90156,
+          "period_us": 100995,
+          "samples": 19200,
+          "edge_rays": 0,
+          "steps": 318441,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 683
+        },
+        {
+          "frame": 320,
+          "projection_us": 91130,
+          "period_us": 102031,
+          "samples": 19200,
+          "edge_rays": 0,
+          "steps": 318441,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 693
+        },
+        {
+          "frame": 348,
+          "projection_us": 90155,
+          "period_us": 100995,
+          "samples": 19200,
+          "edge_rays": 0,
+          "steps": 318441,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 703
+        }
+      ],
+      "median": {
+        "projection_us": 90156,
+        "period_us": 100995,
+        "samples": 19200,
+        "edge_rays": 0,
+        "steps": 318441,
+        "input_gap_ms_max": 277,
+        "dropped_ticks": 683
+      }
+    },
+    {
+      "case": "spatial-edges",
+      "warmup": 1,
+      "query_spacing_s": 2.8,
+      "rows": [
+        {
+          "frame": 367,
+          "projection_us": 136938,
+          "period_us": 151016,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 712
+        },
+        {
+          "frame": 386,
+          "projection_us": 137030,
+          "period_us": 151159,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 725
+        },
+        {
+          "frame": 405,
+          "projection_us": 136957,
+          "period_us": 151016,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 738
+        },
+        {
+          "frame": 424,
+          "projection_us": 137031,
+          "period_us": 151159,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 752
+        },
+        {
+          "frame": 443,
+          "projection_us": 136958,
+          "period_us": 151016,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 765
+        },
+        {
+          "frame": 462,
+          "projection_us": 137015,
+          "period_us": 151159,
+          "samples": 20536,
+          "edge_rays": 1336,
+          "steps": 344908,
+          "input_gap_ms_max": 277,
+          "dropped_ticks": 778
+        }
+      ],
+      "median": {
+        "projection_us": 137015,
+        "period_us": 151159,
+        "samples": 20536,
+        "edge_rays": 1336,
+        "steps": 344908,
+        "input_gap_ms_max": 277,
+        "dropped_ticks": 752
+      }
+    }
+  ],
+  "proof": {
+    "kind": "spatial",
+    "seq": "spatial1",
+    "verified_app_sha256": "a43d81f509162495fe19a45fa96138d735bfee8904241d1a9ea50993ed44e413",
+    "restored_full_span": false,
+    "rollback_sha256": "9e5787d706d9222c00b2d55ead67a2ad5f3f0bf1798d02acbb38912d1bae763b",
+    "prior_identity": "dde59c1b0b14f8886c1480cf79d4d5881e4ad2fb8c0a5846764e384b09db83c8",
+    "source": "deeda4dfc1128375f54cd3eeb4fc8006f0f54a9b",
+    "protected_exact": true,
+    "verified": true
+  },
+  "span": "16762ea6cb7373693c60a59c073a598ee9605279da62a22999a17babd5230750"
+}
