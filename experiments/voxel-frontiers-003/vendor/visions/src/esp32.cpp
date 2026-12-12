@@ -147,6 +147,9 @@ RenderTimes Esp32Rows::render(const Scene& scene, const RenderContext& context,
   return {finish - start, worker_us_, join};
 }
 void Esp32Rows::forRows(unsigned rows, Function function, void* context) {
+#if CAVERN_LAB_NATIVE_DEFAULT
+  compute_join_us_ = 0;
+#endif
   if (!rows || !function) return;
   if (!task_ || rows < 2) { function(context,0,rows); return; }
   const unsigned split = rows / 2 + rows % 2;
@@ -155,7 +158,13 @@ void Esp32Rows::forRows(unsigned rows, Function function, void* context) {
   job_.store(&job,std::memory_order_release);
   xTaskNotifyGive(task_);
   function(context,0,split);
+#if CAVERN_LAB_NATIVE_DEFAULT
+  const int64_t join_started = esp_timer_get_time();
+#endif
   xSemaphoreTake(done_,portMAX_DELAY);
+#if CAVERN_LAB_NATIVE_DEFAULT
+  compute_join_us_ = uint64_t(esp_timer_get_time() - join_started);
+#endif
   (void)completed_.load(std::memory_order_acquire);
   job_.store(nullptr,std::memory_order_release);
 }

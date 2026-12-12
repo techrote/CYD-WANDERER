@@ -108,11 +108,17 @@ uint32_t clockLeaseStart = 0;
 uint32_t lcdHz = TANGENTS_LCD_HZ;
 struct MeasuredProjection final: visions::ComputeExecutor {
   uint32_t maxUs{}, totalUs{};
+#if CAVERN_LAB_NATIVE_DEFAULT
+  uint64_t joinUs{};unsigned jobs{};
+#endif
   void forRows(unsigned n,Function f,void* arg) override {
     const auto start=micros(); worker.forRows(n,f,arg);
     const auto elapsed=micros()-start;
     if(elapsed>maxUs)maxUs=elapsed;
     totalUs+=elapsed;
+#if CAVERN_LAB_NATIVE_DEFAULT
+    joinUs+=worker.lastComputeJoinUs();++jobs;
+#endif
   }
 } measuredProjection;
 
@@ -322,6 +328,11 @@ void status() {
     unsigned(mesh.overflow), unsigned(mesh.services));
 #endif
 #if defined(ARDUINO_ARCH_ESP32) && CAVERN_LAB_NATIVE_DEFAULT
+  Serial.printf("{\"type\":\"roofed-lab-stages\",\"row_main_us\":%llu,\"row_worker_us\":%llu,\"row_worker_join_us\":%llu,\"projection_worker_join_us\":%llu,\"projection_worker_jobs\":%u,\"lcd_submit_us\":%llu,\"lcd_wait_us\":%llu,\"compositor_us\":%llu,\"present_service_us\":%llu,\"scalar_traversal_shading\":\"fused; no invented split\",\"tile_sort_performed\":false}\n",
+    (unsigned long long)stats.main_render_us, (unsigned long long)stats.worker_render_us,
+    (unsigned long long)stats.worker_join_us, (unsigned long long)measuredProjection.joinUs, measuredProjection.jobs,
+    (unsigned long long)stats.submit_us, (unsigned long long)stats.wait_us,
+    (unsigned long long)stats.compose_us, (unsigned long long)stats.service_us);
   // These are observed runtime values, separate from the ELF allocation audit.
   // This pinned ESP-IDF port reports task high-water in bytes.
   constexpr uint32_t internalCaps=MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT;
@@ -453,6 +464,9 @@ void loop() {
   // The same worker handles projection and conversion sequentially, with
   // both joins before the caller can submit, poll input, or mutate state.
   measuredProjection.maxUs=measuredProjection.totalUs=0;
+#if CAVERN_LAB_NATIVE_DEFAULT
+  measuredProjection.joinUs=0;measuredProjection.jobs=0;
+#endif
   auto* compute = projectionParallel ? &measuredProjection : nullptr;
   tangents::cavern::Cavern::Projection projection;
   const bool began = banded ?
@@ -507,6 +521,10 @@ void loop() {
   lastVertexLight = vertexLightRequested; lastSurfaceMode = vertexLightRequested ? surfaceMode : 0; lastCleanView = game->cleanView() && !game->paused();
   lastProjectionParallel = projectionParallel;
   lastProjectionJobs = projectionParallel ? ((banded?projection.height():tangents::cavern::Cavern::RenderHeight)+jobRows-1)/jobRows : 0;
+#if CAVERN_LAB_NATIVE_DEFAULT
+  lastProjectionJobs=measuredProjection.jobs;
+  lastProjectionParallel=lastProjectionJobs!=0;
+#endif
 #if defined(CAVERN_SURFACE_MESH)
   lastMeshActive = game->game().meshActive(projection);
   if(lastMeshActive){lastProjectionParallel=false;lastProjectionJobs=0;}
