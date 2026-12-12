@@ -160,16 +160,21 @@ def verify_layout(b):
     return rows
 
 def boot_evidence(path,expect_source=None):
-    text=Path(path).read_text(encoding="utf-8",errors="replace")
-    require(re.search(r"Loaded app from partition at offset\s+0x0*10000\b",text,re.I),"no observed app0 bootloader selection in supplied log")
-    # No inference from filename, partition address or source alone.
-    if expect_source:
-        sources=[]
-        for line in text.splitlines():
-            if line.startswith('{"type":"cavern-source"'):
-                sources.append(decode_json(line)["sha256"])
-        require(sources and sources[-1]==expect_source,"boot source fingerprint missing or wrong")
-    return sha(text.encode())
+    raw=Path(path).read_bytes()
+    text=raw.decode("utf-8",errors="replace")
+    # Only the latest observed boot epoch is eligible. An earlier app0 line
+    # cannot prove the slot after a subsequent reset or app1 selection.
+    last_slot=None;sources=[]
+    for line in text.splitlines():
+        if re.search(r"rst:0x|Guru Meditation|Brownout|watchdog reset",line,re.I):
+            last_slot=None;sources=[]
+        match=re.search(r"Loaded app from partition at offset\s+(0x[0-9a-f]+)\b",line,re.I)
+        if match:last_slot=int(match.group(1),16);sources=[]
+        if line.startswith('{"type":"cavern-source"'):
+            sources.append(decode_json(line)["sha256"])
+    require(last_slot==SLOT,"no app0 selection in latest observed boot epoch")
+    if expect_source:require(sources and sources[-1]==expect_source,"current boot source fingerprint missing or wrong")
+    return sha(raw)
 
 def preflight(archive,before,repeat,boot,mac,port,role,old_span=None):
     kit(archive);b=full_dump(before);b2=full_dump(repeat)
@@ -257,8 +262,10 @@ def validate_sequence(items,scene,arm,case,strict=True):
             require(b[key]>=a[key],"counter reset "+key)
         for key in ("frame_ray_steps","max_ray_steps","shape_checks","complete"):
             require(b[key]==a[key],"stationary workload changed "+key)
+    for item in items:
+        require(number(item["query_s"]) and number(item["received_s"]) and 0<=item["received_s"]-item["query_s"]<=13,"invalid bounded query interval")
     for a,b in zip(items,items[1:]):
-        require(number(a["received_s"]) and number(b["query_s"]) and b["query_s"]-a["received_s"]>=QUIET-.01,"quiet interval violated")
+        require(b["query_s"]-a["received_s"]>=QUIET-.01,"quiet interval violated")
     return rows[WARMUPS:]
 
 def capture_window(query,scene,arm,case,clock=time.monotonic,sleep=time.sleep):
@@ -361,7 +368,8 @@ def analyze(records):
           "dropped_ticks_per_observed_second":(b["dropped_ticks"]-a["dropped_ticks"])/seconds,
           "max_input_gap_ms_lifetime":max(v["input_gap_ms_max"] for v in rs),
           "native_abort_delta":b["native_aborts"]-a["native_aborts"],"field_failure_delta":b["field_failures"]-a["field_failures"],
-          "save_write_delta":b["save_writes"]-a["save_writes"],"save_errors":sorted({v["save_error"] for v in rs})})
+          "save_write_delta":b["save_writes"]-a["save_writes"],"save_errors":sorted({v["save_error"] for v in rs}),
+          "save_pending_seen":any(v["save_pending"] for v in rs)})
     witnesses={(r["pose"],r["frame_ray_steps"],r["max_ray_steps"],r["shape_checks"],r["complete"]) for rs in groups.values() for r in rs}
     require(len(witnesses)==1,"cross-arm stationary workload differs")
     summary={k:{m:dist([r[m] for r in rs]) for m in METRICS} for k,rs in groups.items()}
@@ -369,7 +377,7 @@ def analyze(records):
     ratios={m:{q:ratio(m,q) for q in ("p50","observed_p95","max")} for m in ("projection_us","completed_interval_us")}
     # Conservative stationarity screen, not physical release/admission.
     gate=ratios["projection_us"]["p50"]<=.99 and ratios["projection_us"]["observed_p95"]<=1.05 and ratios["projection_us"]["max"]<=1.10 and ratios["completed_interval_us"]["p50"]<=1 and ratios["completed_interval_us"]["observed_p95"]<=1.05
-    adverse=any(b[k]>0 for b in blocks for k in ("input_drop_delta","native_abort_delta","field_failure_delta","save_write_delta"))
+    adverse=any(b[k]>0 for b in blocks for k in ("input_drop_delta","native_abort_delta","field_failure_delta","save_write_delta")) or any(b["save_pending_seen"] or any(b["save_errors"]) for b in blocks)
     return {"format":1,"kind":"quiet-sampled-stationary-comparison","scene":scene,"case":case,"order":order,
       "scope":"Operator-attested physical input files; sampled last completed firmware presents, not continuous cadence, optical FPS or input-to-photon. Observed p99 with 40 samples is effectively a maximum, not a qualified tail.",
       "samples_per_arm":len(groups["A"]),"ratios_B_over_A":ratios,"metrics":summary,"blocks":blocks,

@@ -7,6 +7,7 @@ import os
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import campaign as c
 
@@ -142,4 +143,57 @@ class Test(unittest.TestCase):
             return snapshot(n*8),[]
         rs=c.capture_window(query,"crystal-run","empty","A64",clock.time,clock.sleep)
         self.assertEqual(len(rs),23);self.assertGreater(clock.now,64)
+    def test_later_boot_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"boot.log"
+            good='I boot: Loaded app from partition at offset 0x10000\n'+json.dumps({"type":"cavern-source","sha256":c.SOURCE_SHA},separators=(",",":"))+'\n'
+            for suffix in ("rst:0x1\n","I boot: Loaded app from partition at offset 0x150000\n","rst:0x1\nI boot: Loaded app from partition at offset 0x10000\n"):
+                p.write_text(good+suffix)
+                with self.assertRaises(ValueError):c.boot_evidence(p,c.SOURCE_SHA)
+            p.write_text(good+"rst:0x1\n"+good)
+            self.assertEqual(c.boot_evidence(p,c.SOURCE_SHA),c.sha(p.read_bytes()))
+    def test_full_readback_workflow_synthetic_flash(self):
+        # Actual pinned app/partition bytes in a synthetic full flash.
+        # The app is used as an image-shaped TEST bootloader substitute;
+        # ONLY its test digest is patched. This is not a bootable backup.
+        archive=os.environ["ROOFED_KIT"];k=c.kit(archive)
+        original=k["crystal-run","scalar"][0];a=k["crystal-run","empty"][0];b=k["crystal-run","combined"][0]
+        # Small valid synthetic ESP32 image, no executable payload used.
+        boot=bytearray(24);boot[0]=0xe9;boot[1]=1
+        boot+=struct.pack("<II",0x3ffb0000,4)+bytes(4)
+        boot+=bytes((15-len(boot)%16))+bytes([0xef])
+        boot=bytes(boot);self.assertEqual(c.image_extent(boot),len(boot))
+        raw=bytearray(b"\xff"*c.FLASH_BYTES)
+        raw[0x1000:0x1000+len(boot)]=boot
+        raw[0x8000:0x8c00]=table()
+        raw[c.SLOT:c.SLOT+len(original)]=original
+        with tempfile.TemporaryDirectory() as d,patch.object(c,"BOOT_SHA",c.sha(boot)):
+            d=Path(d);before=d/"before.bin";repeat=d/"repeat.bin";arm=d/"arm.bin";log=d/"boot.log"
+            before.write_bytes(raw);repeat.write_bytes(raw)
+            log.write_text("I boot: Loaded app from partition at offset 0x10000\n")
+            lease=c.preflight(archive,before,repeat,log,"00:11:22:33:44:55","TEST","separate")
+            self.assertFalse(lease["physical_run"])
+            self.assertEqual(lease["full_before_sha256"],c.sha(raw))
+            with self.assertRaisesRegex(ValueError,"historical board"):c.preflight(archive,before,repeat,log,"00:11:22:33:44:55","TEST","historical")
+            changed=bytearray(raw);changed[-1]^=1;repeat.write_bytes(changed)
+            with self.assertRaisesRegex(ValueError,"not byte-identical"):c.preflight(archive,before,repeat,log,"00:11:22:33:44:55","TEST","separate")
+            log.write_text("I boot: Loaded app from partition at offset 0x10000\n"+json.dumps({"type":"cavern-source","sha256":c.SOURCE_SHA},separators=(",",":"))+"\n")
+            current=bytearray(raw);current[c.SLOT:c.SLOT+len(a)]=a;arm.write_bytes(current)
+            proof=c.arm_check(archive,lease,before,arm,log,"crystal-run","empty")
+            self.assertEqual(proof["app_sha256"],c.sha(a))
+            with self.assertRaisesRegex(ValueError,"readback differs"):c.arm_check(archive,lease,before,arm,log,"crystal-run","combined")
+            current[c.SLOT:c.SLOT+len(b)]=b;arm.write_bytes(current)
+            self.assertEqual(c.arm_check(archive,lease,before,arm,log,"crystal-run","combined")["app_sha256"],c.sha(b))
+            current[-1]^=1;arm.write_bytes(current)
+            with self.assertRaisesRegex(ValueError,"non-app flash"):c.arm_check(archive,lease,before,arm,log,"crystal-run","combined")
+            c.save(d/"lease.json",lease)
+            self.assertEqual(c.main(["verify-restore","--lease",str(d/"lease.json"),"--before",str(before),"--after",str(before),"--out",str(d/"restored.json")]),0)
+            with self.assertRaisesRegex(ValueError,"restore readback differs"):c.main(["verify-restore","--lease",str(d/"lease.json"),"--before",str(before),"--after",str(arm),"--out",str(d/"bad-restore.json")])
+            self.assertEqual(before.read_bytes(),bytes(raw))
+    def test_capture_query_bounds(self):
+        z=captures();z[0]["items"][1]["received_s"]=z[0]["items"][1]["query_s"]-1
+        with self.assertRaisesRegex(ValueError,"query interval"):c.analyze(z)
+    def test_pending_save_is_adverse(self):
+        z=captures();z[1]["items"][-1]["status"]["cavern-research-save"]["pending"]=True
+        self.assertEqual(c.analyze(z)["stationary_performance_screen"],"HOLD")
 if __name__=="__main__":unittest.main(verbosity=2)
