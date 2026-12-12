@@ -3,6 +3,9 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
+#if defined(CAVERN_LAB_U_PRODUCTS) && (defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_COST) || defined(CAVERN_LAB_LEAN_COST))
+#error Keep frame-local U products isolated from scratch cache, approximate traversal and diagnostics
+#endif
 #if defined(CAVERN_LAB_GUARDED_RECIP)
 #include "ray_reciprocal_lab.hpp"
 #if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_COST) || defined(CAVERN_LAB_LEAN_COST)
@@ -36,7 +39,7 @@
 #error Lab cost attribution must be independently compiled
 #endif
 #endif
-#if defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE)
+#if defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE) || defined(CAVERN_LAB_U_PRODUCTS)
 #include "ray_setup_lab.hpp"
 #endif
 namespace tangents::cavern {
@@ -139,6 +142,12 @@ public:
   bool valid_=false,flat_=false,vertexLight_=false,cache_=true;
 #if defined(CAVERN_LAB_XZ_CACHE)
   bool xzCached_=false;
+#endif
+#if defined(CAVERN_LAB_U_PRODUCTS)
+  // Projection belongs to its caller and lives through the joined workers.
+  // This is not retained image scratch and cannot leak across raster modes.
+  raylab::UProducts uProducts_;
+  bool uProductsReady_=false;
 #endif
   uint8_t surface_=SurfaceNone, limit_=48, geometry_=0;
   void (*service_)(void*)=nullptr;

@@ -45,6 +45,7 @@ VARIANTS={"u-table":("prefix","CAVERN_LAB_NATIVE_U_TABLE"),
           "combined-nightwood":("prefix","CAVERN_LAB_NATIVE_U_TABLE,CAVERN_LAB_MATERIAL_LUT,CAVERN_LAB_CORNER_STRIDE"),
           "recip8":("prefix","CAVERN_LAB_GUARDED_RECIP=8"),
           "recip11":("prefix","CAVERN_LAB_GUARDED_RECIP=11"),
+          "u-products":("prefix","CAVERN_LAB_U_PRODUCTS"),
           **{"lean-"+str(i):("prefix","CAVERN_LAB_LEAN_COST="+str(i)) for i in range(8)}}
 CASES={"crystal":812,"atlas":284,"nightwood":260}
 

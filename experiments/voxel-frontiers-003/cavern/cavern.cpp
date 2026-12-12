@@ -1427,6 +1427,10 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
   std::memcpy(image_+LabXZOffset+px*sizeof(value),&value,sizeof(value));
  }
 #endif
+#if defined(CAVERN_LAB_U_PRODUCTS)
+ f.uProductsReady_=f.raster_==Raster::Native&&f.valid_&&!(f.surface_&SurfaceScanline);
+ if(f.uProductsReady_)raylab::prepareUProducts(f.uProducts_,f.sh_,f.ch_);
+#endif
  frameSteps_=0;maxRaySteps_=0;scanReused_=0;shapeChecks_=0;edgeRays_=0;
 #if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==7
  leanCost_.ticks+=uint32_t(raylab::now()-leanFrameStart);++leanCost_.probes;
@@ -1467,7 +1471,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #endif
    const float v=(f.height_*.5f-py-.5f)/f.focalY_;
    const float forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
-#if defined(CAVERN_LAB_ROW_BASE)
+#if defined(CAVERN_LAB_ROW_BASE) || defined(CAVERN_LAB_U_PRODUCTS)
    const float baseX=f.sh_*forward,baseZ=f.ch_*forward;
 #endif
    RayY row{};row.dy=dy;row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
@@ -1512,6 +1516,12 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     if(cost)++cost->rays;
 #endif
     float dx,dz,rayDy;
+#if defined(CAVERN_LAB_U_PRODUCTS)
+    if(f.uProductsReady_){
+     const auto product=raylab::readUProduct(f.uProducts_,unsigned(px));
+     dx=baseX+product.x;dz=baseZ-product.z;rayDy=dy;
+    }else
+#endif
 #if defined(CAVERN_LAB_XZ_CACHE)
     raylab::XZ horizontal{};
     if(f.xzCached_){horizontal=job.cave->readLabXZ(unsigned(px));dx=horizontal.dx;dz=horizontal.dz;rayDy=dy;}

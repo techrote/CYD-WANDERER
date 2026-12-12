@@ -103,6 +103,12 @@ int main(int argc,char** argv){try{
 #else
       float dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u;
 #endif
+#if defined(CAVERN_LAB_U_PRODUCTS)
+      if(f.uProductsReady_){
+       const auto product=tangents::cavern::raylab::readUProduct(f.uProducts_,x);
+       dx=f.sh_*fw+product.x;dz=f.ch_*fw-product.z;
+      }
+#endif
 #if defined(CAVERN_LAB_XZ_CACHE)
       tangents::cavern::raylab::XZ horizontal{};
       if(f.xzCached_){horizontal=s.game_.readLabXZ(x);dx=horizontal.dx;dz=horizontal.dz;}
