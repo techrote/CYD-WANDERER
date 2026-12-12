@@ -1,0 +1,578 @@
+{
+  "owner_members": 359,
+  "firmware": {
+    "CYD-Roofed-Lab001/apps/Crystal-Run/Roofed-Lab001-Crystal-Run-Empty-Prefix-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          139552
+        ],
+        [
+          "0x3ffbdb60",
+          17296
+        ],
+        [
+          "0x40080000",
+          39736
+        ],
+        [
+          "0x400d0020",
+          256760
+        ],
+        [
+          "0x40089b38",
+          23068
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "d63b3fae0c5e54519e59bccba32dff44b2c42508c4d8eb423a6b7547c063c8d8",
+      "bytes": 476512,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Crystal-Run/Roofed-Lab001-Crystal-Run-Mesh-Joined-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          139848
+        ],
+        [
+          "0x3ffbdb60",
+          17296
+        ],
+        [
+          "0x40080000",
+          39440
+        ],
+        [
+          "0x400d0020",
+          271844
+        ],
+        [
+          "0x40089a10",
+          23364
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "7d1af0e7dc58f9d300b9f1281d88c6162ca59296064923322bf1d721a5eef728",
+      "bytes": 491904,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Crystal-Run/Roofed-Lab001-Crystal-Run-Mesh-Serial-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          139848
+        ],
+        [
+          "0x3ffbdb60",
+          17296
+        ],
+        [
+          "0x40080000",
+          39440
+        ],
+        [
+          "0x400d0020",
+          270852
+        ],
+        [
+          "0x40089a10",
+          23364
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "752fd1d408193d473d559186158e45d9098b8b3e8bcbf928c6544d0c970158a9",
+      "bytes": 490912,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Crystal-Run/Roofed-Lab001-Crystal-Run-Reference-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          139264
+        ],
+        [
+          "0x3ffbdb60",
+          17296
+        ],
+        [
+          "0x40080000",
+          40024
+        ],
+        [
+          "0x400d0020",
+          255216
+        ],
+        [
+          "0x40089c58",
+          22780
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "0966f0f1d8501c4be9b26b8fc302193a37bb4334ee4686f5de9ffdc421568103",
+      "bytes": 474688,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Crystal-Run/Roofed-Lab001-Crystal-Run-Scalar-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          139296
+        ],
+        [
+          "0x3ffbdb60",
+          17296
+        ],
+        [
+          "0x40080000",
+          39992
+        ],
+        [
+          "0x400d0020",
+          255336
+        ],
+        [
+          "0x40089c38",
+          22812
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "917f66a92f8e0d21d1b7b1be27480f109079ed1a01ad13f214e55c89f54d8114",
+      "bytes": 474832,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Crystal-Run/Roofed-Lab001-Crystal-Run-Wire-Palette-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          139472
+        ],
+        [
+          "0x3ffbdb60",
+          17296
+        ],
+        [
+          "0x40080000",
+          39816
+        ],
+        [
+          "0x400d0020",
+          257232
+        ],
+        [
+          "0x40089b88",
+          22988
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "83e069fcd42d4193705f83869de019a48ae375a2de896d8c774de7f698096ff1",
+      "bytes": 476912,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Plain-Longwood/Roofed-Lab001-Plain-Longwood-Empty-Prefix-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          139072
+        ],
+        [
+          "0x3ffbdb60",
+          17280
+        ],
+        [
+          "0x40080000",
+          40232
+        ],
+        [
+          "0x400d0020",
+          251896
+        ],
+        [
+          "0x40089d28",
+          22572
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "f9fa1aa98c60c3330cea2d79f4451d24964b323561a2f712da40c1ce293947ea",
+      "bytes": 471152,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Plain-Longwood/Roofed-Lab001-Plain-Longwood-Scalar-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          138816
+        ],
+        [
+          "0x3ffbdb60",
+          17280
+        ],
+        [
+          "0x40080000",
+          40488
+        ],
+        [
+          "0x400d0020",
+          250348
+        ],
+        [
+          "0x40089e28",
+          22316
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "4edfcd5da18523e382c71064c0c6d25516ba601b4e7896c59a26cdcfd7ab9704",
+      "bytes": 469360,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Roofed-Atlas/Roofed-Lab001-Roofed-Atlas-Empty-Prefix-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          153612
+        ],
+        [
+          "0x3ffbdb60",
+          17280
+        ],
+        [
+          "0x40080000",
+          25692
+        ],
+        [
+          "0x400d0020",
+          258292
+        ],
+        [
+          "0x4008645c",
+          37112
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "d826a1f218547e7b21bbb5220dd2834ef02127962ce05d941b0c99f5472b5d2f",
+      "bytes": 492096,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Roofed-Atlas/Roofed-Lab001-Roofed-Atlas-Mesh-Joined-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          153908
+        ],
+        [
+          "0x3ffbdb60",
+          17280
+        ],
+        [
+          "0x40080000",
+          25396
+        ],
+        [
+          "0x400d0020",
+          272520
+        ],
+        [
+          "0x40086334",
+          37408
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "259aface44fa30f99630ea5cfc8066d363af3448439e2e044d0cfa6b37f151eb",
+      "bytes": 506624,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Roofed-Atlas/Roofed-Lab001-Roofed-Atlas-Mesh-Serial-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          153908
+        ],
+        [
+          "0x3ffbdb60",
+          17280
+        ],
+        [
+          "0x40080000",
+          25396
+        ],
+        [
+          "0x400d0020",
+          271580
+        ],
+        [
+          "0x40086334",
+          37408
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "b9b324db4d592ddcde6ef00031009cd887d75a7f7b5d3661b17466ae71d9aabb",
+      "bytes": 505680,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Roofed-Atlas/Roofed-Lab001-Roofed-Atlas-Reference-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          153324
+        ],
+        [
+          "0x3ffbdb60",
+          17280
+        ],
+        [
+          "0x40080000",
+          25980
+        ],
+        [
+          "0x400d0020",
+          256752
+        ],
+        [
+          "0x4008657c",
+          36824
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "bb6ab6fefa314fb34063f2d502dc9fe3707ff0f199a106da8fe9ab70c708db53",
+      "bytes": 490272,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/apps/Roofed-Atlas/Roofed-Lab001-Roofed-Atlas-Scalar-40MHz-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          153372
+        ],
+        [
+          "0x3ffbdb60",
+          17280
+        ],
+        [
+          "0x40080000",
+          25932
+        ],
+        [
+          "0x400d0020",
+          256764
+        ],
+        [
+          "0x4008654c",
+          36872
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "893f1ca8b88f567ed239058b098519e92c760d50d52539734b392fc043114844",
+      "bytes": 490320,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/retained-controls/Crystal-Run-023-APP-ONLY.zip.members/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          139184
+        ],
+        [
+          "0x3ffbdb60",
+          17264
+        ],
+        [
+          "0x40080000",
+          40136
+        ],
+        [
+          "0x400d0020",
+          255016
+        ],
+        [
+          "0x40089cc8",
+          22668
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "a02114f434c0633997f4d128970c7a819d7012ba57fdff1765c734e5fb373e56",
+      "bytes": 474368,
+      "header_spi": 2
+    },
+    "CYD-Roofed-Lab001/retained-controls/Scalar-DDA-023/firmware.bin": {
+      "segments": [
+        [
+          "0x3f400020",
+          139248
+        ],
+        [
+          "0x3ffbdb60",
+          17264
+        ],
+        [
+          "0x40080000",
+          40072
+        ],
+        [
+          "0x400d0020",
+          255140
+        ],
+        [
+          "0x40089c88",
+          22732
+        ]
+      ],
+      "chip": 0,
+      "img_hash_included": true,
+      "sha": "81a6155bca928dd27bdad1b6d58dd1efcf69da56780d17e37082d927785e93b0",
+      "bytes": 474560,
+      "header_spi": 2
+    }
+  },
+  "app_tamper_rejected": true,
+  "archive_exact_pairs": {
+    "crystal": {
+      "cases": 812,
+      "fields": [
+        "case",
+        "geometry",
+        "hit_hash",
+        "name",
+        "range",
+        "rgb_hash",
+        "samples",
+        "save_hash",
+        "scene",
+        "scene_hash",
+        "state",
+        "ticks"
+      ],
+      "counts_of_differences": {
+        "case": 0,
+        "geometry": 0,
+        "hit_hash": 0,
+        "name": 0,
+        "range": 0,
+        "rgb_hash": 0,
+        "samples": 0,
+        "save_hash": 0,
+        "scene": 0,
+        "scene_hash": 0,
+        "state": 0,
+        "ticks": 0
+      }
+    },
+    "atlas": {
+      "cases": 284,
+      "fields": [
+        "case",
+        "geometry",
+        "hit_hash",
+        "name",
+        "range",
+        "rgb_hash",
+        "samples",
+        "save_hash",
+        "scene",
+        "scene_hash",
+        "state",
+        "ticks"
+      ],
+      "counts_of_differences": {
+        "case": 0,
+        "geometry": 0,
+        "hit_hash": 0,
+        "name": 0,
+        "range": 0,
+        "rgb_hash": 0,
+        "samples": 0,
+        "save_hash": 0,
+        "scene": 0,
+        "scene_hash": 0,
+        "state": 0,
+        "ticks": 0
+      }
+    },
+    "nightwood": {
+      "cases": 260,
+      "fields": [
+        "case",
+        "geometry",
+        "hit_hash",
+        "name",
+        "range",
+        "rgb_hash",
+        "samples",
+        "save_hash",
+        "scene",
+        "scene_hash",
+        "state",
+        "ticks"
+      ],
+      "counts_of_differences": {
+        "case": 0,
+        "geometry": 0,
+        "hit_hash": 0,
+        "name": 0,
+        "range": 0,
+        "rgb_hash": 0,
+        "samples": 0,
+        "save_hash": 0,
+        "scene": 0,
+        "scene_hash": 0,
+        "state": 0,
+        "ticks": 0
+      }
+    }
+  },
+  "host_witness": {
+    "original": {
+      "cases": 260,
+      "raster_samples_per_case": [
+        76800
+      ],
+      "archived_deterministic_fields_matched": true,
+      "mismatches": [],
+      "projection_median_us": 11700.557,
+      "bin_sha256": "cf8c7b806eccc05aef69559d73419c2475907a9afa72691f3093ecd53413f863",
+      "mesh_active_cases": 0,
+      "holes": 0,
+      "interior_occlusion_mismatches": 0
+    },
+    "scalar": {
+      "cases": 260,
+      "raster_samples_per_case": [
+        76800
+      ],
+      "archived_deterministic_fields_matched": true,
+      "mismatches": [],
+      "projection_median_us": 4477.3525,
+      "bin_sha256": "78138e55b15a3bdada8212cf9a2112ee9f861edb8b30a70ad6b012677c5cf57a",
+      "mesh_active_cases": 0,
+      "holes": 0,
+      "interior_occlusion_mismatches": 0
+    },
+    "mesh": {
+      "cases": 260,
+      "raster_samples_per_case": [
+        76800
+      ],
+      "archived_deterministic_fields_matched": true,
+      "mismatches": [],
+      "projection_median_us": 11487.548999999999,
+      "bin_sha256": "0459d24e5085da4cf07b24c6ed1b282a2c069ea940982d199783f2c2dd88711a",
+      "mesh_active_cases": 260,
+      "holes": 0,
+      "interior_occlusion_mismatches": 0
+    }
+  },
+  "device_touched": false
+}
