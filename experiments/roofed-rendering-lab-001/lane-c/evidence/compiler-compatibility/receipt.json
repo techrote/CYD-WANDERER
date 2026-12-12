@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "result": "PASS",
+  "before_commit": "9a96e9e",
+  "after_commit": "9c59a21bc7f6d150c5ebf8f2b0e3f4aab38615ae",
+  "change": "Nine explicit result types for lambdas in discarded if constexpr scene branches; no expressions, branches, arithmetic or storage changed.",
+  "target_compiler": "xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
+  "host_compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "target_core_compile_scenes": [
+    "Atlas (CAVERN_STRATA_DEMO + CAVERN_SCALAR_DDA)",
+    "plain Longwood (CAVERN_NIGHT_FOREST + CAVERN_NIGHTWOOD_LONG + CAVERN_SCALAR_DDA)"
+  ],
+  "host_flags": [
+    "-std=c++17",
+    "-O2",
+    "-fno-access-control",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-DCAVERN_SCALAR_DDA=1",
+    "-DCAVERN_LAB_NATIVE=1",
+    "-DCAVERN_WIRE_PALETTE=1"
+  ],
+  "host_cases": 1356,
+  "additional_presentation_guards": 24,
+  "wire_pixels_per_arm": 105984000,
+  "object_comparison": "Entire relocatable ELF bytes identical after removing only the differing source FILE symbol, using objcopy --strip-symbol=cavern-before.cpp / --strip-symbol=cavern.cpp. Code, data, relocation and remaining symbol sections are identical.",
+  "wire_comparison": "Complete per-pose wire/state/scene/witness CSV bytes identical before/after; all internal native/HUD ownership checks pass.",
+  "full_target_link_status": "Successor builds are recorded separately; these compile probes alone do not imply linking or runtime boot.",
+  "physical_operations": []
+}

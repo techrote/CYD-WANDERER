@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "result": "PASS",
+  "positive_archive_sha256": "a8e86ac4c7630ceb3721c87271fcf8caafdb029e705cc581d27ffe6426f2204c",
+  "commit": "689b75ba2a1034735936ccde9af9e76db962bdee",
+  "environment": "cyd-cavern-crystal-run-lab-scalar",
+  "tests": [
+    {
+      "case": "corrupt-app-payload",
+      "expected_rejection": "XOR checksum",
+      "observed": "ESP XOR checksum mismatch: lab application",
+      "result": "PASS"
+    },
+    {
+      "case": "different-elf",
+      "expected_rejection": "App and ELF differ",
+      "observed": "App and ELF differ",
+      "result": "PASS"
+    },
+    {
+      "case": "extra-binary",
+      "expected_rejection": "Package is not app-only",
+      "observed": "Package is not app-only",
+      "result": "PASS"
+    },
+    {
+      "case": "changed-source-blob",
+      "expected_rejection": "Source blob mismatch",
+      "observed": "Source blob mismatch: cavern/cavern.cpp",
+      "result": "PASS"
+    },
+    {
+      "case": "changed-flags",
+      "expected_rejection": "Expanded build flags digest differs",
+      "observed": "Expanded build flags digest differs",
+      "result": "PASS"
+    },
+    {
+      "case": "duplicate-member",
+      "expected_rejection": "Duplicate ZIP member",
+      "observed": "Duplicate ZIP member",
+      "result": "PASS"
+    },
+    {
+      "case": "unsafe-member",
+      "expected_rejection": "Unsafe archive member",
+      "observed": "Unsafe archive member",
+      "result": "PASS"
+    }
+  ],
+  "outer_hashes_refreshed": true,
+  "source_checkout_mutated": false,
+  "physical_operations": []
+}

@@ -35,13 +35,18 @@ def main():
         size=re.search(r'DW_AT_byte_size\s*:\s*(0x[0-9a-f]+|\d+)',record)
         if name and size and name[1].strip() in ('Projection','RayOrigin','RayHit','Cavern','Session','MeshStats'):
             type_sizes.setdefault(name[1].strip(),set()).add(int(size[1],0))
-    wanted = ('Cavern::rayPrepared(', 'Cavern::shapedRay(', 'Cavern::startProjection(',
-              'Cavern::renderRow(', 'Cavern::projectMesh(', 'Cavern::meshHit(', 'Cavern::meshShade(',
-              'Cavern::buildMesh(', 'Cavern::beginMesh(', 'Session::renderRow(',
+    wanted = ('Cavern::rayPrepared(', 'Cavern::rayLimited(', 'Cavern::shapedRay(', 'Cavern::shadeSurfaceVertexLit(',
+              'Cavern::startProjection(', 'Cavern::projectThrough(',
+              'Cavern::renderRow(', 'Cavern::renderWireRow(', 'Cavern::projectMesh(', 'Cavern::meshHit(',
+              'Cavern::meshPixelHit(', 'Cavern::meshHitResolved(', 'Cavern::meshShade(',
+              'Cavern::buildMesh(', 'Cavern::beginMesh(', 'Session::renderRow(', 'Session::renderWireRow(',
+              # GCC8 Xtensa emits $isra clones that binutils does not demangle.
+              # Include the real row/shading callbacks behind their tiny trampolines.
+              '14projectThrough', '11projectMesh',
               'LovyanStreamSink::submit(', 'LovyanStreamSink::wait(', 'swapRgb565Scalar(',
               'Esp32Rows::forRows(', 'Esp32Rows::render(', 'MeasuredProjection::forRows(',
               'Bus_SPI::writeBytes(', 'Bus_SPI::wait(', 'Bus_SPI::writeCommand(',
-              'spiSimpleTransaction', 'spiTransferShortNL')
+              'spiSimpleTransaction', 'spiTransferShortNL', '__divsf3')
     sizes = {}
     for line in nm.splitlines():
         match = re.match(r'^([0-9a-f]+)\s+([0-9a-f]+)\s+\w\s+(.+)$', line)
@@ -73,6 +78,7 @@ def main():
             'stack_relative_load_instructions':sum(op.startswith(('l32i','l16','l8','lsi')) and re.search(r',\s*a1(?:,|$)',operand) is not None for op,operand in instructions),
             'stack_relative_store_instructions':sum(op.startswith(('s32i','s16','s8','ssi')) and re.search(r',\s*a1(?:,|$)',operand) is not None for op,operand in instructions),
             'single_precision_instructions':sum(op.endswith('.s') for op,_ in instructions),
+            'float_divide_helper_call_sites':sum(op.startswith('call') and '<__divsf3>' in operand for op,operand in instructions),
             'direct_call_instructions':sum(op.startswith('call') and not op.startswith('callx') for op,_ in instructions),
             'indirect_call_instructions':sum(op.startswith('callx') for op,_ in instructions)}
     (out/'linked-hot-paths.asm').write_text('\n\n'.join('\n'.join(v) for v in selected.values())+'\n')
@@ -124,12 +130,30 @@ def main():
             link_inputs[key]={'bytes':archive.stat().st_size,'sha256':sha(archive),'selected_members':set()}
         link_inputs[key]['selected_members'].add(match[2])
     for value in link_inputs.values():value['selected_members']=sorted(value['selected_members'])
+    compiled_sources = {}
+    database_path = build/'compile_commands.json'
+    if database_path.exists():
+        for item in json.loads(database_path.read_text()):
+            source=Path(item['file'])
+            if not source.is_absolute():source=Path(item['directory'])/source
+            source=source.resolve()
+            if not source.is_file():raise RuntimeError('Compiled translation unit is unavailable: '+str(source))
+            compiled_sources[str(source)]={'bytes':source.stat().st_size,'sha256':sha(source)}
+    tool_root=a.toolchain.parent
+    tool_files=[a.toolchain/('xtensa-esp32-elf-'+name) for name in ('gcc','g++','as','ld','ar','objcopy')]
+    for name in ('cc1','cc1plus','collect2'):
+        tool_files.extend(tool_root.glob('libexec/gcc/xtensa-esp32-elf/*/'+name))
+    compiler_inputs={str(path.relative_to(tool_root)):{'bytes':path.stat().st_size,'sha256':sha(path)} for path in tool_files if path.is_file()}
     result = {'format':1,'result':'PASS','environment':receipt['environment'],
         'commit':receipt['commit'],'tree':receipt['tree'],'elf_sha256':sha(elf),
         'functions':functions,'linked_DWARF_type_sizes':{k:sorted(v) for k,v in type_sizes.items()},
         'supplementary_stack_commands':stack_commands,'supplementary_stack_rows':stack_files,
         'compile_database_sha256':sha(a.compile_db) if a.compile_db else preserved_database_sha,
         'selected_precompiled_link_archives':link_inputs,
+        'compiled_translation_units':compiled_sources,
+        'compiler_tool_inputs':compiler_inputs,
+        'installed_input_scope':'Hashes cover every compilation-database translation unit, including Arduino core sources, selected precompiled package archives, and compiler drivers/backends/binutils. Existing build receipts inventory project sources, external-library headers/sources and selected SDK configuration headers. This is not a claim to hash every system header or host shared library.',
+        'float_divide_scope':'Static call sites to the linked __divsf3 helper are counted, not dynamic calls or cycles. Its actual linked body is included; this Xtensa libgcc helper uses single-precision FPU instructions. Source-level division is not assumed to be one instruction or wholly software floating point.',
         'link_archive_scope':'Archives with selected members named in the linker map; section garbage collection can discard some selected sections. No runtime timing is inferred.',
         'scope':'Actual linked instructions and entry-frame allocations. Stack-relative operations include locals/arguments and are not all register spills. Supplementary objects add only -fstack-usage and are not linked firmware.',
         'limits':'No cycles, complete transitive stack depth, dynamic heap, hardware cache behavior or physical high-water is inferred. Indirect calls prevent complete static stack certification.',

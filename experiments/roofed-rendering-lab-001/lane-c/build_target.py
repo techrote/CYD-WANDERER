@@ -26,7 +26,11 @@ def main():
     p.add_argument('--classification',required=True)
     p.add_argument('--label',required=True)
     p.add_argument('--expect-resource-block',action='store_true')
+    p.add_argument('--archive-name',default='APP-ONLY.zip')
+    p.add_argument('--prune-reproducible-build',action='store_true',help='After complete output preservation, remove only this environment\'s .pio/build directory')
     a=p.parse_args();repo=a.repo.resolve();engine=repo/'experiments/voxel-frontiers-003'
+    if Path(a.archive_name).name!=a.archive_name or not a.archive_name.endswith('.zip'):
+        raise ValueError('--archive-name must be a plain ZIP filename')
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     scripts=Path(__file__).resolve().parent
     def git(*args):return subprocess.check_output(['git','-C',str(repo),*args],text=True).strip()
@@ -60,7 +64,7 @@ def main():
         text=(out/'target-build.log').read_text()
         if not a.expect_resource_block or 'Expected the separate bounded cave research descriptor' not in text:
             raise RuntimeError('Target build failed; retain the raw log')
-        result={'result':'BLOCKED','reason':'Post-link mode-storage admission exceeds the unchanged 98,304-byte mesh budget',
+        result={'result':'BLOCKED','reason':'Post-link mode storage exceeds the predeclared lab mesh 98,304-byte admission budget; this is not the original renderer budget or a measured hardware allocation ceiling',
                 'commit':commit,'tree':tree,'environment':a.environment,'commands':commands,
                 'compiled_app_exists':(out/'firmware.bin').exists(),'owner_runnable_package':False,
                 'runtime_allocation_or_boot_tested':False,'physical_operations':[]}
@@ -69,12 +73,17 @@ def main():
         audit=[sys.executable,str(scripts/'audit_elf.py'),'--repo',str(repo),'--build',str(out),'--compile-db',str(out/'compile_commands.json'),'--out',str(out/'audit')]
         if run('target-audit',audit):raise RuntimeError('Target audit failed')
         package=[sys.executable,str(scripts/'package_app.py'),'--repo',str(repo),'--build',str(out),'--environment',a.environment,
-                 '--label',a.label,'--classification',a.classification,'--out',str(out/'APP-ONLY.zip')]
+                 '--label',a.label,'--classification',a.classification,'--out',str(out/a.archive_name)]
         if run('package',package):raise RuntimeError('Package validation failed')
         result=json.loads((out/'package.log').read_text())
         result['commands']=commands
     result['outputs']={p.name:{'bytes':p.stat().st_size,'sha256':sha(p)} for p in sorted(out.iterdir()) if p.is_file() and p.name!='delivery-receipt.json'}
     result['source_checkout']=str(repo)
+    result['reproducible_build_directory_pruned']=False
+    if a.prune_reproducible_build:
+        if build.resolve().parent!=(engine/'.pio/build').resolve():raise RuntimeError('Unexpected build path')
+        shutil.rmtree(build)
+        result['reproducible_build_directory_pruned']=True
     (out/'delivery-receipt.json').write_text(json.dumps(result,indent=2)+'\n')
     print(out/'delivery-receipt.json',flush=True)
 

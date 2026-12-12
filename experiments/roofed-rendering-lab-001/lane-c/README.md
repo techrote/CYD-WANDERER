@@ -2,6 +2,11 @@
 
 **Draft/HOLD. No physical device, emulator, flash, merge or release operation.**
 
+[RESULTS.md](RESULTS.md) is the completed target/transport report. The
+[immutable delivery manifest](evidence/FINAL-DELIVERY-MANIFEST.json) records
+13 isolated app packages and the separately rejected large Longwood mesh.
+The inherited unbounded LCD, touch and worker waits remain a mandatory HOLD.
+
 This isolated transport candidate preserves the scalar roof renderer and emits
 SPI-order RGB565 during the indexed-palette gather. The two 256-entry palettes
 cost exactly 1,024 extra bytes and are prepared once per scene reset. HUD,
@@ -77,6 +82,10 @@ application, plus compressed diagnostics and exact partition assumptions.
 It contains no partition, bootloader, OTA-selector or NVS replacement image.
 `--verify` checks the resulting ZIP independently against Git source blobs,
 member hashes, CRC, image structure and embedded source fingerprint.
+Final packages pin the strict common benchmark protocol separately from their
+firmware source tree. Verification therefore needs the public control commit
+`ae5675796c3487be1a1ffaa837423f1087fa46f0` in the clone as well as the image's
+own commit; a full clone of the published lab branches supplies both.
 
 `identity_guards.py` edits a private copy of the real mesh include and confirms
 the production inventory invalidates its fingerprint. The source checkout is

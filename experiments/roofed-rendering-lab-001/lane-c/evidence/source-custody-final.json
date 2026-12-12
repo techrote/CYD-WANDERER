@@ -1,0 +1,1 @@
+{"result": "PASS", "source_inventory_files": 43, "negative_controls": ["changed mesh_backend.inc invalidates source fingerprint", "changed target configuration invalidates source fingerprint"], "checkout_mutated": false, "physical_operations": []}

@@ -2,8 +2,9 @@
 
 Disposition: **Draft/HOLD. No physical board, DevRig, flash, merge, or promotion.**
 Base source: `1e579c617395fd44cb869ee819696d10527cc40b`, the optional scalar
-traversal on the pinned Crystal Run 023 source. This document is an early
-checkpoint; fields explicitly marked pending are not measurements.
+traversal on the pinned Crystal Run 023 source. This audit began as the early
+target cost-model checkpoint. [RESULTS.md](RESULTS.md) and the immutable
+delivery manifest record the completed build and host results.
 
 ## What the target actually does
 
@@ -11,7 +12,7 @@ The project selects `espressif32@7.1.3`, `esp32dev`, 240 MHz classic ESP32,
 40 MHz DIO flash, 4 MiB flash and `default.csv`, without PSRAM. Its compiler is
 pinned to Xtensa GCC 8.4.0 / esp-2021r2-patch5 and Arduino to
 `4.20017.260907+sha.dcc1105b`. The linked compiler/package manifests, exact
-flags, app/partition image headers and resource descriptor will be retained
+flags, app/partition image headers and resource descriptor are retained
 with each new image; those are build evidence, not proof of a physical board's
 actual configuration.
 
@@ -40,7 +41,7 @@ It also requires serialization when multiple tasks use one device. The
 current [stable guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html)
 now resolves to 6.1.1; features from that version must not be assumed present
 in this older Arduino package. The installed SDK version and actual LovyanGFX
-implementation are checked separately below when available. No ESP-IDF or
+implementation are checked separately below. No ESP-IDF or
 external rendering code is copied into the experiment.
 
 ## Native display cost model
@@ -128,7 +129,7 @@ retained and leak checking is explicitly disabled for the successful run.
 
 The existing pipeline admits two distinct non-overlapping buffers, one
 outstanding transfer, joined row jobs and a frame mutation fence. A failed
-configuration retains the prior valid configuration. Tests will include
+configuration retains the prior valid configuration. Tests cover
 undersized/overlapping buffers, render into a borrowed buffer, double
 submission, failures on each strip and late/retired work. Wire-order output
 must never cause a second swap or allow a live buffer to be modified.
@@ -145,13 +146,13 @@ not claim safety merely because a timeout was added.
 retained-storage example. The all-waits gate is explicitly **NOT SATISFIED**;
 normal ownership qualification is not fault-bounded hardware recovery.
 
-## Evidence to complete
+## Evidence status
 
-* Source-matched reference and scalar clean-cloud image receipts; no rebuilt
+* Completed source-matched reference and scalar clean-cloud image receipts; no rebuilt
   app is called the previously flashed binary without a matching hash.
-* Installed Arduino/IDF/LovyanGFX audit and targeted Xtensa disassembly.
-* Exact wire-frame parity with HUD on/off, negative oracle and lifecycle tests.
-* Independent target app packages, partition bounds, static DRAM/IRAM/flash,
+* Completed installed Arduino/IDF/LovyanGFX audit and targeted Xtensa disassembly.
+* Passed exact wire-frame parity with HUD on/off, negative oracle and lifecycle tests.
+* Delivered independent target app packages, partition bounds, static DRAM/IRAM/flash,
   declared dynamic storage and supplementary stack-usage objects.
 * Runtime internal/DMA free heap, largest block, stack high-water, service gap
   and all actual board timings remain **NOT MEASURED** unless supplied by a

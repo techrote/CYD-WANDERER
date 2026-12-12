@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "status": "BLOCKED",
+  "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+  "environment": "cyd-cavern-nightwood-lab-mesh-large",
+  "compiler_sizeof": {
+    "magic": 1413959217,
+    "version": 1,
+    "mode": 3,
+    "engine_bytes": 144952,
+    "mode_storage_bytes": 144848,
+    "dma_strip_bytes": 5120,
+    "dma_strip_count": 2,
+    "worker_stack_bytes": 4096,
+    "loop_stack_bytes": 8192,
+    "touch_queue_bytes": 384,
+    "elf_section": ".flash.rodata",
+    "elf_section_flags": 3,
+    "address": 1061203788
+  },
+  "linked_resources": {
+    "format": 1,
+    "elf_sha256": "ac06a5314071337d5873b32850e31a5981b12070761c9be5753c4c16ddd1c235",
+    "target": "classic ESP32 / Xtensa ELF32",
+    "compiler_sizeof": {
+      "magic": 1413959217,
+      "version": 1,
+      "mode": 3,
+      "engine_bytes": 144952,
+      "mode_storage_bytes": 144848,
+      "dma_strip_bytes": 5120,
+      "dma_strip_count": 2,
+      "worker_stack_bytes": 4096,
+      "loop_stack_bytes": 8192,
+      "touch_queue_bytes": 384,
+      "elf_section": ".flash.rodata",
+      "elf_section_flags": 3,
+      "address": 1061203788
+    },
+    "static_dram_bytes": 25480,
+    "iram_sections_bytes": 62803,
+    "startup_game_allocations_bytes": 155192,
+    "explicit_game_dma_and_task_stack_payload_bytes": 167480,
+    "allocated_sections": {
+      ".rtc_noinit": 16,
+      ".iram0.vectors": 1027,
+      ".iram0.text": 61775,
+      ".dram0.data": 17280,
+      ".dram0.bss": 8200,
+      ".flash.appdesc": 256,
+      ".flash.rodata": 139144,
+      ".flash.text": 265239,
+      ".iram0.text_end": 1
+    },
+    "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+    "additional_runtime_costs": [
+      "RTOS task control blocks and worker semaphore",
+      "Arduino/ESP-IDF and peripheral driver allocations",
+      "LovyanGFX SPI DMA descriptors and driver state",
+      "allocator alignment/metadata and maximum simultaneous temporary storage"
+    ],
+    "physical_operations": []
+  },
+  "app_image": {
+    "bytes": 484832,
+    "sha256": "a93cf195d46292fc059bc963ae9160c0dcd6efc5d521e2a4d607c3f1af1a3f1c",
+    "chip_id": 0,
+    "flash_mode": "dio",
+    "flash_mhz": 40,
+    "flash_bytes": 4194304,
+    "entry": 1074277916,
+    "segments": [
+      {
+        "address": 1061158944,
+        "bytes": 139400
+      },
+      {
+        "address": 1073470304,
+        "bytes": 17280
+      },
+      {
+        "address": 1074266112,
+        "bytes": 39904
+      },
+      {
+        "address": 1074593824,
+        "bytes": 265240
+      },
+      {
+        "address": 1074306016,
+        "bytes": 22900
+      }
+    ],
+    "checksums": "PASS"
+  },
+  "mode_admission_limit_bytes": 98304,
+  "excess_mode_bytes": 46544,
+  "explicit_game_dma_and_task_stack_payload_bytes": 167480,
+  "admission_scope": "Predeclared lab mesh policy, separate from original32KiB Longwood budget and not a measured hardware allocation ceiling",
+  "runtime_allocation_or_boot_tested": false,
+  "owner_runnable_package": false,
+  "physical_operations": [],
+  "raw_build_log_sha256": "5581dfd5095afb4d6c28aae2dedbce2a5939687499da7fb431a218ebe174b87f",
+  "compile_database_sha256": "73be30e27d471d23c4c93bc07199312b7709e05bdaf623f1261c40922709d13d"
+}

@@ -12,6 +12,8 @@ BASE = '1e579c617395fd44cb869ee819696d10527cc40b'
 ROLLBACK = 'a02114f434c0633997f4d128970c7a819d7012ba57fdff1765c734e5fb373e56'
 SCALAR = '81a6155bca928dd27bdad1b6d58dd1efcf69da56780d17e37082d927785e93b0'
 PREFIX = 'experiments/voxel-frontiers-003/'
+PROTOCOL_COMMIT = 'ae5675796c3487be1a1ffaa837423f1087fa46f0'
+PROTOCOL_PATH = 'experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md'
 
 
 def sha(data):
@@ -72,6 +74,10 @@ def verify(archive, repo):
         need(sha(data[member])==receipt['outputs'][name], 'Build output mismatch: '+name)
     need(source['physical_operations']==[] and source['physical_acceptance']=='NOT RUN', 'Unsupported physical claim')
     need(source['rollback_original_app_sha256']==ROLLBACK, 'Rollback identity differs')
+    if 'benchmark_contract' in source:
+        protocol=source['benchmark_contract']
+        need(sha(data['BENCHMARK-CONTRACT.md'])==protocol['sha256'], 'Benchmark protocol digest differs')
+        need(git(repo,'show',protocol['commit']+':'+protocol['path'])==data['BENCHMARK-CONTRACT.md'], 'Benchmark protocol is not its pinned Git blob')
     return {'result':'PASS','archive':str(archive),'archive_sha256':sha(Path(archive).read_bytes()),
             'archive_bytes':Path(archive).stat().st_size, 'app':image,'environment':receipt['environment'],
             'commit':source['commit'],'tree':source['tree'],'members':len(names),
@@ -105,10 +111,13 @@ def create(args):
     need(environment.get('environment')==args.environment, 'Expanded build flags missing')
     need(sha(json.dumps(environment,sort_keys=True).encode())==receipt['build_environment_sha256'], 'Build flags digest changed')
     definitions = {value.split('=')[0] for value in environment['expanded_definitions']}
+    # Protocol documentation is pinned separately: A/B/C firmware trees retain
+    # their own source identity while every package receives the stricter common gate.
+    protocol=git(repo,'show',PROTOCOL_COMMIT+':'+PROTOCOL_PATH)
     if 'CAVERN_CRYSTAL_RUN' in definitions:
         scene = 'Crystal Run 023'
         pose_instructions = '''Start at Crystal Run spawn. Use `HJN6` for hard H,
-hybrid geometry, native, range 64; use `HJN7` for range 128. Verify `geometry: 3`,
+hybrid geometry, native, range 64; use `HJN7` for range 128. Verify `geometry_presented: 3`,
 the desired range and `lcd_hz: 40000000`. Use `A` to return to spawn.'''
     elif 'CAVERN_NIGHT_FOREST' in definitions:
         scene = 'ShapeLab Longwood' if 'CAVERN_SHAPE_LAB' in definitions else 'plain Longwood Nightwood'
@@ -123,6 +132,23 @@ two-tap restart menu only when the owner intends that normal in-game restart;
 do not erase NVS to manufacture a benchmark state. Use `N0` for native range 48
 or `N1` for native range 32. Traverse the same lower room and upper walkway,
 then compare steep pitch and turning near the roof using the existing touch controls.'''
+    if 'CAVERN_SURFACE_MESH' in definitions:
+        if 'CAVERN_MESH_SHADE_WORKER' in definitions:
+            worker_instructions='''This image permits joined mesh shading. Confirm
+`worker_ready: true`, `projection_parallel_requested: true` and the mesh record's
+`mesh_projection_worker_count: 1` during completed active frames. Raster/depth
+setup remains on the caller. Use `v` only when changing to an explicitly matched
+serial comparison; confirm the requested flag and actual mesh worker count.'''
+        else:
+            worker_instructions='''This mesh image keeps shading serial, so its
+mesh record must report `mesh_projection_worker_count: 0`. The common requested
+projection flag is not proof of a mesh worker. RGB565 row conversion can still
+use the existing joined row worker.'''
+    else:
+        worker_instructions='''Scalar projection is requested on the existing
+joined worker at boot. Confirm `worker_ready: true` and
+`projection_parallel_last_present: true` for that comparison. Use `v` only when
+changing to a deliberately matched serial comparison.'''
     source = {'format':1,'repository':'https://github.com/techrote/CYD-WANDERER','commit':commit,'tree':tree,
               'source_prefix':PREFIX,'source_sha256':fingerprint(production),'inputs':production,
               'environment':args.environment,'classification':args.classification,'label':args.label,'scene':scene,
@@ -131,6 +157,8 @@ then compare steep pitch and turning near the roof using the existing touch cont
               'partition_layout':partitions,'image_validation':image,'rollback_original_app_sha256':ROLLBACK,
               'physical_scalar_control_sha256':SCALAR,'physical_operations':[],'physical_acceptance':'NOT RUN',
               'image_status':'Compiled, linked and image-format validated. Physical boot/execution NOT RUN.',
+              'host_delivery_tool_sha256':{name:sha((Path(__file__).resolve().parent/name).read_bytes()) for name in ('package_app.py','audit_elf.py','build_target.py')},
+              'benchmark_contract':{'commit':PROTOCOL_COMMIT,'path':PROTOCOL_PATH,'sha256':sha(protocol)},
               'omitted_build_outputs':['bootloader.bin','partitions.bin'],
               'known_save_issue':'Inherited Crystal Run CRY1/CAV3 mismatch remains separate and unchanged; do not alter saves.'}
     text = f'''# {args.label}
@@ -156,15 +184,23 @@ not a factory image and this package grants no flash authorization.
 
 Scene: **{scene}**. Boot comparison settings: fresh native **320×240 landscape**,
 HUDless, 40 MHz, adaptive reuse off. {pose_instructions}
-Verify serial `?` shows 76800 samples, `presented":"native"`, the desired range,
-`surface: 32`, vertex lighting enabled and `lcd_hz: 40000000`. BOOT or `u` toggles HUD;
+Verify serial `?` shows `samples: 76800`, `presented: native`, the desired
+`draw_cells_presented`, `surface_last_present: 32`,
+`vertex_light_last_present: true` and `lcd_hz: 40000000`. BOOT or `u` toggles HUD;
 test both states. Keep the original touch controls for free yaw, pitch,
 forward/reverse, braking and turning near walls.
 Other optional raster modes retain separate labels and must not be combined
 with fresh native frame counts.
 
+Match `corner_cache: true`, `job_rows: 4`, the row-worker setting, banded
+projection, HUD state and the completed-frame settings across A/B arms.
+The Atlas lab target defines `CAVERN_STRATA_DEMO`, so it also requests projection
+sharing at boot. Do not prescribe an unconditional `v` toggle. {worker_instructions}
+
 Follow the lab BENCHMARK-CONTRACT.md for matched ABBA/BAAB poses and the manual
-path. Log projection, conversion, submit, wait, completed interval, input gaps
+path. That protocol is separately pinned to `{PROTOCOL_COMMIT}`; firmware
+source identity remains the commit named above. Log projection, conversion,
+submit, wait, completed interval, input gaps
 and dropped ticks separately; `spi_ownership_us` includes overlapped CPU time.
 It is not wire timing or optical scanout. Keep serial polling cadence identical
 and record every sample including misses. Start at 40 MHz. Only the existing `8`
@@ -201,8 +237,7 @@ compiled storage sizes from unmeasured runtime heap.
             files['diagnostics/'+path.name]=path.read_bytes()
     if (build/'compile_commands.json').exists():
         files['diagnostics/compile_commands.json']=(build/'compile_commands.json').read_bytes()
-    contract=repo/'experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md'
-    if contract.exists():files['BENCHMARK-CONTRACT.md']=contract.read_bytes()
+    files['BENCHMARK-CONTRACT.md']=protocol
     for path in (repo/PREFIX/'vendor/notices').glob('*'):
         if path.is_file():
             files['licenses/'+path.name]=path.read_bytes()

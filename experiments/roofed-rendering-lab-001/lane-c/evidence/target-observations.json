@@ -1,0 +1,1573 @@
+{
+  "format": 1,
+  "status": "STATIC TARGET OBSERVATIONS ONLY",
+  "manifest_sha256": "3251eceee742a2a1d7b2f29784563d5abacc1ea72cd045f85610774e3581663c",
+  "targets": {
+    "roofed-atlas-reference-ae56757": {
+      "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "environment": "cyd-cavern-atlas-lab-reference",
+      "app_sha256": "bb6ab6fefa314fb34063f2d502dc9fe3707ff0f199a106da8fe9ab70c708db53",
+      "app_bytes": 490272,
+      "elf_sha256": "78bef3552dd0e3efb819caf05800790136153d3d7d4ffcccdcc738fdd152ba84",
+      "type_sizes": {
+        "Cavern": [
+          28240
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          28340
+        ]
+      },
+      "static_dram_bytes": 25488,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 28340,
+        "mode_storage_bytes": 28240,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217452
+      },
+      "explicit_game_dma_stack_bytes": 50868,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 599,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 14,
+          "stack_relative_store_instructions": 26,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 3166,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 118,
+          "stack_relative_store_instructions": 59,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$20": {
+          "linked_bytes": 2069,
+          "entry_stack_frame_bytes": 240,
+          "stack_relative_load_instructions": 108,
+          "stack_relative_store_instructions": 118,
+          "float_divide_helper_call_sites": 9
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 1110,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 46,
+          "stack_relative_store_instructions": 41,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 360,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 12,
+          "stack_relative_store_instructions": 15,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 479,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "roofed-atlas-empty-prefix-657a3ad": {
+      "commit": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+      "environment": "cyd-cavern-atlas-lab-empty",
+      "app_sha256": "d826a1f218547e7b21bbb5220dd2834ef02127962ce05d941b0c99f5472b5d2f",
+      "app_bytes": 492096,
+      "elf_sha256": "fd0aa3df5c185b16af1036f587f731cce2d7f70cf7995bfd8669ecaea0f3a0c6",
+      "type_sizes": {
+        "Cavern": [
+          28252
+        ],
+        "RayOrigin": [
+          68
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          156
+        ],
+        "Session": [
+          28352
+        ]
+      },
+      "static_dram_bytes": 25488,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 28352,
+        "mode_storage_bytes": 28252,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217740
+      },
+      "explicit_game_dma_stack_bytes": 50880,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 836,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 23,
+          "stack_relative_store_instructions": 26,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 3162,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 118,
+          "stack_relative_store_instructions": 59,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$20": {
+          "linked_bytes": 2123,
+          "entry_stack_frame_bytes": 256,
+          "stack_relative_load_instructions": 111,
+          "stack_relative_store_instructions": 123,
+          "float_divide_helper_call_sites": 9
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 2088,
+          "entry_stack_frame_bytes": 320,
+          "stack_relative_load_instructions": 132,
+          "stack_relative_store_instructions": 80,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 395,
+          "entry_stack_frame_bytes": 240,
+          "stack_relative_load_instructions": 21,
+          "stack_relative_store_instructions": 16,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 479,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "crystal-run-empty-prefix-657a3ad": {
+      "commit": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+      "environment": "cyd-cavern-crystal-run-lab-empty",
+      "app_sha256": "d63b3fae0c5e54519e59bccba32dff44b2c42508c4d8eb423a6b7547c063c8d8",
+      "app_bytes": 476512,
+      "elf_sha256": "d5d8e2d585dc704a8c413a95272319f4303f3ce725de3073cf9ca2c1039e656a",
+      "type_sizes": {
+        "Cavern": [
+          32432
+        ],
+        "RayOrigin": [
+          68
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          156
+        ],
+        "Session": [
+          32532
+        ]
+      },
+      "static_dram_bytes": 25520,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 32532,
+        "mode_storage_bytes": 32432,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061204028
+      },
+      "explicit_game_dma_stack_bytes": 55060,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 1453,
+          "entry_stack_frame_bytes": 192,
+          "stack_relative_load_instructions": 90,
+          "stack_relative_store_instructions": 68,
+          "float_divide_helper_call_sites": 2
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 2894,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 108,
+          "stack_relative_store_instructions": 56,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29": {
+          "linked_bytes": 2158,
+          "entry_stack_frame_bytes": 288,
+          "stack_relative_load_instructions": 115,
+          "stack_relative_store_instructions": 112,
+          "float_divide_helper_call_sites": 10
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 2030,
+          "entry_stack_frame_bytes": 320,
+          "stack_relative_load_instructions": 122,
+          "stack_relative_store_instructions": 75,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 384,
+          "entry_stack_frame_bytes": 240,
+          "stack_relative_load_instructions": 22,
+          "stack_relative_store_instructions": 16,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 481,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "roofed-atlas-scalar-ae56757": {
+      "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "environment": "cyd-cavern-atlas-lab-scalar",
+      "app_sha256": "893f1ca8b88f567ed239058b098519e92c760d50d52539734b392fc043114844",
+      "app_bytes": 490320,
+      "elf_sha256": "2acf2dd05e7c65d0c5e1bd61a0281bc327394aab72eb9d203156f0655aecfa40",
+      "type_sizes": {
+        "Cavern": [
+          28240
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          28340
+        ]
+      },
+      "static_dram_bytes": 25488,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 28340,
+        "mode_storage_bytes": 28240,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217492
+      },
+      "explicit_game_dma_stack_bytes": 50868,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 599,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 14,
+          "stack_relative_store_instructions": 26,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 3166,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 118,
+          "stack_relative_store_instructions": 59,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$20": {
+          "linked_bytes": 2069,
+          "entry_stack_frame_bytes": 240,
+          "stack_relative_load_instructions": 108,
+          "stack_relative_store_instructions": 118,
+          "float_divide_helper_call_sites": 9
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 1110,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 46,
+          "stack_relative_store_instructions": 41,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 360,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 12,
+          "stack_relative_store_instructions": 15,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 479,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "plain-longwood-empty-prefix-657a3ad": {
+      "commit": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+      "environment": "cyd-cavern-nightwood-lab-empty",
+      "app_sha256": "f9fa1aa98c60c3330cea2d79f4451d24964b323561a2f712da40c1ce293947ea",
+      "app_bytes": 471152,
+      "elf_sha256": "84c9a0f23f14b93dd23f776219326c8b6b28fa81fce2df7cc0f695bb5fb05e8b",
+      "type_sizes": {
+        "Cavern": [
+          31088
+        ],
+        "RayOrigin": [
+          68
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          156
+        ],
+        "Session": [
+          31188
+        ]
+      },
+      "static_dram_bytes": 25480,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 31188,
+        "mode_storage_bytes": 31088,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203576
+      },
+      "explicit_game_dma_stack_bytes": 53716,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 1062,
+          "entry_stack_frame_bytes": 112,
+          "stack_relative_load_instructions": 52,
+          "stack_relative_store_instructions": 40,
+          "float_divide_helper_call_sites": 2
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 3006,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 111,
+          "stack_relative_store_instructions": 57,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$27": {
+          "linked_bytes": 2211,
+          "entry_stack_frame_bytes": 256,
+          "stack_relative_load_instructions": 113,
+          "stack_relative_store_instructions": 120,
+          "float_divide_helper_call_sites": 10
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 2002,
+          "entry_stack_frame_bytes": 320,
+          "stack_relative_load_instructions": 119,
+          "stack_relative_store_instructions": 73,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 387,
+          "entry_stack_frame_bytes": 240,
+          "stack_relative_load_instructions": 22,
+          "stack_relative_store_instructions": 16,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 479,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "crystal-run-reference-ae56757": {
+      "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "environment": "cyd-cavern-crystal-run-lab-reference",
+      "app_sha256": "0966f0f1d8501c4be9b26b8fc302193a37bb4334ee4686f5de9ffdc421568103",
+      "app_bytes": 474688,
+      "elf_sha256": "11bcb1245eb1b6b0d5ccf1e20b81e21307c49b8da620afdeeb620049b62023ae",
+      "type_sizes": {
+        "Cavern": [
+          32420
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          32520
+        ]
+      },
+      "static_dram_bytes": 25520,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 32520,
+        "mode_storage_bytes": 32420,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203740
+      },
+      "explicit_game_dma_stack_bytes": 55048,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 995,
+          "entry_stack_frame_bytes": 224,
+          "stack_relative_load_instructions": 56,
+          "stack_relative_store_instructions": 59,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 2890,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 108,
+          "stack_relative_store_instructions": 56,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29": {
+          "linked_bytes": 2133,
+          "entry_stack_frame_bytes": 288,
+          "stack_relative_load_instructions": 112,
+          "stack_relative_store_instructions": 107,
+          "float_divide_helper_call_sites": 10
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 1067,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 46,
+          "stack_relative_store_instructions": 27,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 360,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 14,
+          "stack_relative_store_instructions": 15,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 483,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "crystal-run-mesh-joined-f0a900e": {
+      "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "environment": "cyd-cavern-crystal-run-lab-mesh-parallel",
+      "app_sha256": "7d1af0e7dc58f9d300b9f1281d88c6162ca59296064923322bf1d721a5eef728",
+      "app_bytes": 491904,
+      "elf_sha256": "5231dc1874a58278a926d149dad5ec2cc2185d6cf23c6e812fdce61faa2d17b9",
+      "type_sizes": {
+        "Cavern": [
+          84752
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          128
+        ],
+        "MeshStats": [
+          96
+        ],
+        "Session": [
+          84856
+        ]
+      },
+      "static_dram_bytes": 25520,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 84856,
+        "mode_storage_bytes": 84752,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061204200
+      },
+      "explicit_game_dma_stack_bytes": 107384,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 971,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 51,
+          "stack_relative_store_instructions": 58,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 2894,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 108,
+          "stack_relative_store_instructions": 56,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$35": {
+          "linked_bytes": 2133,
+          "entry_stack_frame_bytes": 288,
+          "stack_relative_load_instructions": 112,
+          "stack_relative_store_instructions": 107,
+          "float_divide_helper_call_sites": 10
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 487,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 1175,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 45,
+          "stack_relative_store_instructions": 26,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::meshHitResolved(tangents::cavern::mesh::Face const&, unsigned char, float, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 275,
+          "entry_stack_frame_bytes": 64,
+          "stack_relative_load_instructions": 6,
+          "stack_relative_store_instructions": 6,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::meshShade(tangents::cavern::Cavern::RayHit const&, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 520,
+          "entry_stack_frame_bytes": 64,
+          "stack_relative_load_instructions": 4,
+          "stack_relative_store_instructions": 11,
+          "float_divide_helper_call_sites": 2
+        },
+        "tangents::cavern::Cavern::projectMesh(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#4}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 873,
+          "entry_stack_frame_bytes": 320,
+          "stack_relative_load_instructions": 42,
+          "stack_relative_store_instructions": 59,
+          "float_divide_helper_call_sites": 5
+        },
+        "tangents::cavern::Cavern::projectMesh(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 6346,
+          "entry_stack_frame_bytes": 800,
+          "stack_relative_load_instructions": 347,
+          "stack_relative_store_instructions": 242,
+          "float_divide_helper_call_sites": 25
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 403,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 10,
+          "stack_relative_store_instructions": 14,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "crystal-run-scalar-ae56757": {
+      "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "environment": "cyd-cavern-crystal-run-lab-scalar",
+      "app_sha256": "917f66a92f8e0d21d1b7b1be27480f109079ed1a01ad13f214e55c89f54d8114",
+      "app_bytes": 474832,
+      "elf_sha256": "7125015d923ce840541a94dc4bf40742fef5b08a1fc8e931298c7c359eb955c3",
+      "type_sizes": {
+        "Cavern": [
+          32420
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          32520
+        ]
+      },
+      "static_dram_bytes": 25520,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 32520,
+        "mode_storage_bytes": 32420,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203780
+      },
+      "explicit_game_dma_stack_bytes": 55048,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 1101,
+          "entry_stack_frame_bytes": 192,
+          "stack_relative_load_instructions": 71,
+          "stack_relative_store_instructions": 64,
+          "float_divide_helper_call_sites": 2
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 2890,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 108,
+          "stack_relative_store_instructions": 56,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29": {
+          "linked_bytes": 2133,
+          "entry_stack_frame_bytes": 288,
+          "stack_relative_load_instructions": 112,
+          "stack_relative_store_instructions": 107,
+          "float_divide_helper_call_sites": 10
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 1067,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 46,
+          "stack_relative_store_instructions": 27,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 360,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 14,
+          "stack_relative_store_instructions": 15,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 483,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      },
+      "inlined_wire_scene_adapter": {
+        "symbol": "(anonymous namespace)::Scene::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const",
+        "linked_bytes": 24,
+        "entry_stack_frame_bytes": 32,
+        "scope": "The wire row wrapper is inlined here; native/HUD guards choose palette gather or ordinary conversion followed by inline swap."
+      }
+    },
+    "roofed-atlas-mesh-joined-f0a900e": {
+      "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "environment": "cyd-cavern-atlas-lab-mesh-parallel",
+      "app_sha256": "259aface44fa30f99630ea5cfc8066d363af3448439e2e044d0cfa6b37f151eb",
+      "app_bytes": 506624,
+      "elf_sha256": "b7822e522d2f4526df36734cf28ee74cf8a302a89798d0e9a42d32456668751e",
+      "type_sizes": {
+        "Cavern": [
+          80568
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          128
+        ],
+        "MeshStats": [
+          96
+        ],
+        "Session": [
+          80672
+        ]
+      },
+      "static_dram_bytes": 25488,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 80672,
+        "mode_storage_bytes": 80568,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217912
+      },
+      "explicit_game_dma_stack_bytes": 103200,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 599,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 14,
+          "stack_relative_store_instructions": 26,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 3162,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 118,
+          "stack_relative_store_instructions": 59,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$27": {
+          "linked_bytes": 2069,
+          "entry_stack_frame_bytes": 240,
+          "stack_relative_load_instructions": 108,
+          "stack_relative_store_instructions": 118,
+          "float_divide_helper_call_sites": 9
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 479,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 1183,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 41,
+          "stack_relative_store_instructions": 25,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::meshHitResolved(tangents::cavern::mesh::Face const&, unsigned char, float, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 301,
+          "entry_stack_frame_bytes": 80,
+          "stack_relative_load_instructions": 8,
+          "stack_relative_store_instructions": 6,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::meshShade(tangents::cavern::Cavern::RayHit const&, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 353,
+          "entry_stack_frame_bytes": 48,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 7,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::projectMesh(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#4}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 865,
+          "entry_stack_frame_bytes": 288,
+          "stack_relative_load_instructions": 43,
+          "stack_relative_store_instructions": 60,
+          "float_divide_helper_call_sites": 5
+        },
+        "tangents::cavern::Cavern::projectMesh(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 6330,
+          "entry_stack_frame_bytes": 768,
+          "stack_relative_load_instructions": 358,
+          "stack_relative_store_instructions": 258,
+          "float_divide_helper_call_sites": 25
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 403,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 10,
+          "stack_relative_store_instructions": 14,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "plain-longwood-scalar-ae56757": {
+      "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "environment": "cyd-cavern-nightwood-lab-scalar",
+      "app_sha256": "4edfcd5da18523e382c71064c0c6d25516ba601b4e7896c59a26cdcfd7ab9704",
+      "app_bytes": 469360,
+      "elf_sha256": "69c4ac66eebd787690367c46e5337a6ef9d7ddcc7cd1d01221569f274a00d104",
+      "type_sizes": {
+        "Cavern": [
+          31076
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          31176
+        ]
+      },
+      "static_dram_bytes": 25480,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 31176,
+        "mode_storage_bytes": 31076,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203328
+      },
+      "explicit_game_dma_stack_bytes": 53704,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 723,
+          "entry_stack_frame_bytes": 112,
+          "stack_relative_load_instructions": 28,
+          "stack_relative_store_instructions": 34,
+          "float_divide_helper_call_sites": 2
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 3010,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 111,
+          "stack_relative_store_instructions": 57,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$27": {
+          "linked_bytes": 2157,
+          "entry_stack_frame_bytes": 240,
+          "stack_relative_load_instructions": 110,
+          "stack_relative_store_instructions": 115,
+          "float_divide_helper_call_sites": 10
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 1035,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 44,
+          "stack_relative_store_instructions": 25,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 360,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 14,
+          "stack_relative_store_instructions": 15,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 479,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "crystal-run-mesh-serial-f0a900e": {
+      "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "environment": "cyd-cavern-crystal-run-lab-mesh",
+      "app_sha256": "752fd1d408193d473d559186158e45d9098b8b3e8bcbf928c6544d0c970158a9",
+      "app_bytes": 490912,
+      "elf_sha256": "7380e308fc45a85f97fa535ad3984dda160887df5c7b131024374a21c69f8ca2",
+      "type_sizes": {
+        "Cavern": [
+          84752
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          128
+        ],
+        "MeshStats": [
+          96
+        ],
+        "Session": [
+          84856
+        ]
+      },
+      "static_dram_bytes": 25520,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 84856,
+        "mode_storage_bytes": 84752,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061204200
+      },
+      "explicit_game_dma_stack_bytes": 107384,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 971,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 51,
+          "stack_relative_store_instructions": 58,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 2894,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 108,
+          "stack_relative_store_instructions": 56,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$35": {
+          "linked_bytes": 2133,
+          "entry_stack_frame_bytes": 288,
+          "stack_relative_load_instructions": 112,
+          "stack_relative_store_instructions": 107,
+          "float_divide_helper_call_sites": 10
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 487,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 1175,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 45,
+          "stack_relative_store_instructions": 26,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::meshHitResolved(tangents::cavern::mesh::Face const&, unsigned char, float, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 275,
+          "entry_stack_frame_bytes": 64,
+          "stack_relative_load_instructions": 6,
+          "stack_relative_store_instructions": 6,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::meshShade(tangents::cavern::Cavern::RayHit const&, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 520,
+          "entry_stack_frame_bytes": 64,
+          "stack_relative_load_instructions": 4,
+          "stack_relative_store_instructions": 11,
+          "float_divide_helper_call_sites": 2
+        },
+        "tangents::cavern::Cavern::projectMesh(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 6307,
+          "entry_stack_frame_bytes": 784,
+          "stack_relative_load_instructions": 353,
+          "stack_relative_store_instructions": 239,
+          "float_divide_helper_call_sites": 25
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 403,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 10,
+          "stack_relative_store_instructions": 14,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "crystal-run-wire-palette-e053343": {
+      "commit": "e0533435150362255e721330062f19efa1e47e6b",
+      "environment": "cyd-cavern-crystal-run-wire",
+      "app_sha256": "83e069fcd42d4193705f83869de019a48ae375a2de896d8c774de7f698096ff1",
+      "app_bytes": 476912,
+      "elf_sha256": "dcbd606163c905d85d081d3a4b35e551d3709e33aac342d140c2db17d2abcdc1",
+      "type_sizes": {
+        "Cavern": [
+          33444
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          33544
+        ]
+      },
+      "static_dram_bytes": 25544,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 33544,
+        "mode_storage_bytes": 33444,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203944
+      },
+      "explicit_game_dma_stack_bytes": 56072,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 1101,
+          "entry_stack_frame_bytes": 192,
+          "stack_relative_load_instructions": 71,
+          "stack_relative_store_instructions": 64,
+          "float_divide_helper_call_sites": 2
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 2890,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 108,
+          "stack_relative_store_instructions": 56,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29": {
+          "linked_bytes": 2133,
+          "entry_stack_frame_bytes": 288,
+          "stack_relative_load_instructions": 112,
+          "stack_relative_store_instructions": 107,
+          "float_divide_helper_call_sites": 10
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 1155,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 45,
+          "stack_relative_store_instructions": 27,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 380,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 10,
+          "stack_relative_store_instructions": 14,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*, bool) const": {
+          "linked_bytes": 501,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 346,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 4,
+          "stack_relative_store_instructions": 16,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      },
+      "inlined_wire_scene_adapter": {
+        "symbol": "(anonymous namespace)::Scene::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const",
+        "linked_bytes": 228,
+        "entry_stack_frame_bytes": 32,
+        "scope": "The wire row wrapper is inlined here; native/HUD guards choose palette gather or ordinary conversion followed by inline swap."
+      }
+    },
+    "roofed-atlas-mesh-serial-f0a900e": {
+      "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "environment": "cyd-cavern-atlas-lab-mesh",
+      "app_sha256": "b9b324db4d592ddcde6ef00031009cd887d75a7f7b5d3661b17466ae71d9aabb",
+      "app_bytes": 505680,
+      "elf_sha256": "98e659f9b025d5332badfe5923ff2f727389724f846e30840c5f6c88c9c09dfb",
+      "type_sizes": {
+        "Cavern": [
+          80568
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          128
+        ],
+        "MeshStats": [
+          96
+        ],
+        "Session": [
+          80672
+        ]
+      },
+      "static_dram_bytes": 25488,
+      "iram_bytes": 62803,
+      "storage": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 80672,
+        "mode_storage_bytes": 80568,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217912
+      },
+      "explicit_game_dma_stack_bytes": 103200,
+      "functions": {
+        "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+          "linked_bytes": 599,
+          "entry_stack_frame_bytes": 176,
+          "stack_relative_load_instructions": 14,
+          "stack_relative_store_instructions": 26,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+          "linked_bytes": 3162,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 118,
+          "stack_relative_store_instructions": 59,
+          "float_divide_helper_call_sites": 0
+        },
+        "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$27": {
+          "linked_bytes": 2069,
+          "entry_stack_frame_bytes": 240,
+          "stack_relative_load_instructions": 108,
+          "stack_relative_store_instructions": 118,
+          "float_divide_helper_call_sites": 9
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+          "linked_bytes": 14,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+          "linked_bytes": 479,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+          "linked_bytes": 1183,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 41,
+          "stack_relative_store_instructions": 25,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::meshHitResolved(tangents::cavern::mesh::Face const&, unsigned char, float, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 301,
+          "entry_stack_frame_bytes": 80,
+          "stack_relative_load_instructions": 8,
+          "stack_relative_store_instructions": 6,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::meshShade(tangents::cavern::Cavern::RayHit const&, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 353,
+          "entry_stack_frame_bytes": 48,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 7,
+          "float_divide_helper_call_sites": 1
+        },
+        "tangents::cavern::Cavern::projectMesh(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 6274,
+          "entry_stack_frame_bytes": 752,
+          "stack_relative_load_instructions": 364,
+          "stack_relative_store_instructions": 255,
+          "float_divide_helper_call_sites": 25
+        },
+        "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 403,
+          "entry_stack_frame_bytes": 208,
+          "stack_relative_load_instructions": 10,
+          "stack_relative_store_instructions": 14,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+          "linked_bytes": 345,
+          "entry_stack_frame_bytes": 160,
+          "stack_relative_load_instructions": 9,
+          "stack_relative_store_instructions": 17,
+          "float_divide_helper_call_sites": 0
+        },
+        "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+          "linked_bytes": 39,
+          "entry_stack_frame_bytes": 32,
+          "stack_relative_load_instructions": 0,
+          "stack_relative_store_instructions": 0,
+          "float_divide_helper_call_sites": 0
+        }
+      }
+    },
+    "mesh-initial-50fab81": {
+      "commit": "50fab8199ecf1f9d7e67d304bd61b671d72048c7",
+      "elf_sha256": "56f8fcae0299b55d11a4aeda9c92c776198a644b8d06bceb69f3847aa8e9a344",
+      "inc_in_embedded_source_inventory": false,
+      "scope": "Historical linked instruction evidence; not a final source-matched control. Initial50fab receipt predates the included-source inventory correction.",
+      "functions": {
+        "tangents::cavern::Cavern::meshPixelHit(tangents::cavern::Cavern::Projection const&, unsigned int, unsigned int) const": {
+          "linked_bytes": 523,
+          "entry_stack_frame_bytes": 128,
+          "float_divide_helper_call_sites": 4
+        },
+        "tangents::cavern::Cavern::meshShade(tangents::cavern::Cavern::RayHit const&, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 524,
+          "entry_stack_frame_bytes": 64,
+          "float_divide_helper_call_sites": 2
+        },
+        "tangents::cavern::Cavern::projectMesh(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 5683,
+          "entry_stack_frame_bytes": 736,
+          "float_divide_helper_call_sites": 22
+        }
+      }
+    },
+    "mesh-serial-c62a30a": {
+      "commit": "c62a30a70f0056e81139533f0137b473a11d7735",
+      "elf_sha256": "1f85150471019845965a20afa2c20f1b53b17f4f49ffb785d80c31d12200df61",
+      "inc_in_embedded_source_inventory": true,
+      "scope": "Historical linked instruction evidence; not a final source-matched control. Initial50fab receipt predates the included-source inventory correction.",
+      "functions": {
+        "tangents::cavern::Cavern::meshHitResolved(tangents::cavern::mesh::Face const&, unsigned char, float, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 275,
+          "entry_stack_frame_bytes": 64,
+          "float_divide_helper_call_sites": 0
+        },
+        "tangents::cavern::Cavern::meshShade(tangents::cavern::Cavern::RayHit const&, float, float, float, tangents::cavern::Cavern::Projection const&) const": {
+          "linked_bytes": 520,
+          "entry_stack_frame_bytes": 64,
+          "float_divide_helper_call_sites": 2
+        },
+        "tangents::cavern::Cavern::projectMesh(tangents::cavern::Cavern::Projection&, unsigned int)": {
+          "linked_bytes": 6372,
+          "entry_stack_frame_bytes": 800,
+          "float_divide_helper_call_sites": 25
+        }
+      }
+    }
+  },
+  "limits": [
+    "No device timing, cycle count, transitive stack maximum or runtime high-water is inferred.",
+    "Stack-relative instructions include locals and arguments; they are not all register spills or per-ray traffic.",
+    "Static helper call-site counts do not count dynamic divisions.",
+    "__divsf3 is a libgcc helper using Xtensa single-precision FPU instructions; the actual body is in every sealed target audit."
+  ],
+  "prepared_coordinate_predecessor": "d3671e89684f48d87207556880b4f725dd112cca already studies an independent160-float/640-byte flash U-table and a1,280-byte per-Projection columns variant. Native320 would double the table to1,280 bytes and requires matched controls; it is not a new implementation in this lab."
+}

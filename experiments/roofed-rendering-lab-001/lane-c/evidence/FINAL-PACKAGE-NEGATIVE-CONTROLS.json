@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "result": "PASS",
+  "positive_archive_sha256": "5c6fe8f8f9674f7d47d08a209eca773bb7320569b2555aefbd2109b7de9022e0",
+  "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+  "environment": "cyd-cavern-crystal-run-lab-mesh-parallel",
+  "tests": [
+    {
+      "case": "corrupt-app-payload",
+      "expected_rejection": "XOR checksum",
+      "observed": "ESP XOR checksum mismatch: lab application",
+      "result": "PASS"
+    },
+    {
+      "case": "different-elf",
+      "expected_rejection": "App and ELF differ",
+      "observed": "App and ELF differ",
+      "result": "PASS"
+    },
+    {
+      "case": "extra-binary",
+      "expected_rejection": "Package is not app-only",
+      "observed": "Package is not app-only",
+      "result": "PASS"
+    },
+    {
+      "case": "changed-source-blob",
+      "expected_rejection": "Source blob mismatch",
+      "observed": "Source blob mismatch: cavern/cavern.cpp",
+      "result": "PASS"
+    },
+    {
+      "case": "changed-flags",
+      "expected_rejection": "Expanded build flags digest differs",
+      "observed": "Expanded build flags digest differs",
+      "result": "PASS"
+    },
+    {
+      "case": "duplicate-member",
+      "expected_rejection": "Duplicate ZIP member",
+      "observed": "Duplicate ZIP member",
+      "result": "PASS"
+    },
+    {
+      "case": "unsafe-member",
+      "expected_rejection": "Unsafe archive member",
+      "observed": "Unsafe archive member",
+      "result": "PASS"
+    },
+    {
+      "case": "changed-protocol",
+      "expected_rejection": "Benchmark protocol is not its pinned Git blob",
+      "observed": "Benchmark protocol is not its pinned Git blob",
+      "result": "PASS"
+    },
+    {
+      "case": "changed-mesh-include",
+      "expected_rejection": "Source blob mismatch: cavern/mesh_backend.inc",
+      "observed": "Source blob mismatch: cavern/mesh_backend.inc",
+      "result": "PASS"
+    }
+  ],
+  "outer_hashes_refreshed": true,
+  "source_checkout_mutated": false,
+  "physical_operations": []
+}
