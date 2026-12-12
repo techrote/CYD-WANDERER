@@ -323,6 +323,11 @@ void status() {
   for(unsigned i=0;i<tangents::cavern::raylab::Phases;++i)Serial.printf("%s%llu",i?",":"",(unsigned long long)cost.ticks[i]);
   Serial.println("]}");
 #endif
+#if defined(CAVERN_LAB_FIXED_DDA)
+  Serial.printf("{\"type\":\"roofed-lab002-dda\",\"classification\":\"approximate-fixed-suffix\",\"fraction_bits\":%u}\n",unsigned(CAVERN_LAB_FIXED_DDA));
+#elif defined(CAVERN_LAB_MIXED_DDA)
+  Serial.println("{\"type\":\"roofed-lab002-dda\",\"classification\":\"exact-mixed-candidate\",\"fraction_bits\":16}");
+#endif
   Serial.printf("{\"type\":\"cavern-strip-profile\",\"projection_banded_requested\":%s,\"projection_banded_last_present\":%s,\"projection_strips\":%u,\"present_includes_projection\":%s,\"present_service_gap_us\":%llu}\n",
     bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips,
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);

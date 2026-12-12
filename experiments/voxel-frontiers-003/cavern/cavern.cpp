@@ -531,6 +531,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   phase.mark(raylab::Suffix);
 #endif
   int index=cell[2]*SizeX+cell[0];
+#if defined(CAVERN_LAB_FIXED_DDA)
+  raylab::FixedTimes<CAVERN_LAB_FIXED_DDA> fixed;
+#endif
   const auto fill=[&](uint8_t material,float t)->bool{
    if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material)){
 #if defined(CAVERN_LAB_COST)
@@ -538,7 +541,11 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
     raylab::Scope shape(cost,raylab::Shape);
 #endif
     return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
-                     origin.cell[2]+origin.low[2],dx,row.dy,dz,t,std::min({nx,ny,nz,limitDepth}),mode,checks);
+                     origin.cell[2]+origin.low[2],dx,row.dy,dz,t,
+#if defined(CAVERN_LAB_FIXED_DDA)
+                     fixed.active?fixed.leave(limitDepth):
+#endif
+                     std::min({nx,ny,nz,limitDepth}),mode,checks);
    }
    hit.hit=true;hit.material=material;hit.x=RayCell(cell[0]);hit.y=RayCell(cell[1]);hit.z=RayCell(cell[2]);hit.distance=t;return true;
   };
@@ -587,13 +594,43 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_LAB_COST)
   phase.mark(raylab::Suffix);
 #endif
+#if defined(CAVERN_LAB_FIXED_DDA)
+  // Approximate suffix: integer-only event ordering, increments and range
+  // test. Float conversion only at occupied cells and shaped boundaries.
+  fixed.begin(nx,ny,nz,tx,ty,tz);
+  const auto qLimit=fixed.encode(limitDepth);
+  for(;count<MaxSteps;++count){
+   const unsigned axis=fixed.axis();const auto event=fixed.next[axis];
+   if(event>qLimit)break;
+   bool inside;
+   if(axis==0){cell[0]+=sx;index+=sx;inside=unsigned(cell[0])<SizeX;}
+   else if(axis==1){cell[1]+=sy;inside=unsigned(cell[1])<SizeY;}
+   else{cell[2]+=sz;index+=sz*SizeX;inside=unsigned(cell[2])<SizeZ;}
+   fixed.advance(axis);hit.steps=uint8_t(count+1);
+   if(!inside)return hit;
+   const uint8_t value=columnMaterial(unsigned(index),cell[1]);
+   if(value){hit.axis=uint8_t(axis);if(fill(value,fixed.decode(event)))return hit;hit.axis=0;}
+  }
+#else
+#if defined(CAVERN_LAB_MIXED_DDA)
+  raylab::MixedTimes mixed;mixed.begin(nx,ny,nz);
+#endif
   for(;count<MaxSteps;++count){
    unsigned axis;float distance;bool inside;
    // Exactly equivalent to nx<ny?(nx<nz?0:2):(ny<nz?1:2).
+#if defined(CAVERN_LAB_MIXED_DDA)
+   const unsigned selected=mixed.axis(nx,ny,nz);
+   if(selected==0){
+#else
    if(nx<ny&&nx<nz){
+#endif
     axis=0;distance=nx;if(distance>limitDepth)break;
     cell[0]+=sx;index+=sx;nx+=tx;inside=unsigned(cell[0])<SizeX;
+#if defined(CAVERN_LAB_MIXED_DDA)
+   }else if(selected==1){
+#else
    }else if(!(nx<ny)&&ny<nz){
+#endif
     axis=1;distance=ny;if(distance>limitDepth)break;
     cell[1]+=sy;
 #if defined(CAVERN_LAB_SHARED_Y)
@@ -606,6 +643,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
     axis=2;distance=nz;if(distance>limitDepth)break;
     cell[2]+=sz;index+=sz*SizeX;nz+=tz;inside=unsigned(cell[2])<SizeZ;
    }
+#if defined(CAVERN_LAB_MIXED_DDA)
+   mixed.refresh(axis,axis==0?nx:axis==1?ny:nz);
+#endif
    hit.steps=uint8_t(count+1);
    if(!inside)return hit;
 #if defined(CAVERN_LAB_COST)
@@ -614,6 +654,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    const uint8_t value=columnMaterial(unsigned(index),cell[1]);
    if(value){hit.axis=uint8_t(axis);if(fill(value,distance))return hit;hit.axis=0;}
   }
+#endif // integer-only approximate / exact float or mixed suffix
   return hit;
  }
 #endif
@@ -644,6 +685,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  int index=((LongForest?0:cell[1]*SizeZ)+cell[2])*SizeX+cell[0];
  const int increment[3]={step[0],LongForest?0:step[1]*SizeX*SizeZ,step[2]*SizeX};
  const unsigned limit[3]={SizeX,SizeY,SizeZ};
+#if defined(CAVERN_LAB_FIXED_DDA)
+ raylab::FixedTimes<CAVERN_LAB_FIXED_DDA> fixed;
+#endif
  const auto fill=[&](uint8_t material,float t){
   if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material)){
 #if defined(CAVERN_LAB_COST)
@@ -651,7 +695,11 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    raylab::Scope shape(cost,raylab::Shape);
 #endif
    return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
-                    origin.cell[2]+origin.low[2],dx,row.dy,dz,t,std::min({next[0],next[1],next[2],limitDepth}),mode,checks);
+                    origin.cell[2]+origin.low[2],dx,row.dy,dz,t,
+#if defined(CAVERN_LAB_FIXED_DDA)
+                    fixed.active?fixed.leave(limitDepth):
+#endif
+                    std::min({next[0],next[1],next[2],limitDepth}),mode,checks);
   }
   hit.hit=true;hit.material=material;hit.x=RayCell(cell[0]);hit.y=RayCell(cell[1]);hit.z=RayCell(cell[2]);hit.distance=t;return true;
  };
@@ -700,8 +748,28 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_LAB_COST)
  phase.mark(raylab::Suffix);
 #endif
+#if defined(CAVERN_LAB_FIXED_DDA)
+ fixed.begin(next[0],next[1],next[2],delta[0],delta[1],delta[2]);
+ const auto qLimit=fixed.encode(limitDepth);
  for(;count<MaxSteps;++count){
+  const unsigned axis=fixed.axis();const auto event=fixed.next[axis];
+  if(event>qLimit)break;
+  cell[axis]+=step[axis];index+=increment[axis];fixed.advance(axis);hit.steps=uint8_t(count+1);
+  if constexpr(NightForest){if(unsigned(cell[axis])>=limit[axis])return hit;}
+  const uint8_t value=LongForest?columnMaterial(unsigned(index),cell[1]):
+    unsigned(cell[axis])>=limit[axis]?1:uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
+  if(value){hit.axis=uint8_t(axis);if(fill(value,fixed.decode(event)))return hit;hit.axis=0;}
+ }
+#else
+#if defined(CAVERN_LAB_MIXED_DDA)
+ raylab::MixedTimes mixed;mixed.begin(next[0],next[1],next[2]);
+#endif
+ for(;count<MaxSteps;++count){
+#if defined(CAVERN_LAB_MIXED_DDA)
+  const unsigned axis=mixed.axis(next[0],next[1],next[2]);
+#else
   const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
+#endif
   const float distance=next[axis];if(distance>limitDepth)break;
   cell[axis]+=step[axis];index+=increment[axis];
 #if defined(CAVERN_LAB_SHARED_Y)
@@ -709,6 +777,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   else
 #endif
   next[axis]+=delta[axis];
+#if defined(CAVERN_LAB_MIXED_DDA)
+  mixed.refresh(axis,next[axis]);
+#endif
   hit.steps=uint8_t(count+1);
   if constexpr(NightForest){if(unsigned(cell[axis])>=limit[axis])return hit;}
 #if defined(CAVERN_LAB_COST)
@@ -717,7 +788,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   const uint8_t value=LongForest?columnMaterial(unsigned(index),cell[1]):
     unsigned(cell[axis])>=limit[axis]?1:uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
   if(value){hit.axis=uint8_t(axis);if(fill(value,distance))return hit;hit.axis=0;}
- }return hit;
+ }
+#endif
+ return hit;
 }
 // The shared ordered grid walk is a conservative visibility certificate for a
 // horizontal span. With fixed component signs, each pairwise event ordering

@@ -3,8 +3,11 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
-#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX)
+#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA)
 #include "ray_traversal_lab.hpp"
+#if defined(CAVERN_LAB_FIXED_DDA) && (defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE) || defined(CAVERN_LAB_AXIS_SHADE) || defined(CAVERN_LAB_MATERIAL_LUT) || defined(CAVERN_LAB_COST))
+#error Approximate fixed-point traversal is an isolated experimental backend
+#endif
 #endif
 #if defined(CAVERN_LAB_COST)
 #include "ray_cost_lab.hpp"
