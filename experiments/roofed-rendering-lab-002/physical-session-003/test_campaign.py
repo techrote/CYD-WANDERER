@@ -167,7 +167,13 @@ class Test(unittest.TestCase):
         raw[0x1000:0x1000+len(boot)]=boot
         raw[0x8000:0x8c00]=table()
         raw[c.SLOT:c.SLOT+len(original)]=original
-        with tempfile.TemporaryDirectory() as d,patch.object(c,"BOOT_SHA",c.sha(boot)):
+        real_layout=c.verify_layout
+        def fixture_layout(data):
+            # Keep the authentic archive's expected BOOT_SHA pinned.
+            # Override only for the synthetic flash layout check.
+            with patch.object(c,"BOOT_SHA",c.sha(boot)):
+                return real_layout(data)
+        with tempfile.TemporaryDirectory() as d,patch.object(c,"verify_layout",side_effect=fixture_layout):
             d=Path(d);before=d/"before.bin";repeat=d/"repeat.bin";arm=d/"arm.bin";log=d/"boot.log"
             before.write_bytes(raw);repeat.write_bytes(raw)
             log.write_text("I boot: Loaded app from partition at offset 0x10000\n")
