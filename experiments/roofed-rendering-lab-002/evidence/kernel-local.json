@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "platform": "x86_64 Debian",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-O2",
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "scope": "standalone arithmetic kernel; no scene/renderer or timing qualification",
+  "zero_pitch_setup": 19660800,
+  "zero_pitch_mismatches": 0,
+  "native_table_setup": 68812800,
+  "native_table_mismatches": 0,
+  "repeated_add_trials": 1000000,
+  "multiply_shortcut_mismatches": 887356,
+  "approx_reciprocal_trials": 1000000,
+  "approx_reciprocal_mismatches": 456867,
+  "approx_max_ulp": 2,
+  "physical_run": false
+}

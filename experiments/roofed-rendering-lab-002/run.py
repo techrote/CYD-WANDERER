@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Source-pinned independent lab002 native comparison. No device operations."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import statistics
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[2]
+PROJECT=Path("experiments/voxel-frontiers-003")
+LAB=Path("experiments/roofed-rendering-lab-001")
+PINS={"scalar":"ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "prefix":"657a3ad390a6bc6463f3f8cbefd3db369e7b24c4"}
+SCENES={"crystal":["CAVERN_NIGHT_FOREST","CAVERN_NIGHTWOOD_LONG","CAVERN_SHAPE_LAB","CAVERN_CRYSTAL_RUN"],
+        "atlas":[],"nightwood":["CAVERN_NIGHT_FOREST","CAVERN_NIGHTWOOD_LONG"]}
+VARIANTS={"u-table":("prefix","CAVERN_LAB_NATIVE_U_TABLE"),
+          "xz-cache":("prefix","CAVERN_LAB_XZ_CACHE"),
+          "cost-prefix":("prefix","CAVERN_LAB_COST"),
+          "cost-scalar":("scalar","CAVERN_LAB_COST")}
+CASES={"crystal":812,"atlas":284,"nightwood":260}
+
+def git(*args):
+    return subprocess.check_output(["git",*args],cwd=ROOT)
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+def run(cmd, **kwargs):
+    subprocess.run([str(x) for x in cmd],check=True,**kwargs)
+
+def stage(ref, dest):
+    """Materialize actual pinned control, never merely rebuild with today's flags."""
+    prefixes=[PROJECT/"cavern",PROJECT/"common",PROJECT/"vendor/visions/include",LAB/"shared"]
+    names=git("ls-tree","-r","--name-only",ref,"--",*[str(p) for p in prefixes]).decode().splitlines()
+    inventory={}
+    for name in names:
+        path=Path(name)
+        if path.suffix not in (".cpp",".hpp",".h",".inc"):continue
+        target=dest/path
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_bytes(git("show",ref+":"+name))
+        inventory[name]=sha(target)
+    for needed in (PROJECT/"cavern/cavern.cpp",PROJECT/"cavern/cavern.hpp",LAB/"shared/witness.cpp",LAB/"shared/workloads.hpp"):
+        if str(needed) not in inventory:raise RuntimeError("Pinned input missing: "+str(needed))
+    return inventory
+
+def build(source, label, flags, out, cxx):
+    cmd=[cxx,"-O2","-std=c++17","-fno-fast-math","-ffp-contract=off","-fno-access-control",
+         "-DCAVERN_LAB_NATIVE=1","-DCAVERN_SCALAR_DDA=1",*flags,
+         "-I"+str(source/PROJECT),"-I"+str(source/PROJECT/"vendor/visions/include"),
+         source/PROJECT/"cavern/cavern.cpp",source/LAB/"shared/witness.cpp","-o",out/label]
+    with (out/(label+"-build.log")).open("w") as log:
+        run(cmd,cwd=out,stdout=log,stderr=subprocess.STDOUT)
+    return {"command":[str(x) for x in cmd],"sha256":sha(out/label),"bytes":(out/label).stat().st_size}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--scene",choices=SCENES,required=True)
+    p.add_argument("--variant",choices=VARIANTS,required=True)
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--smoke",action="store_true")
+    p.add_argument("--timing",action="store_true")
+    p.add_argument("--timing-full",action="store_true")
+    p.add_argument("--cpu",type=int)
+    p.add_argument("--cxx",default="g++")
+    a=p.parse_args()
+    out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
+    arm,variant=VARIANTS[a.variant]
+    ref=PINS[arm];staged=out/"pinned-control"
+    inputs=stage(ref,staged)
+    flags=["-D"+x+"=1" for x in SCENES[a.scene]]
+    if arm=="prefix":flags+=["-DCAVERN_EMPTY_BRICKS=1"]
+    receipt={"host_only":True,"physical_run":False,"scene":a.scene,"variant":a.variant,
+        "control_commit":ref,"control_tree":git("rev-parse",ref+"^{tree}").decode().strip(),
+        "candidate_commit":git("rev-parse","HEAD").decode().strip(),"candidate_tree":git("rev-parse","HEAD^{tree}").decode().strip(),
+        "candidate_dirty":git("status","--porcelain","--untracked-files=no").decode().strip(),
+        "compiler":subprocess.check_output([a.cxx,"--version"],text=True),"platform":platform.platform(),
+        "reference_inputs":inputs,
+        "candidate_inputs":{str(path.relative_to(ROOT)):sha(path) for folder in [PROJECT/"cavern",PROJECT/"common",PROJECT/"vendor/visions/include",LAB/"shared"] for path in sorted((ROOT/folder).rglob("*")) if path.is_file() and path.suffix in (".cpp",".hpp",".h",".inc")},
+        "builds":{}}
+    (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+    for label,source,extra in (("reference",staged,[]),("candidate",ROOT,["-D"+variant+"=1"])):
+        receipt["builds"][label]=build(source,label,flags+extra,out,a.cxx)
+        (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+    cmp=[sys.executable,ROOT/LAB/"tools/compare_streams.py","--reference",out/"reference","--candidate",out/"candidate"]
+    run([*cmp,"--output",out/"equality","--timeout","900",*(["--smoke"] if a.smoke else [])])
+    comparison=json.loads((out/"equality/comparison.json").read_text())
+    if not a.smoke and comparison["frames"]!=CASES[a.scene]:
+        raise RuntimeError("Unexpected full population size")
+    for kind in ("pixel","hit"):
+        run([*cmp,"--output",out/("negative-"+kind),"--smoke","--negative",kind])
+    if a.variant.startswith("cost"):
+        # These are raw sampled host ns, NOT device cycles or calibrated phase costs.
+        with (out/"equality/candidate/cost.csv").open() as f:
+            rows=list(csv.DictReader(f))
+        if len(rows)!=comparison["frames"] or any(int(row["rays"])!=1200 or int(row["dda_rays"])!=1200 or int(row["rows"])!=240 or int(row["jobs"])!=60 for row in rows):
+            raise RuntimeError("Incomplete native cost sample coverage")
+        columns=[k for k in rows[0] if k.endswith("_ns")]
+        summary={k:statistics.median(int(row[k]) for row in rows) for k in columns}
+        (out/"cost-summary.json").write_text(json.dumps({"host_only":True,"frames":len(rows),"sampled_rays":1200,
+          "median_raw_phase_totals_ns":summary,"note":"Suffix includes shaped intersection. Sample sums are not projection wall time. Frame setup includes clock calibration; compare full projection against uninstrumented matched arm to quantify observer effect."},indent=2)+"\n")
+    if a.timing or a.timing_full:
+        cpu=min(os.sched_getaffinity(0)) if a.cpu is None else a.cpu
+        if a.timing_full and a.smoke:raise RuntimeError("Full timing requires full equality")
+        # Default timing is the complete existing smoke selector, independent
+        # of full equality; obtain actual selector length from witness.
+        n=comparison["frames"]
+        timing_flags=[]
+        if a.timing_full:timing_flags=["--full"]
+        elif not a.smoke:
+            run([out/"reference","--out",out/"timing-selector","--smoke"])
+            with (out/"timing-selector/frames.csv").open() as f:n=sum(1 for _ in csv.DictReader(f))
+        run([sys.executable,ROOT/LAB/"lane-a/compare-paired.py","--control",out/"reference",
+             "--candidate",out/"candidate","--out",out/"timing","--cpu",cpu,"--cases",n,*timing_flags])
+    print(json.dumps({"scene":a.scene,"variant":a.variant,"frames":comparison["frames"],"host_only":True,"exact_equal":True}))
+
+if __name__=="__main__":main()
