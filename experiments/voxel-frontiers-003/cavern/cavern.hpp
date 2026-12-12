@@ -96,13 +96,21 @@ public:
  void drawDistance(unsigned);
  bool forestView(unsigned);
  void reset();void tick(const Input&);void cancelInput();
+ void portraitLook(float pitch){if(std::isfinite(pitch))state_.pitch=previous_.pitch=clamp(pitch,-.6f,.6f);}
  // Optional acquisition-only service after every four completed internal rows.
  // No render/simulation state may be mutated by the callback. Session fences
  // production mutation for the whole prepare/present lifetime.
  // Caller-owned lifetime, under Session's mutation fence. Only the cursor
  // changes after startProjection; one frame's camera and settings are frozen.
  enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait,PortraitHalf,PortraitNative,PortraitEdges,PortraitNoise0,PortraitNoise1};
- static constexpr unsigned PortraitView=160, PortraitPanel=Width-PortraitView;
+ #if defined(CAVERN_PORTRAIT_DEMO)
+ static constexpr bool PortraitDemo=true;
+ static constexpr unsigned PortraitView=200;
+#else
+ static constexpr bool PortraitDemo=false;
+ static constexpr unsigned PortraitView=160;
+#endif
+ static constexpr unsigned PortraitPanel=Width-PortraitView;
  static constexpr bool portraitRaster(Raster r){return r>=Raster::Portrait;}
  static constexpr bool nativeRaster(Raster r){return r==Raster::Native||r==Raster::PortraitNative;}
  static constexpr bool halfRaster(Raster r){return r==Raster::Half||r==Raster::HalfEdges||r==Raster::PortraitHalf||r==Raster::PortraitEdges;}
@@ -208,6 +216,10 @@ private:
   (void)origin;
 #endif
  }
+#endif
+#if defined(CAVERN_PORTRAIT_DEMO)
+ struct PortraitAxis {RayY vertical;float forward;};
+ PortraitAxis portraitAxis_[PortraitView]{};
 #endif
  struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };
  uint8_t columnMaterial(unsigned,int)const;

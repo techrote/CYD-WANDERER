@@ -75,7 +75,7 @@ bool interlaceRequested=false,lastPaused=false;
 int nextField=0,lastField=-1;
 uint32_t fieldCount=0,fieldFailures=0;
 Raster rasterRequested=labNativeDefault?Raster::Native:Raster::Full,lastRaster=Raster::Full;
-bool adaptiveNative=false,portraitLayout=false;
+bool adaptiveNative=false,portraitLayout=tangents::cavern::Cavern::PortraitDemo;
 uint32_t nativeAborts=0,coalescedAcquisitions=0;
 tangents::cavern_board::InputEdges<tangents::board::TouchSample> inputEdges;
 tangents::cavern_board::NativeDemand nativeDemand;
@@ -102,7 +102,7 @@ void presentation(char key){
  rasterRequested=key=='D'?Raster::Noise0:key=='L'?Raster::Half:(key=='N'||adaptiveNative)?Raster::Native:key=='T'?Raster::HalfEdges:Raster::Full;
 }
 constexpr auto evenWindows=tangents::cavern::fieldWindows(0),oddWindows=tangents::cavern::fieldWindows(1);
-uint8_t surfaceMode = labNativeDefault ? tangents::cavern::Cavern::SurfaceReworked : strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
+uint8_t surfaceMode = Cavern::PortraitDemo ? uint8_t(Cavern::SurfaceReworked|Cavern::SurfaceLamps|Cavern::SurfaceAccent) : labNativeDefault ? tangents::cavern::Cavern::SurfaceReworked : strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
 uint32_t clockLeaseStart = 0;
 uint32_t lcdHz = TANGENTS_LCD_HZ;
@@ -399,14 +399,18 @@ void setup() {
 #endif
   touchReady = touch.begin();
   if (!touchReady) { fail("Touch controller initialization failed"); return; }
-  if (!nightwood){
+  if (!nightwood&&!Cavern::PortraitDemo){
   if (!progressStore.begin(*game, millis())) Serial.println("Cave NVS unavailable; play remains available without durable save.");
   else if (progressStore.error() != tangents::cavern_board::ProgressStore::Error::None)
     Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
   }
-  if constexpr(labNativeDefault)if(!game->cleanView())game->bootControl();
+  if constexpr(Cavern::PortraitDemo){
+  game->portrait(true);game->drawDistance(24);
+  displayClock(80000000);
+ }else if constexpr(labNativeDefault)if(!game->cleanView())game->bootControl();
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
-  if constexpr(labNativeDefault)Serial.println("ROOFED LAB 001 / NATIVE LANDSCAPE 320x240 / HUDLESS / 40MHz CONTROL / DRAFT HOLD");
+  if constexpr(Cavern::PortraitDemo)Serial.println("ROOFED ATLAS / NATIVE PORTRAIT 240x200 / SWIPE+LOOK / COM13 REVIEW");
+ else if constexpr(labNativeDefault)Serial.println("ROOFED LAB 001 / NATIVE LANDSCAPE 320x240 / HUDLESS / 40MHz CONTROL / DRAFT HOLD");
 #if defined(CAVERN_SCALAR_DDA)
   Serial.println(labNativeDefault?"ROOFED LAB / SCALAR DDA / DRAFT HOLD":"CRYSTAL RUN 023 / SCALAR DDA EXPERIMENT / DRAFT HOLD");
 #endif
@@ -427,7 +431,7 @@ void loop() {
   const bool boot = digitalRead(0) == LOW; const uint32_t ms = millis();
   if (boot != raw) { raw = boot; changed = ms; }
   if (stable != raw && ms - changed >= 30) { stable = raw; if (stable) game->bootControl(); }
-  if(lcdHz!=40000000 && uint32_t(millis()-clockLeaseStart)>=90000)displayClock(40000000);
+  if(!Cavern::PortraitDemo&&lcdHz!=40000000 && uint32_t(millis()-clockLeaseStart)>=90000)displayClock(40000000);
   while (Serial.available()) {
     const char c = char(Serial.read());
     if(crystalRun&&c!='?'&&c!='\r'&&c!='\n')rasterDirty=true;
@@ -440,7 +444,7 @@ void loop() {
     else if(shapeLab&&c=='7')range(7);
     else if(crystalRun&&c=='I'&&!portraitLayout){const bool enable=!interlaceRequested;presentation('O');interlaceRequested=enable;}
     else if(crystalRun&&c=='U'){portraitLayout=!portraitLayout;game->portrait(portraitLayout);inputEdges.recover();interlaceRequested=false;nextField=0;}
-    else if((crystalRun||labNativeDefault)&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='T'||c=='Y'||c=='O'))presentation(c);
+    else if(!Cavern::PortraitDemo&&(crystalRun||labNativeDefault)&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='T'||c=='Y'||c=='O'))presentation(c);
     else if(crystalRun&&c=='J')game->geometryMode(3);
     else if(crystalRun&&(c=='S'||c=='W')){game->speed(c=='S'?12.f:8.f);Serial.printf("cruise=%.1f\n",double(game->game().cruiseSpeed()));}
     else if(shapeLab&&c=='H')game->forestView(6);
@@ -462,7 +466,7 @@ void loop() {
     else if (c == 'q') surfaceMode ^= tangents::cavern::Cavern::SurfaceReworked;
     else if (c == 'z') surfaceMode ^= tangents::cavern::Cavern::SurfaceScanline;
     else if (c == 'y') surfaceMode ^= tangents::cavern::Cavern::SurfaceStrata;
-    else if (c == '8') qualifyClock();
+    else if (c == '8') {if constexpr(Cavern::PortraitDemo)displayClock(80000000);else qualifyClock();}
     else if (c == '4') displayClock(40000000);
     else if (c == 'v') projectionParallelRequested = !projectionParallelRequested;
   }
@@ -531,7 +535,7 @@ void loop() {
       // touches immediately on the next loop, with no stale projection work.
       ++nativeAborts;return;
     }
-    if(field>=0||raster!=Raster::Full){
+    if(!Cavern::PortraitDemo&&(field>=0||raster!=Raster::Full)){
       // Pipeline has released DMA; next loop restores all rows from a new
       // coherent frame. Do not let an optional field stop the application.
       interlaceRequested=false;rasterRequested=Raster::Full;rasterDirty=true;nextField=0;++fieldFailures;
@@ -542,7 +546,7 @@ void loop() {
   }
   lastField=field;lastPaused=game->paused();lastRaster=raster;rasterDirty=false;
   const bool portrait=Cavern::portraitRaster(raster);
-  lastSamples=Cavern::nativeRaster(raster)?(portrait?38400u:76800u):Cavern::halfRaster(raster)?(portrait?4800u:9600u):
+  lastSamples=Cavern::nativeRaster(raster)?(portrait?Cavern::PortraitView*240u:76800u):Cavern::halfRaster(raster)?(portrait?4800u:9600u):
     Cavern::noiseRaster(raster)?(portrait?7200u:14400u):field>=0?9600u:portrait?9600u:19200u;
   lastSamples+=game->game().edgeRays();
   if(field>=0){nextField=1-field;++fieldCount;}

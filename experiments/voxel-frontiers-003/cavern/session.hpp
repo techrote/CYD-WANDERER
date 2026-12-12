@@ -11,6 +11,92 @@ class Session {
  Cavern game_{};InputRouter input_{};uint32_t phase_=0,dropped_=0;
  Cavern::Projection* banded_=nullptr;
  bool paused_=false,frame_=false,help_=false,restartArmed_=false,cleanView_=false,portrait_=false;
+#if defined(CAVERN_PORTRAIT_DEMO)
+ // Coordinates are upright portrait. One contact owns one role through release.
+ enum class DemoContact:uint8_t{None,Fence,Look,Latch,Pad,Viewport,Menu};
+ DemoContact demoContact_=DemoContact::None;
+ bool demoLookLatch_=true;
+ int demoX_=0,demoY_=0,demoMotion_=0;
+ float demoTurn_=0,demoDrive_=0;
+ static constexpr int DemoTop=200;
+ void demoFence(){if(demoContact_!=DemoContact::None)demoContact_=DemoContact::Fence;demoTurn_=demoDrive_=0;}
+ void demoPoint(bool down,int x,int y,bool valid){
+  if(!valid){demoContact_=DemoContact::Fence;demoTurn_=demoDrive_=0;game_.cancelInput();return;}
+  x=clamp(x,0,239);y=clamp(y,0,319);
+  if(!down){
+   const auto from=demoContact_;
+   const int travel=std::max(demoMotion_,std::max(std::abs(x-demoX_),std::abs(y-demoY_)));
+   demoContact_=DemoContact::None;demoTurn_=demoDrive_=0;
+   if(from==DemoContact::Look&&!demoLookLatch_)game_.portraitLook(0);
+   if(from==DemoContact::Latch&&travel<=8){demoLookLatch_=!demoLookLatch_;if(!demoLookLatch_)game_.portraitLook(0);}
+   if(from==DemoContact::Viewport&&travel<=9&&y<DemoTop){pause(!paused_);}
+   if(from==DemoContact::Menu&&travel<=10&&y>=DemoTop){
+    const int item=((y-DemoTop)/60)*3+x/80;
+    if(item!=((demoY_-DemoTop)/60)*3+demoX_/80)return;
+    if(item==0)pause(false);
+    else if(item==1){pause(false);Input state;state.pressed=Action;game_.tick(state);}
+    else if(item==2){const auto d=game_.drawDistance();drawDistance(d==18?24:d==24?48:18);}
+    else if(item==3){pause(false);Input state;state.pressed=Alternate;game_.tick(state);}
+    else if(item==4){game_.portraitLook(0);pause(false);}
+    else if(item==5){const auto v=game_.cruiseSpeed();game_.cruiseSpeed(v>=2.9f?1.5f:v>=2.0f?3.f:2.1f);}
+   }
+   return;
+  }
+  if(demoContact_==DemoContact::Fence)return;
+  if(demoContact_==DemoContact::None){
+   demoX_=x; demoY_=y; demoMotion_=0;
+   demoContact_=y<DemoTop?DemoContact::Viewport:paused_?DemoContact::Menu:
+    x>=68?DemoContact::Pad:y>=295?DemoContact::Latch:DemoContact::Look;
+  }
+  const int dx=x-demoX_,dy=demoY_-y;
+  demoMotion_=std::max(demoMotion_,std::max(std::abs(dx),std::abs(dy)));
+  if(demoContact_==DemoContact::Look)game_.portraitLook(clamp(float(252-y)/38.f,-1.f,1.f)*.57f);
+  if(demoContact_==DemoContact::Pad){
+   const auto scale=[](int n,float length){return n>5?clamp((n-5)/length,0.f,1.f):n< -5?clamp((n+5)/length,-1.f,0.f):0.f;};
+   demoTurn_=scale(dx,40.f);demoDrive_=scale(dy,35.f);
+  }
+ }
+ void demoRow(int y,int x,int n,uint16_t*out)const{
+  using namespace overlay;
+  const int px=y;
+  constexpr auto panel=rgb565(10,20,28),dark=rgb565(5,11,18),ink=rgb565(215,234,230),
+    mint=rgb565(108,218,191),rail=rgb565(47,84,93),amber=rgb565(247,175,94);
+  const int knob=252-int(clamp(game_.pose().pitch/.57f,-1.f,1.f)*38.f);
+  const int dx=158+int(demoTurn_*31.f),dy=260-int(demoDrive_*25.f);
+  const auto letters=[](int u,int v,int bx,int by,const char* s){
+   if(u<bx||v<by||v>=by+7)return false;
+   const int k=(u-bx)/6, n=(u-bx)%6;
+   return n<5&&k<int(std::strlen(s))&&(glyph(s[k],v-by)&(16u>>n));
+  };
+  const int stop=std::min(n,int(Cavern::PortraitPanel)-x);
+  for(int i=0;i<stop;++i){
+   const int py=319-x-i;
+   auto c=panel;
+   if(py==DemoTop)c=mint;
+   else if(paused_){
+    const int row=(py-DemoTop)/60,col=px/80;
+    const char* labels[]={"RESUME","INSPECT","RANGE","RETURN","LEVEL","CRUISE"};
+    c=(px%80==0||(py-DemoTop)%60==0)?rail:dark;
+    if(letters(px,py,col*80+12,DemoTop+24+60*row,labels[3*row+col]))c=ink;
+    if(row==0&&col==2&&letters(px,py,172,237,game_.drawDistance()==18?"18":game_.drawDistance()==24?"24":"48"))c=mint;
+   }else if(!cleanView_){
+    if(px==67||py==294&&px<67)c=rail;
+    if(px<67){
+     if((px==32||px==33)&&py>=215&&py<=290)c=rail;
+     if(py>=215&&py<=290&&((py-214)%19<=1)&&px>=23&&px<=41)c=rail;
+     if(std::abs(py-knob)<=3&&px>=19&&px<=46)c=mint;
+     if(letters(px,py,21,205,"LOOK")||letters(px,py,20,305,demoLookLatch_?"LOCK":"FREE"))c=ink;
+    }else{
+     if(letters(px,py,115,205,"SWIPE TO STEER"))c=ink;
+     if((px==158&&py>=228&&py<=291)||(py==260&&px>=104&&px<=212))c=rail;
+     if((std::abs(px-dx)+std::abs(py-dy))<=6)c=demoContact_==DemoContact::Pad?amber:mint;
+     if(letters(px,py,111,305,"TAP VIEW: MENU"))c=rail;
+    }
+   }else c=dark;
+   out[i]=c;
+  }
+ }
+#endif
  void command(UiCommand c){
   if(c==UiCommand::None)return;
   if(c!=UiCommand::Restart)restartArmed_=false;
@@ -35,10 +121,17 @@ public:
   if(frame_)return false;
   if(paused_)return pause(false);
   cleanView_=!cleanView_;
+#if defined(CAVERN_PORTRAIT_DEMO)
+  demoFence();
+#endif
   input_.cleanWorld(cleanView_&&!portrait_);
   return true;
  }
- bool pause(bool value){if(frame_)return false;paused_=value;help_=restartArmed_=false;phase_=0;input_.modal(value);if(value)game_.cancelInput();return true;}
+ bool pause(bool value){if(frame_)return false;
+#if defined(CAVERN_PORTRAIT_DEMO)
+ demoFence();
+#endif
+ paused_=value;help_=restartArmed_=false;phase_=0;input_.modal(value);if(value)game_.cancelInput();return true;}
  void focusLost(){if(frame_)return;pause(true);input_.cancel();for(unsigned k=0;k<unsigned(Key::Count);++k)input_.key(Key(k),false);input_.pointer(false,0,0);}
  void key(Key k,bool down){if(!frame_)input_.key(k,down);}
  void portrait(bool value){
@@ -48,6 +141,9 @@ public:
  bool takeModeRequest(){const bool requested=modeRequested_;modeRequested_=false;return requested;}
  void pointer(bool down,int x,int y,bool valid=true){
   if(frame_)return;
+#if defined(CAVERN_PORTRAIT_DEMO)
+  if(portrait_){demoPoint(down,y,319-x,valid);return;}
+#endif
   if(!valid){modeHeld_=false;modeEligible_=true;}
   if(portrait_&&valid&&x>=0&&x<320&&y>=0&&y<240){
    const int px=y,py=319-x,col=px/80;
@@ -75,7 +171,13 @@ public:
   input_.pointer(down,x,y,valid);if(!valid)game_.cancelInput();command(input_.command());
  }
  void step(const Input& i){if(!frame_&&!paused_)game_.tick(i);}
- void advance(uint32_t us){if(frame_||paused_)return;const uint64_t p=uint64_t(phase_)+uint64_t(us)*60u;const uint32_t due=uint32_t(p/1000000u),n=clamp(due,0u,Cavern::CrystalRun?12u:8u);phase_=uint32_t(p%1000000u);dropped_+=due-n;for(unsigned i=0;i<n;++i)game_.tick(input_.consume());}
+ void advance(uint32_t us){if(frame_||paused_)return;const uint64_t p=uint64_t(phase_)+uint64_t(us)*60u;const uint32_t due=uint32_t(p/1000000u),n=clamp(due,0u,Cavern::PortraitDemo?24u:Cavern::CrystalRun?12u:8u);phase_=uint32_t(p%1000000u);dropped_+=due-n;
+ for(unsigned i=0;i<n;++i){auto input=input_.consume();
+#if defined(CAVERN_PORTRAIT_DEMO)
+ if(portrait_&&demoContact_==DemoContact::Pad){input.x=demoTurn_;input.y=demoDrive_;}
+#endif
+ game_.tick(input);}
+ }
  void speed(float value){if(!frame_){game_.cruiseSpeed(value);input_.fence();}}
  bool save(uint8_t* p,size_t n)const{return game_.exportProgress(p,n);}
  bool load(const uint8_t* p,size_t n){if(frame_)return false;if(!game_.importProgress(p,n))return false;phase_=0;input_.fence();return true;}
@@ -96,6 +198,9 @@ public:
   if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x||(banded_&&!banded_->readyDisplayRow(unsigned(y))))return;
   game_.renderRow(y,x,n,out);
   if(portrait_){
+#if defined(CAVERN_PORTRAIT_DEMO)
+   demoRow(y,x,n,out);return;
+#endif
    using namespace overlay;
    constexpr auto panel=rgb565(7,18,27),ink=rgb565(211,234,225),mint=rgb565(116,231,183);
    if(x>=int(Cavern::PortraitPanel)&&!paused_)return;

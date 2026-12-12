@@ -1411,6 +1411,23 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  f.focalY_=native?220.f:half&&!portrait?55.f:110.f;
  f.field_=CrystalRun&&f.raster_==Raster::Full&&(field==0||field==1)?field:-1;f.next_=f.edgeNext_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
  f.service_=service;f.context_=context;f.compute_=compute;
+#if defined(CAVERN_PORTRAIT_DEMO)
+ if(f.raster_==Raster::PortraitNative){
+  for(unsigned i=0;i<f.width_;++i){
+   auto & axis=portraitAxis_[i];
+   const float v=(i+.5f-f.width_*.5f)/220.f;
+   axis.forward=f.cp_-v*f.sp_;
+   auto & y=axis.vertical;
+   y.dy=f.sp_+v*f.cp_; y.step=y.dy>=0?1:-1;
+   if(std::abs(y.dy)<1e-7f)y.delta=y.next=1e30f;
+   else {y.delta=std::abs(1.f/y.dy);y.next=(y.dy>0?origin.high[1]:origin.low[1])*y.delta;}
+#if defined(CAVERN_LAB_SHARED_Y)
+   y.boundPrepared=false; y.prepared=false;
+   if(validOrigin)prepareLabY(y,&origin);
+#endif
+  }
+ }
+#endif
 #if defined(CAVERN_LAB_XZ_CACHE)
  // Native landscape uses only the first 8*320 image bytes. Session freezes
  // the frame and joins all writers before reuse. memcpy avoids aliasing and
@@ -1507,6 +1524,16 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     if(cost)++cost->rays;
 #endif
     float dx,dz,rayDy;
+    const RayY* rayY=&row;
+#if defined(CAVERN_PORTRAIT_DEMO)
+    if(f.raster_==Raster::PortraitNative){
+     const auto& axis=job.cave->portraitAxis_[px];
+     rayY=&axis.vertical;
+     rayDy=rayY->dy;
+     dx=f.sh_*axis.forward+f.ch_*portraitU;
+     dz=f.ch_*axis.forward-f.sh_*portraitU;
+    }else{
+#endif
 #if defined(CAVERN_LAB_XZ_CACHE)
     raylab::XZ horizontal{};
     if(f.xzCached_){horizontal=job.cave->readLabXZ(unsigned(px));dx=horizontal.dx;dz=horizontal.dz;rayDy=dy;}
@@ -1532,6 +1559,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      if(std::abs(rayDy)<1e-7f)row.delta=row.next=1e30f;
      else{row.delta=std::abs(1.f/rayDy);row.next=(rayDy>0?o.high[1]:o.low[1])*row.delta;}
     }
+#if defined(CAVERN_PORTRAIT_DEMO)
+    }
+#endif
 #if defined(CAVERN_LAB_COST)
     if(cost)cost->ticks[raylab::Direction]+=uint32_t(raylab::now()-directionStart);
 #endif
@@ -1556,7 +1586,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      // affine-interpolate colors or texture coordinates across the screen.
      for(unsigned a=1;a<span.axisCrossings;++a)next+=delta;
      hit.distance=next;++reused;
-    }else hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,shapeChecks
+    }else hit=f.valid_?job.cave->rayPrepared(o,*rayY,dx,dz,float(f.limit_),f.geometry_,shapeChecks
 #if defined(CAVERN_LAB_XZ_CACHE)
      ,f.xzCached_?&horizontal:nullptr
 #endif
