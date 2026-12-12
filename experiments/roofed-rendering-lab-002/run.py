@@ -27,6 +27,9 @@ VARIANTS={"u-table":("prefix","CAVERN_LAB_NATIVE_U_TABLE"),
           "axis-shade":("prefix","CAVERN_LAB_AXIS_SHADE"),
           "material-lut":("prefix","CAVERN_LAB_MATERIAL_LUT"),
           "mixed-dda":("prefix","CAVERN_LAB_MIXED_DDA"),
+          "combined-crystal-ablation":("prefix","CAVERN_LAB_NATIVE_U_TABLE,CAVERN_LAB_AXIS_SHADE,CAVERN_LAB_CORNER_STRIDE"),
+          "combined-atlas-ablation":("prefix","CAVERN_LAB_MIXED_DDA,CAVERN_LAB_AXIS_SHADE,CAVERN_LAB_CORNER_STRIDE,CAVERN_LAB_SHARED_Y,CAVERN_LAB_FAST_Y,CAVERN_LAB_NATIVE_U_TABLE"),
+          "combined-nightwood-ablation":("prefix","CAVERN_LAB_NATIVE_U_TABLE,CAVERN_LAB_MATERIAL_LUT,CAVERN_LAB_CORNER_STRIDE,CAVERN_LAB_AXIS_SHADE"),
           "bit-dda":("prefix","CAVERN_LAB_BIT_DDA"),
           "event-dda":("prefix","CAVERN_LAB_EVENT_DDA"),
           "fixed16":("prefix","CAVERN_LAB_FIXED_DDA=16"),
@@ -106,7 +109,7 @@ def main():
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     arm,variant=VARIANTS[a.variant]
     combined=a.variant.startswith("combined-")
-    if combined and a.variant!="combined-"+a.scene:raise RuntimeError("Combined profiles are scene-specific")
+    if combined and a.variant not in ("combined-"+a.scene,"combined-"+a.scene+"-ablation"):raise RuntimeError("Combined profiles are scene-specific")
     if a.compare_to!="original" and (not combined or a.against):raise RuntimeError("Additional controls require a combined profile without --against")
     ref=PINS[arm];staged=out/"pinned-control"
     reference_extra=[]
