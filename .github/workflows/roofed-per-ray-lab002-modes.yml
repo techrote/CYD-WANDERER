@@ -30,6 +30,9 @@ jobs:
           - {scene: nightwood, variant: material-lut}
           - {scene: nightwood, variant: u-table}
           - {scene: nightwood, variant: corner-stride}
+          - {scene: crystal, variant: combined-crystal}
+          - {scene: atlas, variant: combined-atlas}
+          - {scene: nightwood, variant: combined-nightwood}
     steps:
       - uses: actions/checkout@v4
         with:

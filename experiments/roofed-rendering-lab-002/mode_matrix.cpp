@@ -35,7 +35,8 @@ static Counts capture(Session& s,Image& image,Raster raster,unsigned surface,boo
  for(unsigned y=0;y<end;y+=8){
   require(s.projectDisplayRowsThrough(int(y+8)),"mode strip incomplete");
   for(unsigned row=y;row<y+8;++row){
-   if(field>=0&&Cavern::CrystalRun&&raster==Raster::Full&&unsigned(field)!=(row&1))continue;
+   // Fields select the 160x120 logical row, not the doubled LCD row.
+   if(f.field_>=0&&unsigned(f.field_)!=((row/f.repeat_)&1u))continue;
    require(f.readyDisplayRow(row),"live row missing");
    s.renderRow(int(row),0,320,image.data()+row*320);
   }
