@@ -1,0 +1,35 @@
+name: Roofed lab 002 — balanced same-run combined selection
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-triad.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-triad-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [crystal, atlas, nightwood]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Independently pinned full parity and balanced three-arm timings
+        run: python experiments/roofed-rendering-lab-002/triad.py --scene ${{ matrix.scene }} --out build/roofed002-triad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-triad-${{ matrix.scene }}-${{ github.sha }}
+          path: |
+            build/roofed002-triad/**/*.json
+            build/roofed002-triad/**/*.csv
+            build/roofed002-triad/**/*.log
+            build/roofed002-triad/**/*.stdout
+            build/roofed002-triad/**/*.stderr
