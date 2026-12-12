@@ -1,0 +1,44 @@
+{
+  "from_public_commit": "c62a30a70f0056e81139533f0137b473a11d7735",
+  "to_local_guarded_commit": "50fab8199ecf1f9d7e67d304bd61b671d72048c7",
+  "replay_patch_in_report": "evidence/final/c62-to-initial-guarded.patch",
+  "compiled_inputs": [
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/cavern.cpp",
+      "expected_sha256": "8549eaaf61a841f322f23d776f6b069226f83307f6492073a98cb1d4be6c8429",
+      "actual_sha256": "8549eaaf61a841f322f23d776f6b069226f83307f6492073a98cb1d4be6c8429",
+      "equal": true
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/cavern.hpp",
+      "expected_sha256": "86acc4b00360afdf3f03cb9b5f493c80734888f13eeebfc562dac10ca7f38108",
+      "actual_sha256": "86acc4b00360afdf3f03cb9b5f493c80734888f13eeebfc562dac10ca7f38108",
+      "equal": true
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/mesh_backend.inc",
+      "expected_sha256": "0cca685a0f62dfcc489f7c3e3c0a0b324e461e8956560c02ab5820657a3cf630",
+      "actual_sha256": "0cca685a0f62dfcc489f7c3e3c0a0b324e461e8956560c02ab5820657a3cf630",
+      "equal": true
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/mesh_raster.hpp",
+      "expected_sha256": "05ef43174f9c7bce1c2614423a9a012d54efbb4236812ec410a8e1894ba53a8c",
+      "actual_sha256": "05ef43174f9c7bce1c2614423a9a012d54efbb4236812ec410a8e1894ba53a8c",
+      "equal": true
+    },
+    {
+      "path": "experiments/roofed-rendering-lab-001/lane-b/mesh_bench.cpp",
+      "expected_sha256": "4ff02bee638113acd736b7b52c273c3aa1425b8f113e6aa0c87f35fb869bb797",
+      "actual_sha256": "4ff02bee638113acd736b7b52c273c3aa1425b8f113e6aa0c87f35fb869bb797",
+      "equal": true
+    },
+    {
+      "path": "experiments/roofed-rendering-lab-001/shared/workloads.hpp",
+      "expected_sha256": "0bb948764f291f9814a54012257c3f118e6d2687830dbb339bdafa204a1158e0",
+      "actual_sha256": "0bb948764f291f9814a54012257c3f118e6d2687830dbb339bdafa204a1158e0",
+      "equal": true
+    }
+  ],
+  "pass": true
+}

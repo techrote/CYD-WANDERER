@@ -1,0 +1,125 @@
+diff --git a/experiments/voxel-frontiers-003/cavern/cavern.hpp b/experiments/voxel-frontiers-003/cavern/cavern.hpp
+index c36ff7f..fa6c024 100644
+--- a/experiments/voxel-frontiers-003/cavern/cavern.hpp
++++ b/experiments/voxel-frontiers-003/cavern/cavern.hpp
+@@ -3,9 +3,6 @@
+ #include "visions/compute.h"
+ #include <cstddef>
+ #include <cstdint>
+-#if defined(CAVERN_SURFACE_MESH)
+-#include "mesh_raster.hpp"
+-#endif
+ namespace tangents::cavern {
+ class Cavern {
+  struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;};
+@@ -151,9 +148,7 @@ public:
+  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
+ private:
+ #if defined(CAVERN_SURFACE_MESH)
+- static_assert(MeshCapacity>0&&MeshCapacity<65535,"face identifiers fit in 16 bits");
+- static_assert(Width==320&&Height==240,"mesh raster is a native 320x240 experiment");
+- static_assert(SizeX<=256&&SizeY<=32&&SizeZ<=32,"packed face extents fit their fields");
++ static_assert(MeshCapacity<65535,"face identifiers fit in 16 bits");
+  static_assert(SizeX*SizeY*SizeZ<=65536,"cell identifiers fit in 16 bits");
+  uint32_t meshFaces_[MeshCapacity]{};
+  uint16_t meshBands_[MeshCapacity]{};
+@@ -166,7 +161,6 @@ private:
+  bool beginMesh(Projection&);
+  bool projectMesh(Projection&,unsigned);
+  RayHit meshHit(uint32_t,float,float,float,float,const Projection&)const;
+- RayHit meshHitResolved(const mesh::Face&,uint8_t,float,float,float,float,const Projection&)const;
+  RayHit meshPixelHit(const Projection&,unsigned,unsigned)const;
+  uint8_t meshShade(const RayHit&,float,float,float,const Projection&)const;
+ #endif
+diff --git a/experiments/voxel-frontiers-003/cavern/mesh_backend.inc b/experiments/voxel-frontiers-003/cavern/mesh_backend.inc
+index 1be784d..99764dc 100644
+--- a/experiments/voxel-frontiers-003/cavern/mesh_backend.inc
++++ b/experiments/voxel-frontiers-003/cavern/mesh_backend.inc
+@@ -11,7 +11,7 @@ uint64_t meshClock(){
+  return uint64_t(std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());
+ #endif
+ }
+-using MeshFace=mesh::Face;
++struct MeshFace {int cell[3],axis,side,u,v,du,dv;bool diagonal;};
+ MeshFace decodeMeshFace(uint32_t word){
+  MeshFace f{};const auto id=word&65535u;f.cell[0]=int(id%Cavern::SizeX);
+  f.cell[2]=int((id/Cavern::SizeX)%Cavern::SizeZ);f.cell[1]=int(id/(Cavern::SizeX*Cavern::SizeZ));
+@@ -133,13 +133,8 @@ bool Cavern::beginMesh(Projection& f){
+ }
+ 
+ Cavern::RayHit Cavern::meshHit(uint32_t word,float distance,float dx,float dy,float dz,const Projection& f)const{
+- const auto face=decodeMeshFace(word);
+- return meshHitResolved(face,material(face.cell[0],face.cell[1],face.cell[2]),distance,dx,dy,dz,f);
+-}
+-
+-Cavern::RayHit Cavern::meshHitResolved(const mesh::Face& face,uint8_t m,float distance,float dx,float dy,float dz,const Projection& f)const{
+- RayHit h;h.hit=true;h.steps=1;h.distance=distance;
+- h.material=m;h.x=RayCell(face.cell[0]);h.y=RayCell(face.cell[1]);h.z=RayCell(face.cell[2]);
++ const auto face=decodeMeshFace(word);RayHit h;h.hit=true;h.steps=1;h.distance=distance;
++ h.material=material(face.cell[0],face.cell[1],face.cell[2]);h.x=RayCell(face.cell[0]);h.y=RayCell(face.cell[1]);h.z=RayCell(face.cell[2]);
+  h.diagonal=face.diagonal;h.triangulated=h.diagonal&&(f.geometry_==2||(f.geometry_==3&&((face.cell[0]^face.cell[2])&1)));
+  if(face.diagonal)h.axis=std::abs(dx)>=std::abs(dz)?0:2;
+  else{
+@@ -198,10 +193,7 @@ bool Cavern::projectMesh(Projection& f,unsigned internalEnd){
+  auto view=[&](mesh::V v){v=v-camera;const float fw=f.sh_*v.x+f.ch_*v.z;
+   return mesh::V{f.ch_*v.x-f.sh_*v.z,f.cp_*v.y-f.sp_*fw,f.cp_*fw+f.sp_*v.y};};
+  while(f.next_<end){
+-  // Rasterize one owned ring strip when the caller requests it. The DDA's
+-  // four-row worker quantum need not make the mesh transform/clip each face
+-  // twice; acquisition still runs after each four shaded rows below.
+-  const unsigned first=f.next_,last=std::min(end,first+NativeStripRows-first%NativeStripRows),firstBand=first/8,lastBand=(last-1)/8;
++  const unsigned first=f.next_,last=std::min(end,first+f.quantum_),firstBand=first/8,lastBand=(last-1)/8;
+   const auto rasterStart=meshClock();
+   for(unsigned y=first;y<last;++y){std::fill_n(meshDepth_+(y%8)*Width,Width,0.f);std::fill_n(meshWinner_+(y%8)*Width,Width,uint16_t(65535));}
+   for(unsigned id=0;id<meshCount_;++id){
+@@ -254,35 +246,15 @@ bool Cavern::projectMesh(Projection& f,unsigned internalEnd){
+   const auto shadeStart=meshClock();
+   for(unsigned y=first;y<last;++y){
+    const float v=(120.f-y-.5f)/220.f,fw=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
+-   // Every horizontal plane shares this row's dy. Preserve the exact direct
+-   // division, but perform it once per possible Y plane, not once per pixel.
+-   float horizontal[SizeY+1]{};
+-   if(dy!=0)for(unsigned level=0;level<=SizeY;++level)horizontal[level]=(float(level)-f.eye_)/dy;
+-   uint16_t previousFace=65535;MeshFace face{};uint8_t m=0;float numerator=0;int sx=0,sz=0;
+    for(unsigned x=0;x<Width;++x){
+     const float u=(x+.5f-160.f)/220.f,dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u;
+-    const unsigned i=(y%8)*Width+x;const auto id=meshWinner_[i];RayHit hit;
+-    if(id!=65535){
+-     if(id!=previousFace){
+-      face=decodeMeshFace(meshFaces_[id]);m=material(face.cell[0],face.cell[1],face.cell[2]);
+-      if(face.diagonal){
+-       sx=shapeX(face.cell[0]);sz=shapeZ(face.cell[2]);
+-       const float plane=float(sx*face.cell[0]+sz*face.cell[2]+1-(sx<0)-(sz<0));
+-       numerator=plane-float(sx)*f.x_-float(sz)*f.z_;
+-      }else{
+-       const float origin[]={f.x_,f.eye_,f.z_};numerator=float(face.cell[face.axis]+(face.side>0))-origin[face.axis];
+-      }
+-      previousFace=id;
+-     }
+-     const float distance=face.diagonal?numerator/(float(sx)*dx+float(sz)*dz):
+-      face.axis==1?horizontal[face.cell[1]+(face.side>0)]:numerator/(face.axis==0?dx:dz);
+-     hit=meshHitResolved(face,m,distance,dx,dy,dz,f);
+-    }
++    const unsigned i=(y%8)*Width+x;RayHit hit;
++    hit=meshPixelHit(f,x,y);
+     image_[i]=meshShade(hit,dx,dy,dz,f);++meshStats_.shaded;
+    }
+-   if(f.service_&&(y+1-first)%f.quantum_==0){f.service_(f.context_);++meshStats_.services;}
+   }
+   meshStats_.shadeUs+=meshClock()-shadeStart;f.next_=last;
++  if(f.service_){f.service_(f.context_);++meshStats_.services;}
+  }
+  return true;
+ }
+diff --git a/experiments/voxel-frontiers-003/cavern/mesh_raster.hpp b/experiments/voxel-frontiers-003/cavern/mesh_raster.hpp
+index 7ef1958..fe58d53 100644
+--- a/experiments/voxel-frontiers-003/cavern/mesh_raster.hpp
++++ b/experiments/voxel-frontiers-003/cavern/mesh_raster.hpp
+@@ -7,7 +7,6 @@
+ 
+ namespace tangents::cavern::mesh {
+ struct V {float x,y,z;};
+-struct Face {int cell[3],axis,side,u,v,du,dv;bool diagonal;};
+ inline V operator+(V a,V b){return {a.x+b.x,a.y+b.y,a.z+b.z};}
+ inline V operator-(V a,V b){return {a.x-b.x,a.y-b.y,a.z-b.z};}
+ inline V operator*(V a,float b){return {a.x*b,a.y*b,a.z*b};}

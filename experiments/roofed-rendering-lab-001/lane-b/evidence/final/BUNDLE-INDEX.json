@@ -1,0 +1,14 @@
+{
+  "filename": "roofed-lab001-lane-b-evidence.zip",
+  "bytes": 20403096,
+  "sha256": "ef8ed7f0396ad18b64ea0449e1329c075a7ffd94c7767255b037c4242f9a52a6",
+  "retained_file_entries": 6195,
+  "retained_uncompressed_bytes": 109795859,
+  "internal_manifest_sha256": "0dff03120510373e69e066a1f5afc91fbb174bb485601c9aadaf18abec2abb73",
+  "runtime_public_commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+  "runtime_tree": "1c2f28ce777e59a160a2d5cdf1b0b24b9753673e",
+  "includes_runnable_final_plain_longwood_large_host_and_comparators": true,
+  "physical_run": false,
+  "hardware_emulator_used": false,
+  "zip_integrity": "PASS"
+}

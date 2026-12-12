@@ -27,7 +27,7 @@ if a.worst:
  rd=np.fromfile(a.reference/'depth.f32',dtype='<f4').reshape(240,320);md=np.fromfile(a.mesh/'depth.f32',dtype='<f4').reshape(240,320);delta=np.abs(rd-md);mask=delta>.0005
  im=Image.new('RGB',(960,560),(12,16,24));im.paste(frame(0),(0,0));d=ImageDraw.Draw(im)
  for x,title in [(5,'Reference depth: 0..128 cells (black..white)'),(325,'Mesh depth: same fixed 0..128-cell scale'),(645,'Depth differences > 0.0005 cell (magenta)')]:d.text((x,284),title,font=font,fill='white')
- d.text((5,302),f'Worst hit-metadata pose: yaw pi/4 | mismatched depth pixels {int(mask.sum())} | max delta {float(delta.max()):.6f} cells',font=font,fill=(200,210,220))
+ d.text((5,302),f'Selected pose yaw {rows[0]['heading']}, pitch {rows[0]['pitch']} | mismatched depth pixels {int(mask.sum())} | max delta {float(delta.max()):.6f} cells',font=font,fill=(200,210,220))
  for x,data in [(0,rd),(320,md)]:gray=np.clip(data/128*255,0,255).astype(np.uint8);im.paste(Image.fromarray(np.repeat(gray[:,:,None],3,axis=2)),(x,320))
  diff=np.zeros((240,320,3),dtype=np.uint8);diff[mask]=[255,40,180];im.paste(Image.fromarray(diff),(640,320));im.save(a.out/'worst-yaw-rgb-depth.png')
  summary={'rgb_changed':int((r[0]!=m[0]).sum()),'depth_changed_above_0_0005':int(mask.sum()),'max_depth_delta_cells':float(delta.max()),'hit_mismatch':int(np.count_nonzero((rd==0)!=(md==0))),'physical_run':False}

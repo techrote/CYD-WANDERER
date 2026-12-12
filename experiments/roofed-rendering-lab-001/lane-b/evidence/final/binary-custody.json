@@ -1,0 +1,106 @@
+{
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runtime_requirement": "Retained executables target Linux x86_64 and the tested glibc2.41/libstdc++ environment. Other environments should rebuild from source; no backwards-ABI compatibility is certified.",
+  "source_rebuild": "python3 experiments/roofed-rendering-lab-001/lane-b/run_host.py --out /tmp/rebuilt --full --scene nightwood --cpu 4",
+  "final_runtime_public_commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+  "executables": [
+    {
+      "path": "/tmp/roofed-mesh-final-crystal/original.bin",
+      "sha256": "4b79f90f05e2ba7b72266cc92e81f881b189911ca956ac1da711b2c7476169c0",
+      "bytes": 152896,
+      "file": "/tmp/roofed-mesh-final-crystal/original.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=103ab7e2e57ba5eb8617b6be7df9f63391505b42, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007f6397c92000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f63979de000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f63978ee000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f63978c1000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f63976cd000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f6397c94000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-final-crystal/scalar.bin",
+      "sha256": "1a8c56a43fac8ba555776658b4b1226415352f7d56b99ae17c0fce8868a2034e",
+      "bytes": 156992,
+      "file": "/tmp/roofed-mesh-final-crystal/scalar.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=d1962a7232c31d524470f4ce2e4e821bb2184fd2, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007f19e9f80000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f19e9ccb000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f19e9bdb000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f19e9bae000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f19e99ba000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f19e9f82000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-final-crystal/mesh.bin",
+      "sha256": "026b376363d99f858df2307c891d34d3199c556c44edab58f997991436f3e0ca",
+      "bytes": 178528,
+      "file": "/tmp/roofed-mesh-final-crystal/mesh.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=a5b25ffc4b5e2919aae777845bdc59c1bee3e350, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007f5281f62000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f5281ca8000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f5281bb8000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f5281b8b000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f5281997000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f5281f64000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-final-atlas/original.bin",
+      "sha256": "22c24919604ff9b2af49593f48df8fbe29336ca3e99b022dd4ba882d8cdef991",
+      "bytes": 169168,
+      "file": "/tmp/roofed-mesh-final-atlas/original.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=30755bdc34e3f2614175ba9f4624f26200352ee9, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007fa0ca406000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fa0ca14f000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fa0ca05f000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fa0ca032000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fa0c9e3e000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fa0ca408000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-final-atlas/scalar.bin",
+      "sha256": "22c24919604ff9b2af49593f48df8fbe29336ca3e99b022dd4ba882d8cdef991",
+      "bytes": 169168,
+      "file": "/tmp/roofed-mesh-final-atlas/scalar.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=30755bdc34e3f2614175ba9f4624f26200352ee9, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007f394543e000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f3945187000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f3945097000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f394506a000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f3944e76000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f3945440000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-final-atlas/mesh.bin",
+      "sha256": "805452176f315e1452bd6678811fe31dc7c3090457757f2742fbf3b4593fcad3",
+      "bytes": 190712,
+      "file": "/tmp/roofed-mesh-final-atlas/mesh.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=dd6886db87d0ce525d07f6e1f976ea2e4fed410a, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007f671e53f000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f671e282000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f671e192000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f671e165000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f671df71000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f671e541000)"
+    },
+    {
+      "path": "/tmp/roofed-atlas-serial-mesh-bench",
+      "sha256": "66c8c40b7409a3921bd1aae59277a1d106a1f9f71d7d085cc82f39c285c460de",
+      "bytes": 190496,
+      "file": "/tmp/roofed-atlas-serial-mesh-bench: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=732f1d6ffeeea3fd195bdc04bb869c591da76604, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007f78876bc000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f78873ff000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f788730f000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f78872e2000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f78870ee000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f78876be000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-final-nightwood/original.bin",
+      "sha256": "cf8c7b806eccc05aef69559d73419c2475907a9afa72691f3093ecd53413f863",
+      "bytes": 152944,
+      "file": "/tmp/roofed-mesh-final-nightwood/original.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=967c68b7a188e6ead16f9da403447db344b470c6, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007fc13128b000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fc130fd7000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fc130ee7000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fc130eba000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fc130cc6000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fc13128d000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-final-nightwood/scalar.bin",
+      "sha256": "78138e55b15a3bdada8212cf9a2112ee9f861edb8b30a70ad6b012677c5cf57a",
+      "bytes": 152944,
+      "file": "/tmp/roofed-mesh-final-nightwood/scalar.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=7aee879a5b6b4da3dec455667f2851f2d7df2e0d, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007fbc0afeb000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fbc0ad37000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fbc0ac47000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fbc0ac1a000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fbc0aa26000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fbc0afed000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-final-nightwood/mesh.bin",
+      "sha256": "0459d24e5085da4cf07b24c6ed1b282a2c069ea940982d199783f2c2dd88711a",
+      "bytes": 174288,
+      "file": "/tmp/roofed-mesh-final-nightwood/mesh.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=9e76a60ef9616cf4520305719ab6e72b2518ce81, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007f0a38d55000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f0a38a9c000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f0a389ac000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f0a3897f000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f0a3878b000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f0a38d57000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-serial-worker-bench",
+      "sha256": "a6e34337e8df56b89d2dbdf69fdfa4b6c6348745bc9dcfd7e480ea66567e2138",
+      "bytes": 178312,
+      "file": "/tmp/roofed-mesh-serial-worker-bench: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=e35b86c4a55c438e7218b7d5d52dcda7e44a6a7a, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007f69a4f1f000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f69a4c65000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f69a4b75000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f69a4b48000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f69a4954000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f69a4f21000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-cached-bench",
+      "sha256": "5f106598bc74923e82e48db2a3d3db797a188499d06dc24d975ae5d2a389635e",
+      "bytes": 166896,
+      "file": "/tmp/roofed-mesh-cached-bench: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=641fcb9993e7d47e6861b1a42bf2f8998fd6b74c, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007fa5e9b60000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fa5e98a9000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fa5e97b9000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fa5e978c000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fa5e9598000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fa5e9b62000)"
+    },
+    {
+      "path": "/tmp/roofed-scalar-final-bench",
+      "sha256": "69807a023a52bcb91980726e70c25648c735116a3ac65af0dff486a27c11f9e7",
+      "bytes": 141480,
+      "file": "/tmp/roofed-scalar-final-bench: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=a2a50049ae78636cf9aa2bad39a776b14e3318ce, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007f6b34c60000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f6b349ae000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f6b348be000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f6b34891000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6b3469d000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f6b34c62000)"
+    },
+    {
+      "path": "/tmp/roofed-mesh-timing/mesh.bin",
+      "sha256": "0ed8542b9744b30c0ba5e1f7902916f0a7176c0d208546a52f7b4a7c1117ffb6",
+      "bytes": 162688,
+      "file": "/tmp/roofed-mesh-timing/mesh.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=83864f475c99fd3a04c78fcae16c9191c1eb4e81, for GNU/Linux 3.2.0, not stripped",
+      "ldd": "linux-vdso.so.1 (0x00007fb153594000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fb1532de000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fb1531ee000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fb1531c1000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fb152fcd000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fb153596000)"
+    }
+  ]
+}
