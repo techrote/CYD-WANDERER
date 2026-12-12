@@ -1,0 +1,145 @@
+{
+  "utc": "2026-12-12 00:19:07 UTC",
+  "main": {
+    "sha": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+    "type": "commit",
+    "url": "https://api.github.com/repos/techrote/CYD-WANDERER/git/commits/c6e517f8e944f3591f6745862ce76149a28e50f5"
+  },
+  "donors": [
+    {
+      "number": 1,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/1",
+      "head": "feature/course-steering-005",
+      "head_sha": "32f692c7a0603531149393045bf985794d2f3ec7",
+      "base": "main",
+      "base_sha": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 2,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/2",
+      "head": "research/voxel-game-tangents-001",
+      "head_sha": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+      "base": "main",
+      "base_sha": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 3,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/3",
+      "head": "research/voxel-expeditions-002",
+      "head_sha": "af09c3a8910d68a6d1b41f305efc4a26929e0617",
+      "base": "main",
+      "base_sha": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 4,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/4",
+      "head": "renaissance/voxel-frontiers-003",
+      "head_sha": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+      "base": "research/voxel-expeditions-002",
+      "base_sha": "af09c3a8910d68a6d1b41f305efc4a26929e0617",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 5,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/5",
+      "head": "renaissance/native-exploration-011",
+      "head_sha": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0",
+      "base": "feature/course-steering-005",
+      "base_sha": "32f692c7a0603531149393045bf985794d2f3ec7",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 6,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/6",
+      "head": "renaissance/voxel-frontiers-004",
+      "head_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "base": "renaissance/voxel-frontiers-003",
+      "base_sha": "e4c1ebc0b7634cd96e2f226e806f2dc767860263",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 7,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/7",
+      "head": "renaissance/native-exploration-012",
+      "head_sha": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+      "base": "renaissance/native-exploration-011",
+      "base_sha": "0ad0603e0c5511a6be1c26ff9bdf12efefd953a0",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    }
+  ],
+  "drafts": [
+    {
+      "number": 12,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/12",
+      "head": "integration/selective-common-001",
+      "head_sha": "e29ca0a39ea1d4b3c88426c0cdcdf47e19c23c3b",
+      "base": "main",
+      "base_sha": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 13,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/13",
+      "head": "integration/roofed008-performance-001",
+      "head_sha": "bf9dc27dabb87164baa7c28006404723b76c4449",
+      "base": "renaissance/voxel-frontiers-004",
+      "base_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 14,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/14",
+      "head": "research/selective-qualification-001",
+      "head_sha": "b1ee2a27015961520a1689d27020fd3c1ccd9785",
+      "base": "renaissance/voxel-frontiers-004",
+      "base_sha": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 15,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/15",
+      "head": "review/roofed009-archive-001",
+      "head_sha": "c5253c40058f37ebd8f910c9b107180c66716499",
+      "base": "reference/roofed008-738985df-selective001",
+      "base_sha": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 16,
+      "url": "https://github.com/techrote/CYD-WANDERER/pull/16",
+      "head": "research/roofed-prepared-columns-001",
+      "head_sha": "d3671e89684f48d87207556880b4f725dd112cca",
+      "base": "reference/roofed008-738985df-selective001",
+      "base_sha": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    }
+  ],
+  "physical_status": "PHYSICAL NOT RUN"
+}

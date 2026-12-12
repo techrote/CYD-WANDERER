@@ -1,0 +1,21 @@
+{
+  "artifact_id": 16471579701,
+  "run_id": 48683779544,
+  "source": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+  "tree": "324b217bfb0af8ada7effcba2d9a454e6ddd99a0",
+  "bytes": 23620973,
+  "sha256": "1b8204c43a453fb1ec0c0c37e8003d93e0dca53e3985550688dd93f80b67257b",
+  "inner_archive": "WANDERER-012-experimental.zip",
+  "inner_bytes": 17270251,
+  "inner_sha256": "4e50652bfadf4036eb39e26f153c907a7f440167dfa8c0368e9a3318bc6badd5",
+  "checks": [
+    "outer bytes/SHA256",
+    "outer CRC",
+    "inner bytes/SHA256",
+    "inner CRC"
+  ],
+  "scope": "Final original-archive preservation; full member/ELF/browser witness retained in C custody evidence",
+  "result": "PASS",
+  "new_build": false,
+  "new_physical_test": false
+}

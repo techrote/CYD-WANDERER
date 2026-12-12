@@ -1,0 +1,22 @@
+{
+  "mission": "SELECTIVE-MERGEDOWN-AND-HARDWARE-EFFICIENCY-001",
+  "report": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md",
+  "reviewers": [
+    {
+      "specialist": "A",
+      "scope": "Sections 1–4, 8, 10; source, archive provenance, compatibility, native limits",
+      "finding": "No material inaccuracies"
+    },
+    {
+      "specialist": "B",
+      "scope": "Sections 3, 5, 7, 9; packages, resources, original/rebuilt distinctions, controls and rollback",
+      "finding": "Added missing v0/b1 combination and clarified boot-off applies to candidate only; otherwise coherent"
+    },
+    {
+      "specialist": "C",
+      "scope": "Sections 4 and 6; independent gates, corrected cohorts, performance and limits",
+      "finding": "No material inaccuracies; clarified candidate gates use bf9 while historical custody retains separate source"
+    }
+  ],
+  "result": "Review corrections incorporated; no optional qualification reruns requested"
+}

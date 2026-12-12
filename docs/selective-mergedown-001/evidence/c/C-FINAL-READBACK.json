@@ -1,0 +1,82 @@
+{
+  "result": "PASS",
+  "physical": "PHYSICAL NOT RUN",
+  "core": {
+    "command_logs": 18,
+    "source_file_joins": 219,
+    "candidate": "bf9dc27dabb87164baa7c28006404723b76c4449",
+    "transcript": {
+      "bytes": 91873431,
+      "sha256": "49f2326d6de08570f0f7aa1612999b7667f9296cf61f21cc29510e81a92ae7e3",
+      "byte_for_byte_equal": true
+    },
+    "result": "PASS"
+  },
+  "wasm": {
+    "result": "PASS",
+    "source_file_joins": 45,
+    "output_byte_joins": 10,
+    "modules": {
+      "tangents": {
+        "javascript_sha256": "a0dea34326dda661cc76d40382ea779b0a7f804e37b638d10fcccd9beb537b0f",
+        "wasm_bytes": 184815,
+        "wasm_sha256": "da694b2ba7ad437678c7b63322231e99dafdc06626f72acaeedabba10f55371e"
+      },
+      "cavern": {
+        "javascript_sha256": "49d82938f3fca09ec8d626504c0ac283a736fe16cdc8bed88367cd1aa5e8bc1c",
+        "wasm_bytes": 51490,
+        "wasm_sha256": "6cb0b07b3ffc86a95782fe7fd1d97c7ecbc50d8c9620b4bc909e717291fac4f7"
+      }
+    },
+    "browser_observations": {
+      "firefox": {
+        "original_and_expeditions_checks": 75,
+        "frontiers_checks": 28,
+        "new_routes": 39,
+        "frontiers_routes": 5
+      },
+      "chromium": {
+        "original_and_expeditions_checks": 75,
+        "frontiers_checks": 28,
+        "new_routes": 39,
+        "frontiers_routes": 5
+      }
+    }
+  },
+  "research": {
+    "columns": {
+      "result": "PASS",
+      "source_files": 11,
+      "paired_groups_recomputed": 2784,
+      "slower_pairs": 17,
+      "median_ratio": 0.9440745893569543,
+      "timed_pose_count": 58,
+      "all_required_named_poses_timed": true,
+      "target_sizes_from_raw_section": [
+        100,
+        1380,
+        27796,
+        27796,
+        27704,
+        27704
+      ]
+    },
+    "u-table": {
+      "result": "PASS",
+      "source_files": 11,
+      "paired_groups_recomputed": 2784,
+      "slower_pairs": 47,
+      "median_ratio": 0.9454906519109344,
+      "timed_pose_count": 58,
+      "all_required_named_poses_timed": true,
+      "target_sizes_from_raw_section": [
+        100,
+        100,
+        27796,
+        27796,
+        27704,
+        27704
+      ]
+    }
+  }
+}

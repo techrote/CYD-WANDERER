@@ -1,0 +1,82 @@
+[
+  {
+    "label": "core",
+    "artifact_id": 16584018984,
+    "run_id": 48902117444,
+    "local_path": "/dev/shm/cyd-selective-001/c/artifacts/core.zip",
+    "bytes": 3689931,
+    "sha256": "4437d67f3892114c0a76587cb417c70c695c19069bfb95b538055eb0aa78c44d",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48902117444/artifacts/16584018984",
+    "bundle_path": "evidence/c/core.zip"
+  },
+  {
+    "label": "custody",
+    "artifact_id": 16584488390,
+    "run_id": 48902117444,
+    "local_path": "/dev/shm/cyd-selective-001/c/artifacts/custody.zip",
+    "bytes": 853377,
+    "sha256": "87900c5c0d8c3b265405cff6baf3d0333f5fb7a7c58c8cd25c6cba1c2bbaffa4",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48902117444/artifacts/16584488390",
+    "bundle_path": "evidence/c/custody.zip"
+  },
+  {
+    "label": "wasm-reports",
+    "artifact_id": 16584132861,
+    "run_id": 48902117444,
+    "local_path": "/dev/shm/cyd-selective-001/c/artifacts/wasm.zip",
+    "bytes": 5873067,
+    "sha256": "8ffbcb1773374df18420497d92d1fc0c2f4e7bc0b6598b293765f66d282e914f",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48902117444/artifacts/16584132861",
+    "bundle_path": "evidence/c/wasm.zip"
+  },
+  {
+    "label": "offline-evaluator",
+    "artifact_id": 16585070583,
+    "run_id": 48903106645,
+    "local_path": "/dev/shm/cyd-selective-001/c/artifacts/offline-evaluator.zip",
+    "bytes": 6299998,
+    "sha256": "8f3ec8ac0e5b09b63bdc56ce95e7875571d236517dd497391afa75541798a424",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48903106645/artifacts/16585070583",
+    "bundle_path": "evaluator/CYD-WANDERER-SELECTIVE-001-EVALUATOR.zip"
+  },
+  {
+    "label": "first-columns",
+    "artifact_id": 16584027989,
+    "run_id": 48902621858,
+    "local_path": "/dev/shm/cyd-selective-001/c/artifacts/prepared-columns.zip",
+    "bytes": 315063,
+    "sha256": "ccdf74421529ce5df0a6c7e1d59c4f5fcd600950b4a1df6e006cfe9903844583",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48902621858/artifacts/16584027989",
+    "bundle_path": "research/prepared-columns.zip"
+  },
+  {
+    "label": "first-u-table",
+    "artifact_id": 16584207767,
+    "run_id": 48902621858,
+    "local_path": "/dev/shm/cyd-selective-001/c/artifacts/prepared-u-table.zip",
+    "bytes": 315528,
+    "sha256": "e1e65c9a6a1628bb7e110cb31dec277aeff50e717a9f80d90c9460a93e2b5d22",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48902621858/artifacts/16584207767",
+    "bundle_path": "research/prepared-u-table.zip"
+  },
+  {
+    "label": "final-columns",
+    "artifact_id": 16585460038,
+    "run_id": 48903436658,
+    "local_path": "/dev/shm/cyd-selective-001/c/artifacts/prepared-columns-final.zip",
+    "bytes": 388906,
+    "sha256": "bfc65f734ab5a3c6889aa32dcdc5303754d2170b381cec40bbe5e2c5ed821cc9",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48903436658/artifacts/16585460038",
+    "bundle_path": "research/prepared-columns-final.zip"
+  },
+  {
+    "label": "final-u-table",
+    "artifact_id": 16584153777,
+    "run_id": 48903436658,
+    "local_path": "/dev/shm/cyd-selective-001/c/artifacts/prepared-u-table-final.zip",
+    "bytes": 394207,
+    "sha256": "40c799d8dc198b7d3a6fabf4dfc2ad48305bcb95412b6b4b3ab5e3bb73e1fc27",
+    "url": "https://github.com/techrote/CYD-WANDERER/actions/runs/48903436658/artifacts/16584153777",
+    "bundle_path": "research/prepared-u-table-final.zip"
+  }
+]

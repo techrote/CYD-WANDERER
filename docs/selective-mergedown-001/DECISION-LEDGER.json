@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "mission": "SELECTIVE-MERGEDOWN-AND-HARDWARE-EFFICIENCY-001",
+  "decisions": [
+    {
+      "item": "common guard",
+      "decision": "reuse",
+      "source": "e29ca0a39ea1d4b3c88426c0cdcdf47e19c23c3b",
+      "tree": "b2da2c2444372bb82ea3fa55884a5b70b0a4a4a5",
+      "pr": 12,
+      "base": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/e29ca0a39ea1d4b3c88426c0cdcdf47e19c23c3b",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    },
+    {
+      "item": "selected performance",
+      "decision": "reuse",
+      "source": "bf9dc27dabb87164baa7c28006404723b76c4449",
+      "tree": "8f29920fbc9df726d10d6794a6a316bd57060fbb",
+      "pr": 13,
+      "base": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/bf9dc27dabb87164baa7c28006404723b76c4449",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    },
+    {
+      "item": "independent qualification",
+      "decision": "isolate",
+      "source": "b1ee2a27015961520a1689d27020fd3c1ccd9785",
+      "tree": "a1d36d5370aee2e4d99808f973ca10eafae1fbc4",
+      "pr": 14,
+      "base": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/b1ee2a27015961520a1689d27020fd3c1ccd9785",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    },
+    {
+      "item": "009 archive wrapper",
+      "decision": "isolate",
+      "source": "c5253c40058f37ebd8f910c9b107180c66716499",
+      "tree": "4cb167532cdaa079d9f787f94b62dfd0fb2a141a",
+      "pr": 15,
+      "base": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/c5253c40058f37ebd8f910c9b107180c66716499",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    },
+    {
+      "item": "prepared-ray research",
+      "decision": "isolate",
+      "source": "d3671e89684f48d87207556880b4f725dd112cca",
+      "tree": "3cc68fd9aaaba0626a1c18f32beaeb9a4167c161",
+      "pr": 16,
+      "base": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/d3671e89684f48d87207556880b4f725dd112cca",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    },
+    {
+      "item": "full008 source",
+      "decision": "isolate",
+      "source": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+      "tree": "29cac65e708a6e7ce023f02482317ab1066135f0",
+      "pr": null,
+      "base": null,
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    },
+    {
+      "item": "009 application",
+      "decision": "isolate",
+      "source": "7c60facb13d1e231f5d9c6dae0314ba02574874e",
+      "tree": "674923b134238fd92a7559b88b1d6932c645901c",
+      "pr": null,
+      "base": null,
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/7c60facb13d1e231f5d9c6dae0314ba02574874e",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    },
+    {
+      "item": "010 profiler",
+      "decision": "isolate",
+      "source": "f723eb6cf728ee38da614788c81310ea39e686e0",
+      "tree": "00684502d8e3bd93cb72a94c5f48961523bcdcc5",
+      "pr": null,
+      "base": null,
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/f723eb6cf728ee38da614788c81310ea39e686e0",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    },
+    {
+      "item": "011 wall detail",
+      "decision": "isolate",
+      "source": "83ce3c6c9a2ec8ae52c86be171d61fc6e49b88e7",
+      "tree": "6b816d285d93c2d5350d933fac79da770e47f3fc",
+      "pr": null,
+      "base": null,
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/83ce3c6c9a2ec8ae52c86be171d61fc6e49b88e7",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    },
+    {
+      "item": "012 coherent spans",
+      "decision": "isolate",
+      "source": "b2a4e86b4c228411198e3a2cb1adf925e0e36cd1",
+      "tree": "04972be68a874fd5aef473c678528fc810033fcd",
+      "pr": null,
+      "base": null,
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/b2a4e86b4c228411198e3a2cb1adf925e0e36cd1",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    },
+    {
+      "item": "native012 renderer pruning",
+      "decision": "defer",
+      "source": "38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+      "tree": "324b217bfb0af8ada7effcba2d9a454e6ddd99a0",
+      "pr": 7,
+      "base": null,
+      "source_url": "https://github.com/techrote/CYD-WANDERER/tree/38d90e7ac1bfb149c77f94e0fc65c147fb64da58",
+      "rationale_reference": "CYD-WANDERER-SELECTIVE-001-HANDOFF.md sections 1,2,10",
+      "disposition": "Draft/HOLD",
+      "physical_status": "PHYSICAL NOT RUN for new binaries; historical evidence separately identified"
+    }
+  ],
+  "deferred": [
+    "Common runtime transplant: no small shared main runtime; target contracts intentionally differ."
+  ],
+  "rejected": [
+    "Giant merge or blanket ancestry admission",
+    "Hardware pass inferred from CI or emulator timing",
+    "80 MHz as a normal default or assumed free speedup",
+    "Changes to original VISI0NS effect sources or historical packages"
+  ]
+}

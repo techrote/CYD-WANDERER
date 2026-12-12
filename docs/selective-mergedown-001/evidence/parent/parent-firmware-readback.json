@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-12T00:05:44.853428+00:00",
+  "reviewer": "parent",
+  "checks": "outer SHA, inner SHA, exact inventory, member bytes, build outputs, all source inputs against Git, embedded source fingerprint, app SHA, actual app partition",
+  "results": [
+    {
+      "label": "historical008",
+      "artifact_id": 16584476886,
+      "package": "CYD-Roofed008-full-historical-source-738985df0dd2.zip",
+      "package_path": "/dev/shm/cyd-selective-001/b/artifacts/16584476886/packages/historical008/CYD-Roofed008-full-historical-source-738985df0dd2.zip",
+      "package_sha256": "0d529aac640d9a2e500b641bb78d079fef0f5a86046a7e87b138bd073fcb5b4d",
+      "commit": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+      "tree": "29cac65e708a6e7ce023f02482317ab1066135f0",
+      "app_bytes": 473968,
+      "app_sha256": "9a3eae7e062ff09e733201920845c4e385c5850cf830158c61dcd946e94a55c7",
+      "manifest_members": 46,
+      "git_source_joins": 30,
+      "app_partition_bytes": 1310720,
+      "result": "PASS",
+      "physical_status": "PHYSICAL NOT RUN"
+    },
+    {
+      "label": "frozen006",
+      "artifact_id": 16584098399,
+      "package": "CYD-PR6-Frontiers004-baseline-d830740d24ec.zip",
+      "package_path": "/dev/shm/cyd-selective-001/b/artifacts/16584098399/packages/frozen006/CYD-PR6-Frontiers004-baseline-d830740d24ec.zip",
+      "package_sha256": "d8b597d69932a9882df1ed657b905dbb3ac36a3ab9c57d2312509ff244a63fd2",
+      "commit": "d830740d24ecd5405d8491469dba0b25e634b03a",
+      "tree": "53878ffbd48dfea922ca06c543ccde8edd56f0fb",
+      "app_bytes": 419648,
+      "app_sha256": "eb969c34db412f92aa2152214d0adb0ccce24ad6a46506e369379c897e1e2fd2",
+      "manifest_members": 45,
+      "git_source_joins": 29,
+      "app_partition_bytes": 1310720,
+      "result": "PASS",
+      "physical_status": "PHYSICAL NOT RUN"
+    },
+    {
+      "label": "candidate008",
+      "artifact_id": 16582963253,
+      "package": "CYD-Roofed008-selective-performance-candidate-bf9dc27dabb8.zip",
+      "package_path": "/dev/shm/cyd-selective-001/b/artifacts/16582963253/packages/candidate008/CYD-Roofed008-selective-performance-candidate-bf9dc27dabb8.zip",
+      "package_sha256": "8cdb8c489bcfe0050c0b36cd87f545e0e33b45f77129a3692256515e71589b90",
+      "commit": "bf9dc27dabb87164baa7c28006404723b76c4449",
+      "tree": "8f29920fbc9df726d10d6794a6a316bd57060fbb",
+      "app_bytes": 422032,
+      "app_sha256": "23b2076ed3ba966dc211c6e2706ce78e8fc444693eeb6f050d7ad05d864aef81",
+      "manifest_members": 46,
+      "git_source_joins": 30,
+      "app_partition_bytes": 1310720,
+      "result": "PASS",
+      "physical_status": "PHYSICAL NOT RUN"
+    },
+    {
+      "label": "historical009",
+      "artifact_id": 16584364833,
+      "package": "CYD-Roofed009-warm-cool-opt-in-source-7c60facb13d1.zip",
+      "package_path": "/dev/shm/cyd-selective-001/b/artifacts/16584364833/CYD-Roofed009-warm-cool-opt-in-source-7c60facb13d1.zip",
+      "package_sha256": "76892a1aa75e73c88e1d2ba5522abb9aaab754a417b1ffaa0cf357d153389666",
+      "commit": "7c60facb13d1e231f5d9c6dae0314ba02574874e",
+      "tree": "674923b134238fd92a7559b88b1d6932c645901c",
+      "app_bytes": 475024,
+      "app_sha256": "f5ef490536765e9c03e799937e4a09cd6146ec65c5399678b98b4a5939b866b2",
+      "manifest_members": 46,
+      "git_source_joins": 30,
+      "app_partition_bytes": 1310720,
+      "result": "PASS",
+      "physical_status": "PHYSICAL NOT RUN"
+    }
+  ]
+}
