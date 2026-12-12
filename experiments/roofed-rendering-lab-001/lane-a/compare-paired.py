@@ -8,8 +8,10 @@ import hashlib
 import json
 import os
 import platform
+import resource
 import statistics
 import subprocess
+import time
 from pathlib import Path
 
 TIMINGS = ("projection_us", "conversion_us", "host_service_gap_us", "setup_us")
@@ -41,6 +43,7 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--cpu", type=int, default=2)
     parser.add_argument("--cases", type=int, default=16)
+    parser.add_argument("--case", type=int, action="append", dest="selected_cases", help="repeat to inspect specific full/smoke case indices")
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--warmup", type=int, default=2)
@@ -60,8 +63,11 @@ def main():
         "description": "projection includes traversal and shading; conversion and host service gaps are separate; no LCD or optical timing",
     }
     (out / "run-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    raw, paired = [], []
-    for case in range(args.cases):
+    selected = args.selected_cases if args.selected_cases else range(args.cases)
+    if any(case < 0 for case in selected):
+        parser.error("selected case indices must be nonnegative")
+    raw, paired, invocations = [], [], []
+    for case in selected:
         groups = {"A": [], "B": []}
         expected = None
         for order, tag in enumerate("ABBABAAB"):
@@ -73,7 +79,16 @@ def main():
             ]
             if not args.full:
                 command.append("--smoke")
-            subprocess.run(command, capture_output=True, text=True, check=True)
+            before = resource.getrusage(resource.RUSAGE_CHILDREN)
+            started = time.perf_counter()
+            subprocess.run(command, capture_output=True, text=True, check=True, timeout=120)
+            elapsed = time.perf_counter() - started
+            after = resource.getrusage(resource.RUSAGE_CHILDREN)
+            invocations.append({
+                "case": case, "tag": tag, "order": order, "wall_seconds": elapsed,
+                "process_user_seconds": after.ru_utime - before.ru_utime,
+                "process_system_seconds": after.ru_stime - before.ru_stime,
+            })
             with (target / "frames.csv").open() as source:
                 rows = list(csv.DictReader(source))
             if len(rows) != args.repeats:
@@ -96,7 +111,7 @@ def main():
         })
         if case % 32 == 0:
             print("completed case", case, flush=True)
-    for name, rows in (("raw.csv", raw), ("paired.csv", paired)):
+    for name, rows in (("raw.csv", raw), ("paired.csv", paired), ("invocations.csv", invocations)):
         with (out / name).open("w") as destination:
             writer = csv.DictWriter(destination, fieldnames=list(rows[0]))
             writer.writeheader()
@@ -109,6 +124,7 @@ def main():
         "ratio_median": statistics.median(ratios), "ratio_p95": percentile(ratios, .95),
         "ratio_worst": max(ratios), "slower_cases": sum(ratio > 1 for ratio in ratios),
         "raw_samples_retained": len(raw), "identity_checked_each_sample": True,
+        "process_cpu_note": "RUSAGE_CHILDREN covers each entire witness invocation, including configuration, hashing and IO; it is not projection-only CPU time.",
         "platform": platform.platform(), "machine": platform.machine(),
         "sample_limit": "Only " + str(args.repeats * 4) + " samples per backend/pose; per-pose p99 is not estimated.",
     }

@@ -1,0 +1,2432 @@
+{
+  "control-crystal-scalar": {
+    "source_commit": "689b75ba2a1034735936ccde9af9e76db962bdee",
+    "source_tree": "24ae7deffc33c50f6623232bc57c2367cd48927c",
+    "environment": "cyd-cavern-crystal-run-lab-scalar",
+    "app": {
+      "bytes": 474832,
+      "sha256": "8f2b3da4c619de2630d4421a47f5afbbf519fca0d16f90290f27d86245f01b03",
+      "chip_id": 0,
+      "flash_mode": "dio",
+      "flash_mhz": 40,
+      "flash_bytes": 4194304,
+      "entry": 1074277916,
+      "segments": [
+        {
+          "address": 1061158944,
+          "bytes": 139296
+        },
+        {
+          "address": 1073470304,
+          "bytes": 17296
+        },
+        {
+          "address": 1074266112,
+          "bytes": 39992
+        },
+        {
+          "address": 1074593824,
+          "bytes": 255336
+        },
+        {
+          "address": 1074306104,
+          "bytes": 22812
+        }
+      ],
+      "checksums": "PASS"
+    },
+    "archive_sha256": "a8e86ac4c7630ceb3721c87271fcf8caafdb029e705cc581d27ffe6426f2204c",
+    "elf_sha256": "8c51132585fd488e72e28ca4ffbcccb3408b4e2362fcd9e3212ca99f3f3069c2",
+    "type_sizes": {
+      "Cavern": [
+        32420
+      ],
+      "RayOrigin": [
+        40
+      ],
+      "RayHit": [
+        20
+      ],
+      "Projection": [
+        128
+      ],
+      "Session": [
+        32520
+      ]
+    },
+    "functions": {
+      "tangents::cavern::Cavern::shapedRay": {
+        "address": "0x400d84ac",
+        "linked_bytes": 1189,
+        "entry_stack_frame_bytes": 128,
+        "instruction_count": 414,
+        "stack_relative_load_instructions": 70,
+        "stack_relative_store_instructions": 38,
+        "single_precision_instructions": 129,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayPrepared": {
+        "address": "0x400da520",
+        "linked_bytes": 1101,
+        "entry_stack_frame_bytes": 192,
+        "instruction_count": 395,
+        "stack_relative_load_instructions": 71,
+        "stack_relative_store_instructions": 64,
+        "single_precision_instructions": 44,
+        "direct_call_instructions": 7,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::startProjection": {
+        "address": "0x400dc07c",
+        "linked_bytes": 1067,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 386,
+        "stack_relative_load_instructions": 46,
+        "stack_relative_store_instructions": 27,
+        "single_precision_instructions": 52,
+        "direct_call_instructions": 7,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::renderRow": {
+        "address": "0x400dcfc4",
+        "linked_bytes": 483,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 191,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      }
+    },
+    "storage": {
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 32520,
+        "mode_storage_bytes": 32420,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203780
+      },
+      "static_dram_bytes": 25520,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 42760,
+      "explicit_game_dma_and_task_stack_payload_bytes": 55048,
+      "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap"
+    },
+    "audit_sha256": "408f17f8c394ee1b902bc30d9a945156dc81394fc43a1a507a992e5379efc547",
+    "physical_run": false
+  },
+  "exact-crystal": {
+    "source_commit": "9b576bd160cd76a6a568f91f8de256a6fcaf7e19",
+    "source_tree": "2cb21a786ee4c70368ea9661f2ee7953cb81ffdd",
+    "environment": "cyd-cavern-crystal-run-lab-empty",
+    "app": {
+      "bytes": 476512,
+      "sha256": "5dc3ff629d76b7f806e06a7a7cea4e3e4d54fa8d26dc04c08402c197525c41d9",
+      "chip_id": 0,
+      "flash_mode": "dio",
+      "flash_mhz": 40,
+      "flash_bytes": 4194304,
+      "entry": 1074277916,
+      "segments": [
+        {
+          "address": 1061158944,
+          "bytes": 139552
+        },
+        {
+          "address": 1073470304,
+          "bytes": 17296
+        },
+        {
+          "address": 1074266112,
+          "bytes": 39736
+        },
+        {
+          "address": 1074593824,
+          "bytes": 256760
+        },
+        {
+          "address": 1074305848,
+          "bytes": 23068
+        }
+      ],
+      "checksums": "PASS"
+    },
+    "archive_sha256": "4d3e802ea14afc3a7c9f6bff99f2f865afac52b510dd8a003873f3a43fe294b6",
+    "elf_sha256": "dd6e27cdf0bf70fdd89da143c93cdf814e2a6d1bd04e0d741a56f179ee7835f8",
+    "type_sizes": {
+      "Cavern": [
+        32432
+      ],
+      "RayOrigin": [
+        68
+      ],
+      "RayHit": [
+        20
+      ],
+      "Projection": [
+        156
+      ],
+      "Session": [
+        32532
+      ]
+    },
+    "functions": {
+      "tangents::cavern::Cavern::shapedRay": {
+        "address": "0x400d84d4",
+        "linked_bytes": 1189,
+        "entry_stack_frame_bytes": 128,
+        "instruction_count": 414,
+        "stack_relative_load_instructions": 70,
+        "stack_relative_store_instructions": 38,
+        "single_precision_instructions": 129,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayPrepared": {
+        "address": "0x400da548",
+        "linked_bytes": 1453,
+        "entry_stack_frame_bytes": 192,
+        "instruction_count": 526,
+        "stack_relative_load_instructions": 90,
+        "stack_relative_store_instructions": 68,
+        "single_precision_instructions": 70,
+        "direct_call_instructions": 7,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::startProjection": {
+        "address": "0x400dc224",
+        "linked_bytes": 2030,
+        "entry_stack_frame_bytes": 320,
+        "instruction_count": 742,
+        "stack_relative_load_instructions": 122,
+        "stack_relative_store_instructions": 75,
+        "single_precision_instructions": 81,
+        "direct_call_instructions": 11,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::renderRow": {
+        "address": "0x400dd560",
+        "linked_bytes": 481,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 190,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      }
+    },
+    "storage": {
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 32532,
+        "mode_storage_bytes": 32432,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061204028
+      },
+      "static_dram_bytes": 25520,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 42772,
+      "explicit_game_dma_and_task_stack_payload_bytes": 55060,
+      "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap"
+    },
+    "audit_sha256": "3a540e02a1bffb87d57c36e1d4a702e2f038528b3dc3e7837ca825f3b426a63f",
+    "physical_run": false
+  },
+  "crystal-run-empty-prefix-657a3ad": {
+    "source_commit": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+    "source_tree": "50991902c508d845012bf085b117b309df6a78c0",
+    "environment": "cyd-cavern-crystal-run-lab-empty",
+    "app": {
+      "bytes": 476512,
+      "sha256": "d63b3fae0c5e54519e59bccba32dff44b2c42508c4d8eb423a6b7547c063c8d8",
+      "chip_id": 0,
+      "flash_mode": "dio",
+      "flash_mhz": 40,
+      "flash_bytes": 4194304,
+      "entry": 1074277916,
+      "segments": [
+        {
+          "address": 1061158944,
+          "bytes": 139552
+        },
+        {
+          "address": 1073470304,
+          "bytes": 17296
+        },
+        {
+          "address": 1074266112,
+          "bytes": 39736
+        },
+        {
+          "address": 1074593824,
+          "bytes": 256760
+        },
+        {
+          "address": 1074305848,
+          "bytes": 23068
+        }
+      ],
+      "checksums": "PASS"
+    },
+    "elf_sha256": "d5d8e2d585dc704a8c413a95272319f4303f3ce725de3073cf9ca2c1039e656a",
+    "type_sizes": {
+      "Cavern": [
+        32432
+      ],
+      "RayOrigin": [
+        68
+      ],
+      "RayHit": [
+        20
+      ],
+      "Projection": [
+        156
+      ],
+      "Session": [
+        32532
+      ]
+    },
+    "functions": {
+      "lgfx::v1::Bus_SPI::wait()": {
+        "address": "0x400d6044",
+        "linked_bytes": 19,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeCommand(unsigned int, unsigned int)": {
+        "address": "0x400d6058",
+        "linked_bytes": 80,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 30,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeBytes(unsigned char const*, unsigned int, bool, bool)": {
+        "address": "0x400d76ec",
+        "linked_bytes": 850,
+        "entry_stack_frame_bytes": 64,
+        "instruction_count": 331,
+        "stack_relative_load_instructions": 16,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 10,
+        "indirect_call_instructions": 1
+      },
+      "tangents::cavern::Cavern::shapedRay(tangents::cavern::Cavern::RayHit&, int const*, unsigned char, float, float, float, float, float, float, float, float, unsigned int, unsigned int&) const": {
+        "address": "0x400d84d4",
+        "linked_bytes": 1189,
+        "entry_stack_frame_bytes": 128,
+        "instruction_count": 414,
+        "stack_relative_load_instructions": 70,
+        "stack_relative_store_instructions": 38,
+        "single_precision_instructions": 129,
+        "float_divide_helper_call_sites": 3,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const::{lambda(float)#1}::operator()(float) const": {
+        "address": "0x400d897c",
+        "linked_bytes": 162,
+        "entry_stack_frame_bytes": 80,
+        "instruction_count": 62,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 12,
+        "single_precision_instructions": 1,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 2,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const": {
+        "address": "0x400da23c",
+        "linked_bytes": 777,
+        "entry_stack_frame_bytes": 224,
+        "instruction_count": 279,
+        "stack_relative_load_instructions": 12,
+        "stack_relative_store_instructions": 38,
+        "single_precision_instructions": 42,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 6,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+        "address": "0x400da548",
+        "linked_bytes": 1453,
+        "entry_stack_frame_bytes": 192,
+        "instruction_count": 526,
+        "stack_relative_load_instructions": 90,
+        "stack_relative_store_instructions": 68,
+        "single_precision_instructions": 70,
+        "float_divide_helper_call_sites": 2,
+        "direct_call_instructions": 7,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+        "address": "0x400dae54",
+        "linked_bytes": 2894,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 1098,
+        "stack_relative_load_instructions": 108,
+        "stack_relative_store_instructions": 56,
+        "single_precision_instructions": 16,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29": {
+        "address": "0x400db9a4",
+        "linked_bytes": 2158,
+        "entry_stack_frame_bytes": 288,
+        "instruction_count": 779,
+        "stack_relative_load_instructions": 115,
+        "stack_relative_store_instructions": 112,
+        "single_precision_instructions": 72,
+        "float_divide_helper_call_sites": 10,
+        "direct_call_instructions": 19,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+        "address": "0x400dc214",
+        "linked_bytes": 14,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 6,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+        "address": "0x400dc224",
+        "linked_bytes": 2030,
+        "entry_stack_frame_bytes": 320,
+        "instruction_count": 742,
+        "stack_relative_load_instructions": 122,
+        "stack_relative_store_instructions": 75,
+        "single_precision_instructions": 81,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 11,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+        "address": "0x400dca14",
+        "linked_bytes": 384,
+        "entry_stack_frame_bytes": 240,
+        "instruction_count": 154,
+        "stack_relative_load_instructions": 22,
+        "stack_relative_store_instructions": 16,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 2
+      },
+      "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400dd560",
+        "linked_bytes": 481,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 190,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "(anonymous namespace)::MeasuredProjection::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400dda7c",
+        "linked_bytes": 76,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 33,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Session::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400df718",
+        "linked_bytes": 6043,
+        "entry_stack_frame_bytes": 320,
+        "instruction_count": 2247,
+        "stack_relative_load_instructions": 227,
+        "stack_relative_store_instructions": 122,
+        "single_precision_instructions": 11,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 16,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+        "address": "0x400e313c",
+        "linked_bytes": 345,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 139,
+        "stack_relative_load_instructions": 9,
+        "stack_relative_store_instructions": 17,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 2,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::Esp32Rows::render(visions::Scene const&, visions::RenderContext const&, visions::display::Rect, unsigned short*, visions::display::Clock)": {
+        "address": "0x400e33a8",
+        "linked_bytes": 430,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 169,
+        "stack_relative_load_instructions": 35,
+        "stack_relative_store_instructions": 32,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 4
+      },
+      "visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e3578",
+        "linked_bytes": 230,
+        "entry_stack_frame_bytes": 112,
+        "instruction_count": 92,
+        "stack_relative_load_instructions": 1,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 2
+      },
+      "non-virtual thunk to visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e3660",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiSimpleTransaction": {
+        "address": "0x400e74b8",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 8,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiTransferShortNL": {
+        "address": "0x400e753c",
+        "linked_bytes": 143,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 52,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+        "address": "0x4010ce28",
+        "linked_bytes": 39,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 14,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::LovyanStreamSink::wait()": {
+        "address": "0x4010cfc0",
+        "linked_bytes": 29,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 13,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 1
+      },
+      "__divsf3": {
+        "entry_stack_frame_bytes": 16,
+        "instruction_count": 31,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 25,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      }
+    },
+    "storage": {
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 32532,
+        "mode_storage_bytes": 32432,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061204028
+      },
+      "static_dram_bytes": 25520,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 42772,
+      "explicit_game_dma_and_task_stack_payload_bytes": 55060,
+      "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap"
+    },
+    "audit_sha256": "ab1ecb817453cbeaadc760c6af102c01eee4ecaec741c1ca1c6d6e5b4cae97e5",
+    "float_divide_scope": "Static call sites to the linked __divsf3 helper are counted, not dynamic calls or cycles. Its actual linked body is included; this Xtensa libgcc helper uses single-precision FPU instructions. Source-level division is not assumed to be one instruction or wholly software floating point.",
+    "physical_run": false,
+    "archive_identity": "See parent final delivery manifest for immutable ZIP identity; app and ELF bytes are independently pinned here.",
+    "app_bytes_directly_verified": true,
+    "parent_target_delivery_manifest_sha256": "3251eceee742a2a1d7b2f29784563d5abacc1ea72cd045f85610774e3581663c"
+  },
+  "roofed-atlas-empty-prefix-657a3ad": {
+    "source_commit": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+    "source_tree": "50991902c508d845012bf085b117b309df6a78c0",
+    "environment": "cyd-cavern-atlas-lab-empty",
+    "app": {
+      "bytes": 492096,
+      "sha256": "d826a1f218547e7b21bbb5220dd2834ef02127962ce05d941b0c99f5472b5d2f",
+      "chip_id": 0,
+      "flash_mode": "dio",
+      "flash_mhz": 40,
+      "flash_bytes": 4194304,
+      "entry": 1074277916,
+      "segments": [
+        {
+          "address": 1061158944,
+          "bytes": 153612
+        },
+        {
+          "address": 1073470304,
+          "bytes": 17280
+        },
+        {
+          "address": 1074266112,
+          "bytes": 25692
+        },
+        {
+          "address": 1074593824,
+          "bytes": 258292
+        },
+        {
+          "address": 1074291804,
+          "bytes": 37112
+        }
+      ],
+      "checksums": "PASS"
+    },
+    "elf_sha256": "fd0aa3df5c185b16af1036f587f731cce2d7f70cf7995bfd8669ecaea0f3a0c6",
+    "type_sizes": {
+      "Cavern": [
+        28252
+      ],
+      "RayOrigin": [
+        68
+      ],
+      "RayHit": [
+        16
+      ],
+      "Projection": [
+        156
+      ],
+      "Session": [
+        28352
+      ]
+    },
+    "functions": {
+      "lgfx::v1::Bus_SPI::wait()": {
+        "address": "0x400d5f44",
+        "linked_bytes": 19,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeCommand(unsigned int, unsigned int)": {
+        "address": "0x400d5f58",
+        "linked_bytes": 80,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 30,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeBytes(unsigned char const*, unsigned int, bool, bool)": {
+        "address": "0x400d75ec",
+        "linked_bytes": 850,
+        "entry_stack_frame_bytes": 64,
+        "instruction_count": 331,
+        "stack_relative_load_instructions": 16,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 10,
+        "indirect_call_instructions": 1
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const::{lambda(float)#1}::operator()(float) const": {
+        "address": "0x400d826c",
+        "linked_bytes": 57,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 24,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const": {
+        "address": "0x400d96b0",
+        "linked_bytes": 785,
+        "entry_stack_frame_bytes": 256,
+        "instruction_count": 282,
+        "stack_relative_load_instructions": 17,
+        "stack_relative_store_instructions": 47,
+        "single_precision_instructions": 42,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 6,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+        "address": "0x400d99c4",
+        "linked_bytes": 836,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 325,
+        "stack_relative_load_instructions": 23,
+        "stack_relative_store_instructions": 26,
+        "single_precision_instructions": 25,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+        "address": "0x400da180",
+        "linked_bytes": 3162,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 1201,
+        "stack_relative_load_instructions": 118,
+        "stack_relative_store_instructions": 59,
+        "single_precision_instructions": 16,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 7,
+        "indirect_call_instructions": 0
+      },
+      "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$20": {
+        "address": "0x400daddc",
+        "linked_bytes": 2123,
+        "entry_stack_frame_bytes": 256,
+        "instruction_count": 768,
+        "stack_relative_load_instructions": 111,
+        "stack_relative_store_instructions": 123,
+        "single_precision_instructions": 64,
+        "float_divide_helper_call_sites": 9,
+        "direct_call_instructions": 16,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+        "address": "0x400db628",
+        "linked_bytes": 14,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 6,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+        "address": "0x400db638",
+        "linked_bytes": 2088,
+        "entry_stack_frame_bytes": 320,
+        "instruction_count": 771,
+        "stack_relative_load_instructions": 132,
+        "stack_relative_store_instructions": 80,
+        "single_precision_instructions": 83,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 12,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+        "address": "0x400dbe60",
+        "linked_bytes": 395,
+        "entry_stack_frame_bytes": 240,
+        "instruction_count": 156,
+        "stack_relative_load_instructions": 21,
+        "stack_relative_store_instructions": 16,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 2
+      },
+      "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400dc948",
+        "linked_bytes": 479,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 190,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "(anonymous namespace)::MeasuredProjection::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400dcfa8",
+        "linked_bytes": 76,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 33,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Session::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400dea44",
+        "linked_bytes": 6067,
+        "entry_stack_frame_bytes": 320,
+        "instruction_count": 2251,
+        "stack_relative_load_instructions": 223,
+        "stack_relative_store_instructions": 121,
+        "single_precision_instructions": 10,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 14,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+        "address": "0x400e2320",
+        "linked_bytes": 345,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 139,
+        "stack_relative_load_instructions": 9,
+        "stack_relative_store_instructions": 17,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 2,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::Esp32Rows::render(visions::Scene const&, visions::RenderContext const&, visions::display::Rect, unsigned short*, visions::display::Clock)": {
+        "address": "0x400e24a4",
+        "linked_bytes": 430,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 169,
+        "stack_relative_load_instructions": 35,
+        "stack_relative_store_instructions": 32,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 4
+      },
+      "visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e2664",
+        "linked_bytes": 230,
+        "entry_stack_frame_bytes": 112,
+        "instruction_count": 92,
+        "stack_relative_load_instructions": 1,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 2
+      },
+      "non-virtual thunk to visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e274c",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiSimpleTransaction": {
+        "address": "0x400e6688",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 8,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiTransferShortNL": {
+        "address": "0x400e670c",
+        "linked_bytes": 143,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 52,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+        "address": "0x4010d494",
+        "linked_bytes": 39,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 14,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::LovyanStreamSink::wait()": {
+        "address": "0x4010d5d0",
+        "linked_bytes": 29,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 13,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 1
+      },
+      "__divsf3": {
+        "entry_stack_frame_bytes": 16,
+        "instruction_count": 31,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 25,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      }
+    },
+    "storage": {
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 28352,
+        "mode_storage_bytes": 28252,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217740
+      },
+      "static_dram_bytes": 25488,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 38592,
+      "explicit_game_dma_and_task_stack_payload_bytes": 50880,
+      "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap"
+    },
+    "audit_sha256": "77c7d4a984ba4bc20cb5781e52d0c518b5a40778907f7e6d8dd6933425795804",
+    "float_divide_scope": "Static call sites to the linked __divsf3 helper are counted, not dynamic calls or cycles. Its actual linked body is included; this Xtensa libgcc helper uses single-precision FPU instructions. Source-level division is not assumed to be one instruction or wholly software floating point.",
+    "physical_run": false,
+    "archive_identity": "See parent final delivery manifest for immutable ZIP identity; app and ELF bytes are independently pinned here.",
+    "app_bytes_directly_verified": true,
+    "parent_target_delivery_manifest_sha256": "3251eceee742a2a1d7b2f29784563d5abacc1ea72cd045f85610774e3581663c"
+  },
+  "plain-longwood-empty-prefix-657a3ad": {
+    "source_commit": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+    "source_tree": "50991902c508d845012bf085b117b309df6a78c0",
+    "environment": "cyd-cavern-nightwood-lab-empty",
+    "app": {
+      "bytes": 471152,
+      "sha256": "f9fa1aa98c60c3330cea2d79f4451d24964b323561a2f712da40c1ce293947ea",
+      "chip_id": 0,
+      "flash_mode": "dio",
+      "flash_mhz": 40,
+      "flash_bytes": 4194304,
+      "entry": 1074277916,
+      "segments": [
+        {
+          "address": 1061158944,
+          "bytes": 139072
+        },
+        {
+          "address": 1073470304,
+          "bytes": 17280
+        },
+        {
+          "address": 1074266112,
+          "bytes": 40232
+        },
+        {
+          "address": 1074593824,
+          "bytes": 251896
+        },
+        {
+          "address": 1074306344,
+          "bytes": 22572
+        }
+      ],
+      "checksums": "PASS"
+    },
+    "elf_sha256": "84c9a0f23f14b93dd23f776219326c8b6b28fa81fce2df7cc0f695bb5fb05e8b",
+    "type_sizes": {
+      "Cavern": [
+        31088
+      ],
+      "RayOrigin": [
+        68
+      ],
+      "RayHit": [
+        16
+      ],
+      "Projection": [
+        156
+      ],
+      "Session": [
+        31188
+      ]
+    },
+    "functions": {
+      "lgfx::v1::Bus_SPI::wait()": {
+        "address": "0x400d5ed4",
+        "linked_bytes": 19,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeCommand(unsigned int, unsigned int)": {
+        "address": "0x400d5ee8",
+        "linked_bytes": 80,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 30,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeBytes(unsigned char const*, unsigned int, bool, bool)": {
+        "address": "0x400d757c",
+        "linked_bytes": 850,
+        "entry_stack_frame_bytes": 64,
+        "instruction_count": 331,
+        "stack_relative_load_instructions": 16,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 10,
+        "indirect_call_instructions": 1
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const::{lambda(float)#1}::operator()(float) const": {
+        "address": "0x400d8188",
+        "linked_bytes": 57,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 24,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const": {
+        "address": "0x400d97b0",
+        "linked_bytes": 861,
+        "entry_stack_frame_bytes": 256,
+        "instruction_count": 312,
+        "stack_relative_load_instructions": 22,
+        "stack_relative_store_instructions": 48,
+        "single_precision_instructions": 42,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 6,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+        "address": "0x400d9b10",
+        "linked_bytes": 1062,
+        "entry_stack_frame_bytes": 112,
+        "instruction_count": 398,
+        "stack_relative_load_instructions": 52,
+        "stack_relative_store_instructions": 40,
+        "single_precision_instructions": 52,
+        "float_divide_helper_call_sites": 2,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+        "address": "0x400da294",
+        "linked_bytes": 3006,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 1137,
+        "stack_relative_load_instructions": 111,
+        "stack_relative_store_instructions": 57,
+        "single_precision_instructions": 16,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$27": {
+        "address": "0x400dae54",
+        "linked_bytes": 2211,
+        "entry_stack_frame_bytes": 256,
+        "instruction_count": 789,
+        "stack_relative_load_instructions": 113,
+        "stack_relative_store_instructions": 120,
+        "single_precision_instructions": 85,
+        "float_divide_helper_call_sites": 10,
+        "direct_call_instructions": 17,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+        "address": "0x400db6f8",
+        "linked_bytes": 14,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 6,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+        "address": "0x400db708",
+        "linked_bytes": 2002,
+        "entry_stack_frame_bytes": 320,
+        "instruction_count": 733,
+        "stack_relative_load_instructions": 119,
+        "stack_relative_store_instructions": 73,
+        "single_precision_instructions": 81,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 11,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+        "address": "0x400dbedc",
+        "linked_bytes": 387,
+        "entry_stack_frame_bytes": 240,
+        "instruction_count": 155,
+        "stack_relative_load_instructions": 22,
+        "stack_relative_store_instructions": 16,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 2
+      },
+      "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400dca18",
+        "linked_bytes": 479,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 190,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "(anonymous namespace)::MeasuredProjection::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400dcec4",
+        "linked_bytes": 76,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 33,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Session::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400dea28",
+        "linked_bytes": 5987,
+        "entry_stack_frame_bytes": 320,
+        "instruction_count": 2221,
+        "stack_relative_load_instructions": 213,
+        "stack_relative_store_instructions": 117,
+        "single_precision_instructions": 10,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 17,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+        "address": "0x400e204c",
+        "linked_bytes": 345,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 139,
+        "stack_relative_load_instructions": 9,
+        "stack_relative_store_instructions": 17,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 2,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::Esp32Rows::render(visions::Scene const&, visions::RenderContext const&, visions::display::Rect, unsigned short*, visions::display::Clock)": {
+        "address": "0x400e21d0",
+        "linked_bytes": 430,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 169,
+        "stack_relative_load_instructions": 35,
+        "stack_relative_store_instructions": 32,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 4
+      },
+      "visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e2390",
+        "linked_bytes": 230,
+        "entry_stack_frame_bytes": 112,
+        "instruction_count": 92,
+        "stack_relative_load_instructions": 1,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 2
+      },
+      "non-virtual thunk to visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e2478",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiSimpleTransaction": {
+        "address": "0x400e62d0",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 8,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiTransferShortNL": {
+        "address": "0x400e6354",
+        "linked_bytes": 143,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 52,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+        "address": "0x4010bbec",
+        "linked_bytes": 39,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 14,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::LovyanStreamSink::wait()": {
+        "address": "0x4010bd28",
+        "linked_bytes": 29,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 13,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 1
+      },
+      "__divsf3": {
+        "entry_stack_frame_bytes": 16,
+        "instruction_count": 31,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 25,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      }
+    },
+    "storage": {
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 31188,
+        "mode_storage_bytes": 31088,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203576
+      },
+      "static_dram_bytes": 25480,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 41428,
+      "explicit_game_dma_and_task_stack_payload_bytes": 53716,
+      "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap"
+    },
+    "audit_sha256": "c5d626d384852fd0b4afdf9edb545719abcf8e8b2397fae06c019fcbf7b9f3d8",
+    "float_divide_scope": "Static call sites to the linked __divsf3 helper are counted, not dynamic calls or cycles. Its actual linked body is included; this Xtensa libgcc helper uses single-precision FPU instructions. Source-level division is not assumed to be one instruction or wholly software floating point.",
+    "physical_run": false,
+    "archive_identity": "See parent final delivery manifest for immutable ZIP identity; app and ELF bytes are independently pinned here.",
+    "app_bytes_directly_verified": true,
+    "parent_target_delivery_manifest_sha256": "3251eceee742a2a1d7b2f29784563d5abacc1ea72cd045f85610774e3581663c"
+  },
+  "roofed-atlas-scalar-ae56757": {
+    "source_commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+    "source_tree": "abb117db31465573ab4dae6d48a76bd412d476e7",
+    "environment": "cyd-cavern-atlas-lab-scalar",
+    "app": {
+      "bytes": 490320,
+      "sha256": "893f1ca8b88f567ed239058b098519e92c760d50d52539734b392fc043114844",
+      "chip_id": 0,
+      "flash_mode": "dio",
+      "flash_mhz": 40,
+      "flash_bytes": 4194304,
+      "entry": 1074277916,
+      "segments": [
+        {
+          "address": 1061158944,
+          "bytes": 153372
+        },
+        {
+          "address": 1073470304,
+          "bytes": 17280
+        },
+        {
+          "address": 1074266112,
+          "bytes": 25932
+        },
+        {
+          "address": 1074593824,
+          "bytes": 256764
+        },
+        {
+          "address": 1074292044,
+          "bytes": 36872
+        }
+      ],
+      "checksums": "PASS"
+    },
+    "elf_sha256": "2acf2dd05e7c65d0c5e1bd61a0281bc327394aab72eb9d203156f0655aecfa40",
+    "type_sizes": {
+      "Cavern": [
+        28240
+      ],
+      "RayOrigin": [
+        40
+      ],
+      "RayHit": [
+        16
+      ],
+      "Projection": [
+        128
+      ],
+      "Session": [
+        28340
+      ]
+    },
+    "functions": {
+      "lgfx::v1::Bus_SPI::wait()": {
+        "address": "0x400d5ef8",
+        "linked_bytes": 19,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeCommand(unsigned int, unsigned int)": {
+        "address": "0x400d5f0c",
+        "linked_bytes": 80,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 30,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeBytes(unsigned char const*, unsigned int, bool, bool)": {
+        "address": "0x400d75a0",
+        "linked_bytes": 850,
+        "entry_stack_frame_bytes": 64,
+        "instruction_count": 331,
+        "stack_relative_load_instructions": 16,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 10,
+        "indirect_call_instructions": 1
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const::{lambda(float)#1}::operator()(float) const": {
+        "address": "0x400d8220",
+        "linked_bytes": 57,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 24,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const": {
+        "address": "0x400d9654",
+        "linked_bytes": 781,
+        "entry_stack_frame_bytes": 256,
+        "instruction_count": 280,
+        "stack_relative_load_instructions": 17,
+        "stack_relative_store_instructions": 46,
+        "single_precision_instructions": 42,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 6,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+        "address": "0x400d9964",
+        "linked_bytes": 599,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 230,
+        "stack_relative_load_instructions": 14,
+        "stack_relative_store_instructions": 26,
+        "single_precision_instructions": 13,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+        "address": "0x400da034",
+        "linked_bytes": 3166,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 1205,
+        "stack_relative_load_instructions": 118,
+        "stack_relative_store_instructions": 59,
+        "single_precision_instructions": 16,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 7,
+        "indirect_call_instructions": 0
+      },
+      "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$20": {
+        "address": "0x400dac94",
+        "linked_bytes": 2069,
+        "entry_stack_frame_bytes": 240,
+        "instruction_count": 751,
+        "stack_relative_load_instructions": 108,
+        "stack_relative_store_instructions": 118,
+        "single_precision_instructions": 64,
+        "float_divide_helper_call_sites": 9,
+        "direct_call_instructions": 16,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+        "address": "0x400db4ac",
+        "linked_bytes": 14,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 6,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+        "address": "0x400db4bc",
+        "linked_bytes": 1110,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 399,
+        "stack_relative_load_instructions": 46,
+        "stack_relative_store_instructions": 41,
+        "single_precision_instructions": 53,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 8,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+        "address": "0x400db914",
+        "linked_bytes": 360,
+        "entry_stack_frame_bytes": 208,
+        "instruction_count": 140,
+        "stack_relative_load_instructions": 12,
+        "stack_relative_store_instructions": 15,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 2
+      },
+      "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400dc3c0",
+        "linked_bytes": 479,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 190,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "(anonymous namespace)::MeasuredProjection::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400dca20",
+        "linked_bytes": 76,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 33,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Session::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400de494",
+        "linked_bytes": 6067,
+        "entry_stack_frame_bytes": 320,
+        "instruction_count": 2251,
+        "stack_relative_load_instructions": 223,
+        "stack_relative_store_instructions": 121,
+        "single_precision_instructions": 10,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 15,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+        "address": "0x400e1d70",
+        "linked_bytes": 345,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 139,
+        "stack_relative_load_instructions": 9,
+        "stack_relative_store_instructions": 17,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 2,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::Esp32Rows::render(visions::Scene const&, visions::RenderContext const&, visions::display::Rect, unsigned short*, visions::display::Clock)": {
+        "address": "0x400e1ef4",
+        "linked_bytes": 430,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 169,
+        "stack_relative_load_instructions": 35,
+        "stack_relative_store_instructions": 32,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 4
+      },
+      "visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e20b4",
+        "linked_bytes": 230,
+        "entry_stack_frame_bytes": 112,
+        "instruction_count": 92,
+        "stack_relative_load_instructions": 1,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 2
+      },
+      "non-virtual thunk to visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e219c",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiSimpleTransaction": {
+        "address": "0x400e60d8",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 8,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiTransferShortNL": {
+        "address": "0x400e615c",
+        "linked_bytes": 143,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 52,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+        "address": "0x4010ce9c",
+        "linked_bytes": 39,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 14,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::LovyanStreamSink::wait()": {
+        "address": "0x4010cfd8",
+        "linked_bytes": 29,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 13,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 1
+      },
+      "__divsf3": {
+        "entry_stack_frame_bytes": 16,
+        "instruction_count": 31,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 25,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      }
+    },
+    "storage": {
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 28340,
+        "mode_storage_bytes": 28240,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217492
+      },
+      "static_dram_bytes": 25488,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 38580,
+      "explicit_game_dma_and_task_stack_payload_bytes": 50868,
+      "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap"
+    },
+    "audit_sha256": "84cb83346aa747341fbd359dbbba11a2860d2e61679ec28c56e6df2ed95cc452",
+    "float_divide_scope": "Static call sites to the linked __divsf3 helper are counted, not dynamic calls or cycles. Its actual linked body is included; this Xtensa libgcc helper uses single-precision FPU instructions. Source-level division is not assumed to be one instruction or wholly software floating point.",
+    "physical_run": false,
+    "archive_identity": "See parent final delivery manifest for immutable ZIP identity; app and ELF bytes are independently pinned here.",
+    "app_bytes_directly_verified": true,
+    "parent_target_delivery_manifest_sha256": "3251eceee742a2a1d7b2f29784563d5abacc1ea72cd045f85610774e3581663c"
+  },
+  "crystal-run-scalar-ae56757": {
+    "source_commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+    "source_tree": "abb117db31465573ab4dae6d48a76bd412d476e7",
+    "environment": "cyd-cavern-crystal-run-lab-scalar",
+    "app": {
+      "bytes": 474832,
+      "sha256": "917f66a92f8e0d21d1b7b1be27480f109079ed1a01ad13f214e55c89f54d8114",
+      "chip_id": 0,
+      "flash_mode": "dio",
+      "flash_mhz": 40,
+      "flash_bytes": 4194304,
+      "entry": 1074277916,
+      "segments": [
+        {
+          "address": 1061158944,
+          "bytes": 139296
+        },
+        {
+          "address": 1073470304,
+          "bytes": 17296
+        },
+        {
+          "address": 1074266112,
+          "bytes": 39992
+        },
+        {
+          "address": 1074593824,
+          "bytes": 255336
+        },
+        {
+          "address": 1074306104,
+          "bytes": 22812
+        }
+      ],
+      "checksums": "PASS"
+    },
+    "elf_sha256": "7125015d923ce840541a94dc4bf40742fef5b08a1fc8e931298c7c359eb955c3",
+    "type_sizes": {
+      "Cavern": [
+        32420
+      ],
+      "RayOrigin": [
+        40
+      ],
+      "RayHit": [
+        20
+      ],
+      "Projection": [
+        128
+      ],
+      "Session": [
+        32520
+      ]
+    },
+    "functions": {
+      "lgfx::v1::Bus_SPI::wait()": {
+        "address": "0x400d601c",
+        "linked_bytes": 19,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeCommand(unsigned int, unsigned int)": {
+        "address": "0x400d6030",
+        "linked_bytes": 80,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 30,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeBytes(unsigned char const*, unsigned int, bool, bool)": {
+        "address": "0x400d76c4",
+        "linked_bytes": 850,
+        "entry_stack_frame_bytes": 64,
+        "instruction_count": 331,
+        "stack_relative_load_instructions": 16,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 10,
+        "indirect_call_instructions": 1
+      },
+      "tangents::cavern::Cavern::shapedRay(tangents::cavern::Cavern::RayHit&, int const*, unsigned char, float, float, float, float, float, float, float, float, unsigned int, unsigned int&) const": {
+        "address": "0x400d84ac",
+        "linked_bytes": 1189,
+        "entry_stack_frame_bytes": 128,
+        "instruction_count": 414,
+        "stack_relative_load_instructions": 70,
+        "stack_relative_store_instructions": 38,
+        "single_precision_instructions": 129,
+        "float_divide_helper_call_sites": 3,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const::{lambda(float)#1}::operator()(float) const": {
+        "address": "0x400d8954",
+        "linked_bytes": 162,
+        "entry_stack_frame_bytes": 80,
+        "instruction_count": 62,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 12,
+        "single_precision_instructions": 1,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 2,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const": {
+        "address": "0x400da214",
+        "linked_bytes": 777,
+        "entry_stack_frame_bytes": 224,
+        "instruction_count": 278,
+        "stack_relative_load_instructions": 12,
+        "stack_relative_store_instructions": 38,
+        "single_precision_instructions": 42,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 6,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+        "address": "0x400da520",
+        "linked_bytes": 1101,
+        "entry_stack_frame_bytes": 192,
+        "instruction_count": 395,
+        "stack_relative_load_instructions": 71,
+        "stack_relative_store_instructions": 64,
+        "single_precision_instructions": 44,
+        "float_divide_helper_call_sites": 2,
+        "direct_call_instructions": 7,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+        "address": "0x400dacc8",
+        "linked_bytes": 2890,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 1094,
+        "stack_relative_load_instructions": 108,
+        "stack_relative_store_instructions": 56,
+        "single_precision_instructions": 16,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29": {
+        "address": "0x400db814",
+        "linked_bytes": 2133,
+        "entry_stack_frame_bytes": 288,
+        "instruction_count": 771,
+        "stack_relative_load_instructions": 112,
+        "stack_relative_store_instructions": 107,
+        "single_precision_instructions": 72,
+        "float_divide_helper_call_sites": 10,
+        "direct_call_instructions": 19,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+        "address": "0x400dc06c",
+        "linked_bytes": 14,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 6,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+        "address": "0x400dc07c",
+        "linked_bytes": 1067,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 386,
+        "stack_relative_load_instructions": 46,
+        "stack_relative_store_instructions": 27,
+        "single_precision_instructions": 52,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 7,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+        "address": "0x400dc4a8",
+        "linked_bytes": 360,
+        "entry_stack_frame_bytes": 208,
+        "instruction_count": 139,
+        "stack_relative_load_instructions": 14,
+        "stack_relative_store_instructions": 15,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 2
+      },
+      "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400dcfc4",
+        "linked_bytes": 483,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 191,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "(anonymous namespace)::MeasuredProjection::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400dd4e0",
+        "linked_bytes": 76,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 33,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Session::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400df148",
+        "linked_bytes": 6024,
+        "entry_stack_frame_bytes": 320,
+        "instruction_count": 2237,
+        "stack_relative_load_instructions": 226,
+        "stack_relative_store_instructions": 121,
+        "single_precision_instructions": 10,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 13,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+        "address": "0x400e2bc8",
+        "linked_bytes": 345,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 139,
+        "stack_relative_load_instructions": 9,
+        "stack_relative_store_instructions": 17,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 2,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::Esp32Rows::render(visions::Scene const&, visions::RenderContext const&, visions::display::Rect, unsigned short*, visions::display::Clock)": {
+        "address": "0x400e2e34",
+        "linked_bytes": 430,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 169,
+        "stack_relative_load_instructions": 35,
+        "stack_relative_store_instructions": 32,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 4
+      },
+      "visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e3004",
+        "linked_bytes": 230,
+        "entry_stack_frame_bytes": 112,
+        "instruction_count": 92,
+        "stack_relative_load_instructions": 1,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 2
+      },
+      "non-virtual thunk to visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e30ec",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiSimpleTransaction": {
+        "address": "0x400e6f44",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 8,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiTransferShortNL": {
+        "address": "0x400e6fc8",
+        "linked_bytes": 143,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 52,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+        "address": "0x4010c898",
+        "linked_bytes": 39,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 14,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::LovyanStreamSink::wait()": {
+        "address": "0x4010ca30",
+        "linked_bytes": 29,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 13,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 1
+      },
+      "__divsf3": {
+        "entry_stack_frame_bytes": 16,
+        "instruction_count": 31,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 25,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      }
+    },
+    "storage": {
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 32520,
+        "mode_storage_bytes": 32420,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203780
+      },
+      "static_dram_bytes": 25520,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 42760,
+      "explicit_game_dma_and_task_stack_payload_bytes": 55048,
+      "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap"
+    },
+    "audit_sha256": "3a4553dbfbc2a2bc81bc5ee2c5be29d23cdb36120d39a9edae64316006537bb8",
+    "float_divide_scope": "Static call sites to the linked __divsf3 helper are counted, not dynamic calls or cycles. Its actual linked body is included; this Xtensa libgcc helper uses single-precision FPU instructions. Source-level division is not assumed to be one instruction or wholly software floating point.",
+    "physical_run": false,
+    "archive_identity": "See parent final delivery manifest for immutable ZIP identity; app and ELF bytes are independently pinned here.",
+    "app_bytes_directly_verified": true,
+    "parent_target_delivery_manifest_sha256": "3251eceee742a2a1d7b2f29784563d5abacc1ea72cd045f85610774e3581663c"
+  },
+  "plain-longwood-scalar-ae56757": {
+    "source_commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+    "source_tree": "abb117db31465573ab4dae6d48a76bd412d476e7",
+    "environment": "cyd-cavern-nightwood-lab-scalar",
+    "app": {
+      "bytes": 469360,
+      "sha256": "4edfcd5da18523e382c71064c0c6d25516ba601b4e7896c59a26cdcfd7ab9704",
+      "chip_id": 0,
+      "flash_mode": "dio",
+      "flash_mhz": 40,
+      "flash_bytes": 4194304,
+      "entry": 1074277916,
+      "segments": [
+        {
+          "address": 1061158944,
+          "bytes": 138816
+        },
+        {
+          "address": 1073470304,
+          "bytes": 17280
+        },
+        {
+          "address": 1074266112,
+          "bytes": 40488
+        },
+        {
+          "address": 1074593824,
+          "bytes": 250348
+        },
+        {
+          "address": 1074306600,
+          "bytes": 22316
+        }
+      ],
+      "checksums": "PASS"
+    },
+    "elf_sha256": "69c4ac66eebd787690367c46e5337a6ef9d7ddcc7cd1d01221569f274a00d104",
+    "type_sizes": {
+      "Cavern": [
+        31076
+      ],
+      "RayOrigin": [
+        40
+      ],
+      "RayHit": [
+        16
+      ],
+      "Projection": [
+        128
+      ],
+      "Session": [
+        31176
+      ]
+    },
+    "functions": {
+      "lgfx::v1::Bus_SPI::wait()": {
+        "address": "0x400d5e90",
+        "linked_bytes": 19,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeCommand(unsigned int, unsigned int)": {
+        "address": "0x400d5ea4",
+        "linked_bytes": 80,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 30,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "lgfx::v1::Bus_SPI::writeBytes(unsigned char const*, unsigned int, bool, bool)": {
+        "address": "0x400d7538",
+        "linked_bytes": 850,
+        "entry_stack_frame_bytes": 64,
+        "instruction_count": 331,
+        "stack_relative_load_instructions": 16,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 10,
+        "indirect_call_instructions": 1
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const::{lambda(float)#1}::operator()(float) const": {
+        "address": "0x400d8144",
+        "linked_bytes": 57,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 24,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayLimited(float, float, float, float, float, float, float) const": {
+        "address": "0x400d976c",
+        "linked_bytes": 857,
+        "entry_stack_frame_bytes": 256,
+        "instruction_count": 310,
+        "stack_relative_load_instructions": 22,
+        "stack_relative_store_instructions": 47,
+        "single_precision_instructions": 42,
+        "float_divide_helper_call_sites": 1,
+        "direct_call_instructions": 6,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::rayPrepared(tangents::cavern::Cavern::RayOrigin const&, tangents::cavern::Cavern::RayY const&, float, float, float, unsigned int, unsigned int&) const": {
+        "address": "0x400d9ac8",
+        "linked_bytes": 723,
+        "entry_stack_frame_bytes": 112,
+        "instruction_count": 272,
+        "stack_relative_load_instructions": 28,
+        "stack_relative_store_instructions": 34,
+        "single_precision_instructions": 26,
+        "float_divide_helper_call_sites": 2,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::shadeSurfaceVertexLit(tangents::cavern::Cavern::RayHit const&, float, float, float, float, float, float, bool, unsigned char) const": {
+        "address": "0x400da0f4",
+        "linked_bytes": 3010,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 1140,
+        "stack_relative_load_instructions": 111,
+        "stack_relative_store_instructions": 57,
+        "single_precision_instructions": 16,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$27": {
+        "address": "0x400dacb8",
+        "linked_bytes": 2157,
+        "entry_stack_frame_bytes": 240,
+        "instruction_count": 774,
+        "stack_relative_load_instructions": 110,
+        "stack_relative_store_instructions": 115,
+        "single_precision_instructions": 85,
+        "float_divide_helper_call_sites": 10,
+        "direct_call_instructions": 17,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)": {
+        "address": "0x400db528",
+        "linked_bytes": 14,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 6,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::startProjection(tangents::cavern::Cavern::Projection&, float, void (*)(void*), void*, bool, visions::ComputeExecutor*, bool, bool, unsigned int, unsigned char, int, tangents::cavern::Cavern::Raster)": {
+        "address": "0x400db538",
+        "linked_bytes": 1035,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 379,
+        "stack_relative_load_instructions": 44,
+        "stack_relative_store_instructions": 25,
+        "single_precision_instructions": 52,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 7,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)": {
+        "address": "0x400db944",
+        "linked_bytes": 360,
+        "entry_stack_frame_bytes": 208,
+        "instruction_count": 140,
+        "stack_relative_load_instructions": 14,
+        "stack_relative_store_instructions": 15,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 2
+      },
+      "tangents::cavern::Cavern::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400dc460",
+        "linked_bytes": 479,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 190,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "(anonymous namespace)::MeasuredProjection::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400dc90c",
+        "linked_bytes": 76,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 33,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 3,
+        "indirect_call_instructions": 0
+      },
+      "tangents::cavern::Session::renderRow(int, int, int, unsigned short*) const": {
+        "address": "0x400de448",
+        "linked_bytes": 5987,
+        "entry_stack_frame_bytes": 320,
+        "instruction_count": 2221,
+        "stack_relative_load_instructions": 214,
+        "stack_relative_store_instructions": 117,
+        "single_precision_instructions": 10,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 19,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)": {
+        "address": "0x400e1a68",
+        "linked_bytes": 345,
+        "entry_stack_frame_bytes": 160,
+        "instruction_count": 139,
+        "stack_relative_load_instructions": 9,
+        "stack_relative_store_instructions": 17,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 2,
+        "indirect_call_instructions": 1
+      },
+      "visions::display::Esp32Rows::render(visions::Scene const&, visions::RenderContext const&, visions::display::Rect, unsigned short*, visions::display::Clock)": {
+        "address": "0x400e1bec",
+        "linked_bytes": 430,
+        "entry_stack_frame_bytes": 176,
+        "instruction_count": 169,
+        "stack_relative_load_instructions": 35,
+        "stack_relative_store_instructions": 32,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 4
+      },
+      "visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e1dac",
+        "linked_bytes": 230,
+        "entry_stack_frame_bytes": 112,
+        "instruction_count": 92,
+        "stack_relative_load_instructions": 1,
+        "stack_relative_store_instructions": 14,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 4,
+        "indirect_call_instructions": 2
+      },
+      "non-virtual thunk to visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)": {
+        "address": "0x400e1e94",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 7,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiSimpleTransaction": {
+        "address": "0x400e5cec",
+        "linked_bytes": 20,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 8,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 1,
+        "indirect_call_instructions": 0
+      },
+      "spiTransferShortNL": {
+        "address": "0x400e5d70",
+        "linked_bytes": 143,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 52,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::swapRgb565Scalar(unsigned short*, unsigned int)": {
+        "address": "0x4010b5e0",
+        "linked_bytes": 39,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 14,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      },
+      "visions::display::LovyanStreamSink::wait()": {
+        "address": "0x4010b71c",
+        "linked_bytes": 29,
+        "entry_stack_frame_bytes": 32,
+        "instruction_count": 13,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 0,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 1
+      },
+      "__divsf3": {
+        "entry_stack_frame_bytes": 16,
+        "instruction_count": 31,
+        "stack_relative_load_instructions": 0,
+        "stack_relative_store_instructions": 0,
+        "single_precision_instructions": 25,
+        "float_divide_helper_call_sites": 0,
+        "direct_call_instructions": 0,
+        "indirect_call_instructions": 0
+      }
+    },
+    "storage": {
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 31176,
+        "mode_storage_bytes": 31076,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203328
+      },
+      "static_dram_bytes": 25480,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 41416,
+      "explicit_game_dma_and_task_stack_payload_bytes": 53704,
+      "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap"
+    },
+    "audit_sha256": "4ef7c0123ec08b807dc0ab1e8cf190a9e14cbf5dfdacdb66f43838c61dc12f87",
+    "float_divide_scope": "Static call sites to the linked __divsf3 helper are counted, not dynamic calls or cycles. Its actual linked body is included; this Xtensa libgcc helper uses single-precision FPU instructions. Source-level division is not assumed to be one instruction or wholly software floating point.",
+    "physical_run": false,
+    "archive_identity": "See parent final delivery manifest for immutable ZIP identity; app and ELF bytes are independently pinned here.",
+    "app_bytes_directly_verified": true,
+    "parent_target_delivery_manifest_sha256": "3251eceee742a2a1d7b2f29784563d5abacc1ea72cd045f85610774e3581663c"
+  }
+}

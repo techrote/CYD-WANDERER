@@ -1,0 +1,26 @@
+{
+  "host_only": true,
+  "physical_run": false,
+  "parent_control_commit": "b2a9100",
+  "public_control_equivalent": "9344e104967882f08976e9a2a2b9a05f20f3897a",
+  "candidate_source_published": "9b576bd160cd76a6a568f91f8de256a6fcaf7e19",
+  "candidate_source_tree": "2cb21a786ee4c70368ea9661f2ee7953cb81ffdd",
+  "executables": {
+    "control": {
+      "path": "experiments/roofed-rendering-lab-001/lane-a/scratch/pinned-scalar",
+      "bytes": 137296,
+      "sha256": "69dab0c56a5f5ccb9de11a11a8e3764ff44e2d2e64b259dfc0b6430a46925369"
+    },
+    "candidate": {
+      "path": "experiments/roofed-rendering-lab-001/lane-a/scratch/final-prefix",
+      "bytes": 141496,
+      "sha256": "535bd44491609b21aca716bc8b88fd3b2393a446f70bccb5581d3c1637661573"
+    }
+  },
+  "build_receipt": "../final-host/crystal/build-receipt.json",
+  "build_custody_note": "Fresh source-pinned runner builds reproduce both executable bytes exactly. Renderer/witness inputs and flags recorded in the linked receipt.",
+  "raw_identity_recheck": "analysis.json",
+  "all_slow_samples_retained": true,
+  "timing_script_at_run": "d387ca7:experiments/roofed-rendering-lab-001/lane-a/compare-paired.py",
+  "host_environment": "../host-environment.json"
+}

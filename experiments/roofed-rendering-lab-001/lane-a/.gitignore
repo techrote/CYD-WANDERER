@@ -1,2 +1,20 @@
 scratch/
 outputs/
+artifacts/
+__pycache__/
+# Retained in the separately hashed host archive; compact Git keeps receipts.
+evidence/final-pinned-full-crystal-parity/
+evidence/full-atlas-parity/
+evidence/full-crystal-parity/
+evidence/full-longwood-parity/
+evidence/pinned-full-crystal-parity/
+evidence/negative-hit/
+evidence/negative-pixel/
+evidence/paired-full-crystal/
+evidence/paired-pinned-full-*/raw.csv
+evidence/paired-pinned-full-*/invocations.csv
+evidence/selected-tail-recheck/raw.csv
+evidence/final-host/*/*/candidate/
+evidence/final-host/*/*/reference/
+!evidence/visuals/*.png
+!evidence/summary/*.png

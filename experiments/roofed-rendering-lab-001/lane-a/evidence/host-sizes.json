@@ -1,0 +1,24 @@
+{
+  "control": {
+    "Cavern": 32420,
+    "Session": 32536,
+    "RayOrigin": 40,
+    "Projection": 144,
+    "RayHit": 20
+  },
+  "candidate": {
+    "Cavern": 32432,
+    "Session": 32544,
+    "RayOrigin": 68,
+    "Projection": 176,
+    "RayHit": 20
+  },
+  "delta": {
+    "Cavern": 12,
+    "Session": 8,
+    "RayOrigin": 28,
+    "Projection": 32,
+    "RayHit": 0
+  },
+  "host_only": true
+}

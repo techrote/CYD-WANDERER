@@ -1,0 +1,37 @@
+{
+  "physical_run": false,
+  "purpose": "concurrent correctness; timing columns are not benchmark results",
+  "completed": true,
+  "exit_codes": [
+    0,
+    0
+  ],
+  "timed_out": false,
+  "frames": 12,
+  "streams": {
+    "frames.rgb565": {
+      "reference_bytes": 1843200,
+      "candidate_bytes": 1843200,
+      "reference_sha256": "7eaf4e9359fc2e5954b86d2fa538f09864a0e23ae14f2cf54230cf5140883740",
+      "candidate_sha256": "7eaf4e9359fc2e5954b86d2fa538f09864a0e23ae14f2cf54230cf5140883740",
+      "differing_bytes": 0,
+      "first_differing_offset": null,
+      "equal": true
+    },
+    "hits.u32le": {
+      "reference_bytes": 40550400,
+      "candidate_bytes": 40550400,
+      "reference_sha256": "33bcb0bc7c384f19b13dfa7f4565493a9b48a37211b2465b54791229bf77dbdc",
+      "candidate_sha256": "871837e5e7b5367c7be3e1bc87b10b99a2c4753a1cd274e44e95775876755790",
+      "differing_bytes": 1,
+      "first_differing_offset": 4,
+      "equal": false
+    }
+  },
+  "identity_mismatches": [],
+  "exact_equal": false,
+  "negative_control": "hit",
+  "negative_detected": true,
+  "resident_compare_buffers_bytes": 262144,
+  "host_fifos_not_retained": true
+}

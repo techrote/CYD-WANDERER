@@ -1,0 +1,39 @@
+{
+  "physical_run": false,
+  "local_source_commit": "3f37d41744371272b8ce6950c2d2772f69cdf7e8",
+  "published_source_commit": "9b576bd160cd76a6a568f91f8de256a6fcaf7e19",
+  "tree": "2cb21a786ee4c70368ea9661f2ee7953cb81ffdd",
+  "public_branch": "research/roofed-lab001-exact",
+  "host_control_public_commit": "9344e104967882f08976e9a2a2b9a05f20f3897a",
+  "host_control_local_equivalent": "b2a9100",
+  "note": "Local and published candidate Git trees are byte-identical. Host control renderer and witness blobs are asserted by run-host.py. Target packages use the clean published source commit.",
+  "host_executables": {
+    "pinned_parent_scalar": {
+      "path": "experiments/roofed-rendering-lab-001/lane-a/scratch/pinned-scalar",
+      "bytes": 137296,
+      "sha256": "69dab0c56a5f5ccb9de11a11a8e3764ff44e2d2e64b259dfc0b6430a46925369"
+    },
+    "timed_final_prefix": {
+      "path": "experiments/roofed-rendering-lab-001/lane-a/scratch/final-prefix",
+      "bytes": 141496,
+      "sha256": "535bd44491609b21aca716bc8b88fd3b2393a446f70bccb5581d3c1637661573"
+    },
+    "published_runner_scalar": {
+      "path": "experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/crystal/reference",
+      "bytes": 137296,
+      "sha256": "69dab0c56a5f5ccb9de11a11a8e3764ff44e2d2e64b259dfc0b6430a46925369"
+    },
+    "published_runner_prefix": {
+      "path": "experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/crystal/candidate",
+      "bytes": 141496,
+      "sha256": "535bd44491609b21aca716bc8b88fd3b2393a446f70bccb5581d3c1637661573"
+    }
+  },
+  "compatibility_successor": {
+    "local_source_commit": "c89986dbcf1cec875cba614bd45cd2cc1b919dcb",
+    "published_source_commit": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+    "tree": "50991902c508d845012bf085b117b309df6a78c0",
+    "change": "Nine explicit lambda result types for installed GCC8.4; no algorithm changes. All three strict host executable bytes remain identical.",
+    "evidence": "compiler-compatibility.json"
+  }
+}

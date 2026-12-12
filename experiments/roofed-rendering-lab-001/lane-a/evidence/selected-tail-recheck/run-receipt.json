@@ -1,0 +1,37 @@
+{
+  "host_only": true,
+  "physical_run": false,
+  "arguments": {
+    "control": "experiments/roofed-rendering-lab-001/lane-a/scratch/pinned-scalar",
+    "candidate": "experiments/roofed-rendering-lab-001/lane-a/scratch/final-prefix",
+    "out": "experiments/roofed-rendering-lab-001/lane-a/evidence/selected-tail-recheck",
+    "cpu": 2,
+    "cases": 16,
+    "selected_cases": [
+      84,
+      87,
+      90,
+      254,
+      314,
+      319,
+      666,
+      683,
+      724,
+      782
+    ],
+    "full": true,
+    "repeats": 12,
+    "warmup": 5
+  },
+  "executables": {
+    "control": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/pinned-scalar",
+      "sha256": "69dab0c56a5f5ccb9de11a11a8e3764ff44e2d2e64b259dfc0b6430a46925369"
+    },
+    "candidate": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-prefix",
+      "sha256": "535bd44491609b21aca716bc8b88fd3b2393a446f70bccb5581d3c1637661573"
+    }
+  },
+  "description": "projection includes traversal and shading; conversion and host service gaps are separate; no LCD or optical timing"
+}

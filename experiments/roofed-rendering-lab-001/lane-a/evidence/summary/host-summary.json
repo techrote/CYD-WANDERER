@@ -1,0 +1,313 @@
+{
+  "host_only": true,
+  "physical_run": false,
+  "classification": "exact rendering; variable host performance, not a device-speed claim",
+  "cases": 812,
+  "measured_samples_both_backends": 19488,
+  "median_per_pose_ratio": 0.9751908312141098,
+  "per_pose_ratio_distribution": {
+    "p50": 0.9751908312141098,
+    "p95": 1.0893554688952556,
+    "p99": 1.160483057688986,
+    "maximum": 1.8186833919530356
+  },
+  "slower_poses": 300,
+  "identity_columns_rechecked_each_sample": true,
+  "missing_samples": 0,
+  "percentile_method": "sorted order statistic floor((N-1)*q); median is statistics.median",
+  "sample_limit": "12 measured samples per backend/pose; per-pose p99 not estimated",
+  "all_slow_samples_retained": true,
+  "work": {
+    "logical_steps": 736505196,
+    "prefix_events": 371808530,
+    "fp_additions_removed": 0,
+    "maximum_certificate_queries": 5005,
+    "maximum_certificate_cells": 4935,
+    "frame_setup_host_us": {
+      "p50": 26.819000000000003,
+      "p95": 31.788,
+      "p99": 78.843,
+      "maximum": 260.562
+    },
+    "frame_setup_scope": "single host samples of beginBandedFrame, including certificate and other frame setup; not target touch latency",
+    "fraction_events_removed": 0.5048281152927535
+  },
+  "slowest_poses": [
+    {
+      "case": "319",
+      "name": "view3-g1-r32-t23-clean",
+      "control_median_us": "14913.7855",
+      "candidate_median_us": "27123.453999999998",
+      "ratio": 1.8186833919530356,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 470081,
+      "fraction_removed": 0.3915110053935923
+    },
+    {
+      "case": "314",
+      "name": "view3-g1-r12-t180-clean",
+      "control_median_us": "17889.046000000002",
+      "candidate_median_us": "25554.985",
+      "ratio": 1.428526987967944,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 0,
+      "fraction_removed": 0.0
+    },
+    {
+      "case": "254",
+      "name": "view2-g2-r64-t180-clean",
+      "control_median_us": "5243.3475",
+      "candidate_median_us": "6887.657999999999",
+      "ratio": 1.3135993752082995,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 0,
+      "fraction_removed": 0.0
+    },
+    {
+      "case": "683",
+      "name": "fullturn1-pitch0.600000-hud",
+      "control_median_us": "8163.0945",
+      "candidate_median_us": "10392.931",
+      "ratio": 1.2731606867959204,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 433196,
+      "fraction_removed": 0.43193819597332567
+    },
+    {
+      "case": "166",
+      "name": "view1-g2-r128-t23-hud",
+      "control_median_us": "13338.7085",
+      "candidate_median_us": "16580.122000000003",
+      "ratio": 1.2430080468435158,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 0,
+      "fraction_removed": 0.0
+    },
+    {
+      "case": "144",
+      "name": "view1-g2-r12-t0-clean",
+      "control_median_us": "20775.415",
+      "candidate_median_us": "25430.6505",
+      "ratio": 1.2240742483363147,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 0,
+      "fraction_removed": 0.0
+    },
+    {
+      "case": "86",
+      "name": "view0-g3-r64-t180-clean",
+      "control_median_us": "4484.2505",
+      "candidate_median_us": "5351.5895",
+      "ratio": 1.1934189448158616,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 0,
+      "fraction_removed": 0.0
+    },
+    {
+      "case": "84",
+      "name": "view0-g3-r64-t0-clean",
+      "control_median_us": "10145.752",
+      "candidate_median_us": "11983.7095",
+      "ratio": 1.1811553741901044,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 909636,
+      "fraction_removed": 0.7126072276320222
+    },
+    {
+      "case": "80",
+      "name": "view0-g3-r32-t180-clean",
+      "control_median_us": "4266.6235",
+      "candidate_median_us": "4967.604",
+      "ratio": 1.1642939668803682,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 0,
+      "fraction_removed": 0.0
+    },
+    {
+      "case": "105",
+      "name": "view1-g0-r32-t0-hud",
+      "control_median_us": "6820.262000000001",
+      "candidate_median_us": "7914.7985",
+      "ratio": 1.160483057688986,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 399543,
+      "fraction_removed": 0.40902124941263907
+    },
+    {
+      "case": "709",
+      "name": "fullturn6-pitch-0.600000-hud",
+      "control_median_us": "5460.157499999999",
+      "candidate_median_us": "6293.595",
+      "ratio": 1.1526398276972782,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 0,
+      "fraction_removed": 0.0
+    },
+    {
+      "case": "117",
+      "name": "view1-g0-r128-t0-hud",
+      "control_median_us": "6981.0785",
+      "candidate_median_us": "8046.1175",
+      "ratio": 1.152560811341686,
+      "control_samples": "12",
+      "candidate_samples": "12",
+      "empty_skipped": 406496,
+      "fraction_removed": 0.40584502458057276
+    }
+  ],
+  "gate_enabled": {
+    "cases": 464,
+    "median_ratio": 0.9223162891804146,
+    "slower_poses": 80
+  },
+  "zero_prefix": {
+    "cases": 348,
+    "median_ratio": 1.0180391781584839,
+    "slower_poses": 220
+  },
+  "stages_us": {
+    "control": {
+      "projection_us": {
+        "p50": 8843.9845,
+        "p95": 18551.366,
+        "p99": 30368.918,
+        "maximum": 85404.889
+      },
+      "conversion_us": {
+        "p50": 70.893,
+        "p95": 227.595,
+        "p99": 737.99,
+        "maximum": 18259.333
+      },
+      "host_service_gap_us": {
+        "p50": 376.645,
+        "p95": 2866.731,
+        "p99": 5816.081,
+        "maximum": 61058.019
+      },
+      "setup_us": {
+        "p50": 4786.434,
+        "p95": 10530.24,
+        "p99": 17295.841,
+        "maximum": 90274.975
+      }
+    },
+    "candidate": {
+      "projection_us": {
+        "p50": 8485.225999999999,
+        "p95": 17877.297,
+        "p99": 30391.49,
+        "maximum": 91965.831
+      },
+      "conversion_us": {
+        "p50": 70.4605,
+        "p95": 233.854,
+        "p99": 867.046,
+        "maximum": 65826.138
+      },
+      "host_service_gap_us": {
+        "p50": 363.198,
+        "p95": 2765.88,
+        "p99": 6035.634,
+        "maximum": 65066.73
+      },
+      "setup_us": {
+        "p50": 4439.774,
+        "p95": 9458.475,
+        "p99": 16266.813,
+        "maximum": 74577.19
+      }
+    }
+  },
+  "case319_recheck": {
+    "paired": {
+      "case": "319",
+      "name": "view3-g1-r32-t23-clean",
+      "control_median_us": "8948.496500000001",
+      "candidate_median_us": "9013.512999999999",
+      "ratio": "1.007265633953145",
+      "control_samples": "48",
+      "candidate_samples": "48"
+    },
+    "cpu_over_wall": [
+      {
+        "tag": "A",
+        "order": 0,
+        "ratio": 0.9985708394072582
+      },
+      {
+        "tag": "B",
+        "order": 1,
+        "ratio": 0.9794746036023887
+      },
+      {
+        "tag": "B",
+        "order": 2,
+        "ratio": 0.998149291258257
+      },
+      {
+        "tag": "A",
+        "order": 3,
+        "ratio": 0.9969943202512891
+      },
+      {
+        "tag": "B",
+        "order": 4,
+        "ratio": 0.9984580198270026
+      },
+      {
+        "tag": "A",
+        "order": 5,
+        "ratio": 0.9982185562114213
+      },
+      {
+        "tag": "A",
+        "order": 6,
+        "ratio": 0.9982994663836343
+      },
+      {
+        "tag": "B",
+        "order": 7,
+        "ratio": 0.9984395128411663
+      }
+    ],
+    "note": "separate 48-sample/backend repeat; never replaces the original worst result; whole-process CPU includes setup, hashes and IO"
+  },
+  "inputs": {
+    "paired": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/paired-pinned-full-crystal/paired.csv",
+      "sha256": "0b9a566cdf30f6e168d0eaec730eecf2b0ae22c9d853065041939785794a3031"
+    },
+    "raw": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/paired-pinned-full-crystal/raw.csv",
+      "sha256": "279fb215c82e8b3dc0ac5c21ceb958ce5685b2930e56e0f366e5fc522d68f5a6"
+    },
+    "work": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/work-full-crystal.csv",
+      "sha256": "d65bc30950d3530fc02d50041c4cdb23ed24ee35c601fef5598e967835c20fc0"
+    },
+    "recheck_paired": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/selected-tail-recheck/paired.csv",
+      "sha256": "8556756877e315ce06e3d83f0398c8a5067cdfaf5b1a6553afaa9220e13e8d9a"
+    },
+    "recheck_raw": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/selected-tail-recheck/raw.csv",
+      "sha256": "76b05f991749c556a7c2bc08c5a11bdd340ee6d84c2a99dcdb5be567e3796ebf"
+    },
+    "recheck_invocations": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/selected-tail-recheck/invocations.csv",
+      "sha256": "0f8f3ab3d98874fc5efbdef48a012cd8858bf0e894c066b759bedeec90609662"
+    }
+  }
+}

@@ -8,7 +8,7 @@ The prism therefore contains neither cube faces nor wedges, triangles or hybrid 
 
 ## Profitability gate
 
-Nine viewport directions estimate the number of scalar cell crossings inside this already-proven empty prism. A mean estimate below six crossings disables the prefix and uses scalar traversal. The estimate is a performance heuristic only. Incorrect estimates can add overhead or miss an opportunity; they cannot permit skipping occupied cells. The ungated and gated bake-offs are both retained. The strong adversarial test uses `CAVERN_LAB_FORCE_EMPTY` so the profitability gate cannot hide a correctness defect.
+Nine central-view directions (`u = -0.48, 0, +0.48`, `v = -0.36, 0, +0.36`) estimate the number of scalar cell crossings inside this already-proven empty prism. A mean estimate below six crossings disables the prefix and uses scalar traversal. The native outer pixel centres extend to approximately `u = ±0.725`, `v = ±0.54318`; the probe therefore does not sample the full native corners. The estimate is a performance heuristic only. Incorrect estimates can add overhead or miss an opportunity; they cannot permit skipping occupied cells. The ungated and gated bake-offs are both retained. The strong adversarial test uses `CAVERN_LAB_FORCE_EMPTY` so the profitability gate cannot hide a correctness defect.
 
 ## Binary32 prefix advance
 
@@ -37,5 +37,7 @@ The shared frame contract separately byte-compares RGB565 and first-hit transcri
 ## Bounded construction and source isolation
 
 The X/Z/Y face-growth order checks at most the accepted prism volume minus the initial cell, plus failed faces. A conservative whole-world upper bound is `SizeX*SizeY*SizeZ + 2*(1 + SizeX + SizeX*SizeZ)`: 56,738 material queries for Crystal's fixed dimensions. The measured shared Crystal population peaks at 5,005 queries, certifying at most 4,935 cells. The build does not wait for another task and uses fixed local storage. A later board run must measure its contribution to the acquisition gap; host microseconds do not qualify touch latency.
+
+The same bound gives 14,402 queries for Atlas's 32×12×32 grid and 50,402 for plain Longwood's 112×12×32 grid. Both measured full populations peak at 3,036 queries and 2,880 certified cells. These source bounds limit operations; they do not establish a hardware service deadline. `RESULTS.md` reports observed frame setup maxima and actual host service-hook gaps separately.
 
 Work-counter fields and batch reductions are compiled only for `CAVERN_EMPTY_BRICKS`; the disabled control retains its original storage and loop. Final performance comparisons use the parent's independently compiled `b2a9100` scalar control (renderer/witness blobs identical to published `9344e104967882f08976e9a2a2b9a05f20f3897a`), whose renderer is the authenticated `1e579c6` implementation plus the native exposure gate. Earlier same-tree OFF/ON bake-offs are retained and explicitly labelled preliminary. The selected exact candidate is still charged for its instrumentation overhead.

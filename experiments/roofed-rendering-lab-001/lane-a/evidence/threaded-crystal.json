@@ -1,0 +1,12 @@
+{
+  "host_only": true,
+  "physical_run": false,
+  "scene": "crystal-run-023",
+  "native_frame_pairs": 32,
+  "joined_jobs": 1440,
+  "worker_jobs": 1440,
+  "maximum_active_lanes": 2,
+  "checked_prefix_events": 17658590,
+  "rgb565_digest": 4645978269498848025,
+  "scope": "actual std::thread; native RGB565/counter/state/save parity, 4/8-row quanta and service/strip fences; no DMA model"
+}

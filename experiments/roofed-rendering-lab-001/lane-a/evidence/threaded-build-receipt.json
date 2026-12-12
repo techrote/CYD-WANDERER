@@ -1,0 +1,115 @@
+{
+  "source_published": "9b576bd160cd76a6a568f91f8de256a6fcaf7e19",
+  "test_sha256": "03c0eea7247f5cfb37dd84bf7abb17c57737ccd96981ea8bece5a1e85dd32463",
+  "renderer_sha256": "3b8324e9be860cce3ac9669409c13308c0ef5257c91aeb758a9b02d35391c280",
+  "builds": [
+    {
+      "scene": "crystal",
+      "command": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-access-control",
+        "-pthread",
+        "-DCAVERN_LAB_NATIVE=1",
+        "-DCAVERN_SCALAR_DDA=1",
+        "-DCAVERN_EMPTY_BRICKS=1",
+        "-Iexperiments/voxel-frontiers-003",
+        "-Iexperiments/voxel-frontiers-003/vendor/visions/include",
+        "-DCAVERN_NIGHT_FOREST=1",
+        "-DCAVERN_NIGHTWOOD_LONG=1",
+        "-DCAVERN_SHAPE_LAB=1",
+        "-DCAVERN_CRYSTAL_RUN=1",
+        "experiments/voxel-frontiers-003/cavern/cavern.cpp",
+        "experiments/roofed-rendering-lab-001/lane-a/threaded-witness.cpp",
+        "-o",
+        "experiments/roofed-rendering-lab-001/lane-a/scratch/threaded-crystal"
+      ],
+      "binary_sha256": "71442bb44200d31f9acfb000081c5368ee06cd65dd189571bce412625f54fade",
+      "result": {
+        "host_only": true,
+        "physical_run": false,
+        "scene": "crystal-run-023",
+        "native_frame_pairs": 32,
+        "joined_jobs": 1440,
+        "worker_jobs": 1440,
+        "maximum_active_lanes": 2,
+        "checked_prefix_events": 17658590,
+        "rgb565_digest": 4645978269498848025,
+        "scope": "actual std::thread; native RGB565/counter/state/save parity, 4/8-row quanta and service/strip fences; no DMA model"
+      }
+    },
+    {
+      "scene": "atlas",
+      "command": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-access-control",
+        "-pthread",
+        "-DCAVERN_LAB_NATIVE=1",
+        "-DCAVERN_SCALAR_DDA=1",
+        "-DCAVERN_EMPTY_BRICKS=1",
+        "-Iexperiments/voxel-frontiers-003",
+        "-Iexperiments/voxel-frontiers-003/vendor/visions/include",
+        "experiments/voxel-frontiers-003/cavern/cavern.cpp",
+        "experiments/roofed-rendering-lab-001/lane-a/threaded-witness.cpp",
+        "-o",
+        "experiments/roofed-rendering-lab-001/lane-a/scratch/threaded-atlas"
+      ],
+      "binary_sha256": "bf6401adc5cf04a32eacb81bba1a7bc3fd3456c0d75263f7bf89f40b630ec76a",
+      "result": {
+        "host_only": true,
+        "physical_run": false,
+        "scene": "roofed-atlas",
+        "native_frame_pairs": 24,
+        "joined_jobs": 1080,
+        "worker_jobs": 1080,
+        "maximum_active_lanes": 2,
+        "checked_prefix_events": 3274316,
+        "rgb565_digest": 18126633327055526633,
+        "scope": "actual std::thread; native RGB565/counter/state/save parity, 4/8-row quanta and service/strip fences; no DMA model"
+      }
+    },
+    {
+      "scene": "nightwood",
+      "command": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-access-control",
+        "-pthread",
+        "-DCAVERN_LAB_NATIVE=1",
+        "-DCAVERN_SCALAR_DDA=1",
+        "-DCAVERN_EMPTY_BRICKS=1",
+        "-Iexperiments/voxel-frontiers-003",
+        "-Iexperiments/voxel-frontiers-003/vendor/visions/include",
+        "-DCAVERN_NIGHT_FOREST=1",
+        "-DCAVERN_NIGHTWOOD_LONG=1",
+        "experiments/voxel-frontiers-003/cavern/cavern.cpp",
+        "experiments/roofed-rendering-lab-001/lane-a/threaded-witness.cpp",
+        "-o",
+        "experiments/roofed-rendering-lab-001/lane-a/scratch/threaded-nightwood"
+      ],
+      "binary_sha256": "febef4c3335152d5e2a7f036c87907d576b7b4a69b0a1c25d08027664fc41792",
+      "result": {
+        "host_only": true,
+        "physical_run": false,
+        "scene": "nightwood",
+        "native_frame_pairs": 24,
+        "joined_jobs": 1080,
+        "worker_jobs": 1080,
+        "maximum_active_lanes": 2,
+        "checked_prefix_events": 3862500,
+        "rgb565_digest": 2337541993717262849,
+        "scope": "actual std::thread; native RGB565/counter/state/save parity, 4/8-row quanta and service/strip fences; no DMA model"
+      }
+    }
+  ]
+}

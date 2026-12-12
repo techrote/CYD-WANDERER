@@ -21,6 +21,7 @@ LAB = Path("experiments/roofed-rendering-lab-001")
 # Published scalar 1e579c6 + lab native exposure gate. These four blobs are also
 # identical to the independently compiled b2a9100 parent control used in evidence.
 BASE = "9344e104967882f08976e9a2a2b9a05f20f3897a"
+CANDIDATE = "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4"
 PINNED_HASHES = {
     PROJECT / "cavern/cavern.cpp": "092dccec273162c9faeab38a2ab8fc96a439cb3ada4d9ab580fefab091a4d148",
     PROJECT / "cavern/cavern.hpp": "14e37a85339cdb6244d19b1c43b16221fccaa98836feab900304496db0c43970",
@@ -64,6 +65,16 @@ def stage_control(out: Path) -> tuple[Path, list[dict[str, str]]]:
     return staged, inventory
 
 
+def assert_candidate_runtime() -> dict[str, str]:
+    expected = {}
+    for relative in PINNED_HASHES:
+        value = hashlib.sha256(git("show", CANDIDATE + ":" + str(relative))).hexdigest()
+        if sha(ROOT / relative) != value:
+            raise RuntimeError("Candidate runtime differs from frozen source: " + str(relative))
+        expected[str(relative)] = value
+    return expected
+
+
 def qualify(scene: str, out: Path, staged: Path, source_inventory, args) -> None:
     out.mkdir()
     flags = [
@@ -93,6 +104,8 @@ def qualify(scene: str, out: Path, staged: Path, source_inventory, args) -> None
     receipt = {
         "host_only": True, "physical_run": False, "scene": scene,
         "reference_commit": BASE,
+        "frozen_candidate_runtime_commit": CANDIDATE,
+        "frozen_candidate_runtime_hashes": args.candidate_hashes,
         "candidate_commit": git("rev-parse", "HEAD").decode().strip(),
         "candidate_tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
         "candidate_worktree_status": git("status", "--porcelain").decode(),
@@ -124,7 +137,27 @@ def qualify(scene: str, out: Path, staged: Path, source_inventory, args) -> None
         ]
         run(command)
         with (out / "adversarial.json").open("w") as output:
-            run([out / "adversarial"], stdout=output)
+            run([out / "adversarial"], stdout=output, timeout=120)
+    if args.threads:
+        command = [
+            args.cxx, *flags, "-pthread", "-DCAVERN_EMPTY_BRICKS=1",
+            "-I" + str(ROOT / PROJECT), "-I" + str(ROOT / PROJECT / "vendor/visions/include"),
+            ROOT / PROJECT / "cavern/cavern.cpp", ROOT / LAB / "lane-a/threaded-witness.cpp",
+            "-o", out / "threaded-witness",
+        ]
+        run(command)
+        with (out / "threaded-witness.json").open("w") as output:
+            run([out / "threaded-witness"], stdout=output, timeout=120)
+    supplementary = {}
+    for name, source_name in (("adversarial", "adversarial.cpp"), ("threaded-witness", "threaded-witness.cpp")):
+        if (out / name).exists():
+            supplementary[name] = {
+                "executable_sha256": sha(out / name),
+                "test_source": str(LAB / "lane-a" / source_name),
+                "test_source_sha256": sha(ROOT / LAB / "lane-a" / source_name),
+            }
+    receipt["supplementary_host_checks"] = supplementary
+    (out / "build-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     if args.timing:
         comparison = json.loads((out / "equality/comparison.json").read_text())
         run([
@@ -142,12 +175,16 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True, help="new directory for receipts and results")
     parser.add_argument("--smoke", action="store_true", help="use the small initial population")
     parser.add_argument("--adversarial", action="store_true", help="add independent two-million-ray checks")
+    parser.add_argument("--threads", action="store_true", help="add actual joined-worker native smoke parity at 4/8-row quanta")
     parser.add_argument("--timing", action="store_true", help="after equality, run matched ABBA+BAAB projection timings")
     parser.add_argument("--cpu", type=int, default=2, help="one available host CPU for optional timing")
     parser.add_argument("--cxx", default="g++")
     args = parser.parse_args()
+    if args.threads and len(os.sched_getaffinity(0)) < 2:
+        parser.error("--threads requires at least two available host CPU slots for observed overlap")
     if args.timing and args.cpu not in os.sched_getaffinity(0):
         parser.error("--cpu must be available in the current affinity set")
+    args.candidate_hashes = assert_candidate_runtime()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     staged, inventory = stage_control(out)

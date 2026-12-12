@@ -1,0 +1,26 @@
+{
+  "host_only": true,
+  "physical_run": false,
+  "arguments": {
+    "control": "experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/nightwood/reference",
+    "candidate": "experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/nightwood/candidate",
+    "out": "experiments/roofed-rendering-lab-001/lane-a/evidence/paired-pinned-full-nightwood",
+    "cpu": 2,
+    "cases": 260,
+    "selected_cases": null,
+    "full": true,
+    "repeats": 3,
+    "warmup": 2
+  },
+  "executables": {
+    "control": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/nightwood/reference",
+      "sha256": "00a89549f14e86d70f3afb681d7ccf79b5ce29064daa578383ffeae0fff7042b"
+    },
+    "candidate": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/nightwood/candidate",
+      "sha256": "24d54d431b1c5cba5c27131f577ace16f633ad83dbf6e72160a7c2d7fff06280"
+    }
+  },
+  "description": "projection includes traversal and shading; conversion and host service gaps are separate; no LCD or optical timing"
+}

@@ -1,0 +1,26 @@
+{
+  "host_only": true,
+  "physical_run": false,
+  "arguments": {
+    "control": "experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/atlas/reference",
+    "candidate": "experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/atlas/candidate",
+    "out": "experiments/roofed-rendering-lab-001/lane-a/evidence/paired-pinned-full-atlas",
+    "cpu": 2,
+    "cases": 284,
+    "selected_cases": null,
+    "full": true,
+    "repeats": 3,
+    "warmup": 2
+  },
+  "executables": {
+    "control": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/atlas/reference",
+      "sha256": "cbf3159b5325beafbbec573f6d9ae8b04e9a8dc832c4a410987afa8d8570e69b"
+    },
+    "candidate": {
+      "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/atlas/candidate",
+      "sha256": "43d6a2bee2b780e12b53941b4087bbf30233735da1413bd79cc1500c9a669b8b"
+    }
+  },
+  "description": "projection includes traversal and shading; conversion and host service gaps are separate; no LCD or optical timing"
+}

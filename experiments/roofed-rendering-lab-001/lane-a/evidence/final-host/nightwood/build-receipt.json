@@ -1,0 +1,1331 @@
+{
+  "host_only": true,
+  "physical_run": false,
+  "scene": "nightwood",
+  "reference_commit": "9344e104967882f08976e9a2a2b9a05f20f3897a",
+  "candidate_commit": "3f37d41744371272b8ce6950c2d2772f69cdf7e8",
+  "candidate_tree": "2cb21a786ee4c70368ea9661f2ee7953cb81ffdd",
+  "candidate_worktree_status": " M experiments/roofed-rendering-lab-001/lane-a/evidence/test-development-notes.md\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/adversarial-sanitize.json\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/final-pinned-full-crystal-parity/\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/full-atlas-parity/\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/full-crystal-parity/\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/full-longwood-parity/\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/host-environment.json\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/negative-hit/\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/negative-pixel/\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/paired-full-crystal/\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/pinned-full-crystal-parity/\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/visuals/\n?? experiments/roofed-rendering-lab-001/lane-a/evidence/work-full-crystal.csv\n?? experiments/roofed-rendering-lab-001/lane-a/make-visuals.py\n",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "affinity_available": [
+    1
+  ],
+  "commands": {
+    "reference": [
+      "g++",
+      "-O2",
+      "-std=c++17",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-access-control",
+      "-DCAVERN_LAB_NATIVE=1",
+      "-DCAVERN_SCALAR_DDA=1",
+      "-DCAVERN_NIGHT_FOREST=1",
+      "-DCAVERN_NIGHTWOOD_LONG=1",
+      "-I/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/pinned-control/experiments/voxel-frontiers-003",
+      "-I/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/pinned-control/experiments/voxel-frontiers-003/vendor/visions/include",
+      "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/pinned-control/experiments/voxel-frontiers-003/cavern/cavern.cpp",
+      "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/pinned-control/experiments/roofed-rendering-lab-001/shared/witness.cpp",
+      "-o",
+      "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/nightwood/reference"
+    ],
+    "candidate": [
+      "g++",
+      "-O2",
+      "-std=c++17",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-access-control",
+      "-DCAVERN_LAB_NATIVE=1",
+      "-DCAVERN_SCALAR_DDA=1",
+      "-DCAVERN_NIGHT_FOREST=1",
+      "-DCAVERN_NIGHTWOOD_LONG=1",
+      "-DCAVERN_EMPTY_BRICKS=1",
+      "-I/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/voxel-frontiers-003",
+      "-I/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/voxel-frontiers-003/vendor/visions/include",
+      "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/voxel-frontiers-003/cavern/cavern.cpp",
+      "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/shared/witness.cpp",
+      "-o",
+      "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/scratch/final-host/nightwood/candidate"
+    ]
+  },
+  "reference_source_inputs": [
+    {
+      "path": "experiments/roofed-rendering-lab-001/shared/witness.cpp",
+      "sha256": "9b647450efbb2e4cdc7cb0dcba9abd09b04dbe89eed484b8448bffb1f685ea07"
+    },
+    {
+      "path": "experiments/roofed-rendering-lab-001/shared/workloads.hpp",
+      "sha256": "0bb948764f291f9814a54012257c3f118e6d2687830dbb339bdafa204a1158e0"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/aviator.cpp",
+      "sha256": "eeeedbce77dd544cf66ba37f680a8bc035580b6e8056bd01cbdab7b52e86211a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/aviator.hpp",
+      "sha256": "32d862d2bb0de1b170d418350548c5be86c81aa74c65a7f88d325478818447df"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/bench_expedition.cpp",
+      "sha256": "c19edc284ae2f0517ee417c7a0efbdecfdc86c3aa2c65cf7108eb72860416278"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/compare_stripes.cpp",
+      "sha256": "b13e404a21ac14d74922e2431ce033517b9a665306e36f9749c4557413e6d7f0"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/control_fixture.hpp",
+      "sha256": "c4d654b5082038e18b174aa322cc1fe3a6ffbc79f9f7b9cfa6fbce3a1f3fdeea"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/fixture.hpp",
+      "sha256": "50db71d628f1ab2be9ece6dd48e08c423eb4eee256028b87bfc5af9cc7da3095"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/inspect_aviator.cpp",
+      "sha256": "5a0a6ef52c3ca6372e13c3c9ba35f3303b4105730e804098494eda67c319602d"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/inspect_camera.cpp",
+      "sha256": "b5e3c2513b39c35efb85ea7f0a923217e7ddf1e4ee5200ecaf99ab5d08da9963"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/inspect_storage.cpp",
+      "sha256": "e103912161c54ebeaeaeda97aa0a415be9bba2f069ea65a7fc96fd0397a07fcb"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/record_aviator.cpp",
+      "sha256": "9a9910e22e66f7c1e193d4261c9c46f7579d4baf8301d6e740af8cafe239b2f9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/record_expedition.cpp",
+      "sha256": "7bcc9d4a31cd8ea3b570f781aa6c26493a1e809952690cdf488855d4f19c1226"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/stripe_band.hpp",
+      "sha256": "5b8fdd64dc7d37f0fe510c95e72ac3b0a57e1ba07270b151935b4baa48e3931b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_aviator.cpp",
+      "sha256": "b5226fd830d0f89e51efff62a65e6affae0c72224d6708113c75a0c03498ae1e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_contour_counters.cpp",
+      "sha256": "73155031a7864f8227809ee1548941a51fa005ac11751f4e9f02f7011033cd61"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_discoveries.cpp",
+      "sha256": "08ccb0a3341fac9eaae96c5df5997e7a217f632f78ba00e35a838954bfb5155b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_expedition.cpp",
+      "sha256": "80bf4bbd0186e4759404e83dcc1e0bb8826ab4538cfcaa09385653ef18a107b4"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_parallel.cpp",
+      "sha256": "d9c60c209e945b3a228294596f8bc1ccc3096c05ab346622127dc864e891a9b6"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_stripe_band.cpp",
+      "sha256": "5b2222664d326b50bd485433a9f6021183a0eba2b24d030f3629edce56da951c"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_touch_expedition.cpp",
+      "sha256": "f479710ef7963a401a98aa05b423717122b6eb90a198675dc66a07dfcaaf1690"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/cavern.cpp",
+      "sha256": "092dccec273162c9faeab38a2ab8fc96a439cb3ada4d9ab580fefab091a4d148"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/cavern.hpp",
+      "sha256": "14e37a85339cdb6244d19b1c43b16221fccaa98836feab900304496db0c43970"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/compare_ray_setup.cpp",
+      "sha256": "3a955180fd3e9423994a1062972927594764e95b05b6cf929119b0536b96e726"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/field_rows.hpp",
+      "sha256": "abca627a5fb4efefce054d6373e27f9adecb6ba2d7e055f39bc37fdd5cc837dd"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/fixtures.hpp",
+      "sha256": "67ee74f07dea66604c9c4088c0f386316c0add4484350b4e6c6c6ce57af8a803"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/local_shape.hpp",
+      "sha256": "34a8a554f8169d24866a9545ecc81d2d86d65cbbdd0fae798134ed9d2bde6f3a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/native_dda_witness.cpp",
+      "sha256": "b8f6a7fbafae7b5a3e34f61ddec220c7a8394884aa354417c72fc718cfb4027e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/record_frontiers.cpp",
+      "sha256": "e0d714a0037f0d545d2a91d161c4e71cb918a6656894dc9fb263cf64e20c5dc3"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/session.hpp",
+      "sha256": "3e5b16f9415fa4acb1f42474098ef25e6ac56c508293d4f442fdb54302461bd4"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/strip_projection.hpp",
+      "sha256": "c98ce6331710321ef81ce4b0b09c1b2a6e8101302b5417df5a3c7a2775614925"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/target_sizes.cpp",
+      "sha256": "e44a6e3722f6e040ccdd47b8f9bf6217ee12c998f60cb684294de516bc2f12f2"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/test_cavern.cpp",
+      "sha256": "42bd9bcc5b5b580e94e0bd711f2fee8e3573078ecf56c94c60213e999109300e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/test_crown_return.cpp",
+      "sha256": "c8dc7bb2c4210e122dc8066cb463e4fc995dd5a3625f347d565f7a23de85f002"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/test_ladder_resume.cpp",
+      "sha256": "24b3ea768642c8fc9e32c8fd55dc7f9d2cf00142e8e596fbf7c77030ddfbf0ed"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/web.cpp",
+      "sha256": "d65418e36dd046ddce0060cc21cb999f8b8f347e7d678a025139f1d459abd831"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/contracts.hpp",
+      "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/engine.cpp",
+      "sha256": "85f8113ef6747de5e87d8b49a52911b3a376e633dec38876342f9c8d1b138f55"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/engine.hpp",
+      "sha256": "6b15aede7742ea6f05c5509475ca70c969f2fddded51e876ace894b8bc3bc72d"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/input.hpp",
+      "sha256": "2740874d162bc48a733434b6d1aee83832ba0355e3250b15bc48c82d1d4f0e19"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/overlay.hpp",
+      "sha256": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/progress.hpp",
+      "sha256": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/resources.hpp",
+      "sha256": "684dce9ceb65e716317ccf7a0156495e66c4655dffa1e517690d276e0ee30c34"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/candidate/cavern.cpp",
+      "sha256": "c713cc8c0f150547ee04e9c6619ea4fa689a5a29d2911680a735ec09ea0e6002"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/candidate/cavern.hpp",
+      "sha256": "7aecc08cb6098920fc70a92b21de781241d9c498ddcfe2845f67363a70bbce2f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/candidate/common/contracts.hpp",
+      "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/candidate/common/progress.hpp",
+      "sha256": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/compare.cpp",
+      "sha256": "3a955180fd3e9423994a1062972927594764e95b05b6cf929119b0536b96e726"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/fixtures.hpp",
+      "sha256": "c8f546196cd87fbb18b7e75999f1969d9e27ec5bb0873e9ce3fde7dd7b8722e7"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/reference/cavern.cpp",
+      "sha256": "101d2b5061431af54658c397201e2404577515f507b106c8ae21b005146ece01"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/reference/cavern.hpp",
+      "sha256": "b634276457cdf48007a9298d9ee30e81183efceef30466489b66be990056a12a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/reference/common/contracts.hpp",
+      "sha256": "b3be471a80eedaa46d134bad29076316a072d66fdc84fd141778ee199548039e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/reference/common/progress.hpp",
+      "sha256": "a0c29f0a1f7bb5ba6d7a74902ae74d7570bfc743e3d7d9330ac7130b0cced19b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/candidate/cavern.cpp",
+      "sha256": "ef910fe23f69d6244be17606b346c978a9ca869d8a86a3a7e35759c7b5ddf718"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/candidate/cavern.hpp",
+      "sha256": "7aecc08cb6098920fc70a92b21de781241d9c498ddcfe2845f67363a70bbce2f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/candidate/common/contracts.hpp",
+      "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/candidate/common/progress.hpp",
+      "sha256": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/compare.cpp",
+      "sha256": "81566ea3b50aa6209cf42ef7ce3a20adb20eb11a1d259c6097503da990cf5672"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/fixtures.hpp",
+      "sha256": "1df690b14444721e9d3e2ba4d194b188a7c860e86e29b50ebf969f31c34db4a4"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/reference/cavern.cpp",
+      "sha256": "4386b7d5a977b24a4115c622351d31a9db7dcbc332d80231d0121e17982b7d15"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/reference/cavern.hpp",
+      "sha256": "b634276457cdf48007a9298d9ee30e81183efceef30466489b66be990056a12a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/reference/common/contracts.hpp",
+      "sha256": "b3be471a80eedaa46d134bad29076316a072d66fdc84fd141778ee199548039e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/reference/common/progress.hpp",
+      "sha256": "a0c29f0a1f7bb5ba6d7a74902ae74d7570bfc743e3d7d9330ac7130b0cced19b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/ending-preservation-41e1/driver.cpp",
+      "sha256": "d5a74e778ef0f80f9bc37dbf29d882f6a1f7355d29f2b9887b44ca39f3df18b0"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/witness.cpp",
+      "sha256": "8ac8528dd80a5aac582506fcc4d95cd6df67b33962466c575fb650aba21f08d2"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/usability-41e1/ending-presentation-witness.cpp",
+      "sha256": "f1c7c76633f746855dcbf083d24d4d9a05e3aca2f0b17e3b6227ab267c656423"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/usability-41e1/ladder-stop-witness.cpp",
+      "sha256": "db11a3d41c15d2909c56ab8e969f96773456474092efaa4c6e5504ca7a7eec50"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/benchmark_cache.cpp",
+      "sha256": "0a07ce3e20e60f9285086f590659503213749fe1d97fcc84222eaf610c6d1175"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/capture_expedition.cpp",
+      "sha256": "6c498ce4928f366bceead303a10c2a1ffcd53a28ef5f7c025fa7b8fd823f4820"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/capture_sequence.cpp",
+      "sha256": "6e322bf694a96dba34397764240a303f47f0b8f7d0b704622ab08a691ad98d98"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/expedition_fixture.hpp",
+      "sha256": "e70d96dcc791190ba742cd7625d0c750f66865de4db169c31e533779db9749b3"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/fixture.hpp",
+      "sha256": "1cc49a9e12c0fecc58f749c61511dd6bf68d276b77d215e6748a9b7850f692fe"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/isometric.cpp",
+      "sha256": "663afaa62d1613686e36988783115d8c4485d23026ac18ebeb4337540bce2c7f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/isometric.hpp",
+      "sha256": "938ce945b40ad745af432a58881933301a0204c388c0ffc9581142b599a33f71"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/replay_trace.cpp",
+      "sha256": "769485bece4266d96f9024dadb721c4a0af603322111319dd324911706a73dda"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/test_expedition.cpp",
+      "sha256": "bf0b50a8d659db3d1ddc0e6901073a1ba73095bce47769864d3efda06aa84618"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/test_isometric.cpp",
+      "sha256": "8abc3f18aa73abc857c20997c07efd816abcb48c430f37cbaf6d052841fad3b4"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/test_marker_picking.cpp",
+      "sha256": "71df12c96b32acef076601ca73ab987dd8a20a3cfb9c35c77e21378c019960fb"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/cavern_esp32/main.cpp",
+      "sha256": "beb856e8ff8ea62dfaa985c44c0c76a51249dd6c2d879114df8d32d58c344ba6"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/cavern_esp32/native_input.hpp",
+      "sha256": "a49939e0d62d114142ea2cff66a059ffa31666a89457607825686be037b513e5"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/cavern_esp32/progress_store.hpp",
+      "sha256": "3c45db1ee9fa42c6e550f3550fbdca99f1419ea34385246527748f20680a52d5"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/cavern_esp32/resource_descriptor.cpp",
+      "sha256": "165b19174368c94b5b4a78e18c7fd702ee56316e75c9dd2602248dc522a1cb05"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/cavern_esp32/service_budget.hpp",
+      "sha256": "58b52c1cdd9c7c76a793a56bb14fc682b1a3f2836db078bc1241c866f845dec9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/esp32/board.hpp",
+      "sha256": "9e4a39116a280f137952222ed53bd0ad52b683033603b16e47da4b157c46b37a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/esp32/main.cpp",
+      "sha256": "5fcbebce4935b941b1e2bfa22bbd2f2a4f4bf796edd690d0f1f0959d2e5d9174"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/esp32/progress_store.hpp",
+      "sha256": "b8af324ca0e80c3ed22557bc1578e9823a4c0680b1ec7bb8bf0860bf975be274"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/esp32/resource_descriptor.cpp",
+      "sha256": "8b6fbea23bd063c19339568c8c3858c8b32937819ca814a19fb39924cf6c1c1e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/esp32/resource_descriptor.hpp",
+      "sha256": "83f34fc9ec9610ac0d46564c87246723ac9bc0469d99d88a5861d7c669158e40"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/native.cpp",
+      "sha256": "fb752d3aef5d9d134b3e3be81b6b09258fe7a2001a5e8a66a601ea432adff2e8"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/web.cpp",
+      "sha256": "b18899cd06767a25d1e7fc9e92911e4a8cb7141d3ae3cb1408a38f8b23723d02"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/research/volumetric/capture_cave.cpp",
+      "sha256": "d39d9bbdf7782c09d25794cd4da8e98fe9af1305c143cc4c4f7c2235dfa82cd6"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/research/volumetric/cave.cpp",
+      "sha256": "d08b40969d53026bf123fee70ba3f0c8b98ea28e1ec81a5161ba482b2ae8589e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/research/volumetric/cave.hpp",
+      "sha256": "699a7959dd11671d6ae89c0df873c52ce3125f13e98e49152f6c029e3af2735c"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/research/volumetric/fixture.hpp",
+      "sha256": "876c905173e191844ce649ac7183341dd2ce170c10546fcdba48d133b1987d5f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/research/volumetric/test_cave.cpp",
+      "sha256": "cbbe86abe7f7ec74bd86d912eeda842c1d9655cbb00ec8469a20c07c20c6ca9c"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/capture_journey.cpp",
+      "sha256": "9f6abf1b9eefacefdcd441879efac88648c6843354da3cc33e5fac85c4fd9094"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/expedition_fixtures.hpp",
+      "sha256": "bcf3d6f296b0743af610648672e3038180c22650cae3ba06e7d2b01fda0f96ca"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/expedition_world.hpp",
+      "sha256": "f14cc8ebd13c2fdc09650b7ec04ed2836f690a9f8e25204b45b50c4a854ac07b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/fixtures.hpp",
+      "sha256": "4c059f615ce1d7a2ec905454779b305415415c383b66a23a4b03ff0749f43f0b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/frontier_fixtures.hpp",
+      "sha256": "24f1d0bcc8772f6ad708a037d079e2c2690415062274da704b3676410521ec73"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/frontier_world.hpp",
+      "sha256": "42f3b253ba123bdc77281e79619a45751bd5cc8a38851acedd76bfaed778f8e8"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/qualify.cpp",
+      "sha256": "cd05e48c4acb0fac7563d545fd84030d0964ff2319b0b7cbc57f29384c80a513"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/qualify_expeditions.cpp",
+      "sha256": "7336d5b609c086528c18221e54da6eb0b6b3f797a299c7ef8499d5209a9f6998"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/sideworld.cpp",
+      "sha256": "5ed8a0dbcbee18fcd9274ce4613714c009eeee1ee0e306315bdcade9b7a4a361"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/sideworld.hpp",
+      "sha256": "d8ce686a34e1753d2b0da2d66f865495a6f858d1f34e0a9371b0cb816aba1e2d"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/test_ending_presentation.cpp",
+      "sha256": "b2c00ad37a55015cc22751dbac57112a799f3e9f58622fa0acc4fe0469a4acfb"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/test_frontier.cpp",
+      "sha256": "5941b9ba802cfde07ab67580e01703afc7997f0d29fe665b0087a869a17055c2"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_accent.cpp",
+      "sha256": "c24b258c0ba45f30c7b2ff45c04b69104ef82c019c0d6766e8b8052835bebd41"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_coherent_projection.cpp",
+      "sha256": "c8e3be3b83dd5b4811658abfffcdabc8f8cd367905e67a67245125b7f8d2f1b7"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_crystal_run.cpp",
+      "sha256": "6dcafdfa70c714daf4984984d2a86a312a6cf8cba391d171ad2a586bd55c7ba3"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_edge_portrait.cpp",
+      "sha256": "fac0c8b397ca1b0430c067a5cf3ea1fad66189344747d8c63cb74686a9d2b654"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_esp32_mocks/Preferences.h",
+      "sha256": "021895dec5a57027627f7e5c7b0a4fb96ba387ab544af8137cf44b76a7693201"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_esp32_test.cpp",
+      "sha256": "981f8de8273473e410022168b339ae06589ce82fd02c23b138f58de02c1ae0af"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_interlace.cpp",
+      "sha256": "04a3f0ef9109033a64dd43d09dc8914b48223162a243253f3608b3a755152ec5"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_light_and_hud.cpp",
+      "sha256": "21e14463f09f32f2b40e10c19b32cbf0cfee8acb5a6d1a33a4aa1ced4ac7184c"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_native_play.cpp",
+      "sha256": "a457b1f7e67527b7ca1bbdc48a879c3dfd4ba63f0a4404f28c05d036e5b84462"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_nightwood.cpp",
+      "sha256": "6ee3ceea2e4dcb46ab8f03a34ea381894954f34e0ae48f16b68fa8036c4aae89"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_progress_test.cpp",
+      "sha256": "3022e2ede8a6b99ef35e339064d232e3a77ee3a011fc964025ae9b901e084320"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_projection_parallel.cpp",
+      "sha256": "0851db97f6353cecb6374a76bee440022f64f985ede61e6fdac7480e46123b4f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_raster.cpp",
+      "sha256": "589ffa64818d8d8fe4c654e098317a11a00b526cc3d4509c836b705085a46d6e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_service_budget_test.cpp",
+      "sha256": "86d97466072197c2b978953f3f8ca34f1056f2832f56237146e06910a9c8af48"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_shading_ab.cpp",
+      "sha256": "daf09d5ff52a8244f6126bb0da3be0a4a980edf6cb21316ddb7deef336aa0dae"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_shape_lab.cpp",
+      "sha256": "3dc95b4309936de98ebf02ac0cf4ab6615cd5cd99960ff6d77cbffcdc410eb01"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_strata.cpp",
+      "sha256": "19a116eff6bcb6147f0127c01c4c3c72b2fdf0c348d9dcce82559f3449f5564e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_strip_overlap.cpp",
+      "sha256": "ebd1cdddd940d9e6ff2292d8ec84e107207072f7531c4c9aa73b5edd0a0b062b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_surface_detail.cpp",
+      "sha256": "544ff8ed3d739c9d9d03527c4faf8dc1afb3eb06b356d73a2f92c61689ee3d3f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_mocks/LovyanGFX.hpp",
+      "sha256": "f07ae9406490c7132619f574ab73cde02188994179f7c5ab1c84408a86142d94"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_mocks/esp_timer.h",
+      "sha256": "06f506008ebcc34d64e28b8f3877b4cd4e04776b190dc48ee3da89df42a9c324"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_mocks/freertos/FreeRTOS.h",
+      "sha256": "bdc967beee6bd1af661db6d73327a7aadf5e53f52132be2488148a21c562d659"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_mocks/freertos/semphr.h",
+      "sha256": "224a299b8ec89fec1410b405ff9f649cd98d46c7c2059a0ac21aea02dde768dd"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_mocks/freertos/task.h",
+      "sha256": "224a299b8ec89fec1410b405ff9f649cd98d46c7c2059a0ac21aea02dde768dd"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_sink.cpp",
+      "sha256": "3a2b6221f2e8b6c6ec727bb110c6be08a5a37d9a2043ed23ffcb7b38a5e4eb04"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_progress_modes_test.cpp",
+      "sha256": "500dd55f6edf29880ef084cb19f260c57f32d0d034996286e43f9c01fbc5c370"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_progress_test.cpp",
+      "sha256": "d7ddea0b42504336371e93086947cb23de60fdfe45309a589a365af4bff0fa54"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/Arduino.h",
+      "sha256": "6d82536ddc6925c77ba17b539f08d4cf34e70ea874bb80e40a6c6f0ed784b7eb"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/LovyanGFX.hpp",
+      "sha256": "206bb0423c825c7495bef433b94990b06903f749a57501df4b9ba79baaeddb44"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/Preferences.h",
+      "sha256": "26976d725aafcc0582c9a1559da724caa1b96703be8e9e6b7827479db2403111"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/SPI.h",
+      "sha256": "da9488cc95635ea9ea0a9ccc4653082e4930f0521fb4cb14b1fd006916586931"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/XPT2046_Touchscreen.h",
+      "sha256": "8ad89d50948691cbd25513879a7dea3a2f2e62630e535f321ae5a37087af5f63"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/esp_heap_caps.h",
+      "sha256": "fd977c2b895c860a9ac1d581b45fa92c335fdcb21bf850373a6cbcd39cee5e27"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/esp_timer.h",
+      "sha256": "d515e474b5ed42b0fe60e3aca1422124b39b518bfa8d49c73a0405b20f5eff90"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/visions/display/esp32.h",
+      "sha256": "54ed4d53f978c8d3b8da640cb2669b1acca33dfc04545e98a2edd2ed0aa4b567"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_test.cpp",
+      "sha256": "7bab6e54ffe94cb7f07890eb78cc44221b280823141dd37795fef20e0cf65b52"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/input_review_test.cpp",
+      "sha256": "0a14fc66b241fbb0fd4f539db1dfa95788a92e50ca5220fe998f59a9f7bcb866"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/sideworld_touch_test.cpp",
+      "sha256": "ee669b9dcea2127d07318728b792280537ef393b6d0a600d979b394a112482ae"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/test_engine.cpp",
+      "sha256": "3055f57f54990009493ae68b9273106655bc425c94492b553a7aa371136d6fad"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/test_progress.cpp",
+      "sha256": "68c43ff33f4bcfb0ef11ec50410a6cf1f732b49c63eab89b5224131fd92d7eb7"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/thread_engine_test.cpp",
+      "sha256": "973d85d475f243925aafedb7cbf735df0eb00c26188a6b0453d9eaa844aedcd6"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tools/benchmark_interleaved.cpp",
+      "sha256": "351577435ebb020720bd7e69610995bdf040dcf1e5969f0cda3b47cc8ee419c0"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/build.h",
+      "sha256": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/compute.h",
+      "sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/display/byte_order.h",
+      "sha256": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/display/esp32.h",
+      "sha256": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/display/pipeline.h",
+      "sha256": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/scene.h",
+      "sha256": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/src/byte_order.cpp",
+      "sha256": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/src/esp32.cpp",
+      "sha256": "e8e91123d28ccaadc99278f3d0a66936ea855584f83db27aa3e247cbcdf7eba0"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/src/pipeline.cpp",
+      "sha256": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb"
+    }
+  ],
+  "candidate_source_inputs": [
+    {
+      "path": "experiments/roofed-rendering-lab-001/shared/witness.cpp",
+      "sha256": "9b647450efbb2e4cdc7cb0dcba9abd09b04dbe89eed484b8448bffb1f685ea07"
+    },
+    {
+      "path": "experiments/roofed-rendering-lab-001/shared/workloads.hpp",
+      "sha256": "0bb948764f291f9814a54012257c3f118e6d2687830dbb339bdafa204a1158e0"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/aviator.cpp",
+      "sha256": "eeeedbce77dd544cf66ba37f680a8bc035580b6e8056bd01cbdab7b52e86211a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/aviator.hpp",
+      "sha256": "32d862d2bb0de1b170d418350548c5be86c81aa74c65a7f88d325478818447df"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/bench_expedition.cpp",
+      "sha256": "c19edc284ae2f0517ee417c7a0efbdecfdc86c3aa2c65cf7108eb72860416278"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/compare_stripes.cpp",
+      "sha256": "b13e404a21ac14d74922e2431ce033517b9a665306e36f9749c4557413e6d7f0"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/control_fixture.hpp",
+      "sha256": "c4d654b5082038e18b174aa322cc1fe3a6ffbc79f9f7b9cfa6fbce3a1f3fdeea"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/fixture.hpp",
+      "sha256": "50db71d628f1ab2be9ece6dd48e08c423eb4eee256028b87bfc5af9cc7da3095"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/inspect_aviator.cpp",
+      "sha256": "5a0a6ef52c3ca6372e13c3c9ba35f3303b4105730e804098494eda67c319602d"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/inspect_camera.cpp",
+      "sha256": "b5e3c2513b39c35efb85ea7f0a923217e7ddf1e4ee5200ecaf99ab5d08da9963"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/inspect_storage.cpp",
+      "sha256": "e103912161c54ebeaeaeda97aa0a415be9bba2f069ea65a7fc96fd0397a07fcb"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/record_aviator.cpp",
+      "sha256": "9a9910e22e66f7c1e193d4261c9c46f7579d4baf8301d6e740af8cafe239b2f9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/record_expedition.cpp",
+      "sha256": "7bcc9d4a31cd8ea3b570f781aa6c26493a1e809952690cdf488855d4f19c1226"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/stripe_band.hpp",
+      "sha256": "5b8fdd64dc7d37f0fe510c95e72ac3b0a57e1ba07270b151935b4baa48e3931b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_aviator.cpp",
+      "sha256": "b5226fd830d0f89e51efff62a65e6affae0c72224d6708113c75a0c03498ae1e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_contour_counters.cpp",
+      "sha256": "73155031a7864f8227809ee1548941a51fa005ac11751f4e9f02f7011033cd61"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_discoveries.cpp",
+      "sha256": "08ccb0a3341fac9eaae96c5df5997e7a217f632f78ba00e35a838954bfb5155b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_expedition.cpp",
+      "sha256": "80bf4bbd0186e4759404e83dcc1e0bb8826ab4538cfcaa09385653ef18a107b4"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_parallel.cpp",
+      "sha256": "d9c60c209e945b3a228294596f8bc1ccc3096c05ab346622127dc864e891a9b6"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_stripe_band.cpp",
+      "sha256": "5b2222664d326b50bd485433a9f6021183a0eba2b24d030f3629edce56da951c"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/aviator/test_touch_expedition.cpp",
+      "sha256": "f479710ef7963a401a98aa05b423717122b6eb90a198675dc66a07dfcaaf1690"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/cavern.cpp",
+      "sha256": "3b8324e9be860cce3ac9669409c13308c0ef5257c91aeb758a9b02d35391c280"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/cavern.hpp",
+      "sha256": "05198147a4202cf6feb430b5028dcdc51a3db1dca7a089a1f3c65bbbf5f7f221"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/compare_ray_setup.cpp",
+      "sha256": "3a955180fd3e9423994a1062972927594764e95b05b6cf929119b0536b96e726"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/field_rows.hpp",
+      "sha256": "abca627a5fb4efefce054d6373e27f9adecb6ba2d7e055f39bc37fdd5cc837dd"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/fixtures.hpp",
+      "sha256": "67ee74f07dea66604c9c4088c0f386316c0add4484350b4e6c6c6ce57af8a803"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/local_shape.hpp",
+      "sha256": "34a8a554f8169d24866a9545ecc81d2d86d65cbbdd0fae798134ed9d2bde6f3a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/native_dda_witness.cpp",
+      "sha256": "b8f6a7fbafae7b5a3e34f61ddec220c7a8394884aa354417c72fc718cfb4027e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/record_frontiers.cpp",
+      "sha256": "e0d714a0037f0d545d2a91d161c4e71cb918a6656894dc9fb263cf64e20c5dc3"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/session.hpp",
+      "sha256": "3e5b16f9415fa4acb1f42474098ef25e6ac56c508293d4f442fdb54302461bd4"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/strip_projection.hpp",
+      "sha256": "c98ce6331710321ef81ce4b0b09c1b2a6e8101302b5417df5a3c7a2775614925"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/target_sizes.cpp",
+      "sha256": "e44a6e3722f6e040ccdd47b8f9bf6217ee12c998f60cb684294de516bc2f12f2"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/test_cavern.cpp",
+      "sha256": "42bd9bcc5b5b580e94e0bd711f2fee8e3573078ecf56c94c60213e999109300e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/test_crown_return.cpp",
+      "sha256": "c8dc7bb2c4210e122dc8066cb463e4fc995dd5a3625f347d565f7a23de85f002"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/test_ladder_resume.cpp",
+      "sha256": "24b3ea768642c8fc9e32c8fd55dc7f9d2cf00142e8e596fbf7c77030ddfbf0ed"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/cavern/web.cpp",
+      "sha256": "d65418e36dd046ddce0060cc21cb999f8b8f347e7d678a025139f1d459abd831"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/contracts.hpp",
+      "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/engine.cpp",
+      "sha256": "85f8113ef6747de5e87d8b49a52911b3a376e633dec38876342f9c8d1b138f55"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/engine.hpp",
+      "sha256": "6b15aede7742ea6f05c5509475ca70c969f2fddded51e876ace894b8bc3bc72d"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/input.hpp",
+      "sha256": "2740874d162bc48a733434b6d1aee83832ba0355e3250b15bc48c82d1d4f0e19"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/overlay.hpp",
+      "sha256": "025e86478e71613021f724e32809779570e3dae71bb0cd6353b57bc9bdf9c29a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/progress.hpp",
+      "sha256": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/common/resources.hpp",
+      "sha256": "684dce9ceb65e716317ccf7a0156495e66c4655dffa1e517690d276e0ee30c34"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/candidate/cavern.cpp",
+      "sha256": "c713cc8c0f150547ee04e9c6619ea4fa689a5a29d2911680a735ec09ea0e6002"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/candidate/cavern.hpp",
+      "sha256": "7aecc08cb6098920fc70a92b21de781241d9c498ddcfe2845f67363a70bbce2f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/candidate/common/contracts.hpp",
+      "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/candidate/common/progress.hpp",
+      "sha256": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/compare.cpp",
+      "sha256": "3a955180fd3e9423994a1062972927594764e95b05b6cf929119b0536b96e726"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/fixtures.hpp",
+      "sha256": "c8f546196cd87fbb18b7e75999f1969d9e27ec5bb0873e9ce3fde7dd7b8722e7"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/reference/cavern.cpp",
+      "sha256": "101d2b5061431af54658c397201e2404577515f507b106c8ae21b005146ece01"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/reference/cavern.hpp",
+      "sha256": "b634276457cdf48007a9298d9ee30e81183efceef30466489b66be990056a12a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/reference/common/contracts.hpp",
+      "sha256": "b3be471a80eedaa46d134bad29076316a072d66fdc84fd141778ee199548039e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/incremental-vs003/reference/common/progress.hpp",
+      "sha256": "a0c29f0a1f7bb5ba6d7a74902ae74d7570bfc743e3d7d9330ac7130b0cced19b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/candidate/cavern.cpp",
+      "sha256": "ef910fe23f69d6244be17606b346c978a9ca869d8a86a3a7e35759c7b5ddf718"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/candidate/cavern.hpp",
+      "sha256": "7aecc08cb6098920fc70a92b21de781241d9c498ddcfe2845f67363a70bbce2f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/candidate/common/contracts.hpp",
+      "sha256": "0e73f5fefabba11fc0457579cb78c4eca8bd3638b3073ed8fdf57b03e34c1f68"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/candidate/common/progress.hpp",
+      "sha256": "eca2a11d04ef8e16e8361602ec7b33b8fa1e7ba4bf1f52d28b8f67ed014c8ce9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/compare.cpp",
+      "sha256": "81566ea3b50aa6209cf42ef7ce3a20adb20eb11a1d259c6097503da990cf5672"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/fixtures.hpp",
+      "sha256": "1df690b14444721e9d3e2ba4d194b188a7c860e86e29b50ebf969f31c34db4a4"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/reference/cavern.cpp",
+      "sha256": "4386b7d5a977b24a4115c622351d31a9db7dcbc332d80231d0121e17982b7d15"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/reference/cavern.hpp",
+      "sha256": "b634276457cdf48007a9298d9ee30e81183efceef30466489b66be990056a12a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/reference/common/contracts.hpp",
+      "sha256": "b3be471a80eedaa46d134bad29076316a072d66fdc84fd141778ee199548039e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/continuation-004/new-geometry/reference/common/progress.hpp",
+      "sha256": "a0c29f0a1f7bb5ba6d7a74902ae74d7570bfc743e3d7d9330ac7130b0cced19b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/ending-preservation-41e1/driver.cpp",
+      "sha256": "d5a74e778ef0f80f9bc37dbf29d882f6a1f7355d29f2b9887b44ca39f3df18b0"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/ladder-interruption-1d18/witness.cpp",
+      "sha256": "8ac8528dd80a5aac582506fcc4d95cd6df67b33962466c575fb650aba21f08d2"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/usability-41e1/ending-presentation-witness.cpp",
+      "sha256": "f1c7c76633f746855dcbf083d24d4d9a05e3aca2f0b17e3b6227ab267c656423"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/evidence/usability-41e1/ladder-stop-witness.cpp",
+      "sha256": "db11a3d41c15d2909c56ab8e969f96773456474092efaa4c6e5504ca7a7eec50"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/benchmark_cache.cpp",
+      "sha256": "0a07ce3e20e60f9285086f590659503213749fe1d97fcc84222eaf610c6d1175"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/capture_expedition.cpp",
+      "sha256": "6c498ce4928f366bceead303a10c2a1ffcd53a28ef5f7c025fa7b8fd823f4820"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/capture_sequence.cpp",
+      "sha256": "6e322bf694a96dba34397764240a303f47f0b8f7d0b704622ab08a691ad98d98"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/expedition_fixture.hpp",
+      "sha256": "e70d96dcc791190ba742cd7625d0c750f66865de4db169c31e533779db9749b3"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/fixture.hpp",
+      "sha256": "1cc49a9e12c0fecc58f749c61511dd6bf68d276b77d215e6748a9b7850f692fe"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/isometric.cpp",
+      "sha256": "663afaa62d1613686e36988783115d8c4485d23026ac18ebeb4337540bce2c7f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/isometric.hpp",
+      "sha256": "938ce945b40ad745af432a58881933301a0204c388c0ffc9581142b599a33f71"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/replay_trace.cpp",
+      "sha256": "769485bece4266d96f9024dadb721c4a0af603322111319dd324911706a73dda"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/test_expedition.cpp",
+      "sha256": "bf0b50a8d659db3d1ddc0e6901073a1ba73095bce47769864d3efda06aa84618"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/test_isometric.cpp",
+      "sha256": "8abc3f18aa73abc857c20997c07efd816abcb48c430f37cbaf6d052841fad3b4"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/isometric/test_marker_picking.cpp",
+      "sha256": "71df12c96b32acef076601ca73ab987dd8a20a3cfb9c35c77e21378c019960fb"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/cavern_esp32/main.cpp",
+      "sha256": "18137d60510cef84033eadd40c6df702b46daebd8abbe8d2fc6dc2d009acfe09"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/cavern_esp32/native_input.hpp",
+      "sha256": "a49939e0d62d114142ea2cff66a059ffa31666a89457607825686be037b513e5"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/cavern_esp32/progress_store.hpp",
+      "sha256": "3c45db1ee9fa42c6e550f3550fbdca99f1419ea34385246527748f20680a52d5"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/cavern_esp32/resource_descriptor.cpp",
+      "sha256": "165b19174368c94b5b4a78e18c7fd702ee56316e75c9dd2602248dc522a1cb05"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/cavern_esp32/service_budget.hpp",
+      "sha256": "58b52c1cdd9c7c76a793a56bb14fc682b1a3f2836db078bc1241c866f845dec9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/esp32/board.hpp",
+      "sha256": "9e4a39116a280f137952222ed53bd0ad52b683033603b16e47da4b157c46b37a"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/esp32/main.cpp",
+      "sha256": "5fcbebce4935b941b1e2bfa22bbd2f2a4f4bf796edd690d0f1f0959d2e5d9174"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/esp32/progress_store.hpp",
+      "sha256": "b8af324ca0e80c3ed22557bc1578e9823a4c0680b1ec7bb8bf0860bf975be274"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/esp32/resource_descriptor.cpp",
+      "sha256": "8b6fbea23bd063c19339568c8c3858c8b32937819ca814a19fb39924cf6c1c1e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/esp32/resource_descriptor.hpp",
+      "sha256": "83f34fc9ec9610ac0d46564c87246723ac9bc0469d99d88a5861d7c669158e40"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/native.cpp",
+      "sha256": "fb752d3aef5d9d134b3e3be81b6b09258fe7a2001a5e8a66a601ea432adff2e8"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/platform/web.cpp",
+      "sha256": "b18899cd06767a25d1e7fc9e92911e4a8cb7141d3ae3cb1408a38f8b23723d02"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/research/volumetric/capture_cave.cpp",
+      "sha256": "d39d9bbdf7782c09d25794cd4da8e98fe9af1305c143cc4c4f7c2235dfa82cd6"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/research/volumetric/cave.cpp",
+      "sha256": "d08b40969d53026bf123fee70ba3f0c8b98ea28e1ec81a5161ba482b2ae8589e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/research/volumetric/cave.hpp",
+      "sha256": "699a7959dd11671d6ae89c0df873c52ce3125f13e98e49152f6c029e3af2735c"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/research/volumetric/fixture.hpp",
+      "sha256": "876c905173e191844ce649ac7183341dd2ce170c10546fcdba48d133b1987d5f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/research/volumetric/test_cave.cpp",
+      "sha256": "cbbe86abe7f7ec74bd86d912eeda842c1d9655cbb00ec8469a20c07c20c6ca9c"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/capture_journey.cpp",
+      "sha256": "9f6abf1b9eefacefdcd441879efac88648c6843354da3cc33e5fac85c4fd9094"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/expedition_fixtures.hpp",
+      "sha256": "bcf3d6f296b0743af610648672e3038180c22650cae3ba06e7d2b01fda0f96ca"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/expedition_world.hpp",
+      "sha256": "f14cc8ebd13c2fdc09650b7ec04ed2836f690a9f8e25204b45b50c4a854ac07b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/fixtures.hpp",
+      "sha256": "4c059f615ce1d7a2ec905454779b305415415c383b66a23a4b03ff0749f43f0b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/frontier_fixtures.hpp",
+      "sha256": "24f1d0bcc8772f6ad708a037d079e2c2690415062274da704b3676410521ec73"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/frontier_world.hpp",
+      "sha256": "42f3b253ba123bdc77281e79619a45751bd5cc8a38851acedd76bfaed778f8e8"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/qualify.cpp",
+      "sha256": "cd05e48c4acb0fac7563d545fd84030d0964ff2319b0b7cbc57f29384c80a513"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/qualify_expeditions.cpp",
+      "sha256": "7336d5b609c086528c18221e54da6eb0b6b3f797a299c7ef8499d5209a9f6998"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/sideworld.cpp",
+      "sha256": "5ed8a0dbcbee18fcd9274ce4613714c009eeee1ee0e306315bdcade9b7a4a361"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/sideworld.hpp",
+      "sha256": "d8ce686a34e1753d2b0da2d66f865495a6f858d1f34e0a9371b0cb816aba1e2d"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/test_ending_presentation.cpp",
+      "sha256": "b2c00ad37a55015cc22751dbac57112a799f3e9f58622fa0acc4fe0469a4acfb"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/sideworld/test_frontier.cpp",
+      "sha256": "5941b9ba802cfde07ab67580e01703afc7997f0d29fe665b0087a869a17055c2"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_accent.cpp",
+      "sha256": "c24b258c0ba45f30c7b2ff45c04b69104ef82c019c0d6766e8b8052835bebd41"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_coherent_projection.cpp",
+      "sha256": "c8e3be3b83dd5b4811658abfffcdabc8f8cd367905e67a67245125b7f8d2f1b7"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_crystal_run.cpp",
+      "sha256": "6dcafdfa70c714daf4984984d2a86a312a6cf8cba391d171ad2a586bd55c7ba3"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_edge_portrait.cpp",
+      "sha256": "fac0c8b397ca1b0430c067a5cf3ea1fad66189344747d8c63cb74686a9d2b654"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_esp32_mocks/Preferences.h",
+      "sha256": "021895dec5a57027627f7e5c7b0a4fb96ba387ab544af8137cf44b76a7693201"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_esp32_test.cpp",
+      "sha256": "981f8de8273473e410022168b339ae06589ce82fd02c23b138f58de02c1ae0af"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_interlace.cpp",
+      "sha256": "04a3f0ef9109033a64dd43d09dc8914b48223162a243253f3608b3a755152ec5"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_light_and_hud.cpp",
+      "sha256": "21e14463f09f32f2b40e10c19b32cbf0cfee8acb5a6d1a33a4aa1ced4ac7184c"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_native_play.cpp",
+      "sha256": "a457b1f7e67527b7ca1bbdc48a879c3dfd4ba63f0a4404f28c05d036e5b84462"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_nightwood.cpp",
+      "sha256": "6ee3ceea2e4dcb46ab8f03a34ea381894954f34e0ae48f16b68fa8036c4aae89"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_progress_test.cpp",
+      "sha256": "3022e2ede8a6b99ef35e339064d232e3a77ee3a011fc964025ae9b901e084320"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_projection_parallel.cpp",
+      "sha256": "0851db97f6353cecb6374a76bee440022f64f985ede61e6fdac7480e46123b4f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_raster.cpp",
+      "sha256": "589ffa64818d8d8fe4c654e098317a11a00b526cc3d4509c836b705085a46d6e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_service_budget_test.cpp",
+      "sha256": "86d97466072197c2b978953f3f8ca34f1056f2832f56237146e06910a9c8af48"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_shading_ab.cpp",
+      "sha256": "daf09d5ff52a8244f6126bb0da3be0a4a980edf6cb21316ddb7deef336aa0dae"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_shape_lab.cpp",
+      "sha256": "3dc95b4309936de98ebf02ac0cf4ab6615cd5cd99960ff6d77cbffcdc410eb01"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_strata.cpp",
+      "sha256": "19a116eff6bcb6147f0127c01c4c3c72b2fdf0c348d9dcce82559f3449f5564e"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_strip_overlap.cpp",
+      "sha256": "ebd1cdddd940d9e6ff2292d8ec84e107207072f7531c4c9aa73b5edd0a0b062b"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_surface_detail.cpp",
+      "sha256": "544ff8ed3d739c9d9d03527c4faf8dc1afb3eb06b356d73a2f92c61689ee3d3f"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_mocks/LovyanGFX.hpp",
+      "sha256": "f07ae9406490c7132619f574ab73cde02188994179f7c5ab1c84408a86142d94"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_mocks/esp_timer.h",
+      "sha256": "06f506008ebcc34d64e28b8f3877b4cd4e04776b190dc48ee3da89df42a9c324"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_mocks/freertos/FreeRTOS.h",
+      "sha256": "bdc967beee6bd1af661db6d73327a7aadf5e53f52132be2488148a21c562d659"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_mocks/freertos/semphr.h",
+      "sha256": "224a299b8ec89fec1410b405ff9f649cd98d46c7c2059a0ac21aea02dde768dd"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_mocks/freertos/task.h",
+      "sha256": "224a299b8ec89fec1410b405ff9f649cd98d46c7c2059a0ac21aea02dde768dd"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/cavern_window_sink.cpp",
+      "sha256": "3a2b6221f2e8b6c6ec727bb110c6be08a5a37d9a2043ed23ffcb7b38a5e4eb04"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_progress_modes_test.cpp",
+      "sha256": "500dd55f6edf29880ef084cb19f260c57f32d0d034996286e43f9c01fbc5c370"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_progress_test.cpp",
+      "sha256": "d7ddea0b42504336371e93086947cb23de60fdfe45309a589a365af4bff0fa54"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/Arduino.h",
+      "sha256": "6d82536ddc6925c77ba17b539f08d4cf34e70ea874bb80e40a6c6f0ed784b7eb"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/LovyanGFX.hpp",
+      "sha256": "206bb0423c825c7495bef433b94990b06903f749a57501df4b9ba79baaeddb44"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/Preferences.h",
+      "sha256": "26976d725aafcc0582c9a1559da724caa1b96703be8e9e6b7827479db2403111"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/SPI.h",
+      "sha256": "da9488cc95635ea9ea0a9ccc4653082e4930f0521fb4cb14b1fd006916586931"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/XPT2046_Touchscreen.h",
+      "sha256": "8ad89d50948691cbd25513879a7dea3a2f2e62630e535f321ae5a37087af5f63"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/esp_heap_caps.h",
+      "sha256": "fd977c2b895c860a9ac1d581b45fa92c335fdcb21bf850373a6cbcd39cee5e27"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/esp_timer.h",
+      "sha256": "d515e474b5ed42b0fe60e3aca1422124b39b518bfa8d49c73a0405b20f5eff90"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_mocks/visions/display/esp32.h",
+      "sha256": "54ed4d53f978c8d3b8da640cb2669b1acca33dfc04545e98a2edd2ed0aa4b567"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/esp32_review_test.cpp",
+      "sha256": "7bab6e54ffe94cb7f07890eb78cc44221b280823141dd37795fef20e0cf65b52"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/input_review_test.cpp",
+      "sha256": "0a14fc66b241fbb0fd4f539db1dfa95788a92e50ca5220fe998f59a9f7bcb866"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/sideworld_touch_test.cpp",
+      "sha256": "ee669b9dcea2127d07318728b792280537ef393b6d0a600d979b394a112482ae"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/test_engine.cpp",
+      "sha256": "3055f57f54990009493ae68b9273106655bc425c94492b553a7aa371136d6fad"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/test_progress.cpp",
+      "sha256": "68c43ff33f4bcfb0ef11ec50410a6cf1f732b49c63eab89b5224131fd92d7eb7"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tests/thread_engine_test.cpp",
+      "sha256": "973d85d475f243925aafedb7cbf735df0eb00c26188a6b0453d9eaa844aedcd6"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/tools/benchmark_interleaved.cpp",
+      "sha256": "351577435ebb020720bd7e69610995bdf040dcf1e5969f0cda3b47cc8ee419c0"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/build.h",
+      "sha256": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/compute.h",
+      "sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/display/byte_order.h",
+      "sha256": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/display/esp32.h",
+      "sha256": "07e35e54004b5302e8f5adbbde07fcd4a7ce67ba6c5f26a3041640024ea9fae9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/display/pipeline.h",
+      "sha256": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/include/visions/scene.h",
+      "sha256": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/src/byte_order.cpp",
+      "sha256": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/src/esp32.cpp",
+      "sha256": "6c85b409586732da4f115e6cc96ef46265e71a2688a44032a2499e3e4d0fab59"
+    },
+    {
+      "path": "experiments/voxel-frontiers-003/vendor/visions/src/pipeline.cpp",
+      "sha256": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb"
+    }
+  ],
+  "executables": {
+    "reference": {
+      "bytes": 141440,
+      "sha256": "00a89549f14e86d70f3afb681d7ccf79b5ce29064daa578383ffeae0fff7042b"
+    },
+    "candidate": {
+      "bytes": 141536,
+      "sha256": "24d54d431b1c5cba5c27131f577ace16f633ad83dbf6e72160a7c2d7fff06280"
+    }
+  }
+}

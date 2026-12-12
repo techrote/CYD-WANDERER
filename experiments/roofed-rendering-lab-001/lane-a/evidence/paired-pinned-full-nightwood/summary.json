@@ -1,0 +1,83 @@
+{
+  "host_only": true,
+  "physical_run": false,
+  "cpu_affinity": 2,
+  "sequence": "ABBA BAAB per case",
+  "warmup_each_invocation": 2,
+  "measured_each_invocation": 3,
+  "cases": 260,
+  "ratio_median": 1.0305648023297382,
+  "ratio_p95": 1.1688549204223546,
+  "ratio_worst": 1.4028661915833915,
+  "slower_cases": 187,
+  "raw_samples_retained": 6240,
+  "identity_checked_each_sample": true,
+  "process_cpu_note": "RUSAGE_CHILDREN covers each entire witness invocation, including configuration, hashing and IO; it is not projection-only CPU time.",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "sample_limit": "Only 12 samples per backend/pose; per-pose p99 is not estimated.",
+  "control": {
+    "p50_us": 5606.8925,
+    "p95_us": 9047.976,
+    "p99_us": 15778.156,
+    "worst_us": 74877.737,
+    "stages": {
+      "projection_us": {
+        "p50_us": 5606.8925,
+        "p95_us": 9047.976,
+        "p99_us": 15778.156,
+        "worst_us": 74877.737
+      },
+      "conversion_us": {
+        "p50_us": 52.379000000000005,
+        "p95_us": 136.203,
+        "p99_us": 678.75,
+        "worst_us": 7194.83
+      },
+      "host_service_gap_us": {
+        "p50_us": 232.2575,
+        "p95_us": 886.576,
+        "p99_us": 4266.751,
+        "worst_us": 35808.194
+      },
+      "setup_us": {
+        "p50_us": 3581.1435,
+        "p95_us": 5752.319,
+        "p99_us": 10368.837,
+        "worst_us": 60892.958
+      }
+    }
+  },
+  "candidate": {
+    "p50_us": 5853.229,
+    "p95_us": 9038.813,
+    "p99_us": 16406.18,
+    "worst_us": 102550.234,
+    "stages": {
+      "projection_us": {
+        "p50_us": 5853.229,
+        "p95_us": 9038.813,
+        "p99_us": 16406.18,
+        "worst_us": 102550.234
+      },
+      "conversion_us": {
+        "p50_us": 52.986999999999995,
+        "p95_us": 130.4,
+        "p99_us": 487.403,
+        "worst_us": 6642.582
+      },
+      "host_service_gap_us": {
+        "p50_us": 240.398,
+        "p95_us": 1152.126,
+        "p99_us": 4637.911,
+        "worst_us": 95571.433
+      },
+      "setup_us": {
+        "p50_us": 3608.1695,
+        "p95_us": 5710.569,
+        "p99_us": 8771.254,
+        "worst_us": 62417.391
+      }
+    }
+  }
+}

@@ -1,0 +1,807 @@
+{
+  "crystal": {
+    "host_only": true,
+    "physical_run": false,
+    "classification": "exact rendering; variable host performance, not a device-speed claim",
+    "cases": 812,
+    "measured_samples_both_backends": 19488,
+    "median_per_pose_ratio": 0.9751908312141098,
+    "per_pose_ratio_distribution": {
+      "p50": 0.9751908312141098,
+      "p95": 1.0893554688952556,
+      "p99": 1.160483057688986,
+      "maximum": 1.8186833919530356
+    },
+    "slower_poses": 300,
+    "identity_columns_rechecked_each_sample": true,
+    "missing_samples": 0,
+    "percentile_method": "sorted order statistic floor((N-1)*q); median is statistics.median",
+    "sample_limit": "12 measured samples per backend/pose; per-pose p99 not estimated",
+    "all_slow_samples_retained": true,
+    "work": {
+      "logical_steps": 736505196,
+      "prefix_events": 371808530,
+      "fp_additions_removed": 0,
+      "maximum_certificate_queries": 5005,
+      "maximum_certificate_cells": 4935,
+      "frame_setup_host_us": {
+        "p50": 26.819000000000003,
+        "p95": 31.788,
+        "p99": 78.843,
+        "maximum": 260.562
+      },
+      "frame_setup_scope": "single host samples of beginBandedFrame, including certificate and other frame setup; not target touch latency",
+      "fraction_events_removed": 0.5048281152927535
+    },
+    "slowest_poses": [
+      {
+        "case": "319",
+        "name": "view3-g1-r32-t23-clean",
+        "control_median_us": "14913.7855",
+        "candidate_median_us": "27123.453999999998",
+        "ratio": 1.8186833919530356,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 470081,
+        "fraction_removed": 0.3915110053935923
+      },
+      {
+        "case": "314",
+        "name": "view3-g1-r12-t180-clean",
+        "control_median_us": "17889.046000000002",
+        "candidate_median_us": "25554.985",
+        "ratio": 1.428526987967944,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "254",
+        "name": "view2-g2-r64-t180-clean",
+        "control_median_us": "5243.3475",
+        "candidate_median_us": "6887.657999999999",
+        "ratio": 1.3135993752082995,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "683",
+        "name": "fullturn1-pitch0.600000-hud",
+        "control_median_us": "8163.0945",
+        "candidate_median_us": "10392.931",
+        "ratio": 1.2731606867959204,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 433196,
+        "fraction_removed": 0.43193819597332567
+      },
+      {
+        "case": "166",
+        "name": "view1-g2-r128-t23-hud",
+        "control_median_us": "13338.7085",
+        "candidate_median_us": "16580.122000000003",
+        "ratio": 1.2430080468435158,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "144",
+        "name": "view1-g2-r12-t0-clean",
+        "control_median_us": "20775.415",
+        "candidate_median_us": "25430.6505",
+        "ratio": 1.2240742483363147,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "86",
+        "name": "view0-g3-r64-t180-clean",
+        "control_median_us": "4484.2505",
+        "candidate_median_us": "5351.5895",
+        "ratio": 1.1934189448158616,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "84",
+        "name": "view0-g3-r64-t0-clean",
+        "control_median_us": "10145.752",
+        "candidate_median_us": "11983.7095",
+        "ratio": 1.1811553741901044,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 909636,
+        "fraction_removed": 0.7126072276320222
+      },
+      {
+        "case": "80",
+        "name": "view0-g3-r32-t180-clean",
+        "control_median_us": "4266.6235",
+        "candidate_median_us": "4967.604",
+        "ratio": 1.1642939668803682,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "105",
+        "name": "view1-g0-r32-t0-hud",
+        "control_median_us": "6820.262000000001",
+        "candidate_median_us": "7914.7985",
+        "ratio": 1.160483057688986,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 399543,
+        "fraction_removed": 0.40902124941263907
+      },
+      {
+        "case": "709",
+        "name": "fullturn6-pitch-0.600000-hud",
+        "control_median_us": "5460.157499999999",
+        "candidate_median_us": "6293.595",
+        "ratio": 1.1526398276972782,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "117",
+        "name": "view1-g0-r128-t0-hud",
+        "control_median_us": "6981.0785",
+        "candidate_median_us": "8046.1175",
+        "ratio": 1.152560811341686,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 406496,
+        "fraction_removed": 0.40584502458057276
+      }
+    ],
+    "gate_enabled": {
+      "cases": 464,
+      "median_ratio": 0.9223162891804146,
+      "slower_poses": 80
+    },
+    "zero_prefix": {
+      "cases": 348,
+      "median_ratio": 1.0180391781584839,
+      "slower_poses": 220
+    },
+    "stages_us": {
+      "control": {
+        "projection_us": {
+          "p50": 8843.9845,
+          "p95": 18551.366,
+          "p99": 30368.918,
+          "maximum": 85404.889
+        },
+        "conversion_us": {
+          "p50": 70.893,
+          "p95": 227.595,
+          "p99": 737.99,
+          "maximum": 18259.333
+        },
+        "host_service_gap_us": {
+          "p50": 376.645,
+          "p95": 2866.731,
+          "p99": 5816.081,
+          "maximum": 61058.019
+        },
+        "setup_us": {
+          "p50": 4786.434,
+          "p95": 10530.24,
+          "p99": 17295.841,
+          "maximum": 90274.975
+        }
+      },
+      "candidate": {
+        "projection_us": {
+          "p50": 8485.225999999999,
+          "p95": 17877.297,
+          "p99": 30391.49,
+          "maximum": 91965.831
+        },
+        "conversion_us": {
+          "p50": 70.4605,
+          "p95": 233.854,
+          "p99": 867.046,
+          "maximum": 65826.138
+        },
+        "host_service_gap_us": {
+          "p50": 363.198,
+          "p95": 2765.88,
+          "p99": 6035.634,
+          "maximum": 65066.73
+        },
+        "setup_us": {
+          "p50": 4439.774,
+          "p95": 9458.475,
+          "p99": 16266.813,
+          "maximum": 74577.19
+        }
+      }
+    },
+    "case319_recheck": {
+      "paired": {
+        "case": "319",
+        "name": "view3-g1-r32-t23-clean",
+        "control_median_us": "8948.496500000001",
+        "candidate_median_us": "9013.512999999999",
+        "ratio": "1.007265633953145",
+        "control_samples": "48",
+        "candidate_samples": "48"
+      },
+      "cpu_over_wall": [
+        {
+          "tag": "A",
+          "order": 0,
+          "ratio": 0.9985708394072582
+        },
+        {
+          "tag": "B",
+          "order": 1,
+          "ratio": 0.9794746036023887
+        },
+        {
+          "tag": "B",
+          "order": 2,
+          "ratio": 0.998149291258257
+        },
+        {
+          "tag": "A",
+          "order": 3,
+          "ratio": 0.9969943202512891
+        },
+        {
+          "tag": "B",
+          "order": 4,
+          "ratio": 0.9984580198270026
+        },
+        {
+          "tag": "A",
+          "order": 5,
+          "ratio": 0.9982185562114213
+        },
+        {
+          "tag": "A",
+          "order": 6,
+          "ratio": 0.9982994663836343
+        },
+        {
+          "tag": "B",
+          "order": 7,
+          "ratio": 0.9984395128411663
+        }
+      ],
+      "note": "separate 48-sample/backend repeat; never replaces the original worst result; whole-process CPU includes setup, hashes and IO"
+    },
+    "inputs": {
+      "paired": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/paired-pinned-full-crystal/paired.csv",
+        "sha256": "0b9a566cdf30f6e168d0eaec730eecf2b0ae22c9d853065041939785794a3031"
+      },
+      "raw": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/paired-pinned-full-crystal/raw.csv",
+        "sha256": "279fb215c82e8b3dc0ac5c21ceb958ce5685b2930e56e0f366e5fc522d68f5a6"
+      },
+      "work": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/work-full-crystal.csv",
+        "sha256": "d65bc30950d3530fc02d50041c4cdb23ed24ee35c601fef5598e967835c20fc0"
+      },
+      "recheck_paired": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/selected-tail-recheck/paired.csv",
+        "sha256": "8556756877e315ce06e3d83f0398c8a5067cdfaf5b1a6553afaa9220e13e8d9a"
+      },
+      "recheck_raw": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/selected-tail-recheck/raw.csv",
+        "sha256": "76b05f991749c556a7c2bc08c5a11bdd340ee6d84c2a99dcdb5be567e3796ebf"
+      },
+      "recheck_invocations": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/selected-tail-recheck/invocations.csv",
+        "sha256": "0f8f3ab3d98874fc5efbdef48a012cd8858bf0e894c066b759bedeec90609662"
+      }
+    }
+  },
+  "atlas": {
+    "scene": "atlas",
+    "host_only": true,
+    "physical_run": false,
+    "cases": 284,
+    "measured_samples_both_backends": 6816,
+    "median_per_pose_ratio": 1.0147793302755173,
+    "per_pose_ratio_distribution": {
+      "p50": 1.0147793302755173,
+      "p95": 1.0874600617207126,
+      "p99": 1.1523712640868322,
+      "maximum": 1.1944925834905638
+    },
+    "slower_poses": 181,
+    "identity_columns_rechecked_each_sample": true,
+    "missing_samples": 0,
+    "sample_limit": "12 measured samples per backend/pose; per-pose p99 not estimated",
+    "all_slow_samples_retained": true,
+    "work": {
+      "logical_steps": 109185536,
+      "prefix_events": 5077052,
+      "fp_additions_removed": 0,
+      "maximum_certificate_queries": 3036,
+      "maximum_certificate_cells": 2880,
+      "frame_setup_host_us": {
+        "p50": 0.886,
+        "p95": 1.3,
+        "p99": 1.863,
+        "maximum": 7.099
+      },
+      "frame_setup_scope": "single host samples of beginBandedFrame, including certificate and other frame setup; not target touch latency",
+      "fraction_events_removed": 0.04649930921253159
+    },
+    "slowest_poses": [
+      {
+        "case": "106",
+        "name": "view4-g0-r24-t23-hud",
+        "control_median_us": "7141.0615",
+        "candidate_median_us": "8529.945",
+        "ratio": 1.1944925834905638,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "92",
+        "name": "view3-g0-r48-t180-clean",
+        "control_median_us": "7014.3485",
+        "candidate_median_us": "8307.6865",
+        "ratio": 1.1843846224635117,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "136",
+        "name": "view5-g0-r32-t23-hud",
+        "control_median_us": "6999.385",
+        "candidate_median_us": "8137.281",
+        "ratio": 1.1625708544393543,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "45",
+        "name": "view1-g0-r48-t0-hud",
+        "control_median_us": "5919.269",
+        "candidate_median_us": "6821.1955",
+        "ratio": 1.1523712640868322,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "130",
+        "name": "view5-g0-r24-t23-hud",
+        "control_median_us": "7086.97",
+        "candidate_median_us": "8122.862",
+        "ratio": 1.1461685318267185,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "54",
+        "name": "view2-g0-r24-t0-clean",
+        "control_median_us": "7661.8925",
+        "candidate_median_us": "8669.027",
+        "ratio": 1.1314472240376643,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "66",
+        "name": "view2-g0-r48-t0-clean",
+        "control_median_us": "7830.6975",
+        "candidate_median_us": "8832.29",
+        "ratio": 1.1279059113188832,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "19",
+        "name": "view0-g0-r48-t23-clean",
+        "control_median_us": "8276.095",
+        "candidate_median_us": "9152.077000000001",
+        "ratio": 1.105844845908608,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "67",
+        "name": "view2-g0-r48-t23-clean",
+        "control_median_us": "8242.424500000001",
+        "candidate_median_us": "9085.3335",
+        "ratio": 1.1022646916571694,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "1",
+        "name": "view0-g0-r12-t23-clean",
+        "control_median_us": "8506.885999999999",
+        "candidate_median_us": "9336.154999999999",
+        "ratio": 1.0974820868646882,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "205",
+        "name": "fullturn6-pitch-0.600000-hud",
+        "control_median_us": "5267.1975",
+        "candidate_median_us": "5769.272",
+        "ratio": 1.0953209937542687,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "229",
+        "name": "fullturn10-pitch-0.600000-hud",
+        "control_median_us": "5461.432",
+        "candidate_median_us": "5975.144",
+        "ratio": 1.0940617772042205,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      }
+    ],
+    "stages_us": {
+      "control": {
+        "projection_us": {
+          "p50": 6930.993,
+          "p95": 10891.996,
+          "p99": 14790.858,
+          "maximum": 58647.125
+        },
+        "conversion_us": {
+          "p50": 56.622,
+          "p95": 152.792,
+          "p99": 502.434,
+          "maximum": 4875.7
+        },
+        "host_service_gap_us": {
+          "p50": 269.82050000000004,
+          "p95": 725.736,
+          "p99": 3324.247,
+          "maximum": 41662.028
+        },
+        "setup_us": {
+          "p50": 3734.4970000000003,
+          "p95": 5448.996,
+          "p99": 7989.651,
+          "maximum": 40555.657
+        }
+      },
+      "candidate": {
+        "projection_us": {
+          "p50": 6901.6065,
+          "p95": 10841.692,
+          "p99": 13690.965,
+          "maximum": 39461.304
+        },
+        "conversion_us": {
+          "p50": 56.093,
+          "p95": 143.25,
+          "p99": 461.929,
+          "maximum": 5492.084
+        },
+        "host_service_gap_us": {
+          "p50": 273.981,
+          "p95": 751.108,
+          "p99": 3214.651,
+          "maximum": 29627.168
+        },
+        "setup_us": {
+          "p50": 2677.42,
+          "p95": 4678.986,
+          "p99": 5934.244,
+          "maximum": 41997.6
+        }
+      }
+    },
+    "inputs": {
+      "paired": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/paired-pinned-full-atlas/paired.csv",
+        "sha256": "997a931e173bc1ca1cdf1e09e5f5f9f7751e9b89944abc2a036f4a2c70774023"
+      },
+      "raw": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/paired-pinned-full-atlas/raw.csv",
+        "sha256": "7444f381bd9fbdd034d12263f0e2076e789e5c26aaa2130b5fe3d41e76f79f57"
+      },
+      "work": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/work-full-atlas.csv",
+        "sha256": "a4394be0b05303282f35fc538e0a70e5ec3ed97c180fccd71a9dc377a4d4f118"
+      }
+    },
+    "gate_enabled": {
+      "cases": 10,
+      "median_ratio": 0.7580106837292617,
+      "slower_poses": 0
+    },
+    "zero_prefix": {
+      "cases": 274,
+      "median_ratio": 1.0164314632695923,
+      "slower_poses": 181
+    }
+  },
+  "nightwood": {
+    "scene": "nightwood",
+    "host_only": true,
+    "physical_run": false,
+    "cases": 260,
+    "measured_samples_both_backends": 6240,
+    "median_per_pose_ratio": 1.0305648023297382,
+    "per_pose_ratio_distribution": {
+      "p50": 1.0305648023297382,
+      "p95": 1.1688549204223546,
+      "p99": 1.2759883627287592,
+      "maximum": 1.4028661915833915
+    },
+    "slower_poses": 187,
+    "identity_columns_rechecked_each_sample": true,
+    "missing_samples": 0,
+    "sample_limit": "12 measured samples per backend/pose; per-pose p99 not estimated",
+    "all_slow_samples_retained": true,
+    "work": {
+      "logical_steps": 184879012,
+      "prefix_events": 32806832,
+      "fp_additions_removed": 0,
+      "maximum_certificate_queries": 3036,
+      "maximum_certificate_cells": 2880,
+      "frame_setup_host_us": {
+        "p50": 1.6455,
+        "p95": 5.327,
+        "p99": 7.249,
+        "maximum": 29.986
+      },
+      "frame_setup_scope": "single host samples of beginBandedFrame, including certificate and other frame setup; not target touch latency",
+      "fraction_events_removed": 0.17745027759018964
+    },
+    "slowest_poses": [
+      {
+        "case": "231",
+        "name": "fullturn14-pitch0.000000-hud",
+        "control_median_us": "5302.088",
+        "candidate_median_us": "7438.120000000001",
+        "ratio": 1.4028661915833915,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 398896,
+        "fraction_removed": 0.5019952908367636
+      },
+      {
+        "case": "188",
+        "name": "fullturn7-pitch0.000000-clean",
+        "control_median_us": "7540.0",
+        "candidate_median_us": "10410.674500000001",
+        "ratio": 1.3807260610079577,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "214",
+        "name": "fullturn11-pitch0.600000-clean",
+        "control_median_us": "5986.083500000001",
+        "candidate_median_us": "7763.7705",
+        "ratio": 1.2969699637500878,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "110",
+        "name": "view4-g0-r64-t180-clean",
+        "control_median_us": "4585.095499999999",
+        "candidate_median_us": "5850.5285",
+        "ratio": 1.2759883627287592,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "215",
+        "name": "fullturn11-pitch0.600000-hud",
+        "control_median_us": "5778.8325",
+        "candidate_median_us": "7272.0965",
+        "ratio": 1.2584023676062595,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "210",
+        "name": "fullturn11-pitch-0.600000-clean",
+        "control_median_us": "4459.628",
+        "candidate_median_us": "5593.0555",
+        "ratio": 1.2541529248627914,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "61",
+        "name": "view2-g0-r64-t23-clean",
+        "control_median_us": "7605.485000000001",
+        "candidate_median_us": "9156.211500000001",
+        "ratio": 1.2038958067762937,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 685799,
+        "fraction_removed": 0.6584262456880122
+      },
+      {
+        "case": "248",
+        "name": "highspeed-route-t90-clean",
+        "control_median_us": "5756.031",
+        "candidate_median_us": "6926.7",
+        "ratio": 1.2033812882522696,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 416778,
+        "fraction_removed": 0.5486433261546076
+      },
+      {
+        "case": "189",
+        "name": "fullturn7-pitch0.000000-hud",
+        "control_median_us": "8884.6745",
+        "candidate_median_us": "10653.954",
+        "ratio": 1.1991383589798366,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "232",
+        "name": "fullturn14-pitch0.600000-clean",
+        "control_median_us": "6025.044",
+        "candidate_median_us": "7153.39",
+        "ratio": 1.187275976739755,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "135",
+        "name": "view5-g0-r64-t0-hud",
+        "control_median_us": "5674.1275000000005",
+        "candidate_median_us": "6696.768",
+        "ratio": 1.1802286783298401,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      },
+      {
+        "case": "241",
+        "name": "stacked0-g0-hud",
+        "control_median_us": "5735.205",
+        "candidate_median_us": "6738.0505",
+        "ratio": 1.1748578298421766,
+        "control_samples": "12",
+        "candidate_samples": "12",
+        "empty_skipped": 0,
+        "fraction_removed": 0.0
+      }
+    ],
+    "stages_us": {
+      "control": {
+        "projection_us": {
+          "p50": 5606.8925,
+          "p95": 9047.976,
+          "p99": 15778.156,
+          "maximum": 74877.737
+        },
+        "conversion_us": {
+          "p50": 52.379000000000005,
+          "p95": 136.203,
+          "p99": 678.75,
+          "maximum": 7194.83
+        },
+        "host_service_gap_us": {
+          "p50": 232.2575,
+          "p95": 886.576,
+          "p99": 4266.751,
+          "maximum": 35808.194
+        },
+        "setup_us": {
+          "p50": 3581.1435,
+          "p95": 5752.319,
+          "p99": 10368.837,
+          "maximum": 60892.958
+        }
+      },
+      "candidate": {
+        "projection_us": {
+          "p50": 5853.229,
+          "p95": 9038.813,
+          "p99": 16406.18,
+          "maximum": 102550.234
+        },
+        "conversion_us": {
+          "p50": 52.986999999999995,
+          "p95": 130.4,
+          "p99": 487.403,
+          "maximum": 6642.582
+        },
+        "host_service_gap_us": {
+          "p50": 240.398,
+          "p95": 1152.126,
+          "p99": 4637.911,
+          "maximum": 95571.433
+        },
+        "setup_us": {
+          "p50": 3608.1695,
+          "p95": 5710.569,
+          "p99": 8771.254,
+          "maximum": 62417.391
+        }
+      }
+    },
+    "inputs": {
+      "paired": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/paired-pinned-full-nightwood/paired.csv",
+        "sha256": "79b4e9cb707643e77fb225705294b8ff57fa13536459e38add3c80efac641d03"
+      },
+      "raw": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/paired-pinned-full-nightwood/raw.csv",
+        "sha256": "70952f2d0a6315fe5dda729eee4169ef1bd7b7f6afc049cc157add7d1a74a88d"
+      },
+      "work": {
+        "path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/evidence/work-full-nightwood.csv",
+        "sha256": "f914d8da41dc401db22692fa8d52211bfafb755da9967e05252853c4dd312f45"
+      }
+    },
+    "gate_enabled": {
+      "cases": 54,
+      "median_ratio": 1.0071848192295239,
+      "slower_poses": 29
+    },
+    "zero_prefix": {
+      "cases": 206,
+      "median_ratio": 1.0363926809482527,
+      "slower_poses": 158
+    }
+  }
+}

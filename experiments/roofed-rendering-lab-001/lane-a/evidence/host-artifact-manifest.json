@@ -1,0 +1,19 @@
+{
+  "file": "rooflab001-lane-a-host-evidence.zip",
+  "bytes": 3433434,
+  "sha256": "238dfe304d34ad6cd7781fd9ee6d8382529a187685c2533f1c05cb22543474a0",
+  "members": 241,
+  "runtime_source": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+  "runtime_tree": "50991902c508d845012bf085b117b309df6a78c0",
+  "archive_checks": "ZIP CRC and every member SHA-256/size verified",
+  "host_only": true,
+  "physical_run": false,
+  "created_utc": "2026-12-12T06:05:01Z",
+  "full_timing_samples_retained": 32544,
+  "timing_samples_by_scene": {
+    "crystal": 19488,
+    "atlas": 6816,
+    "nightwood": 6240
+  },
+  "separate_tail_repeat_samples": 960
+}
