@@ -62,6 +62,7 @@ public:
   RayOrigin origin_{};
   float x_=0,eye_=0,z_=0,sh_=0,ch_=0,sp_=0,cp_=0;
   unsigned next_=0,quantum_=4;
+  int field_=-1;
   bool valid_=false,flat_=false,vertexLight_=false,cache_=true;
   uint8_t surface_=SurfaceNone, limit_=48, geometry_=0;
   void (*service_)(void*)=nullptr;
@@ -69,8 +70,9 @@ public:
   visions::ComputeExecutor* compute_=nullptr;
  public:
   unsigned readyRows()const{return next_;}
+  bool readyRow(unsigned row)const{return row<next_&&(field_<0||unsigned(field_)==(row&1u));}
  };
- void startProjection(Projection&,float,void (*)(void*),void*,bool,visions::ComputeExecutor*,bool,bool,unsigned,uint8_t surface=SurfaceNone);
+ void startProjection(Projection&,float,void (*)(void*),void*,bool,visions::ComputeExecutor*,bool,bool,unsigned,uint8_t surface=SurfaceNone,int field=-1);
  void projectThrough(Projection&,unsigned internalEnd);
  void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr,bool vertexLight=false,bool cornerCache=true,unsigned jobRows=4,uint8_t surface=SurfaceNone);
  void renderRow(int y,int x,int count,uint16_t*)const;

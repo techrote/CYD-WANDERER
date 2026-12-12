@@ -48,9 +48,9 @@ public:
  bool load(const uint8_t* p,size_t n){if(frame_)return false;if(!game_.importProgress(p,n))return false;phase_=0;input_.fence();return true;}
  bool beginFrame(float a,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr,bool vertexLight=false,bool cornerCache=true,unsigned jobRows=4,uint8_t surface=Cavern::SurfaceNone){if(frame_)return false;frame_=true;game_.prepare(paused_?1:a,service,context,flatFaces,compute,vertexLight,cornerCache,jobRows,surface);return true;}
  // Projection storage must remain exclusive to this session until endFrame.
- bool beginBandedFrame(Cavern::Projection& f,float a,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr,bool vertexLight=false,bool cornerCache=true,unsigned jobRows=4,uint8_t surface=Cavern::SurfaceNone){
+ bool beginBandedFrame(Cavern::Projection& f,float a,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr,bool vertexLight=false,bool cornerCache=true,unsigned jobRows=4,uint8_t surface=Cavern::SurfaceNone,int field=-1){
   if(frame_)return false;
-  frame_=true;banded_=&f;game_.startProjection(f,paused_?1:a,service,context,flatFaces,compute,vertexLight,cornerCache,jobRows,surface);return true;
+  frame_=true;banded_=&f;game_.startProjection(f,paused_?1:a,service,context,flatFaces,compute,vertexLight,cornerCache,jobRows,surface,field);return true;
  }
  bool projectDisplayRowsThrough(int end){
   if(!frame_||!banded_||end<0||end>Height)return false;
@@ -60,7 +60,7 @@ public:
  bool projectionComplete()const{return frame_&&(!banded_||banded_->readyRows()==Cavern::RenderHeight);}
  void endFrame(){banded_=nullptr;frame_=false;}
  void renderRow(int y,int x,int n,uint16_t* out)const{
-  if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x||(banded_&&unsigned(y/2)>=banded_->readyRows()))return;
+  if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x||(banded_&&!banded_->readyRow(unsigned(y/2))))return;
   game_.renderRow(y,x,n,out);
   if(cleanView_&&!paused_)return;
   using namespace overlay;

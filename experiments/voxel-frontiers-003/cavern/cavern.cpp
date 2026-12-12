@@ -1,3 +1,4 @@
+#include "field_rows.hpp"
 #include "cavern.hpp"
 #include "local_shape.hpp"
 #include "../common/progress.hpp"
@@ -811,7 +812,7 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
  startProjection(f,alpha,service,context,flatFaces,compute,vertexLight,cornerCache,jobRows,surface);
  projectThrough(f,RenderHeight);
 }
-void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows,uint8_t surface){
+void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows,uint8_t surface,int field){
  surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps|SurfaceAccent|SurfaceStrata|SurfaceScanline|SurfaceReworked)):uint8_t(SurfaceNone);
  if constexpr(NightForest)surface&=~(SurfaceAccent|SurfaceLamps);
  accentFrame_=(surface&SurfaceAccent)!=0;
@@ -825,7 +826,7 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
- f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
+ f.field_=CrystalRun&&(field==0||field==1)?field:-1;f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
  f.service_=service;f.context_=context;f.compute_=compute;
  frameSteps_=0;maxRaySteps_=0;scanReused_=0;shapeChecks_=0;
 }
@@ -835,12 +836,12 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  const auto quantum=f.quantum_,end=std::min(unsigned(RenderHeight),internalEnd);
  // Per-job output belongs to disjoint indexed rows. Both cores join
  // before the caller reduces counters, polls touch, or converts those rows.
- struct Batch {const Projection* s;Cavern* cave;unsigned first,rows;bool interleave;uint32_t sum[MaxRows]{},reused[MaxRows]{},shapeChecks[MaxRows]{};uint8_t max[MaxRows]{};};
+ struct Batch {const Projection* s;Cavern* cave;unsigned first,rows,parityOffset;bool interleave;uint32_t sum[MaxRows]{},reused[MaxRows]{},shapeChecks[MaxRows]{};uint8_t max[MaxRows]{};};
  const auto paint=[](void* data,unsigned begin,unsigned end){
   auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=f.origin_;
   for(unsigned slot=begin;slot<end;++slot){
    const auto half=(job.rows+1)/2;
-   const auto rowIndex=job.interleave?(slot<half?slot*2:(slot-half)*2+1):slot;
+   const auto rowIndex=f.field_>=0?slot*2+job.parityOffset:job.interleave?(slot<half?slot*2:(slot-half)*2+1):slot;
    const int py=int(job.first+rowIndex);
    const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
    RayY row{};row.dy=dy;row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
@@ -912,8 +913,10 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  };
  for(;f.next_<end;){
   const auto first=f.next_,rows=std::min(quantum,unsigned(RenderHeight)-first);
-  Batch batch{&f,this,first,rows,quantum==MaxRows};
-  if(f.compute_)f.compute_->forRows(rows,paint,&batch);else paint(&batch,0,rows);
+  const unsigned offset=fieldSelects(f.field_,first)?0:1;
+  const unsigned tasks=f.field_>=0?(rows+1-offset)/2:rows;
+  Batch batch{&f,this,first,rows,offset,quantum==MaxRows};
+  if(f.compute_)f.compute_->forRows(tasks,paint,&batch);else paint(&batch,0,tasks);
   for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];scanReused_+=batch.reused[i];shapeChecks_+=batch.shapeChecks[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
   f.next_+=rows;
   if(f.service_&&rows==quantum)f.service_(f.context_);

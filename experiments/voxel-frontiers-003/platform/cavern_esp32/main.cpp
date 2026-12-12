@@ -1,3 +1,4 @@
+#include "../../cavern/field_rows.hpp"
 #include "../esp32/board.hpp"
 #include "../esp32/resource_descriptor.hpp"
 #include "progress_store.hpp"
@@ -58,6 +59,10 @@ uint32_t lastProjectionJobs = 0;
 bool bandedProjectionRequested=strataDemo||nightwood,lastBandedProjection=false;
 unsigned lastProjectionStrips=0;
 bool cornerCache = true;
+bool interlaceRequested=false,lastPaused=false;
+int nextField=0,lastField=-1;
+uint32_t fieldCount=0;
+constexpr auto evenWindows=tangents::cavern::fieldWindows(0),oddWindows=tangents::cavern::fieldWindows(1);
 uint8_t surfaceMode = strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
 uint32_t clockLeaseStart = 0;
@@ -251,6 +256,8 @@ void status() {
   Serial.printf("{\"type\":\"cavern-strip-profile\",\"projection_banded_requested\":%s,\"projection_banded_last_present\":%s,\"projection_strips\":%u,\"present_includes_projection\":%s,\"present_service_gap_us\":%llu}\n",
     bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips,
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);
+  if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-interlace\",\"requested\":%s,\"last_field\":%d,\"fields\":%u,\"pixels\":%u,\"windows\":%u}\n",
+     interlaceRequested?"true":"false",lastField,unsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions));
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
@@ -271,6 +278,7 @@ void setup() {
   strips[0] = static_cast<uint16_t*>(resources.strip(0)); strips[1] = static_cast<uint16_t*>(resources.strip(1));
   game = new(resources.mode()) Session;
   visions::display::Config config; config.strip_rows = StripRows;
+  if constexpr(crystalRun)config.mode=visions::display::Mode::Damage;
   if (!pipeline.configure(config, strips[0], strips[1], 320 * StripRows)) {
     fail("Display pipeline rejected buffers"); return;
   }
@@ -289,7 +297,7 @@ void setup() {
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
   Serial.println("R / RANGE: cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; A/B/C/E select Nightwood views");
-  if(crystalRun)Serial.println("Crystal views A/B/C/E/F/G/H; J hybrid; S cruise 12 / W cruise 8");
+  if(crystalRun)Serial.println("Crystal views A/B/C/E/F/G/H; J hybrid; S cruise 12 / W cruise 8; I alternate fields/full");
   else if(nightwoodLong)Serial.println("6 selects 64; 9 selects 96; F selects far clearing midpoint, G the moonpool");
   if(shapeLab)Serial.println("7 selects 128; H the cut-trunk grove; K cubes / V wedges / M two-triangle cut faces");
   status();
@@ -312,6 +320,7 @@ void loop() {
       range((i+1)%n);
     }else if(c=='0'||c=='1'||c=='2'||c=='3'||c=='5')range(c=='5'?4:unsigned(c-'0'));
     else if(shapeLab&&c=='7')range(7);
+    else if(crystalRun&&c=='I'){interlaceRequested=!interlaceRequested;nextField=0;}
     else if(crystalRun&&c=='J')game->geometryMode(3);
     else if(crystalRun&&(c=='S'||c=='W')){game->speed(c=='S'?12.f:8.f);Serial.printf("cruise=%.1f\n",double(game->game().cruiseSpeed()));}
     else if(shapeLab&&c=='H')game->forestView(6);
@@ -344,14 +353,17 @@ void loop() {
   const uint32_t projectionStart = micros();
   serviceBudget.begin(projectionStart);
   const bool projectionParallel = projectionParallelRequested && worker.ready();
-  const bool banded=bandedProjectionRequested;
+  const bool hudChanged=lastPaused!=game->paused()||lastCleanView!=(game->cleanView()&&!game->paused());
+  const int field=crystalRun&&interlaceRequested&&!game->paused()&&!hudChanged?nextField:-1;
+  const auto& windows=field==0?evenWindows:oddWindows;
+  const bool banded=bandedProjectionRequested||field>=0;
   // The same worker handles projection and conversion sequentially, with
   // both joins before the caller can submit, poll input, or mutate state.
   measuredProjection.maxUs=measuredProjection.totalUs=0;
   auto* compute = projectionParallel ? &measuredProjection : nullptr;
   tangents::cavern::Cavern::Projection projection;
   const bool began = banded ?
-    game->beginBandedFrame(projection,game->alpha(),projectionService,nullptr,flatFacesRequested,compute,vertexLightRequested,cornerCache,jobRows,surfaceMode) :
+    game->beginBandedFrame(projection,game->alpha(),projectionService,nullptr,flatFacesRequested,compute,vertexLightRequested,cornerCache,jobRows,surfaceMode,field) :
     game->beginFrame(game->alpha(),projectionService,nullptr,flatFacesRequested,compute,vertexLightRequested,cornerCache,jobRows,surfaceMode);
   if(!began){fail("Frame lifecycle rejected entry");return;}
   projectionUs = micros() - projectionStart;
@@ -360,12 +372,18 @@ void loop() {
   tangents::cavern::StripProjection pull(*game,rows);
   auto& executor=banded?static_cast<visions::display::RowExecutor&>(pull):rows;
   const bool presented = pipeline.present(scene, {palette, {}, -1}, sink, executor, stats,
-    {visions::display::esp32Micros, nullptr}, nullptr, {poll, nullptr});
+    {visions::display::esp32Micros, nullptr}, nullptr, {poll, nullptr},
+    field>=0?windows.data():nullptr,field>=0?windows.size():0);
+  // Even fields end at LCD row 238; certify the final skipped raster
+  // row without touching GRAM. No new rays run for that skipped row.
+  if(presented&&field==0)game->projectDisplayRowsThrough(240);
   const bool ok=presented&&(!banded||(pull.valid&&game->projectionComplete()));
   projectionUs+=uint32_t(pull.projectionUs);
   game->endFrame();
   lastBandedProjection=banded;lastProjectionStrips=pull.successfulStrips;
   if (!ok) { fail("Display transfer stopped safely"); return; }
+  lastField=field;lastPaused=game->paused();
+  if(field>=0){nextField=1-field;++fieldCount;}else nextField=0;
   lastFlatFaces = flatFacesRequested;
   lastVertexLight = vertexLightRequested; lastSurfaceMode = vertexLightRequested ? surfaceMode : 0; lastCleanView = game->cleanView() && !game->paused();
   lastProjectionParallel = projectionParallel;
