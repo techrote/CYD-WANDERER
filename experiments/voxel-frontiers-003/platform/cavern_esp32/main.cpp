@@ -180,7 +180,9 @@ void qualifyClock(){
 }
 uint32_t yieldUs = 0, queueHighWater = 0;
 uint32_t acquiredSamples = 0, projectionAcquisitions = 0;
-tangents::board::TouchSample queue[tangents::board::TouchQueueCapacity];
+constexpr unsigned TouchCap=tangents::cavern::Cavern::PortraitDemo?96u:tangents::board::TouchQueueCapacity;
+static_assert(TouchCap<256);
+tangents::board::TouchSample queue[TouchCap];
 uint8_t rd = 0, wr = 0;
 
 void* allocateResource(size_t bytes, bool dma, void*) {
@@ -220,6 +222,9 @@ void poll(void*) {
   if (!touchReady) return;
   const auto sample = touch.sample();
   ++acquiredSamples;
+  if constexpr(tangents::cavern::Cavern::PortraitDemo){
+   if(!inputEdges.offer(sample)){++coalescedAcquisitions;return;}
+  }
   if constexpr(crystalRun){
    if(rasterRequested==Raster::Native){
     const bool changed=inputEdges.offer(sample);
@@ -227,10 +232,10 @@ void poll(void*) {
     if(!changed){++coalescedAcquisitions;return;}
    }
   }
-  const uint8_t next = uint8_t((wr + 1) % tangents::board::TouchQueueCapacity);
+  const uint8_t next = uint8_t((wr + 1) % TouchCap);
   if (next == rd) { ++inputDrops; overflow = true; return; }
   queue[wr] = sample; wr = next;
-  const uint32_t occupied = (wr + tangents::board::TouchQueueCapacity - rd) % tangents::board::TouchQueueCapacity;
+  const uint32_t occupied = (wr + TouchCap - rd) % TouchCap;
   if (occupied > queueHighWater) queueHighWater = occupied;
 }
 void projectionService(void*) {
@@ -260,12 +265,15 @@ void dispatch() {
     game->pointer(false, 0, 0, false); rd = wr; overflow = false;inputEdges.recover(); return;
   }
   while (rd != wr) {
-    const auto sample = queue[rd]; rd = uint8_t((rd + 1) % tangents::board::TouchQueueCapacity);
+    const auto sample = queue[rd]; rd = uint8_t((rd + 1) % TouchCap);
     game->pointer(sample.down, sample.x, sample.y, sample.valid);
   }
 }
 void status() {
   if (!game) return;
+#if defined(CAVERN_ATLAS_FAST)
+  Serial.printf("{\"type\":\"atlas-fast\",\"enabled\":%s,\"touch_queue_capacity\":%u}\n",game->game().atlasFast()?"true":"false",TouchCap-1);
+#endif
   const auto& cave = game->game(); const auto s = cave.status();
   Serial.printf(
     "{\"type\":\"cavern-research-status\",\"ticks\":%u,\"frames\":%u,\"complete\":%s,"
@@ -289,7 +297,7 @@ void status() {
     unsigned(serviceBudget.yields()), unsigned(yieldUs), unsigned(serviceBudget.maxRunUs()),
     legacyProjectionService ? "true" : "false", unsigned(queueHighWater),
     unsigned(acquiredSamples), unsigned(projectionAcquisitions),
-    unsigned((wr + tangents::board::TouchQueueCapacity - rd) % tangents::board::TouchQueueCapacity),
+    unsigned((wr + TouchCap - rd) % TouchCap),
     flatFacesRequested ? "true" : "false", lastFlatFaces ? "true" : "false",
     (unsigned long long)stats.raster_us, (unsigned long long)stats.wait_us,
     (unsigned long long)stats.present_us, unsigned(intervalUs),
@@ -409,13 +417,13 @@ void setup() {
   displayClock(80000000);
  }else if constexpr(labNativeDefault)if(!game->cleanView())game->bootControl();
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
-  if constexpr(Cavern::PortraitDemo)Serial.println("ROOFED ATLAS / NATIVE PORTRAIT 240x200 / SWIPE+LOOK / COM13 REVIEW");
+  if constexpr(Cavern::PortraitDemo)Serial.println("ROOFED ATLAS / NATIVE PORTRAIT 240x200 / SWIPE+LOOK / EXACT FAST ATLAS");
  else if constexpr(labNativeDefault)Serial.println("ROOFED LAB 001 / NATIVE LANDSCAPE 320x240 / HUDLESS / 40MHz CONTROL / DRAFT HOLD");
 #if defined(CAVERN_SCALAR_DDA)
   Serial.println(labNativeDefault?"ROOFED LAB / SCALAR DDA / DRAFT HOLD":"CRYSTAL RUN 023 / SCALAR DDA EXPERIMENT / DRAFT HOLD");
 #endif
   if constexpr(!labNativeDefault)Serial.println(crystalRun ? "CRYSTAL RUN 023 / PORTRAIT 240x160 / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
-  Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
+  Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":%u,\"psram\":false}\n", CAVERN_SOURCE_SHA256,unsigned(lcdHz));
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
   Serial.println("R / RANGE: cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; A/B/C/E select Nightwood views");
   if(crystalRun)Serial.println("Crystal views A/B/C/E/F/G/H; J hybrid; S cruise 12 / W cruise 8; I alternate fields/full; D subtle noise / L half / N native / P or Y adaptive to full / T edge half / U rotate layout / O full");
@@ -452,7 +460,10 @@ void loop() {
     else if(nightwoodLong&&(c=='6'||c=='9'))range(c=='6'?5:6);
     else if(nightwoodLong&&(c=='F'||c=='G'))game->forestView(c=='F'?4:5);
     else if(nightwood&&(c=='A'||c=='B'||c=='C'||c=='E'))game->forestView(c=='E'?3:unsigned(c-'A'));
-    else if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
+#if defined(CAVERN_ATLAS_FAST)
+    else if(c=='f'){game->atlasFast(!game->game().atlasFast());Serial.printf("atlas-fast=%s\n",game->game().atlasFast()?"on":"off");}
+#endif
+    else if (c == '?' ) status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
     else if (c == 's') legacyProjectionService = !legacyProjectionService;
     else if (c == 'g') { flatFacesRequested = !flatFacesRequested; vertexLightRequested = false; }
     else if (c == 'l') { vertexLightRequested = !vertexLightRequested; if(vertexLightRequested)flatFacesRequested=false; }

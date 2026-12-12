@@ -95,6 +95,10 @@ public:
  unsigned lastDrawDistance()const{return lastDrawDistance_;}
  void drawDistance(unsigned);
  bool forestView(unsigned);
+#if defined(CAVERN_ATLAS_FAST)
+ void atlasFast(bool value){atlasFast_=value;}
+ bool atlasFast()const{return atlasFast_;}
+#endif
  void reset();void tick(const Input&);void cancelInput();
  void portraitLook(float pitch){if(std::isfinite(pitch))state_.pitch=previous_.pitch=clamp(pitch,-.6f,.6f);}
  // Optional acquisition-only service after every four completed internal rows.
@@ -252,6 +256,14 @@ private:
  static constexpr int CornerX=SizeX+1,CornerY=SizeY+1,CornerZ=SizeZ+1;
  static constexpr size_t OcclusionBytes=LongForest?1:(CornerX*CornerY*CornerZ+7)/8;
  uint8_t cornerOcclusion_[OcclusionBytes]{};bool cornerOcclusionDirty_=true;
+#if defined(CAVERN_ATLAS_FAST)
+ static_assert(PortraitDemo && !NightForest && SizeX==32 && SizeZ==32 && SizeY==12,"scoped Atlas renderer");
+ bool atlasFast_=true;
+ alignas(4) uint8_t byteCells_[SizeX*SizeY*SizeZ]{};
+ alignas(4) int16_t atlasLight_[CornerX*CornerY*CornerZ]{};
+ RayHit rayAtlasScalar(const RayOrigin&,const RayY&,float,float,float,const raylab::XZ*)const;
+ template<unsigned Axis> uint8_t shadeAtlas(const RayHit&,float,float,float,float,float,float)const;
+#endif
  void bakeOcclusion();
  int cornerOcclusion(const int (&p)[3])const;
  uint8_t shadeSurfaceVertexLit(const RayHit&,float,float,float,float,float,float,bool,uint8_t)const;
@@ -279,5 +291,9 @@ private:
 };
 static_assert(Cavern::WorldBytes+(Cavern::LongForest?2*Cavern::SizeX*Cavern::SizeZ:0)==(Cavern::ShapeLab?12096:Cavern::LongForest?10752:6144),"Packed volume budget");
 static_assert(Cavern::ImageBytes==19200,"One indexed 160x120 research image");
+#if defined(CAVERN_ATLAS_FAST)
+static_assert(sizeof(Cavern)<=70*1024,"Portrait Atlas dedicated 70 KiB arena");
+#else
 static_assert(sizeof(Cavern)<=(Cavern::LongForest?32768:28672),"Bounded cavern research arena");
+#endif
 }

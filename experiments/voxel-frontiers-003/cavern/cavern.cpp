@@ -75,6 +75,9 @@ void Cavern::set(int x,int y,int z,uint8_t value){
  }
  const unsigned i=unsigned((y*SizeZ+z)*SizeX+x),shift=(i&1)*4;
  cells_[i/2]=uint8_t((cells_[i/2]&~(15u<<shift))|((value&15u)<<shift));
+#if defined(CAVERN_ATLAS_FAST)
+ byteCells_[i]=value&15u;
+#endif
 }
 void Cavern::carve(int x0,int y0,int z0,int x1,int y1,int z1){
  for(int y=y0;y<=y1;++y)for(int z=z0;z<=z1;++z)for(int x=x0;x<=x1;++x)set(x,y,z,0);
@@ -264,6 +267,9 @@ void Cavern::build(){
   return;
  }
  std::memset(cells_,0x11,sizeof(cells_));
+#if defined(CAVERN_ATLAS_FAST)
+ std::memset(byteCells_,1,sizeof(byteCells_));
+#endif
  for(int z=0;z<SizeZ;++z)for(int x=0;x<SizeX;++x)set(x,0,z,2);
  carve(2,1,2,10,4,10);carve(10,1,5,19,2,7);
  // A low mint-lit field camp has a framed east doorway and copper roof beams.
@@ -500,6 +506,34 @@ raylab::XZ Cavern::readLabXZ(unsigned px)const{
  return value;
 }
 #endif
+#if defined(CAVERN_ATLAS_FAST)
+Cavern::RayHit Cavern::rayAtlasScalar(const RayOrigin& o,const RayY& row,float dx,float dz,float range,const raylab::XZ* hz)const{
+ RayHit hit{};
+ int x=o.cell[0],y=o.cell[1],z=o.cell[2];
+ if(o.material){hit.hit=true;hit.material=o.material;hit.x=x;hit.y=y;hit.z=z;return hit;}
+ const int sx=dx>=0?1:-1,sy=row.step,sz=dz>=0?1:-1;
+ const auto t=hz?*hz:raylab::XZ{};
+ const float tx=hz?t.tx:std::abs(dx)<1e-7f?1e30f:std::abs(1.f/dx);
+ const float tz=hz?t.tz:std::abs(dz)<1e-7f?1e30f:std::abs(1.f/dz);
+ float nx=hz?t.nx:std::abs(dx)<1e-7f?1e30f:(dx>0?o.high[0]:o.low[0])*tx;
+ float nz=hz?t.nz:std::abs(dz)<1e-7f?1e30f:(dz>0?o.high[2]:o.low[2])*tz;
+ float ny=row.next;
+ int i=(y*32+z)*32+x;
+ // A packed reference branch remains on the same firmware. Atlas sphere-
+ // free cells use an independently incremented byte address and no per-ray
+ // decoder. Do not change the canonical map, collision, or latching controls.
+ for(unsigned k=0;k<MaxSteps;++k){
+  unsigned axis;float time;bool inside;
+  if(nx<ny&&nx<nz){axis=0;time=nx;if(time>range)break;nx+=tx;x+=sx;i+=sx;inside=unsigned(x)<32;}
+  else if(ny<nz){axis=1;time=ny;if(time>range)break;ny+=row.delta;y+=sy;i+=sy*1024;inside=unsigned(y)<12;}
+  else {axis=2;time=nz;if(time>range)break;nz+=tz;z+=sz;i+=sz*32;inside=unsigned(z)<32;}
+  hit.steps=uint8_t(k+1);
+  const auto value=inside?byteCells_[unsigned(i)]:uint8_t(1);
+  if(value){hit.hit=true;hit.axis=axis;hit.material=value;hit.x=x;hit.y=y;hit.z=z;hit.distance=time;return hit;}
+ }
+ return hit;
+}
+#endif
 Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float dx,float dz,float limitDepth,unsigned mode,unsigned& checks
 #if defined(CAVERN_LAB_XZ_CACHE)
  ,const raylab::XZ* horizontal
@@ -511,6 +545,11 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  ,raylab::LeanRow* lean
 #endif
  )const{
+#if defined(CAVERN_ATLAS_FAST)
+ // If a certified empty prism exists, retain the exact original prefix
+ // implementation and its tie behavior, not two subtly different proofs.
+ if(atlasFast_&&!origin.emptyCertified&&!mode)return rayAtlasScalar(origin,row,dx,dz,limitDepth,horizontal);
+#endif
 #if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
  raylab::LeanTraversal leanTraversal(lean);
 #endif
@@ -1241,8 +1280,11 @@ void Cavern::bakeOcclusion(){
    solid+=material(x+dx,y+dy,z+dz)!=0;
   // A flat wall is 4/8; >4 identifies recessed corners. Interior solid
   // vertices may never be hit; don't mark them as a lighting surface.
+  const unsigned i=(y*CornerZ+z)*CornerX+x;
+#if defined(CAVERN_ATLAS_FAST)
+  atlasLight_[i]=int16_t(cachedCorner(x,y,z)+int(solid>4&&solid<8)*36-int(LampLight[i]));
+#endif
   if(solid>4&&solid<8){
-   const unsigned i=(y*CornerZ+z)*CornerX+x;
    cornerOcclusion_[i>>3]|=1u<<(i&7);
   }
  }
@@ -1254,7 +1296,41 @@ int Cavern::cornerOcclusion(const int (&p)[3])const{
  const unsigned i=(p[1]*CornerZ+p[2])*CornerX+p[0];
  return ((cornerOcclusion_[i>>3]>>(i&7))&1u)*36-int(LampLight[i]);
 }
+#if defined(CAVERN_ATLAS_FAST)
+template<unsigned Axis>
+uint8_t Cavern::shadeAtlas(const RayHit& hit,float x,float y,float z,float dx,float dy,float dz)const {
+ constexpr int U=(Axis+1)%3,V=(Axis+2)%3;
+ const float d[]={dx,dy,dz},o[]={x,y,z};
+ int p[]={hit.x,hit.y,hit.z};const bool negative=d[Axis]<0;
+ p[Axis]+=int(negative);
+ const int s=clamp(int((o[U]+d[U]*hit.distance-float(p[U]))*256.f),0,256);
+ const int t=clamp(int((o[V]+d[V]*hit.distance-float(p[V]))*256.f),0,256);
+ const int fog=clamp(int(hit.distance*(256.f/3.f)),0,1792);
+ const int relief=reworkedTexture<Axis>(hit,p,U,V,s,t,fog);
+ constexpr int stride[]={1,CornerX*CornerZ,CornerX};
+ const int base=(p[1]*CornerZ+p[2])*CornerX+p[0];
+ const int lo=atlasLight_[base],mid=atlasLight_[base+(s>=t?stride[U]:stride[V])],hi=atlasLight_[base+stride[U]+stride[V]];
+ const int major=std::max(s,t),minor=std::min(s,t);
+ const int lit=(lo*(256-major)+mid*(major-minor)+hi*minor)/256;
+ int tone=0;
+ if(hit.x>=14&&hit.x<=28&&hit.z>=5&&hit.z<=19&&hit.y<=6){
+  int q[]={hit.x*4,hit.y*4,hit.z*4};q[Axis]+=int(negative)*4;q[U]+=(s+32)>>6;q[V]+=(t+32)>>6;
+  const int ax=q[0]-86,ay=(q[1]-7)*2,az=q[2]-50;const int d2=ax*ax+ay*ay+az*az;
+  tone=d2<169?2:d2<529?1:0;
+ }
+ const int band=clamp((fog+lit*2-256+128+relief-tone*150+int(Axis==2)*140)/256,0,7);
+ const unsigned m=std::min<unsigned>(7,hit.material);
+ return m?uint8_t(1+(m-1-(m>6))*24+unsigned(tone*8+band)):0;
+}
+#endif
 uint8_t Cavern::shadeSurfaceVertexLit(const RayHit& hit,float x,float y,float z,float dx,float dy,float dz,bool cache,uint8_t surface)const{
+#if defined(CAVERN_ATLAS_FAST)
+ if(atlasFast_&&cache&&surface==(SurfaceReworked|SurfaceLamps|SurfaceAccent)&&hit.axis<3){
+  const float d[]={dx,dy,dz};const int p[]={hit.x,hit.y,hit.z};constexpr int limits[]={SizeX,SizeY,SizeZ};
+  bool safe=true;for(unsigned i=0;i<3;++i){const int k=p[i]+int(hit.axis==i&&d[i]<0);safe&=unsigned(k)<unsigned(limits[i]+int(hit.axis==i));}
+  if(safe){switch(hit.axis){case 0:return shadeAtlas<0>(hit,x,y,z,dx,dy,dz);case 1:return shadeAtlas<1>(hit,x,y,z,dx,dy,dz);default:return shadeAtlas<2>(hit,x,y,z,dx,dy,dz);}}
+ }
+#endif
 #if defined(CAVERN_LAB_FOG_SHORTCUT)
  // At distance>=21 fog is clamped to1792, reworked relief is zero.
  // All three interpolated vertex heights <=4 imply vertexDark>=72,

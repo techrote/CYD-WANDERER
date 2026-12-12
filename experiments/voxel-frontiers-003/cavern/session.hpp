@@ -178,6 +178,9 @@ public:
 #endif
  game_.tick(input);}
  }
+#if defined(CAVERN_ATLAS_FAST)
+ void atlasFast(bool value){if(!frame_)game_.atlasFast(value);}
+#endif
  void speed(float value){if(!frame_){game_.cruiseSpeed(value);input_.fence();}}
  bool save(uint8_t* p,size_t n)const{return game_.exportProgress(p,n);}
  bool load(const uint8_t* p,size_t n){if(frame_)return false;if(!game_.importProgress(p,n))return false;phase_=0;input_.fence();return true;}
