@@ -466,7 +466,18 @@ Cavern::RayHit Cavern::rayLimited(float x,float y,float z,float dx,float dy,floa
 // under Session ownership. Finite sine/cosine and the fixed image plane bound
 // every generated direction well below the public ray guard; ray() remains the
 // conservative external oracle and the defensive invalid-frame fallback.
-Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float dx,float dz,float limitDepth,unsigned mode,unsigned& checks)const{
+#if defined(CAVERN_LAB_XZ_CACHE)
+raylab::XZ Cavern::readLabXZ(unsigned px)const{
+ raylab::XZ value;
+ std::memcpy(&value,image_+LabXZOffset+px*sizeof(value),sizeof(value));
+ return value;
+}
+#endif
+Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float dx,float dz,float limitDepth,unsigned mode,unsigned& checks
+#if defined(CAVERN_LAB_XZ_CACHE)
+ ,const raylab::XZ* horizontal
+#endif
+ )const{
 #if defined(CAVERN_SCALAR_DDA)
  // Isolated Longwood/Crystal experiment: scalar axis state and explicit
  // updates. Retain the exact old axis tie rule, step count, clipping and
@@ -477,11 +488,17 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   int cell[3]={origin.cell[0],origin.cell[1],origin.cell[2]};
   float nx=0,ny=row.next,nz=0,tx=0,ty=row.delta,tz=0;
   const int sx=dx>=0?1:-1,sy=row.step,sz=dz>=0?1:-1;
+#if defined(CAVERN_LAB_XZ_CACHE)
+  if(horizontal){tx=horizontal->tx;nx=horizontal->nx;tz=horizontal->tz;nz=horizontal->nz;}
+  else
+#endif
+  {
   if(std::abs(dx)<1e-7f)tx=nx=1e30f;else{
    tx=std::abs(1.f/dx);nx=(dx>0?origin.high[0]:origin.low[0])*tx;
   }
   if(std::abs(dz)<1e-7f)tz=nz=1e30f;else{
    tz=std::abs(1.f/dz);nz=(dz>0?origin.high[2]:origin.low[2])*tz;
+  }
   }
   int index=cell[2]*SizeX+cell[0];
   const auto fill=[&](uint8_t material,float t)->bool{
@@ -536,9 +553,18 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  int cell[3]={origin.cell[0],origin.cell[1],origin.cell[2]};
  float next[3]={0,row.next,0},delta[3]={0,row.delta,0};int step[3]={0,row.step,0};
  const float direction[3]={dx,0,dz};
+#if defined(CAVERN_LAB_XZ_CACHE)
+ if(horizontal){
+  step[0]=dx>=0?1:-1;step[2]=dz>=0?1:-1;
+  delta[0]=horizontal->tx;next[0]=horizontal->nx;
+  delta[2]=horizontal->tz;next[2]=horizontal->nz;
+ }else
+#endif
+ {
  for(unsigned a=0;a<3;a+=2){step[a]=direction[a]>=0?1:-1;
   if(std::abs(direction[a])<1e-7f){delta[a]=next[a]=1e30f;continue;}
   delta[a]=std::abs(1.f/direction[a]);next[a]=(direction[a]>0?origin.high[a]:origin.low[a])*delta[a];}
+ }
  // The validated origin starts inside the packed volume. A DDA step changes
  // one coordinate only, so its bound check is sufficient; the other two keep
  // their previous validity. Increment the flat address instead of recomputing
@@ -963,6 +989,17 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  f.focalY_=native?220.f:half&&!portrait?55.f:110.f;
  f.field_=CrystalRun&&f.raster_==Raster::Full&&(field==0||field==1)?field:-1;f.next_=f.edgeNext_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
  f.service_=service;f.context_=context;f.compute_=compute;
+#if defined(CAVERN_LAB_XZ_CACHE)
+ // Native landscape uses only the first 8*320 image bytes. Session freezes
+ // the frame and joins all writers before reuse. memcpy avoids aliasing and
+ // alignment UB; the cache is overwritten each eligible frame, never temporal.
+ f.xzCached_=f.raster_==Raster::Native&&f.valid_&&f.sp_==0.f&&f.cp_==1.f&&!(f.surface_&SurfaceScanline);
+ if(f.xzCached_)for(unsigned px=0;px<Width;++px){
+  const float u=(px+.5f-f.width_*.5f)/220.f;
+  const auto value=raylab::horizontal(f.sh_,f.ch_,1.f,u,origin.low[0],origin.high[0],origin.low[2],origin.high[2]);
+  std::memcpy(image_+LabXZOffset+px*sizeof(value),&value,sizeof(value));
+ }
+#endif
  frameSteps_=0;maxRaySteps_=0;scanReused_=0;shapeChecks_=0;edgeRays_=0;
 }
 void Cavern::projectThrough(Projection& f,unsigned internalEnd){
@@ -1002,10 +1039,22 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    ScanSpan span{};
    for(int px=0;px<int(f.width_);++px){
     if(noise&&retainNoise(unsigned(px),unsigned(py),phase))continue;
+    float dx,dz,rayDy;
+#if defined(CAVERN_LAB_XZ_CACHE)
+    raylab::XZ horizontal{};
+    if(f.xzCached_){horizontal=job.cave->readLabXZ(unsigned(px));dx=horizontal.dx;dz=horizontal.dz;rayDy=dy;}
+    else
+#endif
+    {
+#if defined(CAVERN_LAB_NATIVE_U_TABLE)
+    const float u=portrait?portraitU:native?raylab::NativeU[unsigned(px)]:(px+.5f-f.width_*.5f)/110.f;
+#else
     const float u=portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f);
+#endif
     const float vp=portrait?(px+.5f-f.width_*.5f)/(native?220.f:halfRaster(f.raster_)?55.f:110.f):v;
     const float fw=portrait?f.cp_-vp*f.sp_:forward;
-    const float dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u,rayDy=portrait?f.sp_+vp*f.cp_:dy;
+    dx=f.sh_*fw+f.ch_*u;dz=f.ch_*fw-f.sh_*u;rayDy=portrait?f.sp_+vp*f.cp_:dy;
+    }
     if(portrait){
      row.dy=rayDy;row.step=rayDy>=0?1:-1;
      if(std::abs(rayDy)<1e-7f)row.delta=row.next=1e30f;
@@ -1029,7 +1078,11 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      // affine-interpolate colors or texture coordinates across the screen.
      for(unsigned a=1;a<span.axisCrossings;++a)next+=delta;
      hit.distance=next;++reused;
-    }else hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,shapeChecks):job.cave->rayLimited(f.x_,f.eye_,f.z_,dx,rayDy,dz,float(f.limit_));
+    }else hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,shapeChecks
+#if defined(CAVERN_LAB_XZ_CACHE)
+     ,f.xzCached_?&horizontal:nullptr
+#endif
+     ):job.cave->rayLimited(f.x_,f.eye_,f.z_,dx,rayDy,dz,float(f.limit_));
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
 #if defined(CAVERN_EMPTY_BRICKS)
     emptySkipped+=hit.emptySkipped;

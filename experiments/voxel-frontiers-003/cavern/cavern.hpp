@@ -3,6 +3,9 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
+#if defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE)
+#include "ray_setup_lab.hpp"
+#endif
 namespace tangents::cavern {
 class Cavern {
  struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;
@@ -101,6 +104,9 @@ public:
   unsigned width_=RenderWidth,height_=RenderHeight,repeat_=2;
   float focalY_=110.f;
   bool valid_=false,flat_=false,vertexLight_=false,cache_=true;
+#if defined(CAVERN_LAB_XZ_CACHE)
+  bool xzCached_=false;
+#endif
   uint8_t surface_=SurfaceNone, limit_=48, geometry_=0;
   void (*service_)(void*)=nullptr;
   void* context_=nullptr;
@@ -151,7 +157,17 @@ private:
  struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };
  uint8_t columnMaterial(unsigned,int)const;
  bool certifyScanSpan(const RayOrigin&,const RayY&,float,float,float,float,float,ScanSpan&)const;
- RayHit rayPrepared(const RayOrigin&,const RayY&,float,float,float,unsigned,unsigned&)const;
+ RayHit rayPrepared(const RayOrigin&,const RayY&,float,float,float,unsigned,unsigned&
+#if defined(CAVERN_LAB_XZ_CACHE)
+ ,const raylab::XZ* = nullptr
+#endif
+ )const;
+#if defined(CAVERN_LAB_XZ_CACHE)
+ raylab::XZ readLabXZ(unsigned px)const;
+ static constexpr unsigned LabXZOffset=NativeStripRows*Width;
+ static_assert(LabXZOffset+Width*sizeof(raylab::XZ)<=ImageBytes,"native-only scratch must fit inactive indexed-image bytes");
+ static_assert(sizeof(raylab::XZ)==24,"unexpected XZ record layout");
+#endif
  bool shapedCell(int,int,int,uint8_t)const;
  bool shapedRay(RayHit&,const int*,uint8_t,float,float,float,float,float,float,float,float,unsigned,unsigned&)const;
  RayHit rayLimited(float,float,float,float,float,float,float)const;

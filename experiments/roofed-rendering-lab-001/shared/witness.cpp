@@ -69,8 +69,21 @@ int main(int argc,char** argv){try{
      if(std::abs(dy)<1e-7f)ry.delta=ry.next=1e30f;
      else {ry.delta=std::abs(1.f/dy);ry.next=(dy>0?f.origin_.high[1]:f.origin_.low[1])*ry.delta;}
      for(unsigned x=0;x<320;++x){
-      const float u=(x+.5f-160.f)/220.f,dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u;
-      unsigned checks=0;const auto h=s.game_.rayPrepared(f.origin_,ry,dx,dz,float(f.limit_),f.geometry_,checks);
+#if defined(CAVERN_LAB_NATIVE_U_TABLE)
+      const float u=tangents::cavern::raylab::NativeU[x];
+#else
+      const float u=(x+.5f-160.f)/220.f;
+#endif
+      float dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u;
+#if defined(CAVERN_LAB_XZ_CACHE)
+      tangents::cavern::raylab::XZ horizontal{};
+      if(f.xzCached_){horizontal=s.game_.readLabXZ(x);dx=horizontal.dx;dz=horizontal.dz;}
+#endif
+      unsigned checks=0;const auto h=s.game_.rayPrepared(f.origin_,ry,dx,dz,float(f.limit_),f.geometry_,checks
+#if defined(CAVERN_LAB_XZ_CACHE)
+       ,f.xzCached_?&horizontal:nullptr
+#endif
+       );
       // This is the prepared-ray witness. For mesh contenders it is an oracle
       // source only, NOT a witness for the independently rasterized mesh hits.
       uint32_t fields[]={unsigned(h.hit),unsigned(h.material)^unsigned(negativeHit&&frames==0&&x==0&&y==0),h.axis,
