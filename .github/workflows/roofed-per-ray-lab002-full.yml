@@ -1,0 +1,45 @@
+name: Roofed lab 002 — full-population individual performance
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-full.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-full-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  full:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {scene: crystal, variant: u-table}
+          - {scene: atlas, variant: u-table}
+          - {scene: nightwood, variant: u-table}
+          - {scene: crystal, variant: axis-shade}
+          - {scene: atlas, variant: axis-shade}
+          - {scene: nightwood, variant: axis-shade}
+          - {scene: atlas, variant: mixed-dda}
+          - {scene: nightwood, variant: material-lut}
+          - {scene: crystal, variant: xz-cache}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Full population, ABBA BAAB and independent ownership
+        run: python experiments/roofed-rendering-lab-002/run.py --scene ${{ matrix.scene }} --variant ${{ matrix.variant }} --out build/roofed002-full --timing-full --threaded --adversarial
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-full-${{ matrix.scene }}-${{ matrix.variant }}-${{ github.sha }}
+          path: |
+            build/roofed002-full/**/*.json
+            build/roofed002-full/**/*.csv
+            build/roofed002-full/**/*.log
+            build/roofed002-full/**/*.stdout
+            build/roofed002-full/**/*.stderr

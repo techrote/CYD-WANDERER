@@ -1,0 +1,83 @@
+name: Roofed lab 002 — full mirrored-products incremental timing
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-products-full.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-products-full-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [crystal, atlas, nightwood]
+        control: [prefix, u-table]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a7e9f8799c181a683252561b014ec014175e59da
+          fetch-depth: 0
+      - name: Complete full-population paired timing from immutable products source
+        env:
+          SCENE: ${{ matrix.scene }}
+          CONTROL: ${{ matrix.control }}
+        run: |
+          args=()
+          if [ "$CONTROL" = u-table ]; then args+=(--against u-table); fi
+          python experiments/roofed-rendering-lab-002/run.py --scene "$SCENE" --variant u-products --out build/roofed002-products-full --timing-full --adversarial --threaded "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-products-full-${{ matrix.scene }}-vs-${{ matrix.control }}-a7e9f8799c181a683252561b014ec014175e59da
+          path: |
+            build/roofed002-products-full/**/*.json
+            build/roofed002-products-full/**/*.csv
+            build/roofed002-products-full/**/*.log
+            build/roofed002-products-full/**/*.stdout
+            build/roofed002-products-full/**/*.stderr
+  xtensa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [crystal-run, atlas, nightwood]
+        arm: [u-table, u-products]
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a7e9f8799c181a683252561b014ec014175e59da
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - name: Matched source products and U-table images
+        run: pio run -e cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}
+      - name: Target instruction and stack evidence
+        run: |
+          out=.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}
+          tool="$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf"
+          "${tool}-objdump" -d -C "$out/firmware.elf" > "$out/lab002-disassembly.txt"
+          "${tool}-nm" -S -C --size-sort "$out/firmware.elf" > "$out/lab002-symbols.txt"
+          "${tool}-size" -A "$out/firmware.elf" > "$out/lab002-sections.txt"
+          (cd "$out" && sha256sum firmware.bin firmware.elf > lab002-sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-products-full-xtensa-${{ matrix.scene }}-${{ matrix.arm }}-a7e9f8799c181a683252561b014ec014175e59da
+          path: |
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/firmware.bin
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/firmware.elf
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/*.map
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/*.json
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/lab002-*.txt
+          include-hidden-files: true

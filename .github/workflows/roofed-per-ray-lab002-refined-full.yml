@@ -1,0 +1,96 @@
+name: Roofed lab 002 — full refined individuals and scene-specific targets
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-refined-full.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-refined-full-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  full:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {scene: crystal, variant: fast-y}
+          - {scene: atlas, variant: fast-y}
+          - {scene: crystal, variant: corner-stride}
+          - {scene: atlas, variant: corner-stride}
+          - {scene: nightwood, variant: corner-stride}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Full ABBA BAAB exact native comparison
+        run: python experiments/roofed-rendering-lab-002/run.py --scene ${{ matrix.scene }} --variant ${{ matrix.variant }} --out build/roofed002-refined-full --timing-full --adversarial --threaded --kernels
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-refined-full-${{ matrix.scene }}-${{ matrix.variant }}-${{ github.sha }}
+          path: |
+            build/roofed002-refined-full/**/*.json
+            build/roofed002-refined-full/**/*.csv
+            build/roofed002-refined-full/**/*.log
+            build/roofed002-refined-full/**/*.stdout
+            build/roofed002-refined-full/**/*.stderr
+  xtensa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {scene: crystal-run, arm: empty}
+          - {scene: crystal-run, arm: u-table}
+          - {scene: crystal-run, arm: xz-cache}
+          - {scene: crystal-run, arm: axis-shade}
+          - {scene: crystal-run, arm: corner-stride}
+          - {scene: crystal-run, arm: fast-y}
+          - {scene: atlas, arm: empty}
+          - {scene: atlas, arm: u-table}
+          - {scene: atlas, arm: mixed-dda}
+          - {scene: atlas, arm: axis-shade}
+          - {scene: atlas, arm: corner-stride}
+          - {scene: atlas, arm: fast-y}
+          - {scene: nightwood, arm: empty}
+          - {scene: nightwood, arm: u-table}
+          - {scene: nightwood, arm: axis-shade}
+          - {scene: nightwood, arm: corner-stride}
+          - {scene: nightwood, arm: material-lut}
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - name: Link source-matched scene-specific individual
+        run: pio run -e cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}
+      - name: Retain linked instructions and resource evidence
+        run: |
+          out=.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}
+          tool="$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf"
+          "${tool}-objdump" -d -C "$out/firmware.elf" > "$out/lab002-disassembly.txt"
+          "${tool}-nm" -S -C --size-sort "$out/firmware.elf" > "$out/lab002-symbols.txt"
+          "${tool}-size" -A "$out/firmware.elf" > "$out/lab002-sections.txt"
+          (cd "$out" && sha256sum firmware.bin firmware.elf > lab002-sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-refined-full-xtensa-${{ matrix.scene }}-${{ matrix.arm }}-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/firmware.bin
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/firmware.elf
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/*.map
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/*.json
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/lab002-*.txt
+          include-hidden-files: true

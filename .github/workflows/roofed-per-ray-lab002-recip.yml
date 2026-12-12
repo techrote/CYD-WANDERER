@@ -1,0 +1,92 @@
+name: Roofed lab 002 — certified reciprocal hypotheses
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-recip.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-recip-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive binary32 mantissa and independent randomized exponent checks
+        run: |
+          set -euo pipefail
+          mkdir -p build/roofed002-recip
+          g++ -O2 -std=c++17 -fno-fast-math -ffp-contract=off -Iexperiments/voxel-frontiers-003 experiments/roofed-rendering-lab-002/reciprocal_witness.cpp -o build/roofed002-recip/witness
+          (git rev-parse HEAD; git rev-parse 'HEAD^{tree}'; g++ --version; sha256sum build/roofed002-recip/witness) > build/roofed002-recip/receipt.txt
+          taskset -c "$(python -c 'import os;print(min(os.sched_getaffinity(0)))')" build/roofed002-recip/witness | tee build/roofed002-recip/results.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-recip-certificate-${{ github.sha }}
+          path: |
+            build/roofed002-recip/*.jsonl
+            build/roofed002-recip/*.txt
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [crystal, atlas, nightwood]
+        variant: [recip8, recip11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Full exact renderer output, independent rays and ABBA BAAB smoke timing
+        run: python experiments/roofed-rendering-lab-002/run.py --scene ${{ matrix.scene }} --variant ${{ matrix.variant }} --out build/roofed002-recip --timing --adversarial --threaded
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-recip-${{ matrix.scene }}-${{ matrix.variant }}-${{ github.sha }}
+          path: |
+            build/roofed002-recip/**/*.json
+            build/roofed002-recip/**/*.csv
+            build/roofed002-recip/**/*.log
+            build/roofed002-recip/**/*.stdout
+            build/roofed002-recip/**/*.stderr
+  xtensa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [recip8, recip11]
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - name: Link independently selected guarded reciprocal image
+        run: pio run -e cyd-cavern-crystal-run-lab-${{ matrix.arm }}
+      - name: Retain linked instructions and resource evidence
+        run: |
+          out=.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}
+          tool="$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf"
+          "${tool}-objdump" -d -C "$out/firmware.elf" > "$out/lab002-disassembly.txt"
+          "${tool}-nm" -S -C --size-sort "$out/firmware.elf" > "$out/lab002-symbols.txt"
+          "${tool}-size" -A "$out/firmware.elf" > "$out/lab002-sections.txt"
+          (cd "$out" && sha256sum firmware.bin firmware.elf > lab002-sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-recip-xtensa-${{ matrix.arm }}-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}/firmware.bin
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}/firmware.elf
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}/*.map
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}/*.json
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}/lab002-*.txt
+          include-hidden-files: true

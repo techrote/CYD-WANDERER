@@ -1,0 +1,54 @@
+name: Roofed lab 002 — immutable evidence and app-only matched archives
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: roofed002-evidence-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [host, early, refined, matched, extra]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Collect exact original ZIPs, audit receipts and source fingerprints
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python experiments/roofed-rendering-lab-002/collect_evidence.py --group ${{ matrix.group }} --out build/evidence-${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-retained-${{ matrix.group }}-${{ github.sha }}
+          path: |
+            build/evidence-${{ matrix.group }}/original-zips/*.zip
+            build/evidence-${{ matrix.group }}/verified-index.json
+            build/evidence-${{ matrix.group }}/READ-ME.txt
+          compression-level: 0
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-verified-index-${{ matrix.group }}-${{ github.sha }}
+          path: |
+            build/evidence-${{ matrix.group }}/verified-index.json
+            build/evidence-${{ matrix.group }}/READ-ME.txt
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.group == 'matched'
+        with:
+          name: roofed002-matched-app-only-${{ github.sha }}
+          path: |
+            build/evidence-matched/app-only-matched/**
+            build/evidence-matched/READ-ME.txt
+          retention-days: 90

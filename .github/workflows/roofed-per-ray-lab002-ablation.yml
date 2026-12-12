@@ -1,0 +1,102 @@
+name: Roofed lab 002 — combined ablation and matched target controls
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-ablation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-ablation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  ablation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [crystal, atlas, nightwood]
+        control: [combined, prefix]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Full exact paired ablation
+        env:
+          SCENE: ${{ matrix.scene }}
+          CONTROL: ${{ matrix.control }}
+        run: |
+          args=()
+          if [ "$CONTROL" = combined ]; then args+=(--against "combined-$SCENE"); fi
+          python experiments/roofed-rendering-lab-002/run.py --scene "$SCENE" --variant "combined-$SCENE-ablation" --out build/roofed002-ablation --timing-full --adversarial --threaded --kernels "${args[@]}"
+      - name: Independent mode parity
+        if: matrix.control == 'combined'
+        run: python experiments/roofed-rendering-lab-002/mode_matrix.py --scene ${{ matrix.scene }} --variant combined-${{ matrix.scene }}-ablation --out build/roofed002-ablation-modes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-ablation-${{ matrix.scene }}-vs-${{ matrix.control }}-${{ github.sha }}
+          path: |
+            build/roofed002-ablation/**/*.json
+            build/roofed002-ablation/**/*.csv
+            build/roofed002-ablation/**/*.log
+            build/roofed002-ablation/**/*.stdout
+            build/roofed002-ablation/**/*.stderr
+            build/roofed002-ablation-modes/*.json
+            build/roofed002-ablation-modes/*.tsv
+            build/roofed002-ablation-modes/*.log
+            build/roofed002-ablation-modes/*.first-mismatch-*.rgb
+  target:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {scene: crystal-run, arm: scalar}
+          - {scene: crystal-run, arm: empty}
+          - {scene: crystal-run, arm: u-table}
+          - {scene: crystal-run, arm: combined}
+          - {scene: crystal-run, arm: combined-ablation}
+          - {scene: atlas, arm: scalar}
+          - {scene: atlas, arm: empty}
+          - {scene: atlas, arm: mixed-dda}
+          - {scene: atlas, arm: combined}
+          - {scene: atlas, arm: combined-ablation}
+          - {scene: nightwood, arm: scalar}
+          - {scene: nightwood, arm: empty}
+          - {scene: nightwood, arm: u-table}
+          - {scene: nightwood, arm: combined}
+          - {scene: nightwood, arm: combined-ablation}
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - name: Compile matched source target, no flash
+        run: pio run -e cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}
+      - name: Retain target instructions and linked hashes
+        run: |
+          out=.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}
+          tool="$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf"
+          "${tool}-objdump" -d -C "$out/firmware.elf" > "$out/lab002-disassembly.txt"
+          "${tool}-nm" -S -C --size-sort "$out/firmware.elf" > "$out/lab002-symbols.txt"
+          "${tool}-size" -A "$out/firmware.elf" > "$out/lab002-sections.txt"
+          (cd "$out" && sha256sum firmware.bin firmware.elf > lab002-sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-matched-target-${{ matrix.scene }}-${{ matrix.arm }}-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/firmware.bin
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/firmware.elf
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/*.map
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/*.json
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-${{ matrix.arm }}/lab002-*.txt
+          include-hidden-files: true

@@ -1,0 +1,79 @@
+name: Roofed lab 002 — fixed-point accuracy and performance
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-fixed.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-fixed-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  accuracy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        scene: [crystal, atlas, nightwood]
+        variant: [fixed16, fixed20]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - name: Approximate native error distributions, motion, independent ray adversaries, paired timings
+        run: python experiments/roofed-rendering-lab-002/run.py --scene ${{ matrix.scene }} --variant ${{ matrix.variant }} --out build/roofed002-fixed --timing-full --adversarial --threaded --motion
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-fixed-${{ matrix.scene }}-${{ matrix.variant }}-${{ github.sha }}
+          path: |
+            build/roofed002-fixed/**/*.json
+            build/roofed002-fixed/**/*.csv
+            build/roofed002-fixed/**/*.log
+            build/roofed002-fixed/**/*.stdout
+            build/roofed002-fixed/**/*.stderr
+            build/roofed002-fixed/**/*.png
+  xtensa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [fixed16, fixed20]
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - name: Link separate APPROXIMATE Crystal app, no flash
+        run: pio run -e cyd-cavern-crystal-run-lab-${{ matrix.arm }}
+      - name: Integer traversal target disassembly and resources
+        run: |
+          out=.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}
+          tool="$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf"
+          "${tool}-objdump" -d -C "$out/firmware.elf" > "$out/lab002-disassembly.txt"
+          "${tool}-nm" -S -C --size-sort "$out/firmware.elf" > "$out/lab002-symbols.txt"
+          "${tool}-size" -A "$out/firmware.elf" > "$out/lab002-sections.txt"
+          (cd "$out" && sha256sum firmware.bin firmware.elf > lab002-sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-fixed-xtensa-${{ matrix.arm }}-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}/firmware.bin
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}/firmware.elf
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}/*.map
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}/*.json
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-${{ matrix.arm }}/lab002-*.txt
+          include-hidden-files: true

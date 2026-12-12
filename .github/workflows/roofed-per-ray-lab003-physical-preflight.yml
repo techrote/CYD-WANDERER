@@ -1,0 +1,44 @@
+name: Roofed lab 003 — owner-local physical session preflight
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['experiments/roofed-rendering-lab-002/physical-session-003/**', '.github/workflows/roofed-per-ray-lab003-physical-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download exact original archive, no new firmware
+        run: |
+          mkdir -p build/roofed003/history build/roofed003/delivery
+          gh api /repos/techrote/CYD-WANDERER/actions/artifacts/16627084244/zip > build/roofed003/original.zip
+          git show b75554a0a11b0d45aa09970bfb2fad7ed494d162:experiments/roofed-rendering-lab-001/evidence/com9-native-physical-20261212/clock-low-rate.json > build/roofed003/history/clock-low-rate.json
+          git show b75554a0a11b0d45aa09970bfb2fad7ed494d162:experiments/roofed-rendering-lab-001/evidence/com9-native-physical-20261212/native-scalar-vs-empty-prefix.json > build/roofed003/history/native-scalar-vs-empty-prefix.json
+      - name: Verify archive and historical evidence
+        run: |
+          python experiments/roofed-rendering-lab-002/physical-session-003/campaign.py verify-kit --kit build/roofed003/original.zip --out build/roofed003/delivery/verified-kit.json
+          python experiments/roofed-rendering-lab-002/physical-session-003/campaign.py historical-replay --root build/roofed003/history --out build/roofed003/delivery/historical-replay.json
+      - name: Offline positive/negative tests
+        env:
+          ROOFED_KIT: ${{ github.workspace }}/build/roofed003/original.zip
+          ROOFED_HISTORY: ${{ github.workspace }}/build/roofed003/history
+        run: |
+          set -o pipefail
+          python -m unittest discover -s experiments/roofed-rendering-lab-002/physical-session-003 -p 'test_*.py' -v 2>&1 | tee build/roofed003/delivery/test-results.txt
+          cp experiments/roofed-rendering-lab-002/physical-session-003/{campaign.py,README.md,test_campaign.py} build/roofed003/delivery/
+          git rev-parse HEAD > build/roofed003/delivery/tooling-commit.txt
+          sha256sum build/roofed003/original.zip > build/roofed003/delivery/original-kit-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed003-physical-preflight-${{ github.sha }}
+          path: build/roofed003/delivery/

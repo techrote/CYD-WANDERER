@@ -1,0 +1,90 @@
+name: Roofed lab 002 — frame-local mirrored direction products
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-products.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-products-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent mirror and full-pitch operation certificate
+        run: |
+          mkdir -p build/roofed002-products
+          g++ -O2 -std=c++17 -fno-fast-math -ffp-contract=off -Iexperiments/voxel-frontiers-003 experiments/roofed-rendering-lab-002/products_witness.cpp -o build/roofed002-products/witness
+          set -o pipefail
+          build/roofed002-products/witness | tee build/roofed002-products/results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-products-certificate-${{ github.sha }}
+          path: build/roofed002-products/*.json
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [crystal, atlas, nightwood]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Full native equality and paired smoke timing
+        run: python experiments/roofed-rendering-lab-002/run.py --scene ${{ matrix.scene }} --variant u-products --out build/roofed002-products --timing --adversarial --threaded
+      - name: Direct and adapter mode transitions
+        run: python experiments/roofed-rendering-lab-002/mode_matrix.py --scene ${{ matrix.scene }} --variant u-products --out build/roofed002-products-modes --direct-probe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-products-${{ matrix.scene }}-${{ github.sha }}
+          path: |
+            build/roofed002-products/**/*.json
+            build/roofed002-products/**/*.csv
+            build/roofed002-products/**/*.log
+            build/roofed002-products/**/*.stdout
+            build/roofed002-products/**/*.stderr
+            build/roofed002-products-modes/*.json
+            build/roofed002-products-modes/*.tsv
+            build/roofed002-products-modes/*.log
+            build/roofed002-products-modes/*.first-mismatch-*.rgb
+  xtensa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - name: Link exact products image and retain stack entry evidence
+        run: pio run -e cyd-cavern-crystal-run-lab-u-products
+      - name: Retain linked instructions and resource evidence
+        run: |
+          out=.pio/build/cyd-cavern-crystal-run-lab-u-products
+          tool="$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf"
+          "${tool}-objdump" -d -C "$out/firmware.elf" > "$out/lab002-disassembly.txt"
+          "${tool}-nm" -S -C --size-sort "$out/firmware.elf" > "$out/lab002-symbols.txt"
+          "${tool}-size" -A "$out/firmware.elf" > "$out/lab002-sections.txt"
+          (cd "$out" && sha256sum firmware.bin firmware.elf > lab002-sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-products-xtensa-crystal-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-u-products/firmware.bin
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-u-products/firmware.elf
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-u-products/*.map
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-u-products/*.json
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-crystal-run-lab-u-products/lab002-*.txt
+          include-hidden-files: true

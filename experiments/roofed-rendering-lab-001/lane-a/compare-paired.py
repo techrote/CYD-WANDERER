@@ -45,6 +45,7 @@ def main():
     parser.add_argument("--cases", type=int, default=16)
     parser.add_argument("--case", type=int, action="append", dest="selected_cases", help="repeat to inspect specific full/smoke case indices")
     parser.add_argument("--full", action="store_true")
+    parser.add_argument("--approximate", action="store_true", help="require cross-arm camera/state identity and within-arm deterministic render, not RGB/hit identity")
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--warmup", type=int, default=2)
     args = parser.parse_args()
@@ -70,6 +71,8 @@ def main():
     for case in selected:
         groups = {"A": [], "B": []}
         expected = None
+        expected_arm={}
+        shared_fields=tuple(k for k in IDENTITY if k not in ("rgb_hash","logical_steps","max_steps","shape_checks")) if args.approximate else IDENTITY
         for order, tag in enumerate("ABBABAAB"):
             executable = args.control if tag == "A" else args.candidate
             target = out / "scratch"
@@ -94,11 +97,14 @@ def main():
             if len(rows) != args.repeats:
                 raise RuntimeError("Missing measured samples: case " + str(case))
             for row in rows:
-                observed = tuple(row[key] for key in IDENTITY)
+                observed = tuple(row[key] for key in shared_fields)
+                full_observed=tuple(row[key] for key in IDENTITY)
                 if expected is None:
                     expected = observed
-                if observed != expected:
-                    raise RuntimeError("Unmatched identity/output in timing case " + str(case))
+                if tag not in expected_arm:
+                    expected_arm[tag]=full_observed
+                if observed != expected or full_observed!=expected_arm[tag]:
+                    raise RuntimeError("Unmatched shared identity or nondeterministic arm output in timing case " + str(case))
                 row.update({"tag": tag, "order": order, "block": case})
                 raw.append(row)
                 groups[tag].append(float(row["projection_us"]))
@@ -124,6 +130,7 @@ def main():
         "ratio_median": statistics.median(ratios), "ratio_p95": percentile(ratios, .95),
         "ratio_worst": max(ratios), "slower_cases": sum(ratio > 1 for ratio in ratios),
         "raw_samples_retained": len(raw), "identity_checked_each_sample": True,
+        "approximate_backend":args.approximate,"cross_arm_rgb_equality_required":not args.approximate,
         "process_cpu_note": "RUSAGE_CHILDREN covers each entire witness invocation, including configuration, hashing and IO; it is not projection-only CPU time.",
         "platform": platform.platform(), "machine": platform.machine(),
         "sample_limit": "Only " + str(args.repeats * 4) + " samples per backend/pose; per-pose p99 is not estimated.",
