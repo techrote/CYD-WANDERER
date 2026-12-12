@@ -19,13 +19,15 @@ float approach(float a,float b,float d){return a<b?std::min(a+d,b):std::max(a-d,
 float dist2(float x,float z,float a,float b){return (x-a)*(x-a)+(z-b)*(z-b);}
 float sane(float x){return std::isfinite(x)?clamp(x,-1.f,1.f):0;}
 }
-uint8_t Cavern::columnMaterial(unsigned column,int y)const{
- if(!(occupied_[column]&(1u<<y)))return 0;
- const uint8_t trait=cells_[column];
+static inline uint8_t decodeOccupiedColumn(uint8_t trait,int y){
  if(!y)return trait&7;
  if((trait&64)&&y>=2&&y<=4)return 5;
  if(y<=3)return (trait>>3)&7;
  return (trait&128)&&y<=7?3:7;
+}
+uint8_t Cavern::columnMaterial(unsigned column,int y)const{
+ if(!(occupied_[column]&(1u<<y)))return 0;
+ return decodeOccupiedColumn(cells_[column],y);
 }
 uint8_t Cavern::material(int x,int y,int z)const {
  if(x<0||y<0||z<0||x>=SizeX||y>=SizeY||z>=SizeZ)return 1;
@@ -510,6 +512,11 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    index+=sx*int(ax)+sz*int(az)*SizeX;count=ax+ay+az;hit.steps=uint8_t(count);hit.emptySkipped=uint8_t(count);
   }
 #endif
+#if defined(CAVERN_ROLLING_Y_MASK)
+  // X/Z steps reuse the same occupancy bit; only a Y step changes it.
+  // The prefix has finished, so initialize from its final cell.
+  unsigned yMask=1u<<unsigned(cell[1]);
+#endif
   for(;count<MaxSteps;++count){
    unsigned axis;float distance;bool inside;
    // Exactly equivalent to nx<ny?(nx<nz?0:2):(ny<nz?1:2).
@@ -519,13 +526,21 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    }else if(!(nx<ny)&&ny<nz){
     axis=1;distance=ny;if(distance>limitDepth)break;
     cell[1]+=sy;ny+=ty;inside=unsigned(cell[1])<SizeY;
+#if defined(CAVERN_ROLLING_Y_MASK)
+    yMask=sy>0?yMask<<1:yMask>>1;
+#endif
    }else{
     axis=2;distance=nz;if(distance>limitDepth)break;
     cell[2]+=sz;index+=sz*SizeX;nz+=tz;inside=unsigned(cell[2])<SizeZ;
    }
    hit.steps=uint8_t(count+1);
    if(!inside)return hit;
+#if defined(CAVERN_ROLLING_Y_MASK)
+   if(!(occupied_[unsigned(index)]&yMask))continue;
+   const uint8_t value=decodeOccupiedColumn(cells_[unsigned(index)],cell[1]);
+#else
    const uint8_t value=columnMaterial(unsigned(index),cell[1]);
+#endif
    if(value){hit.axis=uint8_t(axis);if(fill(value,distance))return hit;hit.axis=0;}
   }
   return hit;

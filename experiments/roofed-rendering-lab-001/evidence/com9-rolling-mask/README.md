@@ -1,0 +1,7 @@
+# Crystal Run native: rolling Y occupancy bit
+
+Draft/HOLD. Experimental COM9 candidate atop physically tested empty-prefix source `657a3ad390a6bc6463f3f8cbefd3db369e7b24c4`. For the scalar LongForest traversal, keep the packed Y occupancy bit in the ray and shift it only on Y steps, after the certified prefix. Tilt, tie-breaks, stepping, material decode, textures, lighting and resolution are unchanged. Other targets do not opt in.
+
+Host exactness: **812 Crystal Run frames**, RGB565 + first-hit records, identical. Both negative controls detected deliberate corruption. Timing, x86-64 only: per-pose ABBA/BAAB, 24 poses and 384 measured samples, rolling mask median ratio 1.025, 17 of 24 slower. Do not infer an ESP32 gain from this; its variable shifts and register allocation differ. Candidate is not a promoted build.
+
+Source is the pinned parent + [exact build patch](candidate.patch). Firmware was built from those inputs using PlatformIO target `cyd-cavern-crystal-run-lab-rolling-mask`, Xtensa GCC 8.4.0. It is [app-only](rolling-mask-app.bin), 477,200 bytes, SHA-256 `7691f2108efce3718c2da9b38aba9456bcd02eac749dccac90355b8bb7f907a0`. Intended for the existing 4 MB DIO Crystal Run layout, at 0x10000 only after exact live layout and pre-test app verification. Do not touch bootloader, partition table, data or other boards. See [build receipt](build-receipt.json), [parity](host-parity.json) and [host timing](host-timing.json).
