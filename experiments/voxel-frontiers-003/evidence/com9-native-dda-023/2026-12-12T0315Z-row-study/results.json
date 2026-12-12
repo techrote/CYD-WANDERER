@@ -1,0 +1,163 @@
+{
+  "frames": 336,
+  "row_samples": 80640,
+  "baseline": "4-contiguous",
+  "shape_step_sensitivity": {
+    "0": {
+      "2-contiguous": {
+        "dispatches_and_service_points_per_frame": 120,
+        "median_work_ratio": 0.9971690624165741,
+        "p95_work_ratio": 0.9985122250055236,
+        "p95_longest_job_ratio": 0.5075695192246785,
+        "H_stationary_units": [
+          713162,
+          8441
+        ]
+      },
+      "4-contiguous": {
+        "dispatches_and_service_points_per_frame": 60,
+        "median_work_ratio": 1.0,
+        "p95_work_ratio": 1.0,
+        "p95_longest_job_ratio": 1.0,
+        "H_stationary_units": [
+          715187,
+          16540
+        ]
+      },
+      "4-parity": {
+        "dispatches_and_service_points_per_frame": 60,
+        "median_work_ratio": 0.997013032832972,
+        "p95_work_ratio": 0.9984663148803324,
+        "p95_longest_job_ratio": 1.0032967032967033,
+        "H_stationary_units": [
+          712871,
+          16591
+        ]
+      },
+      "8-contiguous": {
+        "dispatches_and_service_points_per_frame": 30,
+        "median_work_ratio": 1.0058726318960782,
+        "p95_work_ratio": 1.008514725502792,
+        "p95_longest_job_ratio": 1.999121892322046,
+        "H_stationary_units": [
+          719693,
+          33043
+        ]
+      },
+      "8-parity": {
+        "dispatches_and_service_points_per_frame": 30,
+        "median_work_ratio": 0.9967791288517915,
+        "p95_work_ratio": 0.998431882286439,
+        "p95_longest_job_ratio": 1.996782740348221,
+        "H_stationary_units": [
+          712761,
+          32880
+        ]
+      }
+    },
+    "8": {
+      "2-contiguous": {
+        "dispatches_and_service_points_per_frame": 120,
+        "median_work_ratio": 0.9972002567288006,
+        "p95_work_ratio": 0.9985122250055236,
+        "p95_longest_job_ratio": 0.5074021012416428,
+        "H_stationary_units": [
+          892307,
+          10625
+        ]
+      },
+      "4-contiguous": {
+        "dispatches_and_service_points_per_frame": 60,
+        "median_work_ratio": 1.0,
+        "p95_work_ratio": 1.0,
+        "p95_longest_job_ratio": 1.0,
+        "H_stationary_units": [
+          895562,
+          20940
+        ]
+      },
+      "4-parity": {
+        "dispatches_and_service_points_per_frame": 60,
+        "median_work_ratio": 0.9968584680586222,
+        "p95_work_ratio": 0.9984115512870837,
+        "p95_longest_job_ratio": 1.0025917180210793,
+        "H_stationary_units": [
+          891835,
+          20935
+        ]
+      },
+      "8-contiguous": {
+        "dispatches_and_service_points_per_frame": 30,
+        "median_work_ratio": 1.006207422479414,
+        "p95_work_ratio": 1.0092151813269405,
+        "p95_longest_job_ratio": 1.9997120313309913,
+        "H_stationary_units": [
+          901955,
+          41763
+        ]
+      },
+      "8-parity": {
+        "dispatches_and_service_points_per_frame": 30,
+        "median_work_ratio": 0.9966068877755258,
+        "p95_work_ratio": 0.9981977790136067,
+        "p95_longest_job_ratio": 1.996782740348221,
+        "H_stationary_units": [
+          891652,
+          41672
+        ]
+      }
+    },
+    "24": {
+      "2-contiguous": {
+        "dispatches_and_service_points_per_frame": 120,
+        "median_work_ratio": 0.9967426857095458,
+        "p95_work_ratio": 0.9983880221406545,
+        "p95_longest_job_ratio": 0.5153422798552473,
+        "H_stationary_units": [
+          1251767,
+          14993
+        ]
+      },
+      "4-contiguous": {
+        "dispatches_and_service_points_per_frame": 60,
+        "median_work_ratio": 1.0,
+        "p95_work_ratio": 1.0,
+        "p95_longest_job_ratio": 1.0,
+        "H_stationary_units": [
+          1257799,
+          29784
+        ]
+      },
+      "4-parity": {
+        "dispatches_and_service_points_per_frame": 60,
+        "median_work_ratio": 0.9962585187624943,
+        "p95_work_ratio": 0.9980736562242152,
+        "p95_longest_job_ratio": 1.0026024485008431,
+        "H_stationary_units": [
+          1250764,
+          29767
+        ]
+      },
+      "8-contiguous": {
+        "dispatches_and_service_points_per_frame": 30,
+        "median_work_ratio": 1.0072706791899448,
+        "p95_work_ratio": 1.0114456647933554,
+        "p95_longest_job_ratio": 1.9991112505227937,
+        "H_stationary_units": [
+          1267934,
+          59531
+        ]
+      },
+      "8-parity": {
+        "dispatches_and_service_points_per_frame": 30,
+        "median_work_ratio": 0.9958096721445042,
+        "p95_work_ratio": 0.9980017826562262,
+        "p95_longest_job_ratio": 1.9957998918784048,
+        "H_stationary_units": [
+          1249869,
+          59256
+        ]
+      }
+    }
+  }
+}
