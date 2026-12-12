@@ -44,6 +44,7 @@ older checkpoint notes:
 
 - [Director's results and recommendation](RESULTS.md).
 - [Thirteen isolated target apps and exact build matrix](BUILD-MATRIX.md).
+- [Delivered archive profiles, raw measurements and checksums](DISTRIBUTION.md).
 - [Historical authentication and rejected predecessors](EVIDENCE-REVIEW.md).
 - [Frozen workload and measurement contract](BENCHMARK-CONTRACT.md).
 - [Later owner comparison procedure](OWNER-EVALUATION.md).

@@ -1,0 +1,44 @@
+{
+  "path": "/tmp/Roofed-Lab001-Raw-Measurements-Small.tar.xz",
+  "filename": "Roofed-Lab001-Raw-Measurements-Small.tar.xz",
+  "bytes": 3960340,
+  "sha256": "57d01a73f5ffdfbab03110797d975f74e8d9ccb95bfe95ba03fc65ce46dce343",
+  "source_members_considered_including_nested": 6915,
+  "retained_source_members": 6699,
+  "omitted_or_expanded_source_members": 216,
+  "metadata_members": 5,
+  "verified_tar_members": 6704,
+  "all_retained_member_hashes_verified": true,
+  "all_mandatory_text_members_retained": true,
+  "all_source_archives_unchanged": true,
+  "required_plain_longwood_host_executables": [
+    "B/campaigns/quality-final-plain-longwood-large/mesh.bin",
+    "B/campaigns/quality-final-plain-longwood-large/original.bin",
+    "B/campaigns/quality-final-plain-longwood-large/scalar.bin"
+  ],
+  "compression": "XZ/LZMA2 preset9 extreme,64MiB dictionary, XZ SHA-256 integrity check",
+  "elapsed_seconds": 139.35850715637207,
+  "source_archives": [
+    {
+      "id": "A",
+      "filename": "rooflab001-lane-a-host-evidence.zip",
+      "local_path": "/workspace/scratch/8e785d2d26f8/roofed-exact/experiments/roofed-rendering-lab-001/lane-a/artifacts/rooflab001-lane-a-host-evidence.zip",
+      "bytes": 3433434,
+      "sha256": "238dfe304d34ad6cd7781fd9ee6d8382529a187685c2533f1c05cb22543474a0"
+    },
+    {
+      "id": "B",
+      "filename": "roofed-lab001-lane-b-evidence.zip",
+      "local_path": "/workspace/scratch/8e785d2d26f8/roofed-lab001-lane-b-evidence.zip",
+      "bytes": 20403096,
+      "sha256": "ef8ed7f0396ad18b64ea0449e1329c075a7ffd94c7767255b037c4242f9a52a6"
+    },
+    {
+      "id": "C",
+      "filename": "Roofed-Lab001-C-Host-and-Target-Evidence.zip",
+      "local_path": "/workspace/scratch/8e785d2d26f8/Roofed-Lab001-C-Host-and-Target-Evidence.zip",
+      "bytes": 46545314,
+      "sha256": "1793a97c13bfa29f1b5c50c1ddc0880b79b3b5c3a22ba61e069baa77610f3802"
+    }
+  ]
+}

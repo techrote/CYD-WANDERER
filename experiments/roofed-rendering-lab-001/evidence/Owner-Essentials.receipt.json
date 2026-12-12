@@ -1,0 +1,17 @@
+{
+  "path": "/workspace/scratch/8e785d2d26f8/deliverables/CYD-Roofed-Lab001-Owner-Essentials.zip",
+  "bytes": 7398112,
+  "sha256": "a374655c9ae331cc1605f7bca544c3700e14a0a90e3256c9533942e39f443544",
+  "included_members": 359,
+  "omitted_members": 6946,
+  "final_images": 13,
+  "physical_control_images": 2,
+  "crc_verified": true,
+  "all_retained_member_sha256_verified": true,
+  "source_archive": {
+    "name": "CYD-Roofed-Lab001-ESP32-Test-Kit.zip",
+    "bytes": 150431806,
+    "sha256": "54dbc01b56a02b1987fa2941c5beb2f409848f8fc929b9026fb33f293d8c369b"
+  },
+  "preserved_guides_omission_notice": true
+}
