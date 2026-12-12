@@ -25,6 +25,7 @@ tangents::board::Touch touch;
 Session* game = nullptr;
 visions::display::Pipeline pipeline;
 visions::display::LovyanStreamSink sink(lcd);
+visions::display::LovyanSink fieldSink(lcd); // Independent windows, not a contiguous GRAM stream.
 visions::display::SerialRows serialRows;
 visions::display::Esp32Rows worker;
 visions::display::FrameStats stats;
@@ -61,7 +62,7 @@ unsigned lastProjectionStrips=0;
 bool cornerCache = true;
 bool interlaceRequested=false,lastPaused=false;
 int nextField=0,lastField=-1;
-uint32_t fieldCount=0;
+uint32_t fieldCount=0,fieldFailures=0;
 constexpr auto evenWindows=tangents::cavern::fieldWindows(0),oddWindows=tangents::cavern::fieldWindows(1);
 uint8_t surfaceMode = strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
@@ -256,8 +257,8 @@ void status() {
   Serial.printf("{\"type\":\"cavern-strip-profile\",\"projection_banded_requested\":%s,\"projection_banded_last_present\":%s,\"projection_strips\":%u,\"present_includes_projection\":%s,\"present_service_gap_us\":%llu}\n",
     bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips,
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);
-  if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-interlace\",\"requested\":%s,\"last_field\":%d,\"fields\":%u,\"pixels\":%u,\"windows\":%u}\n",
-     interlaceRequested?"true":"false",lastField,unsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions));
+  if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-interlace\",\"requested\":%s,\"last_field\":%d,\"fields\":%u,\"pixels\":%u,\"windows\":%u,\"field_failures\":%u}\n",
+     interlaceRequested?"true":"false",lastField,unsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions),unsigned(fieldFailures));
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
@@ -293,7 +294,7 @@ void setup() {
     Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
   }
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
-  Serial.println(crystalRun ? "CRYSTAL RUN / HYBRID GEOMETRY / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
+  Serial.println(crystalRun ? "CRYSTAL RUN 019 / WINDOWED FIELDS / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
   Serial.println("R / RANGE: cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; A/B/C/E select Nightwood views");
@@ -371,7 +372,8 @@ void loop() {
     static_cast<visions::display::RowExecutor&>(worker) : static_cast<visions::display::RowExecutor&>(serialRows);
   tangents::cavern::StripProjection pull(*game,rows);
   auto& executor=banded?static_cast<visions::display::RowExecutor&>(pull):rows;
-  const bool presented = pipeline.present(scene, {palette, {}, -1}, sink, executor, stats,
+  auto& output=field>=0?static_cast<visions::display::Sink&>(fieldSink):static_cast<visions::display::Sink&>(sink);
+  const bool presented = pipeline.present(scene, {palette, {}, -1}, output, executor, stats,
     {visions::display::esp32Micros, nullptr}, nullptr, {poll, nullptr},
     field>=0?windows.data():nullptr,field>=0?windows.size():0);
   // Even fields end at LCD row 238; certify the final skipped raster
@@ -381,7 +383,16 @@ void loop() {
   projectionUs+=uint32_t(pull.projectionUs);
   game->endFrame();
   lastBandedProjection=banded;lastProjectionStrips=pull.successfulStrips;
-  if (!ok) { fail("Display transfer stopped safely"); return; }
+  if (!ok) {
+    if(field>=0){
+      // Pipeline has released DMA; next loop restores all rows from a new
+      // coherent frame. Do not let an optional field stop the application.
+      interlaceRequested=false;nextField=0;++fieldFailures;
+      Serial.println("Crystal Run field rejected; restoring full frames.");
+      return;
+    }
+    fail("Display transfer stopped safely");return;
+  }
   lastField=field;lastPaused=game->paused();
   if(field>=0){nextField=1-field;++fieldCount;}else nextField=0;
   lastFlatFaces = flatFacesRequested;
