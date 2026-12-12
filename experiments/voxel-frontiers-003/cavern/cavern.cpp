@@ -812,7 +812,7 @@ void Cavern::prepare(float alpha,void (*service)(void*),void* context,bool flatF
  startProjection(f,alpha,service,context,flatFaces,compute,vertexLight,cornerCache,jobRows,surface);
  projectThrough(f,RenderHeight);
 }
-void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows,uint8_t surface,int field){
+void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),void* context,bool flatFaces,visions::ComputeExecutor* compute,bool vertexLight,bool cornerCache,unsigned jobRows,uint8_t surface,int field,Raster raster){
  surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps|SurfaceAccent|SurfaceStrata|SurfaceScanline|SurfaceReworked)):uint8_t(SurfaceNone);
  if constexpr(NightForest)surface&=~(SurfaceAccent|SurfaceLamps);
  accentFrame_=(surface&SurfaceAccent)!=0;
@@ -826,14 +826,19 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
- f.field_=CrystalRun&&(field==0||field==1)?field:-1;f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
+ f.raster_=CrystalRun?raster:Raster::Full;imageRaster_=f.raster_;
+ const bool native=f.raster_==Raster::Native,half=f.raster_==Raster::Half;
+ f.width_=native?Width:RenderWidth;f.height_=native?Height:half?RenderHeight/2:RenderHeight;
+ f.repeat_=native?1:half?4:2;
+ f.focalY_=native?220.f:half?55.f:110.f;
+ f.field_=CrystalRun&&f.raster_==Raster::Full&&(field==0||field==1)?field:-1;f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
  f.service_=service;f.context_=context;f.compute_=compute;
  frameSteps_=0;maxRaySteps_=0;scanReused_=0;shapeChecks_=0;
 }
 void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  if(f.owner_!=this)return;
  constexpr unsigned MaxRows=8;
- const auto quantum=f.quantum_,end=std::min(unsigned(RenderHeight),internalEnd);
+ const auto quantum=f.quantum_,end=std::min(f.height_,internalEnd);
  // Per-job output belongs to disjoint indexed rows. Both cores join
  // before the caller reduces counters, polls touch, or converts those rows.
  struct Batch {const Projection* s;Cavern* cave;unsigned first,rows,parityOffset;bool interleave;uint32_t sum[MaxRows]{},reused[MaxRows]{},shapeChecks[MaxRows]{};uint8_t max[MaxRows]{};};
@@ -843,21 +848,26 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    const auto half=(job.rows+1)/2;
    const auto rowIndex=f.field_>=0?slot*2+job.parityOffset:job.interleave?(slot<half?slot*2:(slot-half)*2+1):slot;
    const int py=int(job.first+rowIndex);
-   const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
+   const float v=(f.height_*.5f-py-.5f)/f.focalY_;
+   const float forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
    RayY row{};row.dy=dy;row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
     row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
    }
    uint32_t total=0,reused=0,shapeChecks=0;uint8_t maximum=0;
    constexpr int block=8;
    static_assert(RenderWidth%block==0,"no partial span at end");
-   const auto scan=(f.surface_&SurfaceScanline)&&f.valid_&&!f.geometry_;
+   const bool native=CrystalRun&&f.raster_==Raster::Native;
+   const bool noise=CrystalRun&&(f.raster_==Raster::Noise0||f.raster_==Raster::Noise1);
+   const auto scan=(f.surface_&SurfaceScanline)&&f.valid_&&!f.geometry_&&!noise;
    const uint8_t features=f.surface_&~SurfaceScanline;
    bool certified=false;
    ScanSpan span{};
-   for(int px=0;px<RenderWidth;++px){
-    const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=f.sh_*forward+f.ch_*u,dz=f.ch_*forward-f.sh_*u;
+   const int samples=int(f.width_)/(noise?2:1);
+   for(int i=0;i<samples;++i){
+    const int px=noise?int(noiseColumn(unsigned(i),unsigned(py),f.raster_==Raster::Noise1)):i;
+    const float u=(px+.5f-f.width_*.5f)/(native?220.f:110.f),dx=f.sh_*forward+f.ch_*u,dz=f.ch_*forward-f.sh_*u;
     if(scan&&!(px&(block-1))){
-     const float edge=(px+block-1+.5f-RenderWidth*.5f)/110.f;
+     const float edge=(px+block-1+.5f-f.width_*.5f)/(native?220.f:110.f);
      certified=job.cave->certifyScanSpan(o,row,dx,dz,f.sh_*forward+f.ch_*edge,f.ch_*forward-f.sh_*edge,float(f.limit_),span);
     }
     RayHit hit{};
@@ -906,13 +916,13 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
       color=uint8_t(8+clamp(int((hit.distance-(f.limit_-fade))*8.f/fade),0,7));
      }
     }
-    job.cave->image_[py*RenderWidth+px]=color;
+    job.cave->image_[(native?unsigned(py)%NativeStripRows:unsigned(py))*f.width_+px]=color;
    }
    job.sum[rowIndex]=total;job.reused[rowIndex]=reused;job.shapeChecks[rowIndex]=shapeChecks;job.max[rowIndex]=maximum;
   }
  };
  for(;f.next_<end;){
-  const auto first=f.next_,rows=std::min(quantum,unsigned(RenderHeight)-first);
+  const auto first=f.next_,rows=std::min(quantum,f.height_-first);
   const unsigned offset=fieldSelects(f.field_,first)?0:1;
   const unsigned tasks=f.field_>=0?(rows+1-offset)/2:rows;
   Batch batch{&f,this,first,rows,offset,quantum==MaxRows};
@@ -925,7 +935,22 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
  if(!out||count<=0||x<0||y<0||y>=Height||x>=Width||count>Width-x)return;
  const auto* activePalette=accentFrame_?accentPalette_:palette_;
- for(int i=0;i<count;++i)out[i]=activePalette[image_[(y/2)*RenderWidth+(x+i)/2]];
+ if constexpr(CrystalRun){
+  if(imageRaster_==Raster::Native){
+   const auto* row=image_+(unsigned(y)%NativeStripRows)*Width+x;
+   for(int i=0;i<count;++i)out[i]=activePalette[row[i]];
+   return;
+  }
+ }
+ const auto* row=image_+(y/(CrystalRun&&imageRaster_==Raster::Half?4:2))*RenderWidth;
+ // At aligned spans, duplicate each palette conversion rather than indexing
+ // the same source twice. Odd/clipped spans retain their exact output.
+ if(!(x&1)){
+  const auto* src=row+x/2;
+  int i=0;for(;i+1<count;i+=2){const auto c=activePalette[*src++];out[i]=c;out[i+1]=c;}
+  if(i<count)out[i]=activePalette[*src];return;
+ }
+ for(int i=0;i<count;++i)out[i]=activePalette[row[(x+i)/2]];
 }
 Status Cavern::status()const{
  Status s;s.title=CrystalRun?"CRYSTAL RUN":NightForest?"NIGHTWOOD":"THE ROOFED ATLAS";s.ticks=ticks_;s.total=3;s.collected=(restored_&1)+((restored_>>1)&1)+((restored_>>2)&1);s.complete=complete_;s.collisions=collisions_;
