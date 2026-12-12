@@ -309,6 +309,14 @@ void status() {
   Serial.printf("{\"type\":\"cavern-empty-prefix\",\"logical_events\":%u,\"scalar_events\":%u,\"prefix_events\":%u,\"material_queries_avoided\":%u,\"fp_additions_avoided\":0,\"certificate_material_queries\":%u,\"certificate_cells\":%u}\n",
     game->game().frameSteps(),game->game().frameSteps()-game->game().emptySkipped(),game->game().emptySkipped(),game->game().emptySkipped(),game->game().emptyBoxChecks(),game->game().emptyBoxCells());
 #endif
+#if defined(CAVERN_LAB_COST)
+  // Status is requested after the joined presentation; never emit from workers.
+  const auto& cost=game->game().labCost();
+  Serial.printf("{\"type\":\"roofed-lab002-cost\",\"unit\":\"core_cycles\",\"rays\":%u,\"dda_rays\":%u,\"material_reads\":%u,\"shaped_calls\":%u,\"logical_events\":%u,\"prefix_events\":%u,\"rows\":%u,\"jobs\":%u,\"phase_order\":\"direction,reciprocal,prefix,suffix_inclusive,shape_nested,shade,row_setup,frame_setup,job_wall,clock_pair_32\",\"ticks\":[",
+    unsigned(cost.rays),unsigned(cost.ddaRays),unsigned(cost.materialReads),unsigned(cost.shapedCalls),unsigned(cost.logical),unsigned(cost.skipped),unsigned(cost.rows),unsigned(cost.jobs));
+  for(unsigned i=0;i<tangents::cavern::raylab::Phases;++i)Serial.printf("%s%llu",i?",":"",(unsigned long long)cost.ticks[i]);
+  Serial.println("]}");
+#endif
   Serial.printf("{\"type\":\"cavern-strip-profile\",\"projection_banded_requested\":%s,\"projection_banded_last_present\":%s,\"projection_strips\":%u,\"present_includes_projection\":%s,\"present_service_gap_us\":%llu}\n",
     bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips,
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);

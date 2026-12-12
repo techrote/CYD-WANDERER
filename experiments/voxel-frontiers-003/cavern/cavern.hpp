@@ -3,6 +3,12 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
+#if defined(CAVERN_LAB_COST)
+#include "ray_cost_lab.hpp"
+#if defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE)
+#error Lab cost attribution must be independently compiled
+#endif
+#endif
 #if defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE)
 #include "ray_setup_lab.hpp"
 #endif
@@ -150,6 +156,9 @@ public:
  constexpr uint32_t emptyBoxChecks()const{return 0;}
  constexpr uint32_t emptyBoxCells()const{return 0;}
 #endif
+#if defined(CAVERN_LAB_COST)
+ const raylab::Cost& labCost()const{return labCost_;}
+#endif
  uint32_t frameSteps()const{return frameSteps_;}uint32_t scanReused()const{return scanReused_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
 private:
@@ -160,6 +169,9 @@ private:
  RayHit rayPrepared(const RayOrigin&,const RayY&,float,float,float,unsigned,unsigned&
 #if defined(CAVERN_LAB_XZ_CACHE)
  ,const raylab::XZ* = nullptr
+#endif
+#if defined(CAVERN_LAB_COST)
+ ,raylab::Cost* = nullptr
 #endif
  )const;
 #if defined(CAVERN_LAB_XZ_CACHE)
@@ -187,6 +199,9 @@ private:
  Pose state_{},previous_{};float cruise_=2.1f;
 #if defined(CAVERN_EMPTY_BRICKS)
  uint32_t emptySkipped_=0,emptyBoxChecks_=0,emptyBoxCells_=0;
+#endif
+#if defined(CAVERN_LAB_COST)
+ raylab::Cost labCost_{};
 #endif
  uint32_t ticks_=0,revision_=0,frameSteps_=0,scanReused_=0;uint16_t collisions_=0;
  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;

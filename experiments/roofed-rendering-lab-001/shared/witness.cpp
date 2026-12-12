@@ -32,6 +32,10 @@ int main(int argc,char** argv){try{
  }
  require(!output.empty(),"--out is required");std::filesystem::create_directories(output);
  std::ofstream csv(output/"frames.csv"),raw,hitraw;
+#if defined(CAVERN_LAB_COST)
+ std::ofstream costCsv(output/"cost.csv");
+ costCsv<<"case,repeat,rays,dda_rays,material_reads,shaped_calls,logical,prefix_events,rows,jobs,direction_ns,reciprocal_ns,prefix_ns,suffix_inclusive_ns,shape_nested_ns,shade_ns,row_setup_ns,frame_setup_ns,job_wall_ns,clock_pair_32_ns\n";
+#endif
  if(dump)raw.open(output/"frames.rgb565",std::ios::binary);
  if(hits)hitraw.open(output/"hits.u32le",std::ios::binary);
  require(csv.good()&&(!dump||raw.good())&&(!hits||hitraw.good()),"output unavailable");
@@ -94,6 +98,12 @@ int main(int argc,char** argv){try{
    }
    const auto& p=s.game().pose();
    csv<<index<<','<<test.name<<','<<sceneName()<<','<<test.fixture<<','<<test.geometry<<','<<test.range<<','<<test.hud<<','<<test.ticks<<','<<rep-warmup<<','<<state<<','<<scene<<','<<save<<','<<pixelHash<<','<<hitHash<<",76800,"<<service.calls<<','<<s.game().frameSteps()<<','<<unsigned(s.game().maxRaySteps())<<','<<s.game().shapeChecks()<<','<<std::fixed<<std::setprecision(3)<<project<<','<<convert<<','<<service.maxGap<<','<<setupTime<<','<<std::setprecision(9)<<p.x<<','<<p.feet<<','<<p.z<<','<<p.heading<<','<<p.pitch<<','<<p.speed<<'\n';
+#if defined(CAVERN_LAB_COST)
+   const auto& cost=s.game().labCost();
+   costCsv<<index<<','<<rep-warmup<<','<<cost.rays<<','<<cost.ddaRays<<','<<cost.materialReads<<','<<cost.shapedCalls<<','<<cost.logical<<','<<cost.skipped<<','<<cost.rows<<','<<cost.jobs;
+   for(unsigned k=0;k<tangents::cavern::raylab::Phases;++k)costCsv<<','<<cost.ticks[k];
+   costCsv<<'\n';
+#endif
    ++frames;pixelTotal+=76800;
   }
  }
