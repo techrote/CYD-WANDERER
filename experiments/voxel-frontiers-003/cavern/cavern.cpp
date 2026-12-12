@@ -1010,6 +1010,16 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    static_assert(RenderWidth%block==0,"no partial span at end");
    const bool native=nativeRaster(f.raster_),portrait=portraitRaster(f.raster_),edges=edgeRaster(f.raster_);
    const bool noise=noiseRaster(f.raster_),phase=f.raster_==Raster::Noise1||f.raster_==Raster::PortraitNoise1;
+#if defined(CAVERN_NATIVE_COLUMN_LUT)
+   // Native landscape has one fixed lens and a 320-pixel width. Generate
+   // the exact float divisions at compile time, not per pixel on Xtensa.
+   static constexpr auto nativeU=[]() constexpr {
+    std::array<float,320> values{};
+    for(int px=0;px<320;++px) values[px]=(px+.5f-320*.5f)/220.f;
+    return values;
+   }();
+   const float* nativeColumns=native&&!portrait&&f.width_==320?nativeU.data():nullptr;
+#endif
    const float portraitU=(py+.5f-f.height_*.5f)/f.focalY_;
    const auto scan=(f.surface_&SurfaceScanline)&&f.valid_&&!f.geometry_&&!noise&&!portrait;
    const uint8_t features=f.surface_&~SurfaceScanline;
@@ -1017,7 +1027,11 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    ScanSpan span{};
    for(int px=0;px<int(f.width_);++px){
     if(noise&&retainNoise(unsigned(px),unsigned(py),phase))continue;
+#if defined(CAVERN_NATIVE_COLUMN_LUT)
+    const float u=nativeColumns?nativeColumns[px]:(portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f));
+#else
     const float u=portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f);
+#endif
     const float vp=portrait?(px+.5f-f.width_*.5f)/(native?220.f:halfRaster(f.raster_)?55.f:110.f):v;
     const float fw=portrait?f.cp_-vp*f.sp_:forward;
     const float dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u,rayDy=portrait?f.sp_+vp*f.cp_:dy;
