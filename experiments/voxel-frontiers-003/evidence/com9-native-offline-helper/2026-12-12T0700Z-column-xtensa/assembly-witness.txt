@@ -1,0 +1,90 @@
+cavern
+.literal._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29                                 148      0
+.literal._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENUlPvjjE_4_FUNES4_jj                                         4      0
+.literal._ZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEj                                                              12      0
+.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29                                   2183      0
+.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENUlPvjjE_4_FUNES4_jj                                           18      0
+.text._ZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEj                                                                318      0
+
+
+cavern.cpp:891:60:tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>	288	static
+cavern.cpp:891:60:static constexpr void tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)	32	static
+cavern.cpp:884:6:void tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)	192	static
+
+
+ 2ce:	234113        	ssi	f1, a1, 140
+ 2d1:	230133        	lsi	f3, a1, 140
+ 2d4:	0e0513        	lsi	f1, a5, 56
+ 2d7:	0f0523        	lsi	f2, a5, 60
+ 2da:	1a0030        	sub.s	f0, f0, f3
+ 2dd:	0264b6        	bltui	a4, 6, 2e3 <_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x2e3>
+			2dd: R_XTENSA_SLOT0_OP	.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x2e3
+ 2e0:	015e06        	j	85c <_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x85c>
+			2e0: R_XTENSA_SLOT0_OP	.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x85c
+ 2e3:	3021b2        	l32i	a11, a1, 192
+ 2e6:	faa040        	rfr	a10, f0
+ 2e9:	3d4113        	ssi	f1, a1, 244
+ 2ec:	3b4123        	ssi	f2, a1, 236
+ 2ef:	000081        	l32r	a8, fffc02f0 <_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0xfffc02f0>
+			2ef: R_XTENSA_SLOT0_OP	.literal._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x58
+			2ef: R_XTENSA_ASM_EXPAND	__divsf3
+ 2f2:	0008e0        	callx8	a8
+ 2f5:	3d0113        	lsi	f1, a1, 244
+ 2f8:	280133        	lsi	f3, a1, 160
+ 2fb:	3b0123        	lsi	f2, a1, 236
+ 2fe:	fa0a50        	wfr	f0, a10
+ 301:	2a4310        	mul.s	f4, f3, f1
+ 304:	2a5020        	mul.s	f5, f0, f2
+ 307:	2a3320        	mul.s	f3, f3, f2
+ 30a:	2a0010        	mul.s	f0, f0, f1
+ 30d:	2c0163        	lsi	f6, a1, 176
+ 310:	0a5450        	add.s	f5, f4, f5
+ 313:	204163        	ssi	f6, a1, 128
+ 316:	1a0300        	sub.s	f0, f3, f0
+
+u_candidate
+.literal._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29                                 152      0
+.literal._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENUlPvjjE_4_FUNES4_jj                                         4      0
+.literal._ZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEj                                                              12      0
+.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29                                   2212      0
+.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENUlPvjjE_4_FUNES4_jj                                           18      0
+.text._ZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEj                                                                318      0
+.rodata._ZZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jjE7nativeU                               1280      0
+
+
+u_candidate.cpp:891:60:tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>	288	static
+u_candidate.cpp:891:60:static void tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)	32	static
+u_candidate.cpp:884:6:void tangents::cavern::Cavern::projectThrough(tangents::cavern::Cavern::Projection&, unsigned int)	192	static
+
+
+			2c0: R_XTENSA_SLOT0_OP	.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x86d
+ 2c3:	40a182        	movi	a8, 0x140
+ 2c6:	021387        	beq	a3, a8, 2cc <_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x2cc>
+			2c6: R_XTENSA_SLOT0_OP	.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x2cc
+ 2c9:	016806        	j	86d <_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x86d>
+			2c9: R_XTENSA_SLOT0_OP	.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x86d
+ 2cc:	0000a1        	l32r	a10, fffc02cc <_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0xfffc02cc>
+			2cc: R_XTENSA_SLOT0_OP	.literal._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x24
+ 2cf:	1182e0        	slli	a8, a2, 2
+ 2d2:	88aa      	add.n	a8, a8, a10
+ 2d4:	000803        	lsi	f0, a8, 0
+ 2d7:	0151c6        	j	822 <_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x822>
+			2d7: R_XTENSA_SLOT0_OP	.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x822
+ 2da:	00          	.byte 00
+ 2db:	00          	.byte 00
+ 2dc:	3121b2        	l32i	a11, a1, 196
+ 2df:	faa040        	rfr	a10, f0
+ 2e2:	000081        	l32r	a8, fffc02e4 <_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0xfffc02e4>
+			2e2: R_XTENSA_SLOT0_OP	.literal._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x5c
+			2e2: R_XTENSA_ASM_EXPAND	__divsf3
+ 2e5:	0008e0        	callx8	a8
+ 2e8:	fa0a50        	wfr	f0, a10
+ 2eb:	014cc6        	j	822 <_ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x822>
+			2eb: R_XTENSA_SLOT0_OP	.text._ZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jj$isra$29+0x822
+ 2ee:	5805a2        	l8ui	a10, a5, 88
+ 2f1:	dc7c      	movi.n	a12, -3
+ 2f3:	fdca82        	addi	a8, a10, -3
+ 2f6:	1088c0        	and	a8, a8, a12
+ 2f9:	748080        	extui	a8, a8, 0, 8
+
+			24: R_XTENSA_32	.rodata._ZZZN8tangents6cavern6Cavern14projectThroughERNS1_10ProjectionEjENKUlPvjjE_clES4_jjE7nativeU
