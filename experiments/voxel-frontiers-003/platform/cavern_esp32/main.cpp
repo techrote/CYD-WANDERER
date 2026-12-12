@@ -27,6 +27,12 @@ Session* game = nullptr;
 visions::display::Pipeline pipeline;
 visions::display::LovyanStreamSink sink(lcd);
 visions::display::LovyanSink fieldSink(lcd); // Independent windows, not a contiguous GRAM stream.
+#if CAVERN_WIRE_PALETTE
+// Qualification patterns continue through the native-order sinks above.
+// Only this isolated firmware's actual world rows already carry wire bytes.
+visions::display::LovyanStreamSink wireSink(lcd,true);
+visions::display::LovyanSink wireFieldSink(lcd,true);
+#endif
 visions::display::SerialRows serialRows;
 visions::display::Esp32Rows worker;
 visions::display::FrameStats stats;
@@ -54,19 +60,27 @@ constexpr bool strataDemo = true;
 constexpr bool strataDemo = false;
 #endif
 constexpr bool crystalRun=tangents::cavern::Cavern::CrystalRun;
+#if CAVERN_LAB_NATIVE_DEFAULT
+constexpr bool labNativeDefault=true;
+#else
+constexpr bool labNativeDefault=false;
+#endif
 constexpr bool nightwood=tangents::cavern::Cavern::NightForest;
 constexpr bool nightwoodLong=tangents::cavern::Cavern::LongForest;
 constexpr bool shapeLab=tangents::cavern::Cavern::ShapeLab;
 bool vertexLightRequested = strataDemo||nightwood, lastVertexLight = false, lastCleanView = false;
 bool projectionParallelRequested = strataDemo||nightwood, lastProjectionParallel = false;
 uint32_t lastProjectionJobs = 0;
+#if defined(CAVERN_SURFACE_MESH)
+bool lastMeshActive = false;
+#endif
 bool bandedProjectionRequested=strataDemo||nightwood,lastBandedProjection=false;
 unsigned lastProjectionStrips=0;
 bool cornerCache = true;
 bool interlaceRequested=false,lastPaused=false;
 int nextField=0,lastField=-1;
 uint32_t fieldCount=0,fieldFailures=0;
-Raster rasterRequested=Raster::Full,lastRaster=Raster::Full;
+Raster rasterRequested=labNativeDefault?Raster::Native:Raster::Full,lastRaster=Raster::Full;
 bool adaptiveNative=false,portraitLayout=false;
 uint32_t nativeAborts=0,coalescedAcquisitions=0;
 tangents::cavern_board::InputEdges<tangents::board::TouchSample> inputEdges;
@@ -94,17 +108,23 @@ void presentation(char key){
  rasterRequested=key=='D'?Raster::Noise0:key=='L'?Raster::Half:(key=='N'||adaptiveNative)?Raster::Native:key=='T'?Raster::HalfEdges:Raster::Full;
 }
 constexpr auto evenWindows=tangents::cavern::fieldWindows(0),oddWindows=tangents::cavern::fieldWindows(1);
-uint8_t surfaceMode = strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
+uint8_t surfaceMode = labNativeDefault ? tangents::cavern::Cavern::SurfaceReworked : strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
 uint32_t clockLeaseStart = 0;
 uint32_t lcdHz = TANGENTS_LCD_HZ;
 struct MeasuredProjection final: visions::ComputeExecutor {
   uint32_t maxUs{}, totalUs{};
+#if CAVERN_LAB_NATIVE_DEFAULT
+  uint64_t joinUs{};unsigned jobs{};
+#endif
   void forRows(unsigned n,Function f,void* arg) override {
     const auto start=micros(); worker.forRows(n,f,arg);
     const auto elapsed=micros()-start;
     if(elapsed>maxUs)maxUs=elapsed;
     totalUs+=elapsed;
+#if CAVERN_LAB_NATIVE_DEFAULT
+    joinUs+=worker.lastComputeJoinUs();++jobs;
+#endif
   }
 } measuredProjection;
 
@@ -181,7 +201,11 @@ struct Scene final : visions::Scene {
   bool init(visions::Arena&, uint32_t, unsigned) override { return true; }
   void update(const visions::FrameContext&) override {}
   void renderSpan(int x, int y, int count, uint16_t* out, const visions::RenderContext&) const override {
+#if CAVERN_WIRE_PALETTE
+    game->renderWireRow(y, x, count, out);
+#else
     game->renderRow(y, x, count, out);
+#endif
   }
   uint64_t stateHash() const override { return game ? game->game().stateHash() : 0; }
 } scene;
@@ -296,12 +320,41 @@ void status() {
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);
   if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-interlace\",\"requested\":%s,\"last_field\":%d,\"fields\":%u,\"pixels\":%u,\"windows\":%u,\"field_failures\":%u}\n",
      interlaceRequested?"true":"false",lastField,unsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions),unsigned(fieldFailures));
-  if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-raster\",\"requested\":\"%s\",\"presented\":\"%s\",\"samples\":%u,\"projection_us\":%u,\"conversion_us\":%u,\"submit_us\":%llu,\"dma_wait_us\":%llu,\"spi_ownership_us\":%llu,\"adaptive\":%s,\"native_aborts\":%u,\"coalesced_touch\":%u,\"edge_rays\":%u}\n",
+  if constexpr(crystalRun||labNativeDefault)Serial.printf("{\"type\":\"cavern-raster\",\"requested\":\"%s\",\"presented\":\"%s\",\"samples\":%u,\"projection_us\":%u,\"conversion_us\":%u,\"submit_us\":%llu,\"dma_wait_us\":%llu,\"spi_ownership_us\":%llu,\"adaptive\":%s,\"native_aborts\":%u,\"coalesced_touch\":%u,\"edge_rays\":%u}\n",
     rasterName(orient(rasterRequested)),rasterName(lastRaster),lastSamples,unsigned(projectionUs),unsigned(conversionUs),
     (unsigned long long)stats.submit_us,(unsigned long long)stats.wait_us,(unsigned long long)stats.transfer_ownership_us,adaptiveNative?"true":"false",unsigned(nativeAborts),unsigned(coalescedAcquisitions),game->game().edgeRays());
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
+#if CAVERN_WIRE_PALETTE
+  Serial.printf("{\"type\":\"roofed-lab-wire\",\"palette_gather_wire\":true,\"direct_world_last_present\":%s,\"palette_extra_bytes\":1024,\"dma_extra_bytes\":0,\"new_queues\":0,\"new_waits\":0}\n",lastCleanView&&!portraitLayout?"true":"false");
+#endif
+#if defined(CAVERN_SURFACE_MESH)
+  const auto& mesh = cave.meshStats();
+  Serial.printf("{\"type\":\"roofed-lab-mesh\",\"active_last_present\":%s,\"scalar_fallbacks\":%u,\"face_capacity\":%u,\"faces\":%u,\"visible_faces\":%u,\"tested_faces\":%u,\"triangles\":%u,\"fragments\":%u,\"depth_wins\":%u,\"boundary_tests\":%u,\"shaded_samples\":%u,\"build_cells\":%u,\"builds\":%u,\"build_us\":%llu,\"clip_us\":%llu,\"raster_us\":%llu,\"shade_us\":%llu,\"build_overflow\":%u,\"service_callbacks\":%u,\"mesh_projection_worker_count\":0,\"tile_sort_us\":0}\n",
+    lastMeshActive?"true":"false", unsigned(mesh.fallback), Cavern::MeshCapacity,
+    unsigned(mesh.faces), unsigned(mesh.visibleFaces), unsigned(mesh.testedFaces),
+    unsigned(mesh.triangles), unsigned(mesh.fragments), unsigned(mesh.depthWins),
+    unsigned(mesh.boundaryTests), unsigned(mesh.shaded), unsigned(mesh.buildCells), unsigned(mesh.builds),
+    (unsigned long long)mesh.buildUs, (unsigned long long)mesh.clipUs,
+    (unsigned long long)mesh.rasterUs, (unsigned long long)mesh.shadeUs,
+    unsigned(mesh.overflow), unsigned(mesh.services));
+#endif
+#if defined(ARDUINO_ARCH_ESP32) && CAVERN_LAB_NATIVE_DEFAULT
+  Serial.printf("{\"type\":\"roofed-lab-stages\",\"row_main_us\":%llu,\"row_worker_us\":%llu,\"row_worker_join_us\":%llu,\"projection_worker_join_us\":%llu,\"projection_worker_jobs\":%u,\"lcd_submit_us\":%llu,\"lcd_wait_us\":%llu,\"compositor_us\":%llu,\"present_service_us\":%llu,\"scalar_traversal_shading\":\"fused; no invented split\",\"tile_sort_performed\":false}\n",
+    (unsigned long long)stats.main_render_us, (unsigned long long)stats.worker_render_us,
+    (unsigned long long)stats.worker_join_us, (unsigned long long)measuredProjection.joinUs, measuredProjection.jobs,
+    (unsigned long long)stats.submit_us, (unsigned long long)stats.wait_us,
+    (unsigned long long)stats.compose_us, (unsigned long long)stats.service_us);
+  // These are observed runtime values, separate from the ELF allocation audit.
+  // This pinned ESP-IDF port reports task high-water in bytes.
+  constexpr uint32_t internalCaps=MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT;
+  constexpr uint32_t dmaCaps=MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA;
+  Serial.printf("{\"type\":\"roofed-lab-memory\",\"internal_free\":%u,\"internal_min_free\":%u,\"internal_largest\":%u,\"dma_free\":%u,\"dma_min_free\":%u,\"dma_largest\":%u,\"loop_stack_highwater_bytes\":%u,\"worker_stack_highwater_bytes\":%u,\"cpu_hz\":%u,\"display_hz\":%u}\n",
+    unsigned(heap_caps_get_free_size(internalCaps)), unsigned(heap_caps_get_minimum_free_size(internalCaps)), unsigned(heap_caps_get_largest_free_block(internalCaps)),
+    unsigned(heap_caps_get_free_size(dmaCaps)), unsigned(heap_caps_get_minimum_free_size(dmaCaps)), unsigned(heap_caps_get_largest_free_block(dmaCaps)),
+    unsigned(uxTaskGetStackHighWaterMark(nullptr)), worker.stackHighWaterBytes(), unsigned(ESP.getCpuFreqMHz()*1000000u), unsigned(lcdHz));
+#endif
 }
 }
 
@@ -333,11 +386,13 @@ void setup() {
   else if (progressStore.error() != tangents::cavern_board::ProgressStore::Error::None)
     Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
   }
+  if constexpr(labNativeDefault)if(!game->cleanView())game->bootControl();
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
+  if constexpr(labNativeDefault)Serial.println("ROOFED LAB 001 / NATIVE LANDSCAPE 320x240 / HUDLESS / 40MHz CONTROL / DRAFT HOLD");
 #if defined(CAVERN_SCALAR_DDA)
-  Serial.println("CRYSTAL RUN 023 / SCALAR DDA EXPERIMENT / DRAFT HOLD");
+  Serial.println(labNativeDefault?"ROOFED LAB / SCALAR DDA / DRAFT HOLD":"CRYSTAL RUN 023 / SCALAR DDA EXPERIMENT / DRAFT HOLD");
 #endif
-  Serial.println(crystalRun ? "CRYSTAL RUN 023 / PORTRAIT 240x160 / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
+  if constexpr(!labNativeDefault)Serial.println(crystalRun ? "CRYSTAL RUN 023 / PORTRAIT 240x160 / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
   Serial.println("R / RANGE: cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; A/B/C/E select Nightwood views");
@@ -367,7 +422,7 @@ void loop() {
     else if(shapeLab&&c=='7')range(7);
     else if(crystalRun&&c=='I'&&!portraitLayout){const bool enable=!interlaceRequested;presentation('O');interlaceRequested=enable;}
     else if(crystalRun&&c=='U'){portraitLayout=!portraitLayout;game->portrait(portraitLayout);inputEdges.recover();interlaceRequested=false;nextField=0;}
-    else if(crystalRun&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='T'||c=='Y'||c=='O'))presentation(c);
+    else if((crystalRun||labNativeDefault)&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='T'||c=='Y'||c=='O'))presentation(c);
     else if(crystalRun&&c=='J')game->geometryMode(3);
     else if(crystalRun&&(c=='S'||c=='W')){game->speed(c=='S'?12.f:8.f);Serial.printf("cruise=%.1f\n",double(game->game().cruiseSpeed()));}
     else if(shapeLab&&c=='H')game->forestView(6);
@@ -422,6 +477,9 @@ void loop() {
   // The same worker handles projection and conversion sequentially, with
   // both joins before the caller can submit, poll input, or mutate state.
   measuredProjection.maxUs=measuredProjection.totalUs=0;
+#if CAVERN_LAB_NATIVE_DEFAULT
+  measuredProjection.joinUs=0;measuredProjection.jobs=0;
+#endif
   auto* compute = projectionParallel ? &measuredProjection : nullptr;
   tangents::cavern::Cavern::Projection projection;
   const bool began = banded ?
@@ -433,7 +491,11 @@ void loop() {
     static_cast<visions::display::RowExecutor&>(worker) : static_cast<visions::display::RowExecutor&>(serialRows);
   tangents::cavern::StripProjection pull(*game,rows);
   auto& executor=banded?static_cast<visions::display::RowExecutor&>(pull):rows;
+#if CAVERN_WIRE_PALETTE
+  auto& output=field>=0?static_cast<visions::display::Sink&>(wireFieldSink):static_cast<visions::display::Sink&>(wireSink);
+#else
   auto& output=field>=0?static_cast<visions::display::Sink&>(fieldSink):static_cast<visions::display::Sink&>(sink);
+#endif
   tangents::cavern_board::InterruptibleSink interruptible(output,nativeDemand.cancelled);
   auto& frameSink=nativeDemand.armed?static_cast<visions::display::Sink&>(interruptible):output;
   const bool presented = pipeline.present(scene, {palette, {}, -1}, frameSink, executor, stats,
@@ -476,6 +538,14 @@ void loop() {
   lastVertexLight = vertexLightRequested; lastSurfaceMode = vertexLightRequested ? surfaceMode : 0; lastCleanView = game->cleanView() && !game->paused();
   lastProjectionParallel = projectionParallel;
   lastProjectionJobs = projectionParallel ? ((banded?projection.height():tangents::cavern::Cavern::RenderHeight)+jobRows-1)/jobRows : 0;
+#if CAVERN_LAB_NATIVE_DEFAULT
+  lastProjectionJobs=measuredProjection.jobs;
+  lastProjectionParallel=lastProjectionJobs!=0;
+#endif
+#if defined(CAVERN_SURFACE_MESH)
+  lastMeshActive = game->game().meshActive(projection);
+  if(lastMeshActive){lastProjectionParallel=false;lastProjectionJobs=0;}
+#endif
   ++frames;
   const uint32_t completed = micros(); intervalUs = lastPresentUs ? completed - lastPresentUs : 0; lastPresentUs = completed;
   // Durable writes occur only after the actual joined frame, never in either

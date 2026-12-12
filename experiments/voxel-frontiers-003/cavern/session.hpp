@@ -92,6 +92,18 @@ public:
  }
  bool projectionComplete()const{return frame_&&(!banded_||banded_->displayComplete());}
  void endFrame(){banded_=nullptr;frame_=false;}
+#if CAVERN_WIRE_PALETTE
+ // Wire-only transport entry. The normal renderRow contract remains RGB565.
+ // Fast path has identical palette lookup/contours and writes each pixel once.
+ // All overlays and dimming use the established native path, then swap exactly
+ // once. Invalid or unprepared rows must not modify either kind of buffer.
+ void renderWireRow(int y,int x,int n,uint16_t* out)const{
+  if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x||(banded_&&!banded_->readyDisplayRow(unsigned(y))))return;
+  if(cleanView_&&!paused_&&!portrait_){game_.renderRow(y,x,n,out,true);return;}
+  renderRow(y,x,n,out);
+  for(int i=0;i<n;++i)out[i]=uint16_t((out[i]<<8)|(out[i]>>8));
+ }
+#endif
  void renderRow(int y,int x,int n,uint16_t* out)const{
   if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x||(banded_&&!banded_->readyDisplayRow(unsigned(y))))return;
   game_.renderRow(y,x,n,out);

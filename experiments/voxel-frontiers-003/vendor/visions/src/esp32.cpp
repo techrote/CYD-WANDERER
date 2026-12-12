@@ -21,6 +21,9 @@ bool LovyanSink::submit(Rect rect, uint16_t* pixels) {
   const size_t count = static_cast<size_t>(rect.width) * rect.height;
   // Native RGB565 -> SPI byte order. Ownership is already transferred to this
   // adapter; the pipeline will render into the other buffer during DMA.
+#if CAVERN_WIRE_PALETTE
+  if(!wire_order_)
+#endif
   swapRgb565Scalar(pixels,count);
   lcd_.pushImageDMA(rect.x, rect.y, rect.width, rect.height,
                    reinterpret_cast<const lgfx::swap565_t*>(pixels));
@@ -52,6 +55,9 @@ bool LovyanStreamSink::submit(Rect rect, uint16_t* pixels) {
       rect.x != 0 || rect.width != kWidth || rect.y != next_y_ || rect.height <= 0 || rect.height > kHeight - next_y_)
     return false;
   const size_t count = static_cast<size_t>(rect.width) * rect.height;
+#if CAVERN_WIRE_PALETTE
+  if(!wire_order_)
+#endif
   swapRgb565Scalar(pixels,count);
   lcd_.writePixelsDMA(reinterpret_cast<const lgfx::swap565_t*>(pixels), static_cast<int32_t>(count));
   next_y_ += rect.height;
@@ -147,6 +153,9 @@ RenderTimes Esp32Rows::render(const Scene& scene, const RenderContext& context,
   return {finish - start, worker_us_, join};
 }
 void Esp32Rows::forRows(unsigned rows, Function function, void* context) {
+#if CAVERN_LAB_NATIVE_DEFAULT
+  compute_join_us_ = 0;
+#endif
   if (!rows || !function) return;
   if (!task_ || rows < 2) { function(context,0,rows); return; }
   const unsigned split = rows / 2 + rows % 2;
@@ -155,7 +164,13 @@ void Esp32Rows::forRows(unsigned rows, Function function, void* context) {
   job_.store(&job,std::memory_order_release);
   xTaskNotifyGive(task_);
   function(context,0,split);
+#if CAVERN_LAB_NATIVE_DEFAULT
+  const int64_t join_started = esp_timer_get_time();
+#endif
   xSemaphoreTake(done_,portMAX_DELAY);
+#if CAVERN_LAB_NATIVE_DEFAULT
+  compute_join_us_ = uint64_t(esp_timer_get_time() - join_started);
+#endif
   (void)completed_.load(std::memory_order_acquire);
   job_.store(nullptr,std::memory_order_release);
 }

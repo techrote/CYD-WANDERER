@@ -16,12 +16,18 @@ namespace visions::display {
 class LovyanSink final : public Sink {
  public:
   explicit LovyanSink(lgfx::LGFX_Device& lcd) : lcd_(lcd) {}
+#if CAVERN_WIRE_PALETTE
+  LovyanSink(lgfx::LGFX_Device& lcd, bool pixels_are_wire_order) : lcd_(lcd), wire_order_(pixels_are_wire_order) {}
+#endif
   bool beginFrame() override;
   bool submit(Rect rect, uint16_t* pixels) override;
   bool wait() override;
   void endFrame() override;
  private:
   lgfx::LGFX_Device& lcd_;
+#if CAVERN_WIRE_PALETTE
+  const bool wire_order_ = false;
+#endif
   bool active_ = false;
   bool pending_ = false;
 };
@@ -35,12 +41,18 @@ class LovyanSink final : public Sink {
 class LovyanStreamSink final : public Sink {
  public:
   explicit LovyanStreamSink(lgfx::LGFX_Device& lcd) : lcd_(lcd) {}
+#if CAVERN_WIRE_PALETTE
+  LovyanStreamSink(lgfx::LGFX_Device& lcd, bool pixels_are_wire_order) : lcd_(lcd), wire_order_(pixels_are_wire_order) {}
+#endif
   bool beginFrame() override;
   bool submit(Rect rect, uint16_t* pixels) override;
   bool wait() override;
   void endFrame() override;
  private:
   lgfx::LGFX_Device& lcd_;
+#if CAVERN_WIRE_PALETTE
+  const bool wire_order_ = false;
+#endif
   int next_y_ = 0;
   bool active_ = false;
   bool pending_ = false;
@@ -60,6 +72,9 @@ class Esp32Rows final : public RowExecutor, public ComputeExecutor {
   void end();
   bool ready() const { return task_ != nullptr; }
   unsigned stackHighWaterBytes() const;
+#if CAVERN_LAB_NATIVE_DEFAULT
+  uint64_t lastComputeJoinUs() const { return compute_join_us_; }
+#endif
   RenderTimes render(const Scene&, const RenderContext&, Rect, uint16_t*, Clock) override;
   // Simulation and rendering share this task; neither operation may be nested.
   void forRows(unsigned rows, Function function, void* context) override;
@@ -77,6 +92,9 @@ class Esp32Rows final : public RowExecutor, public ComputeExecutor {
   std::atomic<bool> stopping_{false};
   std::atomic<bool> completed_{false};
   uint64_t worker_us_ = 0;
+#if CAVERN_LAB_NATIVE_DEFAULT
+  uint64_t compute_join_us_ = 0;
+#endif
 };
 
 uint64_t esp32Micros(void* unused);

@@ -30,6 +30,13 @@ public:
 #else
  static constexpr bool CrystalRun=false;
 #endif
+#if defined(CAVERN_LAB_NATIVE)
+ // Lab-only exposure of the existing full native strip path for Nightwood and
+ // Roofed Atlas comparisons. Ordinary targets retain their original raster.
+ static constexpr bool LabNative=true;
+#else
+ static constexpr bool LabNative=false;
+#endif
  static_assert(!CrystalRun||ShapeLab,"Crystal Run uses the isolated shaped-volume target");
  static constexpr float MaxCruise=CrystalRun?12.f:3.f;
  static_assert(!ShapeLab||LongForest,"Use the isolated Longwood shape target");
@@ -110,7 +117,11 @@ public:
  bool refineEdges(Projection&,unsigned displayEnd);
  unsigned edgeRays()const{return edgeRays_;}
  void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr,bool vertexLight=false,bool cornerCache=true,unsigned jobRows=4,uint8_t surface=SurfaceNone);
+#if CAVERN_WIRE_PALETTE
+ void renderRow(int y,int x,int count,uint16_t*,bool wireOrder=false)const;
+#else
  void renderRow(int y,int x,int count,uint16_t*)const;
+#endif
  uint8_t material(int x,int y,int z)const;
  bool traversable(float x,float feet,float z,bool requireSupport=true)const;
  RayHit ray(float x,float y,float z,float dx,float dy,float dz)const;
@@ -143,6 +154,11 @@ private:
  unsigned edgeRays_=0;
  Raster imageRaster_=Raster::Full;
  uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
+#if CAVERN_WIRE_PALETTE
+ // Isolated transport experiment: emit SPI byte order at the palette gather.
+ // Native RGB565 APIs remain available for witnesses and HUD composition.
+ uint16_t wirePalette_[256]{},wireAccentPalette_[256]{};
+#endif
  bool accentFrame_=false;uint8_t drawDistance_=48,lastDrawDistance_=48,geometryMode_=0,lastGeometryMode_=0;uint32_t shapeChecks_=0;
  Pose state_{},previous_{};float cruise_=2.1f;
  uint32_t ticks_=0,revision_=0,frameSteps_=0,scanReused_=0;uint16_t collisions_=0;
@@ -154,5 +170,9 @@ private:
 };
 static_assert(Cavern::WorldBytes+(Cavern::LongForest?2*Cavern::SizeX*Cavern::SizeZ:0)==(Cavern::ShapeLab?12096:Cavern::LongForest?10752:6144),"Packed volume budget");
 static_assert(Cavern::ImageBytes==19200,"One indexed 160x120 research image");
+#if CAVERN_WIRE_PALETTE
+static_assert(sizeof(Cavern)<=(Cavern::LongForest?32768:28672)+1024,"Wire palette experiment adds exactly 1024 bounded bytes");
+#else
 static_assert(sizeof(Cavern)<=(Cavern::LongForest?32768:28672),"Bounded cavern research arena");
+#endif
 }

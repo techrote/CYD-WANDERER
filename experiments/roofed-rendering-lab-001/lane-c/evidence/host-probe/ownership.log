@@ -1,0 +1,1 @@
+{"result":"PASS","native_hud_pairs":16,"rgb565_wire_bytes_per_pair":153600,"released_io_fault_cases":60,"negative_controls":2,"bad_queue_and_buffer_sizes_rejected":true,"actual_Lovyan_adapter_code":true,"peripheral_model":"borrow-until-wait; no timing or hardware emulation","hung_DMA_qualification":"NOT SATISFIED: inherited driver waits remain unbounded"}
