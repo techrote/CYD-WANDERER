@@ -26,6 +26,9 @@ RUNS = {
     "extra": [48998330883,48998570425],
     "final": [48998641061,48998823935],
 }
+# The full mirrored-products workflow deliberately checks out the earlier,
+# immutable products implementation for BOTH host and target jobs.
+EXPLICIT_CHECKOUT_PINS = {48998823935: "a7e9f8799c181a683252561b014ec014175e59da"}
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = "experiments/voxel-frontiers-003/"
 API = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"]
@@ -130,6 +133,7 @@ def entry_frames(z,n):
 
 
 def verify_zip(z,run,artifact,out):
+    build_source=run["build_source_sha"]
     names=set(z.namelist())
     require(z.testzip() is None,"bad ZIP CRC "+str(artifact["id"]))
     target_names=[n for n in names if n.endswith("build-receipt.json")]
@@ -137,7 +141,7 @@ def verify_zip(z,run,artifact,out):
     for n in sorted(target_names):
         b=json_at(z,n)
         parent=n[:-len("build-receipt.json")]
-        require(b["commit"]==run["head_sha"],"target run/source mismatch")
+        require(b["commit"]==build_source,"target run/source mismatch")
         require(not b["dirty"],"dirty target source")
         count=verify_sources(b["commit"],b["tree"],b["inputs"],PROJECT)
         require(fingerprint(b["inputs"])==b["source_sha256"],"target source fingerprint mismatch")
@@ -178,7 +182,7 @@ def verify_zip(z,run,artifact,out):
             b=json_at(z,n)
             item={"path":n}
             if "candidate_commit" in b:
-                require(b["candidate_commit"]==run["head_sha"],"host candidate run/source mismatch")
+                require(b["candidate_commit"]==build_source,"host candidate run/source mismatch")
                 require(not b.get("candidate_dirty"),"dirty host source")
                 item["candidate_inputs_verified"]=verify_sources(b["candidate_commit"],b["candidate_tree"],b["candidate_inputs"])
                 item["reference_inputs_verified"]=verify_sources(b["control_commit"],b["control_tree"],b["reference_inputs"])
@@ -188,13 +192,13 @@ def verify_zip(z,run,artifact,out):
                     require(git_file(b["candidate_commit"],path)==override["shared"] and git_file(b["control_commit"],path)==override["pinned"],"shared witness override mismatch")
                 item.update({"candidate":b["candidate_commit"],"control":b["control_commit"],"variant":b.get("variant"),"scene":b.get("scene")})
             elif "source_hashes" in b and "commit" in b:
-                require(b["commit"]==run["head_sha"],"phase run/source mismatch")
+                require(b["commit"]==build_source,"phase run/source mismatch")
                 item["source_inputs_verified"]=verify_sources(b["commit"],b["tree"],b["source_hashes"])
                 for t in b.get("traces",[]):
                     rel=n[:-len("receipt.json")]+f"traces/{t['arm']}/case-{t['case']}.u32"
                     require(member_sha(z,rel)==t["sha256"],"material trace hash mismatch "+rel)
             elif "candidate" in b and "control" in b and isinstance(b.get("candidate"),str) and "control_inputs" in b:
-                require(b["candidate"]==run["head_sha"],"mode run/source mismatch")
+                require(b["candidate"]==build_source,"mode run/source mismatch")
                 require(tree(b["candidate"])==b["tree"],"mode candidate tree mismatch")
                 require(git_file(b["candidate"],"experiments/roofed-rendering-lab-002/mode_matrix.cpp")==b["source_sha256"],"mode witness hash mismatch")
                 item["reference_inputs_verified"]=verify_sources(b["control"],tree(b["control"]),b["control_inputs"])
@@ -209,7 +213,7 @@ def verify_zip(z,run,artifact,out):
 
 
 def collect(run,artifact,out):
-    record={"run_id":run["id"],"run_conclusion":run["conclusion"],"run_source":run["head_sha"],
+    record={"run_id":run["id"],"run_conclusion":run["conclusion"],"run_source":run["head_sha"],"declared_build_source":run["build_source_sha"],
             "artifact_id":artifact["id"],"artifact_name":artifact["name"],"reported_digest":artifact.get("digest"),
             "artifact_url":artifact["archive_download_url"],"size_reported":artifact["size_in_bytes"]}
     path=out/"original-zips"/f"{artifact['id']}-{artifact['name']}.zip"
@@ -244,9 +248,15 @@ def main():
     for rid in [rid for group in groups for rid in RUNS[group]]:
         run=api(f"actions/runs/{rid}")
         require(run["status"]=="completed",f"run {rid} not complete")
+        pin=EXPLICIT_CHECKOUT_PINS.get(rid)
+        if pin:
+            workflow=subprocess.check_output(["git","show",run["head_sha"]+":"+run["path"]],cwd=ROOT,text=True)
+            require(workflow.count("ref: "+pin)==2,"declared build pin not present in both workflow jobs")
+            tree(pin)
+        run["build_source_sha"]=pin or run["head_sha"]
         jobs=page(f"actions/runs/{rid}/jobs","jobs")
         arts=page(f"actions/runs/{rid}/artifacts","artifacts")
-        run_records.append({"id":rid,"head_sha":run["head_sha"],"conclusion":run["conclusion"],
+        run_records.append({"id":rid,"head_sha":run["head_sha"],"declared_build_source":run["build_source_sha"],"conclusion":run["conclusion"],
                             "jobs":[{k:j[k] for k in ("id","name","status","conclusion","html_url")} for j in jobs],
                             "artifacts":[{k:x.get(k) for k in ("id","name","digest","size_in_bytes","expired","archive_download_url")} for x in arts]})
         for artifact in arts:
