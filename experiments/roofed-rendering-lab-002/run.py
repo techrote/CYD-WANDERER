@@ -87,6 +87,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--scene",choices=SCENES,required=True)
     p.add_argument("--variant",choices=VARIANTS,required=True)
+    p.add_argument("--against",choices=VARIANTS,help="Compare to independent build of this variant at the same committed source; default is pinned historical control")
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--smoke",action="store_true")
     p.add_argument("--timing",action="store_true")
@@ -101,6 +102,12 @@ def main():
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     arm,variant=VARIANTS[a.variant]
     ref=PINS[arm];staged=out/"pinned-control"
+    reference_extra=[]
+    if a.against:
+        other_arm,other_variant=VARIANTS[a.against]
+        if other_arm!=arm or a.against.startswith(("fixed","cost","lean")):raise RuntimeError("Incremental control must be an exact variant of the same baseline")
+        ref=git("rev-parse","HEAD").decode().strip()
+        reference_extra=["-D"+part+("" if "=" in part else "=1") for part in other_variant.split(",")]
     inputs=stage(ref,staged)
     approximate=a.variant.startswith("fixed")
     if a.motion and not approximate:raise RuntimeError("--motion is an independent approximate accuracy campaign")
@@ -119,11 +126,12 @@ def main():
         "candidate_dirty":git("status","--porcelain","--untracked-files=no").decode().strip(),
         "compiler":subprocess.check_output([a.cxx,"--version"],text=True),"platform":platform.platform(),
         "reference_inputs":inputs,"reference_witness_override":witness_override,"approximate_only":approximate,
+        "against_variant":a.against,"reference_extra_flags":reference_extra,
         "candidate_inputs":{str(path.relative_to(ROOT)):sha(path) for folder in [PROJECT/"cavern",PROJECT/"common",PROJECT/"vendor/visions/include",LAB/"shared"] for path in sorted((ROOT/folder).rglob("*")) if path.is_file() and path.suffix in (".cpp",".hpp",".h",".inc")},
         "builds":{}}
     (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     variant_flags=["-D"+part+("" if "=" in part else "=1") for part in variant.split(",")]
-    for label,source,extra in (("reference",staged,[]),("candidate",ROOT,variant_flags)):
+    for label,source,extra in (("reference",staged,reference_extra),("candidate",ROOT,variant_flags)):
         receipt["builds"][label]=build(source,label,flags+extra,out,a.cxx)
         (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     comparator=ROOT/"experiments/roofed-rendering-lab-002/approx_compare.py" if approximate else ROOT/LAB/"tools/compare_streams.py"
