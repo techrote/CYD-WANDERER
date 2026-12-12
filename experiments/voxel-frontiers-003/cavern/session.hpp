@@ -7,6 +7,7 @@ namespace tangents::cavern {
 // The same real acquisition dispatcher drives native witnesses and WASM. Its
 // world gesture supplies independent yaw/drive; footer regions own pitch/action.
 class Session {
+ bool modeEligible_=true,modeHeld_=false,modeRequested_=false;const char* portraitMode_="FULL";
  Cavern game_{};InputRouter input_{};uint32_t phase_=0,dropped_=0;
  Cavern::Projection* banded_=nullptr;
  bool paused_=false,frame_=false,help_=false,restartArmed_=false,cleanView_=false,portrait_=false;
@@ -41,17 +42,26 @@ public:
  void focusLost(){if(frame_)return;pause(true);input_.cancel();for(unsigned k=0;k<unsigned(Key::Count);++k)input_.key(Key(k),false);input_.pointer(false,0,0);}
  void key(Key k,bool down){if(!frame_)input_.key(k,down);}
  void portrait(bool value){
-  if(!frame_&&portrait_!=value){portrait_=value;input_.cleanWorld(cleanView_&&!portrait_);input_.fence();game_.cancelInput();}
+  if(!frame_&&portrait_!=value){portrait_=value;modeHeld_=modeRequested_=false;input_.cleanWorld(cleanView_&&!portrait_);input_.fence();game_.cancelInput();}
  }
+ void portraitMode(const char* label){if(!frame_)portraitMode_=label;}
+ bool takeModeRequest(){const bool requested=modeRequested_;modeRequested_=false;return requested;}
  void pointer(bool down,int x,int y,bool valid=true){
   if(frame_)return;
+  if(!valid){modeHeld_=false;modeEligible_=true;}
   if(portrait_&&valid&&x>=0&&x<320&&y>=0&&y<240){
    const int px=y,py=319-x,col=px/80;
-   if(py<240){
+   const bool onMode=!paused_&&col==2&&py>=int(Cavern::PortraitView+Cavern::PortraitPanel/2);
+   if(modeHeld_){
+    if(!down){modeHeld_=false;modeEligible_=true;modeRequested_=onMode;input_.fence();}
+    return;
+   }
+   if(down&&onMode&&modeEligible_){modeHeld_=true;input_.fence();game_.cancelInput();return;}
+   if(py<int(Cavern::PortraitView)){
     x=paused_?0:px*320/240;
-    y=paused_?0:17+py*198/240;
+    y=paused_?0:17+py*198/Cavern::PortraitView;
    }else{
-    const int row=(py-240)/40,index=row*3+col;
+    const int row=(py-Cavern::PortraitView)/(Cavern::PortraitPanel/2),index=row*3+col;
     if(paused_){x=45;y=42+index*32;}
     else if(index==0){x=285;y=8;}
     else if(index==5){x=y=0;}
@@ -61,6 +71,7 @@ public:
     }
    }
   }
+  modeEligible_=!down;
   input_.pointer(down,x,y,valid);if(!valid)game_.cancelInput();command(input_.command());
  }
  void step(const Input& i){if(!frame_&&!paused_)game_.tick(i);}
@@ -87,19 +98,25 @@ public:
   if(portrait_){
    using namespace overlay;
    constexpr auto panel=rgb565(7,18,27),ink=rgb565(211,234,225),mint=rgb565(116,231,183);
-   if(x>=80&&!paused_)return;
-   char cruise[9];std::snprintf(cruise,sizeof(cruise),"%.1f",double(game_.cruiseSpeed()));
+   if(x>=int(Cavern::PortraitPanel)&&!paused_)return;
+   const int px=y,col=px/80,h=px-col*80-5;
+   const char* walk[]={"MENU","RANGE","STOP","DOWN","UP",portraitMode_};
+   const char* modal[]={"RESUME","RETURN",restartArmed_?"SURE?":"RESET","CRUISE","LEVEL","HELP"};
+   const auto columnMask=[&](const char* label){
+    if(h<0||h%12>=10||h/12>=int(std::strlen(label)))return 0u;
+    unsigned mask=0;
+    for(int v=0;v<7;++v)if(glyph(label[h/12],v)&(16u>>((h%12)/2)))mask|=1u<<v;
+    return mask;
+   };
+   const unsigned masks[]={columnMask(paused_?(help_?"TAP":modal[col]):walk[col]),
+                           columnMask(paused_?(help_?"TAP":modal[3+col]):walk[3+col])};
    for(int i=0;i<n;++i){
-    const int px=y,py=319-x-i;
-    if(py<240){if(paused_)out[i]=dim(out[i]);continue;}
-    const int col=px/80,row=(py-240)/40,at=row*3+col;
-    const char* walk[]={"MENU","RANGE","STOP","DOWN","UP",cruise};
-    const char* modal[]={"RESUME","RETURN",restartArmed_?"SURE?":"RESET","CRUISE","LEVEL","HELP"};
-
-    const char* label=paused_?(help_?"TAP":modal[at]):walk[at];
-    const int h=px-col*80-5,v=(py-240)%40-12;
-    out[i]=(px%80==0||(py-240)%40==0)?mint:panel;
-    if(v>=0&&v<14&&h>=0&&h/12<int(std::strlen(label))&&(h%12)<10&&(glyph(label[h/12],v/2)&(16u>>((h%12)/2))))out[i]=at==5&&!paused_?mint:ink;
+    const int py=319-x-i;
+    if(py<int(Cavern::PortraitView)){if(paused_)out[i]=dim(out[i]);continue;}
+    const int row=(py-Cavern::PortraitView)/(Cavern::PortraitPanel/2);
+    const int local=(py-Cavern::PortraitView)%(Cavern::PortraitPanel/2),v=local-32;
+    out[i]=(px%80==0||local==0)?mint:panel;
+    if(v>=0&&v<14&&(masks[row]&(1u<<(v/2))))out[i]=row==1&&col==2&&!paused_?mint:ink;
    }
    return;
   }

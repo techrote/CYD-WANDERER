@@ -827,10 +827,11 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
  f.raster_=CrystalRun?raster:Raster::Full;imageRaster_=f.raster_;
- const bool native=f.raster_==Raster::Native,half=f.raster_==Raster::Half||f.raster_==Raster::HalfEdges,portrait=f.raster_==Raster::Portrait;
- f.width_=native?Width:portrait?60:RenderWidth;f.height_=native?Height:half?RenderHeight/2:RenderHeight;
- f.repeat_=native?1:half?4:2;
- f.focalY_=native?220.f:half?55.f:110.f;
+ const bool native=nativeRaster(f.raster_),half=halfRaster(f.raster_),portrait=portraitRaster(f.raster_);
+ f.width_=portrait?(native?PortraitView:PortraitView/(half?4:2)):native?Width:RenderWidth;
+ f.height_=portrait?(native?Height:Height/2):native?Height:half?RenderHeight/2:RenderHeight;
+ f.repeat_=native?1:half&&!portrait?4:2;
+ f.focalY_=native?220.f:half&&!portrait?55.f:110.f;
  f.field_=CrystalRun&&f.raster_==Raster::Full&&(field==0||field==1)?field:-1;f.next_=f.edgeNext_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
  f.service_=service;f.context_=context;f.compute_=compute;
  frameSteps_=0;maxRaySteps_=0;scanReused_=0;shapeChecks_=0;edgeRays_=0;
@@ -856,20 +857,18 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    uint32_t total=0,reused=0,shapeChecks=0;uint8_t maximum=0;
    constexpr int block=8;
    static_assert(RenderWidth%block==0,"no partial span at end");
-   const bool native=CrystalRun&&f.raster_==Raster::Native;
-   const bool portrait=CrystalRun&&f.raster_==Raster::Portrait;
-   const bool edges=CrystalRun&&f.raster_==Raster::HalfEdges;
-   const float portraitU=(py+.5f-60.f)/110.f;
-   const bool noise=CrystalRun&&(f.raster_==Raster::Noise0||f.raster_==Raster::Noise1);
+   const bool native=nativeRaster(f.raster_),portrait=portraitRaster(f.raster_),edges=edgeRaster(f.raster_);
+   const bool noise=noiseRaster(f.raster_),phase=f.raster_==Raster::Noise1||f.raster_==Raster::PortraitNoise1;
+   const float portraitU=(py+.5f-f.height_*.5f)/f.focalY_;
    const auto scan=(f.surface_&SurfaceScanline)&&f.valid_&&!f.geometry_&&!noise&&!portrait;
    const uint8_t features=f.surface_&~SurfaceScanline;
    bool certified=false;
    ScanSpan span{};
-   const int samples=int(f.width_)/(noise?2:1);
-   for(int i=0;i<samples;++i){
-    const int px=noise?int(noiseColumn(unsigned(i),unsigned(py),f.raster_==Raster::Noise1)):i;
+   for(int px=0;px<int(f.width_);++px){
+    if(noise&&retainNoise(unsigned(px),unsigned(py),phase))continue;
     const float u=portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f);
-    const float vp=portrait?(px+.5f-30.f)/55.f:v,fw=portrait?f.cp_-vp*f.sp_:forward;
+    const float vp=portrait?(px+.5f-f.width_*.5f)/(native?220.f:halfRaster(f.raster_)?55.f:110.f):v;
+    const float fw=portrait?f.cp_-vp*f.sp_:forward;
     const float dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u,rayDy=portrait?f.sp_+vp*f.cp_:dy;
     if(portrait){
      row.dy=rayDy;row.step=rayDy>=0?1:-1;
@@ -927,7 +926,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      }
     }
     if(edges){
-     const auto index=EdgeWitnessBase+2*((unsigned(py)%EdgeWitnessRows)*RenderWidth+unsigned(px));
+     const auto index=EdgeWitnessBase+2*((unsigned(py)%EdgeWitnessRows)*f.width_+unsigned(px));
      job.cave->image_[index]=hit.hit?uint8_t(hit.material+1):0;
      job.cave->image_[index+1]=hit.hit?uint8_t(clamp(int(hit.distance*4.f),0,254)):255;
     }
@@ -948,39 +947,41 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  }
 }
 bool Cavern::refineEdges(Projection& f,unsigned end){
- if(f.raster_!=Raster::HalfEdges)return true;
+ if(!edgeRaster(f.raster_))return true;
  if(f.owner_!=this||end>Height||end<f.edgeNext_||end-f.edgeNext_>NativeStripRows)return false;
  const auto& o=f.origin_;
+ const bool portrait=portraitRaster(f.raster_);
+ const unsigned width=portrait?PortraitView:Width, columnRepeat=portrait?4:2;
  auto witness=[&](int x,int y){
-  x=clamp(x,0,RenderWidth-1);y=clamp(y,0,RenderHeight/2-1);
-  return image_+EdgeWitnessBase+2*((unsigned(y)%EdgeWitnessRows)*RenderWidth+unsigned(x));
+  x=clamp(x,0,int(f.width_)-1);y=clamp(y,0,int(f.height_)-1);
+  return image_+EdgeWitnessBase+2*((unsigned(y)%EdgeWitnessRows)*f.width_+unsigned(x));
  };
  for(;f.edgeNext_<end;++f.edgeNext_){
-  const unsigned y=f.edgeNext_,cy=y/4;
-  if(f.next_<=std::min(cy+1,unsigned(RenderHeight/2-1))||f.next_-cy>=EdgeWitnessRows)return false;
-  auto* out=image_+EdgeColorBase+(y%NativeStripRows)*Width;
-  for(unsigned x=0;x<Width;++x)out[x]=image_[cy*RenderWidth+x/2];
+  const unsigned y=f.edgeNext_,cy=y/f.repeat_;
+  if(f.next_<=std::min(cy+1,f.height_-1)||f.next_-cy>=EdgeWitnessRows)return false;
+  auto* out=image_+EdgeColorBase+(y%NativeStripRows)*width;
+  for(unsigned x=0;x<width;++x)out[x]=image_[cy*f.width_+x/columnRepeat];
   bool selected[Width]{};
   unsigned spent=0;
-  const float v=(Height*.5f-y-.5f)/220.f,fw=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
-  RayY row{};row.dy=dy;row.step=dy>=0?1:-1;
-  if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;
-  else {row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;}
   // Budget is evenly distributed by row; nearby depth/material boundaries win.
-  // Deterministic permutation avoids only sharpening the leftmost cluster.
-  for(unsigned pass=0;pass<2&&spent<8;++pass)for(unsigned i=0;i<Width&&spent<8;++i){
-   const unsigned x=(i*37+y*29)%Width;if(selected[x])continue;
-   const int cx=x/2;
+  for(unsigned pass=0;pass<2&&spent<8;++pass)for(unsigned i=0;i<width&&spent<8;++i){
+   const unsigned x=(i*37+y*29)%width;if(selected[x])continue;
+   const int cx=x/columnRepeat;
    const auto* a=witness(cx,cy);
-   const auto* h=witness(cx+((x&1u)?1:-1),cy);
-   const auto* vtx=witness(cx,int(cy)+((y&3u)>=2?1:-1));
+   const auto* h=witness(cx+(x%columnRepeat>=columnRepeat/2?1:-1),cy);
+   const auto* vtx=witness(cx,int(cy)+(y%f.repeat_>=f.repeat_/2?1:-1));
    const auto relevant=[a,pass](const uint8_t* b){
     const int depth=std::abs(int(a[1])-int(b[1]));
     return (a[0]!=b[0]||depth>8)&&(pass||std::min(a[1],b[1])<=64);
    };
    if(!relevant(h)&&!relevant(vtx))continue;
    selected[x]=true;++spent;++edgeRays_;
-   const float u=(x+.5f-Width*.5f)/220.f,dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u;
+   const float v=portrait?(x+.5f-width*.5f)/220.f:(Height*.5f-y-.5f)/220.f;
+   const float u=portrait?(y+.5f-Height*.5f)/220.f:(x+.5f-width*.5f)/220.f;
+   const float fw=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_,dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u;
+   RayY row{};row.dy=dy;row.step=dy>=0?1:-1;
+   if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;
+   else {row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;}
    unsigned checks=0;
    const auto h2=f.valid_?rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,checks):rayLimited(f.x_,f.eye_,f.z_,dx,dy,dz,float(f.limit_));
    frameSteps_+=h2.steps;shapeChecks_+=checks;maxRaySteps_=std::max(maxRaySteps_,h2.steps);
@@ -1008,9 +1009,12 @@ void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
    for(int i=0;i<count;++i)out[i]=activePalette[row[i]];
    return;
   }
-  if(imageRaster_==Raster::Portrait){
-   const auto* row=image_+(y/2)*60;
-   for(int i=0;i<count;++i)out[i]=x+i<80?0:activePalette[row[(x+i-80)/4]];
+  if(portraitRaster(imageRaster_)){
+   const bool native=nativeRaster(imageRaster_),edges=edgeRaster(imageRaster_),half=halfRaster(imageRaster_);
+   const unsigned repeat=native||edges?1:half?4:2;
+   const auto* row=(native||edges)?image_+(edges?EdgeColorBase:0)+(unsigned(y)%NativeStripRows)*PortraitView
+                                  :image_+(y/2)*(PortraitView/repeat);
+   for(int i=0;i<count;++i)out[i]=x+i<int(PortraitPanel)?0:activePalette[row[(x+i-PortraitPanel)/repeat]];
    return;
   }
   if(imageRaster_==Raster::Native){

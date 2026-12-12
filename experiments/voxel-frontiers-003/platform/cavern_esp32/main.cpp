@@ -67,7 +67,7 @@ bool interlaceRequested=false,lastPaused=false;
 int nextField=0,lastField=-1;
 uint32_t fieldCount=0,fieldFailures=0;
 Raster rasterRequested=Raster::Full,lastRaster=Raster::Full;
-bool adaptiveNative=false,adaptiveEdges=false;
+bool adaptiveNative=false,portraitLayout=false;
 uint32_t nativeAborts=0,coalescedAcquisitions=0;
 tangents::cavern_board::InputEdges<tangents::board::TouchSample> inputEdges;
 tangents::cavern_board::NativeDemand nativeDemand;
@@ -75,7 +75,23 @@ bool rasterDirty=false;
 unsigned lastSamples=19200;
 uint32_t conversionUs=0;
 const char* rasterName(Raster value){
- switch(value){case Raster::Noise0:return "noise-even";case Raster::Noise1:return "noise-odd";case Raster::Half:return "half-height";case Raster::Native:return "native";case Raster::HalfEdges:return "edge-half";case Raster::Portrait:return "portrait";default:return "full";}
+ switch(value){case Raster::Noise0:return "noise-even";case Raster::Noise1:return "noise-odd";case Raster::Half:return "half-height";case Raster::Native:return "native";case Raster::HalfEdges:return "edge-half";case Raster::Portrait:return "portrait-full";case Raster::PortraitHalf:return "portrait-half";case Raster::PortraitNative:return "portrait-native";case Raster::PortraitEdges:return "portrait-edges";case Raster::PortraitNoise0:return "portrait-noise-even";case Raster::PortraitNoise1:return "portrait-noise-odd";default:return "full";}
+}
+using Cavern=tangents::cavern::Cavern;
+Raster orient(Raster m){
+ if(!portraitLayout)return m;
+ switch(m){
+  case Raster::Native:return Raster::PortraitNative;
+  case Raster::Half:return Raster::PortraitHalf;
+  case Raster::HalfEdges:return Raster::PortraitEdges;
+  case Raster::Noise0:return Raster::PortraitNoise0;
+  case Raster::Noise1:return Raster::PortraitNoise1;
+  default:return Raster::Portrait;
+ }
+}
+void presentation(char key){
+ inputEdges.recover();adaptiveNative=key=='P'||key=='Y';interlaceRequested=false;nextField=0;rasterDirty=true;
+ rasterRequested=key=='D'?Raster::Noise0:key=='L'?Raster::Half:(key=='N'||adaptiveNative)?Raster::Native:key=='T'?Raster::HalfEdges:Raster::Full;
 }
 constexpr auto evenWindows=tangents::cavern::fieldWindows(0),oddWindows=tangents::cavern::fieldWindows(1);
 uint8_t surfaceMode = strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
@@ -281,7 +297,7 @@ void status() {
   if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-interlace\",\"requested\":%s,\"last_field\":%d,\"fields\":%u,\"pixels\":%u,\"windows\":%u,\"field_failures\":%u}\n",
      interlaceRequested?"true":"false",lastField,unsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions),unsigned(fieldFailures));
   if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-raster\",\"requested\":\"%s\",\"presented\":\"%s\",\"samples\":%u,\"projection_us\":%u,\"conversion_us\":%u,\"submit_us\":%llu,\"dma_wait_us\":%llu,\"spi_ownership_us\":%llu,\"adaptive\":%s,\"native_aborts\":%u,\"coalesced_touch\":%u,\"edge_rays\":%u}\n",
-    rasterName(rasterRequested),rasterName(lastRaster),lastSamples,unsigned(projectionUs),unsigned(conversionUs),
+    rasterName(orient(rasterRequested)),rasterName(lastRaster),lastSamples,unsigned(projectionUs),unsigned(conversionUs),
     (unsigned long long)stats.submit_us,(unsigned long long)stats.wait_us,(unsigned long long)stats.transfer_ownership_us,adaptiveNative?"true":"false",unsigned(nativeAborts),unsigned(coalescedAcquisitions),game->game().edgeRays());
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
@@ -318,11 +334,11 @@ void setup() {
     Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
   }
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
-  Serial.println(crystalRun ? "CRYSTAL RUN 022 / EDGES AND PORTRAIT / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
+  Serial.println(crystalRun ? "CRYSTAL RUN 023 / PORTRAIT 240x160 / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
   Serial.println("R / RANGE: cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; A/B/C/E select Nightwood views");
-  if(crystalRun)Serial.println("Crystal views A/B/C/E/F/G/H; J hybrid; S cruise 12 / W cruise 8; I alternate fields/full; D noise / L 160x60 / N native / P adaptive native / Y adaptive edges / T edge half / U portrait / O full");
+  if(crystalRun)Serial.println("Crystal views A/B/C/E/F/G/H; J hybrid; S cruise 12 / W cruise 8; I alternate fields/full; D subtle noise / L half / N native / P or Y adaptive to full / T edge half / U rotate layout / O full");
   else if(nightwoodLong)Serial.println("6 selects 64; 9 selects 96; F selects far clearing midpoint, G the moonpool");
   if(shapeLab)Serial.println("7 selects 128; H the cut-trunk grove; K cubes / V wedges / M two-triangle cut faces");
   status();
@@ -346,11 +362,9 @@ void loop() {
       range((i+1)%n);
     }else if(c=='0'||c=='1'||c=='2'||c=='3'||c=='5')range(c=='5'?4:unsigned(c-'0'));
     else if(shapeLab&&c=='7')range(7);
-    else if(crystalRun&&c=='I'){inputEdges.recover();adaptiveNative=false;rasterRequested=Raster::Full;interlaceRequested=!interlaceRequested;nextField=0;}
-    else if(crystalRun&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='T'||c=='U'||c=='Y'||c=='O')){
-      inputEdges.recover();adaptiveNative=c=='P'||c=='Y';adaptiveEdges=c=='Y';interlaceRequested=false;nextField=0;
-      rasterRequested=c=='D'?Raster::Noise0:c=='L'?Raster::Half:(c=='N'||c=='P'||c=='Y')?Raster::Native:c=='T'?Raster::HalfEdges:c=='U'?Raster::Portrait:Raster::Full;
-    }
+    else if(crystalRun&&c=='I'&&!portraitLayout){const bool enable=!interlaceRequested;presentation('O');interlaceRequested=enable;}
+    else if(crystalRun&&c=='U'){portraitLayout=!portraitLayout;game->portrait(portraitLayout);inputEdges.recover();interlaceRequested=false;nextField=0;}
+    else if(crystalRun&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='T'||c=='Y'||c=='O'))presentation(c);
     else if(crystalRun&&c=='J')game->geometryMode(3);
     else if(crystalRun&&(c=='S'||c=='W')){game->speed(c=='S'?12.f:8.f);Serial.printf("cruise=%.1f\n",double(game->game().cruiseSpeed()));}
     else if(shapeLab&&c=='H')game->forestView(6);
@@ -377,6 +391,13 @@ void loop() {
     else if (c == 'v') projectionParallelRequested = !projectionParallelRequested;
   }
   inputDispatchUs = micros() - inputStart;
+  if constexpr(crystalRun)if(portraitLayout&&game->takeModeRequest()){
+    const char next=rasterRequested==Raster::Full?'P':adaptiveNative?'N':rasterRequested==Raster::Native?'L':
+      rasterRequested==Raster::Half?'T':rasterRequested==Raster::HalfEdges?'D':'O';
+    presentation(next);
+  }
+  if(portraitLayout)game->portraitMode(adaptiveNative?"AUTO":rasterRequested==Raster::Native?"NATIVE":
+    rasterRequested==Raster::Half?"HALF":rasterRequested==Raster::HalfEdges?"EDGE":rasterRequested==Raster::Noise0?"NOISE":"FULL");
   const uint32_t now = micros(); game->advance(now - lastUs); lastUs = now;
   simulationUs = micros() - now;
   serviceUs = serviceCalls = yieldUs = projectionAcquisitions = 0;
@@ -387,12 +408,12 @@ void loop() {
   const bool fullRefresh=rasterDirty||game->paused()||hudChanged;
   if(fullRefresh)nextField=0;
   const int field=crystalRun&&interlaceRequested&&!fullRefresh?nextField:-1;
-  game->portrait(rasterRequested==Raster::Portrait);
-  Raster raster=fullRefresh&&rasterRequested!=Raster::Portrait?Raster::Full:rasterRequested;
-  if(raster==Raster::Noise0&&nextField)raster=Raster::Noise1;
-  if(adaptiveNative&&raster==Raster::Native&&
-     (nativeDemand.wantsFast(millis(),inputEdges.held())||game->game().pose().speed!=0))raster=adaptiveEdges?Raster::HalfEdges:Raster::Half;
-  nativeDemand.cancelled=false;nativeDemand.armed=adaptiveNative&&raster==Raster::Native;
+  Raster mode=rasterRequested;
+  if(mode==Raster::Noise0)mode=fullRefresh?Raster::Full:nextField?Raster::Noise1:Raster::Noise0;
+  if(adaptiveNative&&mode==Raster::Native&&
+     (nativeDemand.wantsFast(millis(),inputEdges.held())||game->game().pose().speed!=0))mode=Raster::Full;
+  const Raster raster=orient(mode);
+  nativeDemand.cancelled=false;nativeDemand.armed=adaptiveNative&&Cavern::nativeRaster(raster);
   const auto& windows=field==0?evenWindows:oddWindows;
   const bool banded=bandedProjectionRequested||field>=0||raster!=Raster::Full;
   // The same worker handles projection and conversion sequentially, with
@@ -441,9 +462,12 @@ void loop() {
     fail("Display transfer stopped safely");return;
   }
   lastField=field;lastPaused=game->paused();lastRaster=raster;rasterDirty=false;
-  lastSamples=raster==Raster::Native?76800u:raster==Raster::Portrait?7200u:(field>=0||raster!=Raster::Full)?9600u:19200u;lastSamples+=game->game().edgeRays();
+  const bool portrait=Cavern::portraitRaster(raster);
+  lastSamples=Cavern::nativeRaster(raster)?(portrait?38400u:76800u):Cavern::halfRaster(raster)?(portrait?4800u:9600u):
+    Cavern::noiseRaster(raster)?(portrait?7200u:14400u):field>=0?9600u:portrait?9600u:19200u;
+  lastSamples+=game->game().edgeRays();
   if(field>=0){nextField=1-field;++fieldCount;}
-  else if(raster==Raster::Noise0||raster==Raster::Noise1)nextField^=1;
+  else if(Cavern::noiseRaster(raster))nextField^=1;
   else nextField=0;
   lastFlatFaces = flatFacesRequested;
   lastVertexLight = vertexLightRequested; lastSurfaceMode = vertexLightRequested ? surfaceMode : 0; lastCleanView = game->cleanView() && !game->paused();

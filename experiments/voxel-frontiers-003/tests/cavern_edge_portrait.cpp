@@ -5,12 +5,12 @@
 using Raster=Cavern::Raster;
 Image draw(Run& r,Raster m,unsigned quantum=4){
  r.panel.field=-1; Cavern::Projection f;Jobs jobs;FrameStats stats;
- r.session.portrait(m==Raster::Portrait);
+ r.session.portrait(Cavern::portraitRaster(m));
  assert(r.session.beginBandedFrame(f,1,nullptr,nullptr,false,&jobs,true,true,quantum,Cavern::SurfaceReworked,-1,m));
  StripProjection pull(r.session,r.rows);
  assert(r.pipe.present(r.scene,{visions::Palette{}, {}, -1},r.panel,pull,stats));
  assert(stats.transmitted_pixels==76800&&stats.submissions==30&&pull.valid&&r.session.projectionComplete());
- assert(jobs.tasks==(m==Raster::Native?240u:m==Raster::Portrait?120u:60u));
+ assert(jobs.tasks==(Cavern::nativeRaster(m)?240u:Cavern::portraitRaster(m)?120u:60u));
  r.session.endFrame();return r.panel.image;
 }
 void preview(const char* out,const Image& coarse,const Image& edge,const Image& portrait){
@@ -41,25 +41,38 @@ int main(int argc,char** argv){
  const auto other=draw(r,Raster::Portrait);
  assert(other==draw(r,Raster::Portrait,8));
  const auto portraitSteps=r.session.game().frameSteps();
- assert(portraitSteps>0);
- // RGB block geometry: within the 240-wide portrait viewport one source
- // sample covers 2 portrait columns by 4 rows, with a separate 80px panel.
- for(unsigned y=0;y<240;y+=2)for(unsigned x=80;x<320;x+=4){
-  const auto v=other[y*320+x];
-  for(unsigned yy=0;yy<2;++yy)for(unsigned xx=0;xx<4;++xx)
-   assert(other[(y+yy)*320+x+xx]==v);
+ const auto skip=draw(r,Raster::PortraitHalf), sharp=draw(r,Raster::PortraitEdges), exact=draw(r,Raster::PortraitNative);
+ assert(exact==draw(r,Raster::PortraitNative,8));
+ unsigned resolved=0,vertical=0,horizontal=0;
+ for(unsigned y=0;y<240;++y)for(unsigned x=160;x<320;++x){
+  const unsigned i=y*320+x;
+  if(sharp[i]!=skip[i]){assert(sharp[i]==exact[i]);++resolved;}
+  if(y+1<240)horizontal+=exact[i]!=exact[i+320];
+  if(x+1<320)vertical+=exact[i]!=exact[i+1];
+  assert(other[i]==other[(y&~1u)*320+(x&~1u)]);
  }
+ assert(resolved>100&&vertical>100&&horizontal>100);
+ assert(r.session.forestView(0));const auto earlier=draw(r,Raster::Portrait);
+ assert(r.session.forestView(6));const auto noise=draw(r,Raster::PortraitNoise0);
+ for(unsigned y=0;y<240;++y)for(unsigned x=160;x<320;++x){
+  const unsigned i=y*320+x;
+  assert(noise[i]==(Cavern::retainNoise((x-160)/2,y/2,false)?earlier[i]:other[i]));
+ }
+ assert(other==draw(r,Raster::PortraitNoise1));
  auto touch=[&](bool down,int x,int y){r.session.pointer(down,319-y,x);};
  const auto start=r.session.game().pose();
- touch(true,120,150);touch(true,151,97);
+ touch(true,120,110);touch(true,151,67);
  for(int n=0;n<12;++n)r.session.advance(16667);
  assert(r.session.game().pose().speed>0&&r.session.game().pose().heading!=start.heading);
- touch(false,151,97);
- touch(true,190,265);r.session.advance(16667);
- assert(r.session.game().pose().speed==0);touch(false,190,265);
- touch(true,45,260);touch(false,45,260);assert(r.session.paused());
+ touch(false,151,67);
+ touch(true,190,200);r.session.advance(16667);
+ assert(r.session.game().pose().speed==0);touch(false,190,200);
+ touch(true,45,200);touch(false,45,200);assert(r.session.paused());
  draw(r,Raster::Portrait);
- touch(true,45,260);touch(false,45,260);assert(!r.session.paused());
- std::printf("Portrait: 240x240 square + 240x80 controls, %u ray steps; mirrored-axis check, steering, STOP, pause/resume passed\n",portraitSteps);
+ touch(true,45,200);touch(false,45,200);assert(!r.session.paused());
+ touch(true,195,280);touch(false,195,280);assert(r.session.takeModeRequest());
+ assert(!r.session.takeModeRequest());
+ touch(true,115,80);touch(true,195,280);touch(false,195,280);assert(!r.session.takeModeRequest());
+ std::printf("Portrait: 240x160 native, %u full ray steps, %u exact edge refinements; dither complement, steering, STOP, pause/resume and mode tap passed\n",portraitSteps,resolved);
  if(argc>1)preview(argv[1],low,edge,other);
 }

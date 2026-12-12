@@ -1,0 +1,10 @@
+# Crystal Run 023: 240 × 160 portrait-native evaluator
+
+Separate from 022. Same cave, collision/control scheme and saved progress. Boots in full landscape, 40 MHz LCD; no board default or partition changes. Tap the screen to drive as before. On an upright CYD turn the panel counterclockwise for portrait.
+
+- **U** toggles layout and keeps the selected presentation mode. Portrait is a 240-wide by 160-high scene above a 240×160 touch panel. Its bottom-right mode tile cycles **Full → Auto → Native → Half → Edge → Noise**. The press must begin and end inside the tile; world drags crossing it do not switch mode.
+- **O Full**: coherent 160×120 landscape, 120×80 portrait. **P Auto** traces native at rest and drops to coherent Full on input/motion, preserving layout. Existing **Y** buttons are accepted as an alias for that same fallback, not adaptive edges. **N Native**: strict 320×240 landscape or strict 240×160 portrait (38,400 distinct rays), no upscale in the portrait viewport.
+- **L Half** and **T Edge** remain opt-in. Portrait half draws 120×40; Edge selectively traces a bounded number of native-pixel rays at nearby boundaries. **D Noise** updates three-quarters of coarse samples each present; no sample retains two consecutive old values, unlike the previous 50/50 look. The first frame and paused/menu frames redraw coherently. Landscape-only **I** remains the legacy alternate-row field experiment; it is not used as a portrait mode.
+- Serial at 115200, `?` shows requested and last completed presentations and ray counts. For example `UN` toggles into portrait from boot and selects strict native. The 80 MHz lease remains opt-in (8 to qualify, 4 to return to 40).
+
+True native portrait reuses the same eight indexed rows and existing DMA strip ownership. No full-resolution framebuffer or PSRAM requirement. Desktop demo and firmware benchmarks are distinct; any physical board readings appear in a separate evidence record. Keep exact 022 when judging speed and preferred texture. No changes to map authoring, textures, saves, or steering in this build.

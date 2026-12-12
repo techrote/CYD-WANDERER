@@ -27,16 +27,15 @@ int main(){
   assert(a!=b);
   assert(r.session.forestView(0));drawRaster(r,Raster::Full,q);
   assert(r.session.forestView(6));const auto first=drawRaster(r,Raster::Noise0,q);
-  for(unsigned y=0;y<120;++y)for(unsigned i=0;i<80;++i){
-   const unsigned x=Cavern::noiseColumn(i,y,false);
-   assert((x^1)==Cavern::noiseColumn(i,y,true));
+  for(unsigned y=0;y<120;++y)for(unsigned x=0;x<160;++x){
+   const bool retained=Cavern::retainNoise(x,y,false);
+   assert(!retained||!Cavern::retainNoise(x,y,true));
    for(unsigned sub=0;sub<4;++sub){
     const unsigned off=(y*2+(sub>>1))*Width+(x*2+(sub&1));
-    assert(r.panel.image[off]==b[off]);
-    assert(r.panel.image[off^2u]==a[off^2u]);
+    assert(r.panel.image[off]==(retained?a[off]:b[off]));
    }
   }
-  assert(first+drawRaster(r,Raster::Noise1,q)==refSteps&&r.panel.image==b);
+  assert(first<refSteps&&drawRaster(r,Raster::Noise1,q)<refSteps&&r.panel.image==b);
   const auto half=drawRaster(r,Raster::Half,q);
   for(unsigned y=0;y<Height;y+=4)for(unsigned z=1;z<4;++z)
    assert(std::equal(r.panel.image.begin()+y*Width,r.panel.image.begin()+(y+1)*Width,r.panel.image.begin()+(y+z)*Width));

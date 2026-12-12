@@ -56,7 +56,17 @@ public:
  // production mutation for the whole prepare/present lifetime.
  // Caller-owned lifetime, under Session's mutation fence. Only the cursor
  // changes after startProjection; one frame's camera and settings are frozen.
- enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait};
+ enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait,PortraitHalf,PortraitNative,PortraitEdges,PortraitNoise0,PortraitNoise1};
+ static constexpr unsigned PortraitView=160, PortraitPanel=Width-PortraitView;
+ static constexpr bool portraitRaster(Raster r){return r>=Raster::Portrait;}
+ static constexpr bool nativeRaster(Raster r){return r==Raster::Native||r==Raster::PortraitNative;}
+ static constexpr bool halfRaster(Raster r){return r==Raster::Half||r==Raster::HalfEdges||r==Raster::PortraitHalf||r==Raster::PortraitEdges;}
+ static constexpr bool edgeRaster(Raster r){return r==Raster::HalfEdges||r==Raster::PortraitEdges;}
+ static constexpr bool noiseRaster(Raster r){return r==Raster::Noise0||r==Raster::Noise1||r==Raster::PortraitNoise0||r==Raster::PortraitNoise1;}
+ static constexpr bool retainNoise(unsigned x,unsigned y,bool phase){
+  // Skip one in each group of four. Phases use disjoint positions.
+  return x%4==((noiseColumn(x/4,y,false)&1u)^((y+(x/4))&1u))+(phase?2u:0u);
+ }
  static constexpr unsigned NativeStripRows=8;
  static constexpr unsigned EdgeBudget=8*Height;
  static constexpr unsigned EdgeWitnessRows=16,HalfBytes=160*60,EdgeWitnessBase=HalfBytes,EdgeColorBase=EdgeWitnessBase+EdgeWitnessRows*160*2;
@@ -84,15 +94,15 @@ public:
   unsigned readyRows()const{return next_;}
   unsigned throughDisplay(unsigned end)const{
    const auto rows=(end+repeat_-1)/repeat_;
-   return raster_==Raster::HalfEdges?(rows<height_?rows+1:height_):rows;
+   return edgeRaster(raster_)?(rows<height_?rows+1:height_):rows;
   }
-  bool displayComplete()const{return next_==height_&&(raster_!=Raster::HalfEdges||edgeNext_==Height);}
+  bool displayComplete()const{return next_==height_&&(!edgeRaster(raster_)||edgeNext_==Height);}
   unsigned height()const{return height_;}
   bool readyDisplayRow(unsigned y)const{
    const unsigned row=y/repeat_;
    return row<next_&&(field_<0||unsigned(field_)==(row&1u))&&
-      (raster_!=Raster::Native||next_-row<=NativeStripRows)&&
-      (raster_!=Raster::HalfEdges||(y<edgeNext_&&edgeNext_-y<=NativeStripRows));
+      (!nativeRaster(raster_)||next_-row<=NativeStripRows)&&
+      (!edgeRaster(raster_)||(y<edgeNext_&&edgeNext_-y<=NativeStripRows));
   }
  };
  void startProjection(Projection&,float,void (*)(void*),void*,bool,visions::ComputeExecutor*,bool,bool,unsigned,uint8_t surface=SurfaceNone,int field=-1,Raster raster=Raster::Full);
