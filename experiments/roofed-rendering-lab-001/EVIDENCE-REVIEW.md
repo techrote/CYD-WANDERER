@@ -36,6 +36,12 @@ sessions are not a clean A/B. The scalar record's roughly 435–437 ms completio
 intervals are sparse presents, not optical FPS or a moving-route guarantee.
 Source: [physical native record](https://github.com/techrote/CYD-WANDERER/blob/e9c9f45b07d10bc32d5d0d95e6067de0f0896fdd/experiments/voxel-frontiers-003/evidence/com9-native-dda-023/2026-12-12T0245Z/COM9.md).
 
+The older 019 “full frames” entry below means a complete update of its
+**160×120 internal raster**, as declared by `RenderWidth`/`RenderHeight` at
+source `a520dca4b557bf50dd44d850d75056fd7c9d475e`. It is not the lab's 76,800-ray
+native output. Its alternate-field cadence is also a separate temporal metric.
+Those rates must not share an unlabeled native-320×240 FPS chart.
+
 ## Earlier paths and why they are not repeated
 
 | Source / path | Evidence reviewed | Consequence for this lab |

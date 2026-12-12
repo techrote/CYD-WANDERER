@@ -14,8 +14,8 @@ Neither hash describes a newly rebuilt control.
 
 ## Comparison order
 
-Begin with the **new native scalar control and the exact empty-prefix image**
-for the same scene. They exercise one narrow rendering change while preserving
+Begin with the **new Crystal native scalar control and the exact empty-prefix image**.
+They exercise one narrow rendering change while preserving
 the first-hit and RGB565 contract. The mesh is the second comparison: it has a
 different raster/depth presentation and must be judged visually as well as by
 timing. The wire-palette image is a separate optional third comparison against
@@ -25,6 +25,12 @@ The final recommendation may reject a candidate as a speed winner even while
 retaining its runnable research example. Host gains are not expected board
 percentages. The previous 59.15% host projection reduction corresponded to only
 3.78% in the supplied stationary COM9 comparison.
+
+The current empty-prefix host result is modestly lower only in Crystal's
+median; Atlas and plain Longwood regress. Their images remain reproducible
+negative comparisons, not recommended replacements. Atlas mesh is a useful
+separate visual/device experiment: its serial host cohort improves, while the
+equally joined cohort does not establish a speed or consistency win.
 
 ## Start from recorded settings
 
@@ -42,14 +48,25 @@ completed present:
 | Jobs and strips | Four projection rows per job; eight display rows per strip |
 | Temporal fields | `last_field: -1`; adaptive presentation off |
 | HUD | HUDless first; repeat selected poses with HUD on |
-| Movement | Original collision and speed 8, then a separately recorded speed 12 route |
+| Movement | Original collision; cruise setting 8, then a separately recorded cruise-12 route. Record actual pose speed independently. |
 
 The mesh may use the projection worker only for its joined shading phase; its
 actual job count and join time must be read from the completed-frame telemetry.
 The renderer's requested toggle is not proof that a worker was used.
 
-On a fresh lab Crystal image, `4NJW6A` selects 40 MHz, native, hybrid, speed 8,
-range 64 and spawn. `?` prints status. These are selection commands, not a
+| Comparison | Control projection | Mesh projection/shading | RGB565 row worker |
+| --- | --- | --- | --- |
+| Default equally joined | `projection_parallel_requested: true`, actual jobs present | Joined-mesh image, request true, `mesh_projection_worker_count: 1` on active frames | Same requested and observed state in both arms |
+| Serial backend comparison | Request false, actual projection jobs zero | Serial-mesh image, `mesh_projection_worker_count: 0` | Same state in both arms; this is separate from projection |
+
+Inspect `?` before toggling `v` (projection) or `t` (row conversion). Do not
+compare a serial control with a joined candidate and describe it as a matched
+backend speedup. Count scalar fallbacks separately from active mesh frames.
+
+On a fresh lab Crystal image, `4NJW6A` selects 40 MHz, native, hybrid, cruise 8,
+range 64 and the stationary spawn pose. Selecting `A` resets actual pose speed
+to zero; `W` selects cruise speed and does not start movement. `?` prints status.
+These are selection commands, not a
 timing capture by themselves. The lowercase lighting/cache/worker keys toggle
 state, so inspect status before using them; do not blindly send a toggle string.
 The retained original rollback boots a different presentation and requires its

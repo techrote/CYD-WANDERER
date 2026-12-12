@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "status": "Draft/HOLD",
+  "lane_archives": [
+    {
+      "lane": "exact",
+      "filename": "rooflab001-lane-a-host-evidence.zip",
+      "bytes": 3433434,
+      "sha256": "238dfe304d34ad6cd7781fd9ee6d8382529a187685c2533f1c05cb22543474a0",
+      "members": 241,
+      "public_evidence": {
+        "sha": "db00d4aeb81c4dd968f9c4190cead898efa8349c",
+        "tree": "d595aaa1d293d76be6f7fd1cdf6761a85c4726db",
+        "local": "d91780365bd9608b160f417005ebcb47da93ff26",
+        "branch": "research/roofed-lab001-exact"
+      },
+      "checks": [
+        "SHA-256",
+        "ZIP CRC",
+        "unique member names"
+      ]
+    },
+    {
+      "lane": "mesh",
+      "filename": "roofed-lab001-lane-b-evidence.zip",
+      "bytes": 20403096,
+      "sha256": "ef8ed7f0396ad18b64ea0449e1329c075a7ffd94c7767255b037c4242f9a52a6",
+      "members": 6199,
+      "public_evidence": {
+        "sha": "9079bdd6fe2132716f0a0508b9d0c418a335b1a6",
+        "tree": "41c1d235f339a8839e3f71876cb039a845c0db99",
+        "local": "a6aa72ff553ee7dd34cb918192d52570a015d6aa",
+        "branch": "research/roofed-lab001-mesh"
+      },
+      "checks": [
+        "SHA-256",
+        "ZIP CRC",
+        "unique member names"
+      ]
+    },
+    {
+      "lane": "wire",
+      "filename": "Roofed-Lab001-C-Host-and-Target-Evidence.zip",
+      "bytes": 46545314,
+      "sha256": "1793a97c13bfa29f1b5c50c1ddc0880b79b3b5c3a22ba61e069baa77610f3802",
+      "members": 450,
+      "public_evidence": {
+        "sha": "fa052afc520bfeab8e1dcceab66aea7344995ee5",
+        "tree": "e2f7c2dc3c8cce30a4ed742cf00c88c71a079133",
+        "local": "965931ec54e0f13a815b500d27d0a644156302af",
+        "branch": "research/roofed-lab001-transport"
+      },
+      "checks": [
+        "SHA-256",
+        "ZIP CRC",
+        "unique member names"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "filename": "CYD-Roofed-Lab001-Atlas-Overlap-Comparison.png",
+      "bytes": 22207,
+      "sha256": "a7e3275f157805c6b0c99b2ae5c670ef9b043e4c59817a2d3e7d6126cc8f5ba9"
+    },
+    {
+      "filename": "CYD-Roofed-Lab001-Crystal-Boundary-Comparison.png",
+      "bytes": 55119,
+      "sha256": "8778034a9c984384f69e458da337c09572b6d64d5b3f9af044b85661276b123e"
+    },
+    {
+      "filename": "CYD-Roofed-Lab001-Exact-Host-Results.manifest.json",
+      "bytes": 453,
+      "sha256": "01a936a1e9603d025774f7be9fc95a2bcd120f8ea4f66af3e7f99a82de40f408"
+    },
+    {
+      "filename": "CYD-Roofed-Lab001-Exact-Host-Results.png",
+      "bytes": 235927,
+      "sha256": "2f37abd3d3b5b1239b2abbd9f351dc6a6c9e71aa0310e7041d1e68a2cc2f6de1"
+    },
+    {
+      "filename": "CYD-Roofed-Lab001-Visual-Review.html",
+      "bytes": 4338631,
+      "sha256": "c3c83ca67d23ddc0ccaaa1fff64f405c1450760d6bcb2932495e434261ca0dac"
+    },
+    {
+      "filename": "CYD-Roofed-Lab001-Visual-Review.manifest.json",
+      "bytes": 21488,
+      "sha256": "35a14ea35c26a7efb3bd3c12bbb37a4801789be557095b95f3f334038c24e3ab"
+    }
+  ],
+  "note": "The later complete test-kit ZIP has its own separate manifest. No self-referential archive digest is asserted here."
+}

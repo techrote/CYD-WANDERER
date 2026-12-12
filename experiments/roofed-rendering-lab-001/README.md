@@ -12,7 +12,7 @@ it does not make every experimental backend part of one firmware.
 | --- | --- | --- |
 | A | Conservative empty-region traversal removes actual cell work | Exact only after full output and first-hit comparison |
 | B | Explicit surfaces and strip depth remove volume traversal | Different numerical rasterization; differences measured, never presumed exact |
-| C | Bounded display ownership scheduling makes useful overlap | Exact presentation order required; transport timing needs hardware |
+| C | Wire-order palettes remove a dedicated byte-swap pass | Exact wire bytes and ownership required; transport timing needs hardware |
 
 Read [BENCHMARK-CONTRACT.md](BENCHMARK-CONTRACT.md) before comparing results.
 The existing scalar DDA's much larger host gain did not transfer to the board:
@@ -33,3 +33,23 @@ desktop ratios into ESP32 FPS.
 fair Nightwood/Atlas comparisons. It changes no ordinary target and is applied to
 both reference and contender in that comparison. Newly built lab controls are
 not the historically flashed rollback binary.
+
+## Reading the completed investigation
+
+The source/build pins are recorded in [SOURCE-PINS.json](SOURCE-PINS.json), and
+the evidence-only successor commits in [EVIDENCE-PINS.json](EVIDENCE-PINS.json).
+The independent branches contain the actual implementations; this branch does
+not combine their backends into one firmware. Read the current result before
+older checkpoint notes:
+
+- [Director's results and recommendation](RESULTS.md).
+- [Thirteen isolated target apps and exact build matrix](BUILD-MATRIX.md).
+- [Historical authentication and rejected predecessors](EVIDENCE-REVIEW.md).
+- [Frozen workload and measurement contract](BENCHMARK-CONTRACT.md).
+- [Later owner comparison procedure](OWNER-EVALUATION.md).
+
+**The mandatory bounded-wait gate remains unsatisfied.** The inherited display
+touch and worker code has foreground waits without a fault deadline. Normal-path
+ownership tests, valid ESP32 app images and source custody do not close that
+gate. The result is a set of isolated Draft/HOLD research comparisons, not a
+promoted firmware or a measured device-performance winner. No board was used.

@@ -51,6 +51,13 @@ def main():
     p.add_argument("--candidate",type=Path,required=True)
     p.add_argument("--worst-reference",type=Path,required=True)
     p.add_argument("--worst-candidate",type=Path,required=True)
+    p.add_argument("--max-depth-reference",type=Path,required=True)
+    p.add_argument("--max-depth-candidate",type=Path,required=True)
+    p.add_argument("--benchmark-reference",type=Path,required=True)
+    p.add_argument("--benchmark-candidate",type=Path,required=True)
+    p.add_argument("--atlas-captures",type=Path,required=True)
+    p.add_argument("--atlas-benchmark-reference",type=Path,required=True)
+    p.add_argument("--atlas-benchmark-candidate",type=Path,required=True)
     p.add_argument("--video",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
     args=p.parse_args()
@@ -63,27 +70,86 @@ def main():
             if ra[key] != rb[key]:raise ValueError("Unregistered pair: "+key)
         metadata={key:ra.get(key) for key in ("case","scene","fixture","geometry","range","hud","ticks")}
         cases.append(pair(a,b,metadata,ra['name']))
-    wa,wr,war=read_frames(args.worst_reference)
-    wb,wbr,wbrc=read_frames(args.worst_candidate)
-    if len(wa)!=1 or len(wb)!=1:raise ValueError("Worst-pose capture must contain one frame")
-    cases.append(pair(wa[0],wb[0],{"case":734,"note":"Exact yaw pi/4 silhouette stress; 217 hit metadata differences, 56 depth differences above0.0005cell, maximum7.19963cells in this pose."},"Worst yaw: case734"))
-    # Raw pair verification is independent of preview colour expansion.
-    if cases[-1]['changed'] != 307:raise ValueError("Unexpected worst-pose registered RGB result")
-    sources={"reference":ar,"candidate":br,"worst_reference":war,"worst_candidate":wbrc,
+    benchmark_reference={int(r['case']):r for r in csv.DictReader(args.benchmark_reference.open())}
+    benchmark_candidate={int(r['case']):r for r in csv.DictReader(args.benchmark_candidate.open())}
+    stress_sources={}
+    for name, ref_folder, candidate_folder, number, changed, note in (
+        ('worst_yaw',args.worst_reference,args.worst_candidate,734,307,
+         'Yaw pi/4 silhouette stress: 217 hit metadata differences. The depth audit below compares actual selected surfaces.'),
+        ('max_depth',args.max_depth_reference,args.max_depth_candidate,800,7,
+         'Maximum campaign depth difference, on the original high-speed route after 90 setup ticks. The camera, state, save, RGB and selected-hit hashes match benchmark case 800.')
+    ):
+        wa,wr,war=read_frames(ref_folder)
+        wb,wbr,wbrc=read_frames(candidate_folder)
+        if len(wa)!=1 or len(wb)!=1:raise ValueError('Stress capture must contain one frame')
+        for key in ('state_hash','scene_hash','save_hash','x','feet','z','heading','pitch','speed'):
+            if wr[0][key]!=wbr[0][key]:raise ValueError('Unregistered stress pair: '+key)
+        registration=json.loads((candidate_folder/'benchmark-registration.json').read_text())
+        for arm,row,benchmark in (('reference',wr[0],benchmark_reference[number]),('mesh',wbr[0],benchmark_candidate[number])):
+            proof=registration[arm]
+            if proof['benchmark_case']!=number or not all(proof['field_equality'].values()):
+                raise ValueError('Stress capture does not match benchmark')
+            for capture_key,benchmark_key in (('state_hash','state'),('scene_hash','scene_hash'),('save_hash','save_hash'),
+                                               ('rgb_hash','rgb_hash'),('tick','ticks'),('actual_hit_hash','actual_hit_hash'),('oracle_hit_hash','oracle_hit_hash')):
+                if row[capture_key]!=benchmark[benchmark_key]:
+                    raise ValueError('Independent stress registration failed: '+capture_key)
+        metadata={'case':number,'note':note,'pose':{k:wr[0][k] for k in ('x','feet','z','heading','pitch','speed')},
+                  'state_hash':wr[0]['state_hash'],'scene_hash':wr[0]['scene_hash'],'save_hash':wr[0]['save_hash']}
+        item=pair(wa[0],wb[0],metadata,'Worst yaw: case 734' if number==734 else 'Maximum depth error: case 800')
+        if item['changed']!=changed:raise ValueError('Unexpected registered RGB result')
+        da=np.fromfile(ref_folder/'depth.f32',dtype='<f4').reshape(240,320)
+        db=np.fromfile(candidate_folder/'depth.f32',dtype='<f4').reshape(240,320)
+        if not np.isfinite(da).all() or not np.isfinite(db).all():raise ValueError('Nonfinite depth capture')
+        depth_delta=np.abs(da-db)
+        metadata['depth_changed_above_0_0005_cell']=int((depth_delta>.0005).sum())
+        metadata['maximum_depth_difference_cells']=float(depth_delta.max())
+        grey=lambda d:np.repeat(np.clip(d*255/128,0,255).astype(np.uint8)[...,None],3,axis=-1)
+        depth_mask=np.zeros((240,320,3),dtype=np.uint8);depth_mask[depth_delta>.0005]=(255,45,193)
+        item['depth_panel']=png(np.concatenate((grey(da),grey(db),depth_mask),axis=1))
+        cases.append(item)
+        stress_sources[name]={'reference':war,'candidate':wbrc,'benchmark_registration':registration,
+                             'reference_depth_sha256':digest((ref_folder/'depth.f32').read_bytes()),
+                             'candidate_depth_sha256':digest((candidate_folder/'depth.f32').read_bytes())}
+    atlas_reference={int(r['case']):r for r in csv.DictReader(args.atlas_benchmark_reference.open())}
+    atlas_candidate={int(r['case']):r for r in csv.DictReader(args.atlas_benchmark_candidate.open())}
+    atlas_sources={}
+    for number,label,expected in ((18,'spawn',0),(66,'upper overlap',0),(138,'steep pitch',0),(182,'yaw boundary',58)):
+        aa,arr,aar=read_frames(args.atlas_captures/f'case-{number:03d}-original')
+        ab,abr,abrp=read_frames(args.atlas_captures/f'case-{number:03d}-mesh')
+        if len(aa)!=1 or len(ab)!=1:raise ValueError('Atlas capture must contain one frame')
+        for row,benchmark in ((arr[0],atlas_reference[number]),(abr[0],atlas_candidate[number])):
+            for key in ('case','name','scene','fixture','geometry','range','hud','ticks','state','scene_hash','save_hash','rgb_hash','actual_hit_hash','oracle_hit_hash'):
+                if row[key]!=benchmark[key]:raise ValueError('Atlas benchmark registration failed: '+key)
+        for key in ('case','name','scene','fixture','geometry','range','hud','ticks','state','scene_hash','save_hash'):
+            if arr[0][key]!=abr[0][key]:raise ValueError('Unregistered Atlas pair: '+key)
+        row=atlas_candidate[number]
+        metadata={key:row[key] for key in ('case','scene','fixture','geometry','range','hud','ticks')}
+        metadata.update({'hit_metadata_differences':int(row['hit_mismatches']),
+                         'maximum_depth_difference_cells':float(row['max_depth_error']),
+                         'note':'Actual Roofed Atlas scene; both capture arms join the frozen full Atlas benchmark.'})
+        item=pair(aa[0],ab[0],metadata,f'Atlas {label}: case {number}')
+        if item['changed']!=expected:raise ValueError('Unexpected Atlas RGB result')
+        cases.append(item);atlas_sources[str(number)]={'reference':aar,'candidate':abrp}
+    sources={"reference":ar,"candidate":br,"stress_captures":stress_sources,"atlas_captures":atlas_sources,
+             "full_benchmark_reference_csv_sha256":digest(args.benchmark_reference.read_bytes()),
+             "full_benchmark_candidate_csv_sha256":digest(args.benchmark_candidate.read_bytes()),
+             "atlas_benchmark_reference_csv_sha256":digest(args.atlas_benchmark_reference.read_bytes()),
+             "atlas_benchmark_candidate_csv_sha256":digest(args.atlas_benchmark_candidate.read_bytes()),
              "video_sha256":digest(args.video.read_bytes()),
              "candidate_capture_equivalent_public_source":"c62a30a70f0056e81139533f0137b473a11d7735",
+             "final_joined_source_with_qualified_equal_output":"f0a900e203e4637c278364235f9fdef39a9852ea",
              "capture_kind":"Host output, fresh native RGB565, no board/emulator FPS claim",
-             "video_playback":"10frames/s illustrative playback; not rendering performance"}
+             "video_playback":"10 frames/s illustrative playback; not rendering performance"}
     data=json.dumps({"cases":cases,"sources":sources},separators=(',',':')).replace('</','<\\/')
     video="data:video/mp4;base64,"+base64.b64encode(args.video.read_bytes()).decode()
     html=HTML.replace("__DATA__",data).replace("__VIDEO__",video)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(html)
     (args.out.with_suffix('.manifest.json')).write_text(json.dumps({"sources":sources,
-        "cases":[{k:v for k,v in c.items() if k not in ('reference','candidate','difference')} for c in cases],
+        "cases":[{k:v for k,v in c.items() if k not in ('reference','candidate','difference','depth_panel')} for c in cases],
         "viewer_sha256":digest(html.encode()),"physical_operations":[]},indent=2)+"\n")
     print(json.dumps({"cases":len(cases),"viewer_bytes":args.out.stat().st_size,
-                      "worst_changed_pixels":cases[-1]['changed'],"physical_run":False}))
+                      "worst_rgb_changed_pixels":max(c['changed'] for c in cases),"physical_run":False}))
 
 HTML = r'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -99,6 +165,7 @@ select,button{font:inherit;border:1px solid #405461;border-radius:6px;padding:9p
 .labels{display:flex;justify-content:space-between;color:#a8c1d3;font-size:13px;margin:6px 0}input[type=range]{width:100%;accent-color:#73d8e3}aside{background:#13202c;border:1px solid #304756;border-radius:9px;padding:16px}aside p{margin:.4em 0}
 .number{font-size:30px;color:#7dd8ea;font-weight:650}.small{font-size:13px;color:#adc0cf}.metadata{font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap;color:#becbd6}video{width:100%;background:#000;border:1px solid #304756}
 details{margin:18px 0;padding:12px;border:1px solid #304756;border-radius:7px}summary{cursor:pointer;color:#9ee1ec}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.fact{padding:16px;background:#13202c;border-radius:7px}.fact strong{display:block;color:#a4e4ec}
+.depth-panel{width:100%;image-rendering:pixelated;border:1px solid #304756}.depth-labels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;color:#adc0cf;text-align:center}
 @media(max-width:720px){body{padding:16px}.stage,.facts{grid-template-columns:1fr}aside{margin-top:0}}
 </style>
 <header><div class="eyebrow">CYD-WANDERER · ROOFED RENDERING LAB 001 · DRAFT / HOLD</div>
@@ -108,16 +175,17 @@ details{margin:18px 0;padding:12px;border:1px solid #304756;border-radius:7px}su
 <div class="controls" id="modes"><button data-mode="wipe" aria-pressed="true">Wipe</button><button data-mode="reference" aria-pressed="false">Reference</button><button data-mode="candidate" aria-pressed="false">Mesh</button><button data-mode="difference" aria-pressed="false">Differences</button></div>
 <section class="stage"><div><div class="viewport"><img id="back" alt="Original DDA reference"><img id="front" class="front" alt="Independent mesh comparison"><div id="divider" class="divider"></div></div><div class="labels"><span id="leftLabel">Mesh</span><span id="rightLabel">Original DDA</span></div><label class="small" for="wipe">Move the registered comparison boundary</label><input id="wipe" type="range" min="0" max="100" value="50"></div>
 <aside><div class="small">Changed RGB565 samples</div><div class="number" id="count"></div><p id="fraction"></p><p class="small" id="channel"></p><p class="small">Magenta marks every unequal native sample. Black means equality. Display scaling uses nearest pixels.</p><hr><div id="metadata" class="metadata"></div></aside></section>
-<div class="facts"><div class="fact"><strong>Roofs and overlap</strong><span class="small">Select stacked lower/upper views. Both visible passages must survive pitch and occlusion.</span></div><div class="fact"><strong>Diagonal stress</strong><span class="small">The last pose has307 differing pixels and a much larger depth counterexample along a silhouette.</span></div><div class="fact"><strong>Motion</strong><span class="small">The walkthrough uses the original tick/collision rules, followed by a stationary hold.</span></div></div>
-<h2>Registered moving sequence</h2><p>Left: DDA reference. Centre: mesh. Right: unequal pixels. The encoded10fps playback is illustrative. It is independent of the measured render time and does not imply a playable device frame rate.</p>
+<section id="depthSection" hidden><h2>Recorded depth counterexample</h2><p class="small">Reference and mesh use the same fixed 0–128-cell greyscale. Magenta marks depth differences above 0.0005 cell. These are selected-hit depths, not inferred from image colour.</p><div class="depth-labels"><span>Reference depth</span><span>Mesh depth</span><span>Depth differences</span></div><img id="depthPanel" class="depth-panel" alt="Registered reference depth, mesh depth and depth differences"></section>
+<div class="facts"><div class="fact"><strong>Roofs and overlap</strong><span class="small">Select the real Atlas upper and steep views, or the separately labelled stacked fixture. Both visible passages must survive pitch and occlusion.</span></div><div class="fact"><strong>Diagonal stress</strong><span class="small">Case 734 has 307 differing pixels. Case 800 has only seven, yet its largest depth difference is 22.44 cells.</span></div><div class="fact"><strong>Motion</strong><span class="small">The walkthrough uses the original tick/collision rules, followed by a stationary hold.</span></div></div>
+<h2>Registered moving sequence</h2><p>Left: DDA reference. Centre: mesh. Right: unequal pixels. The encoded 10 fps playback is illustrative. It is independent of the measured render time and does not imply a playable device frame rate.</p>
 <video controls preload="metadata"><source src="__VIDEO__" type="video/mp4"></video>
-<details><summary>Source and dataset custody</summary><p>The captured guarded mesh and its later cached/strip optimization have equal RGB565 output in the recorded comparison. The serial checkpoint is <a href="https://github.com/techrote/CYD-WANDERER/commit/c62a30a70f0056e81139533f0137b473a11d7735">c62a30a70f0056e81139533f0137b473a11d7735</a>. See the final report for the separate joined-shading source, qualification, firmware hashes and limitations.</p><pre id="sources" class="metadata"></pre></details>
+<details><summary>Source and dataset custody</summary><p>The captured guarded mesh and its later cached/strip optimization have equal RGB565 output in the recorded comparison. The serial checkpoint is <a href="https://github.com/techrote/CYD-WANDERER/commit/c62a30a70f0056e81139533f0137b473a11d7735">c62a30a</a>; the final source with independently qualified serial/joined output is <a href="https://github.com/techrote/CYD-WANDERER/commit/f0a900e203e4637c278364235f9fdef39a9852ea">f0a900e</a>. See the final report for qualification, firmware hashes and limitations.</p><pre id="sources" class="metadata"></pre></details>
 <footer class="small">No hardware access, flash, release promotion or mainline merge. The inherited unbounded driver/worker waits remain an unresolved mandatory HOLD gate.</footer>
 <script type="application/json" id="dataset">__DATA__</script>
 <script>
 'use strict';const data=JSON.parse(document.getElementById('dataset').textContent),byId=id=>document.getElementById(id),pose=byId('pose');let mode='wipe';
 data.cases.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.name;pose.append(o)});
-function update(){const c=data.cases[Number(pose.value)];byId('back').src=c.reference;byId('front').src=mode==='difference'?c.difference:c.candidate;byId('front').style.display=mode==='reference'?'none':'block';byId('front').style.clipPath=mode==='wipe'?`inset(0 ${100-Number(byId('wipe').value)}% 0 0)`:'none';byId('divider').style.display=mode==='wipe'?'block':'none';byId('divider').style.left=byId('wipe').value+'%';byId('wipe').disabled=mode!=='wipe';byId('leftLabel').textContent=mode==='reference'?'Original DDA':mode==='difference'?'Unequal samples':mode==='candidate'?'Mesh':'Mesh';byId('rightLabel').textContent=mode==='wipe'?'Original DDA':'';byId('count').textContent=c.changed.toLocaleString()+' / 76,800';byId('fraction').textContent=(100*c.changed/76800).toFixed(4)+'% of this frame';byId('channel').textContent='Largest expanded 8-bit channel difference: '+c.max_channel_error_8bit;byId('metadata').textContent=JSON.stringify(c.metadata,null,2);document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));}
+function update(){const c=data.cases[Number(pose.value)];byId('back').src=c.reference;byId('front').src=mode==='difference'?c.difference:c.candidate;byId('front').style.display=mode==='reference'?'none':'block';byId('front').style.clipPath=mode==='wipe'?`inset(0 ${100-Number(byId('wipe').value)}% 0 0)`:'none';byId('divider').style.display=mode==='wipe'?'block':'none';byId('divider').style.left=byId('wipe').value+'%';byId('wipe').disabled=mode!=='wipe';byId('leftLabel').textContent=mode==='reference'?'Original DDA':mode==='difference'?'Unequal samples':mode==='candidate'?'Mesh':'Mesh';byId('rightLabel').textContent=mode==='wipe'?'Original DDA':'';byId('count').textContent=c.changed.toLocaleString()+' / 76,800';byId('fraction').textContent=(100*c.changed/76800).toFixed(4)+'% of this frame';byId('channel').textContent='Largest expanded 8-bit channel difference: '+c.max_channel_error_8bit;byId('metadata').textContent=JSON.stringify(c.metadata,null,2);byId('depthSection').hidden=!c.depth_panel;if(c.depth_panel)byId('depthPanel').src=c.depth_panel;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));}
 pose.addEventListener('change',update);byId('wipe').addEventListener('input',update);byId('previous').onclick=()=>{pose.value=(Number(pose.value)+data.cases.length-1)%data.cases.length;update()};byId('next').onclick=()=>{pose.value=(Number(pose.value)+1)%data.cases.length;update()};document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;update()});byId('sources').textContent=JSON.stringify(data.sources,null,2);update();
 </script></html>'''
 

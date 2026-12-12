@@ -1,11 +1,24 @@
 {
+  "result": "PASS",
+  "registered_cases": 22,
+  "crystal_and_stacked_cases": 18,
+  "real_atlas_cases": 4,
+  "worst_rgb_case": {
+    "case": 734,
+    "changed": 307
+  },
+  "maximum_depth_case": {
+    "case": 800,
+    "changed": 7
+  },
+  "atlas_boundary_case": {
+    "case": 182,
+    "changed": 58
+  },
   "javascript_syntax": "PASS",
-  "registered_native_cases": 17,
-  "worst_changed_pixels": 307,
-  "selector_and_wipe_document_model": "PASS",
-  "external_scripts": 0,
-  "video_embedded": true,
-  "browser_render": "NOT RUN: Playwright browser executable absent; system Chromium wrapper also lacks its executable.",
-  "visual_inspection": "Native registered PNG contact sheets were inspected separately.",
-  "physical_operations": []
+  "document_model_controls": "PASS",
+  "browser_render": "NOT RUN: installed Chromium executables unavailable",
+  "pixel_figures": "Native Crystal/depth and Atlas contact sheets visually inspected",
+  "viewer_sha256": "c3c83ca67d23ddc0ccaaa1fff64f405c1450760d6bcb2932495e434261ca0dac",
+  "physical_run": false
 }

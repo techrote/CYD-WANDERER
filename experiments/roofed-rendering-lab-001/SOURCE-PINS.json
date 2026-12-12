@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "status": "Draft/HOLD",
+  "repository": "techrote/CYD-WANDERER",
+  "physical_run": false,
+  "emulator_used": false,
+  "base": {
+    "sha": "1e579c617395fd44cb869ee819696d10527cc40b",
+    "tree": "a215e9aebfa58949dc43dae8d41bc7bcd1a9c715"
+  },
+  "build_sources": {
+    "control": {
+      "sha": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "tree": "abb117db31465573ab4dae6d48a76bd412d476e7",
+      "local": "bcaebc8993778ffb60d7d4da6950c6ba1ee28675",
+      "branch": "research/roofed-rendering-alternatives-001"
+    },
+    "exact": {
+      "sha": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+      "tree": "50991902c508d845012bf085b117b309df6a78c0",
+      "local": "c89986dbcf1cec875cba614bd45cd2cc1b919dcb",
+      "branch": "research/roofed-lab001-exact"
+    },
+    "mesh": {
+      "sha": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "tree": "1c2f28ce777e59a160a2d5cdf1b0b24b9753673e",
+      "local": "0b3b1a9d65dd578a98b84fd925ce6f0a5e2f162c",
+      "branch": "research/roofed-lab001-mesh"
+    },
+    "wire": {
+      "sha": "e0533435150362255e721330062f19efa1e47e6b",
+      "tree": "0e1342a58d25ee125e94103722653c24dafe169f",
+      "local": "9c59a21bc7f6d150c5ebf8f2b0e3f4aab38615ae",
+      "branch": "research/roofed-lab001-transport"
+    }
+  },
+  "preserved_serial_mesh": {
+    "sha": "c62a30a70f0056e81139533f0137b473a11d7735",
+    "tree": "c0ff779757f185429b3b6c4c3fbdd7869bc210ea"
+  },
+  "note": "Builds use these immutable public commits. Subsequent evidence-only branch commits do not silently change the packaged source. Each package records its own source/tree/app/ELF fingerprints."
+}
