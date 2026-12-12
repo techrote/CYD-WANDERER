@@ -1,0 +1,11 @@
+{
+  "javascript_syntax": "PASS",
+  "registered_native_cases": 17,
+  "worst_changed_pixels": 307,
+  "selector_and_wipe_document_model": "PASS",
+  "external_scripts": 0,
+  "video_embedded": true,
+  "browser_render": "NOT RUN: Playwright browser executable absent; system Chromium wrapper also lacks its executable.",
+  "visual_inspection": "Native registered PNG contact sheets were inspected separately.",
+  "physical_operations": []
+}
