@@ -1,0 +1,36 @@
+name: Roofed lab 002 — final balanced triad and product evidence
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-final-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  final-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preserve final runs, original ZIPs and target identities
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python experiments/roofed-rendering-lab-002/collect_evidence.py --group final --out build/evidence-final
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-retained-final-${{ github.sha }}
+          path: build/evidence-final
+          compression-level: 0
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-verified-index-final-${{ github.sha }}
+          path: |
+            build/evidence-final/verified-index.json
+            build/evidence-final/READ-ME.txt
+          retention-days: 90
