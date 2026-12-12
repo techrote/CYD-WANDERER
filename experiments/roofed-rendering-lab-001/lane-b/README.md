@@ -44,3 +44,39 @@ The first fixed-point rasterizer had real T-junction holes despite modest RGB di
 A continuous 96-frame route uses the original 60 Hz tick/collision code, six ticks per captured frame. It crosses the branch junction, reaches pitch -0.6/+0.6 and records two collision events. Source and candidate motion/scene/save hashes match; all 7,372,800 pixels are fresh native samples. There are zero holes, extra hits or interior occlusion errors. RGB differs at 264 pixels in total, with at most 12 changed pixels in a frame. There are 56 additional color transitions at pixels where the reference color stays constant while moving; the final 12 stationary frames are stable, with zero extra transitions. A 10 fps host preview is a capture presentation, not measured board cadence.
 
 The first matched scalar/mesh timing campaign is preserved before optimization. Profiling found duplicate face decoding and ray reconstruction in mesh shading, plus repeated per-pixel division for horizontal planes whose `dy` is constant across a row. The current implementation caches the winner's decoded face, evaluates horizontal-plane distance once per row/level, and transforms/clips each face once per owned eight-row strip instead of twice through the DDA worker's four-row quantum. Input acquisition still occurs after each four shaded rows and within bounded face scans. This optimization changes no geometry or shading formula; old/new byte and first-hit comparisons are required before its performance result is admitted.
+
+
+## Joined shading checkpoint
+
+The optional `CAVERN_MESH_SHADE_WORKER=1` build reuses the existing synchronous
+`ComputeExecutor` after each strip's coverage and depth selection finish. It
+shares only immutable geometry, winner and lighting data; the two tasks own
+disjoint indexed rows. The caller joins each four-row batch, reduces counters,
+then services touch. No new task, queue or framebuffer is introduced. The
+published serial checkpoint remains independently buildable at public commit
+`c62a30a70f0056e81139533f0137b473a11d7735` (local `3bd25e5`, tree
+`c0ff779757f185429b3b6c4c3fbdd7869bc210ea`).
+
+The first full real-thread test compared all 812 Crystal cases at both four-row
+and eight-row quanta: 1,624 serial/threaded frame pairs, 124,723,200 RGB565
+samples, and 73,080 real worker jobs. All RGB bytes and selected mesh-hit hashes
+matched. Twenty-four original workload cases use whole-frame reference
+fallback because the origin voxel has nonzero material; a shaped voxel may
+still contain traversable air. Those cases are retained and labelled; fallback
+hit witnesses use the reference ray. No mutation of simulation, scene or save,
+no worker acquisition callback, and no use of a retired stripe were observed.
+The continuous 96-frame original-tick route also exactly matches the previous
+serial mesh's RGB bytes and every motion/scene/save/quality CSV field.
+
+The target's existing executor and display driver contain indefinite waits.
+This research does not claim bounded failure recovery: a timeout cannot release
+memory that a still-running worker or DMA operation owns. Normal-path joins and
+host retirement checks are qualified; unresolved target wait bounds remain a
+mandatory **Draft/HOLD** gate. The host's ten-second test timeout is a test
+failure guard, not an ESP32 emulator or device recovery implementation.
+
+The supplied Crystal and Atlas lab target profiles both request projection
+parallelism at boot (Atlas inherits `CAVERN_STRATA_DEMO=1`). The `v` command
+toggles the request. Confirm requested state and actual
+`projection_worker_jobs`/`shade_worker_batches` before A/B measurement; do not
+toggle unconditionally or infer execution from the target name.

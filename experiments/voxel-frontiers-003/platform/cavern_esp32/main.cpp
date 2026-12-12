@@ -108,11 +108,17 @@ uint32_t clockLeaseStart = 0;
 uint32_t lcdHz = TANGENTS_LCD_HZ;
 struct MeasuredProjection final: visions::ComputeExecutor {
   uint32_t maxUs{}, totalUs{};
+#if CAVERN_LAB_NATIVE_DEFAULT
+  uint64_t joinUs{};unsigned jobs{};
+#endif
   void forRows(unsigned n,Function f,void* arg) override {
     const auto start=micros(); worker.forRows(n,f,arg);
     const auto elapsed=micros()-start;
     if(elapsed>maxUs)maxUs=elapsed;
     totalUs+=elapsed;
+#if CAVERN_LAB_NATIVE_DEFAULT
+    joinUs+=worker.lastComputeJoinUs();++jobs;
+#endif
   }
 } measuredProjection;
 
@@ -312,16 +318,22 @@ void status() {
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
 #if defined(CAVERN_SURFACE_MESH)
   const auto& mesh = cave.meshStats();
-  Serial.printf("{\"type\":\"roofed-lab-mesh\",\"active_last_present\":%s,\"scalar_fallbacks\":%u,\"face_capacity\":%u,\"faces\":%u,\"visible_faces\":%u,\"tested_faces\":%u,\"triangles\":%u,\"fragments\":%u,\"depth_wins\":%u,\"boundary_tests\":%u,\"shaded_samples\":%u,\"build_cells\":%u,\"builds\":%u,\"build_us\":%llu,\"clip_us\":%llu,\"raster_us\":%llu,\"shade_us\":%llu,\"build_overflow\":%u,\"service_callbacks\":%u,\"mesh_projection_worker_count\":0,\"tile_sort_us\":0}\n",
+  Serial.printf("{\"type\":\"roofed-lab-mesh\",\"active_last_present\":%s,\"scalar_fallbacks\":%u,\"face_capacity\":%u,\"faces\":%u,\"visible_faces\":%u,\"tested_faces\":%u,\"triangles\":%u,\"fragments\":%u,\"depth_wins\":%u,\"boundary_tests\":%u,\"shaded_samples\":%u,\"build_cells\":%u,\"builds\":%u,\"build_us\":%llu,\"clip_us\":%llu,\"raster_us\":%llu,\"shade_us\":%llu,\"build_overflow\":%u,\"service_callbacks\":%u,\"shade_batches\":%u,\"shade_worker_batches\":%u,\"mesh_projection_worker_count\":%u,\"tile_sort_us\":0}\n",
     lastMeshActive?"true":"false", unsigned(mesh.fallback), Cavern::MeshCapacity,
     unsigned(mesh.faces), unsigned(mesh.visibleFaces), unsigned(mesh.testedFaces),
     unsigned(mesh.triangles), unsigned(mesh.fragments), unsigned(mesh.depthWins),
     unsigned(mesh.boundaryTests), unsigned(mesh.shaded), unsigned(mesh.buildCells), unsigned(mesh.builds),
     (unsigned long long)mesh.buildUs, (unsigned long long)mesh.clipUs,
     (unsigned long long)mesh.rasterUs, (unsigned long long)mesh.shadeUs,
-    unsigned(mesh.overflow), unsigned(mesh.services));
+    unsigned(mesh.overflow), unsigned(mesh.services), unsigned(mesh.shadeBatches), unsigned(mesh.shadeWorkerBatches),
+    unsigned(lastMeshActive&&mesh.shadeWorkerBatches!=0));
 #endif
 #if defined(ARDUINO_ARCH_ESP32) && CAVERN_LAB_NATIVE_DEFAULT
+  Serial.printf("{\"type\":\"roofed-lab-stages\",\"row_main_us\":%llu,\"row_worker_us\":%llu,\"row_worker_join_us\":%llu,\"projection_worker_join_us\":%llu,\"projection_worker_jobs\":%u,\"lcd_submit_us\":%llu,\"lcd_wait_us\":%llu,\"compositor_us\":%llu,\"present_service_us\":%llu,\"scalar_traversal_shading\":\"fused; no invented split\",\"tile_sort_performed\":false}\n",
+    (unsigned long long)stats.main_render_us, (unsigned long long)stats.worker_render_us,
+    (unsigned long long)stats.worker_join_us, (unsigned long long)measuredProjection.joinUs, measuredProjection.jobs,
+    (unsigned long long)stats.submit_us, (unsigned long long)stats.wait_us,
+    (unsigned long long)stats.compose_us, (unsigned long long)stats.service_us);
   // These are observed runtime values, separate from the ELF allocation audit.
   // This pinned ESP-IDF port reports task high-water in bytes.
   constexpr uint32_t internalCaps=MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT;
@@ -453,6 +465,9 @@ void loop() {
   // The same worker handles projection and conversion sequentially, with
   // both joins before the caller can submit, poll input, or mutate state.
   measuredProjection.maxUs=measuredProjection.totalUs=0;
+#if CAVERN_LAB_NATIVE_DEFAULT
+  measuredProjection.joinUs=0;measuredProjection.jobs=0;
+#endif
   auto* compute = projectionParallel ? &measuredProjection : nullptr;
   tangents::cavern::Cavern::Projection projection;
   const bool began = banded ?
@@ -507,9 +522,16 @@ void loop() {
   lastVertexLight = vertexLightRequested; lastSurfaceMode = vertexLightRequested ? surfaceMode : 0; lastCleanView = game->cleanView() && !game->paused();
   lastProjectionParallel = projectionParallel;
   lastProjectionJobs = projectionParallel ? ((banded?projection.height():tangents::cavern::Cavern::RenderHeight)+jobRows-1)/jobRows : 0;
+#if CAVERN_LAB_NATIVE_DEFAULT
+  lastProjectionJobs=measuredProjection.jobs;
+  lastProjectionParallel=lastProjectionJobs!=0;
+#endif
 #if defined(CAVERN_SURFACE_MESH)
   lastMeshActive = game->game().meshActive(projection);
-  if(lastMeshActive){lastProjectionParallel=false;lastProjectionJobs=0;}
+  if(lastMeshActive){
+    lastProjectionJobs=game->game().meshStats().shadeWorkerBatches;
+    lastProjectionParallel=lastProjectionJobs!=0;
+  }
 #endif
   ++frames;
   const uint32_t completed = micros(); intervalUs = lastPresentUs ? completed - lastPresentUs : 0; lastPresentUs = completed;

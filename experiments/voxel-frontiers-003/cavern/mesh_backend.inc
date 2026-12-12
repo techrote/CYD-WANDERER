@@ -252,7 +252,14 @@ bool Cavern::projectMesh(Projection& f,unsigned internalEnd){
   }
   meshStats_.rasterUs+=meshClock()-rasterStart;
   const auto shadeStart=meshClock();
-  for(unsigned y=first;y<last;++y){
+  struct ShadeBatch {Cavern* cave;const Projection* projection;unsigned first;};
+  const auto shade=[](void* data,unsigned begin,unsigned end){
+   auto& batch=*static_cast<ShadeBatch*>(data);auto& cave=*batch.cave;const auto& f=*batch.projection;
+   // Scene, face descriptors, winners and lighting are immutable throughout
+   // this joined batch. Each task owns distinct indexed image rows. Caches
+   // below are row-local; only the caller reduces counters and services touch.
+   for(unsigned slot=begin;slot<end;++slot){
+    const unsigned y=batch.first+slot;
    const float v=(120.f-y-.5f)/220.f,fw=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
    // Every horizontal plane shares this row's dy. Preserve the exact direct
    // division, but perform it once per possible Y plane, not once per pixel.
@@ -261,10 +268,10 @@ bool Cavern::projectMesh(Projection& f,unsigned internalEnd){
    uint16_t previousFace=65535;MeshFace face{};uint8_t m=0;float numerator=0;int sx=0,sz=0;
    for(unsigned x=0;x<Width;++x){
     const float u=(x+.5f-160.f)/220.f,dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u;
-    const unsigned i=(y%8)*Width+x;const auto id=meshWinner_[i];RayHit hit;
+    const unsigned i=(y%8)*Width+x;const auto id=cave.meshWinner_[i];RayHit hit;
     if(id!=65535){
      if(id!=previousFace){
-      face=decodeMeshFace(meshFaces_[id]);m=material(face.cell[0],face.cell[1],face.cell[2]);
+      face=decodeMeshFace(cave.meshFaces_[id]);m=cave.material(face.cell[0],face.cell[1],face.cell[2]);
       if(face.diagonal){
        sx=shapeX(face.cell[0]);sz=shapeZ(face.cell[2]);
        const float plane=float(sx*face.cell[0]+sz*face.cell[2]+1-(sx<0)-(sz<0));
@@ -276,11 +283,18 @@ bool Cavern::projectMesh(Projection& f,unsigned internalEnd){
      }
      const float distance=face.diagonal?numerator/(float(sx)*dx+float(sz)*dz):
       face.axis==1?horizontal[face.cell[1]+(face.side>0)]:numerator/(face.axis==0?dx:dz);
-     hit=meshHitResolved(face,m,distance,dx,dy,dz,f);
+     hit=cave.meshHitResolved(face,m,distance,dx,dy,dz,f);
     }
-    image_[i]=meshShade(hit,dx,dy,dz,f);++meshStats_.shaded;
+    cave.image_[i]=cave.meshShade(hit,dx,dy,dz,f);
    }
-   if(f.service_&&(y+1-first)%f.quantum_==0){f.service_(f.context_);++meshStats_.services;}
+   }
+  };
+  for(unsigned row=first;row<last;row+=f.quantum_){
+   const unsigned rows=std::min(f.quantum_,last-row);ShadeBatch batch{this,&f,row};
+   if(MeshShadeWorker&&f.compute_){f.compute_->forRows(rows,shade,&batch);if(rows>1)++meshStats_.shadeWorkerBatches;}
+   else shade(&batch,0,rows);
+   ++meshStats_.shadeBatches;meshStats_.shaded+=rows*Width;
+   if(f.service_){f.service_(f.context_);++meshStats_.services;}
   }
   meshStats_.shadeUs+=meshClock()-shadeStart;f.next_=last;
  }

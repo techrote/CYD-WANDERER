@@ -1,6 +1,8 @@
 // A registered HOST projection capture; 60 Hz original simulation ticks.
 // This is not an emulator, board present cadence, or input-to-photon test.
 #include "../shared/workloads.hpp"
+#include "joined_executor.hpp"
+#include <memory>
 #include <algorithm>
 #include <array>
 #include <filesystem>
@@ -18,7 +20,7 @@ static Input route(unsigned t){
  i.throttle=t<90?1:t<270?-1:t<450?1:-1;return i;
 }
 static bool edge(const Cavern::RayHit&a,const Cavern::RayHit&b){return a.hit!=b.hit||a.material!=b.material||a.axis!=b.axis||a.diagonal!=b.diagonal||(a.hit&&b.hit&&std::abs(a.distance-b.distance)>.1f);}
-int main(int argc,char**argv){try{require(argc>=2,"output directory required");const std::filesystem::path out=argv[1];std::filesystem::create_directories(out);const bool worst=argc>2&&std::string(argv[2])=="--worst";const unsigned frames=worst?1:96;
+int main(int argc,char**argv){try{require(argc>=2,"output directory required");const std::filesystem::path out=argv[1];std::filesystem::create_directories(out);bool worst=false,threaded=false;for(int i=2;i<argc;++i){const std::string arg=argv[i];if(arg=="--worst")worst=true;else if(arg=="--threaded")threaded=true;else throw std::runtime_error("unknown argument");}const unsigned frames=worst?1:96;std::unique_ptr<JoinedExecutor> worker;if(threaded)worker=std::make_unique<JoinedExecutor>(5);
  Session s;Case c{};c.geometry=3;c.range=128;c.speed=12;if(worst)c=cases(false).at(734);configure(s,c);
  std::ofstream csv(out/"frames.csv"),rgb(out/"frames.rgb565",std::ios::binary),depth;
  if(worst)depth.open(out/"depth.f32",std::ios::binary);
@@ -26,7 +28,7 @@ int main(int argc,char**argv){try{require(argc>=2,"output directory required");c
  std::array<uint16_t,76800> pixels{};std::vector<Cavern::RayHit> actual(76800),oracle(76800);std::array<float,76800> depths{};unsigned tick=0;uint64_t totalHoles=0,totalFalse=0,totalInterior=0;
  for(unsigned frame=0;frame<frames;++frame){
   if(frame&&!worst)for(unsigned i=0;i<6;++i)s.step(route(tick++));
-  const auto state=s.game().stateHash();const auto scene=sceneHash(s.game()),save=saveHash(s.game());Cavern::Projection f;require(s.beginBandedFrame(f,1,nullptr,nullptr,false,nullptr,true,true,4,Cavern::SurfaceReworked,-1,Cavern::Raster::Native),"frame");bool active=false;
+  const auto state=s.game().stateHash();const auto scene=sceneHash(s.game()),save=saveHash(s.game());Cavern::Projection f;require(s.beginBandedFrame(f,1,nullptr,nullptr,false,worker.get(),true,true,4,Cavern::SurfaceReworked,-1,Cavern::Raster::Native),"frame");bool active=false;
 #if defined(CAVERN_SURFACE_MESH)
   active=s.game().meshActive(f);
 #endif
@@ -43,5 +45,5 @@ int main(int argc,char**argv){try{require(argc>=2,"output directory required");c
   uint64_t hash=14695981039346656037ull;fnv(hash,pixels.data(),pixels.size()*2);rgb.write(reinterpret_cast<const char*>(pixels.data()),pixels.size()*2);if(worst)depth.write(reinterpret_cast<const char*>(depths.data()),depths.size()*4);
   const auto&p=s.game().pose();csv<<frame<<','<<tick<<','<<p.x<<','<<p.feet<<','<<p.z<<','<<p.heading<<','<<p.pitch<<','<<p.speed<<','<<state<<','<<scene<<','<<save<<','<<hash<<",76800,"<<s.game().status().collisions<<','<<active<<','<<holes<<','<<falseHits<<','<<interior<<','<<material<<','<<maxDepth<<'\n';totalHoles+=holes;totalFalse+=falseHits;totalInterior+=interior;
  }
- std::cout<<"{\"frames\":"<<frames<<",\"simulation_hz\":60,\"ticks_per_capture\":6,\"preview_hz\":10,\"samples\":"<<uint64_t(frames)*76800<<",\"holes\":"<<totalHoles<<",\"false_hits\":"<<totalFalse<<",\"interior_occlusion_errors\":"<<totalInterior<<",\"physical_run\":false,\"emulated_hardware\":false}\n";
+ std::cout<<"{\"frames\":"<<frames<<",\"simulation_hz\":60,\"ticks_per_capture\":6,\"preview_hz\":10,\"samples\":"<<uint64_t(frames)*76800<<",\"holes\":"<<totalHoles<<",\"false_hits\":"<<totalFalse<<",\"interior_occlusion_errors\":"<<totalInterior<<",\"physical_run\":false,\"emulated_hardware\":false,\"host_compute_threads\":"<<(threaded?2:1)<<",\"actual_worker_jobs\":"<<(worker?worker->workerJobs():0)<<"}\n";
 }catch(const std::exception&e){std::cerr<<"FAIL: "<<e.what()<<'\n';return 1;}}

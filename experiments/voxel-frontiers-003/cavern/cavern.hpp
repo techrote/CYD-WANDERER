@@ -127,9 +127,15 @@ public:
 #define CAVERN_MESH_CAPACITY 6144
 #endif
  static constexpr unsigned MeshCapacity=CAVERN_MESH_CAPACITY;
+#if defined(CAVERN_MESH_SHADE_WORKER)
+ static constexpr bool MeshShadeWorker=true;
+#else
+ static constexpr bool MeshShadeWorker=false;
+#endif
  struct MeshStats {
   uint32_t faces=0,visibleFaces=0,triangles=0,fragments=0,depthWins=0,shaded=0;
   uint32_t testedFaces=0,buildCells=0,builds=0,overflow=0,fallback=0,services=0,boundaryTests=0;
+  uint32_t shadeBatches=0,shadeWorkerBatches=0;
   uint64_t buildUs=0,clipUs=0,rasterUs=0,shadeUs=0;
  };
  const MeshStats& meshStats()const{return meshStats_;}
