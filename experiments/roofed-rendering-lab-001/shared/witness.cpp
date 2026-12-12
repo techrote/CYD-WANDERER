@@ -16,11 +16,12 @@ struct Service {
  static void call(void* p){auto& s=*static_cast<Service*>(p);s.maxGap=std::max(s.maxGap,us(s.last));s.last=Clock::now();++s.calls;}
 };
 int main(int argc,char** argv){try{
- std::filesystem::path output;bool smoke=false,dump=false,hits=false,negative=false,negativeHit=false;
+ std::filesystem::path output;bool smoke=false,dump=false,hits=false,negative=false,negativeHit=false,motion=false;
  int only=-1;unsigned repeats=1,warmup=0;
  for(int i=1;i<argc;++i){const std::string a=argv[i];
   if(a=="--out"&&i+1<argc)output=argv[++i];
   else if(a=="--smoke")smoke=true;
+  else if(a=="--motion")motion=true;
   else if(a=="--dump")dump=true;
   else if(a=="--hits")hits=true;
   else if(a=="--negative-pixel")negative=true;
@@ -44,7 +45,18 @@ int main(int argc,char** argv){try{
  if(hits)hitraw.open(output/"hits.u32le",std::ios::binary);
  require(csv.good()&&(!dump||raw.good())&&(!hits||hitraw.good()),"output unavailable");
  csv<<"case,name,scene,fixture,geometry,range,hud,ticks,repeat,state,scene_hash,save_hash,rgb_hash,hit_hash,samples,services,logical_steps,max_steps,shape_checks,projection_us,conversion_us,host_service_gap_us,setup_us,x,feet,z,heading,pitch,speed\n";
- const auto population=cases(smoke);unsigned frames=0;uint64_t pixelTotal=0,hitTotal=0;
+ auto population=cases(smoke);
+ if(motion){
+  require(!smoke,"motion and smoke selectors are independent");
+  population.clear();
+  for(unsigned tick=0;tick<240;++tick){
+   Case c{};c.name="motion-t"+std::to_string(tick);c.ticks=tick;c.view=0;
+   c.geometry=Cavern::ShapeLab?(Cavern::CrystalRun?3:2):0;
+   c.range=Cavern::ShapeLab?128:Cavern::LongForest?96:48;c.speed=Cavern::CrystalRun?12.f:2.1f;
+   population.push_back(c);
+  }
+ }
+ unsigned frames=0;uint64_t pixelTotal=0,hitTotal=0;
  std::array<uint16_t,320*240> pixels{};
  for(unsigned index=0;index<population.size();++index){
   if(only>=0&&unsigned(only)!=index)continue;

@@ -27,6 +27,8 @@ VARIANTS={"u-table":("prefix","CAVERN_LAB_NATIVE_U_TABLE"),
           "axis-shade":("prefix","CAVERN_LAB_AXIS_SHADE"),
           "material-lut":("prefix","CAVERN_LAB_MATERIAL_LUT"),
           "mixed-dda":("prefix","CAVERN_LAB_MIXED_DDA"),
+          "fixed16":("prefix","CAVERN_LAB_FIXED_DDA=16"),
+          "fixed20":("prefix","CAVERN_LAB_FIXED_DDA=20"),
           **{"lean-"+str(i):("prefix","CAVERN_LAB_LEAN_COST="+str(i)) for i in range(8)}}
 CASES={"crystal":812,"atlas":284,"nightwood":260}
 
@@ -84,6 +86,7 @@ def main():
     p.add_argument("--adversarial",action="store_true")
     p.add_argument("--threaded",action="store_true")
     p.add_argument("--kernels",action="store_true")
+    p.add_argument("--motion",action="store_true",help="separate 240-frame approximate motion accuracy campaign")
     p.add_argument("--cpu",type=int)
     p.add_argument("--cxx",default="g++")
     a=p.parse_args()
@@ -91,6 +94,15 @@ def main():
     arm,variant=VARIANTS[a.variant]
     ref=PINS[arm];staged=out/"pinned-control"
     inputs=stage(ref,staged)
+    approximate=a.variant.startswith("fixed")
+    if a.motion and not approximate:raise RuntimeError("--motion is an independent approximate accuracy campaign")
+    witness_override=None
+    if approximate:
+        path=LAB/"shared/witness.cpp"
+        workload=LAB/"shared/workloads.hpp"
+        if sha(staged/workload)!=sha(ROOT/workload):raise RuntimeError("Shared workload changed")
+        witness_override={"pinned":inputs[str(path)],"shared":sha(ROOT/path),"reason":"identical motion-capable harness in both arms; runtime source remains pinned"}
+        (staged/path).write_bytes((ROOT/path).read_bytes())
     flags=["-D"+x+"=1" for x in SCENES[a.scene]]
     if arm=="prefix":flags+=["-DCAVERN_EMPTY_BRICKS=1"]
     receipt={"host_only":True,"physical_run":False,"scene":a.scene,"variant":a.variant,
@@ -98,7 +110,7 @@ def main():
         "candidate_commit":git("rev-parse","HEAD").decode().strip(),"candidate_tree":git("rev-parse","HEAD^{tree}").decode().strip(),
         "candidate_dirty":git("status","--porcelain","--untracked-files=no").decode().strip(),
         "compiler":subprocess.check_output([a.cxx,"--version"],text=True),"platform":platform.platform(),
-        "reference_inputs":inputs,
+        "reference_inputs":inputs,"reference_witness_override":witness_override,"approximate_only":approximate,
         "candidate_inputs":{str(path.relative_to(ROOT)):sha(path) for folder in [PROJECT/"cavern",PROJECT/"common",PROJECT/"vendor/visions/include",LAB/"shared"] for path in sorted((ROOT/folder).rglob("*")) if path.is_file() and path.suffix in (".cpp",".hpp",".h",".inc")},
         "builds":{}}
     (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
@@ -106,13 +118,19 @@ def main():
     for label,source,extra in (("reference",staged,[]),("candidate",ROOT,variant_flags)):
         receipt["builds"][label]=build(source,label,flags+extra,out,a.cxx)
         (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
-    cmp=[sys.executable,ROOT/LAB/"tools/compare_streams.py","--reference",out/"reference","--candidate",out/"candidate"]
+    comparator=ROOT/"experiments/roofed-rendering-lab-002/approx_compare.py" if approximate else ROOT/LAB/"tools/compare_streams.py"
+    cmp=[sys.executable,comparator,"--reference",out/"reference","--candidate",out/"candidate"]
     run([*cmp,"--output",out/"equality","--timeout","900",*(["--smoke"] if a.smoke else [])])
     comparison=json.loads((out/"equality/comparison.json").read_text())
     if not a.smoke and comparison["frames"]!=CASES[a.scene]:
         raise RuntimeError("Unexpected full population size")
     for kind in ("pixel","hit"):
-        run([*cmp,"--output",out/("negative-"+kind),"--smoke","--negative",kind])
+        negative_cmp=[sys.executable,comparator,"--reference",out/"reference","--candidate",out/"reference"] if approximate else cmp
+        run([*negative_cmp,"--output",out/("negative-"+kind),"--smoke","--negative",kind])
+    if a.motion:
+        run([*cmp,"--output",out/"motion","--motion","--timeout","900"])
+        m=json.loads((out/"motion/comparison.json").read_text())
+        if m["frames"]!=240:raise RuntimeError("Motion coverage mismatch")
     if a.variant.startswith("cost"):
         # These are raw sampled host ns, NOT device cycles or calibrated phase costs.
         with (out/"equality/candidate/cost.csv").open() as f:
@@ -160,7 +178,7 @@ def main():
             run([out/"reference","--out",out/"timing-selector","--smoke"])
             with (out/"timing-selector/frames.csv").open() as f:n=sum(1 for _ in csv.DictReader(f))
         run([sys.executable,ROOT/LAB/"lane-a/compare-paired.py","--control",out/"reference",
-             "--candidate",out/"candidate","--out",out/"timing","--cpu",cpu,"--cases",n,*timing_flags])
-    print(json.dumps({"scene":a.scene,"variant":a.variant,"frames":comparison["frames"],"host_only":True,"exact_equal":True}))
+             "--candidate",out/"candidate","--out",out/"timing","--cpu",cpu,"--cases",n,*timing_flags,*(["--approximate"] if approximate else [])])
+    print(json.dumps({"scene":a.scene,"variant":a.variant,"frames":comparison["frames"],"host_only":True,"exact_equal":comparison["exact_equal"],"approximate_only":approximate}))
 
 if __name__=="__main__":main()
