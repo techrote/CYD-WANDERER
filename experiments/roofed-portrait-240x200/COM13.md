@@ -1,0 +1,3 @@
+# COM13 physical smoke test
+
+The exact app was flashed at `0x10000`, independently verified and booted on COM13. See [flash receipt](com13-flash.json). No other board was written. At 80 MHz LCD SPI the running build reported 48,000 native samples, no adaptive rendering and no native aborts in this short capture. Firmware cadence was 424–425 ms per frame (about 2.35 FPS), of which 400–401 ms was projection. Input drop counter moved from 501 to 592, with worst observed service gap 280 ms; live touch use was not controlled. No optical verification. The scripted clock comparison did not qualify because its zero-input-drop check failed. LCD clock was confirmed back at 80 MHz. See [serial telemetry](com13-live.json). Do not promote this as smooth or responsive.
