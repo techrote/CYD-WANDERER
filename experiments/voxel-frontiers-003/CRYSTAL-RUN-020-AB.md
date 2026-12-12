@@ -1,0 +1,11 @@
+# Crystal Run 020 — source-bound continuation of 019
+
+**Draft/HOLD — PHYSICAL NOT RUN.** Base: `a520dca4b557bf50dd44d850d75056fd7c9d475e`, the windowed-field transport correction. No changes to the active Dot branch, current board, scene art, geometry, speed controls, range defaults, or display defaults.
+
+Two independently attributable changes:
+1. Repair the existing in-memory Crystal Run save/export signature to use the already-required CRY1 magic. Other targets retain CAV3. Nightwood and Crystal Run still intentionally do not open NVS; this does not add persistent storage or migrate records.
+2. Reapply the previously qualified full008 screen-U lookup idea to the current prepared-ray and coherent-span endpoint expressions. Arithmetic remains the default target; an independent target `cyd-cavern-crystal-run-utable` selects a 640-byte compile-time table, no dynamic RAM or frame buffer. Both builds use the same source, flags except for the single compile-time selector, renderer settings, and input. Boot serial identifies the variant.
+
+The software gate compares actual original 019 and both 020 variants, independently compiled, across admitted fixed/moving poses, 48/64/96/128 draw ranges, cube/wedge/triangle/hybrid geometry, both HUD states, 4/8 row jobs, banded output, and alternate fields. The existing Crystal Run movement/geometry and field/transport witnesses remain required. Save regression deliberately reproduces failure on original 019 and then exercises repaired public Session roundtrips. Timings are host projection observations only; negative samples remain in raw CSV. No board result is inherited.
+
+The physical campaign is separate: verify exact image SHA, board and layout, approved pre-test rollback, and use sparse matched A/B comparisons of arithmetic vs table at 40 MHz, with both full-frame and field presentation. Assess per-row refresh rather than field count alone. Include stationary/moving 8/12 cruise, ray steps, shape counts, input gaps, completed display cadence, effective simulation rate, dropped ticks, visual combing and tearing. Preserve true-3D and input feel even below the original ambitious FPS floor. Never infer touch-to-photon latency from input acquisition timestamps.

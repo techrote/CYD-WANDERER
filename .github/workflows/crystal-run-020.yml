@@ -1,0 +1,74 @@
+name: Crystal Run 020 — current 019 exact output and paired firmware
+on:
+  pull_request:
+    branches: [dot/crystal-run-interlace-019]
+    paths:
+      - 'experiments/voxel-frontiers-003/**'
+      - '.github/workflows/crystal-run-020.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PLATFORMIO_SETTING_ENABLE_TELEMETRY: 'no'
+  PLATFORMIO_SETTING_CHECK_PLATFORMIO_INTERVAL: '0'
+jobs:
+  exact-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin original 019 and exercise independent actual sources
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/crystal-019" a520dca4b557bf50dd44d850d75056fd7c9d475e
+          python experiments/voxel-frontiers-003/tools/qualify_crystal_020.py --baseline "$RUNNER_TEMP/crystal-019" --out "$RUNNER_TEMP/qualification"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crystal-020-host-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/qualification/*.json
+            ${{ runner.temp }}/qualification/*.log
+            ${{ runner.temp }}/qualification/*.csv
+  paired-firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [cyd-cavern-crystal-run, cyd-cavern-crystal-run-utable]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: roofed-selective-pio-6.1.18-esp32-7.1.3-${{ runner.os }}
+      - run: python -m pip install platformio==6.1.18
+      - name: Build separate app, no physical operations
+        working-directory: experiments/voxel-frontiers-003
+        env:
+          PIO_TARGET: ${{ matrix.environment }}
+        run: pio run -e "$PIO_TARGET"
+      - name: Source and package readback
+        working-directory: experiments/voxel-frontiers-003
+        env:
+          PIO_TARGET: ${{ matrix.environment }}
+        run: python tools/package_crystal_020.py "$PIO_TARGET" "$RUNNER_TEMP/package"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crystal-020-${{ matrix.environment }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/package
+            experiments/voxel-frontiers-003/.pio/build/${{ matrix.environment }}/build-receipt.json
+            experiments/voxel-frontiers-003/.pio/build/${{ matrix.environment }}/resources.json
