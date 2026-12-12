@@ -102,6 +102,11 @@ void presentation(char key){
  rasterRequested=key=='D'?Raster::Noise0:key=='L'?Raster::Half:(key=='N'||adaptiveNative)?Raster::Native:key=='T'?Raster::HalfEdges:Raster::Full;
 }
 constexpr auto evenWindows=tangents::cavern::fieldWindows(0),oddWindows=tangents::cavern::fieldWindows(1);
+#if defined(CAVERN_ATLAS_VIEW180)
+constexpr auto atlasSingleEven=tangents::cavern::portraitFieldWindows<1>(0),atlasSingleOdd=tangents::cavern::portraitFieldWindows<1>(1);
+constexpr auto atlasGroupedEven=tangents::cavern::portraitFieldWindows<4>(0),atlasGroupedOdd=tangents::cavern::portraitFieldWindows<4>(1);
+unsigned lastAtlasMode=0;
+#endif
 uint8_t surfaceMode = Cavern::PortraitDemo ? uint8_t(Cavern::SurfaceReworked|Cavern::SurfaceLamps|Cavern::SurfaceAccent) : labNativeDefault ? tangents::cavern::Cavern::SurfaceReworked : strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
 uint32_t clockLeaseStart = 0;
@@ -223,7 +228,11 @@ void poll(void*) {
   const auto sample = touch.sample();
   ++acquiredSamples;
   if constexpr(tangents::cavern::Cavern::PortraitDemo){
-   if(!inputEdges.offer(sample)){++coalescedAcquisitions;return;}
+   const bool changed=inputEdges.offer(sample);
+#if defined(CAVERN_ATLAS_VIEW180)
+   nativeDemand.observe(now,sample.valid,sample.down,changed);
+#endif
+   if(!changed){++coalescedAcquisitions;return;}
   }
   if constexpr(crystalRun){
    if(rasterRequested==Raster::Native){
@@ -347,8 +356,12 @@ void status() {
   Serial.printf("{\"type\":\"cavern-strip-profile\",\"projection_banded_requested\":%s,\"projection_banded_last_present\":%s,\"projection_strips\":%u,\"present_includes_projection\":%s,\"present_service_gap_us\":%llu}\n",
     bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips,
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);
-  if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-interlace\",\"requested\":%s,\"last_field\":%d,\"fields\":%u,\"pixels\":%u,\"windows\":%u,\"field_failures\":%u}\n",
-     interlaceRequested?"true":"false",lastField,unsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions),unsigned(fieldFailures));
+  if constexpr(crystalRun||Cavern::PortraitDemo)Serial.printf("{\"type\":\"cavern-interlace\",\"requested\":%s,\"last_field\":%d,\"fields\":%u,\"pixels\":%u,\"windows\":%u,\"field_failures\":%u}\n",
+#if defined(CAVERN_ATLAS_VIEW180)
+     (game->atlasPresentation()>=3)?"true":"false",lastField,
+#else
+     interlaceRequested?"true":"false",lastField,
+#endifunsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions),unsigned(fieldFailures));
   if constexpr(crystalRun||labNativeDefault)Serial.printf("{\"type\":\"cavern-raster\",\"requested\":\"%s\",\"presented\":\"%s\",\"samples\":%u,\"projection_us\":%u,\"conversion_us\":%u,\"submit_us\":%llu,\"dma_wait_us\":%llu,\"spi_ownership_us\":%llu,\"adaptive\":%s,\"native_aborts\":%u,\"coalesced_touch\":%u,\"edge_rays\":%u}\n",
     rasterName(orient(rasterRequested)),rasterName(lastRaster),lastSamples,unsigned(projectionUs),unsigned(conversionUs),
     (unsigned long long)stats.submit_us,(unsigned long long)stats.wait_us,(unsigned long long)stats.transfer_ownership_us,adaptiveNative?"true":"false",unsigned(nativeAborts),unsigned(coalescedAcquisitions),game->game().edgeRays());
@@ -417,8 +430,12 @@ void setup() {
   displayClock(80000000);
  }else if constexpr(labNativeDefault)if(!game->cleanView())game->bootControl();
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
+#if defined(CAVERN_ATLAS_VIEW180)
+  Serial.println("ROOFED ATLAS / PORTRAIT 240x180 / NATIVE ADAPTIVE CORNERS FIELDS");
+#else
   if constexpr(Cavern::PortraitDemo)Serial.println("ROOFED ATLAS / NATIVE PORTRAIT 240x200 / SWIPE+LOOK / EXACT FAST ATLAS");
- else if constexpr(labNativeDefault)Serial.println("ROOFED LAB 001 / NATIVE LANDSCAPE 320x240 / HUDLESS / 40MHz CONTROL / DRAFT HOLD");
+#endif
+ if constexpr(labNativeDefault&&!Cavern::PortraitDemo)Serial.println("ROOFED LAB 001 / NATIVE LANDSCAPE 320x240 / HUDLESS / 40MHz CONTROL / DRAFT HOLD");
 #if defined(CAVERN_SCALAR_DDA)
   Serial.println(labNativeDefault?"ROOFED LAB / SCALAR DDA / DRAFT HOLD":"CRYSTAL RUN 023 / SCALAR DDA EXPERIMENT / DRAFT HOLD");
 #endif
@@ -444,6 +461,10 @@ void loop() {
     const char c = char(Serial.read());
     if(crystalRun&&c!='?'&&c!='\r'&&c!='\n')rasterDirty=true;
     const auto range=[&](unsigned i){game->drawDistance(tangents::cavern::Cavern::rangePreset(i));};
+#if defined(CAVERN_ATLAS_VIEW180)
+    if(c>='A'&&c<='E'){game->atlasPresentation(unsigned(c-'A'));rasterDirty=true;}
+    else
+#endif
     if(c=='R'){
       constexpr unsigned n=tangents::cavern::Cavern::RangeCount;
       unsigned i=0;for(;i<n&&game->game().drawDistance()!=tangents::cavern::Cavern::rangePreset(i);++i){}
@@ -496,16 +517,32 @@ void loop() {
   serviceBudget.begin(projectionStart);
   const bool projectionParallel = projectionParallelRequested && worker.ready();
   const bool hudChanged=lastPaused!=game->paused()||lastCleanView!=(game->cleanView()&&!game->paused());
-  const bool fullRefresh=rasterDirty||game->paused()||hudChanged;
+  bool fullRefresh=rasterDirty||game->paused()||hudChanged;
+#if defined(CAVERN_ATLAS_VIEW180)
+  const unsigned atlasMode=game->atlasPresentation();
+  fullRefresh|=atlasMode!=lastAtlasMode;
+#endif
   if(fullRefresh)nextField=0;
-  const int field=crystalRun&&interlaceRequested&&!fullRefresh?nextField:-1;
+  int field=crystalRun&&interlaceRequested&&!fullRefresh?nextField:-1;
   Raster mode=rasterRequested;
   if(mode==Raster::Noise0)mode=fullRefresh?Raster::Full:nextField?Raster::Noise1:Raster::Noise0;
   if(adaptiveNative&&mode==Raster::Native&&
      (nativeDemand.wantsFast(millis(),inputEdges.held())||game->game().pose().speed!=0))mode=Raster::Full;
-  const Raster raster=orient(mode);
+  Raster raster=orient(mode);
+#if defined(CAVERN_ATLAS_VIEW180)
+  const bool active=nativeDemand.wantsFast(millis(),inputEdges.held())||game->game().pose().speed!=0;
+  raster=(!fullRefresh&&active&&atlasMode==1)?Raster::Portrait:
+         (!fullRefresh&&active&&atlasMode==2)?Raster::PortraitEdges:Raster::PortraitNative;
+  if(!fullRefresh&&atlasMode>=3)field=(atlasMode==4?2:0)+nextField;
+#endif
   nativeDemand.cancelled=false;nativeDemand.armed=adaptiveNative&&Cavern::nativeRaster(raster);
   const auto& windows=field==0?evenWindows:oddWindows;
+  const auto* rects=field>=0?windows.data():nullptr;
+  size_t rectCount=field>=0?windows.size():0;
+#if defined(CAVERN_ATLAS_VIEW180)
+  if(field==0||field==1){rects=field?atlasSingleOdd.data():atlasSingleEven.data();rectCount=atlasSingleEven.size();}
+  if(field>=2){rects=field&1?atlasGroupedOdd.data():atlasGroupedEven.data();rectCount=atlasGroupedEven.size();}
+#endif
   const bool banded=bandedProjectionRequested||field>=0||raster!=Raster::Full;
   // The same worker handles projection and conversion sequentially, with
   // both joins before the caller can submit, poll input, or mutate state.
@@ -529,10 +566,10 @@ void loop() {
   auto& frameSink=nativeDemand.armed?static_cast<visions::display::Sink&>(interruptible):output;
   const bool presented = pipeline.present(scene, {palette, {}, -1}, frameSink, executor, stats,
     {visions::display::esp32Micros, nullptr}, nullptr, {poll, nullptr},
-    field>=0?windows.data():nullptr,field>=0?windows.size():0);
+    rects,rectCount);
   // Even fields end at LCD row 238; certify the final skipped raster
   // row without touching GRAM. No new rays run for that skipped row.
-  if(presented&&field==0)game->projectDisplayRowsThrough(240);
+  if(presented&&field>=0)game->projectDisplayRowsThrough(240);
   const bool expectedAbort=nativeDemand.armed&&nativeDemand.cancelled&&!presented;
   nativeDemand.armed=false;
   const bool ok=presented&&(!banded||(pull.valid&&game->projectionComplete()));
@@ -546,6 +583,9 @@ void loop() {
       // touches immediately on the next loop, with no stale projection work.
       ++nativeAborts;return;
     }
+#if defined(CAVERN_ATLAS_VIEW180)
+    if(field>=0||raster!=Raster::PortraitNative){game->atlasPresentation(0);rasterDirty=true;nextField=0;++fieldFailures;return;}
+#endif
     if(!Cavern::PortraitDemo&&(field>=0||raster!=Raster::Full)){
       // Pipeline has released DMA; next loop restores all rows from a new
       // coherent frame. Do not let an optional field stop the application.
@@ -559,8 +599,14 @@ void loop() {
   const bool portrait=Cavern::portraitRaster(raster);
   lastSamples=Cavern::nativeRaster(raster)?(portrait?Cavern::PortraitView*240u:76800u):Cavern::halfRaster(raster)?(portrait?4800u:9600u):
     Cavern::noiseRaster(raster)?(portrait?7200u:14400u):field>=0?9600u:portrait?9600u:19200u;
+#if defined(CAVERN_ATLAS_VIEW180)
+  lastAtlasMode=atlasMode;
+  if(raster==Raster::Portrait)lastSamples=Cavern::PortraitView/2*120u;
+  if(raster==Raster::PortraitEdges)lastSamples=Cavern::PortraitView/2*120u;
+  if(field>=0)lastSamples/=2;
+#endif
   lastSamples+=game->game().edgeRays();
-  if(field>=0){nextField=1-field;++fieldCount;}
+  if(field>=0){nextField=1-(field&1);++fieldCount;}
   else if(Cavern::noiseRaster(raster))nextField^=1;
   else nextField=0;
   lastFlatFaces = flatFacesRequested;

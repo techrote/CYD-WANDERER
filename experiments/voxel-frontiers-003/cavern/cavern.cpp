@@ -1482,11 +1482,20 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
  f.raster_=(CrystalRun||LabNative)?raster:Raster::Full;imageRaster_=f.raster_;
  const bool native=nativeRaster(f.raster_),half=halfRaster(f.raster_),portrait=portraitRaster(f.raster_);
- f.width_=portrait?(native?PortraitView:PortraitView/(half?4:2)):native?Width:RenderWidth;
+ const bool portraitCoarseHalf=half
+#if defined(CAVERN_ATLAS_VIEW180)
+    &&f.raster_!=Raster::PortraitEdges
+#endif
+    ;
+ f.width_=portrait?(native?PortraitView:PortraitView/(portraitCoarseHalf?4:2)):native?Width:RenderWidth;
  f.height_=portrait?(native?Height:Height/2):native?Height:half?RenderHeight/2:RenderHeight;
  f.repeat_=native?1:half&&!portrait?4:2;
  f.focalY_=native?220.f:half&&!portrait?55.f:110.f;
- f.field_=CrystalRun&&f.raster_==Raster::Full&&(field==0||field==1)?field:-1;f.next_=f.edgeNext_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
+ f.field_=(CrystalRun&&f.raster_==Raster::Full&&(field==0||field==1))
+#if defined(CAVERN_ATLAS_VIEW180)
+        ||(f.raster_==Raster::PortraitNative&&field>=0&&field<=3)
+#endif
+        ?field:-1;f.next_=f.edgeNext_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
  f.service_=service;f.context_=context;f.compute_=compute;
 #if defined(CAVERN_PORTRAIT_DEMO)
  if(f.raster_==Raster::PortraitNative){
@@ -1528,7 +1537,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  const auto quantum=f.quantum_,end=std::min(f.height_,internalEnd);
  // Per-job output belongs to disjoint indexed rows. Both cores join
  // before the caller reduces counters, polls touch, or converts those rows.
- struct Batch {const Projection* s;Cavern* cave;unsigned first,rows,parityOffset;bool interleave;uint32_t sum[MaxRows]{},reused[MaxRows]{},shapeChecks[MaxRows]{};
+ struct Batch {const Projection* s;Cavern* cave;unsigned first,rows;bool interleave;uint8_t selected[MaxRows]{};uint32_t sum[MaxRows]{},reused[MaxRows]{},shapeChecks[MaxRows]{};
 #if defined(CAVERN_EMPTY_BRICKS)
  uint32_t emptySkipped[MaxRows]{};
 #endif
@@ -1543,7 +1552,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
   auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=f.origin_;
   for(unsigned slot=begin;slot<end;++slot){
    const auto half=(job.rows+1)/2;
-   const auto rowIndex=f.field_>=0?slot*2+job.parityOffset:job.interleave?(slot<half?slot*2:(slot-half)*2+1):slot;
+   const auto rowIndex=f.field_>=0?job.selected[slot]:job.interleave?(slot<half?slot*2:(slot-half)*2+1):slot;
    const int py=int(job.first+rowIndex);
 #if defined(CAVERN_LAB_COST)
    auto& rowCost=job.cost[rowIndex];++rowCost.rows;
@@ -1631,7 +1640,11 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #else
     const float u=portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f);
 #endif
-    const float vp=portrait?(px+.5f-f.width_*.5f)/(native?220.f:halfRaster(f.raster_)?55.f:110.f):v;
+    const float vp=portrait?(px+.5f-f.width_*.5f)/(native?220.f:((halfRaster(f.raster_)
+#if defined(CAVERN_ATLAS_VIEW180)
+          &&f.raster_!=Raster::PortraitEdges
+#endif
+          )?55.f:110.f)):v;
     const float fw=portrait?f.cp_-vp*f.sp_:forward;
 #if defined(CAVERN_LAB_ROW_BASE)
     if(native&&!portrait){dx=baseX+f.ch_*u;dz=baseZ-f.sh_*u;}
@@ -1769,16 +1782,17 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  };
  for(;f.next_<end;){
   const auto first=f.next_,rows=std::min(quantum,f.height_-first);
-  const unsigned offset=fieldSelects(f.field_,first)?0:1;
-  const unsigned tasks=f.field_>=0?(rows+1-offset)/2:rows;
-  Batch batch{&f,this,first,rows,offset,quantum==MaxRows};
+  Batch batch{&f,this,first,rows,quantum==MaxRows};
+  unsigned tasks=0;
+  if(f.field_<0)tasks=rows;
+  else for(unsigned i=0;i<rows;++i)if(fieldSelects(f.field_,first+i))batch.selected[tasks++]=uint8_t(i);
 #if defined(CAVERN_LAB_COST)
   const auto jobStart=raylab::now();
 #endif
 #if defined(CAVERN_LAB_LEAN_COST)
   const auto leanJobStart=raylab::now();
 #endif
-  if(f.compute_)f.compute_->forRows(tasks,paint,&batch);else paint(&batch,0,tasks);
+  if(tasks){if(f.compute_)f.compute_->forRows(tasks,paint,&batch);else paint(&batch,0,tasks);}
 #if defined(CAVERN_LAB_LEAN_COST)
   leanCost_.jobWall+=uint32_t(raylab::now()-leanJobStart);++leanCost_.jobs;leanCost_.rows+=tasks;
   for(unsigned i=0;i<rows;++i)leanCost_.add(batch.lean[i]);
@@ -1800,7 +1814,13 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
  if(f.owner_!=this||end>Height||end<f.edgeNext_||end-f.edgeNext_>NativeStripRows)return false;
  const auto& o=f.origin_;
  const bool portrait=portraitRaster(f.raster_);
- const unsigned width=portrait?PortraitView:Width, columnRepeat=portrait?4:2;
+ const unsigned width=portrait?PortraitView:Width, columnRepeat=portrait?
+#if defined(CAVERN_ATLAS_VIEW180)
+  2
+#else
+  4
+#endif
+ :2;
  auto witness=[&](int x,int y){
   x=clamp(x,0,int(f.width_)-1);y=clamp(y,0,int(f.height_)-1);
   return image_+EdgeWitnessBase+2*((unsigned(y)%EdgeWitnessRows)*f.width_+unsigned(x));
@@ -1813,7 +1833,13 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
   bool selected[Width]{};
   unsigned spent=0;
   // Budget is evenly distributed by row; nearby depth/material boundaries win.
-  for(unsigned pass=0;pass<2&&spent<8;++pass)for(unsigned i=0;i<width&&spent<8;++i){
+  constexpr unsigned passes=
+#if defined(CAVERN_ATLAS_VIEW180)
+     3;
+#else
+     2;
+#endif
+  for(unsigned pass=0;pass<passes&&spent<8;++pass)for(unsigned i=0;i<width&&spent<8;++i){
    const unsigned x=(i*37+y*29)%width;if(selected[x])continue;
    const int cx=x/columnRepeat;
    const auto* a=witness(cx,cy);
@@ -1821,9 +1847,10 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
    const auto* vtx=witness(cx,int(cy)+(y%f.repeat_>=f.repeat_/2?1:-1));
    const auto relevant=[a,pass](const uint8_t* b){
     const int depth=std::abs(int(a[1])-int(b[1]));
-    return (a[0]!=b[0]||depth>8)&&(pass||std::min(a[1],b[1])<=64);
+    return (a[0]!=b[0]||depth>8)&&(pass>(passes==3?1u:0u)||std::min(a[1],b[1])<=64);
    };
-   if(!relevant(h)&&!relevant(vtx))continue;
+   const bool hDiff=relevant(h),vDiff=relevant(vtx);
+   if(passes==3&&pass==0?!(hDiff&&vDiff):!(hDiff||vDiff))continue;
    selected[x]=true;++spent;++edgeRays_;
    const float v=portrait?(x+.5f-width*.5f)/220.f:(Height*.5f-y-.5f)/220.f;
    const float u=portrait?(y+.5f-Height*.5f)/220.f:(x+.5f-width*.5f)/220.f;
@@ -1838,15 +1865,21 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
 #endif
    frameSteps_+=h2.steps;shapeChecks_+=checks;maxRaySteps_=std::max(maxRaySteps_,h2.steps);
    const uint8_t features=f.surface_&~SurfaceScanline;
-   uint8_t ink=f.vertexLight_&&h2.hit&&h2.steps?
+   uint8_t ink=f.vertexLight_&&h2.hit&&(h2.material!=6||LongForest)&&h2.steps?
      (features?shadeSurfaceVertexLit(h2,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_,features)
               :shadeVertexLit(h2,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_)):
      f.flat_&&h2.material!=6?
        (h2.hit?uint8_t(std::min<unsigned>(7,h2.material)*32+h2.axis*8+unsigned(clamp(int(h2.distance/3.f),0,7))):uint8_t(0)):
        rayColor(h2,f.x_,f.eye_,f.z_,dx,dy,dz);
    if(h2.diagonal&&(ink&7)<7)++ink;
-   if(!h2.hit)ink=uint8_t(clamp(int(6-dy*7.f),0,7));
-   else if(h2.distance>float(f.limit_-5))ink=uint8_t(8+clamp(int((h2.distance-(f.limit_-5))*8.f/5),0,7));
+   if constexpr(NightForest){
+     if(!h2.hit)ink=uint8_t(clamp(int(6-dy*7.f),0,7));
+     else if(h2.distance>float(f.limit_-5))ink=uint8_t(8+clamp(int((h2.distance-(f.limit_-5))*8.f/5),0,7));
+   }else if(!(f.vertexLight_&&h2.hit&&h2.material!=6&&h2.steps)&&(f.surface_&SurfaceAccent)){
+     const unsigned m=ink/32,i=ink%32;
+     if(m==1||m==3||m==6)ink=uint8_t(145+(m==1?0:m==3?1:2)*32+i);
+     else if(m)ink=uint8_t(1+(m-1-(m>6))*24+(i&7));
+   }
    out[x]=ink;
   }
  }

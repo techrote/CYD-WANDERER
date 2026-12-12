@@ -109,7 +109,11 @@ public:
  enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait,PortraitHalf,PortraitNative,PortraitEdges,PortraitNoise0,PortraitNoise1};
  #if defined(CAVERN_PORTRAIT_DEMO)
  static constexpr bool PortraitDemo=true;
+#if defined(CAVERN_ATLAS_VIEW180)
+ static constexpr unsigned PortraitView=180;
+#else
  static constexpr unsigned PortraitView=200;
+#endif
 #else
  static constexpr bool PortraitDemo=false;
  static constexpr unsigned PortraitView=160;
@@ -126,7 +130,13 @@ public:
  }
  static constexpr unsigned NativeStripRows=8;
  static constexpr unsigned EdgeBudget=8*Height;
- static constexpr unsigned EdgeWitnessRows=16,HalfBytes=160*60,EdgeWitnessBase=HalfBytes,EdgeColorBase=EdgeWitnessBase+EdgeWitnessRows*160*2;
+ static constexpr unsigned EdgeWitnessRows=16,HalfBytes=
+#if defined(CAVERN_ATLAS_VIEW180)
+   10800,
+#else
+   160*60,
+#endif
+ EdgeWitnessBase=HalfBytes,EdgeColorBase=EdgeWitnessBase+EdgeWitnessRows*160*2;
  static_assert(EdgeColorBase+NativeStripRows*Width<=ImageBytes,"edge workspace reuses the inactive half of the indexed image");
  static constexpr unsigned noiseColumn(unsigned pair,unsigned y,bool complement){
   constexpr uint32_t masks[]={0xb84ab24du,0x4d36c993u,0xaa96966au,0x695539c6u,0xd24db172u,0x35a69c69u,0x9a6c4d26u,0x65b193a5u};
@@ -160,7 +170,7 @@ public:
   unsigned height()const{return height_;}
   bool readyDisplayRow(unsigned y)const{
    const unsigned row=y/repeat_;
-   return row<next_&&(field_<0||unsigned(field_)==(row&1u))&&
+   return row<next_&&(field_<0||unsigned(field_&1)==((row/(field_>=2?4u:1u))&1u))&&
       (!nativeRaster(raster_)||next_-row<=NativeStripRows)&&
       (!edgeRaster(raster_)||(y<edgeNext_&&edgeNext_-y<=NativeStripRows));
   }

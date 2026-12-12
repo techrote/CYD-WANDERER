@@ -18,7 +18,20 @@ class Session {
  bool demoLookLatch_=true;
  int demoX_=0,demoY_=0,demoMotion_=0;
  float demoTurn_=0,demoDrive_=0;
- static constexpr int DemoTop=200;
+ static constexpr int DemoTop=int(Cavern::PortraitView);
+#if defined(CAVERN_ATLAS_VIEW180)
+ static constexpr int DemoMenuRow=58,DemoFooter=DemoTop+2*DemoMenuRow;
+ enum : unsigned {DemoModeCount=5};
+ unsigned demoMode_=0;
+ static const char* demoModeLabel(unsigned i){
+  constexpr const char* labels[]={"NATIVE","ADAPTIVE","CORNERS","FIELD 1","FIELD 4"};
+  return labels[i%DemoModeCount];
+ }
+ static int demoMenuItem(int x,int y){return y>=DemoFooter?6:((y-DemoTop)/DemoMenuRow)*3+x/80;}
+#else
+ static constexpr int DemoMenuRow=60;
+ static int demoMenuItem(int x,int y){return ((y-DemoTop)/DemoMenuRow)*3+x/80;}
+#endif
  void demoFence(){if(demoContact_!=DemoContact::None)demoContact_=DemoContact::Fence;demoTurn_=demoDrive_=0;}
  void demoPoint(bool down,int x,int y,bool valid){
   if(!valid){demoContact_=DemoContact::Fence;demoTurn_=demoDrive_=0;game_.cancelInput();return;}
@@ -31,8 +44,11 @@ class Session {
    if(from==DemoContact::Latch&&travel<=8){demoLookLatch_=!demoLookLatch_;if(!demoLookLatch_)game_.portraitLook(0);}
    if(from==DemoContact::Viewport&&travel<=9&&y<DemoTop){pause(!paused_);}
    if(from==DemoContact::Menu&&travel<=10&&y>=DemoTop){
-    const int item=((y-DemoTop)/60)*3+x/80;
-    if(item!=((demoY_-DemoTop)/60)*3+demoX_/80)return;
+    const int item=demoMenuItem(x,y);
+    if(item!=demoMenuItem(demoX_,demoY_))return;
+#if defined(CAVERN_ATLAS_VIEW180)
+    if(item==6){demoMode_=(demoMode_+1)%DemoModeCount;return;}
+#endif
     if(item==0)pause(false);
     else if(item==1){pause(false);Input state;state.pressed=Action;game_.tick(state);}
     else if(item==2){const auto d=game_.drawDistance();drawDistance(d==18?24:d==24?48:18);}
@@ -74,10 +90,18 @@ class Session {
    auto c=panel;
    if(py==DemoTop)c=mint;
    else if(paused_){
-    const int row=(py-DemoTop)/60,col=px/80;
+#if defined(CAVERN_ATLAS_VIEW180)
+    if(py>=DemoFooter){
+     c=py==DemoFooter?mint:dark;
+     if(letters(px,py,10,DemoFooter+8,"RENDER MODE")||
+        letters(px,py,101,DemoFooter+8,demoModeLabel(demoMode_)))c=ink;
+     out[i]=c;continue;
+    }
+#endif
+    const int row=(py-DemoTop)/DemoMenuRow,col=px/80;
     const char* labels[]={"RESUME","INSPECT","RANGE","RETURN","LEVEL","CRUISE"};
-    c=(px%80==0||(py-DemoTop)%60==0)?rail:dark;
-    if(letters(px,py,col*80+12,DemoTop+24+60*row,labels[3*row+col]))c=ink;
+    c=(px%80==0||(py-DemoTop)%DemoMenuRow==0)?rail:dark;
+    if(letters(px,py,col*80+12,DemoTop+24+DemoMenuRow*row,labels[3*row+col]))c=ink;
     if(row==0&&col==2&&letters(px,py,172,237,game_.drawDistance()==18?"18":game_.drawDistance()==24?"24":"48"))c=mint;
    }else if(!cleanView_){
     if(px==67||py==294&&px<67)c=rail;
@@ -111,6 +135,10 @@ class Session {
 public:
  Session(){reset();}
  const Cavern& game()const{return game_;}bool paused()const{return paused_;}bool frameActive()const{return frame_;}uint32_t dropped()const{return dropped_;}
+#if defined(CAVERN_ATLAS_VIEW180)
+ unsigned atlasPresentation()const{return demoMode_;}
+ void atlasPresentation(unsigned mode){if(!frame_&&mode<DemoModeCount)demoMode_=mode;}
+#endif
  bool geometryMode(unsigned value){return !frame_&&game_.geometryMode(value);}
  bool drawDistance(unsigned value){if(frame_)return false;game_.drawDistance(value);return game_.drawDistance()==value;}
  bool forestView(unsigned id){if(frame_||!game_.forestView(id))return false;phase_=0;input_.fence();return true;}

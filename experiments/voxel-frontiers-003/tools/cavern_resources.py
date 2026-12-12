@@ -7,7 +7,7 @@ from elf_resources import inspect_elf
 
 
 def inspect_cavern(path, *, longwood=False, nightwood=False, shape_lab=False,
-                   native_default=False, lab_mesh=False, wire_palette=False, portrait_demo=False, atlas_fast=False):
+                   native_default=False, lab_mesh=False, wire_palette=False, portrait_demo=False, atlas_fast=False, atlas_view180=False):
     result = inspect_elf(path)
     descriptor = result['compiler_sizeof']
     if atlas_fast and (not portrait_demo or lab_mesh or longwood or wire_palette):
@@ -20,17 +20,17 @@ def inspect_cavern(path, *, longwood=False, nightwood=False, shape_lab=False,
     if descriptor['dma_strip_bytes'] != 5120 or descriptor['dma_strip_count'] != 2:
         raise ValueError('Unexpected research display buffer layout')
     steps = 224 if shape_lab else 192 if longwood else 96
-    world_samples = 48000 if portrait_demo else 76800 if native_default else 19200
+    world_samples = 43200 if atlas_view180 else 48000 if portrait_demo else 76800 if native_default else 19200
     result.update({
         'scope': 'Optional separately linked research firmware; physical acceptance NOT RUN',
         'packed_volume_bytes': 12096 if shape_lab else 10752 if longwood else 6144, 'indexed_image_bytes': 19200,
-        'render_dimensions': [240, 200] if portrait_demo else [320, 240] if native_default else [160, 120],
+        'render_dimensions': [240, 180] if atlas_view180 else [240, 200] if portrait_demo else [320, 240] if native_default else [160, 120],
         'logical_base_raster_dimensions': [160, 120], 'display_dimensions': [320, 240],
         'fresh_default_world_samples': world_samples,
         'native_capability_samples': world_samples if native_default else 'Select only where supported by this source',
         'maximum_steps_per_ray': steps, 'maximum_steps_per_frame': steps * world_samples,
         'projection_service_calls_per_frame': 60 if native_default else 30,
-        'maximum_steps_between_projection_services': steps * (200 if portrait_demo else 320 if native_default else 160) * 4,
+        'maximum_steps_between_projection_services': steps * (180 if atlas_view180 else 200 if portrait_demo else 320 if native_default else 160) * 4,
         'storage_admission_limit_bytes': mode_limit,
         'wire_palette_extra_bytes': 1024 if wire_palette else 0,
         'mesh_lab_arena': lab_mesh,
