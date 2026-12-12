@@ -6,7 +6,7 @@ import json
 from elf_resources import inspect_elf
 
 
-def inspect_cavern(path, *, longwood=False, nightwood=False):
+def inspect_cavern(path, *, longwood=False, nightwood=False, shape_lab=False):
     result = inspect_elf(path)
     descriptor = result['compiler_sizeof']
     if descriptor['mode'] != 3 or descriptor['mode_storage_bytes'] > (32768 if longwood else 28672):
@@ -15,13 +15,14 @@ def inspect_cavern(path, *, longwood=False, nightwood=False):
         raise ValueError('Session cannot be smaller than its owned cave')
     if descriptor['dma_strip_bytes'] != 5120 or descriptor['dma_strip_count'] != 2:
         raise ValueError('Unexpected research display buffer layout')
+    steps = 224 if shape_lab else 192 if longwood else 96
     result.update({
         'scope': 'Optional separately linked research firmware; physical acceptance NOT RUN',
-        'packed_volume_bytes': 10752 if longwood else 6144, 'indexed_image_bytes': 19200,
+        'packed_volume_bytes': 12096 if shape_lab else 10752 if longwood else 6144, 'indexed_image_bytes': 19200,
         'render_dimensions': [160, 120], 'display_dimensions': [320, 240],
-        'maximum_steps_per_ray': 192 if longwood else 96, 'maximum_steps_per_frame': 3686400 if longwood else 1843200,
+        'maximum_steps_per_ray': steps, 'maximum_steps_per_frame': steps * 160 * 120,
         'projection_service_calls_per_frame': 30,
-        'maximum_steps_between_projection_services': 122880 if longwood else 61440,
+        'maximum_steps_between_projection_services': steps * 160 * 4,
         'projection_service': 'Acquire and queue every four internal rows; default elapsed-work yield budget with optional every-callback comparison',
         'projection_yield_work_budget_us': 8000,
         'projection_yield_comparison': 'Serial s: delay(1) every callback with current acquisition checks',

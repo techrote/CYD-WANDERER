@@ -1,0 +1,9 @@
+plane/triangles: 15792 diagonals, 0 hit mismatches, max depth delta 0.0000005
+shape=0 range=64 steps=78145 checks=0 host_frame_ms=1.698
+shape=1 range=64 steps=81264 checks=18911 host_frame_ms=2.118
+shape=2 range=64 steps=81264 checks=18911 host_frame_ms=2.287
+cube to wedge 55332 pixels; wedge to triangles 0 pixels. 360 movement ticks exact.
+long-trail range=48 steps=232115 peak=59
+long-trail range=64 steps=234496 peak=74
+long-trail range=96 steps=236811 peak=106
+long-trail range=128 steps=238020 peak=139

@@ -31,8 +31,9 @@ def completed(source, target, env):
     if identity.encode() not in binary.read_bytes():
         raise RuntimeError('Linked cave firmware lost its full source fingerprint')
     resources = out / 'resources.json'
-    resources.write_text(json.dumps(inspect_cavern(out / 'firmware.elf', longwood=env.subst('$PIOENV') == 'cyd-cavern-nightwood-long',
-                                                     nightwood=env.subst('$PIOENV').startswith('cyd-cavern-nightwood')), indent=2) + '\n')
+    resources.write_text(json.dumps(inspect_cavern(out / 'firmware.elf', longwood=env.subst('$PIOENV') in ('cyd-cavern-nightwood-long', 'cyd-cavern-shape-lab'),
+                                                     nightwood=env.subst('$PIOENV').startswith('cyd-cavern-nightwood') or env.subst('$PIOENV') == 'cyd-cavern-shape-lab',
+                                                     shape_lab=env.subst('$PIOENV') == 'cyd-cavern-shape-lab'), indent=2) + '\n')
     outputs = [p for p in out.iterdir() if p.is_file() and p.suffix in ('.bin', '.elf', '.map')]
     outputs.append(resources)
     compiler = env.WhereIs(env.subst('$CXX')) or env.subst('$CXX')

@@ -24,6 +24,7 @@ class Session {
 public:
  Session(){reset();}
  const Cavern& game()const{return game_;}bool paused()const{return paused_;}bool frameActive()const{return frame_;}uint32_t dropped()const{return dropped_;}
+ bool geometryMode(unsigned value){return !frame_&&game_.geometryMode(value);}
  bool drawDistance(unsigned value){if(frame_)return false;game_.drawDistance(value);return game_.drawDistance()==value;}
  bool forestView(unsigned id){if(frame_||!game_.forestView(id))return false;phase_=0;input_.fence();return true;}
  float alpha()const{return float(phase_)/1000000.f;}

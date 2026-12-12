@@ -50,6 +50,7 @@ constexpr bool strataDemo = false;
 #endif
 constexpr bool nightwood=tangents::cavern::Cavern::NightForest;
 constexpr bool nightwoodLong=tangents::cavern::Cavern::LongForest;
+constexpr bool shapeLab=tangents::cavern::Cavern::ShapeLab;
 bool vertexLightRequested = strataDemo||nightwood, lastVertexLight = false, lastCleanView = false;
 bool projectionParallelRequested = strataDemo||nightwood, lastProjectionParallel = false;
 uint32_t lastProjectionJobs = 0;
@@ -244,8 +245,8 @@ void status() {
     projectionParallelRequested ? "true" : "false",
     lastProjectionParallel ? "true" : "false",unsigned(lastProjectionJobs),
     vertexLightRequested ? "true" : "false",lastVertexLight ? "true" : "false",lastCleanView ? "true" : "false");
-  Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"surface_requested\":%u,\"surface_last_present\":%u,\"scan_span_pixels\":%u,\"nightwood\":%s,\"draw_cells_requested\":%u,\"draw_cells_presented\":%u,\"lcd_hz\":%u}\n",
-    cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(surfaceMode),unsigned(lastSurfaceMode), game->game().scanReused(),nightwood?"true":"false",game->game().drawDistance(),game->game().lastDrawDistance(),unsigned(lcdHz));
+  Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"surface_requested\":%u,\"surface_last_present\":%u,\"scan_span_pixels\":%u,\"nightwood\":%s,\"shape_lab\":%s,\"geometry_requested\":%u,\"geometry_presented\":%u,\"shape_checks\":%u,\"draw_cells_requested\":%u,\"draw_cells_presented\":%u,\"lcd_hz\":%u}\n",
+    cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(surfaceMode),unsigned(lastSurfaceMode), game->game().scanReused(),nightwood?"true":"false",shapeLab?"true":"false",game->game().geometryMode(),game->game().lastGeometryMode(),game->game().shapeChecks(),game->game().drawDistance(),game->game().lastDrawDistance(),unsigned(lcdHz));
   Serial.printf("{\"type\":\"cavern-strip-profile\",\"projection_banded_requested\":%s,\"projection_banded_last_present\":%s,\"projection_strips\":%u,\"present_includes_projection\":%s,\"present_service_gap_us\":%llu}\n",
     bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips,
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);
@@ -288,6 +289,7 @@ void setup() {
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
   Serial.println("R / RANGE: cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; A/B/C/E select Nightwood views");
   if(nightwoodLong)Serial.println("6 selects 64; 9 selects 96; F selects far clearing midpoint, G the moonpool");
+  if(shapeLab)Serial.println("7 selects 128; H the cut-trunk grove; K cubes / V wedges / M two-triangle cut faces");
   status();
 }
 void loop() {
@@ -303,10 +305,13 @@ void loop() {
     const char c = char(Serial.read());
     const auto range=[&](unsigned i){game->drawDistance(tangents::cavern::Cavern::rangePreset(i));};
     if(c=='R'){
-      constexpr unsigned n=nightwoodLong?7:5;
+      constexpr unsigned n=tangents::cavern::Cavern::RangeCount;
       unsigned i=0;for(;i<n&&game->game().drawDistance()!=tangents::cavern::Cavern::rangePreset(i);++i){}
       range((i+1)%n);
     }else if(c=='0'||c=='1'||c=='2'||c=='3'||c=='5')range(c=='5'?4:unsigned(c-'0'));
+    else if(shapeLab&&c=='7')range(7);
+    else if(shapeLab&&c=='H')game->forestView(6);
+    else if(shapeLab&&(c=='K'||c=='V'||c=='M'))game->geometryMode(c=='K'?0:c=='V'?1:2);
     else if(nightwoodLong&&(c=='6'||c=='9'))range(c=='6'?5:6);
     else if(nightwoodLong&&(c=='F'||c=='G'))game->forestView(c=='F'?4:5);
     else if(nightwood&&(c=='A'||c=='B'||c=='C'||c=='E'))game->forestView(c=='E'?3:unsigned(c-'A'));

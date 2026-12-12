@@ -18,14 +18,27 @@ public:
  static constexpr bool LongForest=false;
 #endif
  static_assert(!LongForest||NightForest,"Long forest must be a Nightwood target");
- static constexpr int SizeX=LongForest?112:32,SizeZ=32,SizeY=12;
- static constexpr unsigned MaxSteps=LongForest?192:96;
+#if defined(CAVERN_SHAPE_LAB)
+ static constexpr bool ShapeLab=true;
+ using RayCell=int16_t;
+#else
+ static constexpr bool ShapeLab=false;
+ using RayCell=int8_t;
+#endif
+ static_assert(!ShapeLab||LongForest,"Use the isolated Longwood shape target");
+ static constexpr int SizeX=ShapeLab?144:LongForest?112:32,SizeZ=ShapeLab?28:32,SizeY=12;
+ static constexpr unsigned MaxSteps=ShapeLab?224:LongForest?192:96;
  static constexpr int RenderWidth=160,RenderHeight=120;
  static constexpr size_t WorldBytes=LongForest?SizeX*SizeZ:SizeX*SizeZ*SizeY/2,ImageBytes=RenderWidth*RenderHeight,SaveBytes=64;
  enum Surface : uint8_t { SurfaceNone=0, SurfaceMasks=1, SurfaceLamps=2, SurfaceAccent=4, SurfaceStrata=8, SurfaceScanline=16, SurfaceReworked=32 };
  struct Pose {float x=4.5f,z=4.5f,feet=1,heading=1.57079632679f,pitch=0,speed=0;};
- struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;int8_t x=0,y=0,z=0;float distance=0;};
+ struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;RayCell x=0,y=0,z=0;float distance=0;bool diagonal=false;};
+ static constexpr unsigned RangeCount=ShapeLab?8:LongForest?7:5;
  static unsigned rangePreset(unsigned);
+ bool geometryMode(unsigned);
+ unsigned geometryMode()const{return geometryMode_;}
+ unsigned lastGeometryMode()const{return lastGeometryMode_;}
+ uint32_t shapeChecks()const{return shapeChecks_;}
  unsigned drawDistance()const{return drawDistance_;}
  unsigned lastDrawDistance()const{return lastDrawDistance_;}
  void drawDistance(unsigned);
@@ -43,7 +56,7 @@ public:
   float x_=0,eye_=0,z_=0,sh_=0,ch_=0,sp_=0,cp_=0;
   unsigned next_=0,quantum_=4;
   bool valid_=false,flat_=false,vertexLight_=false,cache_=true;
-  uint8_t surface_=SurfaceNone, limit_=48;
+  uint8_t surface_=SurfaceNone, limit_=48, geometry_=0;
   void (*service_)(void*)=nullptr;
   void* context_=nullptr;
   visions::ComputeExecutor* compute_=nullptr;
@@ -66,11 +79,13 @@ public:
  uint32_t frameSteps()const{return frameSteps_;}uint32_t scanReused()const{return scanReused_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
 private:
- struct RayY {float delta,next;int step;};
+ struct RayY {float delta,next;int step;float dy;};
  struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };
  uint8_t columnMaterial(unsigned,int)const;
  bool certifyScanSpan(const RayOrigin&,const RayY&,float,float,float,float,float,ScanSpan&)const;
- RayHit rayPrepared(const RayOrigin&,const RayY&,float,float,float)const;
+ RayHit rayPrepared(const RayOrigin&,const RayY&,float,float,float,unsigned,unsigned&)const;
+ bool shapedCell(int,int,int,uint8_t)const;
+ bool shapedRay(RayHit&,const int*,uint8_t,float,float,float,float,float,float,float,float,unsigned,unsigned&)const;
  RayHit rayLimited(float,float,float,float,float,float,float)const;
  // One bit per corner, generated from current packed geometry only before
  // an opt-in lighting frame; frozen for both projection lanes thereafter.
@@ -82,7 +97,7 @@ private:
  uint8_t shadeSurfaceVertexLit(const RayHit&,float,float,float,float,float,float,bool,uint8_t)const;
  uint16_t occupied_[LongForest?SizeX*SizeZ:1]{};
  uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
- bool accentFrame_=false;uint8_t drawDistance_=48,lastDrawDistance_=48;
+ bool accentFrame_=false;uint8_t drawDistance_=48,lastDrawDistance_=48,geometryMode_=0,lastGeometryMode_=0;uint32_t shapeChecks_=0;
  Pose state_{},previous_{};float cruise_=2.1f;
  uint32_t ticks_=0,revision_=0,frameSteps_=0,scanReused_=0;uint16_t collisions_=0;
  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;
@@ -91,7 +106,7 @@ private:
  void set(int,int,int,uint8_t);void carve(int,int,int,int,int,int);void build();void inspect(const Input&);
  int nearLadder(float,float)const;void recover();uint8_t rayColor(const RayHit&,float,float,float,float,float,float)const;
 };
-static_assert(Cavern::WorldBytes+(Cavern::LongForest?2*Cavern::SizeX*Cavern::SizeZ:0)==(Cavern::LongForest?10752:6144),"Packed volume budget");
+static_assert(Cavern::WorldBytes+(Cavern::LongForest?2*Cavern::SizeX*Cavern::SizeZ:0)==(Cavern::ShapeLab?12096:Cavern::LongForest?10752:6144),"Packed volume budget");
 static_assert(Cavern::ImageBytes==19200,"One indexed 160x120 research image");
 static_assert(sizeof(Cavern)<=(Cavern::LongForest?32768:28672),"Bounded cavern research arena");
 }

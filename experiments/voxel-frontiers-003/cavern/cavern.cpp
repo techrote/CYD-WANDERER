@@ -1,4 +1,5 @@
 #include "cavern.hpp"
+#include "local_shape.hpp"
 #include "../common/progress.hpp"
 #include <algorithm>
 #include <array>
@@ -51,19 +52,44 @@ void Cavern::carve(int x0,int y0,int z0,int x1,int y1,int z1){
  for(int y=y0;y<=y1;++y)for(int z=z0;z<=z1;++z)for(int x=x0;x<=x1;++x)set(x,y,z,0);
 }
 unsigned Cavern::rangePreset(unsigned index){
- constexpr unsigned distance[]={48,32,24,18,12,64,96};
- return index<(LongForest?7u:5u)?distance[index]:0;
+ constexpr unsigned distance[]={48,32,24,18,12,64,96,128};
+ return index<RangeCount?distance[index]:0;
 }
 void Cavern::drawDistance(unsigned value){
- for(unsigned i=0;i<(LongForest?7u:5u);++i)if(rangePreset(i)==value){drawDistance_=uint8_t(value);return;}
+ for(unsigned i=0;i<RangeCount;++i)if(rangePreset(i)==value){drawDistance_=uint8_t(value);return;}
+}
+bool Cavern::geometryMode(unsigned value){
+ if(!ShapeLab||value>2)return false;
+ const auto old=geometryMode_;geometryMode_=uint8_t(value);
+ if(!traversable(state_.x,state_.feet,state_.z)){geometryMode_=old;return false;}
+ return true;
+}
+bool Cavern::shapedCell(int x,int y,int z,uint8_t m)const{
+ return ShapeLab&&m==3&&y>=1&&y<=7&&
+   ((x>=52&&x<=59&&(z==14||z==18))||(x>=62&&((x*17+z*11)&3)==0));
+}
+namespace {
+int shapeX(int x){return (x&1)?-1:1;}
+int shapeZ(int z){return ((z>>2)&1)?1:-1;}
+}
+bool Cavern::shapedRay(RayHit& h,const int* c,uint8_t m,float x,float y,float z,float dx,float dy,float dz,float entry,float leave,unsigned mode,unsigned& checks)const{
+ if(!m)return false;
+ if constexpr(ShapeLab)if(mode&&shapedCell(c[0],c[1],c[2],m)){
+  ++checks;bool diagonal;
+  if(!local_shape::clip({x-c[0],y-c[1],z-c[2]},{dx,dy,dz},shapeX(c[0]),shapeZ(c[2]),mode,entry,leave,diagonal))return false;
+  if(diagonal)h.axis=std::abs(dx)>=std::abs(dz)?0:2;
+  h.diagonal=diagonal;
+ }
+ h.hit=true;h.material=m;h.x=RayCell(c[0]);h.y=RayCell(c[1]);h.z=RayCell(c[2]);h.distance=entry;
+ return true;
 }
 bool Cavern::forestView(unsigned id){
  if(!NightForest)return false;
  // Start along the old tram cut, inside thick trunks, or at the clearing.
  static constexpr Pose views[]={{3.5f,16.5f,1,Pi*.5f,.03f,0},
   {11.5f,16.5f,1,0,.10f,0},{24.5f,16.5f,1,Pi*.5f,.18f,0},
-  {4.5f,4.5f,1,Pi*.25f,.06f,0},{LongForest?52.5f:15.5f,16.5f,1,Pi*.5f,.03f,0},{84.5f,14.5f,1,Pi,-.06f,0}};
- if(id>=(LongForest?6u:4u))return false;
+  {4.5f,4.5f,1,Pi*.25f,.06f,0},{LongForest?52.5f:15.5f,16.5f,1,Pi*.5f,.03f,0},{84.5f,14.5f,1,Pi,-.06f,0},{55.5f,15.7f,1,-Pi*.72f,.04f,0}};
+ if(id>=(ShapeLab?7u:LongForest?6u:4u))return false;
  const auto next=views[id];if(!traversable(next.x,next.feet,next.z))return false;
  state_=previous_=next;climbDirection_=0;ladder_=-1;collisionLast_=false;return true;
 }
@@ -80,7 +106,7 @@ void Cavern::build(){
       (x>=39&&x<=42&&z>=9&&z<=24)||(x>=40&&x<=63&&z>=8&&z<=11)||
       (x>=59&&x<=63&&z>=9&&z<=17)||(x>=74&&x<=95&&z>=23&&z<=25)||
       ((x>=73&&x<=76)||(x>=92&&x<=95))&&z>=16&&z<=24||
-      disc(24,16,4)||disc(49,9,4)||disc(74,23,4)||disc(104,16,5)||(x>=82&&x<=86&&z>=10&&z<=16);
+      disc(24,16,4)||disc(49,9,4)||disc(74,23,4)||disc(104,16,5)||(ShapeLab&&disc(136,16,4))||(x>=82&&x<=86&&z>=10&&z<=16);
    }
    return (z>=15&&z<=17)||(x>=13&&x<=15)||(x>=3&&x<=5&&z<=16)||
     (z>=4&&z<=6&&x<=14)||((x-24)*(x-24)+(z-16)*(z-16)<=20);
@@ -112,7 +138,7 @@ void Cavern::build(){
      // Narrower, broken lower boughs frame the track instead of roofing it.
      if(y<=6&&(trail(tx+dx,tz+dz)||(y==5&&dx&&dz)))continue;
      if(y>=7&&((tz+dz)==16||(tx+dx)==14)&&(n&3u)!=0)continue;
-     if constexpr(LongForest)if(tz+dz>=15&&tz+dz<=17&&x>27&&x<106)continue;
+     if constexpr(LongForest)if(tz+dz>=15&&tz+dz<=17&&x>27&&x<(ShapeLab?139:106))continue;
      if((noise(tx+dx+64,(tz+dz+64)*17+y)&7u)==0)continue;
      set(tx+dx,y,tz+dz,((n+y+dx)&7u)==0?1:7);
     }
@@ -132,6 +158,12 @@ void Cavern::build(){
    // Dry stones and a break in the berm link the northern survey spur.
    for(int x:{46,49,51,63,72,87,97})for(int z:{6,26})set(x,1,z,1);
    for(int x=82;x<=86;++x){set(x,1,6,1);if(x!=84)set(x,1,14,1);}
+   if constexpr(ShapeLab){
+    for(int x:{52,54,57,59})for(int z:{14,18})for(int y=1;y<=7;++y)set(x,y,z,3);
+    for(int x:{117,128,137})for(int z:{14,18}){
+     set(x,1,z,4);set(x,2,z,5);set(x,3,z,5);
+    }
+   }
   }
   return;
  }
@@ -252,6 +284,21 @@ bool Cavern::traversable(float x,float feet,float z,bool support)const{
  if(!std::isfinite(x)||!std::isfinite(feet)||!std::isfinite(z)||x<Radius||z<Radius||feet<1||
     x>=SizeX-Radius||z>=SizeZ-Radius||feet+Body>=SizeY)return false;
  const int y0=int(std::floor(feet+.001f)),y1=int(std::floor(feet+Body-.001f));
+ if constexpr(ShapeLab)if(geometryMode_){
+  const int minX=int(std::floor(x-Radius)),maxX=int(std::floor(x+Radius));
+  const int minZ=int(std::floor(z-Radius)),maxZ=int(std::floor(z+Radius));
+  for(int cx=minX;cx<=maxX;++cx)for(int cz=minZ;cz<=maxZ;++cz){
+   for(int cy=y0;cy<=y1;++cy){
+    const uint8_t m=material(cx,cy,cz);
+    if(!m)continue;
+    if(!shapedCell(cx,cy,cz,m)||local_shape::meetsBox(
+       clamp(x-Radius-cx,0.f,1.f),clamp(x+Radius-cx,0.f,1.f),
+       clamp(z-Radius-cz,0.f,1.f),clamp(z+Radius-cz,0.f,1.f),shapeX(cx),shapeZ(cz)))return false;
+   }
+   if(support&&!material(cx,int(std::floor(feet-.01f)),cz))return false;
+  }
+  return true;
+ }
  for(int ix:{-1,1})for(int iz:{-1,1}){
   const int cx=int(std::floor(x+ix*Radius)),cz=int(std::floor(z+iz*Radius));
   for(int cy=y0;cy<=y1;++cy)if(material(cx,cy,cz))return false;
@@ -264,7 +311,7 @@ void Cavern::cancelInput(){state_.speed=0;if(climbing())climbDirection_=int8_t(c
 void Cavern::recover(){if constexpr(NightForest){forestView(0);return;}const auto& p=Checkpoints[checkpoint_];state_.x=p[0];state_.feet=p[1];state_.z=p[2];state_.speed=0;climbDirection_=0;ladder_=-1;previous_=state_;}
 void Cavern::inspect(const Input& input){
  if constexpr(NightForest){
-  constexpr unsigned n=LongForest?7:5;
+  constexpr unsigned n=RangeCount;
   for(unsigned i=0;i<n;++i)if(rangePreset(i)==drawDistance_){drawDistance(rangePreset((i+1)%n));break;}
   return;
  }
@@ -325,21 +372,26 @@ Cavern::RayHit Cavern::rayLimited(float x,float y,float z,float dx,float dy,floa
  for(unsigned a=0;a<3;++a){step[a]=direction[a]>=0?1:-1;
   if(std::abs(direction[a])<1e-7f){delta[a]=next[a]=1e30f;continue;}
   delta[a]=std::abs(1.f/direction[a]);next[a]=(direction[a]>0?float(cell[a]+1)-origin[a]:origin[a]-float(cell[a]))*delta[a];}
- const auto fill=[&](){hit.hit=true;hit.material=material(cell[0],cell[1],cell[2]);hit.x=int8_t(cell[0]);hit.y=int8_t(cell[1]);hit.z=int8_t(cell[2]);};
- if(material(cell[0],cell[1],cell[2])){fill();return hit;}
+ const unsigned mode=geometryMode_;
+ unsigned ignored=0;
+ const auto fill=[&](float t){
+  const auto m=material(cell[0],cell[1],cell[2]);
+  return shapedRay(hit,cell,m,x,y,z,dx,dy,dz,t,std::min({next[0],next[1],next[2],limitDepth}),mode,ignored);
+ };
+ if(fill(0))return hit;
  for(unsigned count=0;count<MaxSteps;++count){
   const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
   const float distance=next[axis];if(distance>limitDepth)break;
   cell[axis]+=step[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
   if constexpr(NightForest){const unsigned lim[]={SizeX,SizeY,SizeZ};if(unsigned(cell[axis])>=lim[axis])return hit;}
-  if(material(cell[0],cell[1],cell[2])){fill();hit.axis=uint8_t(axis);hit.distance=distance;return hit;}
+  hit.axis=uint8_t(axis);if(fill(distance))return hit;hit.axis=0;
  }return hit;
 }
 // Private camera-only path. Frame origin and vertical row setup are immutable
 // under Session ownership. Finite sine/cosine and the fixed image plane bound
 // every generated direction well below the public ray guard; ray() remains the
 // conservative external oracle and the defensive invalid-frame fallback.
-Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float dx,float dz,float limitDepth)const{
+Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float dx,float dz,float limitDepth,unsigned mode,unsigned& checks)const{
  RayHit hit;
  int cell[3]={origin.cell[0],origin.cell[1],origin.cell[2]};
  float next[3]={0,row.next,0},delta[3]={0,row.delta,0};int step[3]={0,row.step,0};
@@ -354,8 +406,13 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  int index=((LongForest?0:cell[1]*SizeZ)+cell[2])*SizeX+cell[0];
  const int increment[3]={step[0],LongForest?0:step[1]*SizeX*SizeZ,step[2]*SizeX};
  const unsigned limit[3]={SizeX,SizeY,SizeZ};
- const auto fill=[&](uint8_t material){hit.hit=true;hit.material=material;hit.x=int8_t(cell[0]);hit.y=int8_t(cell[1]);hit.z=int8_t(cell[2]);};
- if(origin.material){fill(origin.material);return hit;}
+ const auto fill=[&](uint8_t material,float t){
+  if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material))
+   return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
+                    origin.cell[2]+origin.low[2],dx,row.dy,dz,t,std::min({next[0],next[1],next[2],limitDepth}),mode,checks);
+  hit.hit=true;hit.material=material;hit.x=RayCell(cell[0]);hit.y=RayCell(cell[1]);hit.z=RayCell(cell[2]);hit.distance=t;return true;
+ };
+ if(origin.material&&fill(origin.material,0))return hit;
  for(unsigned count=0;count<MaxSteps;++count){
   const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
   const float distance=next[axis];if(distance>limitDepth)break;
@@ -363,7 +420,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   if constexpr(NightForest){if(unsigned(cell[axis])>=limit[axis])return hit;}
   const uint8_t value=LongForest?columnMaterial(unsigned(index),cell[1]):
     unsigned(cell[axis])>=limit[axis]?1:uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
-  if(value){fill(value);hit.axis=uint8_t(axis);hit.distance=distance;return hit;}
+  if(value){hit.axis=uint8_t(axis);if(fill(value,distance))return hit;hit.axis=0;}
  }return hit;
 }
 // The shared ordered grid walk is a conservative visibility certificate for a
@@ -399,7 +456,7 @@ bool Cavern::certifyScanSpan(const RayOrigin& o,const RayY& row,float ax,float a
   const uint8_t value=LongForest?columnMaterial(unsigned(index),cell[1]):uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
   if(value){
    if(value==6)return false;
-   span.face={true,value,uint8_t(axis),uint8_t(i+1),int8_t(cell[0]),int8_t(cell[1]),int8_t(cell[2]),0};
+   span.face={true,value,uint8_t(axis),uint8_t(i+1),RayCell(cell[0]),RayCell(cell[1]),RayCell(cell[2]),0};
    span.axisCrossings=crosses[axis];return true;
   }
   a[axis]+=invA[axis];b[axis]+=invB[axis];
@@ -687,9 +744,9 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
- f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;
+ f.next_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
  f.service_=service;f.context_=context;f.compute_=compute;
- frameSteps_=0;maxRaySteps_=0;scanReused_=0;
+ frameSteps_=0;maxRaySteps_=0;scanReused_=0;shapeChecks_=0;
 }
 void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  if(f.owner_!=this)return;
@@ -697,7 +754,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  const auto quantum=f.quantum_,end=std::min(unsigned(RenderHeight),internalEnd);
  // Per-job output belongs to disjoint indexed rows. Both cores join
  // before the caller reduces counters, polls touch, or converts those rows.
- struct Batch {const Projection* s;Cavern* cave;unsigned first,rows;bool interleave;uint32_t sum[MaxRows]{},reused[MaxRows]{};uint8_t max[MaxRows]{};};
+ struct Batch {const Projection* s;Cavern* cave;unsigned first,rows;bool interleave;uint32_t sum[MaxRows]{},reused[MaxRows]{},shapeChecks[MaxRows]{};uint8_t max[MaxRows]{};};
  const auto paint=[](void* data,unsigned begin,unsigned end){
   auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=f.origin_;
   for(unsigned slot=begin;slot<end;++slot){
@@ -705,13 +762,13 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    const auto rowIndex=job.interleave?(slot<half?slot*2:(slot-half)*2+1):slot;
    const int py=int(job.first+rowIndex);
    const float v=(RenderHeight*.5f-py-.5f)/110.f,forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
-   RayY row{};row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
+   RayY row{};row.dy=dy;row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
     row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
    }
-   uint32_t total=0,reused=0;uint8_t maximum=0;
+   uint32_t total=0,reused=0,shapeChecks=0;uint8_t maximum=0;
    constexpr int block=8;
    static_assert(RenderWidth%block==0,"no partial span at end");
-   const auto scan=(f.surface_&SurfaceScanline)&&f.valid_;
+   const auto scan=(f.surface_&SurfaceScanline)&&f.valid_&&!f.geometry_;
    const uint8_t features=f.surface_&~SurfaceScanline;
    bool certified=false;
    ScanSpan span{};
@@ -735,7 +792,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      // affine-interpolate colors or texture coordinates across the screen.
      for(unsigned a=1;a<span.axisCrossings;++a)next+=delta;
      hit.distance=next;++reused;
-    }else hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz,float(f.limit_)):job.cave->rayLimited(f.x_,f.eye_,f.z_,dx,dy,dz,float(f.limit_));
+    }else hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,shapeChecks):job.cave->rayLimited(f.x_,f.eye_,f.z_,dx,dy,dz,float(f.limit_));
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
     const bool gouraud=f.vertexLight_&&hit.hit&&(hit.material!=6||LongForest)&&hit.steps;
@@ -752,6 +809,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      if(m==1||m==3||m==6)color=uint8_t(145+(m==1?0:m==3?1:2)*32+i);
      else if(m)color=uint8_t(1+(m-1-(m>6))*24+(i&7));
     }
+    if constexpr(ShapeLab)if(hit.diagonal&&(color&7)<7)++color;
     if constexpr(NightForest){
      constexpr int fade=5;
      if(!hit.hit){
@@ -768,14 +826,14 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     }
     job.cave->image_[py*RenderWidth+px]=color;
    }
-   job.sum[rowIndex]=total;job.reused[rowIndex]=reused;job.max[rowIndex]=maximum;
+   job.sum[rowIndex]=total;job.reused[rowIndex]=reused;job.shapeChecks[rowIndex]=shapeChecks;job.max[rowIndex]=maximum;
   }
  };
  for(;f.next_<end;){
   const auto first=f.next_,rows=std::min(quantum,unsigned(RenderHeight)-first);
   Batch batch{&f,this,first,rows,quantum==MaxRows};
   if(f.compute_)f.compute_->forRows(rows,paint,&batch);else paint(&batch,0,rows);
-  for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];scanReused_+=batch.reused[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
+  for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];scanReused_+=batch.reused[i];shapeChecks_+=batch.shapeChecks[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
   f.next_+=rows;
   if(f.service_&&rows==quantum)f.service_(f.context_);
  }
