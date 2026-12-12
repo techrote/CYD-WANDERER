@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "actual_sdk": "ESP-IDF4.4.7/Arduino2.0.17",
+  "LovyanGFX": "1.2.32",
+  "inputs": {
+    "LovyanGFX/Bus_SPI.inl": {
+      "bytes": 54513,
+      "sha256": "ebf7742821f4904444e443c0f969ba6d84c0aa3c9f9c0a5508d2083a505443ae"
+    },
+    "LovyanGFX/Bus_SPI.hpp": {
+      "bytes": 8495,
+      "sha256": "51ed53aa84253fcdb7b0d3f5fbb8913e5c9f365b2281ef9ab59dd0b82f00b2c5"
+    },
+    "LovyanGFX/common.inl": {
+      "bytes": 101874,
+      "sha256": "2db1551cec7e66981c84eceb726e7763c066717061d3ca6741f2459713b0ffad"
+    },
+    "LovyanGFX/Panel_LCD.inl": {
+      "bytes": 13401,
+      "sha256": "16bcc2f1db1f305fd9394d56f48a898f12d951c585e9a79fcc10bb361610652c"
+    },
+    "LovyanGFX/license.txt": {
+      "bytes": 5952,
+      "sha256": "ec7c22d763503f016c1e743e6089042e780fbb1c118ebcc0b1eb72232e8903b3"
+    },
+    "XPT2046/XPT2046_Touchscreen.cpp": {
+      "bytes": 6479,
+      "sha256": "2b1e08ac3ccf6b409d792ddd287ef7f6d59c2b637b80a7d7845eebf16ff31362"
+    },
+    "Arduino/esp32-hal-spi.c": {
+      "bytes": 42977,
+      "sha256": "c5791ca5c20c25cf636aee0b2b987865ca24265e99cd7d89b0d2eca88109f924"
+    },
+    "Arduino/esp32-hal-misc.c": {
+      "bytes": 8082,
+      "sha256": "d6374832d4e7d987e8c9eb71aa36f12e6f03a5d16c298a139a6b222a108788d1"
+    },
+    "Arduino/sdkconfig.h": {
+      "bytes": 40009,
+      "sha256": "0c59411564977afd6dd8f0175d018309608c95c0d1a3ad34d02bd93ab67bde3d"
+    },
+    "Arduino/spi_reg.h": {
+      "bytes": 81479,
+      "sha256": "8fdea138d074362521d9e052894ce3c775326e95006c51ff8a84c2821a715a70"
+    },
+    "FreeRTOS/task.h": {
+      "bytes": 151222,
+      "sha256": "7bb7ecfae47900bb10e6e38e4fb1ddba04b95adc14f43704f1972c2c41f7397b"
+    }
+  },
+  "SPI_DMA_OUTFIFO_EMPTY_defined_for_this_classic_SDK": false,
+  "physical_operations": []
+}

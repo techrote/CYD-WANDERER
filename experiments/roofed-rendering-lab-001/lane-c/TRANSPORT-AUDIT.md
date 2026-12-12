@@ -15,6 +15,15 @@ flags, app/partition image headers and resource descriptor will be retained
 with each new image; those are build evidence, not proof of a physical board's
 actual configuration.
 
+The cloud build resolved PlatformIO 6.1.19, Arduino **2.0.17** inside that
+package, ESP-IDF **4.4.7**, Xtensa GCC **8.4.0 / 2021r2-patch5**, esptool
+**4.11.0**, LovyanGFX **1.2.32**, and XPT2046 commit
+`d57f64c8b5f2bc5b8d10d121550806eeff7b06d9`. The precompiled SDK configuration
+contains a 160 MHz default; Arduino `initArduino` instead calls
+`setCpuFrequencyMhz(F_CPU / 1000000)`, and these targets define
+F_CPU=240000000L. Lab telemetry reports the observed frequency. The SDK default
+alone must not be reported as the running CPU clock.
+
 The source uses LCD **SPI2/HSPI** on SCLK14/MOSI13/MISO12/CS15/DC2 and touch
 **SPI3/VSPI** on SCLK25/MISO39/MOSI32/CS33. They are independent ESP32
 peripherals in this board profile. Touch acquisition during a display
@@ -106,6 +115,15 @@ cache behaviour and task schedule. A static count or host benchmark is not
 an ESP32 timing measurement. If the target disassembly still performs the
 same per-pixel swap or if any native/wire/HUD parity fails, reject the claim.
 
+Full host qualification compared 1,356 fresh native frames: 812 Crystal Run,
+260 plain Longwood Nightwood and 284 Roofed Atlas. Another 24 presentation/menu
+parity frames are excluded from native performance counts. In total,
+105,984,000 RGB565 pixels match the native renderer after exactly one swap.
+The actual-adapter oracle passed 16 native/HUD pairs and 60 released failures.
+ASan, UBSan and float-cast checks passed the same suite. LeakSanitizer cannot
+run under this executor's ptrace instrumentation; that failed attempt is
+retained and leak checking is explicitly disabled for the successful run.
+
 ## Ownership and failure boundary
 
 The existing pipeline admits two distinct non-overlapping buffers, one
@@ -122,6 +140,10 @@ buffer and is incorrect. This experiment introduces no additional worker,
 queue or wait. A full fault-bounded transport replacement would need a
 documented abort/release mechanism or retained quarantined storage; it must
 not claim safety merely because a timeout was added.
+
+`WAIT-BOUNDARY.md` traces the reachable waits and supplies an executable
+retained-storage example. The all-waits gate is explicitly **NOT SATISFIED**;
+normal ownership qualification is not fault-bounded hardware recovery.
 
 ## Evidence to complete
 

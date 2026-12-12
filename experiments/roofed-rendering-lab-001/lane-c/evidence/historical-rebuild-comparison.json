@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "result": "Rebuilds are source-authenticated but not byte-identical to the physical controls",
+  "physical_operations": [],
+  "original": {
+    "source": "5f83fdabb79e1142f156914df3a00e0077501f34",
+    "retained_sha256": "a02114f434c0633997f4d128970c7a819d7012ba57fdff1765c734e5fb373e56",
+    "retained_bytes": 474368,
+    "rebuild_sha256": "287cb4bfd008a6d5e7617e6611ae84770e4ca8da1dd9b02ac4f93b4cf7fd9258",
+    "rebuild_bytes": 473840
+  },
+  "scalar": {
+    "source": "1e579c617395fd44cb869ee819696d10527cc40b",
+    "retained_sha256": "81a6155bca928dd27bdad1b6d58dd1efcf69da56780d17e37082d927785e93b0",
+    "retained_bytes": 474560,
+    "rebuild_sha256": "feb0bf65aef882d838a1a6ea992b91982f7da2399ad8bacf4c95c137f6937e7a",
+    "rebuild_bytes": 474032
+  },
+  "size_difference_evidence": {
+    "section": ".flash.rodata",
+    "net_reduction_bytes": 528,
+    "old_tool_root_bytes": 67,
+    "new_tool_root_bytes": 23,
+    "original_old_occurrences": 12,
+    "original_new_occurrences": 12,
+    "scalar_old_occurrences": 12,
+    "scalar_new_occurrences": 12,
+    "accounted_delta": 528,
+    "inference": "Twelve embedded SDK __FILE__ strings are 44 bytes shorter each, accounting for the net 528-byte image reduction. Identical code/IRAM/staticDRAM section sizes do not prove byte equality; relocated addresses and build metadata still differ."
+  }
+}

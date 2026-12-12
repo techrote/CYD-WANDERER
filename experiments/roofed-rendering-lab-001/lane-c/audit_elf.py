@@ -18,6 +18,7 @@ def main():
     p.add_argument('--repo', type=Path, required=True)
     p.add_argument('--build', type=Path, required=True)
     p.add_argument('--compile-db', type=Path)
+    p.add_argument('--reuse-stack', action='store_true', help='Preserve an existing verified stack supplement while extending this same ELF audit')
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--toolchain', type=Path, default=Path('/home/agent/.platformio/packages/toolchain-xtensa-esp32/bin'))
     a = p.parse_args()
@@ -26,6 +27,14 @@ def main():
     elf = build/'firmware.elf'
     nm = subprocess.check_output([str(a.toolchain/'xtensa-esp32-elf-nm'), '-S', '-C', str(elf)], text=True)
     dis = subprocess.check_output([str(a.toolchain/'xtensa-esp32-elf-objdump'), '-d', '-C', str(elf)], text=True)
+    debug = subprocess.check_output([str(a.toolchain/'xtensa-esp32-elf-readelf'), '--debug-dump=info', str(elf)], text=True)
+    type_sizes = {}
+    for match in re.finditer(r'<\d+><[0-9a-f]+>: Abbrev Number: \d+ \(DW_TAG_(?:structure|class)_type\)',debug):
+        record=debug[match.end():debug.find('Abbrev Number:',match.end())]
+        name=re.search(r'DW_AT_name\s*:\s*(?:\(indirect string, offset: 0x[0-9a-f]+\):\s*)?([^\n]+)',record)
+        size=re.search(r'DW_AT_byte_size\s*:\s*(0x[0-9a-f]+|\d+)',record)
+        if name and size and name[1].strip() in ('Projection','RayOrigin','RayHit','Cavern','Session','MeshStats'):
+            type_sizes.setdefault(name[1].strip(),set()).add(int(size[1],0))
     wanted = ('Cavern::rayPrepared(', 'Cavern::shapedRay(', 'Cavern::startProjection(',
               'Cavern::renderRow(', 'Cavern::projectMesh(', 'Cavern::meshHit(', 'Cavern::meshShade(',
               'Cavern::buildMesh(', 'Cavern::beginMesh(', 'Session::renderRow(',
@@ -68,6 +77,15 @@ def main():
             'indirect_call_instructions':sum(op.startswith('callx') for op,_ in instructions)}
     (out/'linked-hot-paths.asm').write_text('\n\n'.join('\n'.join(v) for v in selected.values())+'\n')
     stack_commands, stack_files = [], {}
+    preserved_database_sha = None
+    if a.reuse_stack:
+        previous=json.loads((out/'target-audit.json').read_text())
+        if previous['elf_sha256']!=sha(elf):raise RuntimeError('Cannot reuse stack results from a different ELF')
+        preserved_database_sha=previous['compile_database_sha256']
+        if preserved_database_sha!=sha(build/'compile_commands.json'):raise RuntimeError('Stack command database changed')
+        stack_commands=previous['supplementary_stack_commands']
+        stack_files=previous['supplementary_stack_rows']
+        if a.compile_db:raise RuntimeError('Choose fresh stack compilation or same-ELF reuse')
     if a.compile_db:
         database = json.loads(a.compile_db.read_text())
         wanted_sources = ('cavern/cavern.cpp','platform/cavern_esp32/main.cpp','vendor/visions/src/esp32.cpp')
@@ -94,10 +112,25 @@ def main():
             for file in out.glob(stem+'*.su'):
                 stack_files[file.name]=file.read_text().splitlines()
     receipt = json.loads((build/'build-receipt.json').read_text())
+    # These archive members were selected by the linker according to its map;
+    # merely listing an unused -l option is not counted as a used archive.
+    link_inputs = {}
+    for match in re.finditer(r'(/[^\s()]+\.a)\(([^)\n]+)\)',(build/'firmware.map').read_text()):
+        archive=Path(match[1])
+        if '/packages/' not in str(archive):continue
+        key=str(archive).split('/packages/',1)[1]
+        if key not in link_inputs:
+            if not archive.is_file():raise RuntimeError('Linked package archive is unavailable: '+str(archive))
+            link_inputs[key]={'bytes':archive.stat().st_size,'sha256':sha(archive),'selected_members':set()}
+        link_inputs[key]['selected_members'].add(match[2])
+    for value in link_inputs.values():value['selected_members']=sorted(value['selected_members'])
     result = {'format':1,'result':'PASS','environment':receipt['environment'],
         'commit':receipt['commit'],'tree':receipt['tree'],'elf_sha256':sha(elf),
-        'functions':functions,'supplementary_stack_commands':stack_commands,'supplementary_stack_rows':stack_files,
-        'compile_database_sha256':sha(a.compile_db) if a.compile_db else None,
+        'functions':functions,'linked_DWARF_type_sizes':{k:sorted(v) for k,v in type_sizes.items()},
+        'supplementary_stack_commands':stack_commands,'supplementary_stack_rows':stack_files,
+        'compile_database_sha256':sha(a.compile_db) if a.compile_db else preserved_database_sha,
+        'selected_precompiled_link_archives':link_inputs,
+        'link_archive_scope':'Archives with selected members named in the linker map; section garbage collection can discard some selected sections. No runtime timing is inferred.',
         'scope':'Actual linked instructions and entry-frame allocations. Stack-relative operations include locals/arguments and are not all register spills. Supplementary objects add only -fstack-usage and are not linked firmware.',
         'limits':'No cycles, complete transitive stack depth, dynamic heap, hardware cache behavior or physical high-water is inferred. Indirect calls prevent complete static stack certification.',
         'physical_operations':[]}

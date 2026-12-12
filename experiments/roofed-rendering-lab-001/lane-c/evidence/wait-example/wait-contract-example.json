@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "retained_storage_cases": 2,
+  "negative_lifetime_controls": 2,
+  "firmware_integrated": false,
+  "device_model": false,
+  "unbounded_callee_detected_by_host_supervisor": true,
+  "host_supervisor_seconds": 0.2512199610009702,
+  "timeout_interpretation": "Expected test-process termination only; no firmware timeout/abort or device timing claim",
+  "compile_command": [
+    "g++",
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "/workspace/scratch/8e785d2d26f8/roofed-transport/experiments/roofed-rendering-lab-001/lane-c/wait_contract_example.cpp",
+    "-o",
+    "/workspace/scratch/8e785d2d26f8/lane-c-wait-example/wait-contract-example"
+  ],
+  "inputs": {
+    "wait_contract_example.cpp": "0a0b4b9a5ae77942534dc9d6e70106c7cf20f87b2160aa2d4b9cc8940ca237e9",
+    "run_wait_example.py": "66f8cdd99bbb759f770bda5635174fad1ba920b6d2b838b3a8311785fb1f05cf"
+  },
+  "physical_operations": []
+}

@@ -3,7 +3,6 @@
 from pathlib import Path, PurePosixPath
 import argparse
 import hashlib
-import importlib.util
 import json
 import subprocess
 import sys
@@ -56,6 +55,9 @@ def verify(archive, repo):
     need(source['commit']==receipt['commit']==manifest['commit'], 'Commit mismatch')
     need(source['tree']==receipt['tree']==manifest['tree'], 'Tree mismatch')
     need(receipt['dirty'] is False, 'Build was dirty')
+    need(source['environment']==receipt['environment'], 'Environment identity differs')
+    need(sha(json.dumps(receipt['build_environment'],sort_keys=True).encode())==receipt['build_environment_sha256']==source['build_environment_sha256'], 'Expanded build flags digest differs')
+    need(sha(json.dumps(receipt['installed_source_inputs'],sort_keys=True).encode())==receipt['installed_source_inputs_sha256'], 'Installed dependency inventory digest differs')
     need(git(repo,'rev-parse',source['commit']+'^{tree}').decode().strip()==source['tree'], 'Git tree mismatch')
     for name, expected in source['inputs'].items():
         need(sha(git(repo,'show',source['commit']+':'+PREFIX+name))==expected, 'Source blob mismatch: '+name)
@@ -102,9 +104,28 @@ def create(args):
     environment = receipt.get('build_environment',{})
     need(environment.get('environment')==args.environment, 'Expanded build flags missing')
     need(sha(json.dumps(environment,sort_keys=True).encode())==receipt['build_environment_sha256'], 'Build flags digest changed')
+    definitions = {value.split('=')[0] for value in environment['expanded_definitions']}
+    if 'CAVERN_CRYSTAL_RUN' in definitions:
+        scene = 'Crystal Run 023'
+        pose_instructions = '''Start at Crystal Run spawn. Use `HJN6` for hard H,
+hybrid geometry, native, range 64; use `HJN7` for range 128. Verify `geometry: 3`,
+the desired range and `lcd_hz: 40000000`. Use `A` to return to spawn.'''
+    elif 'CAVERN_NIGHT_FOREST' in definitions:
+        scene = 'ShapeLab Longwood' if 'CAVERN_SHAPE_LAB' in definitions else 'plain Longwood Nightwood'
+        pose_instructions = '''Use `A` for spawn and `G` for the far moonpool.
+Use `N6` for native range 64 and `N9` for range 96. Plain Longwood has no
+range 128 or shaped-cell geometry mode; do not label its output as Crystal Run.'''
+    else:
+        scene = 'Roofed Atlas'
+        pose_instructions = '''Record the starting save and pose before each arm.
+The existing Atlas save-loading behavior is preserved. Use the unchanged
+two-tap restart menu only when the owner intends that normal in-game restart;
+do not erase NVS to manufacture a benchmark state. Use `N0` for native range 48
+or `N1` for native range 32. Traverse the same lower room and upper walkway,
+then compare steep pitch and turning near the roof using the existing touch controls.'''
     source = {'format':1,'repository':'https://github.com/techrote/CYD-WANDERER','commit':commit,'tree':tree,
               'source_prefix':PREFIX,'source_sha256':fingerprint(production),'inputs':production,
-              'environment':args.environment,'classification':args.classification,'label':args.label,
+              'environment':args.environment,'classification':args.classification,'label':args.label,'scene':scene,
               'build_environment_sha256':receipt['build_environment_sha256'],
               'app_offset':0x10000,'app_partition_bytes':0x140000,'partition_table_sha256':receipt['outputs']['partitions.bin'],
               'partition_layout':partitions,'image_validation':image,'rollback_original_app_sha256':ROLLBACK,
@@ -127,18 +148,18 @@ not contain replacement bootloader, partition table, OTA selector or NVS images.
 ## Intended later evaluation
 
 Classic ESP32 CYD profile: ILI9341 on SPI2, independent XPT2046 touch on SPI3,
-240 MHz CPU request, no PSRAM requirement, 4 MiB DIO flash at40MHz. The matching
+240 MHz CPU request, no PSRAM requirement, 4 MiB DIO flash at 40 MHz. The matching
 partition layout has app0 at **0x10000**, size **0x140000**. A later authorized
 operator must verify the actual board/partition/active application first and
 preserve the exact installed application and affected sectors. This file is
 not a factory image and this package grants no flash authorization.
 
-Boot comparison settings: fresh native **320×240 landscape**, HUDless, 40 MHz,
-adaptive reuse off. Start at CrystalRun spawn. Use`HJN6` for hard H, hybrid,
-native, range64; use `HJN7` for range128. Verify serial `?` shows 76800 samples,
-`presented":"native"`, geometry3, desired range and lcd_hz40000000. BOOT or `u`
-toggles HUD; test both states. Use `A` to return to spawn and the original touch
-controls for free yaw, pitch, forward/reverse, braking and turning near walls.
+Scene: **{scene}**. Boot comparison settings: fresh native **320×240 landscape**,
+HUDless, 40 MHz, adaptive reuse off. {pose_instructions}
+Verify serial `?` shows 76800 samples, `presented":"native"`, the desired range,
+`surface: 32`, vertex lighting enabled and `lcd_hz: 40000000`. BOOT or `u` toggles HUD;
+test both states. Keep the original touch controls for free yaw, pitch,
+forward/reverse, braking and turning near walls.
 Other optional raster modes retain separate labels and must not be combined
 with fresh native frame counts.
 
@@ -152,12 +173,15 @@ No board was used to produce this archive.
 
 ## Boundaries and rollback
 
-Original023 rollback app SHA-256: `{ROLLBACK}`.
+Original 023 rollback app SHA-256: `{ROLLBACK}`.
 Physical scalar comparator source: `{BASE}`; app SHA-256 `{SCALAR}`.
 These are the retained binary identities, not claims that this new build
-matches them. The inherited CRY1/CAV3 save issue is unchanged. Hung worker/DMA
-driver waits are not qualified as fault-bounded; software ownership tests cover
-declared released failures, not peripheral hangs. Runtime peak heap, largest
+matches them. The inherited CRY1/CAV3 save issue is unchanged.
+
+**Mandatory HOLD: foreground worker joins and internal LCD/touch driver waits
+remain unbounded. The required bounded-hang recovery gate is NOT SATISFIED.**
+Software ownership tests cover declared released failures, not peripheral
+hangs. No timeout-return, reset or task-abort workaround was added. Runtime peak heap, largest
 DMA block and stack margin remain unmeasured. Stop the experiment on corruption,
 stale input, recurring hitches, missing roof geometry, unsafe ownership or
 allocation failure, and retain or restore the known exact app using a separately
@@ -167,14 +191,18 @@ authorized physical procedure. No merge, promotion or flashing occurred.
 records source hashes, compiler packages and flags. `resources.json` distinguishes
 compiled storage sizes from unmeasured runtime heap.
 '''
-    # Keep the prose readable even when shell-independent generated templates
-    # are reviewed without a Markdown formatter.
-    text = text.replace('at40MHz','at 40 MHz').replace('Use`HJN6`','Use `HJN6`')
     files = {'firmware.bin':firmware, 'diagnostics/firmware.elf':elf,
              'diagnostics/firmware.map':(build/'firmware.map').read_bytes(),
              'resources.json':(build/'resources.json').read_bytes(),
              'build-receipt.json':(build/'build-receipt.json').read_bytes(),
              'SOURCE.json':(json.dumps(source,indent=2)+'\n').encode(), 'START-HERE.md':text.encode()}
+    for path in (build/'audit').glob('*'):
+        if path.is_file() and path.suffix in ('.json','.su','.asm','.log'):
+            files['diagnostics/'+path.name]=path.read_bytes()
+    if (build/'compile_commands.json').exists():
+        files['diagnostics/compile_commands.json']=(build/'compile_commands.json').read_bytes()
+    contract=repo/'experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md'
+    if contract.exists():files['BENCHMARK-CONTRACT.md']=contract.read_bytes()
     for path in (repo/PREFIX/'vendor/notices').glob('*'):
         if path.is_file():
             files['licenses/'+path.name]=path.read_bytes()
