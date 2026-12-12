@@ -1,0 +1,9 @@
+{"frames":336,"samples":25804800,"services":13440,"collision_ticks":636,"mode_bytes":32420,"rgb565":"ee8bec829a3132cd","ray_hits":"9fbb5e1469b1c30c","state_work_save":"8266a6825b4396f0"}
+samples=201936 ray_ns=17700671 shade_ns=9500544 empty_ns=4834549
+samples=201936 ray_ns=17740192 shade_ns=9629921 empty_ns=4874492
+samples=201936 ray_ns=18383878 shade_ns=9727587 empty_ns=4867133
+a1 6615.719999999999
+b1 6729.15
+b2 6845.23
+a2 6757.63
+g++ (Debian 14.2.0-19) 14.2.0
