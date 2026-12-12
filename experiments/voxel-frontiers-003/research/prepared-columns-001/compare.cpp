@@ -138,6 +138,15 @@ int main(int argc,char** argv){
  // prepare and row conversion in separate columns; correctness is never timed away.
  std::vector<size_t> measured;
  for(size_t i=0;i<samples.size();i+=std::max(size_t(1),samples.size()/32))measured.push_back(i);
+ // Keep stratified route samples, and explicitly include every requested named
+ // pose. Correctness coverage alone must not be described as timing coverage.
+ const std::vector<std::string> requiredLabels={"camp","close-blue-wall","grazing-angle",
+  "long-view","ladder-connector","restoring-room","restored-room-import",
+  "moving-turn","wall-grazing-turn"};
+ for(size_t i=0;i<samples.size();++i)
+  if(std::find(requiredLabels.begin(),requiredLabels.end(),samples[i].label)!=requiredLabels.end())measured.push_back(i);
+ std::sort(measured.begin(),measured.end());
+ measured.erase(std::unique(measured.begin(),measured.end()),measured.end());
  for(size_t index:measured){
   for(unsigned hidden=0;hidden<2;++hidden){
    auto p=samples[index];

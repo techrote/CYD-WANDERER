@@ -113,6 +113,20 @@ def main():
    assert result["result"]=="PASS";report["replicas"].append(result)
   report["performance"]=summarize([out/("replica-"+str(i))/"trials.csv" for i in range(3)])
   assert len(set(r["frame_identity"] for r in report["replicas"]))==1
+  poses={int(r["pose"]):r for r in csv.DictReader((out/"replica-0/poses.csv").open())}
+  measured={int(r["pose"]) for r in csv.DictReader((out/"replica-0/trials.csv").open())}
+  required=["camp","close-blue-wall","grazing-angle","long-view","ladder-connector",
+            "restoring-room","restored-room-import","moving-turn","wall-grazing-turn"]
+  coverage={label:{"correctness_pose_ids":[i for i,r in poses.items() if r["label"]==label],
+                   "timed_pose_ids":[i for i,r in poses.items() if r["label"]==label and i in measured]}
+            for label in required}
+  assert all(v["timed_pose_ids"]==v["correctness_pose_ids"] and v["timed_pose_ids"] for v in coverage.values())
+  for replica in range(3):
+   rows=list(csv.DictReader((out/("replica-"+str(replica))/"trials.csv").open()))
+   assert {int(r["pose"]) for r in rows}==measured
+   assert all({int(r["hud_hidden"]) for r in rows if int(r["pose"])==i}=={0,1} for i in measured)
+  report["measurement_coverage"]={"required_labels":coverage,"hud_states":["on","off"],
+                                  "timed_poses":len(measured),"correctness_poses":len(poses)}
   if a.target_compiler:
    compiler=a.target_compiler.resolve()
    target={"compiler":subprocess.check_output([compiler,"--version"],text=True).splitlines()[0],"variants":{}}
