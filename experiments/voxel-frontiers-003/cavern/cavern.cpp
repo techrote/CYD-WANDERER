@@ -7,6 +7,14 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#if defined(CAVERN_SURFACE_MESH)
+#include "mesh_raster.hpp"
+#if defined(ARDUINO_ARCH_ESP32)
+#include <esp_timer.h>
+#else
+#include <chrono>
+#endif
+#endif
 namespace tangents::cavern {
 namespace {
 constexpr float Pi=3.14159265358979323846f,Eye=1.35f,Radius=.22f,Body=1.65f;
@@ -33,6 +41,9 @@ uint8_t Cavern::material(int x,int y,int z)const {
  const unsigned i=unsigned((y*SizeZ+z)*SizeX+x);return uint8_t((cells_[i/2]>>((i&1)*4))&15);
 }
 void Cavern::set(int x,int y,int z,uint8_t value){
+#if defined(CAVERN_SURFACE_MESH)
+ meshDirty_=true;
+#endif
  if(x<0||y<0||z<0||x>=SizeX||y>=SizeY||z>=SizeZ)return;
  if constexpr(LongForest){
   const unsigned c=unsigned(z*SizeX+x);
@@ -111,6 +122,9 @@ bool Cavern::forestView(unsigned id){
  state_=previous_=next;climbDirection_=0;ladder_=-1;collisionLast_=false;return true;
 }
 void Cavern::build(){
+#if defined(CAVERN_SURFACE_MESH)
+ meshDirty_=true;
+#endif
  cornerOcclusionDirty_=true;
  if constexpr(CrystalRun){
   std::memset(cells_,0,sizeof(cells_));std::memset(occupied_,0,sizeof(occupied_));
@@ -871,7 +885,7 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
- f.raster_=CrystalRun?raster:Raster::Full;imageRaster_=f.raster_;
+ f.raster_=(CrystalRun||LabNative)?raster:Raster::Full;imageRaster_=f.raster_;
  const bool native=nativeRaster(f.raster_),half=halfRaster(f.raster_),portrait=portraitRaster(f.raster_);
  f.width_=portrait?(native?PortraitView:PortraitView/(half?4:2)):native?Width:RenderWidth;
  f.height_=portrait?(native?Height:Height/2):native?Height:half?RenderHeight/2:RenderHeight;
@@ -880,9 +894,15 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  f.field_=CrystalRun&&f.raster_==Raster::Full&&(field==0||field==1)?field:-1;f.next_=f.edgeNext_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
  f.service_=service;f.context_=context;f.compute_=compute;
  frameSteps_=0;maxRaySteps_=0;scanReused_=0;shapeChecks_=0;edgeRays_=0;
+#if defined(CAVERN_SURFACE_MESH)
+ f.mesh_=beginMesh(f);
+#endif
 }
 void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  if(f.owner_!=this)return;
+#if defined(CAVERN_SURFACE_MESH)
+ if(f.mesh_){projectMesh(f,internalEnd);return;}
+#endif
  constexpr unsigned MaxRows=8;
  const auto quantum=f.quantum_,end=std::min(f.height_,internalEnd);
  // Per-job output belongs to disjoint indexed rows. Both cores join
@@ -1048,7 +1068,7 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
  if(!out||count<=0||x<0||y<0||y>=Height||x>=Width||count>Width-x)return;
  const auto* activePalette=accentFrame_?accentPalette_:palette_;
- if constexpr(CrystalRun){
+ if constexpr(CrystalRun||LabNative){
   if(imageRaster_==Raster::HalfEdges){
    const auto* row=image_+EdgeColorBase+(unsigned(y)%NativeStripRows)*Width+x;
    for(int i=0;i<count;++i)out[i]=activePalette[row[i]];
@@ -1105,3 +1125,7 @@ bool Cavern::importProgress(const uint8_t* p,size_t n){
  restored_=p[6];discoveries_=p[7];checkpoint_=p[8];complete_=p[9];cruise_=float(p[10])*.1f;build();recover();++revision_;return true;
 }
 }
+
+#if defined(CAVERN_SURFACE_MESH)
+#include "mesh_backend.inc"
+#endif

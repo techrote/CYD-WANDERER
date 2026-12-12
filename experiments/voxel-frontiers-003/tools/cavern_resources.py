@@ -6,10 +6,12 @@ import json
 from elf_resources import inspect_elf
 
 
-def inspect_cavern(path, *, longwood=False, nightwood=False, shape_lab=False):
+def inspect_cavern(path, *, longwood=False, nightwood=False, shape_lab=False,
+                   native_default=False, lab_mesh=False, wire_palette=False):
     result = inspect_elf(path)
     descriptor = result['compiler_sizeof']
-    if descriptor['mode'] != 3 or descriptor['mode_storage_bytes'] > (32768 if longwood else 28672):
+    mode_limit = (98304 if lab_mesh else (32768 if longwood else 28672)) + (1024 if wire_palette else 0)
+    if descriptor['mode'] != 3 or descriptor['mode_storage_bytes'] > mode_limit:
         raise ValueError('Expected the separate bounded cave research descriptor')
     if descriptor['engine_bytes'] < descriptor['mode_storage_bytes']:
         raise ValueError('Session cannot be smaller than its owned cave')
@@ -19,16 +21,23 @@ def inspect_cavern(path, *, longwood=False, nightwood=False, shape_lab=False):
     result.update({
         'scope': 'Optional separately linked research firmware; physical acceptance NOT RUN',
         'packed_volume_bytes': 12096 if shape_lab else 10752 if longwood else 6144, 'indexed_image_bytes': 19200,
-        'render_dimensions': [160, 120], 'display_dimensions': [320, 240],
-        'maximum_steps_per_ray': steps, 'maximum_steps_per_frame': steps * 160 * 120,
-        'projection_service_calls_per_frame': 30,
-        'maximum_steps_between_projection_services': steps * 160 * 4,
+        'render_dimensions': [320, 240] if native_default else [160, 120],
+        'logical_base_raster_dimensions': [160, 120], 'display_dimensions': [320, 240],
+        'fresh_default_world_samples': 76800 if native_default else 19200,
+        'native_capability_samples': 76800 if native_default else 'Select only where supported by this source',
+        'maximum_steps_per_ray': steps, 'maximum_steps_per_frame': steps * (76800 if native_default else 19200),
+        'projection_service_calls_per_frame': 60 if native_default else 30,
+        'maximum_steps_between_projection_services': steps * (320 if native_default else 160) * 4,
+        'storage_admission_limit_bytes': mode_limit,
+        'wire_palette_extra_bytes': 1024 if wire_palette else 0,
+        'mesh_lab_arena': lab_mesh,
         'projection_service': 'Acquire and queue every four internal rows; default elapsed-work yield budget with optional every-callback comparison',
         'projection_yield_work_budget_us': 8000,
         'projection_yield_comparison': 'Serial s: delay(1) every callback with current acquisition checks',
         'projection_dispatch': 'Outside the joined projection/display frame; no 8ms input-to-motion guarantee',
         'projection_interval_bound': '8000us observed work plus one four-row chunk; physical wall time unmeasured',
         'save_namespace': None if nightwood else 'cydcave003', 'save_payload_bytes': 0 if nightwood else 64, 'save_slot_bytes': 0 if nightwood else 80,
+        'projection_work_bounds_scope': 'Scalar fallback maximum; independent mesh stages have separate counters' if lab_mesh else 'Scalar DDA hard maximum, not executed step count',
         'physical_frame_rate': 'NOT MEASURED',
         'physical_input_gap': 'NOT MEASURED',
         'physical_power_loss_recovery': 'NOT RUN',

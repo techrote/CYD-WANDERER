@@ -3,6 +3,9 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
+#if defined(CAVERN_SURFACE_MESH)
+#include "mesh_raster.hpp"
+#endif
 namespace tangents::cavern {
 class Cavern {
  struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;};
@@ -29,6 +32,13 @@ public:
  static constexpr bool CrystalRun=true;
 #else
  static constexpr bool CrystalRun=false;
+#endif
+#if defined(CAVERN_LAB_NATIVE)
+ // Lab-only exposure of the existing full native strip path for Nightwood and
+ // Roofed Atlas comparisons. Ordinary targets retain their original raster.
+ static constexpr bool LabNative=true;
+#else
+ static constexpr bool LabNative=false;
 #endif
  static_assert(!CrystalRun||ShapeLab,"Crystal Run uses the isolated shaped-volume target");
  static constexpr float MaxCruise=CrystalRun?12.f:3.f;
@@ -86,6 +96,9 @@ public:
   unsigned width_=RenderWidth,height_=RenderHeight,repeat_=2;
   float focalY_=110.f;
   bool valid_=false,flat_=false,vertexLight_=false,cache_=true;
+#if defined(CAVERN_SURFACE_MESH)
+  bool mesh_=false;
+#endif
   uint8_t surface_=SurfaceNone, limit_=48, geometry_=0;
   void (*service_)(void*)=nullptr;
   void* context_=nullptr;
@@ -109,6 +122,20 @@ public:
  void projectThrough(Projection&,unsigned internalEnd);
  bool refineEdges(Projection&,unsigned displayEnd);
  unsigned edgeRays()const{return edgeRays_;}
+#if defined(CAVERN_SURFACE_MESH)
+#ifndef CAVERN_MESH_CAPACITY
+#define CAVERN_MESH_CAPACITY 6144
+#endif
+ static constexpr unsigned MeshCapacity=CAVERN_MESH_CAPACITY;
+ struct MeshStats {
+  uint32_t faces=0,visibleFaces=0,triangles=0,fragments=0,depthWins=0,shaded=0;
+  uint32_t testedFaces=0,buildCells=0,builds=0,overflow=0,fallback=0,services=0,boundaryTests=0;
+  uint64_t buildUs=0,clipUs=0,rasterUs=0,shadeUs=0;
+ };
+ const MeshStats& meshStats()const{return meshStats_;}
+ bool meshActive(const Projection& f)const{return f.mesh_;}
+ static constexpr size_t MeshArenaBytes=MeshCapacity*6+Width*NativeStripRows*6;
+#endif
  void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr,bool vertexLight=false,bool cornerCache=true,unsigned jobRows=4,uint8_t surface=SurfaceNone);
  void renderRow(int y,int x,int count,uint16_t*)const;
  uint8_t material(int x,int y,int z)const;
@@ -123,6 +150,26 @@ public:
  uint32_t frameSteps()const{return frameSteps_;}uint32_t scanReused()const{return scanReused_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
 private:
+#if defined(CAVERN_SURFACE_MESH)
+ static_assert(MeshCapacity>0&&MeshCapacity<65535,"face identifiers fit in 16 bits");
+ static_assert(Width==320&&Height==240,"mesh raster is a native 320x240 experiment");
+ static_assert(SizeX<=256&&SizeY<=32&&SizeZ<=32,"packed face extents fit their fields");
+ static_assert(SizeX*SizeY*SizeZ<=65536,"cell identifiers fit in 16 bits");
+ uint32_t meshFaces_[MeshCapacity]{};
+ uint16_t meshBands_[MeshCapacity]{};
+ float meshDepth_[Width*NativeStripRows]{};
+ uint16_t meshWinner_[Width*NativeStripRows]{};
+ MeshStats meshStats_{};
+ unsigned meshCount_=0,meshGeometry_=0;
+ bool meshDirty_=true,meshBuilt_=false;
+ bool buildMesh(Projection&);
+ bool beginMesh(Projection&);
+ bool projectMesh(Projection&,unsigned);
+ RayHit meshHit(uint32_t,float,float,float,float,const Projection&)const;
+ RayHit meshHitResolved(const mesh::Face&,uint8_t,float,float,float,float,const Projection&)const;
+ RayHit meshPixelHit(const Projection&,unsigned,unsigned)const;
+ uint8_t meshShade(const RayHit&,float,float,float,const Projection&)const;
+#endif
  struct RayY {float delta,next;int step;float dy;};
  struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };
  uint8_t columnMaterial(unsigned,int)const;
@@ -154,5 +201,9 @@ private:
 };
 static_assert(Cavern::WorldBytes+(Cavern::LongForest?2*Cavern::SizeX*Cavern::SizeZ:0)==(Cavern::ShapeLab?12096:Cavern::LongForest?10752:6144),"Packed volume budget");
 static_assert(Cavern::ImageBytes==19200,"One indexed 160x120 research image");
+#if defined(CAVERN_SURFACE_MESH)
+static_assert(sizeof(Cavern)<=(Cavern::LongForest?32768:28672)+Cavern::MeshArenaBytes+256,"Bounded mesh research arena");
+#else
 static_assert(sizeof(Cavern)<=(Cavern::LongForest?32768:28672),"Bounded cavern research arena");
+#endif
 }
