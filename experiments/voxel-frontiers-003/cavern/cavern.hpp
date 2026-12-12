@@ -3,6 +3,12 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
+#if defined(CAVERN_LAB_GUARDED_RECIP)
+#include "ray_reciprocal_lab.hpp"
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_COST) || defined(CAVERN_LAB_LEAN_COST)
+#error Measure guarded reciprocal independently of approximate traversal and diagnostics
+#endif
+#endif
 #if (defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)) && (defined(CAVERN_LAB_BIT_DDA) && defined(CAVERN_LAB_EVENT_DDA) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_LEAN_COST) || defined(CAVERN_LAB_COST) || defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_BIN_PREFIX))
 #error Isolate exact integer suffix experiments
 #endif

@@ -43,6 +43,8 @@ VARIANTS={"u-table":("prefix","CAVERN_LAB_NATIVE_U_TABLE"),
           "combined-crystal":("prefix","CAVERN_LAB_NATIVE_U_TABLE,CAVERN_LAB_AXIS_SHADE,CAVERN_LAB_CORNER_STRIDE,CAVERN_LAB_SHARED_Y,CAVERN_LAB_FAST_Y"),
           "combined-atlas":("prefix","CAVERN_LAB_MIXED_DDA,CAVERN_LAB_AXIS_SHADE,CAVERN_LAB_CORNER_STRIDE,CAVERN_LAB_SHARED_Y,CAVERN_LAB_FAST_Y"),
           "combined-nightwood":("prefix","CAVERN_LAB_NATIVE_U_TABLE,CAVERN_LAB_MATERIAL_LUT,CAVERN_LAB_CORNER_STRIDE"),
+          "recip8":("prefix","CAVERN_LAB_GUARDED_RECIP=8"),
+          "recip11":("prefix","CAVERN_LAB_GUARDED_RECIP=11"),
           **{"lean-"+str(i):("prefix","CAVERN_LAB_LEAN_COST="+str(i)) for i in range(8)}}
 CASES={"crystal":812,"atlas":284,"nightwood":260}
 

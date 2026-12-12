@@ -7,6 +7,11 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#if defined(CAVERN_LAB_GUARDED_RECIP)
+#define CAVERN_ABS_RECIP(d) raylab::guardedAbsReciprocal<CAVERN_LAB_GUARDED_RECIP>(d)
+#else
+#define CAVERN_ABS_RECIP(d) std::abs(1.f/(d))
+#endif
 #if defined(CAVERN_LAB_HOST_TRACE)
 #if defined(__XTENSA__)
 #error Host-only offline material trace is forbidden in firmware
@@ -533,10 +538,10 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #endif
   {
   if(std::abs(dx)<1e-7f)tx=nx=1e30f;else{
-   tx=std::abs(1.f/dx);nx=(dx>0?origin.high[0]:origin.low[0])*tx;
+   tx=CAVERN_ABS_RECIP(dx);nx=(dx>0?origin.high[0]:origin.low[0])*tx;
   }
   if(std::abs(dz)<1e-7f)tz=nz=1e30f;else{
-   tz=std::abs(1.f/dz);nz=(dz>0?origin.high[2]:origin.low[2])*tz;
+   tz=CAVERN_ABS_RECIP(dz);nz=(dz>0?origin.high[2]:origin.low[2])*tz;
   }
   }
 #if defined(CAVERN_LAB_COST)
@@ -733,7 +738,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  {
  for(unsigned a=0;a<3;a+=2){step[a]=direction[a]>=0?1:-1;
   if(std::abs(direction[a])<1e-7f){delta[a]=next[a]=1e30f;continue;}
-  delta[a]=std::abs(1.f/direction[a]);next[a]=(direction[a]>0?origin.high[a]:origin.low[a])*delta[a];}
+  delta[a]=CAVERN_ABS_RECIP(direction[a]);next[a]=(direction[a]>0?origin.high[a]:origin.low[a])*delta[a];}
  }
  // The validated origin starts inside the packed volume. A DDA step changes
  // one coordinate only, so its bound check is sufficient; the other two keep
@@ -1466,7 +1471,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    const float baseX=f.sh_*forward,baseZ=f.ch_*forward;
 #endif
    RayY row{};row.dy=dy;row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
-    row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
+    row.delta=CAVERN_ABS_RECIP(dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
    }
    uint32_t total=0,reused=0,shapeChecks=0;uint8_t maximum=0;
 #if defined(CAVERN_EMPTY_BRICKS)
@@ -1530,7 +1535,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     if(portrait){
      row.dy=rayDy;row.step=rayDy>=0?1:-1;
      if(std::abs(rayDy)<1e-7f)row.delta=row.next=1e30f;
-     else{row.delta=std::abs(1.f/rayDy);row.next=(rayDy>0?o.high[1]:o.low[1])*row.delta;}
+     else{row.delta=CAVERN_ABS_RECIP(rayDy);row.next=(rayDy>0?o.high[1]:o.low[1])*row.delta;}
     }
 #if defined(CAVERN_LAB_COST)
     if(cost)cost->ticks[raylab::Direction]+=uint32_t(raylab::now()-directionStart);
@@ -1548,7 +1553,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      float next=row.next,delta=row.delta;
      if(hit.axis!=1){
       const float d=hit.axis==0?dx:dz;
-      delta=std::abs(1.f/d);next=(d>0?o.high[hit.axis]:o.low[hit.axis])*delta;
+      delta=CAVERN_ABS_RECIP(d);next=(d>0?o.high[hit.axis]:o.low[hit.axis])*delta;
      }
      // Only accumulate along the proven hit axis. Preserves the prepared DDA
      // floating-point result bit-for-bit, including texture/fog thresholds.
@@ -1710,7 +1715,7 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
    const float fw=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_,dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u;
    RayY row{};row.dy=dy;row.step=dy>=0?1:-1;
    if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;
-   else {row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;}
+   else {row.delta=CAVERN_ABS_RECIP(dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;}
    unsigned checks=0;
    const auto h2=f.valid_?rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,checks):rayLimited(f.x_,f.eye_,f.z_,dx,dy,dz,float(f.limit_));
    #if defined(CAVERN_EMPTY_BRICKS)
