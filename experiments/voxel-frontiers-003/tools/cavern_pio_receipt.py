@@ -45,11 +45,14 @@ def completed(source, target, env):
     native_default = 'CAVERN_LAB_NATIVE_DEFAULT' in definitions
     lab_mesh = 'CAVERN_SURFACE_MESH' in definitions
     wire_palette = 'CAVERN_WIRE_PALETTE' in definitions
+    portrait_demo = 'CAVERN_PORTRAIT_DEMO' in definitions
+    atlas_fast = 'CAVERN_ATLAS_FAST' in definitions
     if sum(name in definitions for name in ('CAVERN_SURFACE_MESH', 'CAVERN_WIRE_PALETTE', 'CAVERN_EMPTY_BRICKS')) > 1:
         raise RuntimeError('Lab backends must remain isolated target images')
     resources.write_text(json.dumps(inspect_cavern(out / 'firmware.elf',
         longwood=longwood, nightwood=nightwood, shape_lab=shape_lab,
-        native_default=native_default, lab_mesh=lab_mesh, wire_palette=wire_palette), indent=2) + '\n')
+        native_default=native_default, lab_mesh=lab_mesh, wire_palette=wire_palette,
+        portrait_demo=portrait_demo, atlas_fast=atlas_fast), indent=2) + '\n')
     outputs = [p for p in out.iterdir() if p.is_file() and p.suffix in ('.bin', '.elf', '.map')]
     outputs.append(resources)
     compiler = env.WhereIs(env.subst('$CXX')) or env.subst('$CXX')
@@ -111,7 +114,7 @@ def completed(source, target, env):
         'environment': env.subst('$PIOENV'), 'host': platform.platform(),
         'utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'qualification': {
-            'cpu_hz': 240000000, 'lcd_spi_hz': 40000000, 'flash_bytes': 4194304,
+            'cpu_hz': 240000000, 'lcd_spi_hz': 80000000 if portrait_demo else 40000000, 'flash_bytes': 4194304,
             'psram_required': False, 'physical_operations': [],
             'physical_acceptance': 'NOT RUN', 'scope': 'Compiled/linked separate experimental image only',
         },
