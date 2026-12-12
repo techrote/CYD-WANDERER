@@ -1,0 +1,8 @@
+REJECT same pair -> same image or git identity
+REJECT tampered bytes -> app digest
+REJECT cavern/session.hpp -> source delta
+REJECT partitions.bin -> layout or bootloader drift
+REJECT bootloader.bin -> layout or bootloader drift
+REJECT tool-scons -> package set
+REJECT tool-esptoolpy -> compiler, package or qualification drift
+PASS authentic single DDA receipt/app; synthetic pair (not a linked candidate); 7 negative controls
