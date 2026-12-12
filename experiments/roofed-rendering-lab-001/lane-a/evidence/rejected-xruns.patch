@@ -1,0 +1,119 @@
+diff --git a/experiments/voxel-frontiers-003/cavern/cavern.cpp b/experiments/voxel-frontiers-003/cavern/cavern.cpp
+index 973d5a2..591478c 100644
+--- a/experiments/voxel-frontiers-003/cavern/cavern.cpp
++++ b/experiments/voxel-frontiers-003/cavern/cavern.cpp
+@@ -33,6 +33,9 @@ uint8_t Cavern::material(int x,int y,int z)const {
+  const unsigned i=unsigned((y*SizeZ+z)*SizeX+x);return uint8_t((cells_[i/2]>>((i&1)*4))&15);
+ }
+ void Cavern::set(int x,int y,int z,uint8_t value){
++#if defined(CAVERN_EMPTY_XRUNS)
++ emptyRunsReady_=false;
++#endif
+  if(x<0||y<0||z<0||x>=SizeX||y>=SizeY||z>=SizeZ)return;
+  if constexpr(LongForest){
+   const unsigned c=unsigned(z*SizeX+x);
+@@ -111,6 +114,9 @@ bool Cavern::forestView(unsigned id){
+  state_=previous_=next;climbDirection_=0;ladder_=-1;collisionLast_=false;return true;
+ }
+ void Cavern::build(){
++#if defined(CAVERN_EMPTY_XRUNS)
++ emptyRunsReady_=false;
++#endif
+  cornerOcclusionDirty_=true;
+  if constexpr(CrystalRun){
+   std::memset(cells_,0,sizeof(cells_));std::memset(occupied_,0,sizeof(occupied_));
+@@ -305,6 +311,15 @@ void Cavern::build(){
+  for(int x=3;x<=5;++x)for(int z=3;z<=5;++z)set(x,0,z,6);
+  for(int x=11;x<18;x+=2)set(x,0,6,3);
+ }
++#if defined(CAVERN_EMPTY_XRUNS)
++void Cavern::bakeEmptyRuns(){
++ if(emptyRunsReady_)return;
++ std::memset(occupiedX_,0,sizeof(occupiedX_));
++ for(int y=0;y<SizeY;++y)for(int z=0;z<SizeZ;++z)for(int x=0;x<SizeX;++x)
++  if(material(x,y,z))occupiedX_[(y*SizeZ+z)*RunWordsX+unsigned(x)/32]|=1u<<(x&31);
++ emptyRunsReady_=true;
++}
++#endif
+ void Cavern::reset(){
+  state_=Pose{};if constexpr(NightForest)state_={3.5f,16.5f,1,Pi*.5f,.03f,0};
+  if constexpr(CrystalRun){state_={4.5f,14.5f,1,Pi*.5f,.12f,0};geometryMode_=3;drawDistance_=64;}
+@@ -487,7 +502,29 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
+    hit.hit=true;hit.material=material;hit.x=RayCell(cell[0]);hit.y=RayCell(cell[1]);hit.z=RayCell(cell[2]);hit.distance=t;return true;
+   };
+   if(origin.material&&fill(origin.material,0))return hit;
+-  for(unsigned count=0;count<MaxSteps;++count){
++  for(unsigned count=0;count<MaxSteps;){
++#if defined(CAVERN_EMPTY_XRUNS)
++   // A positive count certifies exact-empty cells. X is taken only while it
++   // wins both strict comparisons; equality goes through the scalar tie rule.
++   // Replay each nx+=tx, never replace it by multiplication: depth/fog bits
++   // depend on the accumulated binary32 sum, not the real-number ray equation.
++   if(emptyRunsReady_&&nx<ny&&nx<nz&&nx<=limitDepth){
++    const int nextX=cell[0]+sx;
++    if(unsigned(nextX)<SizeX){
++     const unsigned bit=unsigned(nextX)&31;
++     const uint32_t word=occupiedX_[(cell[1]*SizeZ+cell[2])*RunWordsX+unsigned(nextX)/32];
++     const uint32_t mask=sx>0?word>>bit:word<<(31-bit);
++     unsigned empty=sx>0?(mask?unsigned(__builtin_ctz(mask)):32-bit):(mask?unsigned(__builtin_clz(mask)):bit+1);
++     empty=std::min(empty,unsigned(sx>0?SizeX-nextX:nextX+1));
++     if(empty>=4&&nx+tx<std::min(ny,nz)&&nx+tx<=limitDepth){
++      unsigned taken=0;const float other=std::min(ny,nz);
++      do{nx+=tx;++taken;}while(taken<empty&&count+taken<MaxSteps&&nx<other&&nx<=limitDepth);
++      cell[0]+=sx*int(taken);index+=sx*int(taken);count+=taken;hit.steps=uint8_t(count);
++      continue;
++     }
++    }
++   }
++#endif
+    unsigned axis;float distance;bool inside;
+    // Exactly equivalent to nx<ny?(nx<nz?0:2):(ny<nz?1:2).
+    if(nx<ny&&nx<nz){
+@@ -500,7 +537,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
+     axis=2;distance=nz;if(distance>limitDepth)break;
+     cell[2]+=sz;index+=sz*SizeX;nz+=tz;inside=unsigned(cell[2])<SizeZ;
+    }
+-   hit.steps=uint8_t(count+1);
++   hit.steps=uint8_t(++count);
+    if(!inside)return hit;
+    const uint8_t value=columnMaterial(unsigned(index),cell[1]);
+    if(value){hit.axis=uint8_t(axis);if(fill(value,distance))return hit;hit.axis=0;}
+@@ -862,6 +899,9 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
+  if constexpr(NightForest)surface&=~(SurfaceAccent|SurfaceLamps);
+  accentFrame_=(surface&SurfaceAccent)!=0;
+  if((surface&SurfaceLamps)&&cornerOcclusionDirty_)bakeOcclusion();
++#if defined(CAVERN_EMPTY_XRUNS)
++ bakeEmptyRuns();
++#endif
+  alpha=std::isfinite(alpha)?clamp(alpha,0.f,1.f):0;
+  const float x=previous_.x+(state_.x-previous_.x)*alpha,z=previous_.z+(state_.z-previous_.z)*alpha;
+  const float eye=previous_.feet+(state_.feet-previous_.feet)*alpha+Eye;
+diff --git a/experiments/voxel-frontiers-003/cavern/cavern.hpp b/experiments/voxel-frontiers-003/cavern/cavern.hpp
+index fbd5765..ae305ee 100644
+--- a/experiments/voxel-frontiers-003/cavern/cavern.hpp
++++ b/experiments/voxel-frontiers-003/cavern/cavern.hpp
+@@ -123,6 +123,12 @@ public:
+  uint32_t frameSteps()const{return frameSteps_;}uint32_t scanReused()const{return scanReused_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
+  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
+ private:
++#if defined(CAVERN_EMPTY_XRUNS)
++ static constexpr unsigned RunWordsX=(SizeX+31)/32;
++ uint32_t occupiedX_[SizeY*SizeZ*RunWordsX]{};
++ bool emptyRunsReady_=false;
++ void bakeEmptyRuns();
++#endif
+  struct RayY {float delta,next;int step;float dy;};
+  struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };
+  uint8_t columnMaterial(unsigned,int)const;
+@@ -154,5 +160,10 @@ private:
+ };
+ static_assert(Cavern::WorldBytes+(Cavern::LongForest?2*Cavern::SizeX*Cavern::SizeZ:0)==(Cavern::ShapeLab?12096:Cavern::LongForest?10752:6144),"Packed volume budget");
+ static_assert(Cavern::ImageBytes==19200,"One indexed 160x120 research image");
+-static_assert(sizeof(Cavern)<=(Cavern::LongForest?32768:28672),"Bounded cavern research arena");
++#if defined(CAVERN_EMPTY_XRUNS)
++static_assert(sizeof(Cavern)<=(Cavern::LongForest?40000:33000),
++#else
++static_assert(sizeof(Cavern)<=(Cavern::LongForest?32768:28672),
++#endif
++"Bounded cavern research arena");
+ }

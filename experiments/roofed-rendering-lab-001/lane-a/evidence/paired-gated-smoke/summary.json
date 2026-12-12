@@ -1,0 +1,29 @@
+{
+  "host_only": true,
+  "physical_run": false,
+  "cpu_affinity": 2,
+  "sequence": "ABBA BAAB per case",
+  "warmup_each_invocation": 2,
+  "measured_each_invocation": 3,
+  "cases": 16,
+  "ratio_median": 0.9181105773263285,
+  "ratio_p95": 1.0548546972395354,
+  "ratio_worst": 1.2515725738936538,
+  "slower_cases": 4,
+  "raw_samples_retained": 384,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "sample_limit": "Only 12 samples per backend/pose; per-pose p99 is not estimated.",
+  "control": {
+    "p50_us": 12396.5635,
+    "p95_us": 16025.303,
+    "p99_us": 17746.293,
+    "worst_us": 48808.906
+  },
+  "candidate": {
+    "p50_us": 11142.159,
+    "p95_us": 14716.293,
+    "p99_us": 16020.769,
+    "worst_us": 20325.767
+  }
+}

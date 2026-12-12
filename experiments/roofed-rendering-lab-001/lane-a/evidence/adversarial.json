@@ -1,0 +1,1 @@
+{"rays":2097152,"empty_boxes":1024,"certified_cells_checked":1887797,"scalar_steps_skipped":4881719,"near_zero_directions_adjusted":8192,"roundoff_bounds_checked":1000000,"overbroad_empty_negative_rejected":1,"naive_add_bits":1092668623,"multiply_bits":1092668621,"scene_digest":332312683386362149,"hit_digest":3897395453950431270,"host_only":true}

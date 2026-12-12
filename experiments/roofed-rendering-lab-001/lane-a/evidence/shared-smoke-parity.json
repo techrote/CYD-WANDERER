@@ -1,0 +1,10 @@
+{
+  "frames.rgb565": {
+    "bytes": 2457600,
+    "sha256": "31030e1d5b7a0a2ec7a0c2c5aec7b32c8ed80816a64ac647a2d5d8544c50a580"
+  },
+  "hits.u32le": {
+    "bytes": 54067200,
+    "sha256": "1b45c489c22db5d786d15abd47b059af55a0808818844590e5d3b9e6259335a0"
+  }
+}

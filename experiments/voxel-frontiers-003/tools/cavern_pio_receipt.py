@@ -2,6 +2,7 @@
 Import('env')
 from pathlib import Path
 import json
+import hashlib
 import platform
 import subprocess
 import sys
@@ -32,11 +33,23 @@ def completed(source, target, env):
         raise RuntimeError('Linked cave firmware lost its full source fingerprint')
     resources = out / 'resources.json'
     target_env = env.subst('$PIOENV')
-    crystal = target_env in ('cyd-cavern-crystal-run', 'cyd-cavern-crystal-run-scalar')
+    def define_names():
+        values = env.get('CPPDEFINES', [])
+        return {str(value[0]) if isinstance(value, (tuple, list)) else str(value).split('=')[0]
+                for value in values}
+    definitions = define_names()
+    crystal = 'CAVERN_CRYSTAL_RUN' in definitions
+    longwood = crystal or 'CAVERN_NIGHTWOOD_LONG' in definitions
+    nightwood = crystal or 'CAVERN_NIGHT_FOREST' in definitions
+    shape_lab = crystal or 'CAVERN_SHAPE_LAB' in definitions
+    native_default = 'CAVERN_LAB_NATIVE_DEFAULT' in definitions
+    lab_mesh = 'CAVERN_SURFACE_MESH' in definitions
+    wire_palette = 'CAVERN_WIRE_PALETTE' in definitions
+    if sum(name in definitions for name in ('CAVERN_SURFACE_MESH', 'CAVERN_WIRE_PALETTE', 'CAVERN_EMPTY_BRICKS')) > 1:
+        raise RuntimeError('Lab backends must remain isolated target images')
     resources.write_text(json.dumps(inspect_cavern(out / 'firmware.elf',
-        longwood=crystal or target_env in ('cyd-cavern-nightwood-long', 'cyd-cavern-shape-lab'),
-        nightwood=crystal or target_env.startswith('cyd-cavern-nightwood') or target_env == 'cyd-cavern-shape-lab',
-        shape_lab=crystal or target_env == 'cyd-cavern-shape-lab'), indent=2) + '\n')
+        longwood=longwood, nightwood=nightwood, shape_lab=shape_lab,
+        native_default=native_default, lab_mesh=lab_mesh, wire_palette=wire_palette), indent=2) + '\n')
     outputs = [p for p in out.iterdir() if p.is_file() and p.suffix in ('.bin', '.elf', '.map')]
     outputs.append(resources)
     compiler = env.WhereIs(env.subst('$CXX')) or env.subst('$CXX')
@@ -51,6 +64,37 @@ def completed(source, target, env):
     platform_manifest = Path(platform_owner.get_dir()) / 'platform.json'
     resolved_packages['espressif32'] = {'version': json.loads(platform_manifest.read_text())['version'],
                                        'manifest_sha256': digest(platform_manifest)}
+    def expanded_define(value):
+        if isinstance(value, (tuple, list)):
+            return str(value[0]) + ('=' + env.subst(str(value[1])) if len(value) > 1 else '')
+        return env.subst(str(value))
+    build_environment = {
+        'environment': target_env,
+        'declared_build_flags': env.GetProjectOption('build_flags'),
+        'expanded_definitions': sorted(expanded_define(value) for value in env.get('CPPDEFINES', [])),
+        'ccflags': [env.subst(str(value)) for value in env.get('CCFLAGS', [])],
+        'cxxflags': [env.subst(str(value)) for value in env.get('CXXFLAGS', [])],
+        'linkflags': [env.subst(str(value)) for value in env.get('LINKFLAGS', [])],
+        'source_filter': env.GetProjectOption('build_src_filter'),
+    }
+    framework = Path(platform_owner.get_package_dir('framework-arduinoespressif32'))
+    sdk_inputs = [
+        'cores/esp32/esp_arduino_version.h',
+        'cores/esp32/esp32-hal-misc.c',
+        'tools/sdk/esp32/include/esp_common/include/esp_idf_version.h',
+        'tools/sdk/esp32/dio_qspi/include/sdkconfig.h',
+        'tools/sdk/esp32/include/xtensa/esp32/include/xtensa/config/core-isa.h',
+        'tools/partitions/default.csv',
+    ]
+    installed_inputs = {'arduino/' + name: digest(framework / name) for name in sdk_inputs}
+    board_manifest = Path(platform_owner.get_dir()) / 'boards/esp32dev.json'
+    installed_inputs['espressif32/boards/esp32dev.json'] = digest(board_manifest)
+    library_root = Path(env.subst('$PROJECT_LIBDEPS_DIR')) / target_env
+    for library in ('LovyanGFX', 'XPT2046_Touchscreen'):
+        base = library_root / library
+        for path in sorted(base.rglob('*')):
+            if path.is_file() and (path.suffix in ('.h', '.hpp', '.cpp', '.c', '.inl') or path.name in ('library.json', 'library.properties', 'LICENSE', 'license.txt')):
+                installed_inputs[library + '/' + str(path.relative_to(base))] = digest(path)
     receipt = {
         'format': 1, 'target': 'cavern-research-firmware',
         'commit': git('rev-parse', 'HEAD'), 'tree': git('rev-parse', 'HEAD^{tree}'),
@@ -58,7 +102,12 @@ def completed(source, target, env):
         'source_sha256': identity, 'inputs': initial,
         'outputs': {p.name: digest(p) for p in outputs},
         'compiler': subprocess.check_output([compiler, '--version'], text=True).splitlines()[0],
+        'compiler_binary_sha256': digest(Path(compiler)),
+        'installed_source_inputs': installed_inputs,
+        'installed_source_inputs_sha256': fingerprint(installed_inputs),
         'resolved_packages': resolved_packages,
+        'build_environment': build_environment,
+        'build_environment_sha256': hashlib.sha256(json.dumps(build_environment, sort_keys=True).encode()).hexdigest(),
         'environment': env.subst('$PIOENV'), 'host': platform.platform(),
         'utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'qualification': {

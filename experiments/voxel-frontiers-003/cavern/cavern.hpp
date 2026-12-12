@@ -5,7 +5,11 @@
 #include <cstdint>
 namespace tangents::cavern {
 class Cavern {
- struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;};
+ struct RayOrigin {int cell[3];float low[3],high[3];uint8_t material;
+#if defined(CAVERN_EMPTY_BRICKS)
+  int emptyLow[3]{},emptyHigh[3]{};bool emptyCertified=false;
+#endif
+ };
 public:
 #if defined(CAVERN_NIGHT_FOREST)
  static constexpr bool NightForest=true;
@@ -30,6 +34,13 @@ public:
 #else
  static constexpr bool CrystalRun=false;
 #endif
+#if defined(CAVERN_LAB_NATIVE)
+ // Lab-only exposure of the existing full native strip path for Nightwood and
+ // Roofed Atlas comparisons. Ordinary targets retain their original raster.
+ static constexpr bool LabNative=true;
+#else
+ static constexpr bool LabNative=false;
+#endif
  static_assert(!CrystalRun||ShapeLab,"Crystal Run uses the isolated shaped-volume target");
  static constexpr float MaxCruise=CrystalRun?12.f:3.f;
  static_assert(!ShapeLab||LongForest,"Use the isolated Longwood shape target");
@@ -39,7 +50,11 @@ public:
  static constexpr size_t WorldBytes=LongForest?SizeX*SizeZ:SizeX*SizeZ*SizeY/2,ImageBytes=RenderWidth*RenderHeight,SaveBytes=64;
  enum Surface : uint8_t { SurfaceNone=0, SurfaceMasks=1, SurfaceLamps=2, SurfaceAccent=4, SurfaceStrata=8, SurfaceScanline=16, SurfaceReworked=32 };
  struct Pose {float x=4.5f,z=4.5f,feet=1,heading=1.57079632679f,pitch=0,speed=0;};
- struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;RayCell x=0,y=0,z=0;float distance=0;bool diagonal=false,triangulated=false;};
+ struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;RayCell x=0,y=0,z=0;float distance=0;bool diagonal=false,triangulated=false;
+#if defined(CAVERN_EMPTY_BRICKS)
+  uint8_t emptySkipped=0;
+#endif
+ };
  static constexpr unsigned RangeCount=ShapeLab?8:LongForest?7:5;
  static unsigned rangePreset(unsigned);
  bool geometryMode(unsigned);
@@ -120,6 +135,15 @@ public:
  int suspendedClimbDirection()const{return climbDirection_==2?1:climbDirection_==-2?-1:0;}
  float cruiseSpeed()const{return cruise_;}
  void cruiseSpeed(float);uint32_t stateHash()const;uint32_t revision()const{return revision_;}
+#if defined(CAVERN_EMPTY_BRICKS)
+ uint32_t emptySkipped()const{return emptySkipped_;}
+ uint32_t emptyBoxChecks()const{return emptyBoxChecks_;}
+ uint32_t emptyBoxCells()const{return emptyBoxCells_;}
+#else
+ constexpr uint32_t emptySkipped()const{return 0;}
+ constexpr uint32_t emptyBoxChecks()const{return 0;}
+ constexpr uint32_t emptyBoxCells()const{return 0;}
+#endif
  uint32_t frameSteps()const{return frameSteps_;}uint32_t scanReused()const{return scanReused_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
 private:
@@ -145,6 +169,9 @@ private:
  uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
  bool accentFrame_=false;uint8_t drawDistance_=48,lastDrawDistance_=48,geometryMode_=0,lastGeometryMode_=0;uint32_t shapeChecks_=0;
  Pose state_{},previous_{};float cruise_=2.1f;
+#if defined(CAVERN_EMPTY_BRICKS)
+ uint32_t emptySkipped_=0,emptyBoxChecks_=0,emptyBoxCells_=0;
+#endif
  uint32_t ticks_=0,revision_=0,frameSteps_=0,scanReused_=0;uint16_t collisions_=0;
  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;
  // ±1 is active, ±2 is suspended intent awaiting a fresh action, 0 is idle.

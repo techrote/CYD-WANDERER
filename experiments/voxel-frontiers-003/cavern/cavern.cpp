@@ -306,6 +306,9 @@ void Cavern::build(){
  for(int x=11;x<18;x+=2)set(x,0,6,3);
 }
 void Cavern::reset(){
+#if defined(CAVERN_EMPTY_BRICKS)
+ emptySkipped_=emptyBoxChecks_=emptyBoxCells_=0;
+#endif
  state_=Pose{};if constexpr(NightForest)state_={3.5f,16.5f,1,Pi*.5f,.03f,0};
  if constexpr(CrystalRun){state_={4.5f,14.5f,1,Pi*.5f,.12f,0};geometryMode_=3;drawDistance_=64;}
  previous_=state_;cruise_=CrystalRun?8.f:2.1f;ticks_=revision_=frameSteps_=0;collisions_=0;
@@ -467,7 +470,8 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_SCALAR_DDA)
  // Isolated Longwood/Crystal experiment: scalar axis state and explicit
  // updates. Retain the exact old axis tie rule, step count, clipping and
- // occupancy/material reads. No skipping, approximation or new storage.
+ // occupancy/material reads. CAVERN_EMPTY_BRICKS adds only the certified
+ // empty prefix below; its suffix remains this scalar control.
  if constexpr(LongForest){
   RayHit hit;
   int cell[3]={origin.cell[0],origin.cell[1],origin.cell[2]};
@@ -487,7 +491,26 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    hit.hit=true;hit.material=material;hit.x=RayCell(cell[0]);hit.y=RayCell(cell[1]);hit.z=RayCell(cell[2]);hit.distance=t;return true;
   };
   if(origin.material&&fill(origin.material,0))return hit;
-  for(unsigned count=0;count<MaxSteps;++count){
+  unsigned count=0;
+#if defined(CAVERN_EMPTY_BRICKS)
+  if(origin.emptyCertified){
+   const unsigned ex=unsigned(sx>0?origin.emptyHigh[0]-cell[0]+1:cell[0]-origin.emptyLow[0]+1);
+   const unsigned ey=unsigned(sy>0?origin.emptyHigh[1]-cell[1]+1:cell[1]-origin.emptyLow[1]+1);
+   const unsigned ez=unsigned(sz>0?origin.emptyHigh[2]-cell[2]+1:cell[2]-origin.emptyLow[2]+1);
+   const float bound=std::min({nx+float(ex-1)*tx,ny+float(ey-1)*ty,nz+float(ez-1)*tz});
+   // 2^-12 exceeds gamma_144 plus product/sum rounding error. The strict
+   // interior stop excludes every box boundary, including diagonal ties.
+   // Per-axis additions remain in their original order and precision.
+   const float stop=std::min(limitDepth,bound-bound*(1.f/4096.f));
+   unsigned ax=0,ay=0,az=0;
+   while(nx<stop){nx+=tx;++ax;}
+   while(ny<stop){ny+=ty;++ay;}
+   while(nz<stop){nz+=tz;++az;}
+   cell[0]+=sx*int(ax);cell[1]+=sy*int(ay);cell[2]+=sz*int(az);
+   index+=sx*int(ax)+sz*int(az)*SizeX;count=ax+ay+az;hit.steps=uint8_t(count);hit.emptySkipped=uint8_t(count);
+  }
+#endif
+  for(;count<MaxSteps;++count){
    unsigned axis;float distance;bool inside;
    // Exactly equivalent to nx<ny?(nx<nz?0:2):(ny<nz?1:2).
    if(nx<ny&&nx<nz){
@@ -530,7 +553,23 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   hit.hit=true;hit.material=material;hit.x=RayCell(cell[0]);hit.y=RayCell(cell[1]);hit.z=RayCell(cell[2]);hit.distance=t;return true;
  };
  if(origin.material&&fill(origin.material,0))return hit;
- for(unsigned count=0;count<MaxSteps;++count){
+ unsigned count=0;
+#if defined(CAVERN_EMPTY_BRICKS)
+ if(origin.emptyCertified){
+  // Same certified prefix as the scalar specialization, including its strict
+  // conservative binary32 interior bound. Keep the original array DDA suffix.
+  float bound=limitDepth;
+  for(unsigned a=0;a<3;++a){
+   const unsigned n=unsigned(step[a]>0?origin.emptyHigh[a]-cell[a]+1:cell[a]-origin.emptyLow[a]+1);
+   bound=std::min(bound,next[a]+float(n-1)*delta[a]);
+  }
+  const float stop=bound-bound*(1.f/4096.f);
+  for(unsigned a=0;a<3;++a)while(next[a]<stop){next[a]+=delta[a];cell[a]+=step[a];++count;}
+  index=((LongForest?0:cell[1]*SizeZ)+cell[2])*SizeX+cell[0];
+  hit.steps=hit.emptySkipped=uint8_t(count);
+ }
+#endif
+ for(;count<MaxSteps;++count){
   const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
   const float distance=next[axis];if(distance>limitDepth)break;
   cell[axis]+=step[axis];index+=increment[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
@@ -870,8 +909,53 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  const bool validOrigin=std::isfinite(sh)&&std::isfinite(ch)&&std::isfinite(sp)&&std::isfinite(cp)&&std::isfinite(x)&&std::isfinite(eye)&&std::isfinite(z)&&x>=0&&eye>=0&&z>=0&&x<SizeX&&eye<SizeY&&z<SizeZ;
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
+#if defined(CAVERN_EMPTY_BRICKS)
+ emptySkipped_=emptyBoxChecks_=emptyBoxCells_=0;
+ static_assert(SizeX+SizeY+SizeZ<MaxSteps,"empty prefix cannot exhaust logical step budget");
+ static_assert(SizeX<=144&&SizeY<=144&&SizeZ<=144,"recheck binary32 skip error bound for a larger world");
+ if(validOrigin&&!origin.material){
+  // A conservative empty brick around this frozen camera; scene mutation is
+  // fenced by Session. Grow only through faces certified by real material().
+  int lo[3]={origin.cell[0],origin.cell[1],origin.cell[2]};
+  int hi[3]={lo[0],lo[1],lo[2]};
+  const int lim[3]={SizeX,SizeY,SizeZ};
+  const unsigned order[3]={0,2,1};
+  for(unsigned a:order)for(int direction:{-1,1}){
+   for(;;){
+    const int edge=direction>0?hi[a]+1:lo[a]-1;
+    if(edge<0||edge>=lim[a])break;
+    bool empty=true;const unsigned b=(a+1)%3,c=(a+2)%3;
+    for(int ib=lo[b];empty&&ib<=hi[b];++ib)for(int ic=lo[c];ic<=hi[c];++ic){
+     int p[3];p[a]=edge;p[b]=ib;p[c]=ic;
+     ++emptyBoxChecks_;
+     if(material(p[0],p[1],p[2])){empty=false;break;}
+    }
+    if(!empty)break;
+    (direction>0?hi[a]:lo[a])=edge;
+   }
+  }
+  for(unsigned a=0;a<3;++a){origin.emptyLow[a]=lo[a];origin.emptyHigh[a]=hi[a];}
+  emptyBoxCells_=unsigned((hi[0]-lo[0]+1)*(hi[1]-lo[1]+1)*(hi[2]-lo[2]+1));
+  // Profitability only: a 3x3 ray sample estimates how much of the native
+  // viewport is inside the certified prism. This cannot change correctness;
+  // a false positive only costs time, a false negative uses scalar traversal.
+  float useful=0;
+  for(float v:{-.36f,0.f,.36f})for(float u:{-.48f,0.f,.48f}){
+   const float forward=cp-v*sp,dy=sp+v*cp;
+   const float d[3]={sh*forward+ch*u,dy,ch*forward-sh*u};
+   const float p[3]={x,eye,z};float end=float(drawDistance_);
+   for(unsigned a=0;a<3;++a)if(std::abs(d[a])>=1e-7f)
+    end=std::min(end,(float(d[a]>0?hi[a]+1:lo[a])-p[a])/d[a]);
+   useful+=end*(std::abs(d[0])+std::abs(d[1])+std::abs(d[2]));
+  }
+  origin.emptyCertified=useful>=54.f;
+#if defined(CAVERN_LAB_FORCE_EMPTY)
+  origin.emptyCertified=true;
+#endif
+ }
+#endif
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
- f.raster_=CrystalRun?raster:Raster::Full;imageRaster_=f.raster_;
+ f.raster_=(CrystalRun||LabNative)?raster:Raster::Full;imageRaster_=f.raster_;
  const bool native=nativeRaster(f.raster_),half=halfRaster(f.raster_),portrait=portraitRaster(f.raster_);
  f.width_=portrait?(native?PortraitView:PortraitView/(half?4:2)):native?Width:RenderWidth;
  f.height_=portrait?(native?Height:Height/2):native?Height:half?RenderHeight/2:RenderHeight;
@@ -887,7 +971,11 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  const auto quantum=f.quantum_,end=std::min(f.height_,internalEnd);
  // Per-job output belongs to disjoint indexed rows. Both cores join
  // before the caller reduces counters, polls touch, or converts those rows.
- struct Batch {const Projection* s;Cavern* cave;unsigned first,rows,parityOffset;bool interleave;uint32_t sum[MaxRows]{},reused[MaxRows]{},shapeChecks[MaxRows]{};uint8_t max[MaxRows]{};};
+ struct Batch {const Projection* s;Cavern* cave;unsigned first,rows,parityOffset;bool interleave;uint32_t sum[MaxRows]{},reused[MaxRows]{},shapeChecks[MaxRows]{};
+#if defined(CAVERN_EMPTY_BRICKS)
+ uint32_t emptySkipped[MaxRows]{};
+#endif
+ uint8_t max[MaxRows]{};};
  const auto paint=[](void* data,unsigned begin,unsigned end){
   auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=f.origin_;
   for(unsigned slot=begin;slot<end;++slot){
@@ -900,6 +988,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
    }
    uint32_t total=0,reused=0,shapeChecks=0;uint8_t maximum=0;
+#if defined(CAVERN_EMPTY_BRICKS)
+   uint32_t emptySkipped=0;
+#endif
    constexpr int block=8;
    static_assert(RenderWidth%block==0,"no partial span at end");
    const bool native=nativeRaster(f.raster_),portrait=portraitRaster(f.raster_),edges=edgeRaster(f.raster_);
@@ -940,6 +1031,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      hit.distance=next;++reused;
     }else hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,shapeChecks):job.cave->rayLimited(f.x_,f.eye_,f.z_,dx,rayDy,dz,float(f.limit_));
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
+#if defined(CAVERN_EMPTY_BRICKS)
+    emptySkipped+=hit.emptySkipped;
+#endif
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
     const bool gouraud=f.vertexLight_&&hit.hit&&(hit.material!=6||LongForest)&&hit.steps;
     uint8_t color=gouraud?
@@ -978,6 +1072,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     job.cave->image_[(native?unsigned(py)%NativeStripRows:unsigned(py))*f.width_+px]=color;
    }
    job.sum[rowIndex]=total;job.reused[rowIndex]=reused;job.shapeChecks[rowIndex]=shapeChecks;job.max[rowIndex]=maximum;
+#if defined(CAVERN_EMPTY_BRICKS)
+   job.emptySkipped[rowIndex]=emptySkipped;
+#endif
   }
  };
  for(;f.next_<end;){
@@ -987,6 +1084,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
   Batch batch{&f,this,first,rows,offset,quantum==MaxRows};
   if(f.compute_)f.compute_->forRows(tasks,paint,&batch);else paint(&batch,0,tasks);
   for(unsigned i=0;i<rows;++i){frameSteps_+=batch.sum[i];scanReused_+=batch.reused[i];shapeChecks_+=batch.shapeChecks[i];maxRaySteps_=std::max(maxRaySteps_,batch.max[i]);}
+#if defined(CAVERN_EMPTY_BRICKS)
+  for(unsigned i=0;i<rows;++i)emptySkipped_+=batch.emptySkipped[i];
+#endif
   f.next_+=rows;
   if(f.service_&&rows==quantum)f.service_(f.context_);
  }
@@ -1029,6 +1129,9 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
    else {row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;}
    unsigned checks=0;
    const auto h2=f.valid_?rayPrepared(o,row,dx,dz,float(f.limit_),f.geometry_,checks):rayLimited(f.x_,f.eye_,f.z_,dx,dy,dz,float(f.limit_));
+   #if defined(CAVERN_EMPTY_BRICKS)
+   emptySkipped_+=h2.emptySkipped;
+#endif
    frameSteps_+=h2.steps;shapeChecks_+=checks;maxRaySteps_=std::max(maxRaySteps_,h2.steps);
    const uint8_t features=f.surface_&~SurfaceScanline;
    uint8_t ink=f.vertexLight_&&h2.hit&&h2.steps?
@@ -1048,7 +1151,7 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
  if(!out||count<=0||x<0||y<0||y>=Height||x>=Width||count>Width-x)return;
  const auto* activePalette=accentFrame_?accentPalette_:palette_;
- if constexpr(CrystalRun){
+ if constexpr(CrystalRun||LabNative){
   if(imageRaster_==Raster::HalfEdges){
    const auto* row=image_+EdgeColorBase+(unsigned(y)%NativeStripRows)*Width+x;
    for(int i=0;i<count;++i)out[i]=activePalette[row[i]];
