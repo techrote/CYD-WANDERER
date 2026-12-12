@@ -106,6 +106,7 @@ constexpr auto evenWindows=tangents::cavern::fieldWindows(0),oddWindows=tangents
 constexpr auto atlasSingleEven=tangents::cavern::portraitFieldWindows<1>(0),atlasSingleOdd=tangents::cavern::portraitFieldWindows<1>(1);
 constexpr auto atlasGroupedEven=tangents::cavern::portraitFieldWindows<4>(0),atlasGroupedOdd=tangents::cavern::portraitFieldWindows<4>(1);
 unsigned lastAtlasMode=0;
+uint32_t atlasBenchUntil=0;
 #endif
 uint8_t surfaceMode = Cavern::PortraitDemo ? uint8_t(Cavern::SurfaceReworked|Cavern::SurfaceLamps|Cavern::SurfaceAccent) : labNativeDefault ? tangents::cavern::Cavern::SurfaceReworked : strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
@@ -361,7 +362,8 @@ void status() {
      (game->atlasPresentation()>=3)?"true":"false",lastField,
 #else
      interlaceRequested?"true":"false",lastField,
-#endifunsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions),unsigned(fieldFailures));
+#endif
+     unsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions),unsigned(fieldFailures));
   if constexpr(crystalRun||labNativeDefault)Serial.printf("{\"type\":\"cavern-raster\",\"requested\":\"%s\",\"presented\":\"%s\",\"samples\":%u,\"projection_us\":%u,\"conversion_us\":%u,\"submit_us\":%llu,\"dma_wait_us\":%llu,\"spi_ownership_us\":%llu,\"adaptive\":%s,\"native_aborts\":%u,\"coalesced_touch\":%u,\"edge_rays\":%u}\n",
     rasterName(orient(rasterRequested)),rasterName(lastRaster),lastSamples,unsigned(projectionUs),unsigned(conversionUs),
     (unsigned long long)stats.submit_us,(unsigned long long)stats.wait_us,(unsigned long long)stats.transfer_ownership_us,adaptiveNative?"true":"false",unsigned(nativeAborts),unsigned(coalescedAcquisitions),game->game().edgeRays());
@@ -462,7 +464,8 @@ void loop() {
     if(crystalRun&&c!='?'&&c!='\r'&&c!='\n')rasterDirty=true;
     const auto range=[&](unsigned i){game->drawDistance(tangents::cavern::Cavern::rangePreset(i));};
 #if defined(CAVERN_ATLAS_VIEW180)
-    if(c>='A'&&c<='E'){game->atlasPresentation(unsigned(c-'A'));rasterDirty=true;}
+    if(c=='~'){atlasBenchUntil=millis()+7000u;}
+    else if(c>='A'&&c<='E'){atlasBenchUntil=0;game->atlasPresentation(unsigned(c-'A'));rasterDirty=true;}
     else
 #endif
     if(c=='R'){
@@ -530,7 +533,8 @@ void loop() {
      (nativeDemand.wantsFast(millis(),inputEdges.held())||game->game().pose().speed!=0))mode=Raster::Full;
   Raster raster=orient(mode);
 #if defined(CAVERN_ATLAS_VIEW180)
-  const bool active=nativeDemand.wantsFast(millis(),inputEdges.held())||game->game().pose().speed!=0;
+  const bool benchDemand=atlasBenchUntil!=0&&int32_t(atlasBenchUntil-millis())>0;
+  const bool active=benchDemand||nativeDemand.wantsFast(millis(),inputEdges.held())||game->game().pose().speed!=0;
   raster=(!fullRefresh&&active&&atlasMode==1)?Raster::Portrait:
          (!fullRefresh&&active&&atlasMode==2)?Raster::PortraitEdges:Raster::PortraitNative;
   if(!fullRefresh&&atlasMode>=3)field=(atlasMode==4?2:0)+nextField;
