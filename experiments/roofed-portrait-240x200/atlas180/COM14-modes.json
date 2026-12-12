@@ -1,0 +1,380 @@
+[
+  {
+    "mode": "native",
+    "frames": 30,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 43200,
+    "present_us": 205012,
+    "projection_us": 179838,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "native",
+    "frames": 41,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 43200,
+    "present_us": 205012,
+    "projection_us": 179407,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "native",
+    "frames": 52,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 43200,
+    "present_us": 205012,
+    "projection_us": 179427,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "field1",
+    "frames": 79,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 21600,
+    "present_us": 133135,
+    "projection_us": 100284,
+    "windows": 120,
+    "phase": 1,
+    "field_failures": 0,
+    "pixels": 38400,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "field1",
+    "frames": 96,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 21600,
+    "present_us": 132899,
+    "projection_us": 100284,
+    "windows": 120,
+    "phase": 0,
+    "field_failures": 0,
+    "pixels": 38400,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "field1",
+    "frames": 113,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 21600,
+    "present_us": 134184,
+    "projection_us": 100948,
+    "windows": 120,
+    "phase": 1,
+    "field_failures": 0,
+    "pixels": 38400,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "field4",
+    "frames": 148,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 21600,
+    "present_us": 110027,
+    "projection_us": 92510,
+    "windows": 30,
+    "phase": 2,
+    "field_failures": 0,
+    "pixels": 38400,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "field4",
+    "frames": 169,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 21600,
+    "present_us": 109970,
+    "projection_us": 92762,
+    "windows": 30,
+    "phase": 3,
+    "field_failures": 0,
+    "pixels": 38400,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "field4",
+    "frames": 190,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 21600,
+    "present_us": 110026,
+    "projection_us": 92540,
+    "windows": 30,
+    "phase": 2,
+    "field_failures": 0,
+    "pixels": 38400,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "native-repeat",
+    "frames": 214,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 43200,
+    "present_us": 205008,
+    "projection_us": 179682,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "native-repeat",
+    "frames": 225,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 43200,
+    "present_us": 205004,
+    "projection_us": 179427,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "native-repeat",
+    "frames": 236,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 43200,
+    "present_us": 205004,
+    "projection_us": 179437,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "adaptive-synthetic",
+    "frames": 263,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 10800,
+    "present_us": 83004,
+    "projection_us": 59468,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "adaptive-synthetic",
+    "frames": 280,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 10800,
+    "present_us": 83034,
+    "projection_us": 59642,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "adaptive-synthetic",
+    "frames": 297,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 10800,
+    "present_us": 81004,
+    "projection_us": 57463,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "corners-synthetic",
+    "frames": 331,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 12085,
+    "present_us": 180000,
+    "projection_us": 154052,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "corners-synthetic",
+    "frames": 338,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 12085,
+    "present_us": 180000,
+    "projection_us": 154067,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  },
+  {
+    "mode": "corners-synthetic",
+    "frames": 346,
+    "pose": [
+      4.5,
+      1,
+      4.5,
+      1.5708,
+      0,
+      0
+    ],
+    "samples": 12085,
+    "present_us": 181000,
+    "projection_us": 155063,
+    "windows": 30,
+    "phase": -1,
+    "field_failures": 0,
+    "pixels": 76800,
+    "drops": 0,
+    "queue": 1
+  }
+]
