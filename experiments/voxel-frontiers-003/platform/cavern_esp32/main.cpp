@@ -65,6 +65,9 @@ constexpr bool shapeLab=tangents::cavern::Cavern::ShapeLab;
 bool vertexLightRequested = strataDemo||nightwood, lastVertexLight = false, lastCleanView = false;
 bool projectionParallelRequested = strataDemo||nightwood, lastProjectionParallel = false;
 uint32_t lastProjectionJobs = 0;
+#if defined(CAVERN_SURFACE_MESH)
+bool lastMeshActive = false;
+#endif
 bool bandedProjectionRequested=strataDemo||nightwood,lastBandedProjection=false;
 unsigned lastProjectionStrips=0;
 bool cornerCache = true;
@@ -99,7 +102,7 @@ void presentation(char key){
  rasterRequested=key=='D'?Raster::Noise0:key=='L'?Raster::Half:(key=='N'||adaptiveNative)?Raster::Native:key=='T'?Raster::HalfEdges:Raster::Full;
 }
 constexpr auto evenWindows=tangents::cavern::fieldWindows(0),oddWindows=tangents::cavern::fieldWindows(1);
-uint8_t surfaceMode = strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
+uint8_t surfaceMode = labNativeDefault ? tangents::cavern::Cavern::SurfaceReworked : strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
 unsigned jobRows = 4;
 uint32_t clockLeaseStart = 0;
 uint32_t lcdHz = TANGENTS_LCD_HZ;
@@ -307,6 +310,27 @@ void status() {
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
     progressStore.ready() ? "true" : "false", progressStore.restored() ? "true" : "false",
     progressStore.pending() ? "true" : "false", unsigned(progressStore.writes()), unsigned(progressStore.error()));
+#if defined(CAVERN_SURFACE_MESH)
+  const auto& mesh = cave.meshStats();
+  Serial.printf("{\"type\":\"roofed-lab-mesh\",\"active_last_present\":%s,\"scalar_fallbacks\":%u,\"face_capacity\":%u,\"faces\":%u,\"visible_faces\":%u,\"tested_faces\":%u,\"triangles\":%u,\"fragments\":%u,\"depth_wins\":%u,\"boundary_tests\":%u,\"shaded_samples\":%u,\"build_cells\":%u,\"builds\":%u,\"build_us\":%llu,\"clip_us\":%llu,\"raster_us\":%llu,\"shade_us\":%llu,\"build_overflow\":%u,\"service_callbacks\":%u,\"mesh_projection_worker_count\":0,\"tile_sort_us\":0}\n",
+    lastMeshActive?"true":"false", unsigned(mesh.fallback), Cavern::MeshCapacity,
+    unsigned(mesh.faces), unsigned(mesh.visibleFaces), unsigned(mesh.testedFaces),
+    unsigned(mesh.triangles), unsigned(mesh.fragments), unsigned(mesh.depthWins),
+    unsigned(mesh.boundaryTests), unsigned(mesh.shaded), unsigned(mesh.buildCells), unsigned(mesh.builds),
+    (unsigned long long)mesh.buildUs, (unsigned long long)mesh.clipUs,
+    (unsigned long long)mesh.rasterUs, (unsigned long long)mesh.shadeUs,
+    unsigned(mesh.overflow), unsigned(mesh.services));
+#endif
+#if defined(ARDUINO_ARCH_ESP32) && CAVERN_LAB_NATIVE_DEFAULT
+  // These are observed runtime values, separate from the ELF allocation audit.
+  // This pinned ESP-IDF port reports task high-water in bytes.
+  constexpr uint32_t internalCaps=MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT;
+  constexpr uint32_t dmaCaps=MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA;
+  Serial.printf("{\"type\":\"roofed-lab-memory\",\"internal_free\":%u,\"internal_min_free\":%u,\"internal_largest\":%u,\"dma_free\":%u,\"dma_min_free\":%u,\"dma_largest\":%u,\"loop_stack_highwater_bytes\":%u,\"worker_stack_highwater_bytes\":%u,\"cpu_hz\":%u,\"display_hz\":%u}\n",
+    unsigned(heap_caps_get_free_size(internalCaps)), unsigned(heap_caps_get_minimum_free_size(internalCaps)), unsigned(heap_caps_get_largest_free_block(internalCaps)),
+    unsigned(heap_caps_get_free_size(dmaCaps)), unsigned(heap_caps_get_minimum_free_size(dmaCaps)), unsigned(heap_caps_get_largest_free_block(dmaCaps)),
+    unsigned(uxTaskGetStackHighWaterMark(nullptr)), worker.stackHighWaterBytes(), unsigned(ESP.getCpuFreqMHz()*1000000u), unsigned(lcdHz));
+#endif
 }
 }
 
@@ -342,9 +366,9 @@ void setup() {
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
   if constexpr(labNativeDefault)Serial.println("ROOFED LAB 001 / NATIVE LANDSCAPE 320x240 / HUDLESS / 40MHz CONTROL / DRAFT HOLD");
 #if defined(CAVERN_SCALAR_DDA)
-  Serial.println("CRYSTAL RUN 023 / SCALAR DDA EXPERIMENT / DRAFT HOLD");
+  Serial.println(labNativeDefault?"ROOFED LAB / SCALAR DDA / DRAFT HOLD":"CRYSTAL RUN 023 / SCALAR DDA EXPERIMENT / DRAFT HOLD");
 #endif
-  Serial.println(crystalRun ? "CRYSTAL RUN 023 / PORTRAIT 240x160 / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
+  if constexpr(!labNativeDefault)Serial.println(crystalRun ? "CRYSTAL RUN 023 / PORTRAIT 240x160 / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
   Serial.println("R / RANGE: cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; A/B/C/E select Nightwood views");
@@ -483,6 +507,10 @@ void loop() {
   lastVertexLight = vertexLightRequested; lastSurfaceMode = vertexLightRequested ? surfaceMode : 0; lastCleanView = game->cleanView() && !game->paused();
   lastProjectionParallel = projectionParallel;
   lastProjectionJobs = projectionParallel ? ((banded?projection.height():tangents::cavern::Cavern::RenderHeight)+jobRows-1)/jobRows : 0;
+#if defined(CAVERN_SURFACE_MESH)
+  lastMeshActive = game->game().meshActive(projection);
+  if(lastMeshActive){lastProjectionParallel=false;lastProjectionJobs=0;}
+#endif
   ++frames;
   const uint32_t completed = micros(); intervalUs = lastPresentUs ? completed - lastPresentUs : 0; lastPresentUs = completed;
   // Durable writes occur only after the actual joined frame, never in either

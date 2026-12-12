@@ -1,0 +1,36 @@
+{
+  "purpose": "Independent original023-versus-scalar host byte witness; no board or emulator",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_commit": "b2a9100",
+  "original_cpp_ref": "5f83fdabb79e1142f156914df3a00e0077501f34",
+  "flags": [
+    "-O2",
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-access-control",
+    "-DCAVERN_NIGHT_FOREST=1",
+    "-DCAVERN_NIGHTWOOD_LONG=1",
+    "-DCAVERN_SHAPE_LAB=1",
+    "-DCAVERN_CRYSTAL_RUN=1"
+  ],
+  "scalar_extra_flags": [
+    "-DCAVERN_SCALAR_DDA=1",
+    "-DCAVERN_LAB_NATIVE=1"
+  ],
+  "executables": {
+    "rooflab-shared-original": "c49c6cd4c05033560f424cb2aadef4fb02e8d91271da1c8bf2bf7a5f36c9c16f",
+    "rooflab-shared-scalar": "69dab0c56a5f5ccb9de11a11a8e3764ff44e2d2e64b259dfc0b6430a46925369"
+  },
+  "source_inputs": {
+    "experiments/voxel-frontiers-003/cavern/cavern.cpp": "092dccec273162c9faeab38a2ab8fc96a439cb3ada4d9ab580fefab091a4d148",
+    "experiments/voxel-frontiers-003/cavern/cavern.hpp": "14e37a85339cdb6244d19b1c43b16221fccaa98836feab900304496db0c43970",
+    "experiments/roofed-rendering-lab-001/shared/workloads.hpp": "0bb948764f291f9814a54012257c3f118e6d2687830dbb339bdafa204a1158e0",
+    "experiments/roofed-rendering-lab-001/shared/witness.cpp": "9b647450efbb2e4cdc7cb0dcba9abd09b04dbe89eed484b8448bffb1f685ea07"
+  },
+  "original_cpp_sha256": "27871b594f6ccd6268e41cab1f19b541a1a6da1cc69b379227c61699d42119d7",
+  "comparison": "Two source executables; full byte comparison via bounded frame-aligned FIFOs; concurrent timing columns are not benchmark data",
+  "actual_physical_operations": [],
+  "all_atlas_fixture_poses_traversable": 284
+}

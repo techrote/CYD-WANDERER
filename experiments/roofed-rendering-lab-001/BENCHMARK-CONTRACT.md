@@ -88,8 +88,10 @@ data to the controller; it is not an optical scanout or input-to-photon measure.
 
 No writer may touch a live DMA buffer. Each strip's projection jobs join before
 conversion; no output may remain in a retired strip. Queue errors cannot fall
-through to overwriting buffers. Waits must be bounded where the underlying driver
-permits; report any existing unbounded driver contract honestly. Preserve scalar
+through to overwriting buffers. All active worker joins and transport waits
+must be bounded. An inherited unbounded driver contract is an unresolved
+mandatory gate and requires HOLD; documenting it does not waive the requirement.
+Preserve scalar
 fallback and frozen simulation across a frame. Exact contenders must pass both
 HUD states and unchanged gameplay/save fingerprints.
 

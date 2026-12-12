@@ -21,10 +21,11 @@ def inputs():
         ROOT / 'tools/cavern_resources.py',
         ROOT / 'tools/elf_resources.py',
     ]
-    # Independent lab renderers may be separate translation units. Inventory
-    # all roof implementation units, not just the historical single cpp.
+    # Independent lab renderers may be separate translation units or included
+    # implementation fragments. Both are compiled source and must be bound.
     paths += list((ROOT / 'cavern').glob('*.cpp'))
     paths += list((ROOT / 'cavern').glob('*.hpp'))
+    paths += list((ROOT / 'cavern').glob('*.inc'))
     paths += [ROOT / 'common' / name for name in
               ('contracts.hpp', 'input.hpp', 'overlay.hpp', 'progress.hpp', 'resources.hpp')]
     paths += list((ROOT / 'platform/cavern_esp32').glob('*.cpp'))
