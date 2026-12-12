@@ -3,13 +3,19 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
+#if defined(CAVERN_LAB_FAST_Y) && !defined(CAVERN_LAB_SHARED_Y)
+#error Fast Y is a prefix-only refinement of shared Y
+#endif
+#if (defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_LEAN_COST)) && (defined(CAVERN_LAB_BIN_PREFIX) || defined(CAVERN_LAB_ROW_BASE) || defined(CAVERN_LAB_CORNER_STRIDE) || defined(CAVERN_LAB_FOG_SHORTCUT) || defined(CAVERN_LAB_FADE_BYPASS))
+#error Keep diagnostics and approximate DDA isolated
+#endif
 #if defined(CAVERN_LAB_LEAN_COST)
 #include "ray_lean_cost_lab.hpp"
 #if defined(CAVERN_LAB_COST) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_AXIS_SHADE) || defined(CAVERN_LAB_MATERIAL_LUT) || defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE)
 #error Lean profiler must be measured independently of other experiments
 #endif
 #endif
-#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA)
+#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_BIN_PREFIX)
 #include "ray_traversal_lab.hpp"
 #if defined(CAVERN_LAB_FIXED_DDA) && (defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE) || defined(CAVERN_LAB_AXIS_SHADE) || defined(CAVERN_LAB_MATERIAL_LUT) || defined(CAVERN_LAB_COST))
 #error Approximate fixed-point traversal is an isolated experimental backend
@@ -180,13 +186,24 @@ private:
  struct RayY {float delta,next;int step;float dy;
 #if defined(CAVERN_LAB_SHARED_Y)
   float events[SizeY+1]{};bool prepared=false;
+#if defined(CAVERN_LAB_FAST_Y)
+  float prefixBound=0;bool boundPrepared=false;
+#endif
 #endif
  };
 #if defined(CAVERN_LAB_SHARED_Y)
- static void prepareLabY(RayY& row){
+ static void prepareLabY(RayY& row,const RayOrigin* origin=nullptr){
   row.events[0]=row.next;
   for(unsigned i=1;i<=SizeY;++i)row.events[i]=row.events[i-1]+row.delta;
   row.prepared=true;
+#if defined(CAVERN_LAB_FAST_Y) && defined(CAVERN_EMPTY_BRICKS)
+  if(origin&&origin->emptyCertified){
+   const unsigned n=unsigned(row.step>0?origin->emptyHigh[1]-origin->cell[1]+1:origin->cell[1]-origin->emptyLow[1]+1);
+   row.prefixBound=row.next+float(n-1)*row.delta;row.boundPrepared=true;
+  }
+#else
+  (void)origin;
+#endif
  }
 #endif
  struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };

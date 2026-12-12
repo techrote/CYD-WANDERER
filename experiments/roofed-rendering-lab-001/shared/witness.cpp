@@ -89,7 +89,7 @@ int main(int argc,char** argv){try{
      if(std::abs(dy)<1e-7f)ry.delta=ry.next=1e30f;
      else {ry.delta=std::abs(1.f/dy);ry.next=(dy>0?f.origin_.high[1]:f.origin_.low[1])*ry.delta;}
 #if defined(CAVERN_LAB_SHARED_Y)
-     if(f.valid_)Cavern::prepareLabY(ry);
+     if(f.valid_)Cavern::prepareLabY(ry,&f.origin_);
 #endif
      for(unsigned x=0;x<320;++x){
 #if defined(CAVERN_LAB_NATIVE_U_TABLE)
@@ -97,7 +97,12 @@ int main(int argc,char** argv){try{
 #else
       const float u=(x+.5f-160.f)/220.f;
 #endif
+#if defined(CAVERN_LAB_ROW_BASE)
+      const float baseX=f.sh_*fw,baseZ=f.ch_*fw;
+      float dx=baseX+f.ch_*u,dz=baseZ-f.sh_*u;
+#else
       float dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u;
+#endif
 #if defined(CAVERN_LAB_XZ_CACHE)
       tangents::cavern::raylab::XZ horizontal{};
       if(f.xzCached_){horizontal=s.game_.readLabXZ(x);dx=horizontal.dx;dz=horizontal.dz;}

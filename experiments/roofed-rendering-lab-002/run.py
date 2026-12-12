@@ -29,6 +29,12 @@ VARIANTS={"u-table":("prefix","CAVERN_LAB_NATIVE_U_TABLE"),
           "mixed-dda":("prefix","CAVERN_LAB_MIXED_DDA"),
           "fixed16":("prefix","CAVERN_LAB_FIXED_DDA=16"),
           "fixed20":("prefix","CAVERN_LAB_FIXED_DDA=20"),
+          "binade-prefix":("prefix","CAVERN_LAB_BIN_PREFIX"),
+          "fast-y":("prefix","CAVERN_LAB_SHARED_Y,CAVERN_LAB_FAST_Y"),
+          "row-base":("prefix","CAVERN_LAB_ROW_BASE"),
+          "corner-stride":("prefix","CAVERN_LAB_CORNER_STRIDE"),
+          "fog-shortcut":("prefix","CAVERN_LAB_FOG_SHORTCUT"),
+          "fade-bypass":("prefix","CAVERN_LAB_FADE_BYPASS"),
           **{"lean-"+str(i):("prefix","CAVERN_LAB_LEAN_COST="+str(i)) for i in range(8)}}
 CASES={"crystal":812,"atlas":284,"nightwood":260}
 

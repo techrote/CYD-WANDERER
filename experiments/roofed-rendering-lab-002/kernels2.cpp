@@ -13,7 +13,7 @@ static float unit(){return float(random32()>>8)*(1.f/16777216.f);}
 static uint32_t bits(float f){uint32_t u;std::memcpy(&u,&f,4);return u;}
 static unsigned scalar(float& n,float d,float stop){unsigned count=0;while(n<stop){n+=d;++count;}return count;}
 int main(){try{
- uint64_t group=0,shared=0,mixed=0,material=0,shade=0;
+ uint64_t group=0,shared=0,fastShared=0,binade=0,binadeTies=0,mixed=0,material=0,shade=0;
  for(unsigned i=0;i<1000000;++i){
   const float delta=.001f+unit()*1024.f;
   float initial=unit()*delta;
@@ -25,12 +25,16 @@ int main(){try{
   // A saturated sentinel or a delta too small to change a huge float
   // must never be asked to advance past itself (outside renderer range).
   if(initial>128.f&&initial+delta==initial)continue;
-  float a=initial,b=initial,c=initial;float events[13];events[0]=initial;
+  float a=initial,b=initial,c=initial,d=initial,e=initial;float events[13];events[0]=initial;
   for(unsigned k=1;k<13;++k)events[k]=events[k-1]+delta;
   const auto expected=scalar(a,delta,stop),got=groupedAdvance(b,delta,stop);
   require(expected==got&&bits(a)==bits(b),"grouped recurrence mismatch");++group;
   const auto fromRow=sharedAdvance(events,c,delta,stop);
   require(expected==fromRow&&bits(a)==bits(c),"shared recurrence mismatch");++shared;
+  const auto fast=fastSharedAdvance(events,d,delta,stop);
+  require(expected==fast&&bits(a)==bits(d),"fast shared recurrence mismatch");++fastShared;
+  const auto jumped=binadeAdvance(e,delta,stop);
+  require(expected==jumped&&bits(a)==bits(e),"binade recurrence mismatch");++binade;
   float x=unit()*128.f,y=unit()*128.f,z=unit()*128.f;
   if(i%4==0)y=std::nextafter(x,0.f);
   if(i%5==0)z=x;
@@ -43,6 +47,20 @@ int main(){try{
   if(axis==0)x+=delta;else if(axis==1)y+=delta;else z+=delta;
   m.refresh(axis,axis==0?x:axis==1?y:z);
   require(m.axis(x,y,z)==floatAxis(x,y,z),"mixed refresh mismatch");++mixed;
+ }
+ // Construct exact half-ULP ties at both even and odd mantissas, including
+ // near-binade boundaries. Steps are positive (at least one ULP) so every
+ // scalar oracle terminates.
+ for(int exp=-20;exp<=20;++exp)for(unsigned mant:{0u,1u,2u,3u,0x7ffff0u,0x7ffff1u,0x7ffffeu,0x7fffffu})
+ for(unsigned whole=1;whole<=31;++whole){
+  const float first=fromBits((unsigned(exp+127)<<23)|mant);
+  const float delta=std::ldexp(float(whole*2+1),exp-24);
+  float target=first;
+  for(unsigned i=0;i<97;++i)target+=delta;
+  for(float stop:{target,std::nextafter(target,0.f),std::nextafter(target,std::numeric_limits<float>::infinity())}){
+   float a=first,b=first;
+   require(scalar(a,delta,stop)==binadeAdvance(b,delta,stop)&&bits(a)==bits(b),"binade half-ULP tie mismatch");++binadeTies;
+  }
  }
  require(FixedTimes<16>::encode(1e30f)==FixedTimes<16>::Max,"Q16 sentinel");
  require(FixedTimes<20>::encode(1e30f)==FixedTimes<20>::Max,"Q20 sentinel");
@@ -70,6 +88,6 @@ int main(){try{
   const auto b=c.shadeSurfaceVertexLit(h,x,y,z,dx,dy,dz,false,Cavern::SurfaceReworked);
   require(a==b,"specialised shade mismatch");++shade;
  }
- std::cout<<"{\"grouped_recurrence\":"<<group<<",\"shared_recurrence\":"<<shared<<",\"mixed_order\":"<<mixed<<",\"material_decode\":"<<material<<",\"shade\":"<<shade<<",\"mismatches\":0,\"host_only\":true}\n";
+ std::cout<<"{\"grouped_recurrence\":"<<group<<",\"shared_recurrence\":"<<shared<<",\"fast_shared_recurrence\":"<<fastShared<<",\"binade_recurrence\":"<<binade<<",\"binade_half_ulp_ties\":"<<binadeTies<<",\"mixed_order\":"<<mixed<<",\"material_decode\":"<<material<<",\"shade\":"<<shade<<",\"mismatches\":0,\"host_only\":true}\n";
  return 0;
 }catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

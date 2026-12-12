@@ -563,7 +563,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   };
   if(origin.material&&fill(origin.material,0))return hit;
   unsigned count=0;
-#if defined(CAVERN_LAB_SHARED_Y)
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
   unsigned yIndex=0;
 #endif
 #if defined(CAVERN_LAB_COST)
@@ -577,14 +577,22 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    const unsigned ex=unsigned(sx>0?origin.emptyHigh[0]-cell[0]+1:cell[0]-origin.emptyLow[0]+1);
    const unsigned ey=unsigned(sy>0?origin.emptyHigh[1]-cell[1]+1:cell[1]-origin.emptyLow[1]+1);
    const unsigned ez=unsigned(sz>0?origin.emptyHigh[2]-cell[2]+1:cell[2]-origin.emptyLow[2]+1);
+#if defined(CAVERN_LAB_FAST_Y)
+   const float boundY=row.boundPrepared?row.prefixBound:ny+float(ey-1)*ty;
+   const float bound=std::min({nx+float(ex-1)*tx,boundY,nz+float(ez-1)*tz});
+#else
    const float bound=std::min({nx+float(ex-1)*tx,ny+float(ey-1)*ty,nz+float(ez-1)*tz});
+#endif
    // 2^-12 exceeds gamma_144 plus product/sum rounding error. The strict
    // interior stop excludes every box boundary, including diagonal ties.
    // Per-axis additions remain in their original order and precision.
    const float stop=std::min(limitDepth,bound-bound*(1.f/4096.f));
-#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX)
+#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_BIN_PREFIX)
    unsigned ax=0,ay=0,az=0;
-#if defined(CAVERN_LAB_GROUPED_PREFIX)
+#if defined(CAVERN_LAB_BIN_PREFIX)
+   ax=raylab::binadeAdvance(nx,tx,stop);
+   az=raylab::binadeAdvance(nz,tz,stop);
+#elif defined(CAVERN_LAB_GROUPED_PREFIX)
    ax=raylab::groupedAdvance(nx,tx,stop);
    az=raylab::groupedAdvance(nz,tz,stop);
 #else
@@ -592,10 +600,17 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    while(nz<stop){nz+=tz;++az;}
 #endif
 #if defined(CAVERN_LAB_SHARED_Y)
-   if(row.prepared)ay=raylab::sharedAdvance(row.events,ny,ty,stop);
+   if(row.prepared)
+#if defined(CAVERN_LAB_FAST_Y)
+    ay=raylab::fastSharedAdvance(row.events,ny,ty,stop);
+#else
+    ay=raylab::sharedAdvance(row.events,ny,ty,stop);
+#endif
    else
 #endif
-#if defined(CAVERN_LAB_GROUPED_PREFIX)
+#if defined(CAVERN_LAB_BIN_PREFIX)
+    ay=raylab::binadeAdvance(ny,ty,stop);
+#elif defined(CAVERN_LAB_GROUPED_PREFIX)
     ay=raylab::groupedAdvance(ny,ty,stop);
 #else
     while(ny<stop){ny+=ty;++ay;}
@@ -606,7 +621,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    while(ny<stop){ny+=ty;++ay;}
    while(nz<stop){nz+=tz;++az;}
 #endif
-#if defined(CAVERN_LAB_SHARED_Y)
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
    yIndex=ay;
 #endif
    cell[0]+=sx*int(ax);cell[1]+=sy*int(ay);cell[2]+=sz*int(az);
@@ -658,7 +673,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #endif
     axis=1;distance=ny;if(distance>limitDepth)break;
     cell[1]+=sy;
-#if defined(CAVERN_LAB_SHARED_Y)
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
     if(row.prepared&&yIndex<SizeY)ny=row.events[++yIndex];else ny+=ty;
 #else
     ny+=ty;
@@ -736,7 +751,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  };
  if(origin.material&&fill(origin.material,0))return hit;
  unsigned count=0;
-#if defined(CAVERN_LAB_SHARED_Y)
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
  unsigned yIndex=0;
 #endif
 #if defined(CAVERN_LAB_COST)
@@ -752,23 +767,35 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   float bound=limitDepth;
   for(unsigned a=0;a<3;++a){
    const unsigned n=unsigned(step[a]>0?origin.emptyHigh[a]-cell[a]+1:cell[a]-origin.emptyLow[a]+1);
+#if defined(CAVERN_LAB_FAST_Y)
+   const float eventBound=a==1&&row.boundPrepared?row.prefixBound:next[a]+float(n-1)*delta[a];
+   bound=std::min(bound,eventBound);
+#else
    bound=std::min(bound,next[a]+float(n-1)*delta[a]);
+#endif
   }
   const float stop=bound-bound*(1.f/4096.f);
   for(unsigned a=0;a<3;++a){
-#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX)
+#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_BIN_PREFIX)
    unsigned n=0;
 #if defined(CAVERN_LAB_SHARED_Y)
-   if(a==1&&row.prepared)n=raylab::sharedAdvance(row.events,next[a],delta[a],stop);
+   if(a==1&&row.prepared)
+#if defined(CAVERN_LAB_FAST_Y)
+    n=raylab::fastSharedAdvance(row.events,next[a],delta[a],stop);
+#else
+    n=raylab::sharedAdvance(row.events,next[a],delta[a],stop);
+#endif
    else
 #endif
-#if defined(CAVERN_LAB_GROUPED_PREFIX)
+#if defined(CAVERN_LAB_BIN_PREFIX)
+    n=raylab::binadeAdvance(next[a],delta[a],stop);
+#elif defined(CAVERN_LAB_GROUPED_PREFIX)
     n=raylab::groupedAdvance(next[a],delta[a],stop);
 #else
     while(next[a]<stop){next[a]+=delta[a];++n;}
 #endif
    cell[a]+=step[a]*int(n);count+=n;
-#if defined(CAVERN_LAB_SHARED_Y)
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
    if(a==1)yIndex=n;
 #endif
 #else
@@ -809,7 +836,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #endif
   const float distance=next[axis];if(distance>limitDepth)break;
   cell[axis]+=step[axis];index+=increment[axis];
-#if defined(CAVERN_LAB_SHARED_Y)
+#if defined(CAVERN_LAB_SHARED_Y) && !defined(CAVERN_LAB_FAST_Y)
   if(axis==1&&row.prepared&&yIndex<SizeY)next[1]=row.events[++yIndex];
   else
 #endif
@@ -903,6 +930,16 @@ inline int cachedCorner(int x,int y,int z){
  if(unsigned(y+1)>=Cavern::SizeY+3)return vertexDark(x,y,z);
  return CornerLight[(y+1)*1024+(z&31)*32+(x&31)];
 }
+#if defined(CAVERN_LAB_CORNER_STRIDE)
+inline bool cornerTriangle(const int (&corner)[3],int u,int v,int s,int t,int& lo,int& mid,int& hi){
+ const int y=corner[1]+1,top=y+int(u==1||v==1);
+ if(unsigned(y)>=Cavern::SizeY+3||unsigned(top)>=Cavern::SizeY+3)return false;
+ const int x=corner[0]&31,z=corner[2]&31;
+ const int stride[3]={x==31?-31:1,1024,z==31?-992:32};
+ const int du=stride[u],dv=stride[v],base=y*1024+z*32+x;
+ lo=CornerLight[base];mid=CornerLight[base+(s>=t?du:dv)];hi=CornerLight[base+du+dv];return true;
+}
+#endif
 uint8_t shadeVertexLit(const Cavern::RayHit& hit,float x,float y,float z,float dx,float dy,float dz,bool cache){
  // A face's four shared grid vertices carry an inexpensive baked light
  // field. Interpolate on the two face triangles, then quantize only at
@@ -1068,9 +1105,18 @@ uint8_t shadeReworkedAxis(const Cavern::RayHit& hit,float x,float y,float z,floa
  const int t=clamp(int((origin[v]+direction[v]*hit.distance-float(corner[v]))*256.f),0,256);
  const int fog=clamp(int(hit.distance*(256.f/3.f)),0,1792);
  const int relief=reworkedTexture<Axis>(hit,corner,u,v,s,t,fog);
+#if defined(CAVERN_LAB_CORNER_STRIDE)
+ int lo,mid,hi;
+ if(!cornerTriangle(corner,u,v,s,t,lo,mid,hi)){
+  lo=cachedCorner(corner[0],corner[1],corner[2]);
+  ++corner[s>=t?u:v];mid=cachedCorner(corner[0],corner[1],corner[2]);
+  ++corner[s>=t?v:u];hi=cachedCorner(corner[0],corner[1],corner[2]);
+ }
+#else
  const int lo=cachedCorner(corner[0],corner[1],corner[2]);
  ++corner[s>=t?u:v];const int mid=cachedCorner(corner[0],corner[1],corner[2]);
  ++corner[s>=t?v:u];const int hi=cachedCorner(corner[0],corner[1],corner[2]);
+#endif
  const int major=std::max(s,t),minor=std::min(s,t);
  const int lit=(lo*(256-major)+mid*(major-minor)+hi*minor)/256;
  const int band=clamp((fog+lit*2-256+128+relief)/256,0,7);
@@ -1175,6 +1221,17 @@ int Cavern::cornerOcclusion(const int (&p)[3])const{
  return ((cornerOcclusion_[i>>3]>>(i&7))&1u)*36-int(LampLight[i]);
 }
 uint8_t Cavern::shadeSurfaceVertexLit(const RayHit& hit,float x,float y,float z,float dx,float dy,float dz,bool cache,uint8_t surface)const{
+#if defined(CAVERN_LAB_FOG_SHORTCUT)
+ // At distance>=21 fog is clamped to1792, reworked relief is zero.
+ // All three interpolated vertex heights <=4 imply vertexDark>=72,
+ // so the original integer band is already saturated at 7. Restrict
+ // to cached surface32 and a valid axis; the generic path stays intact.
+ static_assert(21.f*(256.f/3.f)>=1792.f,"fog threshold must be conservative");
+ if(cache&&surface==SurfaceReworked&&hit.axis<=2&&hit.distance>=21.f){
+  const int maxY=int(hit.y)+(hit.axis==1?int(dy<0):1);
+  if(maxY<=4)return uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+7);
+ }
+#endif
 #if defined(CAVERN_LAB_AXIS_SHADE)
  if(cache&&surface==SurfaceReworked){
   switch(hit.axis){
@@ -1199,9 +1256,18 @@ uint8_t Cavern::shadeSurfaceVertexLit(const RayHit& hit,float x,float y,float z,
  int lit;
  if(cache){
   const auto light=[&](){const int base=cachedCorner(corner[0],corner[1],corner[2]);return (surface&SurfaceLamps)?base+cornerOcclusion(corner):base;};
+#if defined(CAVERN_LAB_CORNER_STRIDE)
+  int lo,mid,hi;
+  if(surface!=SurfaceReworked||!cornerTriangle(corner,u,v,s,t,lo,mid,hi)){
+   lo=light();
+   ++corner[s>=t?u:v];mid=light();
+   ++corner[s>=t?v:u];hi=light();
+  }
+#else
   const int lo=light();
   ++corner[s>=t?u:v];const int mid=light();
   ++corner[s>=t?v:u];const int hi=light();
+#endif
   const int major=std::max(s,t),minor=std::min(s,t);
   lit=(lo*(256-major)+mid*(major-minor)+hi*minor)/256;
  }else{
@@ -1363,6 +1429,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #endif
    const float v=(f.height_*.5f-py-.5f)/f.focalY_;
    const float forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
+#if defined(CAVERN_LAB_ROW_BASE)
+   const float baseX=f.sh_*forward,baseZ=f.ch_*forward;
+#endif
    RayY row{};row.dy=dy;row.step=dy>=0?1:-1;if(std::abs(dy)<1e-7f)row.delta=row.next=1e30f;else{
     row.delta=std::abs(1.f/dy);row.next=(dy>0?o.high[1]:o.low[1])*row.delta;
    }
@@ -1374,7 +1443,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    static_assert(RenderWidth%block==0,"no partial span at end");
    const bool native=nativeRaster(f.raster_),portrait=portraitRaster(f.raster_),edges=edgeRaster(f.raster_);
 #if defined(CAVERN_LAB_SHARED_Y)
-   if(native&&!portrait&&f.valid_)prepareLabY(row);
+   if(native&&!portrait&&f.valid_)prepareLabY(row,&o);
 #endif
    const bool noise=noiseRaster(f.raster_),phase=f.raster_==Raster::Noise1||f.raster_==Raster::PortraitNoise1;
    const float portraitU=(py+.5f-f.height_*.5f)/f.focalY_;
@@ -1418,7 +1487,12 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #endif
     const float vp=portrait?(px+.5f-f.width_*.5f)/(native?220.f:halfRaster(f.raster_)?55.f:110.f):v;
     const float fw=portrait?f.cp_-vp*f.sp_:forward;
-    dx=f.sh_*fw+f.ch_*u;dz=f.ch_*fw-f.sh_*u;rayDy=portrait?f.sp_+vp*f.cp_:dy;
+#if defined(CAVERN_LAB_ROW_BASE)
+    if(native&&!portrait){dx=baseX+f.ch_*u;dz=baseZ-f.sh_*u;}
+    else
+#endif
+    {dx=f.sh_*fw+f.ch_*u;dz=f.ch_*fw-f.sh_*u;}
+    rayDy=portrait?f.sp_+vp*f.cp_:dy;
     }
     if(portrait){
      row.dy=rayDy;row.step=rayDy>=0?1:-1;
@@ -1477,8 +1551,20 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     const auto leanShadeStart=lean?raylab::now():0;
 #endif
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
+#if defined(CAVERN_LAB_FADE_BYPASS)
+    uint8_t color;
+    // The established distant NightForest fade overwrites all prior
+    // shade, palette and diagonal computations. Preserve its expression.
+    if(NightForest&&hit.hit&&hit.distance>float(f.limit_-5))
+     color=uint8_t(8+clamp(int((hit.distance-(f.limit_-5))*8.f/5),0,7));
+    else{
+#endif
     const bool gouraud=f.vertexLight_&&hit.hit&&(hit.material!=6||LongForest)&&hit.steps;
+#if defined(CAVERN_LAB_FADE_BYPASS)
+    color=gouraud?
+#else
     uint8_t color=gouraud?
+#endif
       (features?job.cave->shadeSurfaceVertexLit(hit,f.x_,f.eye_,f.z_,dx,rayDy,dz,f.cache_,features)
                  :shadeVertexLit(hit,f.x_,f.eye_,f.z_,dx,rayDy,dz,f.cache_)):f.flat_&&hit.material!=6
      ? (hit.hit?uint8_t(std::min<unsigned>(7,hit.material)*32+hit.axis*8+
@@ -1506,6 +1592,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
       color=uint8_t(8+clamp(int((hit.distance-(f.limit_-fade))*8.f/fade),0,7));
      }
     }
+#if defined(CAVERN_LAB_FADE_BYPASS)
+    }
+#endif
 #if defined(CAVERN_LAB_COST)
     if(cost)cost->ticks[raylab::Shade]+=uint32_t(raylab::now()-shadeStart);
 #endif
