@@ -30,6 +30,13 @@ public:
 #else
  static constexpr bool CrystalRun=false;
 #endif
+#if defined(CAVERN_LAB_NATIVE)
+ // Lab-only exposure of the existing full native strip path for Nightwood and
+ // Roofed Atlas comparisons. Ordinary targets retain their original raster.
+ static constexpr bool LabNative=true;
+#else
+ static constexpr bool LabNative=false;
+#endif
  static_assert(!CrystalRun||ShapeLab,"Crystal Run uses the isolated shaped-volume target");
  static constexpr float MaxCruise=CrystalRun?12.f:3.f;
  static_assert(!ShapeLab||LongForest,"Use the isolated Longwood shape target");

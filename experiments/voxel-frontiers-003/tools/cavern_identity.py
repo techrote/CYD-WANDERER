@@ -13,7 +13,6 @@ def digest(path):
 
 def inputs():
     paths = [
-        ROOT / 'cavern/cavern.cpp',
         ROOT / 'platform/esp32/board.hpp',
         ROOT / 'platform/esp32/resource_descriptor.hpp',
         ROOT / 'platformio.ini',
@@ -22,6 +21,9 @@ def inputs():
         ROOT / 'tools/cavern_resources.py',
         ROOT / 'tools/elf_resources.py',
     ]
+    # Independent lab renderers may be separate translation units. Inventory
+    # all roof implementation units, not just the historical single cpp.
+    paths += list((ROOT / 'cavern').glob('*.cpp'))
     paths += list((ROOT / 'cavern').glob('*.hpp'))
     paths += [ROOT / 'common' / name for name in
               ('contracts.hpp', 'input.hpp', 'overlay.hpp', 'progress.hpp', 'resources.hpp')]

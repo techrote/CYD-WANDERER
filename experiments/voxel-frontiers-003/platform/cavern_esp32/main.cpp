@@ -54,6 +54,11 @@ constexpr bool strataDemo = true;
 constexpr bool strataDemo = false;
 #endif
 constexpr bool crystalRun=tangents::cavern::Cavern::CrystalRun;
+#if CAVERN_LAB_NATIVE_DEFAULT
+constexpr bool labNativeDefault=true;
+#else
+constexpr bool labNativeDefault=false;
+#endif
 constexpr bool nightwood=tangents::cavern::Cavern::NightForest;
 constexpr bool nightwoodLong=tangents::cavern::Cavern::LongForest;
 constexpr bool shapeLab=tangents::cavern::Cavern::ShapeLab;
@@ -66,7 +71,7 @@ bool cornerCache = true;
 bool interlaceRequested=false,lastPaused=false;
 int nextField=0,lastField=-1;
 uint32_t fieldCount=0,fieldFailures=0;
-Raster rasterRequested=Raster::Full,lastRaster=Raster::Full;
+Raster rasterRequested=labNativeDefault?Raster::Native:Raster::Full,lastRaster=Raster::Full;
 bool adaptiveNative=false,portraitLayout=false;
 uint32_t nativeAborts=0,coalescedAcquisitions=0;
 tangents::cavern_board::InputEdges<tangents::board::TouchSample> inputEdges;
@@ -296,7 +301,7 @@ void status() {
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);
   if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-interlace\",\"requested\":%s,\"last_field\":%d,\"fields\":%u,\"pixels\":%u,\"windows\":%u,\"field_failures\":%u}\n",
      interlaceRequested?"true":"false",lastField,unsigned(fieldCount),unsigned(stats.transmitted_pixels),unsigned(stats.submissions),unsigned(fieldFailures));
-  if constexpr(crystalRun)Serial.printf("{\"type\":\"cavern-raster\",\"requested\":\"%s\",\"presented\":\"%s\",\"samples\":%u,\"projection_us\":%u,\"conversion_us\":%u,\"submit_us\":%llu,\"dma_wait_us\":%llu,\"spi_ownership_us\":%llu,\"adaptive\":%s,\"native_aborts\":%u,\"coalesced_touch\":%u,\"edge_rays\":%u}\n",
+  if constexpr(crystalRun||labNativeDefault)Serial.printf("{\"type\":\"cavern-raster\",\"requested\":\"%s\",\"presented\":\"%s\",\"samples\":%u,\"projection_us\":%u,\"conversion_us\":%u,\"submit_us\":%llu,\"dma_wait_us\":%llu,\"spi_ownership_us\":%llu,\"adaptive\":%s,\"native_aborts\":%u,\"coalesced_touch\":%u,\"edge_rays\":%u}\n",
     rasterName(orient(rasterRequested)),rasterName(lastRaster),lastSamples,unsigned(projectionUs),unsigned(conversionUs),
     (unsigned long long)stats.submit_us,(unsigned long long)stats.wait_us,(unsigned long long)stats.transfer_ownership_us,adaptiveNative?"true":"false",unsigned(nativeAborts),unsigned(coalescedAcquisitions),game->game().edgeRays());
   Serial.printf("{\"type\":\"cavern-research-save\",\"ready\":%s,\"restored\":%s,\"pending\":%s,\"verified_writes\":%u,\"error\":%u}\n",
@@ -333,7 +338,9 @@ void setup() {
   else if (progressStore.error() != tangents::cavern_board::ProgressStore::Error::None)
     Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
   }
+  if constexpr(labNativeDefault)if(!game->cleanView())game->bootControl();
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
+  if constexpr(labNativeDefault)Serial.println("ROOFED LAB 001 / NATIVE LANDSCAPE 320x240 / HUDLESS / 40MHz CONTROL / DRAFT HOLD");
 #if defined(CAVERN_SCALAR_DDA)
   Serial.println("CRYSTAL RUN 023 / SCALAR DDA EXPERIMENT / DRAFT HOLD");
 #endif
@@ -367,7 +374,7 @@ void loop() {
     else if(shapeLab&&c=='7')range(7);
     else if(crystalRun&&c=='I'&&!portraitLayout){const bool enable=!interlaceRequested;presentation('O');interlaceRequested=enable;}
     else if(crystalRun&&c=='U'){portraitLayout=!portraitLayout;game->portrait(portraitLayout);inputEdges.recover();interlaceRequested=false;nextField=0;}
-    else if(crystalRun&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='T'||c=='Y'||c=='O'))presentation(c);
+    else if((crystalRun||labNativeDefault)&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='T'||c=='Y'||c=='O'))presentation(c);
     else if(crystalRun&&c=='J')game->geometryMode(3);
     else if(crystalRun&&(c=='S'||c=='W')){game->speed(c=='S'?12.f:8.f);Serial.printf("cruise=%.1f\n",double(game->game().cruiseSpeed()));}
     else if(shapeLab&&c=='H')game->forestView(6);

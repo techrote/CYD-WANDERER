@@ -871,7 +871,7 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
- f.raster_=CrystalRun?raster:Raster::Full;imageRaster_=f.raster_;
+ f.raster_=(CrystalRun||LabNative)?raster:Raster::Full;imageRaster_=f.raster_;
  const bool native=nativeRaster(f.raster_),half=halfRaster(f.raster_),portrait=portraitRaster(f.raster_);
  f.width_=portrait?(native?PortraitView:PortraitView/(half?4:2)):native?Width:RenderWidth;
  f.height_=portrait?(native?Height:Height/2):native?Height:half?RenderHeight/2:RenderHeight;
@@ -1048,7 +1048,7 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
  if(!out||count<=0||x<0||y<0||y>=Height||x>=Width||count>Width-x)return;
  const auto* activePalette=accentFrame_?accentPalette_:palette_;
- if constexpr(CrystalRun){
+ if constexpr(CrystalRun||LabNative){
   if(imageRaster_==Raster::HalfEdges){
    const auto* row=image_+EdgeColorBase+(unsigned(y)%NativeStripRows)*Width+x;
    for(int i=0;i<count;++i)out[i]=activePalette[row[i]];
