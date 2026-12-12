@@ -56,8 +56,11 @@ public:
  // production mutation for the whole prepare/present lifetime.
  // Caller-owned lifetime, under Session's mutation fence. Only the cursor
  // changes after startProjection; one frame's camera and settings are frozen.
- enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native};
+ enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait};
  static constexpr unsigned NativeStripRows=8;
+ static constexpr unsigned EdgeBudget=8*Height;
+ static constexpr unsigned EdgeWitnessRows=16,HalfBytes=160*60,EdgeWitnessBase=HalfBytes,EdgeColorBase=EdgeWitnessBase+EdgeWitnessRows*160*2;
+ static_assert(EdgeColorBase+NativeStripRows*Width<=ImageBytes,"edge workspace reuses the inactive half of the indexed image");
  static constexpr unsigned noiseColumn(unsigned pair,unsigned y,bool complement){
   constexpr uint32_t masks[]={0xb84ab24du,0x4d36c993u,0xaa96966au,0x695539c6u,0xd24db172u,0x35a69c69u,0x9a6c4d26u,0x65b193a5u};
   return pair*2+(((masks[y&7]>>((pair+13*(y>>3))&31))&1u)^unsigned(complement));
@@ -67,7 +70,7 @@ public:
   const Cavern* owner_=nullptr;
   RayOrigin origin_{};
   float x_=0,eye_=0,z_=0,sh_=0,ch_=0,sp_=0,cp_=0;
-  unsigned next_=0,quantum_=4;
+  unsigned next_=0,quantum_=4,edgeNext_=0;
   int field_=-1;
   Raster raster_=Raster::Full;
   unsigned width_=RenderWidth,height_=RenderHeight,repeat_=2;
@@ -79,16 +82,23 @@ public:
   visions::ComputeExecutor* compute_=nullptr;
  public:
   unsigned readyRows()const{return next_;}
-  unsigned throughDisplay(unsigned end)const{return (end+repeat_-1)/repeat_;}
+  unsigned throughDisplay(unsigned end)const{
+   const auto rows=(end+repeat_-1)/repeat_;
+   return raster_==Raster::HalfEdges?(rows<height_?rows+1:height_):rows;
+  }
+  bool displayComplete()const{return next_==height_&&(raster_!=Raster::HalfEdges||edgeNext_==Height);}
   unsigned height()const{return height_;}
   bool readyDisplayRow(unsigned y)const{
    const unsigned row=y/repeat_;
    return row<next_&&(field_<0||unsigned(field_)==(row&1u))&&
-      (raster_!=Raster::Native||next_-row<=NativeStripRows);
+      (raster_!=Raster::Native||next_-row<=NativeStripRows)&&
+      (raster_!=Raster::HalfEdges||(y<edgeNext_&&edgeNext_-y<=NativeStripRows));
   }
  };
  void startProjection(Projection&,float,void (*)(void*),void*,bool,visions::ComputeExecutor*,bool,bool,unsigned,uint8_t surface=SurfaceNone,int field=-1,Raster raster=Raster::Full);
  void projectThrough(Projection&,unsigned internalEnd);
+ bool refineEdges(Projection&,unsigned displayEnd);
+ unsigned edgeRays()const{return edgeRays_;}
  void prepare(float alpha,void (*service)(void*)=nullptr,void* context=nullptr,bool flatFaces=false,visions::ComputeExecutor* compute=nullptr,bool vertexLight=false,bool cornerCache=true,unsigned jobRows=4,uint8_t surface=SurfaceNone);
  void renderRow(int y,int x,int count,uint16_t*)const;
  uint8_t material(int x,int y,int z)const;
@@ -120,6 +130,7 @@ private:
  int cornerOcclusion(const int (&p)[3])const;
  uint8_t shadeSurfaceVertexLit(const RayHit&,float,float,float,float,float,float,bool,uint8_t)const;
  uint16_t occupied_[LongForest?SizeX*SizeZ:1]{};
+ unsigned edgeRays_=0;
  Raster imageRaster_=Raster::Full;
  uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
  bool accentFrame_=false;uint8_t drawDistance_=48,lastDrawDistance_=48,geometryMode_=0,lastGeometryMode_=0;uint32_t shapeChecks_=0;

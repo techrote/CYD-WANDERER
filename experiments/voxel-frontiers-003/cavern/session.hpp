@@ -9,7 +9,7 @@ namespace tangents::cavern {
 class Session {
  Cavern game_{};InputRouter input_{};uint32_t phase_=0,dropped_=0;
  Cavern::Projection* banded_=nullptr;
- bool paused_=false,frame_=false,help_=false,restartArmed_=false,cleanView_=false;
+ bool paused_=false,frame_=false,help_=false,restartArmed_=false,cleanView_=false,portrait_=false;
  void command(UiCommand c){
   if(c==UiCommand::None)return;
   if(c!=UiCommand::Restart)restartArmed_=false;
@@ -34,13 +34,35 @@ public:
   if(frame_)return false;
   if(paused_)return pause(false);
   cleanView_=!cleanView_;
-  input_.cleanWorld(cleanView_);
+  input_.cleanWorld(cleanView_&&!portrait_);
   return true;
  }
  bool pause(bool value){if(frame_)return false;paused_=value;help_=restartArmed_=false;phase_=0;input_.modal(value);if(value)game_.cancelInput();return true;}
  void focusLost(){if(frame_)return;pause(true);input_.cancel();for(unsigned k=0;k<unsigned(Key::Count);++k)input_.key(Key(k),false);input_.pointer(false,0,0);}
  void key(Key k,bool down){if(!frame_)input_.key(k,down);}
- void pointer(bool down,int x,int y,bool valid=true){if(frame_)return;input_.pointer(down,x,y,valid);if(!valid)game_.cancelInput();command(input_.command());}
+ void portrait(bool value){
+  if(!frame_&&portrait_!=value){portrait_=value;input_.cleanWorld(cleanView_&&!portrait_);input_.fence();game_.cancelInput();}
+ }
+ void pointer(bool down,int x,int y,bool valid=true){
+  if(frame_)return;
+  if(portrait_&&valid&&x>=0&&x<320&&y>=0&&y<240){
+   const int px=y,py=319-x,col=px/80;
+   if(py<240){
+    x=paused_?0:px*320/240;
+    y=paused_?0:17+py*198/240;
+   }else{
+    const int row=(py-240)/40,index=row*3+col;
+    if(paused_){x=45;y=42+index*32;}
+    else if(index==0){x=285;y=8;}
+    else if(index==5){x=y=0;}
+    else{
+     static constexpr int foot[]={0,120,200,40,280,120};
+     x=foot[index];y=230;
+    }
+   }
+  }
+  input_.pointer(down,x,y,valid);if(!valid)game_.cancelInput();command(input_.command());
+ }
  void step(const Input& i){if(!frame_&&!paused_)game_.tick(i);}
  void advance(uint32_t us){if(frame_||paused_)return;const uint64_t p=uint64_t(phase_)+uint64_t(us)*60u;const uint32_t due=uint32_t(p/1000000u),n=clamp(due,0u,Cavern::CrystalRun?12u:8u);phase_=uint32_t(p%1000000u);dropped_+=due-n;for(unsigned i=0;i<n;++i)game_.tick(input_.consume());}
  void speed(float value){if(!frame_){game_.cruiseSpeed(value);input_.fence();}}
@@ -55,13 +77,32 @@ public:
  bool projectDisplayRowsThrough(int end){
   if(!frame_||!banded_||end<0||end>Height)return false;
   const auto need=banded_->throughDisplay(unsigned(end));
-  game_.projectThrough(*banded_,need);return banded_->readyRows()>=need;
+  game_.projectThrough(*banded_,need);return banded_->readyRows()>=need&&game_.refineEdges(*banded_,unsigned(end));
  }
- bool projectionComplete()const{return frame_&&(!banded_||banded_->readyRows()==banded_->height());}
+ bool projectionComplete()const{return frame_&&(!banded_||banded_->displayComplete());}
  void endFrame(){banded_=nullptr;frame_=false;}
  void renderRow(int y,int x,int n,uint16_t* out)const{
   if(!frame_||!out||y<0||y>=Height||x<0||x>=Width||n<=0||n>Width-x||(banded_&&!banded_->readyDisplayRow(unsigned(y))))return;
   game_.renderRow(y,x,n,out);
+  if(portrait_){
+   using namespace overlay;
+   constexpr auto panel=rgb565(7,18,27),ink=rgb565(211,234,225),mint=rgb565(116,231,183);
+   if(x>=80&&!paused_)return;
+   char cruise[9];std::snprintf(cruise,sizeof(cruise),"%.1f",double(game_.cruiseSpeed()));
+   for(int i=0;i<n;++i){
+    const int px=y,py=319-x-i;
+    if(py<240){if(paused_)out[i]=dim(out[i]);continue;}
+    const int col=px/80,row=(py-240)/40,at=row*3+col;
+    const char* walk[]={"MENU","RANGE","STOP","DOWN","UP",cruise};
+    const char* modal[]={"RESUME","RETURN",restartArmed_?"SURE?":"RESET","CRUISE","LEVEL","HELP"};
+
+    const char* label=paused_?(help_?"TAP":modal[at]):walk[at];
+    const int h=px-col*80-5,v=(py-240)%40-12;
+    out[i]=(px%80==0||(py-240)%40==0)?mint:panel;
+    if(v>=0&&v<14&&h>=0&&h/12<int(std::strlen(label))&&(h%12)<10&&(glyph(label[h/12],v/2)&(16u>>((h%12)/2))))out[i]=at==5&&!paused_?mint:ink;
+   }
+   return;
+  }
   if(cleanView_&&!paused_)return;
   using namespace overlay;
   constexpr auto panel=rgb565(7,18,27),ink=rgb565(211,234,225),mint=rgb565(116,231,183);
