@@ -1,0 +1,45 @@
+name: Selective mergedown - byte-joined offline evaluator package
+on:
+  push:
+    branches: ['research/selective-evaluator-package-001']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline-evaluator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/checkout@v4
+        with:
+          ref: bf9dc27dabb87164baa7c28006404723b76c4449
+          path: candidate
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser-qualified Emscripten
+        run: |
+          git init "${RUNNER_TEMP}/selective-emsdk"
+          git -C "${RUNNER_TEMP}/selective-emsdk" remote add origin https://github.com/emscripten-core/emsdk.git
+          git -C "${RUNNER_TEMP}/selective-emsdk" fetch --depth 1 origin 3d6d8ee910466516a53e665b86458faa81dae9ba
+          git -C "${RUNNER_TEMP}/selective-emsdk" checkout --detach FETCH_HEAD
+          "${RUNNER_TEMP}/selective-emsdk/emsdk" install 3.1.74
+          "${RUNNER_TEMP}/selective-emsdk/emsdk" activate 3.1.74
+      - name: Rebuild the two actual C++ WASM modules
+        working-directory: candidate/experiments/voxel-frontiers-003
+        run: python tools/build.py web --emxx "${RUNNER_TEMP}/selective-emsdk/upstream/emscripten/em++"
+      - name: Join each output to browser-tested bytes and source to Git
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/selective_independent/package_wasm.py --candidate candidate --output qualification/offline-evaluator-bf9dc27d
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selective-offline-evaluator-bf9dc27d-${{ github.sha }}
+          path: qualification/offline-evaluator-bf9dc27d/
+          if-no-files-found: error
