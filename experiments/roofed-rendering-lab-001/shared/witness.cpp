@@ -36,6 +36,10 @@ int main(int argc,char** argv){try{
  std::ofstream costCsv(output/"cost.csv");
  costCsv<<"case,repeat,rays,dda_rays,material_reads,shaped_calls,logical,prefix_events,rows,jobs,direction_ns,reciprocal_ns,prefix_ns,suffix_inclusive_ns,shape_nested_ns,shade_ns,row_setup_ns,frame_setup_ns,job_wall_ns,clock_pair_32_ns\n";
 #endif
+#if defined(CAVERN_LAB_LEAN_COST)
+ std::ofstream leanCsv(output/"lean-cost.csv");
+ leanCsv<<"case,repeat,phase,samples,probes,phase_ns,clock_pair_32_ns,job_wall_ns,rows,jobs\n";
+#endif
  if(dump)raw.open(output/"frames.rgb565",std::ios::binary);
  if(hits)hitraw.open(output/"hits.u32le",std::ios::binary);
  require(csv.good()&&(!dump||raw.good())&&(!hits||hitraw.good()),"output unavailable");
@@ -106,6 +110,10 @@ int main(int argc,char** argv){try{
    costCsv<<index<<','<<rep-warmup<<','<<cost.rays<<','<<cost.ddaRays<<','<<cost.materialReads<<','<<cost.shapedCalls<<','<<cost.logical<<','<<cost.skipped<<','<<cost.rows<<','<<cost.jobs;
    for(unsigned k=0;k<tangents::cavern::raylab::Phases;++k)costCsv<<','<<cost.ticks[k];
    costCsv<<'\n';
+#endif
+#if defined(CAVERN_LAB_LEAN_COST)
+   const auto& lean=s.game().leanCost();
+   leanCsv<<index<<','<<rep-warmup<<','<<CAVERN_LAB_LEAN_COST<<','<<lean.samples<<','<<lean.probes<<','<<lean.ticks<<','<<lean.clockPair<<','<<lean.jobWall<<','<<lean.rows<<','<<lean.jobs<<'\n';
 #endif
    ++frames;pixelTotal+=76800;
   }

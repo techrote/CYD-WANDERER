@@ -500,7 +500,13 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_LAB_COST)
  ,raylab::Cost* cost
 #endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ ,raylab::LeanRow* lean
+#endif
  )const{
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ raylab::LeanTraversal leanTraversal(lean);
+#endif
 #if defined(CAVERN_LAB_COST)
  if(cost)++cost->ddaRays;
  raylab::Scope phase(cost,raylab::Reciprocal);
@@ -530,6 +536,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_LAB_COST)
   phase.mark(raylab::Suffix);
 #endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Suffix>();
+#endif
   int index=cell[2]*SizeX+cell[0];
 #if defined(CAVERN_LAB_FIXED_DDA)
   raylab::FixedTimes<CAVERN_LAB_FIXED_DDA> fixed;
@@ -539,6 +548,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_LAB_COST)
     if(cost)++cost->shapedCalls;
     raylab::Scope shape(cost,raylab::Shape);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==4
+ raylab::LeanProbe<raylab::Shape> leanShape(lean);
 #endif
     return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
                      origin.cell[2]+origin.low[2],dx,row.dy,dz,t,
@@ -556,6 +568,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #endif
 #if defined(CAVERN_LAB_COST)
   phase.mark(raylab::Prefix);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Prefix>();
 #endif
 #if defined(CAVERN_EMPTY_BRICKS)
   if(origin.emptyCertified){
@@ -593,6 +608,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #endif
 #if defined(CAVERN_LAB_COST)
   phase.mark(raylab::Suffix);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Suffix>();
 #endif
 #if defined(CAVERN_LAB_FIXED_DDA)
   // Approximate suffix: integer-only event ordering, increments and range
@@ -682,6 +700,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_LAB_COST)
  phase.mark(raylab::Suffix);
 #endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Suffix>();
+#endif
  int index=((LongForest?0:cell[1]*SizeZ)+cell[2])*SizeX+cell[0];
  const int increment[3]={step[0],LongForest?0:step[1]*SizeX*SizeZ,step[2]*SizeX};
  const unsigned limit[3]={SizeX,SizeY,SizeZ};
@@ -693,6 +714,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_LAB_COST)
    if(cost)++cost->shapedCalls;
    raylab::Scope shape(cost,raylab::Shape);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==4
+ raylab::LeanProbe<raylab::Shape> leanShape(lean);
 #endif
    return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
                     origin.cell[2]+origin.low[2],dx,row.dy,dz,t,
@@ -710,6 +734,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #endif
 #if defined(CAVERN_LAB_COST)
  phase.mark(raylab::Prefix);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Prefix>();
 #endif
 #if defined(CAVERN_EMPTY_BRICKS)
  if(origin.emptyCertified){
@@ -747,6 +774,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #endif
 #if defined(CAVERN_LAB_COST)
  phase.mark(raylab::Suffix);
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ leanTraversal.mark<raylab::Suffix>();
 #endif
 #if defined(CAVERN_LAB_FIXED_DDA)
  fixed.begin(next[0],next[1],next[2],delta[0],delta[1],delta[2]);
@@ -1153,6 +1183,13 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  // Measure the overhead floor without subtracting it from phases.
  for(unsigned i=0;i<32;++i){const auto t=raylab::now();labCost_.ticks[raylab::ClockPair]+=uint32_t(raylab::now()-t);}
 #endif
+#if defined(CAVERN_LAB_LEAN_COST)
+ leanCost_={};
+ for(unsigned i=0;i<32;++i){const auto t=raylab::now();leanCost_.clockPair+=uint32_t(raylab::now()-t);}
+#if CAVERN_LAB_LEAN_COST==7
+ const auto leanFrameStart=raylab::now();
+#endif
+#endif
  surface=vertexLight?uint8_t(surface&(SurfaceMasks|SurfaceLamps|SurfaceAccent|SurfaceStrata|SurfaceScanline|SurfaceReworked)):uint8_t(SurfaceNone);
  if constexpr(NightForest)surface&=~(SurfaceAccent|SurfaceLamps);
  accentFrame_=(surface&SurfaceAccent)!=0;
@@ -1231,6 +1268,9 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  }
 #endif
  frameSteps_=0;maxRaySteps_=0;scanReused_=0;shapeChecks_=0;edgeRays_=0;
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==7
+ leanCost_.ticks+=uint32_t(raylab::now()-leanFrameStart);++leanCost_.probes;
+#endif
 }
 void Cavern::projectThrough(Projection& f,unsigned internalEnd){
  if(f.owner_!=this)return;
@@ -1245,6 +1285,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #if defined(CAVERN_LAB_COST)
  raylab::Cost cost[MaxRows]{};
 #endif
+#if defined(CAVERN_LAB_LEAN_COST)
+ raylab::LeanRow lean[MaxRows]{};
+#endif
  uint8_t max[MaxRows]{};};
  const auto paint=[](void* data,unsigned begin,unsigned end){
   auto& job=*static_cast<Batch*>(data);const auto& f=*job.s;const auto& o=f.origin_;
@@ -1255,6 +1298,12 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #if defined(CAVERN_LAB_COST)
    auto& rowCost=job.cost[rowIndex];++rowCost.rows;
    const auto rowStart=raylab::now();
+#endif
+#if defined(CAVERN_LAB_LEAN_COST)
+   auto& leanRow=job.lean[rowIndex];
+#if CAVERN_LAB_LEAN_COST==6
+   const auto leanRowStart=raylab::now();
+#endif
 #endif
    const float v=(f.height_*.5f-py-.5f)/f.focalY_;
    const float forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
@@ -1280,8 +1329,18 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #if defined(CAVERN_LAB_COST)
    rowCost.ticks[raylab::RowSetup]+=uint32_t(raylab::now()-rowStart);
 #endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==6
+   leanRow.ticks+=uint32_t(raylab::now()-leanRowStart);++leanRow.probes;
+#endif
    for(int px=0;px<int(f.width_);++px){
     if(noise&&retainNoise(unsigned(px),unsigned(py),phase))continue;
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST<=5
+    auto* lean=((unsigned(px)+17u*unsigned(py))&63u)==0?&leanRow:nullptr;
+    if(lean)++lean->samples;
+#if CAVERN_LAB_LEAN_COST==0
+    const auto leanDirectionStart=lean?raylab::now():0;
+#endif
+#endif
 #if defined(CAVERN_LAB_COST)
     // Rotate sample phase per row; for landscape native exactly five of
     // 320 pixels per row. No per-ray logging, no shared worker writes.
@@ -1313,6 +1372,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #if defined(CAVERN_LAB_COST)
     if(cost)cost->ticks[raylab::Direction]+=uint32_t(raylab::now()-directionStart);
 #endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==0
+    if(lean){lean->ticks+=uint32_t(raylab::now()-leanDirectionStart);++lean->probes;}
+#endif
     if(scan&&!(px&(block-1))){
      const float edge=(px+block-1+.5f-f.width_*.5f)/(native?220.f:110.f);
      certified=job.cave->certifyScanSpan(o,row,dx,dz,f.sh_*forward+f.ch_*edge,f.ch_*forward-f.sh_*edge,float(f.limit_),span);
@@ -1338,6 +1400,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #if defined(CAVERN_LAB_COST)
      ,cost
 #endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+     ,lean
+#endif
      ):job.cave->rayLimited(f.x_,f.eye_,f.z_,dx,rayDy,dz,float(f.limit_));
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
 #if defined(CAVERN_EMPTY_BRICKS)
@@ -1351,6 +1416,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #endif
     }
     const auto shadeStart=cost?raylab::now():0;
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==5
+    const auto leanShadeStart=lean?raylab::now():0;
 #endif
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
     const bool gouraud=f.vertexLight_&&hit.hit&&(hit.material!=6||LongForest)&&hit.steps;
@@ -1385,6 +1453,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #if defined(CAVERN_LAB_COST)
     if(cost)cost->ticks[raylab::Shade]+=uint32_t(raylab::now()-shadeStart);
 #endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST==5
+    if(lean){lean->ticks+=uint32_t(raylab::now()-leanShadeStart);++lean->probes;}
+#endif
     if(edges){
      const auto index=EdgeWitnessBase+2*((unsigned(py)%EdgeWitnessRows)*f.width_+unsigned(px));
      job.cave->image_[index]=hit.hit?uint8_t(hit.material+1):0;
@@ -1406,7 +1477,14 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #if defined(CAVERN_LAB_COST)
   const auto jobStart=raylab::now();
 #endif
+#if defined(CAVERN_LAB_LEAN_COST)
+  const auto leanJobStart=raylab::now();
+#endif
   if(f.compute_)f.compute_->forRows(tasks,paint,&batch);else paint(&batch,0,tasks);
+#if defined(CAVERN_LAB_LEAN_COST)
+  leanCost_.jobWall+=uint32_t(raylab::now()-leanJobStart);++leanCost_.jobs;leanCost_.rows+=tasks;
+  for(unsigned i=0;i<rows;++i)leanCost_.add(batch.lean[i]);
+#endif
 #if defined(CAVERN_LAB_COST)
   labCost_.ticks[raylab::JobWall]+=uint32_t(raylab::now()-jobStart);++labCost_.jobs;
   for(unsigned i=0;i<rows;++i)labCost_.add(batch.cost[i]);

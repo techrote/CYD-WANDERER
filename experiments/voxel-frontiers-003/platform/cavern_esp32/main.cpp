@@ -328,6 +328,10 @@ void status() {
 #elif defined(CAVERN_LAB_MIXED_DDA)
   Serial.println("{\"type\":\"roofed-lab002-dda\",\"classification\":\"exact-mixed-candidate\",\"fraction_bits\":16}");
 #endif
+#if defined(CAVERN_LAB_LEAN_COST)
+  const auto& lean=game->game().leanCost();
+  Serial.printf("{\"type\":\"roofed-lab002-lean-cost\",\"unit\":\"core_cycles\",\"phase\":%u,\"sampled_rays\":%u,\"probes\":%u,\"phase_ticks\":%llu,\"clock_pair_32\":%llu,\"job_wall_ticks\":%llu,\"rows\":%u,\"jobs\":%u}\n",unsigned(CAVERN_LAB_LEAN_COST),unsigned(lean.samples),unsigned(lean.probes),(unsigned long long)lean.ticks,(unsigned long long)lean.clockPair,(unsigned long long)lean.jobWall,unsigned(lean.rows),unsigned(lean.jobs));
+#endif
   Serial.printf("{\"type\":\"cavern-strip-profile\",\"projection_banded_requested\":%s,\"projection_banded_last_present\":%s,\"projection_strips\":%u,\"present_includes_projection\":%s,\"present_service_gap_us\":%llu}\n",
     bandedProjectionRequested?"true":"false",lastBandedProjection?"true":"false",lastProjectionStrips,
     lastBandedProjection?"true":"false",(unsigned long long)stats.max_service_gap_us);

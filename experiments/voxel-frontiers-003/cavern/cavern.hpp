@@ -3,6 +3,12 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
+#if defined(CAVERN_LAB_LEAN_COST)
+#include "ray_lean_cost_lab.hpp"
+#if defined(CAVERN_LAB_COST) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_AXIS_SHADE) || defined(CAVERN_LAB_MATERIAL_LUT) || defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE)
+#error Lean profiler must be measured independently of other experiments
+#endif
+#endif
 #if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA)
 #include "ray_traversal_lab.hpp"
 #if defined(CAVERN_LAB_FIXED_DDA) && (defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE) || defined(CAVERN_LAB_AXIS_SHADE) || defined(CAVERN_LAB_MATERIAL_LUT) || defined(CAVERN_LAB_COST))
@@ -165,6 +171,9 @@ public:
 #if defined(CAVERN_LAB_COST)
  const raylab::Cost& labCost()const{return labCost_;}
 #endif
+#if defined(CAVERN_LAB_LEAN_COST)
+ const raylab::LeanTotals& leanCost()const{return leanCost_;}
+#endif
  uint32_t frameSteps()const{return frameSteps_;}uint32_t scanReused()const{return scanReused_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
 private:
@@ -189,6 +198,9 @@ private:
 #endif
 #if defined(CAVERN_LAB_COST)
  ,raylab::Cost* = nullptr
+#endif
+#if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
+ ,raylab::LeanRow* = nullptr
 #endif
  )const;
 #if defined(CAVERN_LAB_XZ_CACHE)
@@ -219,6 +231,9 @@ private:
 #endif
 #if defined(CAVERN_LAB_COST)
  raylab::Cost labCost_{};
+#endif
+#if defined(CAVERN_LAB_LEAN_COST)
+ raylab::LeanTotals leanCost_{};
 #endif
  uint32_t ticks_=0,revision_=0,frameSteps_=0,scanReused_=0;uint16_t collisions_=0;
  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;
