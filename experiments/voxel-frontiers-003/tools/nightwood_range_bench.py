@@ -8,11 +8,11 @@ from statistics import median
 
 import serial
 
-CAPS = {48: b"0", 32: b"1", 24: b"2", 18: b"3", 12: b"5"}
+CAPS = {48: b"0", 32: b"1", 24: b"2", 18: b"3", 12: b"5", 64: b"6", 96: b"9"}
 CORE = ("cavern-research-status", "cavern-gouraud-profile", "cavern-strip-profile")
 POSE_FIELDS = ("x", "y", "z", "heading", "pitch", "speed")
 VIEWS = {"A": (3.5, 16.5, 1.571, 0.03), "B": (11.5, 16.5, 0, 0.1),
-         "C": (24.5, 16.5, 1.571, 0.18), "E": (4.5, 4.5, 0.7854, 0.06)}
+         "C": (24.5, 16.5, 1.571, 0.18), "E": (4.5, 4.5, 0.7854, 0.06), "F": (52.5, 16.5, 1.571, 0.03), "G": (84.5, 14.5, 3.1416, -0.06)}
 
 def request(s):
     s.reset_input_buffer()
@@ -39,7 +39,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("port", help="Serial port already running Nightwood firmware")
     parser.add_argument("--view", choices=list(VIEWS), action="append")
-    parser.add_argument("--cap", choices=[32, 24, 18, 12], type=int, action="append")
+    parser.add_argument("--cap", choices=[96, 64, 32, 24, 18, 12], type=int, action="append")
     parser.add_argument("--seconds", type=float, default=3)
     parser.add_argument("--out", type=Path, default=Path("nightwood-range.json"))
     args = parser.parse_args()
@@ -57,7 +57,7 @@ def main():
             raise RuntimeError("Start the Nightwood target with its default renderer; no mode changes made")
         # Cap is ephemeral. Repositioning is constrained to authored diagnostic views.
         ready = True
-        for view in args.view or list(VIEWS):
+        for view in args.view or ["A", "B", "C", "E"]:
             s.write(view.encode())
             time.sleep(.4)
             reference = None

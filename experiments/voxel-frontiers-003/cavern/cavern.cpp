@@ -17,12 +17,33 @@ float approach(float a,float b,float d){return a<b?std::min(a+d,b):std::max(a-d,
 float dist2(float x,float z,float a,float b){return (x-a)*(x-a)+(z-b)*(z-b);}
 float sane(float x){return std::isfinite(x)?clamp(x,-1.f,1.f):0;}
 }
+uint8_t Cavern::columnMaterial(unsigned column,int y)const{
+ if(!(occupied_[column]&(1u<<y)))return 0;
+ const uint8_t trait=cells_[column];
+ if(!y)return trait&7;
+ if((trait&64)&&y>=2&&y<=4)return 5;
+ if(y<=3)return (trait>>3)&7;
+ return (trait&128)&&y<=7?3:7;
+}
 uint8_t Cavern::material(int x,int y,int z)const {
  if(x<0||y<0||z<0||x>=SizeX||y>=SizeY||z>=SizeZ)return 1;
+ if constexpr(LongForest)return columnMaterial(unsigned(z*SizeX+x),y);
  const unsigned i=unsigned((y*SizeZ+z)*SizeX+x);return uint8_t((cells_[i/2]>>((i&1)*4))&15);
 }
 void Cavern::set(int x,int y,int z,uint8_t value){
  if(x<0||y<0||z<0||x>=SizeX||y>=SizeY||z>=SizeZ)return;
+ if constexpr(LongForest){
+  const unsigned c=unsigned(z*SizeX+x);
+  if(!value){occupied_[c]&=uint16_t(~(1u<<y));return;}
+  occupied_[c]|=uint16_t(1u<<y);
+  if(y==0)cells_[c]=uint8_t((cells_[c]&~7u)|(value&7u));
+  if(y<=3&&y>0){
+   if(value==5)cells_[c]=uint8_t(cells_[c]|64u);
+   else cells_[c]=uint8_t((cells_[c]&~56u)|((value&7u)<<3));
+  }
+  if((y==4||y==5)&&value==3)cells_[c]=uint8_t(cells_[c]|128u);
+  return;
+ }
  const unsigned i=unsigned((y*SizeZ+z)*SizeX+x),shift=(i&1)*4;
  cells_[i/2]=uint8_t((cells_[i/2]&~(15u<<shift))|((value&15u)<<shift));
 }
@@ -30,19 +51,19 @@ void Cavern::carve(int x0,int y0,int z0,int x1,int y1,int z1){
  for(int y=y0;y<=y1;++y)for(int z=z0;z<=z1;++z)for(int x=x0;x<=x1;++x)set(x,y,z,0);
 }
 unsigned Cavern::rangePreset(unsigned index){
- constexpr unsigned distance[]={48,32,24,18,12};
- return index<5?distance[index]:0;
+ constexpr unsigned distance[]={48,32,24,18,12,64,96};
+ return index<(LongForest?7u:5u)?distance[index]:0;
 }
 void Cavern::drawDistance(unsigned value){
- for(unsigned i=0;i<5;++i)if(rangePreset(i)==value){drawDistance_=uint8_t(value);return;}
+ for(unsigned i=0;i<(LongForest?7u:5u);++i)if(rangePreset(i)==value){drawDistance_=uint8_t(value);return;}
 }
 bool Cavern::forestView(unsigned id){
  if(!NightForest)return false;
  // Start along the old tram cut, inside thick trunks, or at the clearing.
  static constexpr Pose views[]={{3.5f,16.5f,1,Pi*.5f,.03f,0},
   {11.5f,16.5f,1,0,.10f,0},{24.5f,16.5f,1,Pi*.5f,.18f,0},
-  {4.5f,4.5f,1,Pi*.25f,.06f,0}};
- if(id>=sizeof(views)/sizeof(*views))return false;
+  {4.5f,4.5f,1,Pi*.25f,.06f,0},{LongForest?52.5f:15.5f,16.5f,1,Pi*.5f,.03f,0},{84.5f,14.5f,1,Pi,-.06f,0}};
+ if(id>=(LongForest?6u:4u))return false;
  const auto next=views[id];if(!traversable(next.x,next.feet,next.z))return false;
  state_=previous_=next;climbDirection_=0;ladder_=-1;collisionLast_=false;return true;
 }
@@ -50,20 +71,38 @@ void Cavern::build(){
  cornerOcclusionDirty_=true;
  if constexpr(NightForest){
   std::memset(cells_,0,sizeof(cells_));
+  if constexpr(LongForest)std::memset(occupied_,0,sizeof(occupied_));
   const auto noise=[](unsigned x,unsigned z){unsigned q=x*73856093u^z*19349663u^0x9575a7u;q^=q>>15;q*=0x85ebca6bu;return q^(q>>13);};
-  const auto trail=[](int x,int z){return (z>=15&&z<=17)||(x>=13&&x<=15)||(x>=3&&x<=5&&z<=16)||
-    (z>=4&&z<=6&&x<=14)||((x-24)*(x-24)+(z-16)*(z-16)<=20);};
+  const auto trail=[](int x,int z){
+   if constexpr(LongForest){
+    const auto disc=[&](int gx,int gz,int r){return (x-gx)*(x-gx)+(z-gz)*(z-gz)<=r*r;};
+    return (z>=15&&z<=17)||(x>=13&&x<=15)||(x>=3&&x<=5&&z<=16)||(z>=4&&z<=6&&x<=14)||
+      (x>=39&&x<=42&&z>=9&&z<=24)||(x>=40&&x<=63&&z>=8&&z<=11)||
+      (x>=59&&x<=63&&z>=9&&z<=17)||(x>=74&&x<=95&&z>=23&&z<=25)||
+      ((x>=73&&x<=76)||(x>=92&&x<=95))&&z>=16&&z<=24||
+      disc(24,16,4)||disc(49,9,4)||disc(74,23,4)||disc(104,16,5)||(x>=82&&x<=86&&z>=10&&z<=16);
+   }
+   return (z>=15&&z<=17)||(x>=13&&x<=15)||(x>=3&&x<=5&&z<=16)||
+    (z>=4&&z<=6&&x<=14)||((x-24)*(x-24)+(z-16)*(z-16)<=20);
+  };
+  const auto pond=[](int x,int z){return LongForest&&((x-84)*(x-84)+2*(z-10)*(z-10)<29);};
   for(int z=0;z<SizeZ;++z)for(int x=0;x<SizeX;++x){
    const auto n=noise(x,z);
    const bool worn=(z==16)||(x==14)||(x==4&&z<=16)||(z==5&&x<=14);
-   set(x,0,z,trail(x,z)&&(worn||(n&3u)!=0)?2:((n&7u)==0?1:7));
+   set(x,0,z,pond(x,z)?6:trail(x,z)&&(worn||(n&3u)!=0)?2:((n&7u)==0?1:7));
   }
   // Staggered conifer stands around an old straight cut and a bypass loop.
-  for(int z=2;z<31;z+=3)for(int x=2;x<31;x+=3){
+  for(int z=2;z<31;z+=3)for(int x=2;x<SizeX-1;x+=3){
    const auto n=noise(x,z);const int tx=x+int(n%3)-1,tz=z+int((n>>6)%3)-1;
-   if(trail(tx,tz)||(n&31)==1)continue;
+   if(trail(tx,tz)||pond(tx,tz)||(n&31)==1)continue;
    const int top=7+int((n>>14)%4),wide=2+int((n>>20)&1u);
-   for(int y=1;y<=top;++y)set(tx,y,tz,y<=2&&(n&4)?4:3);
+   for(int y=1;y<=top;++y)set(tx,y,tz,LongForest&&tx>39&&(n&7)==2&&y<=3?4:y<=2&&(n&4)?4:3);
+   if constexpr(LongForest){
+    if((n&15u)==3&&!trail(tx+1,tz)&&!pond(tx+1,tz)){
+     set(tx+1,1,tz,3);set(tx+1,2,tz,3);
+    }
+    if((n&7)==1&&!trail(tx,tz+1)&&!pond(tx,tz+1))set(tx,1,tz+1,7);
+   }
    // Open understory, clustered branch tiers, tapering needles above.
    for(int y=4;y<=top+1;++y){
     int r=wide-(y-4)/3;if(y%3==0)--r;if(r<0)r=0;
@@ -73,6 +112,7 @@ void Cavern::build(){
      // Narrower, broken lower boughs frame the track instead of roofing it.
      if(y<=6&&(trail(tx+dx,tz+dz)||(y==5&&dx&&dz)))continue;
      if(y>=7&&((tz+dz)==16||(tx+dx)==14)&&(n&3u)!=0)continue;
+     if constexpr(LongForest)if(tz+dz>=15&&tz+dz<=17&&x>27&&x<106)continue;
      if((noise(tx+dx+64,(tz+dz+64)*17+y)&7u)==0)continue;
      set(tx+dx,y,tz+dz,((n+y+dx)&7u)==0?1:7);
     }
@@ -83,6 +123,16 @@ void Cavern::build(){
   set(22,3,20,5);set(26,3,20,5);
   for(int x:{6,18,28}){set(x,1,14,4);set(x,2,14,5);}
   for(int x:{8,19,27}){set(x,1,19,1);set(x,1,20,7);}
+  if constexpr(LongForest){
+   // Amber uprights distinguish lengths without a painted HUD or screen layer.
+   for(auto x:{34,61,79,98,107})for(int z:{14,18}){
+    set(x,1,z,4);set(x,2,z,x==79||x==98?5:4);
+    if(x==98||x==107)set(x,3,z,5);
+   }
+   // Dry stones and a break in the berm link the northern survey spur.
+   for(int x:{46,49,51,63,72,87,97})for(int z:{6,26})set(x,1,z,1);
+   for(int x=82;x<=86;++x){set(x,1,6,1);if(x!=84)set(x,1,14,1);}
+  }
   return;
  }
  std::memset(cells_,0x11,sizeof(cells_));
@@ -165,7 +215,8 @@ void Cavern::reset(){
 #endif
  constexpr unsigned caveColors[8][3]={{8,14,23},{91,127,146},{floorR,floorG,floorB},{184,118,79},{122,106,164},{248,184,88},{104,225,184},{178,94,74}};
  constexpr unsigned forestColors[8][3]={{11,22,33},{68,89,94},{108,97,75},{102,75,59},{125,124,107},{244,168,68},{104,225,184},{57,87,71}};
- const auto& colors=NightForest?forestColors:caveColors;
+ constexpr unsigned longColors[8][3]={{11,22,33},{79,92,99},{108,91,74},{109,75,61},{152,150,129},{253,183,91},{38,74,91},{53,95,76}};
+ const auto& colors=LongForest?longColors:NightForest?forestColors:caveColors;
  constexpr unsigned lights[4]={213,255,177,135};
  for(unsigned m=0;m<8;++m)for(unsigned a=0;a<4;++a)for(unsigned fog=0;fog<8;++fog){
   const unsigned k=lights[a]*(256-fog*22)/256;
@@ -212,7 +263,11 @@ void Cavern::cruiseSpeed(float value){if(std::isfinite(value)){cruise_=clamp(val
 void Cavern::cancelInput(){state_.speed=0;if(climbing())climbDirection_=int8_t(climbDirection_*2);previous_=state_;}
 void Cavern::recover(){if constexpr(NightForest){forestView(0);return;}const auto& p=Checkpoints[checkpoint_];state_.x=p[0];state_.feet=p[1];state_.z=p[2];state_.speed=0;climbDirection_=0;ladder_=-1;previous_=state_;}
 void Cavern::inspect(const Input& input){
- if constexpr(NightForest)return;
+ if constexpr(NightForest){
+  constexpr unsigned n=LongForest?7:5;
+  for(unsigned i=0;i<n;++i)if(rangePreset(i)==drawDistance_){drawDistance(rangePreset((i+1)%n));break;}
+  return;
+ }
  for(unsigned i=0;i<3;++i)if(!(restored_&(1u<<i))&&std::abs(state_.feet-Sites[i][1])<.1f&&dist2(state_.x,state_.z,Sites[i][0],Sites[i][2])<1.65f*1.65f){
   restored_|=uint8_t(1u<<i);checkpoint_=uint8_t(i+1);++revision_;build();return;
  }
@@ -272,7 +327,7 @@ Cavern::RayHit Cavern::rayLimited(float x,float y,float z,float dx,float dy,floa
   delta[a]=std::abs(1.f/direction[a]);next[a]=(direction[a]>0?float(cell[a]+1)-origin[a]:origin[a]-float(cell[a]))*delta[a];}
  const auto fill=[&](){hit.hit=true;hit.material=material(cell[0],cell[1],cell[2]);hit.x=int8_t(cell[0]);hit.y=int8_t(cell[1]);hit.z=int8_t(cell[2]);};
  if(material(cell[0],cell[1],cell[2])){fill();return hit;}
- for(unsigned count=0;count<96;++count){
+ for(unsigned count=0;count<MaxSteps;++count){
   const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
   const float distance=next[axis];if(distance>limitDepth)break;
   cell[axis]+=step[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
@@ -296,17 +351,18 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  // one coordinate only, so its bound check is sufficient; the other two keep
  // their previous validity. Increment the flat address instead of recomputing
  // three coordinates through material() at every empty-cell visit.
- int index=(cell[1]*SizeZ+cell[2])*SizeX+cell[0];
- const int increment[3]={step[0],step[1]*SizeX*SizeZ,step[2]*SizeX};
+ int index=((LongForest?0:cell[1]*SizeZ)+cell[2])*SizeX+cell[0];
+ const int increment[3]={step[0],LongForest?0:step[1]*SizeX*SizeZ,step[2]*SizeX};
  const unsigned limit[3]={SizeX,SizeY,SizeZ};
  const auto fill=[&](uint8_t material){hit.hit=true;hit.material=material;hit.x=int8_t(cell[0]);hit.y=int8_t(cell[1]);hit.z=int8_t(cell[2]);};
  if(origin.material){fill(origin.material);return hit;}
- for(unsigned count=0;count<96;++count){
+ for(unsigned count=0;count<MaxSteps;++count){
   const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
   const float distance=next[axis];if(distance>limitDepth)break;
   cell[axis]+=step[axis];index+=increment[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
   if constexpr(NightForest){if(unsigned(cell[axis])>=limit[axis])return hit;}
-  const uint8_t value=unsigned(cell[axis])>=limit[axis]?1:uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
+  const uint8_t value=LongForest?columnMaterial(unsigned(index),cell[1]):
+    unsigned(cell[axis])>=limit[axis]?1:uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
   if(value){fill(value);hit.axis=uint8_t(axis);hit.distance=distance;return hit;}
  }return hit;
 }
@@ -328,8 +384,8 @@ bool Cavern::certifyScanSpan(const RayOrigin& o,const RayY& row,float ax,float a
   invA[axis]=1.f/la;invB[axis]=1.f/lb;
   a[axis]=first*invA[axis];b[axis]=first*invB[axis];
  }
- int index=(cell[1]*SizeZ+cell[2])*SizeX+cell[0];
- const int increment[3]={step[0],step[1]*SizeX*SizeZ,step[2]*SizeX};
+ int index=((LongForest?0:cell[1]*SizeZ)+cell[2])*SizeX+cell[0];
+ const int increment[3]={step[0],LongForest?0:step[1]*SizeX*SizeZ,step[2]*SizeX};
  const unsigned limit[3]={SizeX,SizeY,SizeZ};
  uint8_t crosses[3]={};
  for(unsigned i=0;i<40;++i){
@@ -340,7 +396,7 @@ bool Cavern::certifyScanSpan(const RayOrigin& o,const RayY& row,float ax,float a
      b[axis]+gap>=b[m]||b[axis]+gap>=b[n])return false;
   cell[axis]+=step[axis];index+=increment[axis];++crosses[axis];
   if(unsigned(cell[axis])>=limit[axis])return false;
-  const uint8_t value=uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
+  const uint8_t value=LongForest?columnMaterial(unsigned(index),cell[1]):uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
   if(value){
    if(value==6)return false;
    span.face={true,value,uint8_t(axis),uint8_t(i+1),int8_t(cell[0]),int8_t(cell[1]),int8_t(cell[2]),0};
@@ -355,7 +411,7 @@ uint8_t Cavern::rayColor(const RayHit& h,float x,float y,float z,float dx,float 
  const float p[3]={x+dx*h.distance,y+dy*h.distance,z+dz*h.distance};bool edge=false;
  for(unsigned a=0;a<3;++a)if(a!=h.axis){const float f=p[a]-std::floor(p[a]);edge|=f<.023f||f>.977f;}
  unsigned material=h.material;
- if(material==6){
+ if(material==6&&!LongForest){
   bool ladder=false;for(const auto& l:Ladders)ladder|=h.x==int(l[0])-1&&(h.z==int(l[1])||h.z==int(l[1])+1);
   if(ladder&&h.axis!=1){const float along=h.axis==0?p[2]:p[0],f=along-std::floor(along),height=p[1]*2.f-std::floor(p[1]*2.f);
    // Mint rails and copper rungs distinguish climbable shafts from restored
@@ -483,7 +539,7 @@ constexpr auto makeWeathering(){
 }
 alignas(4) constexpr auto WeatherLut=makeWeathering();
 int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,int s,int t,int fog){
- if(fog>=1792||h.material==6||!h.material)return 0;
+ if(fog>=1792||(h.material==6&&!Cavern::LongForest)||!h.material)return 0;
  if constexpr(Cavern::NightForest){
   const int a=corner[u]*32+(s>>3),b=corner[v]*32+(t>>3);
   const unsigned x=unsigned(a),y=unsigned(b);
@@ -492,10 +548,16 @@ int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,i
   int relief;
   if(h.axis==1){
    const unsigned lo=(x>>3)+(y>>3)*61u;
-   relief=(int((lo^(lo>>3))&15u)-7)*29 + fine*8;
+   relief=(int((lo^(lo>>3))&15u)-7)*29+fine*8;
+   if constexpr(Cavern::LongForest)if(h.material==6){
+    const unsigned ripple=(y+(x>>2)+(x>>4)*3u)&31u;relief=(ripple<2?315:ripple<5?105:-77)+fine*4;
+   }
   }else if(h.material==3){
    const unsigned ridged=(x+unsigned(h.y*7)+(y>>4))&15u;
    relief=(ridged<2?-440:ridged<6?165:-90)+fine*12;
+  }else if(Cavern::LongForest&&h.material==4){
+   const unsigned lenticel=(y+(x>>4)*7u)&31u;
+   relief=(lenticel<2&&((x>>2)&7u)<6?-430:115)+fine*10;
   }else{
    relief=(int(WeatherLut[((y>>2)&31u)*64+((x>>2)&63u)])*17)+fine*7;
   }
@@ -541,6 +603,7 @@ constexpr auto bakeLamps(){
 alignas(4) constexpr auto LampLight=bakeLamps();
 }
 void Cavern::bakeOcclusion(){
+ if constexpr(LongForest)return;
  std::memset(cornerOcclusion_,0,sizeof(cornerOcclusion_));
  for(int y=0;y<CornerY;++y)for(int z=0;z<CornerZ;++z)for(int x=0;x<CornerX;++x){
   unsigned solid=0;
@@ -556,6 +619,7 @@ void Cavern::bakeOcclusion(){
  cornerOcclusionDirty_=false;
 }
 int Cavern::cornerOcclusion(const int (&p)[3])const{
+ if constexpr(LongForest)return 0;
  if(unsigned(p[0])>=CornerX||unsigned(p[1])>=CornerY||unsigned(p[2])>=CornerZ)return 0;
  const unsigned i=(p[1]*CornerZ+p[2])*CornerX+p[0];
  return ((cornerOcclusion_[i>>3]>>(i&7))&1u)*36-int(LampLight[i]);
@@ -674,7 +738,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     }else hit=f.valid_?job.cave->rayPrepared(o,row,dx,dz,float(f.limit_)):job.cave->rayLimited(f.x_,f.eye_,f.z_,dx,dy,dz,float(f.limit_));
     total+=hit.steps;maximum=std::max(maximum,hit.steps);
     // Preserve grid arithmetic and material-6 ladder glyphs exactly.
-    const bool gouraud=f.vertexLight_&&hit.hit&&hit.material!=6&&hit.steps;
+    const bool gouraud=f.vertexLight_&&hit.hit&&(hit.material!=6||LongForest)&&hit.steps;
     uint8_t color=gouraud?
       (features?job.cave->shadeSurfaceVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_,features)
                  :shadeVertexLit(hit,f.x_,f.eye_,f.z_,dx,dy,dz,f.cache_)):f.flat_&&hit.material!=6

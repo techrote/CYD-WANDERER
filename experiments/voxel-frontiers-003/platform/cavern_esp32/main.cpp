@@ -49,6 +49,7 @@ constexpr bool strataDemo = true;
 constexpr bool strataDemo = false;
 #endif
 constexpr bool nightwood=tangents::cavern::Cavern::NightForest;
+constexpr bool nightwoodLong=tangents::cavern::Cavern::LongForest;
 bool vertexLightRequested = strataDemo||nightwood, lastVertexLight = false, lastCleanView = false;
 bool projectionParallelRequested = strataDemo||nightwood, lastProjectionParallel = false;
 uint32_t lastProjectionJobs = 0;
@@ -216,7 +217,7 @@ void status() {
     "\"input_acquired_samples\":%u,\"projection_acquired_samples\":%u,\"input_queue_occupancy\":%u,"
     "\"flat_shading_requested\":%s,\"flat_shading_last_present\":%s,"
     "\"raster_us\":%llu,\"display_transfer_wait_us\":%llu,\"present_us\":%llu,\"completed_interval_us\":%u,"
-    "\"frame_ray_steps\":%u,\"max_ray_steps\":%u,\"hard_ray_steps_limit\":1843200,"
+    "\"frame_ray_steps\":%u,\"max_ray_steps\":%u,\"hard_ray_steps_limit\":%u,"
     "\"input_gap_ms_max\":%u,\"input_drops\":%u,\"dropped_ticks\":%u,\"bootstrap_us\":%u,"
     "\"heap_free\":%u,\"heap_min\":%u,\"largest_internal_block\":%u,\"session_bytes\":%u,\"mode_bytes\":%u,"
     "\"worker_ready\":%s,\"worker_stack_highwater\":%u,\"row_parallel\":%s,"
@@ -233,7 +234,7 @@ void status() {
     flatFacesRequested ? "true" : "false", lastFlatFaces ? "true" : "false",
     (unsigned long long)stats.raster_us, (unsigned long long)stats.wait_us,
     (unsigned long long)stats.present_us, unsigned(intervalUs),
-    unsigned(cave.frameSteps()), unsigned(cave.maxRaySteps()), unsigned(maxTouchGap),
+    unsigned(cave.frameSteps()), unsigned(cave.maxRaySteps()),tangents::cavern::Cavern::MaxSteps*160u*120u, unsigned(maxTouchGap),
     unsigned(inputDrops), unsigned(game->dropped()), unsigned(bootstrapUs),
     unsigned(ESP.getFreeHeap()), unsigned(ESP.getMinFreeHeap()),
     unsigned(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
@@ -285,7 +286,8 @@ void setup() {
   Serial.println(nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");
   Serial.printf("{\"type\":\"cavern-source\",\"sha256\":\"%s\",\"cpu_hz\":240000000,\"lcd_spi_hz\":40000000,\"psram\":false}\n", CAVERN_SOURCE_SHA256);
   Serial.println("? status | p pause/resume | t row worker | s legacy/budgeted service | g grid/flat | l vertex lighting | u BOOT HUD toggle | v dual-core projection | k corner cache | j 4/8-row jobs | x first-hit masks | o baked light | w warm/cool alcove | y original strata | q reworked strata | z coherent scanlines | 8 qualify 80 MHz (90s lease) | 4 default 40 MHz | b banded projection; restart uses the two-tap touch menu");
-  Serial.println("R cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; Nightwood A/B/C/E select matched views");
+  Serial.println("R / RANGE: cycle draw distance; 0/1/2/3/5 select 48/32/24/18/12; A/B/C/E select Nightwood views");
+  if(nightwoodLong)Serial.println("6 selects 64; 9 selects 96; F selects far clearing midpoint, G the moonpool");
   status();
 }
 void loop() {
@@ -301,9 +303,12 @@ void loop() {
     const char c = char(Serial.read());
     const auto range=[&](unsigned i){game->drawDistance(tangents::cavern::Cavern::rangePreset(i));};
     if(c=='R'){
-      unsigned i=0;for(;i<5&&game->game().drawDistance()!=tangents::cavern::Cavern::rangePreset(i);++i){}
-      range((i+1)%5);
+      constexpr unsigned n=nightwoodLong?7:5;
+      unsigned i=0;for(;i<n&&game->game().drawDistance()!=tangents::cavern::Cavern::rangePreset(i);++i){}
+      range((i+1)%n);
     }else if(c=='0'||c=='1'||c=='2'||c=='3'||c=='5')range(c=='5'?4:unsigned(c-'0'));
+    else if(nightwoodLong&&(c=='6'||c=='9'))range(c=='6'?5:6);
+    else if(nightwoodLong&&(c=='F'||c=='G'))game->forestView(c=='F'?4:5);
     else if(nightwood&&(c=='A'||c=='B'||c=='C'||c=='E'))game->forestView(c=='E'?3:unsigned(c-'A'));
     else if (c == '?') status(); else if (c == 'p') game->pause(!game->paused()); else if (c == 't') parallelRows = !parallelRows;
     else if (c == 's') legacyProjectionService = !legacyProjectionService;
