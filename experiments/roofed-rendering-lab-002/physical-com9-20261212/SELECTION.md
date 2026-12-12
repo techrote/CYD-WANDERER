@@ -1,0 +1,3 @@
+# Physical selection note
+
+Reject this exact official combined Crystal app as a replacement for the previously measured spatial candidate. It regresses the exact native landscape controls and is effectively flat in the tested native portrait view. [Raw compact package](CYD-WANDERER-COM9-roofed003-evidence.zip) SHA-256 `3c77a79164fc503ed3ec572a41ba40c69ecfd78754b82066c35e6eb2a6dfb0c1`. See [matched comparison](README.md). The separate lab branch preserves negative results; no change to PR #21 or main. Prior app restore prepared but not yet verified at time of this record.
