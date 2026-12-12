@@ -72,6 +72,9 @@ int main(int argc,char** argv){try{
      Cavern::RayY ry{};ry.dy=dy;ry.step=dy>=0?1:-1;
      if(std::abs(dy)<1e-7f)ry.delta=ry.next=1e30f;
      else {ry.delta=std::abs(1.f/dy);ry.next=(dy>0?f.origin_.high[1]:f.origin_.low[1])*ry.delta;}
+#if defined(CAVERN_LAB_SHARED_Y)
+     if(f.valid_)Cavern::prepareLabY(ry);
+#endif
      for(unsigned x=0;x<320;++x){
 #if defined(CAVERN_LAB_NATIVE_U_TABLE)
       const float u=tangents::cavern::raylab::NativeU[x];

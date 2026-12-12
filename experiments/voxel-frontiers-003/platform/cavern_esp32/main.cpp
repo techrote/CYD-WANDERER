@@ -306,7 +306,13 @@ void status() {
   Serial.printf("{\"type\":\"cavern-gouraud-profile\",\"corner_cache\":%s,\"job_rows\":%u,\"job_wall_us_max\":%u,\"job_wall_us_total\":%u,\"surface_requested\":%u,\"surface_last_present\":%u,\"scan_span_pixels\":%u,\"nightwood\":%s,\"shape_lab\":%s,\"geometry_requested\":%u,\"geometry_presented\":%u,\"shape_checks\":%u,\"draw_cells_requested\":%u,\"draw_cells_presented\":%u,\"lcd_hz\":%u}\n",
     cornerCache?"true":"false",jobRows,unsigned(measuredProjection.maxUs),unsigned(measuredProjection.totalUs),unsigned(surfaceMode),unsigned(lastSurfaceMode), game->game().scanReused(),nightwood?"true":"false",shapeLab?"true":"false",game->game().geometryMode(),game->game().lastGeometryMode(),game->game().shapeChecks(),game->game().drawDistance(),game->game().lastDrawDistance(),unsigned(lcdHz));
 #if defined(CAVERN_EMPTY_BRICKS)
-  Serial.printf("{\"type\":\"cavern-empty-prefix\",\"logical_events\":%u,\"scalar_events\":%u,\"prefix_events\":%u,\"material_queries_avoided\":%u,\"fp_additions_avoided\":0,\"certificate_material_queries\":%u,\"certificate_cells\":%u}\n",
+  Serial.printf("{\"type\":\"cavern-empty-prefix\",\"logical_events\":%u,\"scalar_events\":%u,\"prefix_events\":%u,\"material_queries_avoided\":%u,"
+#if defined(CAVERN_LAB_SHARED_Y)
+    "\"fp_additions_avoided\":null,\"y_recurrence\":\"row-shared\","
+#else
+    "\"fp_additions_avoided\":0,"
+#endif
+    "\"certificate_material_queries\":%u,\"certificate_cells\":%u}\n",
     game->game().frameSteps(),game->game().frameSteps()-game->game().emptySkipped(),game->game().emptySkipped(),game->game().emptySkipped(),game->game().emptyBoxChecks(),game->game().emptyBoxCells());
 #endif
 #if defined(CAVERN_LAB_COST)

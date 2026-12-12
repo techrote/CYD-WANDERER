@@ -19,9 +19,29 @@ float approach(float a,float b,float d){return a<b?std::min(a+d,b):std::max(a-d,
 float dist2(float x,float z,float a,float b){return (x-a)*(x-a)+(z-b)*(z-b);}
 float sane(float x){return std::isfinite(x)?clamp(x,-1.f,1.f):0;}
 }
+#if defined(CAVERN_LAB_MATERIAL_LUT)
+namespace {
+constexpr uint8_t decodeColumnTrait(uint8_t trait,int y){
+ if(!y)return trait&7;
+ if((trait&64)&&y>=2&&y<=4)return 5;
+ if(y<=3)return (trait>>3)&7;
+ return (trait&128)&&y<=7?3:7;
+}
+constexpr auto makeColumnTraitTable(){
+ std::array<uint8_t,Cavern::SizeY*256> table{};
+ for(int y=0;y<Cavern::SizeY;++y)for(unsigned trait=0;trait<256;++trait)
+  table[unsigned(y)*256+trait]=decodeColumnTrait(uint8_t(trait),y);
+ return table;
+}
+alignas(4) constexpr auto ColumnTraitTable=makeColumnTraitTable();
+}
+#endif
 uint8_t Cavern::columnMaterial(unsigned column,int y)const{
  if(!(occupied_[column]&(1u<<y)))return 0;
  const uint8_t trait=cells_[column];
+#if defined(CAVERN_LAB_MATERIAL_LUT)
+ if(unsigned(y)<SizeY)return ColumnTraitTable[unsigned(y)*256+trait];
+#endif
  if(!y)return trait&7;
  if((trait&64)&&y>=2&&y<=4)return 5;
  if(y<=3)return (trait>>3)&7;
@@ -524,6 +544,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   };
   if(origin.material&&fill(origin.material,0))return hit;
   unsigned count=0;
+#if defined(CAVERN_LAB_SHARED_Y)
+  unsigned yIndex=0;
+#endif
 #if defined(CAVERN_LAB_COST)
   phase.mark(raylab::Prefix);
 #endif
@@ -538,9 +561,25 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    // Per-axis additions remain in their original order and precision.
    const float stop=std::min(limitDepth,bound-bound*(1.f/4096.f));
    unsigned ax=0,ay=0,az=0;
+#if defined(CAVERN_LAB_GROUPED_PREFIX)
+   ax=raylab::groupedAdvance(nx,tx,stop);
+   az=raylab::groupedAdvance(nz,tz,stop);
+#else
    while(nx<stop){nx+=tx;++ax;}
-   while(ny<stop){ny+=ty;++ay;}
    while(nz<stop){nz+=tz;++az;}
+#endif
+#if defined(CAVERN_LAB_SHARED_Y)
+   if(row.prepared)ay=raylab::sharedAdvance(row.events,ny,ty,stop);
+   else
+#endif
+#if defined(CAVERN_LAB_GROUPED_PREFIX)
+    ay=raylab::groupedAdvance(ny,ty,stop);
+#else
+    while(ny<stop){ny+=ty;++ay;}
+#endif
+#if defined(CAVERN_LAB_SHARED_Y)
+   yIndex=ay;
+#endif
    cell[0]+=sx*int(ax);cell[1]+=sy*int(ay);cell[2]+=sz*int(az);
    index+=sx*int(ax)+sz*int(az)*SizeX;count=ax+ay+az;hit.steps=uint8_t(count);hit.emptySkipped=uint8_t(count);
   }
@@ -556,7 +595,13 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
     cell[0]+=sx;index+=sx;nx+=tx;inside=unsigned(cell[0])<SizeX;
    }else if(!(nx<ny)&&ny<nz){
     axis=1;distance=ny;if(distance>limitDepth)break;
-    cell[1]+=sy;ny+=ty;inside=unsigned(cell[1])<SizeY;
+    cell[1]+=sy;
+#if defined(CAVERN_LAB_SHARED_Y)
+    if(row.prepared&&yIndex<SizeY)ny=row.events[++yIndex];else ny+=ty;
+#else
+    ny+=ty;
+#endif
+    inside=unsigned(cell[1])<SizeY;
    }else{
     axis=2;distance=nz;if(distance>limitDepth)break;
     cell[2]+=sz;index+=sz*SizeX;nz+=tz;inside=unsigned(cell[2])<SizeZ;
@@ -612,6 +657,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  };
  if(origin.material&&fill(origin.material,0))return hit;
  unsigned count=0;
+#if defined(CAVERN_LAB_SHARED_Y)
+ unsigned yIndex=0;
+#endif
 #if defined(CAVERN_LAB_COST)
  phase.mark(raylab::Prefix);
 #endif
@@ -625,7 +673,26 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    bound=std::min(bound,next[a]+float(n-1)*delta[a]);
   }
   const float stop=bound-bound*(1.f/4096.f);
-  for(unsigned a=0;a<3;++a)while(next[a]<stop){next[a]+=delta[a];cell[a]+=step[a];++count;}
+  for(unsigned a=0;a<3;++a){
+#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX)
+   unsigned n=0;
+#if defined(CAVERN_LAB_SHARED_Y)
+   if(a==1&&row.prepared)n=raylab::sharedAdvance(row.events,next[a],delta[a],stop);
+   else
+#endif
+#if defined(CAVERN_LAB_GROUPED_PREFIX)
+    n=raylab::groupedAdvance(next[a],delta[a],stop);
+#else
+    while(next[a]<stop){next[a]+=delta[a];++n;}
+#endif
+   cell[a]+=step[a]*int(n);count+=n;
+#if defined(CAVERN_LAB_SHARED_Y)
+   if(a==1)yIndex=n;
+#endif
+#else
+   while(next[a]<stop){next[a]+=delta[a];cell[a]+=step[a];++count;}
+#endif
+  }
   index=((LongForest?0:cell[1]*SizeZ)+cell[2])*SizeX+cell[0];
   hit.steps=hit.emptySkipped=uint8_t(count);
  }
@@ -636,7 +703,13 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  for(;count<MaxSteps;++count){
   const unsigned axis=next[0]<next[1]?(next[0]<next[2]?0:2):(next[1]<next[2]?1:2);
   const float distance=next[axis];if(distance>limitDepth)break;
-  cell[axis]+=step[axis];index+=increment[axis];next[axis]+=delta[axis];hit.steps=uint8_t(count+1);
+  cell[axis]+=step[axis];index+=increment[axis];
+#if defined(CAVERN_LAB_SHARED_Y)
+  if(axis==1&&row.prepared&&yIndex<SizeY)next[1]=row.events[++yIndex];
+  else
+#endif
+  next[axis]+=delta[axis];
+  hit.steps=uint8_t(count+1);
   if constexpr(NightForest){if(unsigned(cell[axis])>=limit[axis])return hit;}
 #if defined(CAVERN_LAB_COST)
   if(cost&&unsigned(cell[axis])<limit[axis])++cost->materialReads;
@@ -818,7 +891,15 @@ constexpr auto makeWeathering(){
  return a;
 }
 alignas(4) constexpr auto WeatherLut=makeWeathering();
+#if defined(CAVERN_LAB_AXIS_SHADE)
+template<int Axis=-1>
+#endif
 int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,int s,int t,int fog){
+#if defined(CAVERN_LAB_AXIS_SHADE)
+ const int face=Axis>=0?Axis:h.axis;
+#else
+ const int face=h.axis;
+#endif
  if(fog>=1792||(h.material==6&&!Cavern::LongForest)||!h.material)return 0;
  if constexpr(Cavern::NightForest){
   const int a=corner[u]*32+(s>>3),b=corner[v]*32+(t>>3);
@@ -836,7 +917,7 @@ int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,i
    return (crystal*clamp(1792-fog,0,1024))/1024;
   }
   int relief;
-  if(h.axis==1){
+  if(face==1){
    const unsigned lo=(x>>3)+(y>>3)*61u;
    relief=(int((lo^(lo>>3))&15u)-7)*29+fine*8;
    if constexpr(Cavern::LongForest)if(h.material==6){
@@ -856,9 +937,9 @@ int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,i
  int q[]={corner[0]*32,corner[1]*32,corner[2]*32};
  q[u]+=(s+4)>>3;q[v]+=(t+4)>>3;
  int relief;
- if(h.axis!=1){
-  const unsigned side=h.axis==0?2:0;
-  const unsigned ux=unsigned(q[side]+corner[h.axis]*5)&255u,vy=unsigned(q[1]+corner[h.axis]*7)&127u;
+ if(face!=1){
+  const unsigned side=face==0?2:0;
+  const unsigned ux=unsigned(q[side]+corner[face]*5)&255u,vy=unsigned(q[1]+corner[face]*7)&127u;
   const unsigned x=ux>>2,y=vy>>2,xx=(x+1)&63u,yy=(y+1)&31u;
   const int a=WeatherLut[y*64+x],b=WeatherLut[y*64+xx],c=WeatherLut[yy*64+x],d=WeatherLut[yy*64+xx];
   const int i=a*4+(b-a)*int(ux&3u),j=c*4+(d-c)*int(ux&3u);
@@ -872,6 +953,26 @@ int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,i
  }
  return (relief*clamp(1792-fog,0,1024))/1024;
 }
+#if defined(CAVERN_LAB_AXIS_SHADE)
+template<int Axis>
+uint8_t shadeReworkedAxis(const Cavern::RayHit& hit,float x,float y,float z,float dx,float dy,float dz){
+ constexpr int u=(Axis+1)%3,v=(Axis+2)%3;
+ const float direction[3]={dx,dy,dz},origin[3]={x,y,z};
+ int corner[3]={hit.x,hit.y,hit.z};
+ if(direction[Axis]<0)++corner[Axis];
+ const int s=clamp(int((origin[u]+direction[u]*hit.distance-float(corner[u]))*256.f),0,256);
+ const int t=clamp(int((origin[v]+direction[v]*hit.distance-float(corner[v]))*256.f),0,256);
+ const int fog=clamp(int(hit.distance*(256.f/3.f)),0,1792);
+ const int relief=reworkedTexture<Axis>(hit,corner,u,v,s,t,fog);
+ const int lo=cachedCorner(corner[0],corner[1],corner[2]);
+ ++corner[s>=t?u:v];const int mid=cachedCorner(corner[0],corner[1],corner[2]);
+ ++corner[s>=t?v:u];const int hi=cachedCorner(corner[0],corner[1],corner[2]);
+ const int major=std::max(s,t),minor=std::min(s,t);
+ const int lit=(lo*(256-major)+mid*(major-minor)+hi*minor)/256;
+ const int band=clamp((fog+lit*2-256+128+relief)/256,0,7);
+ return uint8_t(std::min<unsigned>(7,hit.material)*32+Axis*8+unsigned(band));
+}
+#endif
 struct Lamp { int x,y,z,r,power; };
 // Established fixtures and their immediate pools. Visibility beyond corners
 // is not solved: this is a local falloff preview, not shadowed direct light.
@@ -915,6 +1016,16 @@ int Cavern::cornerOcclusion(const int (&p)[3])const{
  return ((cornerOcclusion_[i>>3]>>(i&7))&1u)*36-int(LampLight[i]);
 }
 uint8_t Cavern::shadeSurfaceVertexLit(const RayHit& hit,float x,float y,float z,float dx,float dy,float dz,bool cache,uint8_t surface)const{
+#if defined(CAVERN_LAB_AXIS_SHADE)
+ if(cache&&surface==SurfaceReworked){
+  switch(hit.axis){
+   case 0:return shadeReworkedAxis<0>(hit,x,y,z,dx,dy,dz);
+   case 1:return shadeReworkedAxis<1>(hit,x,y,z,dx,dy,dz);
+   case 2:return shadeReworkedAxis<2>(hit,x,y,z,dx,dy,dz);
+   default:break;
+  }
+ }
+#endif
  // All effects share the first-hit world UV, so neither effect adds a ray.
  const int axis=hit.axis,u=(axis+1)%3,v=(axis+2)%3;
  const float direction[3]={dx,dy,dz},origin[3]={x,y,z};
@@ -1084,6 +1195,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    constexpr int block=8;
    static_assert(RenderWidth%block==0,"no partial span at end");
    const bool native=nativeRaster(f.raster_),portrait=portraitRaster(f.raster_),edges=edgeRaster(f.raster_);
+#if defined(CAVERN_LAB_SHARED_Y)
+   if(native&&!portrait&&f.valid_)prepareLabY(row);
+#endif
    const bool noise=noiseRaster(f.raster_),phase=f.raster_==Raster::Noise1||f.raster_==Raster::PortraitNoise1;
    const float portraitU=(py+.5f-f.height_*.5f)/f.focalY_;
    const auto scan=(f.surface_&SurfaceScanline)&&f.valid_&&!f.geometry_&&!noise&&!portrait;

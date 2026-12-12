@@ -3,6 +3,9 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
+#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX)
+#include "ray_traversal_lab.hpp"
+#endif
 #if defined(CAVERN_LAB_COST)
 #include "ray_cost_lab.hpp"
 #if defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE)
@@ -162,7 +165,18 @@ public:
  uint32_t frameSteps()const{return frameSteps_;}uint32_t scanReused()const{return scanReused_;}uint8_t maxRaySteps()const{return maxRaySteps_;}
  bool exportProgress(uint8_t*,size_t)const;bool importProgress(const uint8_t*,size_t);
 private:
- struct RayY {float delta,next;int step;float dy;};
+ struct RayY {float delta,next;int step;float dy;
+#if defined(CAVERN_LAB_SHARED_Y)
+  float events[SizeY+1]{};bool prepared=false;
+#endif
+ };
+#if defined(CAVERN_LAB_SHARED_Y)
+ static void prepareLabY(RayY& row){
+  row.events[0]=row.next;
+  for(unsigned i=1;i<=SizeY;++i)row.events[i]=row.events[i-1]+row.delta;
+  row.prepared=true;
+ }
+#endif
  struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };
  uint8_t columnMaterial(unsigned,int)const;
  bool certifyScanSpan(const RayOrigin&,const RayY&,float,float,float,float,float,ScanSpan&)const;
