@@ -1,0 +1,1 @@
+PASS normal; late worker; late DMA; stale and duplicate completions; dual permanent-loss quarantine; slot=8 bytes (host metadata only)
