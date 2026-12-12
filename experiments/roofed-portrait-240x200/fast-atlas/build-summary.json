@@ -1,0 +1,13 @@
+{
+  "commit": "6bfc84740c589b664ef7fc380c8b6f92a9cf74b1",
+  "tree": "0005b7a111d07c78f875d031fb8e24b53fc44478",
+  "dirty": false,
+  "appSha": "26d3c8ba3bcc2e911b7bae2a49dda2fe80613ee6830aff765729615b52d0094e",
+  "sourceSha": "64e97468c6dbfba13dabed8447f5d23f5636c59e87d8dfa746568354af0ae9e8",
+  "appBytes": 497840,
+  "session": 68976,
+  "storage": 68856,
+  "sampleCount": 48000,
+  "staticDram": 26248,
+  "clock": 80000000
+}
