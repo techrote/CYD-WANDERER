@@ -71,12 +71,12 @@ public:
  // production mutation for the whole prepare/present lifetime.
  // Caller-owned lifetime, under Session's mutation fence. Only the cursor
  // changes after startProjection; one frame's camera and settings are frozen.
- enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait,PortraitHalf,PortraitNative,PortraitEdges,PortraitNoise0,PortraitNoise1};
+ enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,SpatialEdges,Portrait,PortraitHalf,PortraitNative,PortraitEdges,PortraitNoise0,PortraitNoise1};
  static constexpr unsigned PortraitView=160, PortraitPanel=Width-PortraitView;
  static constexpr bool portraitRaster(Raster r){return r>=Raster::Portrait;}
  static constexpr bool nativeRaster(Raster r){return r==Raster::Native||r==Raster::PortraitNative;}
  static constexpr bool halfRaster(Raster r){return r==Raster::Half||r==Raster::HalfEdges||r==Raster::PortraitHalf||r==Raster::PortraitEdges;}
- static constexpr bool edgeRaster(Raster r){return r==Raster::HalfEdges||r==Raster::PortraitEdges;}
+ static constexpr bool edgeRaster(Raster r){return r==Raster::HalfEdges||r==Raster::SpatialEdges||r==Raster::PortraitEdges;}
  static constexpr bool noiseRaster(Raster r){return r==Raster::Noise0||r==Raster::Noise1||r==Raster::PortraitNoise0||r==Raster::PortraitNoise1;}
  static constexpr bool retainNoise(unsigned x,unsigned y,bool phase){
   // Skip one in each group of four. Phases use disjoint positions.
@@ -85,6 +85,7 @@ public:
  static constexpr unsigned NativeStripRows=8;
  static constexpr unsigned EdgeBudget=8*Height;
  static constexpr unsigned EdgeWitnessRows=16,HalfBytes=160*60,EdgeWitnessBase=HalfBytes,EdgeColorBase=EdgeWitnessBase+EdgeWitnessRows*160*2;
+ static_assert(160*EdgeWitnessRows<=HalfBytes,"spatial coarse ring must not overlap the witnesses");
  static_assert(EdgeColorBase+NativeStripRows*Width<=ImageBytes,"edge workspace reuses the inactive half of the indexed image");
  static constexpr unsigned noiseColumn(unsigned pair,unsigned y,bool complement){
   constexpr uint32_t masks[]={0xb84ab24du,0x4d36c993u,0xaa96966au,0x695539c6u,0xd24db172u,0x35a69c69u,0x9a6c4d26u,0x65b193a5u};

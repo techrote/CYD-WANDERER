@@ -74,7 +74,11 @@ bool cornerCache = true;
 bool interlaceRequested=false,lastPaused=false;
 int nextField=0,lastField=-1;
 uint32_t fieldCount=0,fieldFailures=0;
+#if defined(CAVERN_SPATIAL_BENCH)
+Raster rasterRequested=Raster::SpatialEdges,lastRaster=Raster::Full;
+#else
 Raster rasterRequested=labNativeDefault?Raster::Native:Raster::Full,lastRaster=Raster::Full;
+#endif
 bool adaptiveNative=false,portraitLayout=false;
 uint32_t nativeAborts=0,coalescedAcquisitions=0;
 tangents::cavern_board::InputEdges<tangents::board::TouchSample> inputEdges;
@@ -83,7 +87,7 @@ bool rasterDirty=false;
 unsigned lastSamples=19200;
 uint32_t conversionUs=0;
 const char* rasterName(Raster value){
- switch(value){case Raster::Noise0:return "noise-even";case Raster::Noise1:return "noise-odd";case Raster::Half:return "half-height";case Raster::Native:return "native";case Raster::HalfEdges:return "edge-half";case Raster::Portrait:return "portrait-full";case Raster::PortraitHalf:return "portrait-half";case Raster::PortraitNative:return "portrait-native";case Raster::PortraitEdges:return "portrait-edges";case Raster::PortraitNoise0:return "portrait-noise-even";case Raster::PortraitNoise1:return "portrait-noise-odd";default:return "full";}
+ switch(value){case Raster::Noise0:return "noise-even";case Raster::Noise1:return "noise-odd";case Raster::Half:return "half-height";case Raster::Native:return "native";case Raster::HalfEdges:return "edge-half";case Raster::SpatialEdges:return "spatial-edges";case Raster::Portrait:return "portrait-full";case Raster::PortraitHalf:return "portrait-half";case Raster::PortraitNative:return "portrait-native";case Raster::PortraitEdges:return "portrait-edges";case Raster::PortraitNoise0:return "portrait-noise-even";case Raster::PortraitNoise1:return "portrait-noise-odd";default:return "full";}
 }
 using Cavern=tangents::cavern::Cavern;
 Raster orient(Raster m){
@@ -91,7 +95,7 @@ Raster orient(Raster m){
  switch(m){
   case Raster::Native:return Raster::PortraitNative;
   case Raster::Half:return Raster::PortraitHalf;
-  case Raster::HalfEdges:return Raster::PortraitEdges;
+  case Raster::HalfEdges:case Raster::SpatialEdges:return Raster::PortraitEdges;
   case Raster::Noise0:return Raster::PortraitNoise0;
   case Raster::Noise1:return Raster::PortraitNoise1;
   default:return Raster::Portrait;
@@ -99,7 +103,7 @@ Raster orient(Raster m){
 }
 void presentation(char key){
  inputEdges.recover();adaptiveNative=key=='P'||key=='Y';interlaceRequested=false;nextField=0;rasterDirty=true;
- rasterRequested=key=='D'?Raster::Noise0:key=='L'?Raster::Half:(key=='N'||adaptiveNative)?Raster::Native:key=='T'?Raster::HalfEdges:Raster::Full;
+ rasterRequested=key=='D'?Raster::Noise0:key=='L'?Raster::Half:(key=='N'||adaptiveNative)?Raster::Native:key=='T'?Raster::HalfEdges:key=='X'?Raster::SpatialEdges:Raster::Full;
 }
 constexpr auto evenWindows=tangents::cavern::fieldWindows(0),oddWindows=tangents::cavern::fieldWindows(1);
 uint8_t surfaceMode = labNativeDefault ? tangents::cavern::Cavern::SurfaceReworked : strataDemo ? (tangents::cavern::Cavern::SurfaceScanline | tangents::cavern::Cavern::SurfaceReworked) : nightwood?tangents::cavern::Cavern::SurfaceReworked:0, lastSurfaceMode = 0;
@@ -413,7 +417,7 @@ void loop() {
     else if(shapeLab&&c=='7')range(7);
     else if(crystalRun&&c=='I'&&!portraitLayout){const bool enable=!interlaceRequested;presentation('O');interlaceRequested=enable;}
     else if(crystalRun&&c=='U'){portraitLayout=!portraitLayout;game->portrait(portraitLayout);inputEdges.recover();interlaceRequested=false;nextField=0;}
-    else if((crystalRun||labNativeDefault)&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='T'||c=='Y'||c=='O'))presentation(c);
+    else if((crystalRun||labNativeDefault)&&(c=='D'||c=='L'||c=='N'||c=='P'||c=='T'||c=='Y'||c=='O'||c=='X'))presentation(c);
     else if(crystalRun&&c=='J')game->geometryMode(3);
     else if(crystalRun&&(c=='S'||c=='W')){game->speed(c=='S'?12.f:8.f);Serial.printf("cruise=%.1f\n",double(game->game().cruiseSpeed()));}
     else if(shapeLab&&c=='H')game->forestView(6);

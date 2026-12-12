@@ -1098,7 +1098,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      job.cave->image_[index]=hit.hit?uint8_t(hit.material+1):0;
      job.cave->image_[index+1]=hit.hit?uint8_t(clamp(int(hit.distance*4.f),0,254)):255;
     }
-    job.cave->image_[(native?unsigned(py)%NativeStripRows:unsigned(py))*f.width_+px]=color;
+    const unsigned colorRow=native?unsigned(py)%NativeStripRows:
+       f.raster_==Raster::SpatialEdges?unsigned(py)%EdgeWitnessRows:unsigned(py);
+    job.cave->image_[colorRow*f.width_+px]=color;
    }
    job.sum[rowIndex]=total;job.reused[rowIndex]=reused;job.shapeChecks[rowIndex]=shapeChecks;job.max[rowIndex]=maximum;
 #if defined(CAVERN_EMPTY_BRICKS)
@@ -1134,12 +1136,35 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
   const unsigned y=f.edgeNext_,cy=y/f.repeat_;
   if(f.next_<=std::min(cy+1,f.height_-1)||f.next_-cy>=EdgeWitnessRows)return false;
   auto* out=image_+EdgeColorBase+(y%NativeStripRows)*width;
-  for(unsigned x=0;x<width;++x)out[x]=image_[cy*f.width_+x/columnRepeat];
+  const bool spatial=f.raster_==Raster::SpatialEdges;
+  const unsigned coarseRow=spatial?cy%EdgeWitnessRows:cy;
+  for(unsigned x=0;x<width;++x)out[x]=image_[coarseRow*f.width_+x/columnRepeat];
+  // New mode starts from a same-frame 160×120 render (never old pixels).
+  // Keep one strongest 2-pixel boundary per horizontal band, max 12 rays.
+  bool sparse[Width]{};
+  if(spatial)for(unsigned bin=0;bin<6;++bin){
+   const unsigned first=bin*f.width_/6,last=(bin+1)*f.width_/6;
+   int best=-1,score=0;
+   const auto grade=[](const uint8_t* a,const uint8_t* b){
+    const int depth=std::abs(int(a[1])-int(b[1]));
+    return (a[0]!=b[0]||depth>8)?(a[0]!=b[0]?256:0)+depth+255-std::min(a[1],b[1]):0;
+   };
+   for(unsigned cx=first;cx<last;++cx){
+    const auto* a=witness(int(cx),int(cy));
+    const auto* b=witness(int(cx)+1,int(cy));
+    const auto* v=witness(int(cx),int(cy)+(y%2?1:-1));
+    const int rank=std::max(grade(a,b),grade(a,v));
+    if(rank>score){score=rank;best=int(cx);}
+   }
+   if(best>=0){sparse[best*2]=true;sparse[best*2+1]=true;}
+  }
   bool selected[Width]{};
   unsigned spent=0;
   // Budget is evenly distributed by row; nearby depth/material boundaries win.
-  for(unsigned pass=0;pass<2&&spent<8;++pass)for(unsigned i=0;i<width&&spent<8;++i){
-   const unsigned x=(i*37+y*29)%width;if(selected[x])continue;
+  const unsigned cap=spatial?12:8;
+  for(unsigned pass=0;pass<(spatial?1u:2u)&&spent<cap;++pass)for(unsigned i=0;i<width&&spent<cap;++i){
+   const unsigned x=spatial?i:(i*37+y*29)%width;
+   if(selected[x]||(spatial&&!sparse[x]))continue;
    const int cx=x/columnRepeat;
    const auto* a=witness(cx,cy);
    const auto* h=witness(cx+(x%columnRepeat>=columnRepeat/2?1:-1),cy);
@@ -1148,7 +1173,7 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
     const int depth=std::abs(int(a[1])-int(b[1]));
     return (a[0]!=b[0]||depth>8)&&(pass||std::min(a[1],b[1])<=64);
    };
-   if(!relevant(h)&&!relevant(vtx))continue;
+   if(!spatial&&!relevant(h)&&!relevant(vtx))continue;
    selected[x]=true;++spent;++edgeRays_;
    const float v=portrait?(x+.5f-width*.5f)/220.f:(Height*.5f-y-.5f)/220.f;
    const float u=portrait?(y+.5f-Height*.5f)/220.f:(x+.5f-width*.5f)/220.f;
@@ -1181,7 +1206,7 @@ void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
  if(!out||count<=0||x<0||y<0||y>=Height||x>=Width||count>Width-x)return;
  const auto* activePalette=accentFrame_?accentPalette_:palette_;
  if constexpr(CrystalRun||LabNative){
-  if(imageRaster_==Raster::HalfEdges){
+  if(imageRaster_==Raster::HalfEdges||imageRaster_==Raster::SpatialEdges){
    const auto* row=image_+EdgeColorBase+(unsigned(y)%NativeStripRows)*Width+x;
    for(int i=0;i<count;++i)out[i]=activePalette[row[i]];
    return;
