@@ -477,6 +477,51 @@ Cavern::RayHit Cavern::rayLimited(float x,float y,float z,float dx,float dy,floa
 // every generated direction well below the public ray guard; ray() remains the
 // conservative external oracle and the defensive invalid-frame fallback.
 Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float dx,float dz,float limitDepth,unsigned mode,unsigned& checks)const{
+#if defined(CAVERN_SCALAR_DDA)
+ // Isolated Longwood/Crystal experiment: scalar axis state and explicit
+ // updates. Retain the exact old axis tie rule, step count, clipping and
+ // occupancy/material reads. No skipping, approximation or new storage.
+ if constexpr(LongForest){
+  RayHit hit;
+  int cell[3]={origin.cell[0],origin.cell[1],origin.cell[2]};
+  float nx=0,ny=row.next,nz=0,tx=0,ty=row.delta,tz=0;
+  const int sx=dx>=0?1:-1,sy=row.step,sz=dz>=0?1:-1;
+  if(std::abs(dx)<1e-7f)tx=nx=1e30f;else{
+   tx=std::abs(1.f/dx);nx=(dx>0?origin.high[0]:origin.low[0])*tx;
+  }
+  if(std::abs(dz)<1e-7f)tz=nz=1e30f;else{
+   tz=std::abs(1.f/dz);nz=(dz>0?origin.high[2]:origin.low[2])*tz;
+  }
+  int index=cell[2]*SizeX+cell[0];
+  const auto fill=[&](uint8_t material,float t){
+   if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material))
+    return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
+                     origin.cell[2]+origin.low[2],dx,row.dy,dz,t,std::min({nx,ny,nz,limitDepth}),mode,checks);
+   hit.hit=true;hit.material=material;hit.x=RayCell(cell[0]);hit.y=RayCell(cell[1]);hit.z=RayCell(cell[2]);hit.distance=t;return true;
+  };
+  if(origin.material&&fill(origin.material,0))return hit;
+  for(unsigned count=0;count<MaxSteps;++count){
+   unsigned axis;float distance;bool inside;
+   // Exactly equivalent to nx<ny?(nx<nz?0:2):(ny<nz?1:2).
+   if(nx<ny&&nx<nz){
+    axis=0;distance=nx;if(distance>limitDepth)break;
+    cell[0]+=sx;index+=sx;nx+=tx;inside=unsigned(cell[0])<SizeX;
+   }else if(!(nx<ny)&&ny<nz){
+    axis=1;distance=ny;if(distance>limitDepth)break;
+    cell[1]+=sy;ny+=ty;inside=unsigned(cell[1])<SizeY;
+   }else{
+    axis=2;distance=nz;if(distance>limitDepth)break;
+    cell[2]+=sz;index+=sz*SizeX;nz+=tz;inside=unsigned(cell[2])<SizeZ;
+   }
+   hit.steps=uint8_t(count+1);
+   if(!inside)return hit;
+   const uint8_t value=columnMaterial(unsigned(index),cell[1]);
+   if(value){hit.axis=uint8_t(axis);if(fill(value,distance))return hit;hit.axis=0;}
+  }
+  return hit;
+ }
+#endif
+
  RayHit hit;
  int cell[3]={origin.cell[0],origin.cell[1],origin.cell[2]};
  float next[3]={0,row.next,0},delta[3]={0,row.delta,0};int step[3]={0,row.step,0};

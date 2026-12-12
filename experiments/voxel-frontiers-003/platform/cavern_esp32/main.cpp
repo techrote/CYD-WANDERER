@@ -304,6 +304,11 @@ void setup() {
 #else
   if(crystalRun)Serial.println("{\"type\":\"cavern-utable\",\"enabled\":false}");
 #endif
+#if defined(CAVERN_SCALAR_DDA)
+  if(crystalRun)Serial.println("{\"type\":\"cavern-scalar-dda\",\"enabled\":true}");
+#else
+  if(crystalRun)Serial.println("{\"type\":\"cavern-scalar-dda\",\"enabled\":false}");
+#endif
   else if(nightwoodLong)Serial.println("6 selects 64; 9 selects 96; F selects far clearing midpoint, G the moonpool");
   if(shapeLab)Serial.println("7 selects 128; H the cut-trunk grove; K cubes / V wedges / M two-triangle cut faces");
   status();
