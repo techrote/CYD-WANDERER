@@ -3,6 +3,9 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
+#if (defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)) && (defined(CAVERN_LAB_BIT_DDA) && defined(CAVERN_LAB_EVENT_DDA) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_LEAN_COST) || defined(CAVERN_LAB_COST) || defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_BIN_PREFIX))
+#error Isolate exact integer suffix experiments
+#endif
 #if defined(CAVERN_LAB_FAST_Y) && !defined(CAVERN_LAB_SHARED_Y)
 #error Fast Y is a prefix-only refinement of shared Y
 #endif
@@ -15,7 +18,7 @@
 #error Lean profiler must be measured independently of other experiments
 #endif
 #endif
-#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_BIN_PREFIX)
+#if defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_BIN_PREFIX) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
 #include "ray_traversal_lab.hpp"
 #if defined(CAVERN_LAB_FIXED_DDA) && (defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_XZ_CACHE) || defined(CAVERN_LAB_NATIVE_U_TABLE) || defined(CAVERN_LAB_AXIS_SHADE) || defined(CAVERN_LAB_MATERIAL_LUT) || defined(CAVERN_LAB_COST))
 #error Approximate fixed-point traversal is an isolated experimental backend

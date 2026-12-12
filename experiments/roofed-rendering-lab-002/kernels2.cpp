@@ -13,7 +13,7 @@ static float unit(){return float(random32()>>8)*(1.f/16777216.f);}
 static uint32_t bits(float f){uint32_t u;std::memcpy(&u,&f,4);return u;}
 static unsigned scalar(float& n,float d,float stop){unsigned count=0;while(n<stop){n+=d;++count;}return count;}
 int main(){try{
- uint64_t group=0,shared=0,fastShared=0,binade=0,binadeTies=0,mixed=0,material=0,shade=0;
+ uint64_t group=0,shared=0,fastShared=0,binade=0,binadeTies=0,mixed=0,bitEvents=0,integerEvents=0,material=0,shade=0;
  for(unsigned i=0;i<1000000;++i){
   const float delta=.001f+unit()*1024.f;
   float initial=unit()*delta;
@@ -62,6 +62,27 @@ int main(){try{
    require(scalar(a,delta,stop)==binadeAdvance(b,delta,stop)&&bits(a)==bits(b),"binade half-ULP tie mismatch");++binadeTies;
   }
  }
+ // Exercise long, independently rounded event schedules including exact
+ // ties, signed zero, sentinel and near-binade transitions.
+ for(unsigned i=0;i<200000;++i){
+  float t[3]={unit()*128.f,unit()*128.f,unit()*128.f};
+  float d[3]={.001f+unit()*32.f,.001f+unit()*32.f,.001f+unit()*32.f};
+  if(i%3==0)t[1]=t[0];
+  if(i%5==0)t[2]=1e30f,d[2]=1e30f;
+  if(i%7==0)t[0]=-0.f;
+  if(i%11==0)t[1]=0.f;
+  if(i%13==0){const int e=int(i%41)-20;t[0]=fromBits((unsigned(e+127)<<23)|unsigned(i%2));d[0]=std::ldexp(float(2*(1+i%31)+1),e-24);}
+  BitTimes bt;bt.begin(t[0],t[1],t[2],d[0],d[1],d[2]);
+  ExactEventTimes et;et.begin(t[0],t[1],t[2],d[0],d[1],d[2]);
+  for(unsigned step=0;step<224;++step){
+   const unsigned a=floatAxis(t[0],t[1],t[2]);
+   require(bt.axis()==a&&et.axis()==a,"integer event order mismatch");
+   for(unsigned k=0;k<3;++k)require(bits(t[k])==bt.next[k]&&bits(t[k])==et.next[k],"integer event depth mismatch");
+   require(bt.exceeds(bt.next[a],bt.encode(128.f))==(t[a]>128.f)&&et.exceeds(et.next[a],et.encode(128.f))==(t[a]>128.f),"integer event range mismatch");
+   require(bits(bt.leave(128.f))==bits(std::min({t[0],t[1],t[2],128.f}))&&bits(et.leave(128.f))==bits(std::min({t[0],t[1],t[2],128.f})),"integer shape leave mismatch");
+   bt.advance(a);et.advance(a);t[a]+=d[a];++bitEvents;++integerEvents;
+  }
+ }
  require(FixedTimes<16>::encode(1e30f)==FixedTimes<16>::Max,"Q16 sentinel");
  require(FixedTimes<20>::encode(1e30f)==FixedTimes<20>::Max,"Q20 sentinel");
  FixedTimes<20> ft;ft.begin(1e30f,1e30f,1e30f,1e30f,1e30f,1e30f);ft.advance(2);
@@ -88,6 +109,6 @@ int main(){try{
   const auto b=c.shadeSurfaceVertexLit(h,x,y,z,dx,dy,dz,false,Cavern::SurfaceReworked);
   require(a==b,"specialised shade mismatch");++shade;
  }
- std::cout<<"{\"grouped_recurrence\":"<<group<<",\"shared_recurrence\":"<<shared<<",\"fast_shared_recurrence\":"<<fastShared<<",\"binade_recurrence\":"<<binade<<",\"binade_half_ulp_ties\":"<<binadeTies<<",\"mixed_order\":"<<mixed<<",\"material_decode\":"<<material<<",\"shade\":"<<shade<<",\"mismatches\":0,\"host_only\":true}\n";
+ std::cout<<"{\"grouped_recurrence\":"<<group<<",\"shared_recurrence\":"<<shared<<",\"fast_shared_recurrence\":"<<fastShared<<",\"binade_recurrence\":"<<binade<<",\"binade_half_ulp_ties\":"<<binadeTies<<",\"bit_events\":"<<bitEvents<<",\"integer_events\":"<<integerEvents<<",\"mixed_order\":"<<mixed<<",\"material_decode\":"<<material<<",\"shade\":"<<shade<<",\"mismatches\":0,\"host_only\":true}\n";
  return 0;
 }catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

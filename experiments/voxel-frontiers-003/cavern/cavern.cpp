@@ -540,8 +540,14 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  leanTraversal.mark<raylab::Suffix>();
 #endif
   int index=cell[2]*SizeX+cell[0];
-#if defined(CAVERN_LAB_FIXED_DDA)
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+  #if defined(CAVERN_LAB_BIT_DDA)
+  raylab::BitTimes fixed;
+#elif defined(CAVERN_LAB_EVENT_DDA)
+  raylab::ExactEventTimes fixed;
+#else
   raylab::FixedTimes<CAVERN_LAB_FIXED_DDA> fixed;
+#endif
 #endif
   const auto fill=[&](uint8_t material,float t)->bool{
    if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material)){
@@ -554,7 +560,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #endif
     return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
                      origin.cell[2]+origin.low[2],dx,row.dy,dz,t,
-#if defined(CAVERN_LAB_FIXED_DDA)
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
                      fixed.active?fixed.leave(limitDepth):
 #endif
                      std::min({nx,ny,nz,limitDepth}),mode,checks);
@@ -634,14 +640,19 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
  leanTraversal.mark<raylab::Suffix>();
 #endif
-#if defined(CAVERN_LAB_FIXED_DDA)
-  // Approximate suffix: integer-only event ordering, increments and range
-  // test. Float conversion only at occupied cells and shaped boundaries.
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+  // Independent integer event suffixes: the approximate arm uses Q
+  // recurrence; exact bit/event arms preserve each binary32 time. Range
+  // tests compare ordered keys, hit and shape depths decode as floats.
   fixed.begin(nx,ny,nz,tx,ty,tz);
   const auto qLimit=fixed.encode(limitDepth);
   for(;count<MaxSteps;++count){
    const unsigned axis=fixed.axis();const auto event=fixed.next[axis];
+   #if defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+   if(fixed.exceeds(event,qLimit))break;
+#else
    if(event>qLimit)break;
+#endif
    bool inside;
    if(axis==0){cell[0]+=sx;index+=sx;inside=unsigned(cell[0])<SizeX;}
    else if(axis==1){cell[1]+=sy;inside=unsigned(cell[1])<SizeY;}
@@ -728,8 +739,14 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
  int index=((LongForest?0:cell[1]*SizeZ)+cell[2])*SizeX+cell[0];
  const int increment[3]={step[0],LongForest?0:step[1]*SizeX*SizeZ,step[2]*SizeX};
  const unsigned limit[3]={SizeX,SizeY,SizeZ};
-#if defined(CAVERN_LAB_FIXED_DDA)
- raylab::FixedTimes<CAVERN_LAB_FIXED_DDA> fixed;
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+ #if defined(CAVERN_LAB_BIT_DDA)
+  raylab::BitTimes fixed;
+#elif defined(CAVERN_LAB_EVENT_DDA)
+  raylab::ExactEventTimes fixed;
+#else
+  raylab::FixedTimes<CAVERN_LAB_FIXED_DDA> fixed;
+#endif
 #endif
  const auto fill=[&](uint8_t material,float t){
   if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material)){
@@ -742,7 +759,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #endif
    return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
                     origin.cell[2]+origin.low[2],dx,row.dy,dz,t,
-#if defined(CAVERN_LAB_FIXED_DDA)
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
                     fixed.active?fixed.leave(limitDepth):
 #endif
                     std::min({next[0],next[1],next[2],limitDepth}),mode,checks);
@@ -812,12 +829,16 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_LAB_LEAN_COST) && CAVERN_LAB_LEAN_COST>=1 && CAVERN_LAB_LEAN_COST<=4
  leanTraversal.mark<raylab::Suffix>();
 #endif
-#if defined(CAVERN_LAB_FIXED_DDA)
+#if defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
  fixed.begin(next[0],next[1],next[2],delta[0],delta[1],delta[2]);
  const auto qLimit=fixed.encode(limitDepth);
  for(;count<MaxSteps;++count){
   const unsigned axis=fixed.axis();const auto event=fixed.next[axis];
-  if(event>qLimit)break;
+  #if defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)
+   if(fixed.exceeds(event,qLimit))break;
+#else
+   if(event>qLimit)break;
+#endif
   cell[axis]+=step[axis];index+=increment[axis];fixed.advance(axis);hit.steps=uint8_t(count+1);
   if constexpr(NightForest){if(unsigned(cell[axis])>=limit[axis])return hit;}
   const uint8_t value=LongForest?columnMaterial(unsigned(index),cell[1]):

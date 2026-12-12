@@ -327,6 +327,10 @@ void status() {
   Serial.printf("{\"type\":\"roofed-lab002-dda\",\"classification\":\"approximate-fixed-suffix\",\"fraction_bits\":%u}\n",unsigned(CAVERN_LAB_FIXED_DDA));
 #elif defined(CAVERN_LAB_MIXED_DDA)
   Serial.println("{\"type\":\"roofed-lab002-dda\",\"classification\":\"exact-mixed-candidate\",\"fraction_bits\":16}");
+#elif defined(CAVERN_LAB_BIT_DDA)
+  Serial.println("{\"type\":\"roofed-lab002-dda\",\"classification\":\"exact-binary32-bit-order-candidate\"}");
+#elif defined(CAVERN_LAB_EVENT_DDA)
+  Serial.println("{\"type\":\"roofed-lab002-dda\",\"classification\":\"exact-binade-event-candidate\"}");
 #endif
 #if defined(CAVERN_LAB_LEAN_COST)
   const auto& lean=game->game().leanCost();

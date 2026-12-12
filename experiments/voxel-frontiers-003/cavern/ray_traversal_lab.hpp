@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <cstring>
+#include <algorithm>
 namespace tangents::cavern::raylab {
 // Retain each rounded addition. Nonnegative event times are nondecreasing.
 inline unsigned groupedAdvance(float& next,float delta,float stop){
@@ -108,6 +109,60 @@ struct MixedTimes {
   if((a!=0&&next[0]==k)||(a!=1&&next[1]==k)||(a!=2&&next[2]==k))
    return floatAxis(x,y,z);
   return a;
+ }
+};
+
+// Exact event encoding. IEEE nonnegative binary32 bit patterns are ordered
+// unsigned; canonicalise signed zero *only* for comparisons, not hit depth.
+// The certified camera DDA supplies finite nonnegative times and deltas,
+// including the finite 1e30 sentinel. Decode hit/shape times without change.
+struct BitTimes {
+ uint32_t next[3]{};
+ float delta[3]{};
+ bool active=false;
+ static uint32_t encode(float x){return floatBits(x)&0x7fffffffu;}
+ static float decode(uint32_t x){return fromBits(x);}
+ static bool exceeds(uint32_t event,uint32_t limit){return (event&0x7fffffffu)>limit;}
+ void begin(float nx,float ny,float nz,float tx,float ty,float tz){
+  next[0]=floatBits(nx);next[1]=floatBits(ny);next[2]=floatBits(nz);
+  delta[0]=tx;delta[1]=ty;delta[2]=tz;active=true;
+ }
+ unsigned axis()const{
+  const uint32_t q[3]={next[0]&0x7fffffffu,next[1]&0x7fffffffu,next[2]&0x7fffffffu};
+  return keyAxis(q);
+ }
+ void advance(unsigned a){next[a]=floatBits(fromBits(next[a])+delta[a]);}
+ float leave(float limit)const{
+  return std::min({fromBits(next[0]),fromBits(next[1]),fromBits(next[2]),limit});
+ }
+};
+// A materially different mixed integer suffix: for each axis cache the
+// rounded integer ULP increment valid within its current normal binade.
+// On a same-binade non-tie (or even tie) event, add integer significands.
+// At the binade edge, odd ties, subnormal/zero or other unsupported cases,
+// execute the original rounded float add and re-certify the increment.
+// No approximation to the accumulated binary32 event times is introduced.
+struct ExactEventTimes : BitTimes {
+ uint32_t increments[3]{},caps[3]{},deltaBits[3]{};
+ void certify(unsigned a){
+  increments[a]=0;
+  const uint32_t nb=next[a],db=deltaBits[a];
+  const unsigned ne=(nb>>23)&255u,de=(db>>23)&255u;
+  if((nb|db)&0x80000000u||de==0||ne<=de||ne==255||ne-de>24)return;
+  const unsigned shift=ne-de,half=1u<<(shift-1),dm=(db&0x7fffffu)|0x800000u;
+  const unsigned rem=dm&((1u<<shift)-1),whole=dm>>shift;
+  if(rem==half&&(nb&1u))return;
+  const unsigned inc=whole+(rem==half?(whole&1u):unsigned(rem>half));
+  if(!inc)return;
+  increments[a]=inc;caps[a]=(((ne+1u)<<23)-1u)-inc;
+ }
+ void begin(float nx,float ny,float nz,float tx,float ty,float tz){
+  BitTimes::begin(nx,ny,nz,tx,ty,tz);
+  for(unsigned a=0;a<3;++a){deltaBits[a]=floatBits(delta[a]);certify(a);}
+ }
+ void advance(unsigned a){
+  if(increments[a]&&next[a]<=caps[a])next[a]+=increments[a];
+  else {BitTimes::advance(a);certify(a);}
  }
 };
 }
