@@ -10,6 +10,19 @@
 namespace tangents::cavern {
 namespace {
 constexpr float Pi=3.14159265358979323846f,Eye=1.35f,Radius=.22f,Body=1.65f;
+// Opt-in, compile-time A/B. Keep the original expression and evaluation order.
+#if defined(CAVERN_PREPARED_U_TABLE)
+constexpr auto makeScreenU(){
+ std::array<float,Cavern::RenderWidth> result{};
+ for(int x=0;x<Cavern::RenderWidth;++x)result[x]=(x+.5f-Cavern::RenderWidth*.5f)/110.f;
+ return result;
+}
+constexpr auto ScreenU=makeScreenU();
+static_assert(sizeof(ScreenU)==640,"Expected one 160-float read-only table");
+inline float screenU(int x){return ScreenU[unsigned(x)];}
+#else
+inline float screenU(int x){return (x+.5f-Cavern::RenderWidth*.5f)/110.f;}
+#endif
 constexpr float Ladders[3][2]={{8.5f,7.5f},{25.5f,11.5f},{25.5f,23.5f}};
 constexpr float Sites[3][3]={{27.5f,5,8.5f},{21.5f,1,12.5f},{27.5f,1,25.5f}};
 constexpr float Archives[2][3]={{4.5f,1,25.5f},{22.5f,5,25.5f}};
@@ -855,9 +868,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    bool certified=false;
    ScanSpan span{};
    for(int px=0;px<RenderWidth;++px){
-    const float u=(px+.5f-RenderWidth*.5f)/110.f,dx=f.sh_*forward+f.ch_*u,dz=f.ch_*forward-f.sh_*u;
+    const float u=screenU(px),dx=f.sh_*forward+f.ch_*u,dz=f.ch_*forward-f.sh_*u;
     if(scan&&!(px&(block-1))){
-     const float edge=(px+block-1+.5f-RenderWidth*.5f)/110.f;
+     const float edge=screenU(px+block-1);
      certified=job.cave->certifyScanSpan(o,row,dx,dz,f.sh_*forward+f.ch_*edge,f.ch_*forward-f.sh_*edge,float(f.limit_),span);
     }
     RayHit hit{};
@@ -943,7 +956,7 @@ uint32_t Cavern::stateHash()const{
 }
 bool Cavern::exportProgress(uint8_t* p,size_t n)const{
  if(!p||n!=SaveBytes)return false;
- std::memset(p,0,n);p[0]='C';p[1]='A';p[2]='V';p[3]='3';p[4]=1;p[5]=64;p[6]=restored_;p[7]=discoveries_;p[8]=checkpoint_;p[9]=complete_;
+ std::memset(p,0,n);std::memcpy(p,CrystalRun?"CRY1":"CAV3",4);p[4]=1;p[5]=64;p[6]=restored_;p[7]=discoveries_;p[8]=checkpoint_;p[9]=complete_;
  p[10]=uint8_t(std::lround(cruise_*10));CampaignProgress::put(p+60,CampaignProgress::crc(p,60));return true;
 }
 bool Cavern::importProgress(const uint8_t* p,size_t n){

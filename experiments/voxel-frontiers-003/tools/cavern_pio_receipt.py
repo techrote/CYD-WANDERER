@@ -31,9 +31,9 @@ def completed(source, target, env):
     if identity.encode() not in binary.read_bytes():
         raise RuntimeError('Linked cave firmware lost its full source fingerprint')
     resources = out / 'resources.json'
-    resources.write_text(json.dumps(inspect_cavern(out / 'firmware.elf', longwood=env.subst('$PIOENV') in ('cyd-cavern-nightwood-long', 'cyd-cavern-shape-lab', 'cyd-cavern-crystal-run'),
-                                                     nightwood=env.subst('$PIOENV').startswith('cyd-cavern-nightwood') or env.subst('$PIOENV') in ('cyd-cavern-shape-lab', 'cyd-cavern-crystal-run'),
-                                                     shape_lab=env.subst('$PIOENV') in ('cyd-cavern-shape-lab', 'cyd-cavern-crystal-run')), indent=2) + '\n')
+    resources.write_text(json.dumps(inspect_cavern(out / 'firmware.elf', longwood=env.subst('$PIOENV') in ('cyd-cavern-nightwood-long', 'cyd-cavern-shape-lab', 'cyd-cavern-crystal-run', 'cyd-cavern-crystal-run-utable'),
+                                                     nightwood=env.subst('$PIOENV').startswith('cyd-cavern-nightwood') or env.subst('$PIOENV') in ('cyd-cavern-shape-lab', 'cyd-cavern-crystal-run', 'cyd-cavern-crystal-run-utable'),
+                                                     shape_lab=env.subst('$PIOENV') in ('cyd-cavern-shape-lab', 'cyd-cavern-crystal-run', 'cyd-cavern-crystal-run-utable')), indent=2) + '\n')
     outputs = [p for p in out.iterdir() if p.is_file() and p.suffix in ('.bin', '.elf', '.map')]
     outputs.append(resources)
     compiler = env.WhereIs(env.subst('$CXX')) or env.subst('$CXX')
@@ -56,7 +56,7 @@ def completed(source, target, env):
         'outputs': {p.name: digest(p) for p in outputs},
         'compiler': subprocess.check_output([compiler, '--version'], text=True).splitlines()[0],
         'resolved_packages': resolved_packages,
-        'environment': env.subst('$PIOENV'), 'host': platform.platform(),
+        'environment': env.subst('$PIOENV'), 'projection_u_table': env.subst('$PIOENV') == 'cyd-cavern-crystal-run-utable', 'host': platform.platform(),
         'utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'qualification': {
             'cpu_hz': 240000000, 'lcd_spi_hz': 40000000, 'flash_bytes': 4194304,
