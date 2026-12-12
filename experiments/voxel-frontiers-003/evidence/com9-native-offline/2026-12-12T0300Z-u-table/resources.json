@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "elf_sha256": "1702ab21e0a51569a0e38272f1c182a0bb96e398d78e1d6a36c19a00169244d3",
+  "target": "classic ESP32 / Xtensa ELF32",
+  "compiler_sizeof": {
+    "magic": 1413959217,
+    "version": 1,
+    "mode": 3,
+    "engine_bytes": 32520,
+    "mode_storage_bytes": 32420,
+    "dma_strip_bytes": 5120,
+    "dma_strip_count": 2,
+    "worker_stack_bytes": 4096,
+    "loop_stack_bytes": 8192,
+    "touch_queue_bytes": 384,
+    "elf_section": ".flash.rodata",
+    "elf_section_flags": 3,
+    "address": 1061203836
+  },
+  "static_dram_bytes": 25488,
+  "iram_sections_bytes": 62803,
+  "startup_game_allocations_bytes": 42760,
+  "explicit_game_dma_and_task_stack_payload_bytes": 55048,
+  "allocated_sections": {
+    ".rtc_noinit": 16,
+    ".iram0.vectors": 1027,
+    ".iram0.text": 61775,
+    ".dram0.data": 17264,
+    ".dram0.bss": 8224,
+    ".flash.appdesc": 256,
+    ".flash.rodata": 139632,
+    ".flash.text": 255239,
+    ".iram0.text_end": 1
+  },
+  "runtime_heap": "NOT MEASURED: static linker data is not runtime free/minimum heap",
+  "additional_runtime_costs": [
+    "RTOS task control blocks and worker semaphore",
+    "Arduino/ESP-IDF and peripheral driver allocations",
+    "LovyanGFX SPI DMA descriptors and driver state",
+    "allocator alignment/metadata and maximum simultaneous temporary storage"
+  ],
+  "physical_operations": [],
+  "scope": "Optional separately linked research firmware; physical acceptance NOT RUN",
+  "packed_volume_bytes": 12096,
+  "indexed_image_bytes": 19200,
+  "render_dimensions": [
+    160,
+    120
+  ],
+  "display_dimensions": [
+    320,
+    240
+  ],
+  "maximum_steps_per_ray": 224,
+  "maximum_steps_per_frame": 4300800,
+  "projection_service_calls_per_frame": 30,
+  "maximum_steps_between_projection_services": 143360,
+  "projection_service": "Acquire and queue every four internal rows; default elapsed-work yield budget with optional every-callback comparison",
+  "projection_yield_work_budget_us": 8000,
+  "projection_yield_comparison": "Serial s: delay(1) every callback with current acquisition checks",
+  "projection_dispatch": "Outside the joined projection/display frame; no 8ms input-to-motion guarantee",
+  "projection_interval_bound": "8000us observed work plus one four-row chunk; physical wall time unmeasured",
+  "save_namespace": null,
+  "save_payload_bytes": 0,
+  "save_slot_bytes": 0,
+  "physical_frame_rate": "NOT MEASURED",
+  "physical_input_gap": "NOT MEASURED",
+  "physical_power_loss_recovery": "NOT RUN"
+}

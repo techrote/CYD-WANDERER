@@ -1,0 +1,1 @@
+320 bit-exact native columns; all 320 one-column shifts detected
