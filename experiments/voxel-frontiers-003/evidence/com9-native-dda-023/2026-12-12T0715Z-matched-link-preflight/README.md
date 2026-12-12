@@ -1,0 +1,7 @@
+# COM9 native column-table matched link preflight (HOLD)
+
+Intended A/B from [exact source 144a5dce](https://github.com/techrote/CYD-WANDERER/commit/144a5dcea5885773ae845df9d0b4a0d0e80266d9): same scalar-DDA target `cyd-cavern-crystal-run-scalar`; B differs only by native landscape column-factor table in cavern.cpp. [Prior Xtensa object proof](https://github.com/techrote/CYD-WANDERER/commit/6b38118fc12d06fa32b466dcdda24d3adcd919dc) is valid but not a linked app. Preserve installed Board image and 023 rollback; neither was queried, reflashed or altered.
+
+**Actual run:** clean checkout verified, installed PlatformIO 6.1.18 and pinned espressif32 7.1.3. First mirror returned HTTP 403 for the exact compiler package; retry mirror reached 10% before the bounded 90 s preflight exited 124. No fallback package, silent pin change, build bin or approval requested. This is dependency transfer delay, not a compiler, map, ESP32 performance or feature failure.
+
+[Pair script](build-pair.sh) passed Bash syntax check. It requires a clean disposable checkout at the exact pin and exact package resolution; first builds control, commits one modified source file locally, captures both independent receipts and compares tool manifests/source inventory/binary fingerprints. End-to-end execution of the script is still pending; do not treat it as tested packaging. Next retry with an authenticated completed cache, inspect the two native map/size receipts, register recovery identity, and keep board work on HOLD. No main change, merge or device operation.
