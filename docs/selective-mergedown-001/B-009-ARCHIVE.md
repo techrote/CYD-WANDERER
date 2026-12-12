@@ -39,3 +39,7 @@ Review the selective infrastructure PR first. Keep this archive on HOLD until a 
 Run 48900557152 built and packaged the exact frozen 009 firmware successfully, and its native visual/strip witnesses passed, but the original board-adapter test did not compile: the retained Lovyan peripheral double lacked `setClock`, `waitDMA`, and `readRect` declarations used by historical clock probes. Failed artifact 16584020368 is preserved with SHA-256 `1b209749f61a9167b43cbe556a5fbb8a5dfd33b182dde340f129a73f4a83e06e`.
 
 The archival branch now supplies a separate mock overlay and driver, with their own commit and hashes in the receipt. Frozen app source and original tests remain unchanged. The three unmodeled APIs abort if invoked; this permits testing the ordinary adapter path without pretending to emulate panel GRAM, physical clock qualification or DMA timing. A repaired-harness PASS is explicitly distinct from the failed untouched historical harness. The actual firmware continues to build from exact source `7c60facb`, independent of the overlay.
+
+### Archive workflow follow-up
+
+Run `48902095386` rebuilt the unchanged frozen 009 firmware successfully. Its native job stopped before adapter compilation because the wrapper still used the pre-split checkout working directory. The follow-up changes that one step to invoke the separately bound mock-only harness against `source`; it does not alter historical application, asset, save, or test sources. This infrastructure failure remains adverse evidence rather than a firmware failure or physical result.

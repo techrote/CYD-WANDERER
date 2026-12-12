@@ -48,9 +48,8 @@ jobs:
           build/archive009/accent build/archive009/accent.ppm | tee build/archive009/accent.log
           g++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off -pthread -I. -Ivendor/visions/include tests/cavern_strip_overlap.cpp cavern/cavern.cpp vendor/visions/src/pipeline.cpp -o build/archive009/strips
           build/archive009/strips | tee build/archive009/strips.log
-      - name: Actual historical adapter and save transport
-        working-directory: experiments/voxel-frontiers-003
-        run: python tools/test_cavern_adapter.py
+      - name: Actual historical adapter with separately bound mock-only compatibility repair
+        run: python harness/tools/selective_mergedown/qualify_historical009_adapter.py --source source --output results/archive009-adapter
       - uses: actions/upload-artifact@v4
         if: always()
         with:
