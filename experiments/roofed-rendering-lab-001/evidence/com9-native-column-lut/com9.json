@@ -1,0 +1,170 @@
+{
+  "a": {
+    "case": "rolling-quiet40-H128",
+    "warmup": 1,
+    "query_spacing_s": 2.8,
+    "rows": [
+      {
+        "frame": 15,
+        "projection_us": 330028,
+        "period_us": 341908,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 267,
+        "dropped_ticks": 141
+      },
+      {
+        "frame": 24,
+        "projection_us": 330096,
+        "period_us": 342108,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 271,
+        "dropped_ticks": 234
+      },
+      {
+        "frame": 33,
+        "projection_us": 330010,
+        "period_us": 341908,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 271,
+        "dropped_ticks": 326
+      },
+      {
+        "frame": 42,
+        "projection_us": 330096,
+        "period_us": 342108,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 271,
+        "dropped_ticks": 419
+      },
+      {
+        "frame": 51,
+        "projection_us": 330010,
+        "period_us": 341908,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 271,
+        "dropped_ticks": 512
+      },
+      {
+        "frame": 60,
+        "projection_us": 330096,
+        "period_us": 342108,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 271,
+        "dropped_ticks": 604
+      },
+      {
+        "frame": 69,
+        "projection_us": 330010,
+        "period_us": 341908,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 271,
+        "dropped_ticks": 697
+      }
+    ],
+    "median": {
+      "projection_us": 330053,
+      "period_us": 342008,
+      "steps": 1275608,
+      "prefix": 916496,
+      "input_gap_ms_max": 271,
+      "dropped_ticks": 465.5
+    }
+  },
+  "b": {
+    "case": "lut-quiet40-H128",
+    "warmup": 1,
+    "query_spacing_s": 2.8,
+    "rows": [
+      {
+        "frame": 15,
+        "projection_us": 326635,
+        "period_us": 339996,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 268,
+        "dropped_ticks": 138
+      },
+      {
+        "frame": 24,
+        "projection_us": 326668,
+        "period_us": 340004,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 268,
+        "dropped_ticks": 229
+      },
+      {
+        "frame": 33,
+        "projection_us": 326651,
+        "period_us": 339996,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 268,
+        "dropped_ticks": 320
+      },
+      {
+        "frame": 42,
+        "projection_us": 326668,
+        "period_us": 340004,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 268,
+        "dropped_ticks": 411
+      },
+      {
+        "frame": 51,
+        "projection_us": 326651,
+        "period_us": 339996,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 268,
+        "dropped_ticks": 502
+      },
+      {
+        "frame": 60,
+        "projection_us": 326668,
+        "period_us": 340004,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 268,
+        "dropped_ticks": 594
+      },
+      {
+        "frame": 69,
+        "projection_us": 326651,
+        "period_us": 339996,
+        "steps": 1275608,
+        "prefix": 916496,
+        "input_gap_ms_max": 268,
+        "dropped_ticks": 685
+      }
+    ],
+    "median": {
+      "projection_us": 326659.5,
+      "period_us": 340000,
+      "steps": 1275608,
+      "prefix": 916496,
+      "input_gap_ms_max": 268,
+      "dropped_ticks": 456.5
+    }
+  },
+  "proof": {
+    "kind": "lut",
+    "seq": "lut1",
+    "verified_app_sha256": "dde59c1b0b14f8886c1480cf79d4d5881e4ad2fb8c0a5846764e384b09db83c8",
+    "restored_full_span": false,
+    "rollback_sha256": "9e5787d706d9222c00b2d55ead67a2ad5f3f0bf1798d02acbb38912d1bae763b",
+    "prior_identity": "7691f2108efce3718c2da9b38aba9456bcd02eac749dccac90355b8bb7f907a0",
+    "source": "0e15e61251765ce2953696b6d5ff712d5e848026",
+    "protected_exact": true,
+    "verified": true
+  },
+  "span": "e3b5bce16bb1de4ad0cf89f783536fa5442e03c1d148244163d3cb7c30701c77"
+}
