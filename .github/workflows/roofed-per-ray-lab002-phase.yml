@@ -1,0 +1,34 @@
+name: Roofed lab 002 — batch-level phase attribution
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-phase.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-phase-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  attribution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [crystal, atlas, nightwood]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Offline material trace and matched independent batch probes
+        run: python experiments/roofed-rendering-lab-002/phase-run.py --scene ${{ matrix.scene }} --out build/roofed002-phase
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-phase-${{ matrix.scene }}-${{ github.sha }}
+          path: |
+            build/roofed002-phase/**/*.json
+            build/roofed002-phase/**/*.csv
+            build/roofed002-phase/**/*.log
+            build/roofed002-phase/traces/**/*.u32

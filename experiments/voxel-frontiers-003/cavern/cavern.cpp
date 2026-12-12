@@ -7,6 +7,12 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#if defined(CAVERN_LAB_HOST_TRACE)
+#if defined(__XTENSA__)
+#error Host-only offline material trace is forbidden in firmware
+#endif
+namespace tangents::cavern::raylab {void traceMaterial(unsigned index,int y);}
+#endif
 namespace tangents::cavern {
 namespace {
 constexpr float Pi=3.14159265358979323846f,Eye=1.35f,Radius=.22f,Body=1.65f;
@@ -702,6 +708,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
 #if defined(CAVERN_LAB_COST)
    if(cost)++cost->materialReads;
 #endif
+#if defined(CAVERN_LAB_HOST_TRACE)
+   raylab::traceMaterial(unsigned(index),cell[1]);
+#endif
    const uint8_t value=columnMaterial(unsigned(index),cell[1]);
    if(value){hit.axis=uint8_t(axis);if(fill(value,distance))return hit;hit.axis=0;}
   }
@@ -869,6 +878,9 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   if constexpr(NightForest){if(unsigned(cell[axis])>=limit[axis])return hit;}
 #if defined(CAVERN_LAB_COST)
   if(cost&&unsigned(cell[axis])<limit[axis])++cost->materialReads;
+#endif
+#if defined(CAVERN_LAB_HOST_TRACE)
+  if(unsigned(cell[axis])<limit[axis])raylab::traceMaterial(unsigned(index),cell[1]);
 #endif
   const uint8_t value=LongForest?columnMaterial(unsigned(index),cell[1]):
     unsigned(cell[axis])>=limit[axis]?1:uint8_t((cells_[unsigned(index)/2]>>((index&1)*4))&15);
