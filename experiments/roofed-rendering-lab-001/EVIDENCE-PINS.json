@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "status": "Draft/HOLD",
+  "repository": "techrote/CYD-WANDERER",
+  "scope": "Final evidence-only lane commits; production inputs are unchanged from SOURCE-PINS.json.",
+  "lanes": {
+    "exact": {
+      "sha": "db00d4aeb81c4dd968f9c4190cead898efa8349c",
+      "tree": "d595aaa1d293d76be6f7fd1cdf6761a85c4726db",
+      "local": "d91780365bd9608b160f417005ebcb47da93ff26",
+      "branch": "research/roofed-lab001-exact"
+    },
+    "mesh": {
+      "sha": "9079bdd6fe2132716f0a0508b9d0c418a335b1a6",
+      "tree": "41c1d235f339a8839e3f71876cb039a845c0db99",
+      "local": "a6aa72ff553ee7dd34cb918192d52570a015d6aa",
+      "branch": "research/roofed-lab001-mesh"
+    },
+    "wire": {
+      "sha": "fa052afc520bfeab8e1dcceab66aea7344995ee5",
+      "tree": "e2f7c2dc3c8cce30a4ed742cf00c88c71a079133",
+      "local": "965931ec54e0f13a815b500d27d0a644156302af",
+      "branch": "research/roofed-lab001-transport"
+    }
+  },
+  "runtime_sources": {
+    "control": {
+      "sha": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "tree": "abb117db31465573ab4dae6d48a76bd412d476e7",
+      "local": "bcaebc8993778ffb60d7d4da6950c6ba1ee28675",
+      "branch": "research/roofed-rendering-alternatives-001"
+    },
+    "exact": {
+      "sha": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+      "tree": "50991902c508d845012bf085b117b309df6a78c0",
+      "local": "c89986dbcf1cec875cba614bd45cd2cc1b919dcb",
+      "branch": "research/roofed-lab001-exact"
+    },
+    "mesh": {
+      "sha": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "tree": "1c2f28ce777e59a160a2d5cdf1b0b24b9753673e",
+      "local": "0b3b1a9d65dd578a98b84fd925ce6f0a5e2f162c",
+      "branch": "research/roofed-lab001-mesh"
+    },
+    "wire": {
+      "sha": "e0533435150362255e721330062f19efa1e47e6b",
+      "tree": "0e1342a58d25ee125e94103722653c24dafe169f",
+      "local": "9c59a21bc7f6d150c5ebf8f2b0e3f4aab38615ae",
+      "branch": "research/roofed-lab001-transport"
+    }
+  },
+  "physical_operations": [],
+  "emulator_used": false
+}

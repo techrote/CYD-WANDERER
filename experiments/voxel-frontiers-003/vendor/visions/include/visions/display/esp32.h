@@ -60,6 +60,9 @@ class Esp32Rows final : public RowExecutor, public ComputeExecutor {
   void end();
   bool ready() const { return task_ != nullptr; }
   unsigned stackHighWaterBytes() const;
+#if CAVERN_LAB_NATIVE_DEFAULT
+  uint64_t lastComputeJoinUs() const { return compute_join_us_; }
+#endif
   RenderTimes render(const Scene&, const RenderContext&, Rect, uint16_t*, Clock) override;
   // Simulation and rendering share this task; neither operation may be nested.
   void forRows(unsigned rows, Function function, void* context) override;
@@ -77,6 +80,9 @@ class Esp32Rows final : public RowExecutor, public ComputeExecutor {
   std::atomic<bool> stopping_{false};
   std::atomic<bool> completed_{false};
   uint64_t worker_us_ = 0;
+#if CAVERN_LAB_NATIVE_DEFAULT
+  uint64_t compute_join_us_ = 0;
+#endif
 };
 
 uint64_t esp32Micros(void* unused);

@@ -1,0 +1,790 @@
+{
+  "result": "PASS",
+  "input": "Re-serialized seven retained COM9 range64 records, each polled twice; not a new physical run.",
+  "historical_result": {
+    "parsed_status_polls": 14,
+    "duplicate_polls": 7,
+    "conflicting_duplicate_polls": 0,
+    "distinct_frame_ids": 7,
+    "declared_expected_samples": 7,
+    "shortfall_against_declared_samples": 0,
+    "groups": [
+      {
+        "contract": {
+          "cpu_hz": null,
+          "field": -1,
+          "geometry": 3,
+          "hudless": null,
+          "job_rows": 4,
+          "lcd_hz": 40000000,
+          "projection_parallel": true,
+          "range": 64,
+          "raster": "native",
+          "samples": 76800,
+          "session": 1,
+          "source_fingerprint": "43baf9b01f11a0741c4adecc2dcd35ef0e704816e164585f09ea2934c84c7426",
+          "surface": 32
+        },
+        "fresh_native": true,
+        "initial_statuses": 0,
+        "observed_completed_frames": 7,
+        "declared_observed_warmup": 0,
+        "retained_statistical_samples": 7,
+        "unobserved_frame_ids": 6,
+        "intervening_observed_frames_with_other_settings": 0,
+        "counters": {
+          "input_drops": {
+            "first": 0,
+            "last": 0,
+            "delta": 0,
+            "counter_decreased": false
+          },
+          "dropped_ticks": {
+            "first": 38,
+            "last": 279,
+            "delta": 241,
+            "counter_decreased": false
+          }
+        },
+        "zero_or_missing_completion_intervals": 0,
+        "stages": {
+          "projection_us": {
+            "n": 7,
+            "unavailable": 0,
+            "min": 418511,
+            "p50": 418676,
+            "max": 419548,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          },
+          "conversion_us": {
+            "n": 7,
+            "unavailable": 0,
+            "min": 6165,
+            "p50": 6315,
+            "max": 6321,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          },
+          "completed_interval_us": {
+            "n": 7,
+            "unavailable": 0,
+            "min": 434920,
+            "p50": 434920,
+            "max": 435996,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          },
+          "projection_worker_join_us": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "row_worker_join_us": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "lcd_submit_us": {
+            "n": 7,
+            "unavailable": 0,
+            "min": 4677,
+            "p50": 4680,
+            "max": 4690,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          },
+          "lcd_wait_us": {
+            "n": 7,
+            "unavailable": 0,
+            "min": 1569,
+            "p50": 1572,
+            "max": 1575,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          },
+          "transaction_ownership_us": {
+            "n": 7,
+            "unavailable": 0,
+            "min": 416946,
+            "p50": 416950,
+            "max": 417954,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          },
+          "mesh_build_us": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "mesh_clip_us": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "mesh_raster_us": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "mesh_shade_us": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "present_service_gap_us": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "input_service_gap_highwater_ms": {
+            "n": 7,
+            "unavailable": 0,
+            "min": 189,
+            "p50": 202,
+            "max": 202,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          }
+        },
+        "work_and_resources": {
+          "logical_events": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "scalar_events": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "prefix_events": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "material_queries_avoided": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "fp_additions_avoided": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "certificate_material_queries": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "certificate_cells": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "faces": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "visible_faces": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "tested_faces": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "triangles": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "fragments": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "depth_wins": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "boundary_tests": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "shaded_samples": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "scalar_fallbacks": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "build_overflow": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "internal_free": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "internal_min_free": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "internal_largest": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "dma_free": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "dma_min_free": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "dma_largest": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "loop_stack_highwater_bytes": {
+            "n": 0,
+            "unavailable": 7
+          },
+          "worker_stack_highwater_bytes": {
+            "n": 0,
+            "unavailable": 7
+          }
+        },
+        "poses": [
+          {
+            "frames": 7,
+            "x": 62.5,
+            "y": 1,
+            "z": 14.5,
+            "heading": 1.2881,
+            "pitch": 0.14,
+            "speed": 0
+          },
+          {
+            "frames": 9,
+            "x": 62.5,
+            "y": 1,
+            "z": 14.5,
+            "heading": 1.2881,
+            "pitch": 0.14,
+            "speed": 0
+          },
+          {
+            "frames": 11,
+            "x": 62.5,
+            "y": 1,
+            "z": 14.5,
+            "heading": 1.2881,
+            "pitch": 0.14,
+            "speed": 0
+          },
+          {
+            "frames": 13,
+            "x": 62.5,
+            "y": 1,
+            "z": 14.5,
+            "heading": 1.2881,
+            "pitch": 0.14,
+            "speed": 0
+          },
+          {
+            "frames": 15,
+            "x": 62.5,
+            "y": 1,
+            "z": 14.5,
+            "heading": 1.2881,
+            "pitch": 0.14,
+            "speed": 0
+          },
+          {
+            "frames": 17,
+            "x": 62.5,
+            "y": 1,
+            "z": 14.5,
+            "heading": 1.2881,
+            "pitch": 0.14,
+            "speed": 0
+          },
+          {
+            "frames": 19,
+            "x": 62.5,
+            "y": 1,
+            "z": 14.5,
+            "heading": 1.2881,
+            "pitch": 0.14,
+            "speed": 0
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "No device access or new physical measurement is performed by this parser.",
+      "Sparse polls do not recover missed frame timings; unobserved IDs are not discarded failures.",
+      "Counter deltas, input-service high-water and sparse completion intervals are distinct quantities.",
+      "No field/half/edge raster is labelled a fresh 320x240 frame.",
+      "Transaction ownership is not wire occupancy; no optical or input-to-photon result.",
+      "Stage timers overlap; do not sum them to reconstruct completion interval.",
+      "Clock, pose, source and settings still require a matched A/B capture contract."
+    ]
+  },
+  "adverse_control_result": {
+    "parsed_status_polls": 4,
+    "duplicate_polls": 0,
+    "conflicting_duplicate_polls": 0,
+    "distinct_frame_ids": 4,
+    "declared_expected_samples": 6,
+    "shortfall_against_declared_samples": 2,
+    "groups": [
+      {
+        "contract": {
+          "cpu_hz": null,
+          "field": -1,
+          "geometry": null,
+          "hudless": null,
+          "job_rows": null,
+          "lcd_hz": null,
+          "projection_parallel": null,
+          "range": null,
+          "raster": "native",
+          "samples": 76800,
+          "session": 0,
+          "source_fingerprint": null,
+          "surface": null
+        },
+        "fresh_native": true,
+        "initial_statuses": 0,
+        "observed_completed_frames": 3,
+        "declared_observed_warmup": 0,
+        "retained_statistical_samples": 3,
+        "unobserved_frame_ids": 1,
+        "intervening_observed_frames_with_other_settings": 1,
+        "counters": {
+          "input_drops": {
+            "first": 0,
+            "last": 4,
+            "delta": 4,
+            "counter_decreased": false
+          },
+          "dropped_ticks": {
+            "first": 1,
+            "last": 5,
+            "delta": 4,
+            "counter_decreased": false
+          }
+        },
+        "zero_or_missing_completion_intervals": 0,
+        "stages": {
+          "projection_us": {
+            "n": 3,
+            "unavailable": 0,
+            "min": 100,
+            "p50": 100,
+            "max": 100,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          },
+          "conversion_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "completed_interval_us": {
+            "n": 3,
+            "unavailable": 0,
+            "min": 1000,
+            "p50": 1000,
+            "max": 1000,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          },
+          "projection_worker_join_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "row_worker_join_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "lcd_submit_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "lcd_wait_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "transaction_ownership_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "mesh_build_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "mesh_clip_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "mesh_raster_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "mesh_shade_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "present_service_gap_us": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "input_service_gap_highwater_ms": {
+            "n": 0,
+            "unavailable": 3
+          }
+        },
+        "work_and_resources": {
+          "logical_events": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "scalar_events": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "prefix_events": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "material_queries_avoided": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "fp_additions_avoided": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "certificate_material_queries": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "certificate_cells": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "faces": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "visible_faces": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "tested_faces": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "triangles": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "fragments": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "depth_wins": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "boundary_tests": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "shaded_samples": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "scalar_fallbacks": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "build_overflow": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "internal_free": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "internal_min_free": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "internal_largest": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "dma_free": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "dma_min_free": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "dma_largest": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "loop_stack_highwater_bytes": {
+            "n": 0,
+            "unavailable": 3
+          },
+          "worker_stack_highwater_bytes": {
+            "n": 0,
+            "unavailable": 3
+          }
+        },
+        "poses": [
+          {
+            "frames": 1,
+            "x": null,
+            "y": null,
+            "z": null,
+            "heading": null,
+            "pitch": null,
+            "speed": null
+          },
+          {
+            "frames": 3,
+            "x": null,
+            "y": null,
+            "z": null,
+            "heading": null,
+            "pitch": null,
+            "speed": null
+          },
+          {
+            "frames": 5,
+            "x": null,
+            "y": null,
+            "z": null,
+            "heading": null,
+            "pitch": null,
+            "speed": null
+          }
+        ]
+      },
+      {
+        "contract": {
+          "cpu_hz": null,
+          "field": -1,
+          "geometry": null,
+          "hudless": null,
+          "job_rows": null,
+          "lcd_hz": null,
+          "projection_parallel": null,
+          "range": null,
+          "raster": "noise-even",
+          "samples": 38400,
+          "session": 0,
+          "source_fingerprint": null,
+          "surface": null
+        },
+        "fresh_native": false,
+        "initial_statuses": 0,
+        "observed_completed_frames": 1,
+        "declared_observed_warmup": 0,
+        "retained_statistical_samples": 1,
+        "unobserved_frame_ids": 0,
+        "intervening_observed_frames_with_other_settings": 0,
+        "counters": {
+          "input_drops": {
+            "first": 1,
+            "last": 1,
+            "delta": 0,
+            "counter_decreased": false
+          },
+          "dropped_ticks": {
+            "first": 2,
+            "last": 2,
+            "delta": 0,
+            "counter_decreased": false
+          }
+        },
+        "zero_or_missing_completion_intervals": 0,
+        "stages": {
+          "projection_us": {
+            "n": 1,
+            "unavailable": 0,
+            "min": 100,
+            "p50": 100,
+            "max": 100,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          },
+          "conversion_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "completed_interval_us": {
+            "n": 1,
+            "unavailable": 0,
+            "min": 1000,
+            "p50": 1000,
+            "max": 1000,
+            "tail_limit": "Fewer than 100 observed samples; report range, no p95/p99 population claim."
+          },
+          "projection_worker_join_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "row_worker_join_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "lcd_submit_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "lcd_wait_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "transaction_ownership_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "mesh_build_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "mesh_clip_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "mesh_raster_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "mesh_shade_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "present_service_gap_us": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "input_service_gap_highwater_ms": {
+            "n": 0,
+            "unavailable": 1
+          }
+        },
+        "work_and_resources": {
+          "logical_events": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "scalar_events": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "prefix_events": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "material_queries_avoided": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "fp_additions_avoided": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "certificate_material_queries": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "certificate_cells": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "faces": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "visible_faces": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "tested_faces": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "triangles": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "fragments": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "depth_wins": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "boundary_tests": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "shaded_samples": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "scalar_fallbacks": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "build_overflow": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "internal_free": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "internal_min_free": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "internal_largest": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "dma_free": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "dma_min_free": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "dma_largest": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "loop_stack_highwater_bytes": {
+            "n": 0,
+            "unavailable": 1
+          },
+          "worker_stack_highwater_bytes": {
+            "n": 0,
+            "unavailable": 1
+          }
+        },
+        "poses": [
+          {
+            "frames": 2,
+            "x": null,
+            "y": null,
+            "z": null,
+            "heading": null,
+            "pitch": null,
+            "speed": null
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "No device access or new physical measurement is performed by this parser.",
+      "Sparse polls do not recover missed frame timings; unobserved IDs are not discarded failures.",
+      "Counter deltas, input-service high-water and sparse completion intervals are distinct quantities.",
+      "No field/half/edge raster is labelled a fresh 320x240 frame.",
+      "Transaction ownership is not wire occupancy; no optical or input-to-photon result.",
+      "Stage timers overlap; do not sum them to reconstruct completion interval.",
+      "Clock, pose, source and settings still require a matched A/B capture contract."
+    ]
+  },
+  "malformed_control_lines": 1,
+  "device_operations": []
+}

@@ -1,0 +1,1417 @@
+{
+  "format": 1,
+  "status": "DRAFT/HOLD",
+  "sealed_utc": "2026-12-12T06:03:16Z",
+  "native_output": [
+    320,
+    240
+  ],
+  "fresh_samples": 76800,
+  "lcd_hz": 40000000,
+  "cpu_request_hz": 240000000,
+  "targets": [
+    {
+      "id": "roofed-atlas-reference-ae56757",
+      "environment": "cyd-cavern-atlas-lab-reference",
+      "classification": "Matched authentic roof renderer; exact native control",
+      "scene": "Roofed Atlas",
+      "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "tree": "abb117db31465573ab4dae6d48a76bd412d476e7",
+      "source_sha256": "e0ea21326b1a9cc99cb4eb53937c73a9c3989303339ee62332b6ee1d313ffd1a",
+      "package_filename": "Roofed-Lab001-Roofed-Atlas-Reference-40MHz-APP-ONLY.zip",
+      "package_relative_path": "roofed-atlas-reference-ae56757/Roofed-Lab001-Roofed-Atlas-Reference-40MHz-APP-ONLY.zip",
+      "package_bytes": 5807650,
+      "package_sha256": "e66707b1d5fa1b8203520f17404e55596a18dcb8984f50d1e2811361f45200cf",
+      "app_bytes": 490272,
+      "app_sha256": "bb6ab6fefa314fb34063f2d502dc9fe3707ff0f199a106da8fe9ab70c708db53",
+      "elf_sha256": "78bef3552dd0e3efb819caf05800790136153d3d7d4ffcccdcc738fdd152ba84",
+      "build_flags_sha256": "bee8a3d3aeebf43d777e8827605cdbedab441349afde87fe098142ff78f40708",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_STRATA_DEMO=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 28340,
+        "mode_storage_bytes": 28240,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217452
+      },
+      "static_dram_bytes": 25488,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 38580,
+      "explicit_game_dma_and_task_stack_payload_bytes": 50868,
+      "storage_admission_limit_bytes": 28672,
+      "type_sizes": {
+        "Cavern": [
+          28240
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          28340
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "roofed-atlas-empty-prefix-657a3ad",
+      "environment": "cyd-cavern-atlas-lab-empty",
+      "classification": "Conservatively gated exact native empty-prefix acceleration",
+      "scene": "Roofed Atlas",
+      "commit": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+      "tree": "50991902c508d845012bf085b117b309df6a78c0",
+      "source_sha256": "d53c0c4c53c72041fef28b731c559b9f3f3f4aa64ab5e485afd08ef2df864815",
+      "package_filename": "Roofed-Lab001-Roofed-Atlas-Empty-Prefix-40MHz-APP-ONLY.zip",
+      "package_relative_path": "roofed-atlas-empty-prefix-657a3ad/Roofed-Lab001-Roofed-Atlas-Empty-Prefix-40MHz-APP-ONLY.zip",
+      "package_bytes": 5819120,
+      "package_sha256": "b33d58f97f449de8b236c6fa16dd4f8f44dc7f0c19c68fce3e707095da4cd4fd",
+      "app_bytes": 492096,
+      "app_sha256": "d826a1f218547e7b21bbb5220dd2834ef02127962ce05d941b0c99f5472b5d2f",
+      "elf_sha256": "fd0aa3df5c185b16af1036f587f731cce2d7f70cf7995bfd8669ecaea0f3a0c6",
+      "build_flags_sha256": "d936d6bb52fde087c1e56d70b054913dbad393662f77aae8a7f3dfa8da340834",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_EMPTY_BRICKS=1",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_SCALAR_DDA=1",
+        "CAVERN_STRATA_DEMO=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 28352,
+        "mode_storage_bytes": 28252,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217740
+      },
+      "static_dram_bytes": 25488,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 38592,
+      "explicit_game_dma_and_task_stack_payload_bytes": 50880,
+      "storage_admission_limit_bytes": 28672,
+      "type_sizes": {
+        "Cavern": [
+          28252
+        ],
+        "RayOrigin": [
+          68
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          156
+        ],
+        "Session": [
+          28352
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "crystal-run-empty-prefix-657a3ad",
+      "environment": "cyd-cavern-crystal-run-lab-empty",
+      "classification": "Conservatively gated exact native empty-prefix acceleration",
+      "scene": "Crystal Run 023",
+      "commit": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+      "tree": "50991902c508d845012bf085b117b309df6a78c0",
+      "source_sha256": "d53c0c4c53c72041fef28b731c559b9f3f3f4aa64ab5e485afd08ef2df864815",
+      "package_filename": "Roofed-Lab001-Crystal-Run-Empty-Prefix-40MHz-APP-ONLY.zip",
+      "package_relative_path": "crystal-run-empty-prefix-657a3ad/Roofed-Lab001-Crystal-Run-Empty-Prefix-40MHz-APP-ONLY.zip",
+      "package_bytes": 5826283,
+      "package_sha256": "4523c1c55a5a4755db848f931f28f2327ed2b70b732ffec456f2036c305e2fe5",
+      "app_bytes": 476512,
+      "app_sha256": "d63b3fae0c5e54519e59bccba32dff44b2c42508c4d8eb423a6b7547c063c8d8",
+      "elf_sha256": "d5d8e2d585dc704a8c413a95272319f4303f3ce725de3073cf9ca2c1039e656a",
+      "build_flags_sha256": "a85d5e59f50d5ecefab0da0bfd5060c4b28fb6c9b02dd2e8777dcb195c58ac10",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_CRYSTAL_RUN=1",
+        "CAVERN_EMPTY_BRICKS=1",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_NIGHTWOOD_LONG=1",
+        "CAVERN_NIGHT_FOREST=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_SCALAR_DDA=1",
+        "CAVERN_SHAPE_LAB=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 32532,
+        "mode_storage_bytes": 32432,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061204028
+      },
+      "static_dram_bytes": 25520,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 42772,
+      "explicit_game_dma_and_task_stack_payload_bytes": 55060,
+      "storage_admission_limit_bytes": 32768,
+      "type_sizes": {
+        "Cavern": [
+          32432
+        ],
+        "RayOrigin": [
+          68
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          156
+        ],
+        "Session": [
+          32532
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "roofed-atlas-scalar-ae56757",
+      "environment": "cyd-cavern-atlas-lab-scalar",
+      "classification": "Matched scalar control; ordinary Atlas traversal unchanged",
+      "scene": "Roofed Atlas",
+      "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "tree": "abb117db31465573ab4dae6d48a76bd412d476e7",
+      "source_sha256": "e0ea21326b1a9cc99cb4eb53937c73a9c3989303339ee62332b6ee1d313ffd1a",
+      "package_filename": "Roofed-Lab001-Roofed-Atlas-Scalar-40MHz-APP-ONLY.zip",
+      "package_relative_path": "roofed-atlas-scalar-ae56757/Roofed-Lab001-Roofed-Atlas-Scalar-40MHz-APP-ONLY.zip",
+      "package_bytes": 5807422,
+      "package_sha256": "1631fd6b4630f7b6edf078f56426f4050ee45125e4d9eba2b7768118ce41f950",
+      "app_bytes": 490320,
+      "app_sha256": "893f1ca8b88f567ed239058b098519e92c760d50d52539734b392fc043114844",
+      "elf_sha256": "2acf2dd05e7c65d0c5e1bd61a0281bc327394aab72eb9d203156f0655aecfa40",
+      "build_flags_sha256": "0518509fa73066b2202d1ad56538b8da755c1388879c84ec2abd739fa4d87165",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_SCALAR_DDA=1",
+        "CAVERN_STRATA_DEMO=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 28340,
+        "mode_storage_bytes": 28240,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217492
+      },
+      "static_dram_bytes": 25488,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 38580,
+      "explicit_game_dma_and_task_stack_payload_bytes": 50868,
+      "storage_admission_limit_bytes": 28672,
+      "type_sizes": {
+        "Cavern": [
+          28240
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          28340
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "plain-longwood-empty-prefix-657a3ad",
+      "environment": "cyd-cavern-nightwood-lab-empty",
+      "classification": "Conservatively gated exact native empty-prefix acceleration",
+      "scene": "plain Longwood Nightwood",
+      "commit": "657a3ad390a6bc6463f3f8cbefd3db369e7b24c4",
+      "tree": "50991902c508d845012bf085b117b309df6a78c0",
+      "source_sha256": "d53c0c4c53c72041fef28b731c559b9f3f3f4aa64ab5e485afd08ef2df864815",
+      "package_filename": "Roofed-Lab001-Plain-Longwood-Empty-Prefix-40MHz-APP-ONLY.zip",
+      "package_relative_path": "plain-longwood-empty-prefix-657a3ad/Roofed-Lab001-Plain-Longwood-Empty-Prefix-40MHz-APP-ONLY.zip",
+      "package_bytes": 5796301,
+      "package_sha256": "905f8655de1f47e45b4308056efb3775b166fc5e7058f2293207003c7e5bf69c",
+      "app_bytes": 471152,
+      "app_sha256": "f9fa1aa98c60c3330cea2d79f4451d24964b323561a2f712da40c1ce293947ea",
+      "elf_sha256": "84c9a0f23f14b93dd23f776219326c8b6b28fa81fce2df7cc0f695bb5fb05e8b",
+      "build_flags_sha256": "4f8cee297bfd3291c52b911255e27e619b7bf6de06385a43b4cfccd8462ab57f",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_EMPTY_BRICKS=1",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_NIGHTWOOD_LONG=1",
+        "CAVERN_NIGHT_FOREST=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_SCALAR_DDA=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 31188,
+        "mode_storage_bytes": 31088,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203576
+      },
+      "static_dram_bytes": 25480,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 41428,
+      "explicit_game_dma_and_task_stack_payload_bytes": 53716,
+      "storage_admission_limit_bytes": 32768,
+      "type_sizes": {
+        "Cavern": [
+          31088
+        ],
+        "RayOrigin": [
+          68
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          156
+        ],
+        "Session": [
+          31188
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "crystal-run-reference-ae56757",
+      "environment": "cyd-cavern-crystal-run-lab-reference",
+      "classification": "Matched authentic original DDA algorithm; exact native control",
+      "scene": "Crystal Run 023",
+      "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "tree": "abb117db31465573ab4dae6d48a76bd412d476e7",
+      "source_sha256": "e0ea21326b1a9cc99cb4eb53937c73a9c3989303339ee62332b6ee1d313ffd1a",
+      "package_filename": "Roofed-Lab001-Crystal-Run-Reference-40MHz-APP-ONLY.zip",
+      "package_relative_path": "crystal-run-reference-ae56757/Roofed-Lab001-Crystal-Run-Reference-40MHz-APP-ONLY.zip",
+      "package_bytes": 5813936,
+      "package_sha256": "e857a40801efb497685e237550307ccb06a3b736e6ffc3d11ff9400ba841bdbe",
+      "app_bytes": 474688,
+      "app_sha256": "0966f0f1d8501c4be9b26b8fc302193a37bb4334ee4686f5de9ffdc421568103",
+      "elf_sha256": "11bcb1245eb1b6b0d5ccf1e20b81e21307c49b8da620afdeeb620049b62023ae",
+      "build_flags_sha256": "bc170b815532b5d1781b88fbd760634f101ee40721e86ebb0242990d9f09b43d",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_CRYSTAL_RUN=1",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_NIGHTWOOD_LONG=1",
+        "CAVERN_NIGHT_FOREST=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_SHAPE_LAB=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 32520,
+        "mode_storage_bytes": 32420,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203740
+      },
+      "static_dram_bytes": 25520,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 42760,
+      "explicit_game_dma_and_task_stack_payload_bytes": 55048,
+      "storage_admission_limit_bytes": 32768,
+      "type_sizes": {
+        "Cavern": [
+          32420
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          32520
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "crystal-run-mesh-joined-f0a900e",
+      "environment": "cyd-cavern-crystal-run-lab-mesh-parallel",
+      "classification": "Different surface renderer; approximate boundary ownership, joined disjoint shading",
+      "scene": "Crystal Run 023",
+      "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "tree": "1c2f28ce777e59a160a2d5cdf1b0b24b9753673e",
+      "source_sha256": "c2db9911c83113047396ee814a415cd6d06f582966127f39789f0fe942b759fe",
+      "package_filename": "Roofed-Lab001-Crystal-Run-Mesh-Joined-40MHz-APP-ONLY.zip",
+      "package_relative_path": "crystal-run-mesh-joined-f0a900e/Roofed-Lab001-Crystal-Run-Mesh-Joined-40MHz-APP-ONLY.zip",
+      "package_bytes": 5917130,
+      "package_sha256": "5c6fe8f8f9674f7d47d08a209eca773bb7320569b2555aefbd2109b7de9022e0",
+      "app_bytes": 491904,
+      "app_sha256": "7d1af0e7dc58f9d300b9f1281d88c6162ca59296064923322bf1d721a5eef728",
+      "elf_sha256": "5231dc1874a58278a926d149dad5ec2cc2185d6cf23c6e812fdce61faa2d17b9",
+      "build_flags_sha256": "d2767b339a982cce0ad4d5c205b4e4820e920a96a57883e9b696687c54681df8",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_CRYSTAL_RUN=1",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_MESH_SHADE_WORKER=1",
+        "CAVERN_NIGHTWOOD_LONG=1",
+        "CAVERN_NIGHT_FOREST=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_SHAPE_LAB=1",
+        "CAVERN_SURFACE_MESH=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 84856,
+        "mode_storage_bytes": 84752,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061204200
+      },
+      "static_dram_bytes": 25520,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 95096,
+      "explicit_game_dma_and_task_stack_payload_bytes": 107384,
+      "storage_admission_limit_bytes": 98304,
+      "type_sizes": {
+        "Cavern": [
+          84752
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          128
+        ],
+        "MeshStats": [
+          96
+        ],
+        "Session": [
+          84856
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "crystal-run-scalar-ae56757",
+      "environment": "cyd-cavern-crystal-run-lab-scalar",
+      "classification": "Matched scalar DDA; exact native control",
+      "scene": "Crystal Run 023",
+      "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "tree": "abb117db31465573ab4dae6d48a76bd412d476e7",
+      "source_sha256": "e0ea21326b1a9cc99cb4eb53937c73a9c3989303339ee62332b6ee1d313ffd1a",
+      "package_filename": "Roofed-Lab001-Crystal-Run-Scalar-40MHz-APP-ONLY.zip",
+      "package_relative_path": "crystal-run-scalar-ae56757/Roofed-Lab001-Crystal-Run-Scalar-40MHz-APP-ONLY.zip",
+      "package_bytes": 5815149,
+      "package_sha256": "87b7ee46eb1d6014b74ead8534619eadff3c191ad822e04cda6035d7a6e20cc7",
+      "app_bytes": 474832,
+      "app_sha256": "917f66a92f8e0d21d1b7b1be27480f109079ed1a01ad13f214e55c89f54d8114",
+      "elf_sha256": "7125015d923ce840541a94dc4bf40742fef5b08a1fc8e931298c7c359eb955c3",
+      "build_flags_sha256": "aff45097721a7a8a595e876d5dfd8dcd085c9ddd127495643ee2248d81c18ef2",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_CRYSTAL_RUN=1",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_NIGHTWOOD_LONG=1",
+        "CAVERN_NIGHT_FOREST=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_SCALAR_DDA=1",
+        "CAVERN_SHAPE_LAB=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 32520,
+        "mode_storage_bytes": 32420,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203780
+      },
+      "static_dram_bytes": 25520,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 42760,
+      "explicit_game_dma_and_task_stack_payload_bytes": 55048,
+      "storage_admission_limit_bytes": 32768,
+      "type_sizes": {
+        "Cavern": [
+          32420
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          32520
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "roofed-atlas-mesh-joined-f0a900e",
+      "environment": "cyd-cavern-atlas-lab-mesh-parallel",
+      "classification": "Different surface renderer; approximate boundary ownership, joined disjoint shading",
+      "scene": "Roofed Atlas",
+      "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "tree": "1c2f28ce777e59a160a2d5cdf1b0b24b9753673e",
+      "source_sha256": "c2db9911c83113047396ee814a415cd6d06f582966127f39789f0fe942b759fe",
+      "package_filename": "Roofed-Lab001-Roofed-Atlas-Mesh-Joined-40MHz-APP-ONLY.zip",
+      "package_relative_path": "roofed-atlas-mesh-joined-f0a900e/Roofed-Lab001-Roofed-Atlas-Mesh-Joined-40MHz-APP-ONLY.zip",
+      "package_bytes": 5904972,
+      "package_sha256": "4c56bb45872b67d214c8711e6fbd4385ecb47c7f4c3cd90765f66a590af8a4b0",
+      "app_bytes": 506624,
+      "app_sha256": "259aface44fa30f99630ea5cfc8066d363af3448439e2e044d0cfa6b37f151eb",
+      "elf_sha256": "b7822e522d2f4526df36734cf28ee74cf8a302a89798d0e9a42d32456668751e",
+      "build_flags_sha256": "7ccf2df67623cf4cb101ef4f73ddb154a7c63977de77678ba7ac0d96eb7d208e",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_MESH_SHADE_WORKER=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_STRATA_DEMO=1",
+        "CAVERN_SURFACE_MESH=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 80672,
+        "mode_storage_bytes": 80568,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217912
+      },
+      "static_dram_bytes": 25488,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 90912,
+      "explicit_game_dma_and_task_stack_payload_bytes": 103200,
+      "storage_admission_limit_bytes": 98304,
+      "type_sizes": {
+        "Cavern": [
+          80568
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          128
+        ],
+        "MeshStats": [
+          96
+        ],
+        "Session": [
+          80672
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "plain-longwood-scalar-ae56757",
+      "environment": "cyd-cavern-nightwood-lab-scalar",
+      "classification": "Matched plain Longwood scalar; exact native control",
+      "scene": "plain Longwood Nightwood",
+      "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+      "tree": "abb117db31465573ab4dae6d48a76bd412d476e7",
+      "source_sha256": "e0ea21326b1a9cc99cb4eb53937c73a9c3989303339ee62332b6ee1d313ffd1a",
+      "package_filename": "Roofed-Lab001-Plain-Longwood-Scalar-40MHz-APP-ONLY.zip",
+      "package_relative_path": "plain-longwood-scalar-ae56757/Roofed-Lab001-Plain-Longwood-Scalar-40MHz-APP-ONLY.zip",
+      "package_bytes": 5786203,
+      "package_sha256": "65f5ec0a57bd9f08e55e236dbfc490406fd4832cbe92f44cfa9cda47eb193b12",
+      "app_bytes": 469360,
+      "app_sha256": "4edfcd5da18523e382c71064c0c6d25516ba601b4e7896c59a26cdcfd7ab9704",
+      "elf_sha256": "69c4ac66eebd787690367c46e5337a6ef9d7ddcc7cd1d01221569f274a00d104",
+      "build_flags_sha256": "e331fc4b22042f2af05611d2c32c95bae4923b46e0c7af304e63172462bf1f30",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_NIGHTWOOD_LONG=1",
+        "CAVERN_NIGHT_FOREST=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_SCALAR_DDA=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 31176,
+        "mode_storage_bytes": 31076,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203328
+      },
+      "static_dram_bytes": 25480,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 41416,
+      "explicit_game_dma_and_task_stack_payload_bytes": 53704,
+      "storage_admission_limit_bytes": 32768,
+      "type_sizes": {
+        "Cavern": [
+          31076
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          31176
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "crystal-run-mesh-serial-f0a900e",
+      "environment": "cyd-cavern-crystal-run-lab-mesh",
+      "classification": "Different surface renderer; approximate boundary ownership, serial shading",
+      "scene": "Crystal Run 023",
+      "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "tree": "1c2f28ce777e59a160a2d5cdf1b0b24b9753673e",
+      "source_sha256": "c2db9911c83113047396ee814a415cd6d06f582966127f39789f0fe942b759fe",
+      "package_filename": "Roofed-Lab001-Crystal-Run-Mesh-Serial-40MHz-APP-ONLY.zip",
+      "package_relative_path": "crystal-run-mesh-serial-f0a900e/Roofed-Lab001-Crystal-Run-Mesh-Serial-40MHz-APP-ONLY.zip",
+      "package_bytes": 5909740,
+      "package_sha256": "7286a44680b16bc4eaab73f37c94dedf3e44d26c557c14bb5c0b3c2d82569aa4",
+      "app_bytes": 490912,
+      "app_sha256": "752fd1d408193d473d559186158e45d9098b8b3e8bcbf928c6544d0c970158a9",
+      "elf_sha256": "7380e308fc45a85f97fa535ad3984dda160887df5c7b131024374a21c69f8ca2",
+      "build_flags_sha256": "365370120068e1e08d694f8483450f77d929656209aa7b2823e1cb0ace79f93a",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_CRYSTAL_RUN=1",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_NIGHTWOOD_LONG=1",
+        "CAVERN_NIGHT_FOREST=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_SHAPE_LAB=1",
+        "CAVERN_SURFACE_MESH=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 84856,
+        "mode_storage_bytes": 84752,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061204200
+      },
+      "static_dram_bytes": 25520,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 95096,
+      "explicit_game_dma_and_task_stack_payload_bytes": 107384,
+      "storage_admission_limit_bytes": 98304,
+      "type_sizes": {
+        "Cavern": [
+          84752
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          128
+        ],
+        "MeshStats": [
+          96
+        ],
+        "Session": [
+          84856
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "crystal-run-wire-palette-e053343",
+      "environment": "cyd-cavern-crystal-run-wire",
+      "classification": "Exact wire-order RGB565; independent transport experiment",
+      "scene": "Crystal Run 023",
+      "commit": "e0533435150362255e721330062f19efa1e47e6b",
+      "tree": "0e1342a58d25ee125e94103722653c24dafe169f",
+      "source_sha256": "32f07aa1099871928bffa876709fa9269b8d86354aeb885e6f811db9993a0fe9",
+      "package_filename": "Roofed-Lab001-Crystal-Run-Wire-Palette-40MHz-APP-ONLY.zip",
+      "package_relative_path": "crystal-run-wire-palette-e053343/Roofed-Lab001-Crystal-Run-Wire-Palette-40MHz-APP-ONLY.zip",
+      "package_bytes": 5821016,
+      "package_sha256": "3dc7325f17519b4606cfe8b41f62a46baa1da1caeb482a6da530276715bc1ce8",
+      "app_bytes": 476912,
+      "app_sha256": "83e069fcd42d4193705f83869de019a48ae375a2de896d8c774de7f698096ff1",
+      "elf_sha256": "dcbd606163c905d85d081d3a4b35e551d3709e33aac342d140c2db17d2abcdc1",
+      "build_flags_sha256": "89b704a444099e3dfb244a901936472c4334a4f99dc0bf5cdcca0ddbe2fcd6aa",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_CRYSTAL_RUN=1",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_NIGHTWOOD_LONG=1",
+        "CAVERN_NIGHT_FOREST=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_SCALAR_DDA=1",
+        "CAVERN_SHAPE_LAB=1",
+        "CAVERN_WIRE_PALETTE=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 33544,
+        "mode_storage_bytes": 33444,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061203944
+      },
+      "static_dram_bytes": 25544,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 43784,
+      "explicit_game_dma_and_task_stack_payload_bytes": 56072,
+      "storage_admission_limit_bytes": 33792,
+      "type_sizes": {
+        "Cavern": [
+          33444
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          20
+        ],
+        "Projection": [
+          128
+        ],
+        "Session": [
+          33544
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    },
+    {
+      "id": "roofed-atlas-mesh-serial-f0a900e",
+      "environment": "cyd-cavern-atlas-lab-mesh",
+      "classification": "Different surface renderer; approximate boundary ownership, serial shading",
+      "scene": "Roofed Atlas",
+      "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "tree": "1c2f28ce777e59a160a2d5cdf1b0b24b9753673e",
+      "source_sha256": "c2db9911c83113047396ee814a415cd6d06f582966127f39789f0fe942b759fe",
+      "package_filename": "Roofed-Lab001-Roofed-Atlas-Mesh-Serial-40MHz-APP-ONLY.zip",
+      "package_relative_path": "roofed-atlas-mesh-serial-f0a900e/Roofed-Lab001-Roofed-Atlas-Mesh-Serial-40MHz-APP-ONLY.zip",
+      "package_bytes": 5896768,
+      "package_sha256": "1541690ec8121154a55d2d1792fac4bc3b57b086df493399de2246d3abb136a9",
+      "app_bytes": 505680,
+      "app_sha256": "b9b324db4d592ddcde6ef00031009cd887d75a7f7b5d3661b17466ae71d9aabb",
+      "elf_sha256": "98e659f9b025d5332badfe5923ff2f727389724f846e30840c5f6c88c9c09dfb",
+      "build_flags_sha256": "a613f7f7623e9f242a7db59eab491f78bb07eb4e49185d057f2525ae5b60df02",
+      "definitions": [
+        "ARDUINO=10812",
+        "ARDUINO_ARCH_ESP32",
+        "ARDUINO_BOARD=\\\"Espressif ESP32 Dev Module\\\"",
+        "ARDUINO_ESP32_DEV",
+        "ARDUINO_PARTITION_default",
+        "ARDUINO_VARIANT=\\\"esp32\\\"",
+        "CAVERN_LAB_NATIVE=1",
+        "CAVERN_LAB_NATIVE_DEFAULT=1",
+        "CAVERN_RESEARCH_FIRMWARE=1",
+        "CAVERN_STRATA_DEMO=1",
+        "CAVERN_SURFACE_MESH=1",
+        "ESP32",
+        "ESP_PLATFORM",
+        "F_CPU=240000000L",
+        "HAVE_CONFIG_H",
+        "IDF_VER=\\\"v4.4.7-dirty\\\"",
+        "LGFX_USE_V1",
+        "MBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\"",
+        "PLATFORMIO=60119",
+        "TANGENTS_LCD_HZ=40000000",
+        "TANGENTS_PARALLEL_ROWS=1",
+        "UNITY_INCLUDE_CONFIG_H",
+        "WITH_POSIX",
+        "_GNU_SOURCE",
+        "_POSIX_READER_WRITER_LOCKS"
+      ],
+      "protocol": {
+        "commit": "ae5675796c3487be1a1ffaa837423f1087fa46f0",
+        "path": "experiments/roofed-rendering-lab-001/BENCHMARK-CONTRACT.md",
+        "sha256": "43837a1e230765172260c00a2a3d6d15b28fbbc0884f8fa09130f19c570b8961"
+      },
+      "compiler_sizeof": {
+        "magic": 1413959217,
+        "version": 1,
+        "mode": 3,
+        "engine_bytes": 80672,
+        "mode_storage_bytes": 80568,
+        "dma_strip_bytes": 5120,
+        "dma_strip_count": 2,
+        "worker_stack_bytes": 4096,
+        "loop_stack_bytes": 8192,
+        "touch_queue_bytes": 384,
+        "elf_section": ".flash.rodata",
+        "elf_section_flags": 3,
+        "address": 1061217912
+      },
+      "static_dram_bytes": 25488,
+      "iram_sections_bytes": 62803,
+      "startup_game_allocations_bytes": 90912,
+      "explicit_game_dma_and_task_stack_payload_bytes": 103200,
+      "storage_admission_limit_bytes": 98304,
+      "type_sizes": {
+        "Cavern": [
+          80568
+        ],
+        "RayOrigin": [
+          40
+        ],
+        "RayHit": [
+          16
+        ],
+        "Projection": [
+          128
+        ],
+        "MeshStats": [
+          96
+        ],
+        "Session": [
+          80672
+        ]
+      },
+      "precompiled_archive_count": 52,
+      "compiled_translation_unit_count": 74,
+      "physical_boot": "NOT RUN",
+      "no_unbounded_waits_gate": "NOT SATISFIED; mandatory HOLD"
+    }
+  ],
+  "blocked_targets": [
+    {
+      "id": "plain-longwood-mesh-large-blocked-f0a900e",
+      "result": "BLOCKED",
+      "reason": "Post-link mode storage exceeds the predeclared lab mesh 98,304-byte admission budget; this is not the original renderer budget or a measured hardware allocation ceiling",
+      "commit": "f0a900e203e4637c278364235f9fdef39a9852ea",
+      "tree": "1c2f28ce777e59a160a2d5cdf1b0b24b9753673e",
+      "environment": "cyd-cavern-nightwood-lab-mesh-large",
+      "commands": [
+        [
+          "taskset",
+          "-c",
+          "8",
+          "/workspace/scratch/8e785d2d26f8/roofed-pio-venv/bin/pio",
+          "run",
+          "-d",
+          "/home/agent/roofed-lab-published/mesh-f0a900e/experiments/voxel-frontiers-003",
+          "-e",
+          "cyd-cavern-nightwood-lab-mesh-large",
+          "-j",
+          "1",
+          "-t",
+          "compiledb"
+        ],
+        [
+          "taskset",
+          "-c",
+          "8",
+          "/workspace/scratch/8e785d2d26f8/roofed-pio-venv/bin/pio",
+          "run",
+          "-d",
+          "/home/agent/roofed-lab-published/mesh-f0a900e/experiments/voxel-frontiers-003",
+          "-e",
+          "cyd-cavern-nightwood-lab-mesh-large",
+          "-j",
+          "1"
+        ]
+      ],
+      "compiled_app_exists": true,
+      "owner_runnable_package": false,
+      "runtime_allocation_or_boot_tested": false,
+      "physical_operations": [],
+      "outputs": {
+        "bootloader.bin": {
+          "bytes": 17536,
+          "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+        },
+        "compile_commands.json": {
+          "bytes": 1788578,
+          "sha256": "73be30e27d471d23c4c93bc07199312b7709e05bdaf623f1261c40922709d13d"
+        },
+        "compiledb.log": {
+          "bytes": 1541,
+          "sha256": "633a2fce3a535dd157e1cfd0eb8b4a73575c9fe7f37a48de72c84121b8d939b6"
+        },
+        "firmware.bin": {
+          "bytes": 484832,
+          "sha256": "a93cf195d46292fc059bc963ae9160c0dcd6efc5d521e2a4d607c3f1af1a3f1c"
+        },
+        "firmware.elf": {
+          "bytes": 13358592,
+          "sha256": "ac06a5314071337d5873b32850e31a5981b12070761c9be5753c4c16ddd1c235"
+        },
+        "firmware.map": {
+          "bytes": 11571017,
+          "sha256": "4603286c1a83f2353708469d77588761fefc4bba33fbaa600c146503ccdaeb79"
+        },
+        "partitions.bin": {
+          "bytes": 3072,
+          "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+        },
+        "target-build.log": {
+          "bytes": 11270,
+          "sha256": "5581dfd5095afb4d6c28aae2dedbce2a5939687499da7fb431a218ebe174b87f"
+        }
+      },
+      "source_checkout": "/home/agent/roofed-lab-published/mesh-f0a900e",
+      "reproducible_build_directory_pruned": true
+    }
+  ],
+  "metadata_normalizations": [
+    {
+      "id": "roofed-atlas-reference-ae56757",
+      "before_zip_sha256": "543d679f5fd66aa813d2332ed475e8d49bebd5b16045e9e321a14b6310e584dc",
+      "after_zip_sha256": "e66707b1d5fa1b8203520f17404e55596a18dcb8984f50d1e2811361f45200cf",
+      "app_sha256_unchanged": "bb6ab6fefa314fb34063f2d502dc9fe3707ff0f199a106da8fe9ab70c708db53",
+      "elf_sha256_unchanged": "78bef3552dd0e3efb819caf05800790136153d3d7d4ffcccdcc738fdd152ba84",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "roofed-atlas-empty-prefix-657a3ad",
+      "before_zip_sha256": "612c39ba0673b1576effb7d64a84fd3f32fca2d6334ced3fc3cc170b6aa3bcf5",
+      "after_zip_sha256": "b33d58f97f449de8b236c6fa16dd4f8f44dc7f0c19c68fce3e707095da4cd4fd",
+      "app_sha256_unchanged": "d826a1f218547e7b21bbb5220dd2834ef02127962ce05d941b0c99f5472b5d2f",
+      "elf_sha256_unchanged": "fd0aa3df5c185b16af1036f587f731cce2d7f70cf7995bfd8669ecaea0f3a0c6",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "crystal-run-empty-prefix-657a3ad",
+      "before_zip_sha256": "70a1fc5338860c0f97077658aff95f4a911a21a001de0f61d8873b780a5c2a7d",
+      "after_zip_sha256": "4523c1c55a5a4755db848f931f28f2327ed2b70b732ffec456f2036c305e2fe5",
+      "app_sha256_unchanged": "d63b3fae0c5e54519e59bccba32dff44b2c42508c4d8eb423a6b7547c063c8d8",
+      "elf_sha256_unchanged": "d5d8e2d585dc704a8c413a95272319f4303f3ce725de3073cf9ca2c1039e656a",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "roofed-atlas-scalar-ae56757",
+      "before_zip_sha256": "5c88f9a5574545ccc8440661c7317bf93c821fbeb635da25c626312542e17a9a",
+      "after_zip_sha256": "1631fd6b4630f7b6edf078f56426f4050ee45125e4d9eba2b7768118ce41f950",
+      "app_sha256_unchanged": "893f1ca8b88f567ed239058b098519e92c760d50d52539734b392fc043114844",
+      "elf_sha256_unchanged": "2acf2dd05e7c65d0c5e1bd61a0281bc327394aab72eb9d203156f0655aecfa40",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "plain-longwood-empty-prefix-657a3ad",
+      "before_zip_sha256": "62098da766ae9bae3dc5f3b464a0a28bb1b0863b5e2668492b172e2608e2c512",
+      "after_zip_sha256": "905f8655de1f47e45b4308056efb3775b166fc5e7058f2293207003c7e5bf69c",
+      "app_sha256_unchanged": "f9fa1aa98c60c3330cea2d79f4451d24964b323561a2f712da40c1ce293947ea",
+      "elf_sha256_unchanged": "84c9a0f23f14b93dd23f776219326c8b6b28fa81fce2df7cc0f695bb5fb05e8b",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "crystal-run-reference-ae56757",
+      "before_zip_sha256": "5b7c34e70c440e96c46b6adcb441a3e18a43b0bedd970b2ace3bf825a14097d2",
+      "after_zip_sha256": "e857a40801efb497685e237550307ccb06a3b736e6ffc3d11ff9400ba841bdbe",
+      "app_sha256_unchanged": "0966f0f1d8501c4be9b26b8fc302193a37bb4334ee4686f5de9ffdc421568103",
+      "elf_sha256_unchanged": "11bcb1245eb1b6b0d5ccf1e20b81e21307c49b8da620afdeeb620049b62023ae",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "crystal-run-mesh-joined-f0a900e",
+      "before_zip_sha256": "7b7a95a7acf247fb78e8ec196ffc3372902d0e12cfbcbd5d83db5bd8326a3c2d",
+      "after_zip_sha256": "5c6fe8f8f9674f7d47d08a209eca773bb7320569b2555aefbd2109b7de9022e0",
+      "app_sha256_unchanged": "7d1af0e7dc58f9d300b9f1281d88c6162ca59296064923322bf1d721a5eef728",
+      "elf_sha256_unchanged": "5231dc1874a58278a926d149dad5ec2cc2185d6cf23c6e812fdce61faa2d17b9",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "crystal-run-scalar-ae56757",
+      "before_zip_sha256": "cb68acad15c585ccdcc8a763c0a4a5d466d23f7cf9204dc5c6877a27e84d5c66",
+      "after_zip_sha256": "87b7ee46eb1d6014b74ead8534619eadff3c191ad822e04cda6035d7a6e20cc7",
+      "app_sha256_unchanged": "917f66a92f8e0d21d1b7b1be27480f109079ed1a01ad13f214e55c89f54d8114",
+      "elf_sha256_unchanged": "7125015d923ce840541a94dc4bf40742fef5b08a1fc8e931298c7c359eb955c3",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "roofed-atlas-mesh-joined-f0a900e",
+      "before_zip_sha256": "a3bc3a01f4310e31ea244a8f185dd700a6fe5070d1cc4c80d9a76220d9351558",
+      "after_zip_sha256": "4c56bb45872b67d214c8711e6fbd4385ecb47c7f4c3cd90765f66a590af8a4b0",
+      "app_sha256_unchanged": "259aface44fa30f99630ea5cfc8066d363af3448439e2e044d0cfa6b37f151eb",
+      "elf_sha256_unchanged": "b7822e522d2f4526df36734cf28ee74cf8a302a89798d0e9a42d32456668751e",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "plain-longwood-scalar-ae56757",
+      "before_zip_sha256": "5bad969ff16290a67cb627966a5acc3256a9829c39cf2075d334de5c6fc9f25a",
+      "after_zip_sha256": "65f5ec0a57bd9f08e55e236dbfc490406fd4832cbe92f44cfa9cda47eb193b12",
+      "app_sha256_unchanged": "4edfcd5da18523e382c71064c0c6d25516ba601b4e7896c59a26cdcfd7ab9704",
+      "elf_sha256_unchanged": "69c4ac66eebd787690367c46e5337a6ef9d7ddcc7cd1d01221569f274a00d104",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "crystal-run-mesh-serial-f0a900e",
+      "before_zip_sha256": "8043e5eab3ec8261080e33c4f3b6b97039c3ea223a337b647b7f43029ee0cdd4",
+      "after_zip_sha256": "7286a44680b16bc4eaab73f37c94dedf3e44d26c557c14bb5c0b3c2d82569aa4",
+      "app_sha256_unchanged": "752fd1d408193d473d559186158e45d9098b8b3e8bcbf928c6544d0c970158a9",
+      "elf_sha256_unchanged": "7380e308fc45a85f97fa535ad3984dda160887df5c7b131024374a21c69f8ca2",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "crystal-run-wire-palette-e053343",
+      "before_zip_sha256": "49f3385f553bc5b6d88e493eeb6559e802c553104508c571261749732c4c43d9",
+      "after_zip_sha256": "3dc7325f17519b4606cfe8b41f62a46baa1da1caeb482a6da530276715bc1ce8",
+      "app_sha256_unchanged": "83e069fcd42d4193705f83869de019a48ae375a2de896d8c774de7f698096ff1",
+      "elf_sha256_unchanged": "dcbd606163c905d85d081d3a4b35e551d3709e33aac342d140c2db17d2abcdc1",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    },
+    {
+      "id": "roofed-atlas-mesh-serial-f0a900e",
+      "before_zip_sha256": "2215ec6eff59b9240b051d80aa927fda5ecbb420b65fa17cb252e7fd50262416",
+      "after_zip_sha256": "1541690ec8121154a55d2d1792fac4bc3b57b086df493399de2246d3abb136a9",
+      "app_sha256_unchanged": "b9b324db4d592ddcde6ef00031009cd887d75a7f7b5d3661b17466ae71d9aabb",
+      "elf_sha256_unchanged": "98e659f9b025d5332badfe5923ff2f727389724f846e30840c5f6c88c9c09dfb",
+      "scope": "Uniform strict protocol and host-only source/stack/instruction diagnostics; no firmware rebuild"
+    }
+  ],
+  "physical_operations": [],
+  "emulator_used": false,
+  "runtime_heap_largest_block_and_stack_highwater": "NOT MEASURED",
+  "no_unbounded_waits_gate": "NOT SATISFIED by inherited LCD/touch/worker waits; all images remain HOLD",
+  "resource_scope": "Linked sizeof and explicit storage/stack requests are not peak heap or a physical allocation/boot result",
+  "tool_sha256": {
+    "seal_deliveries.py": "1bbb4d90bd6e951f80595fdc925cd303587e20b59eab033d7442dcf85868b32d",
+    "build_target.py": "7079146ab13841e049a237cbabe8c20cccc5fa029ee2890f1164b3b41bb406cd",
+    "audit_elf.py": "3bf47cabeed6bd65b932b5335afad7176292b5438731067222371a5d2a3e27c9",
+    "package_app.py": "5ab0e92cc4c99c406a9ce6ad9a6e64a0b198a36e0f781fae18c5974977041b9a"
+  }
+}

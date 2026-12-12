@@ -114,16 +114,16 @@ void Cavern::build(){
  cornerOcclusionDirty_=true;
  if constexpr(CrystalRun){
   std::memset(cells_,0,sizeof(cells_));std::memset(occupied_,0,sizeof(occupied_));
-  const auto noise=[](unsigned x,unsigned z){unsigned n=x*0x9e3779b1u^z*0x85ebca77u;n^=n>>13;n*=0xc2b2ae35u;return n^(n>>16);};
-  const auto ell=[](int x,int z,int a,int b,int rx,int rz){
+  const auto noise=[](unsigned x,unsigned z)->unsigned{unsigned n=x*0x9e3779b1u^z*0x85ebca77u;n^=n>>13;n*=0xc2b2ae35u;return n^(n>>16);};
+  const auto ell=[](int x,int z,int a,int b,int rx,int rz)->bool{
     const int dx=x-a,dz=z-b;return dx*dx*rz*rz+dz*dz*rx*rx<=rx*rx*rz*rz;
   };
   // Centre track is at least seven cells wide. Each branch has a continuous
   // floor and positively overlaps the main passage at both ends.
-  const auto bend=[](int x,int low,int high){
+  const auto bend=[](int x,int low,int high)->int{
     return std::min(8,std::max(0,std::min(x-low,high-x)));
   };
-  const auto open=[&](int x,int z){
+  const auto open=[&](int x,int z)->bool{
     if(x<1||x>=SizeX-2||z<1||z>=SizeZ-1)return false;
     const int main=14+(x/17%3==1?1:0);
     return std::abs(z-main)<=3||
@@ -167,10 +167,10 @@ void Cavern::build(){
  if constexpr(NightForest){
   std::memset(cells_,0,sizeof(cells_));
   if constexpr(LongForest)std::memset(occupied_,0,sizeof(occupied_));
-  const auto noise=[](unsigned x,unsigned z){unsigned q=x*73856093u^z*19349663u^0x9575a7u;q^=q>>15;q*=0x85ebca6bu;return q^(q>>13);};
-  const auto trail=[](int x,int z){
+  const auto noise=[](unsigned x,unsigned z)->unsigned{unsigned q=x*73856093u^z*19349663u^0x9575a7u;q^=q>>15;q*=0x85ebca6bu;return q^(q>>13);};
+  const auto trail=[](int x,int z)->bool{
    if constexpr(LongForest){
-    const auto disc=[&](int gx,int gz,int r){return (x-gx)*(x-gx)+(z-gz)*(z-gz)<=r*r;};
+    const auto disc=[&](int gx,int gz,int r)->bool{return (x-gx)*(x-gx)+(z-gz)*(z-gz)<=r*r;};
     return (z>=15&&z<=17)||(x>=13&&x<=15)||(x>=3&&x<=5&&z<=16)||(z>=4&&z<=6&&x<=14)||
       (x>=39&&x<=42&&z>=9&&z<=24)||(x>=40&&x<=63&&z>=8&&z<=11)||
       (x>=59&&x<=63&&z>=9&&z<=17)||(x>=74&&x<=95&&z>=23&&z<=25)||
@@ -180,7 +180,7 @@ void Cavern::build(){
    return (z>=15&&z<=17)||(x>=13&&x<=15)||(x>=3&&x<=5&&z<=16)||
     (z>=4&&z<=6&&x<=14)||((x-24)*(x-24)+(z-16)*(z-16)<=20);
   };
-  const auto pond=[](int x,int z){return LongForest&&((x-84)*(x-84)+2*(z-10)*(z-10)<29);};
+  const auto pond=[](int x,int z)->bool{return LongForest&&((x-84)*(x-84)+2*(z-10)*(z-10)<29);};
   for(int z=0;z<SizeZ;++z)for(int x=0;x<SizeX;++x){
    const auto n=noise(x,z);
    const bool worn=(z==16)||(x==14)||(x==4&&z<=16)||(z==5&&x<=14);
@@ -480,7 +480,7 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
    tz=std::abs(1.f/dz);nz=(dz>0?origin.high[2]:origin.low[2])*tz;
   }
   int index=cell[2]*SizeX+cell[0];
-  const auto fill=[&](uint8_t material,float t){
+  const auto fill=[&](uint8_t material,float t)->bool{
    if constexpr(ShapeLab)if(mode&&shapedCell(cell[0],cell[1],cell[2],material))
     return shapedRay(hit,cell,material,origin.cell[0]+origin.low[0],origin.cell[1]+origin.low[1],
                      origin.cell[2]+origin.low[2],dx,row.dy,dz,t,std::min({nx,ny,nz,limitDepth}),mode,checks);
@@ -871,7 +871,7 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  RayOrigin origin{};
  if(validOrigin){const float position[3]={x,eye,z};for(unsigned a=0;a<3;++a){origin.cell[a]=int(std::floor(position[a]));origin.low[a]=position[a]-float(origin.cell[a]);origin.high[a]=float(origin.cell[a]+1)-position[a];}origin.material=material(origin.cell[0],origin.cell[1],origin.cell[2]);}
  f.owner_=this;f.origin_=origin;f.x_=x;f.eye_=eye;f.z_=z;f.sh_=sh;f.ch_=ch;f.sp_=sp;f.cp_=cp;
- f.raster_=CrystalRun?raster:Raster::Full;imageRaster_=f.raster_;
+ f.raster_=(CrystalRun||LabNative)?raster:Raster::Full;imageRaster_=f.raster_;
  const bool native=nativeRaster(f.raster_),half=halfRaster(f.raster_),portrait=portraitRaster(f.raster_);
  f.width_=portrait?(native?PortraitView:PortraitView/(half?4:2)):native?Width:RenderWidth;
  f.height_=portrait?(native?Height:Height/2):native?Height:half?RenderHeight/2:RenderHeight;
@@ -1048,7 +1048,7 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
 void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
  if(!out||count<=0||x<0||y<0||y>=Height||x>=Width||count>Width-x)return;
  const auto* activePalette=accentFrame_?accentPalette_:palette_;
- if constexpr(CrystalRun){
+ if constexpr(CrystalRun||LabNative){
   if(imageRaster_==Raster::HalfEdges){
    const auto* row=image_+EdgeColorBase+(unsigned(y)%NativeStripRows)*Width+x;
    for(int i=0;i<count;++i)out[i]=activePalette[row[i]];
