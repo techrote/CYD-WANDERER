@@ -1,0 +1,532 @@
+[
+  {
+    "boot_lines": [
+      "rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)"
+    ]
+  },
+  {
+    "case": "dual4-a",
+    "n": 8,
+    "stats": {
+      "projection_us": 341827.5,
+      "interval_us": 625996,
+      "steps": 1275608,
+      "jobs": 60,
+      "job_max_us": 6082,
+      "prefix_events": 916496,
+      "input_gap_ms_max": 540,
+      "dropped_ticks": 276.5
+    },
+    "rows": [
+      {
+        "frame": 11,
+        "projection_us": 341812,
+        "interval_us": 626004,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6082,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 178
+      },
+      {
+        "frame": 12,
+        "projection_us": 341839,
+        "interval_us": 625996,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6080,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 204
+      },
+      {
+        "frame": 13,
+        "projection_us": 341825,
+        "interval_us": 626004,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6082,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 230
+      },
+      {
+        "frame": 15,
+        "projection_us": 341715,
+        "interval_us": 354685,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6046,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 264
+      },
+      {
+        "frame": 16,
+        "projection_us": 343182,
+        "interval_us": 616319,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6084,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 289
+      },
+      {
+        "frame": 17,
+        "projection_us": 341830,
+        "interval_us": 625996,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6080,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 315
+      },
+      {
+        "frame": 18,
+        "projection_us": 341809,
+        "interval_us": 626004,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6084,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 341
+      },
+      {
+        "frame": 19,
+        "projection_us": 341836,
+        "interval_us": 625996,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6169,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 366
+      }
+    ]
+  },
+  {
+    "case": "dual8",
+    "n": 8,
+    "stats": {
+      "projection_us": 339865.5,
+      "interval_us": 624005,
+      "steps": 1275608,
+      "jobs": 30,
+      "job_max_us": 11902,
+      "prefix_events": 916496,
+      "input_gap_ms_max": 540,
+      "dropped_ticks": 583.5
+    },
+    "rows": [
+      {
+        "frame": 25,
+        "projection_us": 339858,
+        "interval_us": 624000,
+        "steps": 1275608,
+        "jobs": 30,
+        "job_max_us": 11902,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 486
+      },
+      {
+        "frame": 26,
+        "projection_us": 340895,
+        "interval_us": 625000,
+        "steps": 1275608,
+        "jobs": 30,
+        "job_max_us": 11906,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 511
+      },
+      {
+        "frame": 27,
+        "projection_us": 339873,
+        "interval_us": 624010,
+        "steps": 1275608,
+        "jobs": 30,
+        "job_max_us": 11902,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 537
+      },
+      {
+        "frame": 29,
+        "projection_us": 339271,
+        "interval_us": 351933,
+        "steps": 1275608,
+        "jobs": 30,
+        "job_max_us": 11888,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 571
+      },
+      {
+        "frame": 30,
+        "projection_us": 339124,
+        "interval_us": 613067,
+        "steps": 1275608,
+        "jobs": 30,
+        "job_max_us": 11902,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 596
+      },
+      {
+        "frame": 31,
+        "projection_us": 340902,
+        "interval_us": 625000,
+        "steps": 1275608,
+        "jobs": 30,
+        "job_max_us": 11906,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 622
+      },
+      {
+        "frame": 32,
+        "projection_us": 339853,
+        "interval_us": 624000,
+        "steps": 1275608,
+        "jobs": 30,
+        "job_max_us": 11901,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 647
+      },
+      {
+        "frame": 33,
+        "projection_us": 340875,
+        "interval_us": 625000,
+        "steps": 1275608,
+        "jobs": 30,
+        "job_max_us": 11906,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 672
+      }
+    ]
+  },
+  {
+    "case": "dual4-b",
+    "n": 8,
+    "stats": {
+      "projection_us": 342330,
+      "interval_us": 626004,
+      "steps": 1275608,
+      "jobs": 60,
+      "job_max_us": 6082,
+      "prefix_events": 916496,
+      "input_gap_ms_max": 540,
+      "dropped_ticks": 891
+    },
+    "rows": [
+      {
+        "frame": 39,
+        "projection_us": 341809,
+        "interval_us": 626004,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6082,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 792
+      },
+      {
+        "frame": 40,
+        "projection_us": 342832,
+        "interval_us": 626996,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6080,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 818
+      },
+      {
+        "frame": 41,
+        "projection_us": 342822,
+        "interval_us": 627004,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6082,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 844
+      },
+      {
+        "frame": 43,
+        "projection_us": 341689,
+        "interval_us": 354685,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6068,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 879
+      },
+      {
+        "frame": 44,
+        "projection_us": 343191,
+        "interval_us": 616319,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6084,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 903
+      },
+      {
+        "frame": 45,
+        "projection_us": 341838,
+        "interval_us": 625996,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6080,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 929
+      },
+      {
+        "frame": 46,
+        "projection_us": 341830,
+        "interval_us": 626004,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6084,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 955
+      },
+      {
+        "frame": 47,
+        "projection_us": 342823,
+        "interval_us": 626996,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6205,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 980
+      }
+    ]
+  },
+  {
+    "case": "single4",
+    "n": 8,
+    "stats": {
+      "projection_us": 657422,
+      "interval_us": 1066000,
+      "steps": 1275608,
+      "jobs": 0,
+      "job_max_us": 0,
+      "prefix_events": 916496,
+      "input_gap_ms_max": 540,
+      "dropped_ticks": 1349
+    },
+    "rows": [
+      {
+        "frame": 52,
+        "projection_us": 657285,
+        "interval_us": 930996,
+        "steps": 1275608,
+        "jobs": 0,
+        "job_max_us": 0,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1163
+      },
+      {
+        "frame": 53,
+        "projection_us": 657559,
+        "interval_us": 1201004,
+        "steps": 1275608,
+        "jobs": 0,
+        "job_max_us": 0,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1223
+      },
+      {
+        "frame": 54,
+        "projection_us": 657289,
+        "interval_us": 930996,
+        "steps": 1275608,
+        "jobs": 0,
+        "job_max_us": 0,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1267
+      },
+      {
+        "frame": 55,
+        "projection_us": 657555,
+        "interval_us": 1201004,
+        "steps": 1275608,
+        "jobs": 0,
+        "job_max_us": 0,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1327
+      },
+      {
+        "frame": 56,
+        "projection_us": 657285,
+        "interval_us": 930996,
+        "steps": 1275608,
+        "jobs": 0,
+        "job_max_us": 0,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1371
+      },
+      {
+        "frame": 57,
+        "projection_us": 657559,
+        "interval_us": 1201004,
+        "steps": 1275608,
+        "jobs": 0,
+        "job_max_us": 0,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1431
+      },
+      {
+        "frame": 58,
+        "projection_us": 657289,
+        "interval_us": 930996,
+        "steps": 1275608,
+        "jobs": 0,
+        "job_max_us": 0,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1475
+      },
+      {
+        "frame": 59,
+        "projection_us": 657555,
+        "interval_us": 1201004,
+        "steps": 1275608,
+        "jobs": 0,
+        "job_max_us": 0,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1535
+      }
+    ]
+  },
+  {
+    "case": "dual4-c",
+    "n": 8,
+    "stats": {
+      "projection_us": 341828,
+      "interval_us": 626000,
+      "steps": 1275608,
+      "jobs": 60,
+      "job_max_us": 6081,
+      "prefix_events": 916496,
+      "input_gap_ms_max": 540,
+      "dropped_ticks": 1790.5
+    },
+    "rows": [
+      {
+        "frame": 65,
+        "projection_us": 341812,
+        "interval_us": 626004,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6082,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1692
+      },
+      {
+        "frame": 66,
+        "projection_us": 341831,
+        "interval_us": 625996,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6080,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1718
+      },
+      {
+        "frame": 67,
+        "projection_us": 341825,
+        "interval_us": 626004,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6082,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1743
+      },
+      {
+        "frame": 69,
+        "projection_us": 341715,
+        "interval_us": 354685,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6046,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1778
+      },
+      {
+        "frame": 70,
+        "projection_us": 342965,
+        "interval_us": 626319,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6084,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1803
+      },
+      {
+        "frame": 71,
+        "projection_us": 341832,
+        "interval_us": 625996,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6080,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1829
+      },
+      {
+        "frame": 72,
+        "projection_us": 341833,
+        "interval_us": 626004,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6084,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1855
+      },
+      {
+        "frame": 73,
+        "projection_us": 341818,
+        "interval_us": 625996,
+        "steps": 1275608,
+        "jobs": 60,
+        "job_max_us": 6080,
+        "prefix_events": 916496,
+        "input_gap_ms_max": 540,
+        "dropped_ticks": 1880
+      }
+    ]
+  },
+  {
+    "restored": true,
+    "job_rows": 4,
+    "dual": true
+  }
+]
