@@ -1,0 +1,96 @@
+name: Roofed lab 002 — full scene-specific combined qualification
+on:
+  push:
+    branches: [research/roofed-per-ray-cost-reduction-002]
+    paths: ['.github/workflows/roofed-per-ray-lab002-combined.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roofed002-combined-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        scene: [crystal, atlas, nightwood]
+        control: [original, scalar, best-individual]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Full independent combined exact comparison
+        run: python experiments/roofed-rendering-lab-002/run.py --scene ${{ matrix.scene }} --variant combined-${{ matrix.scene }} --compare-to ${{ matrix.control }} --out build/roofed002-combined --timing-full --adversarial --threaded --kernels
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-combined-${{ matrix.scene }}-vs-${{ matrix.control }}-${{ github.sha }}
+          path: |
+            build/roofed002-combined/**/*.json
+            build/roofed002-combined/**/*.csv
+            build/roofed002-combined/**/*.log
+            build/roofed002-combined/**/*.stderr
+            build/roofed002-combined/**/*.stdout
+  cross-mode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [crystal, atlas, nightwood]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Independent adapter-style cross-mode comparison
+        run: python experiments/roofed-rendering-lab-002/mode_matrix.py --scene ${{ matrix.scene }} --variant combined-${{ matrix.scene }} --out build/roofed002-combined-modes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-combined-modes-${{ matrix.scene }}-${{ github.sha }}
+          path: |
+            build/roofed002-combined-modes/*.json
+            build/roofed002-combined-modes/*.tsv
+            build/roofed002-combined-modes/*.log
+            build/roofed002-combined-modes/*.first-mismatch-*.rgb
+  xtensa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [crystal-run, atlas, nightwood]
+    defaults:
+      run:
+        working-directory: experiments/voxel-frontiers-003
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - name: Link exact combined firmware
+        run: pio run -e cyd-cavern-${{ matrix.scene }}-lab-combined
+      - name: Retain linked instructions and resource evidence
+        run: |
+          out=.pio/build/cyd-cavern-${{ matrix.scene }}-lab-combined
+          tool="$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf"
+          "${tool}-objdump" -d -C "$out/firmware.elf" > "$out/lab002-disassembly.txt"
+          "${tool}-nm" -S -C --size-sort "$out/firmware.elf" > "$out/lab002-symbols.txt"
+          "${tool}-size" -A "$out/firmware.elf" > "$out/lab002-sections.txt"
+          (cd "$out" && sha256sum firmware.bin firmware.elf > lab002-sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roofed002-combined-xtensa-${{ matrix.scene }}-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-combined/firmware.bin
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-combined/firmware.elf
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-combined/*.map
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-combined/*.json
+            experiments/voxel-frontiers-003/.pio/build/cyd-cavern-${{ matrix.scene }}-lab-combined/lab002-*.txt
+          include-hidden-files: true

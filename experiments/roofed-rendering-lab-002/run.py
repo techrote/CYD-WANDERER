@@ -37,6 +37,9 @@ VARIANTS={"u-table":("prefix","CAVERN_LAB_NATIVE_U_TABLE"),
           "corner-stride":("prefix","CAVERN_LAB_CORNER_STRIDE"),
           "fog-shortcut":("prefix","CAVERN_LAB_FOG_SHORTCUT"),
           "fade-bypass":("prefix","CAVERN_LAB_FADE_BYPASS"),
+          "combined-crystal":("prefix","CAVERN_LAB_NATIVE_U_TABLE,CAVERN_LAB_AXIS_SHADE,CAVERN_LAB_CORNER_STRIDE,CAVERN_LAB_SHARED_Y,CAVERN_LAB_FAST_Y"),
+          "combined-atlas":("prefix","CAVERN_LAB_MIXED_DDA,CAVERN_LAB_AXIS_SHADE,CAVERN_LAB_CORNER_STRIDE,CAVERN_LAB_SHARED_Y,CAVERN_LAB_FAST_Y"),
+          "combined-nightwood":("prefix","CAVERN_LAB_NATIVE_U_TABLE,CAVERN_LAB_MATERIAL_LUT,CAVERN_LAB_CORNER_STRIDE"),
           **{"lean-"+str(i):("prefix","CAVERN_LAB_LEAN_COST="+str(i)) for i in range(8)}}
 CASES={"crystal":812,"atlas":284,"nightwood":260}
 
@@ -96,13 +99,23 @@ def main():
     p.add_argument("--threaded",action="store_true")
     p.add_argument("--kernels",action="store_true")
     p.add_argument("--motion",action="store_true",help="separate 240-frame approximate motion accuracy campaign")
+    p.add_argument("--compare-to",choices=("original","scalar","best-individual"),default="original",help="Additional independently pinned controls for combined candidates")
     p.add_argument("--cpu",type=int)
     p.add_argument("--cxx",default="g++")
     a=p.parse_args()
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     arm,variant=VARIANTS[a.variant]
+    combined=a.variant.startswith("combined-")
+    if combined and a.variant!="combined-"+a.scene:raise RuntimeError("Combined profiles are scene-specific")
+    if a.compare_to!="original" and (not combined or a.against):raise RuntimeError("Additional controls require a combined profile without --against")
     ref=PINS[arm];staged=out/"pinned-control"
     reference_extra=[]
+    if a.compare_to=="scalar":ref=PINS["scalar"]
+    elif a.compare_to=="best-individual":
+        # Freeze the tested individual runtime source independently of the combination.
+        ref="a9517596e01e1dd480053067217a1ddfe55daac2"
+        best={"crystal":"CAVERN_LAB_NATIVE_U_TABLE","atlas":"CAVERN_LAB_MIXED_DDA","nightwood":"CAVERN_LAB_NATIVE_U_TABLE"}[a.scene]
+        reference_extra=["-D"+best+"=1"]
     if a.against:
         other_arm,other_variant=VARIANTS[a.against]
         if other_arm!=arm or a.against.startswith(("fixed","cost","lean")):raise RuntimeError("Incremental control must be an exact variant of the same baseline")
@@ -120,7 +133,9 @@ def main():
         (staged/path).write_bytes((ROOT/path).read_bytes())
     flags=["-D"+x+"=1" for x in SCENES[a.scene]]
     if arm=="prefix":flags+=["-DCAVERN_EMPTY_BRICKS=1"]
-    receipt={"host_only":True,"physical_run":False,"scene":a.scene,"variant":a.variant,
+    reference_flags=list(flags)+reference_extra
+    if a.compare_to=="scalar":reference_flags=[x for x in flags if not x.startswith("-DCAVERN_EMPTY_BRICKS")]
+    receipt={"comparison_control":a.compare_to,"reference_flags":reference_flags,"host_only":True,"physical_run":False,"scene":a.scene,"variant":a.variant,
         "control_commit":ref,"control_tree":git("rev-parse",ref+"^{tree}").decode().strip(),
         "candidate_commit":git("rev-parse","HEAD").decode().strip(),"candidate_tree":git("rev-parse","HEAD^{tree}").decode().strip(),
         "candidate_dirty":git("status","--porcelain","--untracked-files=no").decode().strip(),
@@ -131,8 +146,8 @@ def main():
         "builds":{}}
     (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     variant_flags=["-D"+part+("" if "=" in part else "=1") for part in variant.split(",")]
-    for label,source,extra in (("reference",staged,reference_extra),("candidate",ROOT,variant_flags)):
-        receipt["builds"][label]=build(source,label,flags+extra,out,a.cxx)
+    for label,source,arm_flags in (("reference",staged,reference_flags),("candidate",ROOT,flags+variant_flags)):
+        receipt["builds"][label]=build(source,label,arm_flags,out,a.cxx)
         (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     comparator=ROOT/"experiments/roofed-rendering-lab-002/approx_compare.py" if approximate else ROOT/LAB/"tools/compare_streams.py"
     cmp=[sys.executable,comparator,"--reference",out/"reference","--candidate",out/"candidate"]
