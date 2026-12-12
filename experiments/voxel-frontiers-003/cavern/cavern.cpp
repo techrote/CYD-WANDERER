@@ -1008,7 +1008,7 @@ constexpr uint8_t Seam[8]={255,0,1,1,255,0,16,16};
 constexpr uint8_t Flake[8]={2,4,8,28,48,162,64,128};
 constexpr uint8_t Damp[8]={0,0,24,60,120,56,16,0};
 int surfaceMask(const Cavern::RayHit& h,int su,int tv,int a,int b,int fog){
- if(fog>=768)return 0; // only the first 9 world units, faded over 3–9.
+ if(fog>=768)return 0; // only the first 9 world units, faded over 3â€“9.
  const unsigned col=((a&1)*4+(su>>6))&7,row=((b&1)*4+(tv>>6))&7;
  const unsigned bit=1u<<col;
  int amount=0;
@@ -1533,6 +1533,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #endif
     float dx,dz,rayDy;
     const RayY* rayY=&row;
+#if defined(CAVERN_LAB_XZ_CACHE)
+    raylab::XZ horizontal{};
+#endif
 #if defined(CAVERN_PORTRAIT_DEMO)
     if(demoNative){
      const auto& axis=portraitCache->axes[px];
@@ -1543,7 +1546,6 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
     }else{
 #endif
 #if defined(CAVERN_LAB_XZ_CACHE)
-    raylab::XZ horizontal{};
     if(f.xzCached_){horizontal=job.cave->readLabXZ(unsigned(px));dx=horizontal.dx;dz=horizontal.dz;rayDy=dy;}
     else
 #endif
