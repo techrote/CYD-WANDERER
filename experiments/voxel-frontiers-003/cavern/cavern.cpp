@@ -943,7 +943,7 @@ uint32_t Cavern::stateHash()const{
 }
 bool Cavern::exportProgress(uint8_t* p,size_t n)const{
  if(!p||n!=SaveBytes)return false;
- std::memset(p,0,n);p[0]='C';p[1]='A';p[2]='V';p[3]='3';p[4]=1;p[5]=64;p[6]=restored_;p[7]=discoveries_;p[8]=checkpoint_;p[9]=complete_;
+ std::memset(p,0,n);std::memcpy(p,CrystalRun?"CRY1":"CAV3",4);p[4]=1;p[5]=64;p[6]=restored_;p[7]=discoveries_;p[8]=checkpoint_;p[9]=complete_;
  p[10]=uint8_t(std::lround(cruise_*10));CampaignProgress::put(p+60,CampaignProgress::crc(p,60));return true;
 }
 bool Cavern::importProgress(const uint8_t* p,size_t n){
