@@ -414,6 +414,9 @@ void setup() {
   game = new(resources.mode()) Session;
   visions::display::Config config; config.strip_rows = StripRows;
   if constexpr(crystalRun)config.mode=visions::display::Mode::Damage;
+#if defined(CAVERN_ATLAS_VIEW180)
+  config.mode=visions::display::Mode::Damage;
+#endif
   if (!pipeline.configure(config, strips[0], strips[1], 320 * StripRows)) {
     fail("Display pipeline rejected buffers"); return;
   }
