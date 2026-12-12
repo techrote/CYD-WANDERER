@@ -59,32 +59,48 @@ void Cavern::drawDistance(unsigned value){
  for(unsigned i=0;i<RangeCount;++i)if(rangePreset(i)==value){drawDistance_=uint8_t(value);return;}
 }
 bool Cavern::geometryMode(unsigned value){
- if(!ShapeLab||value>2)return false;
+ if(!ShapeLab||value>(CrystalRun?3u:2u))return false;
  const auto old=geometryMode_;geometryMode_=uint8_t(value);
  if(!traversable(state_.x,state_.feet,state_.z)){geometryMode_=old;return false;}
  return true;
 }
 bool Cavern::shapedCell(int x,int y,int z,uint8_t m)const{
- return ShapeLab&&m==3&&y>=1&&y<=7&&
-   ((x>=52&&x<=59&&(z==14||z==18))||(x>=62&&((x*17+z*11)&3)==0));
+ return ShapeLab&&m==3&&y>=1&&y<=7&&(CrystalRun||
+   ((x>=52&&x<=59&&(z==14||z==18))||(x>=62&&((x*17+z*11)&3)==0)));
 }
 namespace {
 int shapeX(int x){return (x&1)?-1:1;}
 int shapeZ(int z){return ((z>>2)&1)?1:-1;}
+// The Crystal Run specialization otherwise trips Xtensa GCC 8.4 postreload
+// while spilling the four clamp operands. Isolate the infrequent shaped-cell test.
+[[gnu::noinline]] bool crystalBody(float x,float z,float radius,int cx,int cz){
+ return local_shape::meetsBox(clamp(x-radius-cx,0.f,1.f),clamp(x+radius-cx,0.f,1.f),
+   clamp(z-radius-cz,0.f,1.f),clamp(z+radius-cz,0.f,1.f),shapeX(cx),shapeZ(cz));
+}
 }
 bool Cavern::shapedRay(RayHit& h,const int* c,uint8_t m,float x,float y,float z,float dx,float dy,float dz,float entry,float leave,unsigned mode,unsigned& checks)const{
  if(!m)return false;
  if constexpr(ShapeLab)if(mode&&shapedCell(c[0],c[1],c[2],m)){
   ++checks;bool diagonal;
-  if(!local_shape::clip({x-c[0],y-c[1],z-c[2]},{dx,dy,dz},shapeX(c[0]),shapeZ(c[2]),mode,entry,leave,diagonal))return false;
+  const unsigned kernel=mode==3?1u+unsigned((c[0]^c[2])&1):mode;
+  if(!local_shape::clip({x-c[0],y-c[1],z-c[2]},{dx,dy,dz},shapeX(c[0]),shapeZ(c[2]),kernel,entry,leave,diagonal))return false;
   if(diagonal)h.axis=std::abs(dx)>=std::abs(dz)?0:2;
-  h.diagonal=diagonal;
+  h.diagonal=diagonal;h.triangulated=diagonal&&kernel==2;
  }
  h.hit=true;h.material=m;h.x=RayCell(c[0]);h.y=RayCell(c[1]);h.z=RayCell(c[2]);h.distance=entry;
  return true;
 }
 bool Cavern::forestView(unsigned id){
  if(!NightForest)return false;
+ if constexpr(CrystalRun){
+  static constexpr Pose shots[]={{4.5f,14.5f,1,Pi*.5f,.12f,0},{44.5f,5.5f,1,Pi*.5f,.07f,0},
+   {64.5f,14.5f,1,Pi*.5f,.22f,0},{80.5f,22.5f,1,Pi*.5f,.10f,0},
+   {106.5f,14.5f,1,Pi*.5f,.12f,0},{130.5f,14.5f,1,-Pi*.5f,.10f,0},
+   {62.5f,14.5f,1,Pi*.41f,.14f,0}};
+  if(id>=sizeof(shots)/sizeof(*shots))return false;
+  const auto next=shots[id];if(!traversable(next.x,next.feet,next.z))return false;
+  state_=previous_=next;climbDirection_=0;ladder_=-1;collisionLast_=false;return true;
+ }
  // Start along the old tram cut, inside thick trunks, or at the clearing.
  static constexpr Pose views[]={{3.5f,16.5f,1,Pi*.5f,.03f,0},
   {11.5f,16.5f,1,0,.10f,0},{24.5f,16.5f,1,Pi*.5f,.18f,0},
@@ -95,6 +111,58 @@ bool Cavern::forestView(unsigned id){
 }
 void Cavern::build(){
  cornerOcclusionDirty_=true;
+ if constexpr(CrystalRun){
+  std::memset(cells_,0,sizeof(cells_));std::memset(occupied_,0,sizeof(occupied_));
+  const auto noise=[](unsigned x,unsigned z){unsigned n=x*0x9e3779b1u^z*0x85ebca77u;n^=n>>13;n*=0xc2b2ae35u;return n^(n>>16);};
+  const auto ell=[](int x,int z,int a,int b,int rx,int rz){
+    const int dx=x-a,dz=z-b;return dx*dx*rz*rz+dz*dz*rx*rx<=rx*rx*rz*rz;
+  };
+  // Centre track is at least seven cells wide. Each branch has a continuous
+  // floor and positively overlaps the main passage at both ends.
+  const auto bend=[](int x,int low,int high){
+    return std::min(8,std::max(0,std::min(x-low,high-x)));
+  };
+  const auto open=[&](int x,int z){
+    if(x<1||x>=SizeX-2||z<1||z>=SizeZ-1)return false;
+    const int main=14+(x/17%3==1?1:0);
+    return std::abs(z-main)<=3||
+      (x>=21&&x<=109&&std::abs(z-(14-bend(x,21,109)))<=3)||
+      (x>=46&&x<=123&&std::abs(z-(14+bend(x,46,123)))<=3)||
+      ell(x,z,17,14,9,7)||ell(x,z,45,7,12,6)||ell(x,z,64,14,12,10)||
+      ell(x,z,90,22,10,5)||ell(x,z,107,13,11,9)||ell(x,z,132,14,9,9);
+  };
+  for(int z=0;z<SizeZ;++z)for(int x=0;x<SizeX;++x){
+    const unsigned n=noise(x,z);
+    const bool inside=open(x,z);
+    const bool core=z>=12&&z<=16;
+    set(x,0,z,inside?((n&15u)==0||((z<=9||z>=20)&&(n&3u)==0)?6:2):1);
+    if(!inside){
+      for(int y=1;y<SizeY;++y)set(x,y,z,1);
+      continue;
+    }
+    const bool high=ell(x,z,64,14,12,10)||ell(x,z,107,13,11,9)||ell(x,z,132,14,9,9);
+    const int roof=high?10:core?8+int((x/11)%2):6+int((n>>7)&1u);
+    for(int y=roof;y<SizeY;++y)set(x,y,z,(n&3u)==0?1:7);
+    // Inlays creep into the basalt at the passage edges, never its centre.
+    const bool edge=!open(x+1,z)||!open(x-1,z)||!open(x,z+1)||!open(x,z-1);
+    if(edge&&!core&&(n&15u)==2)for(int y=1;y<=3+int((n>>11)&3u);++y)set(x,y,z,3);
+  }
+  struct Clump{int x,z,h;};
+  constexpr Clump groups[]={{9,10,5},{15,20,6},{21,10,4},{30,6,6},{37,10,6},{45,3,5},
+    {55,10,7},{60,19,7},{62,10,6},{67,18,7},{70,10,5},{77,19,6},{86,24,6},
+    {92,18,6},{97,8,5},{103,18,7},{110,7,7},{115,19,6},{122,10,5},{130,20,7},{134,8,7},{138,18,6}};
+  for(const auto& c:groups)for(int dz=-1;dz<=1;++dz)for(int dx=-1;dx<=1;++dx){
+    const int x=c.x+dx,z=c.z+dz;
+    if(!open(x,z)||(z>=12&&z<=16)||((x==44||x==45)&&z==5))continue;
+    const int height=std::max(1,c.h-(std::abs(dx)+std::abs(dz))*2);
+    for(int y=1;y<=height;++y)set(x,y,z,3);
+  }
+  // Paired amber markers are side-wall waypoints rather than invisible blockers.
+  for(int x:{18,44,75,105,135})for(int z:{10,18})if(open(x,z)&&!material(x,1,z)){
+   set(x,1,z,4);set(x,2,z,5);
+  }
+  return;
+ }
  if constexpr(NightForest){
   std::memset(cells_,0,sizeof(cells_));
   if constexpr(LongForest)std::memset(occupied_,0,sizeof(occupied_));
@@ -237,7 +305,9 @@ void Cavern::build(){
  for(int x=11;x<18;x+=2)set(x,0,6,3);
 }
 void Cavern::reset(){
- state_=Pose{};if constexpr(NightForest)state_={3.5f,16.5f,1,Pi*.5f,.03f,0};previous_=state_;cruise_=2.1f;ticks_=revision_=frameSteps_=0;collisions_=0;
+ state_=Pose{};if constexpr(NightForest)state_={3.5f,16.5f,1,Pi*.5f,.03f,0};
+ if constexpr(CrystalRun){state_={4.5f,14.5f,1,Pi*.5f,.12f,0};geometryMode_=3;drawDistance_=64;}
+ previous_=state_;cruise_=CrystalRun?8.f:2.1f;ticks_=revision_=frameSteps_=0;collisions_=0;
  restored_=discoveries_=checkpoint_=maxRaySteps_=0;climbDirection_=0;ladder_=-1;complete_=collisionLast_=false;build();
  // The controlled 003 renderer comparison keeps its original scene palette.
 #ifdef CAVERN_RETAINED_GEOMETRY
@@ -248,7 +318,8 @@ void Cavern::reset(){
  constexpr unsigned caveColors[8][3]={{8,14,23},{91,127,146},{floorR,floorG,floorB},{184,118,79},{122,106,164},{248,184,88},{104,225,184},{178,94,74}};
  constexpr unsigned forestColors[8][3]={{11,22,33},{68,89,94},{108,97,75},{102,75,59},{125,124,107},{244,168,68},{104,225,184},{57,87,71}};
  constexpr unsigned longColors[8][3]={{11,22,33},{79,92,99},{108,91,74},{109,75,61},{152,150,129},{253,183,91},{38,74,91},{53,95,76}};
- const auto& colors=LongForest?longColors:NightForest?forestColors:caveColors;
+ constexpr unsigned crystalColors[8][3]={{13,17,27},{63,81,104},{88,97,109},{116,219,251},{152,125,122},{251,172,78},{62,123,165},{69,66,107}};
+ const auto& colors=CrystalRun?crystalColors:LongForest?longColors:NightForest?forestColors:caveColors;
  constexpr unsigned lights[4]={213,255,177,135};
  for(unsigned m=0;m<8;++m)for(unsigned a=0;a<4;++a)for(unsigned fog=0;fog<8;++fog){
   const unsigned k=lights[a]*(256-fog*22)/256;
@@ -291,9 +362,9 @@ bool Cavern::traversable(float x,float feet,float z,bool support)const{
    for(int cy=y0;cy<=y1;++cy){
     const uint8_t m=material(cx,cy,cz);
     if(!m)continue;
-    if(!shapedCell(cx,cy,cz,m)||local_shape::meetsBox(
+    if(!shapedCell(cx,cy,cz,m)||(CrystalRun?crystalBody(x,z,Radius,cx,cz):local_shape::meetsBox(
        clamp(x-Radius-cx,0.f,1.f),clamp(x+Radius-cx,0.f,1.f),
-       clamp(z-Radius-cz,0.f,1.f),clamp(z+Radius-cz,0.f,1.f),shapeX(cx),shapeZ(cz)))return false;
+       clamp(z-Radius-cz,0.f,1.f),clamp(z+Radius-cz,0.f,1.f),shapeX(cx),shapeZ(cz))))return false;
    }
    if(support&&!material(cx,int(std::floor(feet-.01f)),cz))return false;
   }
@@ -306,7 +377,7 @@ bool Cavern::traversable(float x,float feet,float z,bool support)const{
  }
  return true;
 }
-void Cavern::cruiseSpeed(float value){if(std::isfinite(value)){cruise_=clamp(value,.6f,3.0f);++revision_;}}
+void Cavern::cruiseSpeed(float value){if(std::isfinite(value)){cruise_=clamp(value,.6f,MaxCruise);++revision_;}}
 void Cavern::cancelInput(){state_.speed=0;if(climbing())climbDirection_=int8_t(climbDirection_*2);previous_=state_;}
 void Cavern::recover(){if constexpr(NightForest){forestView(0);return;}const auto& p=Checkpoints[checkpoint_];state_.x=p[0];state_.feet=p[1];state_.z=p[2];state_.speed=0;climbDirection_=0;ladder_=-1;previous_=state_;}
 void Cavern::inspect(const Input& input){
@@ -350,7 +421,7 @@ void Cavern::tick(const Input& input){
   state_.speed=0;
  }else{
   const float goal=(input.held&Brake)?0:drive*cruise_;
-  state_.speed=approach(state_.speed,goal,7.f*TickSeconds);
+  state_.speed=approach(state_.speed,goal,(CrystalRun?(goal==0?28.f:20.f):7.f)*TickSeconds);
   const float dx=std::sin(state_.heading)*state_.speed*TickSeconds*.5f,dz=std::cos(state_.heading)*state_.speed*TickSeconds*.5f;
   for(unsigned i=0;i<2;++i){
    if(traversable(state_.x+dx,state_.feet,state_.z))state_.x+=dx;else if(dx!=0)hit=true;
@@ -602,6 +673,16 @@ int reworkedTexture(const Cavern::RayHit& h,const int (&corner)[3],int u,int v,i
   const unsigned x=unsigned(a),y=unsigned(b);
   const unsigned n=(x*113u^y*37u^(x>>3)*137u^(y>>4)*79u);
   const int fine=int((n^(n>>5))&31u)-15;
+  if constexpr(Cavern::CrystalRun){
+   const unsigned seam=(x+(y>>1)*3u+(x>>4)*7u)&31u;
+   int crystal=(seam<2?-245:seam<5?200:0)+fine*7;
+   if(h.material==3){
+    const unsigned ray=(x+(y>>1)+((y>>3)&4u))&31u;
+    crystal+=(ray<2?-740:ray<5?-405:ray<9?240:0);
+    if(h.diagonal)crystal-=210;
+   }else if(h.material==6)crystal+=((y+(x>>2))&15u)<2?-245:70;
+   return (crystal*clamp(1792-fog,0,1024))/1024;
+  }
   int relief;
   if(h.axis==1){
    const unsigned lo=(x>>3)+(y>>3)*61u;
@@ -815,7 +896,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      if(!hit.hit){
       color=uint8_t(clamp(int(6-dy*7.f),0,7));
       // Small world-direction moon, not a camera-locked decal.
-      if(dx>0){
+      if(dx>0&&!CrystalRun){
        const float m=dz-.22f*dx,n=dy-.41f*dx,rad=m*m+n*n,scale=dx*dx;
        if(rad<.0013f*scale)color=16;
        else if(rad<.0026f*scale)color=17;
@@ -844,7 +925,7 @@ void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
  for(int i=0;i<count;++i)out[i]=activePalette[image_[(y/2)*RenderWidth+(x+i)/2]];
 }
 Status Cavern::status()const{
- Status s;s.title=NightForest?"NIGHTWOOD":"THE ROOFED ATLAS";s.ticks=ticks_;s.total=3;s.collected=(restored_&1)+((restored_>>1)&1)+((restored_>>2)&1);s.complete=complete_;s.collisions=collisions_;
+ Status s;s.title=CrystalRun?"CRYSTAL RUN":NightForest?"NIGHTWOOD":"THE ROOFED ATLAS";s.ticks=ticks_;s.total=3;s.collected=(restored_&1)+((restored_>>1)&1)+((restored_>>2)&1);s.complete=complete_;s.collisions=collisions_;
  s.x=state_.x;s.y=state_.feet;s.z=state_.z;s.heading=state_.heading;s.pitch=state_.pitch;s.speed=state_.speed;s.grounded=!climbing();
  s.objective=suspendedClimbDirection()>0?"LADDER PAUSED - INSPECT TO RESUME UP":suspendedClimbDirection()<0?"LADDER PAUSED - INSPECT TO RESUME DOWN":
   complete_?"ATLAS RESTORED - FREE EXPLORATION":climbing()?"LADDER - KEEP LOOKING AROUND WHILE YOU CLIMB":
@@ -863,7 +944,7 @@ bool Cavern::exportProgress(uint8_t* p,size_t n)const{
  p[10]=uint8_t(std::lround(cruise_*10));CampaignProgress::put(p+60,CampaignProgress::crc(p,60));return true;
 }
 bool Cavern::importProgress(const uint8_t* p,size_t n){
- if(!p||n!=SaveBytes||std::memcmp(p,"CAV3",4)||p[4]!=1||p[5]!=64||p[6]>7||p[7]>3||p[8]>3||p[9]>1||p[10]<6||p[10]>30||
+ if(!p||n!=SaveBytes||std::memcmp(p,CrystalRun?"CRY1":"CAV3",4)||p[4]!=1||p[5]!=64||p[6]>7||p[7]>3||p[8]>3||p[9]>1||p[10]<6||p[10]>(CrystalRun?120:30)||
   (p[9]&&p[6]!=7)||CampaignProgress::get(p+60)!=CampaignProgress::crc(p,60))return false;
  for(unsigned i=11;i<60;++i)if(p[i])return false;
  if(p[8]&&!(p[6]&(1u<<(p[8]-1))))return false;

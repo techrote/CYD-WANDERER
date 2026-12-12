@@ -25,6 +25,13 @@ public:
  static constexpr bool ShapeLab=false;
  using RayCell=int8_t;
 #endif
+#if defined(CAVERN_CRYSTAL_RUN)
+ static constexpr bool CrystalRun=true;
+#else
+ static constexpr bool CrystalRun=false;
+#endif
+ static_assert(!CrystalRun||ShapeLab,"Crystal Run uses the isolated shaped-volume target");
+ static constexpr float MaxCruise=CrystalRun?12.f:3.f;
  static_assert(!ShapeLab||LongForest,"Use the isolated Longwood shape target");
  static constexpr int SizeX=ShapeLab?144:LongForest?112:32,SizeZ=ShapeLab?28:32,SizeY=12;
  static constexpr unsigned MaxSteps=ShapeLab?224:LongForest?192:96;
@@ -32,7 +39,7 @@ public:
  static constexpr size_t WorldBytes=LongForest?SizeX*SizeZ:SizeX*SizeZ*SizeY/2,ImageBytes=RenderWidth*RenderHeight,SaveBytes=64;
  enum Surface : uint8_t { SurfaceNone=0, SurfaceMasks=1, SurfaceLamps=2, SurfaceAccent=4, SurfaceStrata=8, SurfaceScanline=16, SurfaceReworked=32 };
  struct Pose {float x=4.5f,z=4.5f,feet=1,heading=1.57079632679f,pitch=0,speed=0;};
- struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;RayCell x=0,y=0,z=0;float distance=0;bool diagonal=false;};
+ struct RayHit {bool hit=false;uint8_t material=0,axis=0,steps=0;RayCell x=0,y=0,z=0;float distance=0;bool diagonal=false,triangulated=false;};
  static constexpr unsigned RangeCount=ShapeLab?8:LongForest?7:5;
  static unsigned rangePreset(unsigned);
  bool geometryMode(unsigned);
