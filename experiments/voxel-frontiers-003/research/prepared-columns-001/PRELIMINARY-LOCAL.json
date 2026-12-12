@@ -1,0 +1,232 @@
+{
+  "classification": "native witness",
+  "physical": "PHYSICAL NOT RUN",
+  "runs": [
+    {
+      "variant": "columns",
+      "baseline": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+      "tree": "29cac65e708a6e7ce023f02482317ab1066135f0",
+      "driver_sha256": "24756499de0c051e23c1f5349dbfd1dad68f42c9389e64ed053860ddd9fcc8a6",
+      "runner_sha256": "0c79f9541d6617e3c67852dd0ff256b6f948848e63857fad0c2045866f342367",
+      "patch_sha256": "1361a01c40c3427f978f5fdf0171edf8f6a77ac97e0516fc3bfaeafb09e4eac3",
+      "replicas": [
+        {
+          "result": "PASS",
+          "poses": 203,
+          "measured_poses": 34,
+          "rgb565_comparisons": 817,
+          "compared_pixels": 62745600,
+          "checks": 34388,
+          "frame_identity": 3452486697223936460,
+          "host_projection_bytes": {
+            "baseline": 120,
+            "columns": 1400
+          },
+          "named_route_witnesses": {
+            "close_blue_wall": true,
+            "grazing": true,
+            "long_view": true,
+            "ladder": true,
+            "restoration": true
+          },
+          "physical": "PHYSICAL NOT RUN",
+          "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+        },
+        {
+          "result": "PASS",
+          "poses": 203,
+          "measured_poses": 34,
+          "rgb565_comparisons": 817,
+          "compared_pixels": 62745600,
+          "checks": 34388,
+          "frame_identity": 3452486697223936460,
+          "host_projection_bytes": {
+            "baseline": 120,
+            "columns": 1400
+          },
+          "named_route_witnesses": {
+            "close_blue_wall": true,
+            "grazing": true,
+            "long_view": true,
+            "ladder": true,
+            "restoration": true
+          },
+          "physical": "PHYSICAL NOT RUN",
+          "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+        },
+        {
+          "result": "PASS",
+          "poses": 203,
+          "measured_poses": 34,
+          "rgb565_comparisons": 817,
+          "compared_pixels": 62745600,
+          "checks": 34388,
+          "frame_identity": 3452486697223936460,
+          "host_projection_bytes": {
+            "baseline": 120,
+            "columns": 1400
+          },
+          "named_route_witnesses": {
+            "close_blue_wall": true,
+            "grazing": true,
+            "long_view": true,
+            "ladder": true,
+            "restoration": true
+          },
+          "physical": "PHYSICAL NOT RUN",
+          "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+        }
+      ],
+      "performance": {
+        "variants": {
+          "prepared-baseline": {
+            "host_projection_us": {
+              "p50": 1434.423,
+              "p95": 1943.166,
+              "p99": 2178.756
+            },
+            "host_rgb565_rows_us": {
+              "p50": 36.495,
+              "p95": 55.022,
+              "p99": 78.096
+            },
+            "samples": 3264
+          },
+          "columns": {
+            "host_projection_us": {
+              "p50": 1375.2195000000002,
+              "p95": 1877.057,
+              "p99": 2103.805
+            },
+            "host_rgb565_rows_us": {
+              "p50": 36.6695,
+              "p95": 54.712,
+              "p99": 72.068
+            },
+            "samples": 3264
+          }
+        },
+        "paired_groups": 1632,
+        "median_candidate_over_prepared": 0.9617889260706325,
+        "p05_ratio": 0.8809305807188308,
+        "p95_ratio": 1.031147582396105,
+        "slower_pairs": 194
+      },
+      "physical": "PHYSICAL NOT RUN",
+      "utc": "2026-12-11T23:51:29Z"
+    },
+    {
+      "variant": "u-table",
+      "baseline": "738985df0dd2dbcb73e22ba2d0d1985ff9c7f600",
+      "tree": "29cac65e708a6e7ce023f02482317ab1066135f0",
+      "driver_sha256": "23768b64b7200f819c9c0261d03aed17cc2e0b13edee1469a3ed64cd4b15aa80",
+      "runner_sha256": "bf5a22a0657cd847b423f27390af87249f344969627ed838ee887e21022d0ba6",
+      "patch_sha256": "665f9d148bbbfe5d2fcca1c03ad9877adaa3ec179ecffcd106504b2dc5df9827",
+      "replicas": [
+        {
+          "result": "PASS",
+          "poses": 203,
+          "measured_poses": 34,
+          "rgb565_comparisons": 817,
+          "compared_pixels": 62745600,
+          "checks": 34388,
+          "frame_identity": 3452486697223936460,
+          "host_projection_bytes": {
+            "baseline": 120,
+            "candidate": 120
+          },
+          "named_route_witnesses": {
+            "close_blue_wall": true,
+            "grazing": true,
+            "long_view": true,
+            "ladder": true,
+            "restoration": true
+          },
+          "physical": "PHYSICAL NOT RUN",
+          "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+        },
+        {
+          "result": "PASS",
+          "poses": 203,
+          "measured_poses": 34,
+          "rgb565_comparisons": 817,
+          "compared_pixels": 62745600,
+          "checks": 34388,
+          "frame_identity": 3452486697223936460,
+          "host_projection_bytes": {
+            "baseline": 120,
+            "candidate": 120
+          },
+          "named_route_witnesses": {
+            "close_blue_wall": true,
+            "grazing": true,
+            "long_view": true,
+            "ladder": true,
+            "restoration": true
+          },
+          "physical": "PHYSICAL NOT RUN",
+          "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+        },
+        {
+          "result": "PASS",
+          "poses": 203,
+          "measured_poses": 34,
+          "rgb565_comparisons": 817,
+          "compared_pixels": 62745600,
+          "checks": 34388,
+          "frame_identity": 3452486697223936460,
+          "host_projection_bytes": {
+            "baseline": 120,
+            "candidate": 120
+          },
+          "named_route_witnesses": {
+            "close_blue_wall": true,
+            "grazing": true,
+            "long_view": true,
+            "ladder": true,
+            "restoration": true
+          },
+          "physical": "PHYSICAL NOT RUN",
+          "scope": "actual prepared-ray production baseline; host elapsed projection and RGB565 rows, not CYD FPS"
+        }
+      ],
+      "performance": {
+        "variants": {
+          "prepared-baseline": {
+            "host_projection_us": {
+              "p50": 1401.7440000000001,
+              "p95": 1853.035,
+              "p99": 2046.44
+            },
+            "host_rgb565_rows_us": {
+              "p50": 35.6335,
+              "p95": 41.442,
+              "p99": 61.502
+            },
+            "samples": 3264
+          },
+          "candidate": {
+            "host_projection_us": {
+              "p50": 1349.4465,
+              "p95": 1805.722,
+              "p99": 1966.724
+            },
+            "host_rgb565_rows_us": {
+              "p50": 35.943,
+              "p95": 41.933,
+              "p99": 63.365
+            },
+            "samples": 3264
+          }
+        },
+        "paired_groups": 1632,
+        "median_candidate_over_prepared": 0.9592605380899629,
+        "p05_ratio": 0.8951496099934243,
+        "p95_ratio": 1.0292682955696042,
+        "slower_pairs": 169
+      },
+      "physical": "PHYSICAL NOT RUN",
+      "utc": "2026-12-11T23:54:25Z"
+    }
+  ]
+}

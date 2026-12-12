@@ -1,0 +1,48 @@
+name: Roofed prepared-ray alternatives - isolated research
+on:
+  push:
+    branches: ['research/roofed-prepared-columns-001']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired-projection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [columns, u-table]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned target compiler only
+        run: |
+          python -m pip install platformio==6.1.18
+          pio pkg install --global --tool "espressif/toolchain-xtensa-esp32@8.4.0+2021r2-patch5"
+      - name: Same prepared-ray baseline, one change, independent final RGB565 and paired timings
+        working-directory: experiments/voxel-frontiers-003
+        env:
+          CXX: g++-13
+        run: python research/prepared-columns-001/run.py --variant ${{ matrix.variant }} --output build/prepared-${{ matrix.variant }} --target-compiler "$HOME/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-g++"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prepared-${{ matrix.variant }}-${{ github.sha }}
+          path: |
+            experiments/voxel-frontiers-003/build/prepared-${{ matrix.variant }}/RESULT.json
+            experiments/voxel-frontiers-003/build/prepared-${{ matrix.variant }}/source-identity.json
+            experiments/voxel-frontiers-003/build/prepared-${{ matrix.variant }}/only-change.patch
+            experiments/voxel-frontiers-003/build/prepared-${{ matrix.variant }}/*.stdout
+            experiments/voxel-frontiers-003/build/prepared-${{ matrix.variant }}/*.stderr
+            experiments/voxel-frontiers-003/build/prepared-${{ matrix.variant }}/*.su
+            experiments/voxel-frontiers-003/build/prepared-${{ matrix.variant }}/*.o
+            experiments/voxel-frontiers-003/build/prepared-${{ matrix.variant }}/target-sizes.bin
+            experiments/voxel-frontiers-003/build/prepared-${{ matrix.variant }}/replica-*/*.csv
+          if-no-files-found: error
+
