@@ -32,7 +32,7 @@ def completed(source, target, env):
         raise RuntimeError('Linked cave firmware lost its full source fingerprint')
     resources = out / 'resources.json'
     target_env = env.subst('$PIOENV')
-    crystal = target_env in ('cyd-cavern-crystal-run', 'cyd-cavern-crystal-run-scalar')
+    crystal = target_env in ('cyd-cavern-crystal-run', 'cyd-cavern-crystal-run-scalar', 'cyd-cavern-crystal-run-scalar-native-u')
     resources.write_text(json.dumps(inspect_cavern(out / 'firmware.elf',
         longwood=crystal or target_env in ('cyd-cavern-nightwood-long', 'cyd-cavern-shape-lab'),
         nightwood=crystal or target_env.startswith('cyd-cavern-nightwood') or target_env == 'cyd-cavern-shape-lab',

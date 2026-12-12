@@ -334,7 +334,9 @@ void setup() {
     Serial.println("Cave record rejected; previous production campaign namespace is untouched.");
   }
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
-#if defined(CAVERN_SCALAR_DDA)
+#if defined(CAVERN_NATIVE_U_TABLE)
+  Serial.println("CRYSTAL RUN 023 / NATIVE U TABLE EXPERIMENT / DRAFT HOLD");
+#elif defined(CAVERN_SCALAR_DDA)
   Serial.println("CRYSTAL RUN 023 / SCALAR DDA EXPERIMENT / DRAFT HOLD");
 #endif
   Serial.println(crystalRun ? "CRYSTAL RUN 023 / PORTRAIT 240x160 / DRAFT HOLD" : nightwood ? "NIGHTWOOD / RANGE RESEARCH / DRAFT HOLD" : strataDemo ? "THE ROOFED ATLAS / SCANLINES + WEATHERED STRATA / DRAFT HOLD" : "THE ROOFED ATLAS / SCANLINE DIAGNOSTIC / DRAFT HOLD");

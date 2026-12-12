@@ -540,6 +540,19 @@ Cavern::RayHit Cavern::rayPrepared(const RayOrigin& origin,const RayY& row,float
   if(value){hit.axis=uint8_t(axis);if(fill(value,distance))return hit;hit.axis=0;}
  }return hit;
 }
+#if defined(CAVERN_NATIVE_U_TABLE)
+namespace {
+constexpr auto nativeHorizontal=[] {
+ std::array<float,160> result{};
+ for(unsigned i=0;i<result.size();++i)result[i]=(float(i)+.5f)/220.f;
+ return result;
+}();
+static_assert(Width==320,"native horizontal table is landscape 320 only");
+inline float exactNativeU(int x){
+ return x<160?-nativeHorizontal[159-x]:nativeHorizontal[x-160];
+}
+}
+#endif
 // The shared ordered grid walk is a conservative visibility certificate for a
 // horizontal span. With fixed component signs, each pairwise event ordering
 // cross-multiplies to an affine inequality in screen x. If both endpoints
@@ -911,7 +924,11 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    ScanSpan span{};
    for(int px=0;px<int(f.width_);++px){
     if(noise&&retainNoise(unsigned(px),unsigned(py),phase))continue;
-    const float u=portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f);
+    const float u=
+#if defined(CAVERN_NATIVE_U_TABLE)
+      native&&!portrait?exactNativeU(px):
+#endif
+      portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f);
     const float vp=portrait?(px+.5f-f.width_*.5f)/(native?220.f:halfRaster(f.raster_)?55.f:110.f):v;
     const float fw=portrait?f.cp_-vp*f.sp_:forward;
     const float dx=f.sh_*fw+f.ch_*u,dz=f.ch_*fw-f.sh_*u,rayDy=portrait?f.sp_+vp*f.cp_:dy;
@@ -921,7 +938,11 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
      else{row.delta=std::abs(1.f/rayDy);row.next=(rayDy>0?o.high[1]:o.low[1])*row.delta;}
     }
     if(scan&&!(px&(block-1))){
-     const float edge=(px+block-1+.5f-f.width_*.5f)/(native?220.f:110.f);
+     const float edge=
+#if defined(CAVERN_NATIVE_U_TABLE)
+      native?exactNativeU(px+block-1):
+#endif
+      (px+block-1+.5f-f.width_*.5f)/(native?220.f:110.f);
      certified=job.cave->certifyScanSpan(o,row,dx,dz,f.sh_*forward+f.ch_*edge,f.ch_*forward-f.sh_*edge,float(f.limit_),span);
     }
     RayHit hit{};
