@@ -1496,6 +1496,12 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
   if(atlasFixed(f.raster_)){f.repeat_=atlasDivisor(f.raster_);f.height_=scaledAxis(Height,f.repeat_);}
  }
 #endif
+#if defined(CAVERN_ATLAS_COMPARE)
+ if(atlasLandscape(f.raster_)){
+  f.repeat_=atlasDivisor(f.raster_);
+  f.width_=scaledAxis(Width,f.repeat_);f.height_=scaledAxis(Height,f.repeat_);
+ }
+#endif
  f.focalY_=native?220.f:half&&!portrait?55.f:110.f;
  f.field_=(CrystalRun&&f.raster_==Raster::Full&&(field==0||field==1))
 #if defined(CAVERN_ATLAS_VIEW180)
@@ -1570,7 +1576,8 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    const auto leanRowStart=raylab::now();
 #endif
 #endif
-   const float v=(f.height_*.5f-py-.5f)/f.focalY_;
+   const bool landscapeFixed=atlasLandscape(f.raster_);
+   const float v=landscapeFixed?-atlasSample(unsigned(py),Height,f.repeat_):(f.height_*.5f-py-.5f)/f.focalY_;
    const float forward=f.cp_-v*f.sp_,dy=f.sp_+v*f.cp_;
 #if defined(CAVERN_LAB_ROW_BASE)
    const float baseX=f.sh_*forward,baseZ=f.ch_*forward;
@@ -1642,9 +1649,9 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #endif
     {
 #if defined(CAVERN_LAB_NATIVE_U_TABLE)
-    const float u=portrait?portraitU:native?raylab::NativeU[unsigned(px)]:(px+.5f-f.width_*.5f)/110.f;
+    const float u=landscapeFixed?atlasSample(unsigned(px),Width,f.repeat_):portrait?portraitU:native?raylab::NativeU[unsigned(px)]:(px+.5f-f.width_*.5f)/110.f;
 #else
-    const float u=portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f);
+    const float u=landscapeFixed?atlasSample(unsigned(px),Width,f.repeat_):portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f);
 #endif
     const float vp=portrait?(atlasFixed(f.raster_)?atlasSample(unsigned(px),job.cave->portraitView(),f.repeat_):(px+.5f-f.width_*.5f)/(native?220.f:((halfRaster(f.raster_)
 #if defined(CAVERN_ATLAS_VIEW180)
@@ -1908,6 +1915,12 @@ void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
    const auto* row=(native||edges)?image_+(edges?EdgeColorBase:0)+(unsigned(y)%NativeStripRows)*view
                                   :image_+(y/rowRepeat)*scaledAxis(view,repeat);
    for(int i=0;i<count;++i)out[i]=x+i<panel?0:activePalette[row[(x+i-panel)/repeat]];
+   return;
+  }
+  if(atlasLandscape(imageRaster_)){
+   const unsigned repeat=atlasDivisor(imageRaster_);
+   const auto* row=image_+(unsigned(y)/repeat)*scaledAxis(Width,repeat);
+   for(int i=0;i<count;++i)out[i]=activePalette[row[unsigned(x+i)/repeat]];
    return;
   }
   if(imageRaster_==Raster::Native){

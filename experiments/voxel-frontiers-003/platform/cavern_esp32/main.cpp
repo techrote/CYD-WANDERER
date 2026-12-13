@@ -86,7 +86,7 @@ bool rasterDirty=false;
 unsigned lastSamples=19200;
 uint32_t conversionUs=0;
 const char* rasterName(Raster value){
- switch(value){case Raster::Noise0:return "noise-even";case Raster::Noise1:return "noise-odd";case Raster::Half:return "half-height";case Raster::Native:return "native";case Raster::HalfEdges:return "edge-half";case Raster::Portrait:return "portrait-full";case Raster::PortraitHalf:return "portrait-half";case Raster::PortraitNative:return "portrait-native";case Raster::PortraitEdges:return "portrait-edges";case Raster::PortraitNoise0:return "portrait-noise-even";case Raster::PortraitNoise1:return "portrait-noise-odd";case Raster::AtlasFixedHalf:return "portrait-fixed-half";case Raster::AtlasFixedThird:return "portrait-fixed-third";case Raster::AtlasFixedQuarter:return "portrait-fixed-quarter";default:return "full";}
+ switch(value){case Raster::Noise0:return "noise-even";case Raster::Noise1:return "noise-odd";case Raster::Half:return "half-height";case Raster::Native:return "native";case Raster::HalfEdges:return "edge-half";case Raster::Portrait:return "portrait-full";case Raster::PortraitHalf:return "portrait-half";case Raster::PortraitNative:return "portrait-native";case Raster::PortraitEdges:return "portrait-edges";case Raster::PortraitNoise0:return "portrait-noise-even";case Raster::PortraitNoise1:return "portrait-noise-odd";case Raster::AtlasFixedHalf:return "portrait-fixed-half";case Raster::AtlasFixedThird:return "portrait-fixed-third";case Raster::AtlasFixedQuarter:return "portrait-fixed-quarter";case Raster::AtlasLandscapeHalf:return "landscape-fixed-half";case Raster::AtlasLandscapeThird:return "landscape-fixed-third";case Raster::AtlasLandscapeQuarter:return "landscape-fixed-quarter";default:return "full";}
 }
 using Cavern=tangents::cavern::Cavern;
 Raster orient(Raster m){
@@ -116,6 +116,17 @@ unsigned lastAtlasView=Cavern::PortraitView;
 uint32_t atlasBenchUntil=0;
 #if defined(CAVERN_ATLAS_FULLSCREEN)
 tangents::cavern::AtlasMotion atlasMotion;
+#if defined(CAVERN_ATLAS_COMPARE)
+constexpr unsigned RouteFrames=70;
+struct RouteWitness {uint32_t state,rays,steps,projectUs,presentUs,intervalUs;uint16_t collisions;};
+struct {
+ RouteWitness data[RouteFrames]{};
+ bool active=false, originalPortrait=true;
+ unsigned pass=0, frame=0, range=24, mode=1;
+ float speed=0.f;
+ uint32_t hz=80000000, startDrops=0, startAborts=0;
+} route;
+#endif
 unsigned atlasBenchCase=0;
 #endif
 #endif
@@ -176,6 +187,40 @@ uint32_t gramErrors(uint32_t seed,uint32_t& writeUs){
   lcd.setSwapBytes(false);
   return errors;
 }
+#if defined(CAVERN_ATLAS_COMPARE)
+void setAtlasOrientation(bool portrait){
+ portraitLayout=portrait;game->portrait(portrait);
+ inputEdges.recover();rasterDirty=true;atlasMotion={};
+}
+void startRoutePass(){
+ // ABBA on one board: same settings, initial world, and camera after each reset.
+ setAtlasOrientation(route.pass==0||route.pass==3);
+ game->reset();game->drawDistance(24);game->speed(2.1f);game->atlasPresentation(1);
+ route.frame=0;route.startDrops=inputDrops;route.startAborts=nativeAborts;
+}
+void startRoute(){
+ if(route.active)return;
+ route.originalPortrait=portraitLayout;route.range=game->game().drawDistance();
+ route.mode=game->atlasPresentation();route.speed=game->game().cruiseSpeed();route.hz=lcdHz;
+ route.pass=0;route.active=true;displayClock(80000000);startRoutePass();
+ Serial.printf("ROUTE START %u\n",RouteFrames);
+}
+void endRoute(bool accepted){
+ route.active=false;
+ setAtlasOrientation(route.originalPortrait);
+ game->drawDistance(route.range);game->speed(route.speed);
+ game->atlasPresentation(route.mode);displayClock(route.hz);
+ Serial.println(accepted?"ROUTE DONE":"ROUTE CANCELLED");
+}
+tangents::Input atlasRouteInput(unsigned n){
+ tangents::Input i;
+ if(n>=8&&n<22)i.y=1.f;
+ else if(n>=22&&n<31)i.x=.72f;
+ else if(n>=40&&n<52)i.y=-.82f;
+ else if(n>=52&&n<60)i.x=-.72f;
+ return i;
+}
+#endif
 void qualifyClock(){
   displayClock(40000000);
   constexpr uint32_t seeds[]={0x9cb8792fu,0xdd71b4feu,0x483dace2u};
@@ -291,6 +336,9 @@ void dispatch() {
   }
   while (rd != wr) {
     const auto sample = queue[rd]; rd = uint8_t((rd + 1) % TouchCap);
+    #if defined(CAVERN_ATLAS_COMPARE)
+    if(route.active&&sample.valid&&sample.down)endRoute(false);
+#endif
     game->pointer(sample.down, sample.x, sample.y, sample.valid);
   }
 }
@@ -455,7 +503,12 @@ void setup() {
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
 #if defined(CAVERN_ATLAS_VIEW180)
 #if defined(CAVERN_ATLAS_FULLSCREEN)
+#if defined(CAVERN_ATLAS_COMPARE)
+  Serial.println("ROOFED ATLAS / FULLSCREEN AUTO 3 SETTLE / ORIENTATION 004");
+  Serial.println("G rotate | Q matched ABBA demo/benchmark | ! cancel");
+#else
   Serial.println("ROOFED ATLAS / FULLSCREEN PORTRAIT 3-TIER ADAPTIVE / SETTLE 003");
+#endif
   Serial.println("A native B auto3 C half D third E quarter | u menu | t/T diagnostic motion witnesses");
 #elif defined(CAVERN_ATLAS_VIEWPORTS)
   Serial.println("ROOFED ATLAS / PORTRAIT VIEWPORT LAB / FIELD 2");
@@ -490,6 +543,11 @@ void loop() {
   if(!Cavern::PortraitDemo&&lcdHz!=40000000 && uint32_t(millis()-clockLeaseStart)>=90000)displayClock(40000000);
   while (Serial.available()) {
     const char c = char(Serial.read());
+#if defined(CAVERN_ATLAS_COMPARE)
+    if(route.active){if(c=='!')endRoute(false);continue;}
+    if(c=='G'){setAtlasOrientation(!portraitLayout);continue;}
+    if(c=='Q'){startRoute();continue;}
+#endif
     if(crystalRun&&c!='?'&&c!='\r'&&c!='\n')rasterDirty=true;
     const auto range=[&](unsigned i){game->drawDistance(tangents::cavern::Cavern::rangePreset(i));};
 #if defined(CAVERN_ATLAS_VIEW180)
@@ -556,7 +614,21 @@ void loop() {
   }
   if(portraitLayout)game->portraitMode(adaptiveNative?"AUTO":rasterRequested==Raster::Native?"NATIVE":
     rasterRequested==Raster::Half?"HALF":rasterRequested==Raster::HalfEdges?"EDGE":rasterRequested==Raster::Noise0?"NOISE":"FULL");
-  const uint32_t now = micros(); game->advance(now - lastUs); lastUs = now;
+  const uint32_t now = micros();
+#if defined(CAVERN_ATLAS_COMPARE)
+  if(route.active&&game->paused())endRoute(false);
+  if(game->atlasTakeRotate()&&!route.active)setAtlasOrientation(!portraitLayout);
+  if(game->atlasTakeDemo()&&!route.active)startRoute();
+  const bool fromRoute=route.active;
+  const auto command=atlasRouteInput(route.frame);
+  if(fromRoute){for(unsigned i=0;i<6;++i)game->step(command);}
+  else game->advance(now-lastUs);
+  const float frameAlpha=fromRoute?1.f:game->alpha();
+#else
+  game->advance(now-lastUs);
+  const float frameAlpha=game->alpha();
+#endif
+  lastUs = now;
   simulationUs = micros() - now;
   serviceUs = serviceCalls = yieldUs = projectionAcquisitions = 0;
   const uint32_t projectionStart = micros();
@@ -585,12 +657,22 @@ void loop() {
   const auto current=game->game().pose();
   auto motion=current;
   if(benchDemand&&atlasBenchCase==1)motion.speed=1.f;
+#if defined(CAVERN_ATLAS_COMPARE)
+  const uint32_t frameMs=fromRoute?route.frame*100u:millis();
+  const bool hasTurn=fromRoute?command.x!=0.f:game->atlasTurningInput()||(benchDemand&&atlasBenchCase==2);
+  const bool touchLease=!fromRoute&&nativeDemand.wantsFast(frameMs,false);
+#else
   const uint32_t frameMs=millis();
-  const auto tier=atlasMotion.detect(motion,game->atlasTurningInput()||(benchDemand&&atlasBenchCase==2),
-      game->game().climbing(),frameMs,nativeDemand.wantsFast(frameMs,false));
+  const bool hasTurn=game->atlasTurningInput()||(benchDemand&&atlasBenchCase==2);
+  const bool touchLease=nativeDemand.wantsFast(frameMs,false);
+#endif
+  const auto tier=atlasMotion.detect(motion,hasTurn,game->game().climbing(),frameMs,touchLease);
   raster=game->paused()?Raster::PortraitNative:atlasMode==1?tier:
          atlasMode==2?Raster::AtlasFixedHalf:atlasMode==3?Raster::AtlasFixedThird:
          atlasMode==4?Raster::AtlasFixedQuarter:Raster::PortraitNative;
+#if defined(CAVERN_ATLAS_COMPARE)
+  raster=Cavern::atlasOrientation(raster,portraitLayout);
+#endif
 #else
   const bool active=benchDemand||nativeDemand.wantsFast(millis(),inputEdges.held())||game->game().pose().speed!=0;
   raster=(!fullRefresh&&active&&atlasMode==1)?Raster::Portrait:
@@ -629,8 +711,8 @@ void loop() {
   auto* compute = projectionParallel ? &measuredProjection : nullptr;
   tangents::cavern::Cavern::Projection projection;
   const bool began = banded ?
-    game->beginBandedFrame(projection,game->alpha(),projectionService,nullptr,flatFacesRequested,compute,vertexLightRequested,cornerCache,jobRows,surfaceMode,field,raster) :
-    game->beginFrame(game->alpha(),projectionService,nullptr,flatFacesRequested,compute,vertexLightRequested,cornerCache,jobRows,surfaceMode);
+    game->beginBandedFrame(projection,frameAlpha,projectionService,nullptr,flatFacesRequested,compute,vertexLightRequested,cornerCache,jobRows,surfaceMode,field,raster) :
+    game->beginFrame(frameAlpha,projectionService,nullptr,flatFacesRequested,compute,vertexLightRequested,cornerCache,jobRows,surfaceMode);
   if(!began){fail("Frame lifecycle rejected entry");return;}
   projectionUs = micros() - projectionStart;
   auto& rows = parallelRows && worker.ready() ?
@@ -660,7 +742,7 @@ void loop() {
       ++nativeAborts;return;
     }
 #if defined(CAVERN_ATLAS_VIEW180)
-    if(field>=0||raster!=Raster::PortraitNative){game->atlasPresentation(0);rasterDirty=true;nextField=0;++fieldFailures;return;}
+    if(field>=0||!Cavern::nativeRaster(raster)){game->atlasPresentation(0);rasterDirty=true;nextField=0;++fieldFailures;return;}
 #endif
     if(!Cavern::PortraitDemo&&(field>=0||raster!=Raster::Full)){
       // Pipeline has released DMA; next loop restores all rows from a new
@@ -672,7 +754,8 @@ void loop() {
     fail("Display transfer stopped safely");return;
   }
 #if defined(CAVERN_ATLAS_FULLSCREEN)
-  if(atlasMode==1&&!game->paused())atlasMotion.lease.completed(raster);
+  if(atlasMode==1&&!game->paused())atlasMotion.lease.completed(
+      Cavern::atlasLandscape(raster)&&Cavern::atlasDivisor(raster)==2?Raster::AtlasFixedHalf:raster);
 #endif
   lastField=field;lastPaused=game->paused();lastRaster=raster;rasterDirty=false;
   const bool portrait=Cavern::portraitRaster(raster);
@@ -682,9 +765,9 @@ void loop() {
   lastAtlasMode=atlasMode;
 #if defined(CAVERN_ATLAS_VIEWPORTS)
   lastAtlasView=atlasView;
-  if(Cavern::atlasFixed(raster)){
+  if(Cavern::atlasFixed(raster)||Cavern::atlasLandscape(raster)){
     const unsigned divisor=Cavern::atlasDivisor(raster);
-    lastSamples=Cavern::scaledAxis(atlasView,divisor)*Cavern::scaledAxis(240u,divisor);
+    lastSamples=Cavern::scaledAxis(Cavern::atlasLandscape(raster)?320u:atlasView,divisor)*Cavern::scaledAxis(240u,divisor);
   }
 #endif
   if(raster==Raster::PortraitNative)lastSamples=game->game().portraitView()*240u;
@@ -709,6 +792,25 @@ void loop() {
 #endif
   ++frames;
   const uint32_t completed = micros(); intervalUs = lastPresentUs ? completed - lastPresentUs : 0; lastPresentUs = completed;
+#if defined(CAVERN_ATLAS_COMPARE)
+  if(fromRoute){
+   if(stats.transmitted_pixels!=76800||stats.submissions!=30){endRoute(false);return;}
+   const auto st=game->game().status();
+   route.data[route.frame]={game->game().stateHash(),lastSamples,game->game().frameSteps(),projectionUs,
+       uint32_t(stats.present_us),route.frame?intervalUs:0u,uint16_t(st.collisions)};
+   if(++route.frame==RouteFrames){
+    Serial.printf("ROUTE PASS %u %c %u %u %u\n",route.pass,portraitLayout?'P':'L',unsigned(lcdHz),
+        unsigned(inputDrops-route.startDrops),unsigned(nativeAborts-route.startAborts));
+    for(unsigned i=0;i<RouteFrames;++i){const auto& v=route.data[i];
+     Serial.printf("R %u %u %08lx %lu %lu %lu %lu %lu %u\n",route.pass,i,(unsigned long)v.state,
+        (unsigned long)v.rays,(unsigned long)v.steps,(unsigned long)v.projectUs,(unsigned long)v.presentUs,
+        (unsigned long)v.intervalUs,unsigned(v.collisions));
+    }
+    if(++route.pass==4)endRoute(true);else startRoutePass();
+    lastUs=micros();lastPresentUs=0;
+   }
+  }
+#endif
   // Durable writes occur only after the actual joined frame, never in either
   // service callback. Readback is required before abandoning the older slot.
   const uint32_t persistenceStart = micros();

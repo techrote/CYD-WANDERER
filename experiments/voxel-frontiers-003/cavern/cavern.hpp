@@ -107,7 +107,7 @@ public:
  // production mutation for the whole prepare/present lifetime.
  // Caller-owned lifetime, under Session's mutation fence. Only the cursor
  // changes after startProjection; one frame's camera and settings are frozen.
- enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait,PortraitHalf,PortraitNative,PortraitEdges,PortraitNoise0,PortraitNoise1,AtlasFixedHalf,AtlasFixedThird,AtlasFixedQuarter};
+ enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait,PortraitHalf,PortraitNative,PortraitEdges,PortraitNoise0,PortraitNoise1,AtlasFixedHalf,AtlasFixedThird,AtlasFixedQuarter,AtlasLandscapeHalf,AtlasLandscapeThird,AtlasLandscapeQuarter};
  #if defined(CAVERN_PORTRAIT_DEMO)
  static constexpr bool PortraitDemo=true;
 #if defined(CAVERN_ATLAS_FULLSCREEN)
@@ -122,8 +122,19 @@ public:
  static constexpr unsigned PortraitView=160;
 #endif
  static constexpr unsigned PortraitPanel=Width-PortraitView;
- static constexpr bool atlasFixed(Raster r){return r>=Raster::AtlasFixedHalf;}
- static constexpr unsigned atlasDivisor(Raster r){return r==Raster::AtlasFixedQuarter?4u:r==Raster::AtlasFixedThird?3u:2u;}
+ static constexpr bool atlasFixed(Raster r){return r>=Raster::AtlasFixedHalf&&r<=Raster::AtlasFixedQuarter;}
+ static constexpr bool atlasLandscape(Raster r){return r>=Raster::AtlasLandscapeHalf&&r<=Raster::AtlasLandscapeQuarter;}
+ static constexpr unsigned atlasDivisor(Raster r){return r==Raster::AtlasFixedQuarter||r==Raster::AtlasLandscapeQuarter?4u:r==Raster::AtlasFixedThird||r==Raster::AtlasLandscapeThird?3u:2u;}
+ static constexpr Raster atlasOrientation(Raster r,bool portrait){
+  if(portrait)return r;
+  switch(r){
+  case Raster::PortraitNative:return Raster::Native;
+  case Raster::AtlasFixedHalf:return Raster::AtlasLandscapeHalf;
+  case Raster::AtlasFixedThird:return Raster::AtlasLandscapeThird;
+  case Raster::AtlasFixedQuarter:return Raster::AtlasLandscapeQuarter;
+  default:return r;
+  }
+ }
  static constexpr unsigned scaledAxis(unsigned n,unsigned d){return (n+d-1u)/d;}
  // Sample the exact center of each destination block, including a short final block.
  static constexpr float atlasSample(unsigned sample,unsigned extent,unsigned step){
@@ -143,7 +154,7 @@ public:
   portraitView_=view;return true;
  }
 #endif
- static constexpr bool portraitRaster(Raster r){return r>=Raster::Portrait;}
+ static constexpr bool portraitRaster(Raster r){return r>=Raster::Portrait&&r<=Raster::AtlasFixedQuarter;}
  static constexpr bool nativeRaster(Raster r){return r==Raster::Native||r==Raster::PortraitNative;}
  static constexpr bool halfRaster(Raster r){return r==Raster::Half||r==Raster::HalfEdges||r==Raster::PortraitHalf||r==Raster::PortraitEdges;}
  static constexpr bool edgeRaster(Raster r){return r==Raster::HalfEdges||r==Raster::PortraitEdges;}
