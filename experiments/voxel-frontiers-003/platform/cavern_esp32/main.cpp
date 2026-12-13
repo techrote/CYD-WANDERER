@@ -455,7 +455,7 @@ void setup() {
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
 #if defined(CAVERN_ATLAS_VIEW180)
 #if defined(CAVERN_ATLAS_FULLSCREEN)
-  Serial.println("ROOFED ATLAS / FULLSCREEN PORTRAIT 3-TIER ADAPTIVE / SETTLE 002");
+  Serial.println("ROOFED ATLAS / FULLSCREEN PORTRAIT 3-TIER ADAPTIVE / SETTLE 003");
   Serial.println("A native B auto3 C half D third E quarter | u menu | t/T diagnostic motion witnesses");
 #elif defined(CAVERN_ATLAS_VIEWPORTS)
   Serial.println("ROOFED ATLAS / PORTRAIT VIEWPORT LAB / FIELD 2");
@@ -496,6 +496,9 @@ void loop() {
 #if defined(CAVERN_ATLAS_FULLSCREEN)
     if(c=='t'||c=='T'){atlasBenchCase=c=='t'?1u:2u;atlasBenchUntil=millis()+4200u;}
     else if(c>='A'&&c<='E'){atlasBenchUntil=0;game->atlasPresentation(unsigned(c-'A'));rasterDirty=true;}
+    else if(c=='#')Serial.printf("ATLAS %lu %u %u %u %u %u %u\n",(unsigned long)frames,
+       unsigned(lastSamples),unsigned(intervalUs),unsigned(game->paused()),unsigned(nativeAborts),
+       unsigned(inputDrops),unsigned(game->atlasPresentation()));
     else
 #else
     if(c=='~'){atlasBenchUntil=millis()+7000u;}
@@ -668,6 +671,9 @@ void loop() {
     }
     fail("Display transfer stopped safely");return;
   }
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+  if(atlasMode==1&&!game->paused())atlasMotion.lease.completed(raster);
+#endif
   lastField=field;lastPaused=game->paused();lastRaster=raster;rasterDirty=false;
   const bool portrait=Cavern::portraitRaster(raster);
   lastSamples=Cavern::nativeRaster(raster)?(portrait?Cavern::PortraitView*240u:76800u):Cavern::halfRaster(raster)?(portrait?4800u:9600u):
