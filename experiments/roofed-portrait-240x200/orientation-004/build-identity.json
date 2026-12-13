@@ -1,0 +1,21 @@
+{
+  "commit": "d6256fbbc99e12595734c5da9441979d2db6bf8c",
+  "tree": "d824b925628928d649c7c451a96dedbe0a2736c0",
+  "source_sha256": "71150f9d96aab415d1e196ee486b057c834acef584ce4ba751b1ae76bcb1db82",
+  "environment": "cyd-roofed-atlas-fullscreen-compare",
+  "compiler": "xtensa-esp32-elf-g++.EXE (crosstool-NG esp-2021r2-patch5) 8.4.0",
+  "outputs": {
+    "bootloader.bin": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+    "firmware.bin": "38898040b43c06b737223b5959f38a6ac387d09a966088aa8bf6c0372ec25964",
+    "firmware.elf": "0b1e0805261a0782927080b9660f8a38581bdbdbbdcfdc48fce0f238b98ce431",
+    "firmware.map": "7f5d6b068617835c06464a8fcdcecc871e113abf3d389b1156356bb4bf6497d5",
+    "partitions.bin": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+    "resources.json": "2cb465893e80104c1015905b91a0769dcb69f8ad572ba30f34509fb11945ed87"
+  },
+  "build_environment_sha256": "72f1e8673c6e65103aeb8d02fbe037116ffc48f3ef435acf195c3ba6ac1c68b3",
+  "installed_source_inputs_sha256": "cf06c1f207cb312dcb2c0331cd0fa0ed662ca122322e1d5ba1a091a2fed80b85",
+  "utc": "2026-12-13T01:14:08Z",
+  "build": "PASS",
+  "app_bytes": 498640,
+  "app_git_blob": "9e49de94be837e9f2f25f8c0fe72bd6c7fd86925"
+}
