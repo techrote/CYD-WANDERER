@@ -1,0 +1,53 @@
+name: Selective mergedown 001 - exact-source compatibility
+on:
+  pull_request:
+    paths:
+      - 'tools/selective_mergedown/**'
+      - 'docs/selective-mergedown-001/A-*'
+      - '.github/workflows/selective-common-001.yml'
+  push:
+    branches: ['integration/selective-common-001']
+permissions:
+  contents: read
+jobs:
+  source-and-compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out actual PR head, never synthetic merge
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Record exact qualification context
+        env:
+          EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          mkdir -p qualification
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          def git(*args): return subprocess.check_output(['git', *args], text=True).strip()
+          Path('qualification/context.json').write_text(json.dumps({
+              'source_commit': git('rev-parse','HEAD'),
+              'source_tree': git('rev-parse','HEAD^{tree}'),
+              'event': os.environ['GITHUB_EVENT_NAME'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'expected_source': os.environ['EXPECTED_SOURCE'],
+              'dirty_before_checks': bool(git('status','--porcelain','--untracked-files=no')),
+              'physical':'NOT RUN',
+              'classification':'native witness'
+          }, indent=2)+'\n')
+          PY
+      - name: Authenticate frozen trees and retained archives
+        run: python3 tools/selective_mergedown/audit.py --output qualification/source-audit.json
+      - name: Exchange old and new journals across untouched cores
+        run: python3 tools/selective_mergedown/compatibility.py --cxx g++-13 --output qualification/compatibility
+      - name: Preserve source receipts, binary identities, journals and adverse logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selective-common-${{ github.event.pull_request.head.sha || github.sha }}
+          path: qualification/
+          if-no-files-found: error
