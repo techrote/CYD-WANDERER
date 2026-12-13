@@ -3,6 +3,7 @@
 #include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
+#include "field_rows.hpp"
 #if (defined(CAVERN_LAB_BIT_DDA) || defined(CAVERN_LAB_EVENT_DDA)) && (defined(CAVERN_LAB_BIT_DDA) && defined(CAVERN_LAB_EVENT_DDA) || defined(CAVERN_LAB_FIXED_DDA) || defined(CAVERN_LAB_MIXED_DDA) || defined(CAVERN_LAB_LEAN_COST) || defined(CAVERN_LAB_COST) || defined(CAVERN_LAB_SHARED_Y) || defined(CAVERN_LAB_GROUPED_PREFIX) || defined(CAVERN_LAB_BIN_PREFIX))
 #error Isolate exact integer suffix experiments
 #endif
@@ -106,7 +107,7 @@ public:
  // production mutation for the whole prepare/present lifetime.
  // Caller-owned lifetime, under Session's mutation fence. Only the cursor
  // changes after startProjection; one frame's camera and settings are frozen.
- enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait,PortraitHalf,PortraitNative,PortraitEdges,PortraitNoise0,PortraitNoise1};
+ enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait,PortraitHalf,PortraitNative,PortraitEdges,PortraitNoise0,PortraitNoise1,AtlasFixedHalf,AtlasFixedThird,AtlasFixedQuarter};
  #if defined(CAVERN_PORTRAIT_DEMO)
  static constexpr bool PortraitDemo=true;
 #if defined(CAVERN_ATLAS_VIEW180)
@@ -119,6 +120,27 @@ public:
  static constexpr unsigned PortraitView=160;
 #endif
  static constexpr unsigned PortraitPanel=Width-PortraitView;
+ static constexpr bool atlasFixed(Raster r){return r>=Raster::AtlasFixedHalf;}
+ static constexpr unsigned atlasDivisor(Raster r){return r==Raster::AtlasFixedQuarter?4u:r==Raster::AtlasFixedThird?3u:2u;}
+ static constexpr unsigned scaledAxis(unsigned n,unsigned d){return (n+d-1u)/d;}
+ // Sample the exact center of each destination block, including a short final block.
+ static constexpr float atlasSample(unsigned sample,unsigned extent,unsigned step){
+  const auto start=sample*step;
+  return (float(start)+float(extent-start<step?extent-start:step)*.5f-float(extent)*.5f)/220.f;
+ }
+ unsigned portraitView()const{
+#if defined(CAVERN_ATLAS_VIEWPORTS)
+  return portraitView_;
+#else
+  return PortraitView;
+#endif
+ }
+#if defined(CAVERN_ATLAS_VIEWPORTS)
+ bool portraitView(unsigned view){
+  if(view!=180&&view!=160&&view!=120)return false;
+  portraitView_=view;return true;
+ }
+#endif
  static constexpr bool portraitRaster(Raster r){return r>=Raster::Portrait;}
  static constexpr bool nativeRaster(Raster r){return r==Raster::Native||r==Raster::PortraitNative;}
  static constexpr bool halfRaster(Raster r){return r==Raster::Half||r==Raster::HalfEdges||r==Raster::PortraitHalf||r==Raster::PortraitEdges;}
@@ -170,7 +192,7 @@ public:
   unsigned height()const{return height_;}
   bool readyDisplayRow(unsigned y)const{
    const unsigned row=y/repeat_;
-   return row<next_&&(field_<0||unsigned(field_&1)==((row/(field_>=2?4u:1u))&1u))&&
+   return row<next_&&(field_<0||fieldSelects(field_,row))&&
       (!nativeRaster(raster_)||next_-row<=NativeStripRows)&&
       (!edgeRaster(raster_)||(y<edgeNext_&&edgeNext_-y<=NativeStripRows));
   }
@@ -280,6 +302,9 @@ private:
  uint16_t occupied_[LongForest?SizeX*SizeZ:1]{};
  unsigned edgeRays_=0;
  Raster imageRaster_=Raster::Full;
+#if defined(CAVERN_ATLAS_VIEWPORTS)
+ unsigned portraitView_=PortraitView;
+#endif
  alignas(float) uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
  bool accentFrame_=false;uint8_t drawDistance_=48,lastDrawDistance_=48,geometryMode_=0,lastGeometryMode_=0;uint32_t shapeChecks_=0;
  Pose state_{},previous_{};float cruise_=2.1f;

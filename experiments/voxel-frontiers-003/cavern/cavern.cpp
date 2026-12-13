@@ -1490,10 +1490,16 @@ void Cavern::startProjection(Projection& f,float alpha,void (*service)(void*),vo
  f.width_=portrait?(native?PortraitView:PortraitView/(portraitCoarseHalf?4:2)):native?Width:RenderWidth;
  f.height_=portrait?(native?Height:Height/2):native?Height:half?RenderHeight/2:RenderHeight;
  f.repeat_=native?1:half&&!portrait?4:2;
+#if defined(CAVERN_ATLAS_VIEWPORTS)
+ if(portrait){
+  f.width_=native?portraitView():scaledAxis(portraitView(),atlasFixed(f.raster_)?atlasDivisor(f.raster_):2u);
+  if(atlasFixed(f.raster_)){f.repeat_=atlasDivisor(f.raster_);f.height_=scaledAxis(Height,f.repeat_);}
+ }
+#endif
  f.focalY_=native?220.f:half&&!portrait?55.f:110.f;
  f.field_=(CrystalRun&&f.raster_==Raster::Full&&(field==0||field==1))
 #if defined(CAVERN_ATLAS_VIEW180)
-        ||(f.raster_==Raster::PortraitNative&&field>=0&&field<=3)
+        ||(f.raster_==Raster::PortraitNative&&field>=0&&field<=5)
 #endif
         ?field:-1;f.next_=f.edgeNext_=0;f.quantum_=jobRows==8?8:4;f.valid_=validOrigin;f.flat_=flatFaces;f.vertexLight_=vertexLight;f.cache_=cornerCache;f.surface_=surface;f.limit_=drawDistance_;lastDrawDistance_=f.limit_;f.geometry_=geometryMode_;lastGeometryMode_=f.geometry_;
  f.service_=service;f.context_=context;f.compute_=compute;
@@ -1583,7 +1589,7 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
    if(native&&!portrait&&f.valid_)prepareLabY(row,&o);
 #endif
    const bool noise=noiseRaster(f.raster_),phase=f.raster_==Raster::Noise1||f.raster_==Raster::PortraitNoise1;
-   const float portraitU=(py+.5f-f.height_*.5f)/f.focalY_;
+   const float portraitU=atlasFixed(f.raster_)?atlasSample(unsigned(py),Height,f.repeat_):(py+.5f-f.height_*.5f)/f.focalY_;
 #if defined(CAVERN_PORTRAIT_DEMO)
    const bool demoNative=f.raster_==Raster::PortraitNative;
    const auto* portraitCache=demoNative?std::launder(reinterpret_cast<const PortraitCache*>(job.cave->image_+PortraitCacheOffset)):nullptr;
@@ -1640,11 +1646,11 @@ void Cavern::projectThrough(Projection& f,unsigned internalEnd){
 #else
     const float u=portrait?portraitU:(px+.5f-f.width_*.5f)/(native?220.f:110.f);
 #endif
-    const float vp=portrait?(px+.5f-f.width_*.5f)/(native?220.f:((halfRaster(f.raster_)
+    const float vp=portrait?(atlasFixed(f.raster_)?atlasSample(unsigned(px),job.cave->portraitView(),f.repeat_):(px+.5f-f.width_*.5f)/(native?220.f:((halfRaster(f.raster_)
 #if defined(CAVERN_ATLAS_VIEW180)
           &&f.raster_!=Raster::PortraitEdges
 #endif
-          )?55.f:110.f)):v;
+          )?55.f:110.f))):v;
     const float fw=portrait?f.cp_-vp*f.sp_:forward;
 #if defined(CAVERN_LAB_ROW_BASE)
     if(native&&!portrait){dx=baseX+f.ch_*u;dz=baseZ-f.sh_*u;}
@@ -1814,7 +1820,7 @@ bool Cavern::refineEdges(Projection& f,unsigned end){
  if(f.owner_!=this||end>Height||end<f.edgeNext_||end-f.edgeNext_>NativeStripRows)return false;
  const auto& o=f.origin_;
  const bool portrait=portraitRaster(f.raster_);
- const unsigned width=portrait?PortraitView:Width, columnRepeat=portrait?
+ const unsigned width=portrait?portraitView():Width, columnRepeat=portrait?
 #if defined(CAVERN_ATLAS_VIEW180)
   2
 #else
@@ -1896,10 +1902,12 @@ void Cavern::renderRow(int y,int x,int count,uint16_t* out)const{
   }
   if(portraitRaster(imageRaster_)){
    const bool native=nativeRaster(imageRaster_),edges=edgeRaster(imageRaster_),half=halfRaster(imageRaster_);
-   const unsigned repeat=native||edges?1:half?4:2;
-   const auto* row=(native||edges)?image_+(edges?EdgeColorBase:0)+(unsigned(y)%NativeStripRows)*PortraitView
-                                  :image_+(y/2)*(PortraitView/repeat);
-   for(int i=0;i<count;++i)out[i]=x+i<int(PortraitPanel)?0:activePalette[row[(x+i-PortraitPanel)/repeat]];
+   const unsigned repeat=native||edges?1:atlasFixed(imageRaster_)?atlasDivisor(imageRaster_):half?4:2;
+   const unsigned rowRepeat=atlasFixed(imageRaster_)?repeat:2u;
+   const auto view=portraitView(); const int panel=int(Width-view);
+   const auto* row=(native||edges)?image_+(edges?EdgeColorBase:0)+(unsigned(y)%NativeStripRows)*view
+                                  :image_+(y/rowRepeat)*scaledAxis(view,repeat);
+   for(int i=0;i<count;++i)out[i]=x+i<panel?0:activePalette[row[(x+i-panel)/repeat]];
    return;
   }
   if(imageRaster_==Raster::Native){
