@@ -1,0 +1,64 @@
+{
+  "port": "COM13",
+  "chip": "ESP32 classic CYD",
+  "app_offset": "0x10000",
+  "app_bytes": 498640,
+  "app_sha256": "38898040b43c06b737223b5959f38a6ac387d09a966088aa8bf6c0372ec25964",
+  "image_md5_readback": "fdb426cba9d574e6094dd00b557efea5",
+  "source_sha256": "71150f9d96aab415d1e196ee486b057c834acef584ce4ba751b1ae76bcb1db82",
+  "commit": "d6256fbbc99e12595734c5da9441979d2db6bf8c",
+  "tree": "d824b925628928d649c7c451a96dedbe0a2736c0",
+  "environment": "cyd-roofed-atlas-fullscreen-compare",
+  "layout_protected": true,
+  "prior_app_backup": false,
+  "partitions": [
+    [
+      1,
+      2,
+      36864,
+      20480,
+      "nvs",
+      0
+    ],
+    [
+      1,
+      0,
+      57344,
+      8192,
+      "otadata",
+      0
+    ],
+    [
+      0,
+      16,
+      65536,
+      1310720,
+      "app0",
+      0
+    ],
+    [
+      0,
+      17,
+      1376256,
+      1310720,
+      "app1",
+      0
+    ],
+    [
+      1,
+      130,
+      2686976,
+      1441792,
+      "spiffs",
+      0
+    ],
+    [
+      1,
+      3,
+      4128768,
+      65536,
+      "coredump",
+      0
+    ]
+  ]
+}

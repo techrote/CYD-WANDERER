@@ -1,0 +1,2 @@
+portrait: 8 native 45 half 17 third; displacement 2.937; heading excursion 1.069 rad; contacts 0\nlandscape: 8 native 45 half 17 third; displacement 2.937; heading excursion 1.069 rad; contacts 0\ncommon square native spawn 0 differences of 57600; 140 coherent frames\n
+
