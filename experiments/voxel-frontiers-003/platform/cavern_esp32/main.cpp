@@ -288,7 +288,15 @@ void poll(void*) {
    const bool changed=inputEdges.offer(sample);
 #if defined(CAVERN_ATLAS_VIEW180)
 #if defined(CAVERN_ATLAS_FULLSCREEN)
-   if(changed&&sample.valid)nativeDemand.observeAtlasEdge(now);
+   if(changed&&sample.valid){
+#if defined(CAVERN_ATLAS_COMPARE)
+    // Recovering the edge filter on each orientation admits one neutral
+    // baseline sample. It is not interaction, and cannot consume a route tick.
+    if(!route.active||sample.down)nativeDemand.observeAtlasEdge(now);
+#else
+    nativeDemand.observeAtlasEdge(now);
+#endif
+   }
 #else
    nativeDemand.observe(now,sample.valid,sample.down,changed);
 #endif
@@ -504,7 +512,7 @@ void setup() {
 #if defined(CAVERN_ATLAS_VIEW180)
 #if defined(CAVERN_ATLAS_FULLSCREEN)
 #if defined(CAVERN_ATLAS_COMPARE)
-  Serial.println("ROOFED ATLAS / FULLSCREEN AUTO 3 SETTLE / ORIENTATION 004");
+  Serial.println("ROOFED ATLAS / FULLSCREEN AUTO 3 SETTLE / ORIENTATION 005");
   Serial.println("G rotate | Q matched ABBA demo/benchmark | ! cancel");
 #else
   Serial.println("ROOFED ATLAS / FULLSCREEN PORTRAIT 3-TIER ADAPTIVE / SETTLE 003");
