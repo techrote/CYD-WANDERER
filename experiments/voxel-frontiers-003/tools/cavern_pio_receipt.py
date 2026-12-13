@@ -48,12 +48,13 @@ def completed(source, target, env):
     portrait_demo = 'CAVERN_PORTRAIT_DEMO' in definitions
     atlas_fast = 'CAVERN_ATLAS_FAST' in definitions
     atlas_view180 = 'CAVERN_ATLAS_VIEW180' in definitions
+    atlas_fullscreen = 'CAVERN_ATLAS_FULLSCREEN' in definitions
     if sum(name in definitions for name in ('CAVERN_SURFACE_MESH', 'CAVERN_WIRE_PALETTE', 'CAVERN_EMPTY_BRICKS')) > 1:
         raise RuntimeError('Lab backends must remain isolated target images')
     resources.write_text(json.dumps(inspect_cavern(out / 'firmware.elf',
         longwood=longwood, nightwood=nightwood, shape_lab=shape_lab,
         native_default=native_default, lab_mesh=lab_mesh, wire_palette=wire_palette,
-        portrait_demo=portrait_demo, atlas_fast=atlas_fast, atlas_view180=atlas_view180), indent=2) + '\n')
+        portrait_demo=portrait_demo, atlas_fast=atlas_fast, atlas_view180=atlas_view180, atlas_fullscreen=atlas_fullscreen), indent=2) + '\n')
     outputs = [p for p in out.iterdir() if p.is_file() and p.suffix in ('.bin', '.elf', '.map')]
     outputs.append(resources)
     compiler = env.WhereIs(env.subst('$CXX')) or env.subst('$CXX')

@@ -110,7 +110,9 @@ public:
  enum class Raster:uint8_t {Full,Noise0,Noise1,Half,Native,HalfEdges,Portrait,PortraitHalf,PortraitNative,PortraitEdges,PortraitNoise0,PortraitNoise1,AtlasFixedHalf,AtlasFixedThird,AtlasFixedQuarter};
  #if defined(CAVERN_PORTRAIT_DEMO)
  static constexpr bool PortraitDemo=true;
-#if defined(CAVERN_ATLAS_VIEW180)
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+ static constexpr unsigned PortraitView=320;
+#elif defined(CAVERN_ATLAS_VIEW180)
  static constexpr unsigned PortraitView=180;
 #else
  static constexpr unsigned PortraitView=200;
@@ -257,7 +259,12 @@ private:
  struct PortraitAxis {RayY vertical;float forward;};
  struct PortraitCache {PortraitAxis axes[PortraitView];};
  static constexpr unsigned PortraitCacheOffset=NativeStripRows*PortraitView;
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+ static constexpr size_t AtlasImageBytes=PortraitCacheOffset+sizeof(PortraitCache);
+ static_assert(AtlasImageBytes>=ImageBytes,"Fullscreen native scratch aliases the fixed raster buffer only between frames");
+#else
  static_assert(PortraitCacheOffset+sizeof(PortraitCache)<=ImageBytes,"Native portrait cache fits unused indexed buffer");
+#endif
  static_assert(PortraitCacheOffset%alignof(PortraitCache)==0,"Aligned portrait cache");
 #endif
  struct ScanSpan { RayHit face{}; uint8_t axisCrossings=0; };
@@ -305,7 +312,13 @@ private:
 #if defined(CAVERN_ATLAS_VIEWPORTS)
  unsigned portraitView_=PortraitView;
 #endif
- alignas(float) uint8_t cells_[WorldBytes]{},image_[ImageBytes]{};uint16_t palette_[256]{},accentPalette_[256]{};
+ alignas(float) uint8_t cells_[WorldBytes]{};
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+ alignas(float) uint8_t image_[AtlasImageBytes]{};
+#else
+ alignas(float) uint8_t image_[ImageBytes]{};
+#endif
+ uint16_t palette_[256]{},accentPalette_[256]{};
  bool accentFrame_=false;uint8_t drawDistance_=48,lastDrawDistance_=48,geometryMode_=0,lastGeometryMode_=0;uint32_t shapeChecks_=0;
  Pose state_{},previous_{};float cruise_=2.1f;
 #if defined(CAVERN_EMPTY_BRICKS)
@@ -319,14 +332,16 @@ private:
 #endif
  uint32_t ticks_=0,revision_=0,frameSteps_=0,scanReused_=0;uint16_t collisions_=0;
  uint8_t restored_=0,discoveries_=0,checkpoint_=0,maxRaySteps_=0;
- // ±1 is active, ±2 is suspended intent awaiting a fresh action, 0 is idle.
+ // �1 is active, �2 is suspended intent awaiting a fresh action, 0 is idle.
  int8_t climbDirection_=0,ladder_=-1;bool complete_=false,collisionLast_=false;
  void set(int,int,int,uint8_t);void carve(int,int,int,int,int,int);void build();void inspect(const Input&);
  int nearLadder(float,float)const;void recover();uint8_t rayColor(const RayHit&,float,float,float,float,float,float)const;
 };
 static_assert(Cavern::WorldBytes+(Cavern::LongForest?2*Cavern::SizeX*Cavern::SizeZ:0)==(Cavern::ShapeLab?12096:Cavern::LongForest?10752:6144),"Packed volume budget");
 static_assert(Cavern::ImageBytes==19200,"One indexed 160x120 research image");
-#if defined(CAVERN_ATLAS_FAST)
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+static_assert(sizeof(Cavern)<=82*1024,"Fullscreen Atlas supports shared native scratch and fixed raster in one bounded arena");
+#elif defined(CAVERN_ATLAS_FAST)
 static_assert(sizeof(Cavern)<=70*1024,"Portrait Atlas dedicated 70 KiB arena");
 #else
 static_assert(sizeof(Cavern)<=(Cavern::LongForest?32768:28672),"Bounded cavern research arena");

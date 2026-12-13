@@ -18,12 +18,19 @@ class Session {
  bool demoLookLatch_=true;
  int demoX_=0,demoY_=0,demoMotion_=0;
  float demoTurn_=0,demoDrive_=0;
- int demoTop()const{return int(game_.portraitView());}
+ int demoTop()const{
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+  // Match the 240x160 control boundary, independent of the actual viewport.
+  return 160;
+#else
+  return int(game_.portraitView());
+#endif
+ }
 #if defined(CAVERN_ATLAS_VIEW180)
  static constexpr int DemoMenuRow=58;
  int demoFooter()const{return demoTop()+2*DemoMenuRow;}
  enum : unsigned {DemoModeCount=
-#if defined(CAVERN_ATLAS_VIEWPORTS)
+#if defined(CAVERN_ATLAS_VIEWPORTS) && !defined(CAVERN_ATLAS_FULLSCREEN)
   9
 #else
   5
@@ -34,14 +41,24 @@ class Session {
 #else
  int demoMenuRow()const{return DemoMenuRow;}
 #endif
- unsigned demoMode_=0;
+ unsigned demoMode_=
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+  1u
+#else
+  0u
+#endif
+ ;
  static const char* demoModeLabel(unsigned i){
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+  constexpr const char* labels[]={"NATIVE","AUTO 3 TIER","FIXED HALF","FIXED THIRD","FIXED QUARTER"};
+#else
   constexpr const char* labels[]={"NATIVE","ADAPTIVE","CORNERS","FIELD 1","FIELD 4","FIELD 2","FIXED HALF","FIXED THIRD","FIXED QUARTER"};
+#endif
   return labels[i%DemoModeCount];
  }
  int footerY()const{return demoTop()+2*demoMenuRow();}
  int demoMenuItem(int x,int y)const{
-#if defined(CAVERN_ATLAS_VIEWPORTS)
+#if defined(CAVERN_ATLAS_VIEWPORTS) && !defined(CAVERN_ATLAS_FULLSCREEN)
   if(y>=footerY())return x>=173?7:6;
 #else
   if(y>=footerY())return 6;
@@ -68,7 +85,7 @@ class Session {
     if(item!=demoMenuItem(demoX_,demoY_))return;
 #if defined(CAVERN_ATLAS_VIEW180)
     if(item==6){demoMode_=(demoMode_+1)%DemoModeCount;return;}
-#if defined(CAVERN_ATLAS_VIEWPORTS)
+#if defined(CAVERN_ATLAS_VIEWPORTS) && !defined(CAVERN_ATLAS_FULLSCREEN)
     if(item==7){atlasView(game_.portraitView()==180?160:game_.portraitView()==160?120:180);return;}
 #endif
 #endif
@@ -96,6 +113,9 @@ class Session {
   }
  }
  void demoRow(int y,int x,int n,uint16_t*out)const{
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+  if(!paused_)return; // no scene writes at all from the UI outside the menu
+#endif
   using namespace overlay;
   const int px=y;
   constexpr auto panel=rgb565(10,20,28),dark=rgb565(5,11,18),ink=rgb565(215,234,230),
@@ -116,7 +136,7 @@ class Session {
 #if defined(CAVERN_ATLAS_VIEW180)
     if(py>=footerY()){
      c=py==footerY()?mint:dark;
-#if defined(CAVERN_ATLAS_VIEWPORTS)
+#if defined(CAVERN_ATLAS_VIEWPORTS) && !defined(CAVERN_ATLAS_FULLSCREEN)
      if(letters(px,py,7,footerY()+8,demoModeLabel(demoMode_)))c=ink;
      if(px==173)c=rail;
      if(letters(px,py,182,footerY()+8,game_.portraitView()==180?"H 180":game_.portraitView()==160?"H 160":"H 120"))c=mint;
@@ -172,6 +192,9 @@ public:
  const Cavern& game()const{return game_;}bool paused()const{return paused_;}bool frameActive()const{return frame_;}uint32_t dropped()const{return dropped_;}
 #if defined(CAVERN_ATLAS_VIEW180)
  unsigned atlasPresentation()const{return demoMode_;}
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+ bool atlasTurningInput()const{return !paused_&&demoContact_==DemoContact::Pad&&demoTurn_!=0.f;}
+#endif
 #if defined(CAVERN_ATLAS_VIEWPORTS)
  bool atlasView(unsigned height){
   if(frame_||height==game_.portraitView()||!game_.portraitView(height))return false;
@@ -188,6 +211,9 @@ public:
  bool cleanView()const{return cleanView_;}
  bool bootControl(){
   if(frame_)return false;
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+  return pause(!paused_);
+#else
   if(paused_)return pause(false);
   cleanView_=!cleanView_;
 #if defined(CAVERN_PORTRAIT_DEMO)
@@ -195,6 +221,7 @@ public:
 #endif
   input_.cleanWorld(cleanView_&&!portrait_);
   return true;
+#endif
  }
  bool pause(bool value){if(frame_)return false;
 #if defined(CAVERN_PORTRAIT_DEMO)
