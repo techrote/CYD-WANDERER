@@ -242,7 +242,11 @@ void poll(void*) {
   if constexpr(tangents::cavern::Cavern::PortraitDemo){
    const bool changed=inputEdges.offer(sample);
 #if defined(CAVERN_ATLAS_VIEW180)
+#if defined(CAVERN_ATLAS_FULLSCREEN)
+   if(changed&&sample.valid)nativeDemand.observeAtlasEdge(now);
+#else
    nativeDemand.observe(now,sample.valid,sample.down,changed);
+#endif
 #endif
    if(!changed){++coalescedAcquisitions;return;}
   }
@@ -451,7 +455,7 @@ void setup() {
   rd = wr = 0; overflow = false; flatFacesRequested = lastFlatFaces = false; ready = true; lastUs = micros(); bootstrapUs = lastUs - start; ledcWrite(0, 200);
 #if defined(CAVERN_ATLAS_VIEW180)
 #if defined(CAVERN_ATLAS_FULLSCREEN)
-  Serial.println("ROOFED ATLAS / FULLSCREEN PORTRAIT 3-TIER ADAPTIVE");
+  Serial.println("ROOFED ATLAS / FULLSCREEN PORTRAIT 3-TIER ADAPTIVE / SETTLE 002");
   Serial.println("A native B auto3 C half D third E quarter | u menu | t/T diagnostic motion witnesses");
 #elif defined(CAVERN_ATLAS_VIEWPORTS)
   Serial.println("ROOFED ATLAS / PORTRAIT VIEWPORT LAB / FIELD 2");
@@ -578,8 +582,9 @@ void loop() {
   const auto current=game->game().pose();
   auto motion=current;
   if(benchDemand&&atlasBenchCase==1)motion.speed=1.f;
-  auto tier=atlasMotion.detect(motion,game->atlasTurningInput()||(benchDemand&&atlasBenchCase==2),game->game().climbing());
-  if(benchDemand&&atlasBenchCase==1&&!game->atlasTurningInput())tier=Raster::AtlasFixedHalf;
+  const uint32_t frameMs=millis();
+  const auto tier=atlasMotion.detect(motion,game->atlasTurningInput()||(benchDemand&&atlasBenchCase==2),
+      game->game().climbing(),frameMs,nativeDemand.wantsFast(frameMs,false));
   raster=game->paused()?Raster::PortraitNative:atlasMode==1?tier:
          atlasMode==2?Raster::AtlasFixedHalf:atlasMode==3?Raster::AtlasFixedThird:
          atlasMode==4?Raster::AtlasFixedQuarter:Raster::PortraitNative;
@@ -595,7 +600,9 @@ void loop() {
 #endif
   nativeDemand.cancelled=false;
 #if defined(CAVERN_ATLAS_FULLSCREEN)
-  nativeDemand.armed=atlasMode==1&&!game->paused()&&Cavern::nativeRaster(raster)&&!inputEdges.held();
+  // A held but motionless finger must not block native forever. New touch
+  // coordinates, presses and releases still yield at the next DMA strip.
+  nativeDemand.armed=atlasMode==1&&!game->paused()&&Cavern::nativeRaster(raster);
 #else
   nativeDemand.armed=adaptiveNative&&Cavern::nativeRaster(raster);
 #endif

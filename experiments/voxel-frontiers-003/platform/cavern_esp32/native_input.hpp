@@ -21,6 +21,10 @@ struct NativeDemand {
  bool armed=false,cancelled=false,active=false;
  uint32_t last=0;
  bool wantsFast(uint32_t now,bool held)const{return held||(active&&uint32_t(now-last)<220);}
+ void observeAtlasEdge(uint32_t now){
+  last=now;active=true;
+  if(armed)cancelled=true;
+ }
  // A release starts the idle lease; a fresh press lets the caller cut the
  // current stationary native render after the next safely drained strip.
  void observe(uint32_t now,bool valid,bool down,bool changed){
