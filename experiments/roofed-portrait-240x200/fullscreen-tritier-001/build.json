@@ -1,0 +1,29 @@
+{
+  "commit": "5ff821232d3c126322b72dbc7bc87658e8b3ff93",
+  "tree": "a71aef973e37b9721c1f3a297a87f8720f140c55",
+  "source_sha256": "59f5d8d4d8a3b228864588a7a9717122ec8dae9cb529e2ce4bdbbc08af8988c2",
+  "environment": "cyd-roofed-atlas-fullscreen-tritier",
+  "dirty": false,
+  "app_sha": "9d84af4fcde02345ef72bc03f3453853c863861ec939fb617de5042e10fe1483",
+  "app_fs_sha": "9d84af4fcde02345ef72bc03f3453853c863861ec939fb617de5042e10fe1483",
+  "static": {
+    "magic": 1413959217,
+    "version": 1,
+    "mode": 3,
+    "engine_bytes": 79224,
+    "mode_storage_bytes": 79100,
+    "dma_strip_bytes": 5120,
+    "dma_strip_count": 2,
+    "worker_stack_bytes": 4096,
+    "loop_stack_bytes": 8192,
+    "touch_queue_bytes": 384,
+    "elf_section": ".flash.rodata",
+    "elf_section_flags": 3,
+    "address": 1061219156
+  },
+  "render_dimensions": [
+    240,
+    320
+  ],
+  "limit": 83968
+}
