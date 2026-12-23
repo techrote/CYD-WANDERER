@@ -16,6 +16,7 @@ Source `5ff821232d3c126322b72dbc7bc87658e8b3ff93`, Git tree
 `a71aef973e37b9721c1f3a297a87f8720f140c55`, source fingerprint
 `59f5d8d4d8a3b228864588a7a9717122ec8dae9cb529e2ce4bdbbc08af8988c2`.
 The local clean build receipt names `cyd-roofed-atlas-fullscreen-tritier`.
+All 46 recorded project build inputs were independently rehashed and match.
 Read-only verification found the expected Fullscreen identity and fingerprint
 inside its 500,208-byte app. SHA-256
 `9d84af4fcde02345ef72bc03f3453853c863861ec939fb617de5042e10fe1483`
@@ -59,3 +60,8 @@ Private build logs, owner paths and firmware binaries were not copied.
 The receipts and this index are openable on the published review ref; main
 and the independent firmware drafts are unchanged. [Renderer evidence and
 PR lanes](RENDERER-EVIDENCE-2026-12-13.md) remains the owning crosswalk.
+
+[CYD evidence gallery](https://techrote.github.io/cyd-evidence/#com14) indexes
+these three distinct records and the separate Main review work. Receipt
+attributes disable Git newline conversion so downloaded JSON retains the
+original handoff byte hashes above.
