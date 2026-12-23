@@ -6,7 +6,7 @@ The three records below describe different workloads and revisions.
 
 | Run | Exact source | Scope and openable evidence |
 | --- | --- | --- |
-| Earlier fixed 240×200 viewport | [aa8b0459](https://github.com/techrote/CYD-WANDERER/commit/aa8b04593ff4a221653b8c3a6d23a1b0589e7714) | 48,000 samples; [host witness and retained output](https://github.com/techrote/CYD-WANDERER/tree/5ba412931ae112f9c02be95492fcb7d65042b98b/experiments/roofed-portrait-240x200). Host equality is not board FPS. |
+| Earlier fixed 240Ã—200 viewport | [aa8b0459](https://github.com/techrote/CYD-WANDERER/commit/aa8b04593ff4a221653b8c3a6d23a1b0589e7714) | 48,000 samples; [host witness and retained output](https://github.com/techrote/CYD-WANDERER/tree/5ba412931ae112f9c02be95492fcb7d65042b98b/experiments/roofed-portrait-240x200). Host equality is not board FPS. |
 | COM14 Fullscreen 001 | [5ff82123](https://github.com/techrote/CYD-WANDERER/commit/5ff821232d3c126322b72dbc7bc87658e8b3ff93) | Recovered [bench](evidence/roof-atlas/com14-fullscreen-001/com14-fullscreen001-bench.json) and [flash receipt](evidence/roof-atlas/com14-fullscreen-001/com14-fullscreen001-flash.json); full panel with adaptive sampling. |
 | COM13 Orientation 005 | [e132eca6](https://github.com/techrote/CYD-WANDERER/commit/e132eca60475f6a5d2753f8ce89dd5cc904637eb) | [Board comparison](https://github.com/techrote/CYD-WANDERER/blob/5ba412931ae112f9c02be95492fcb7d65042b98b/experiments/roofed-portrait-240x200/orientation-005/COM13.md); four orientation passes, Auto 3 Settle. |
 
@@ -45,8 +45,11 @@ session. Native full-panel samples are 76,800; half 19,200; third 8,560;
 quarter 4,800. The final fixed-tier rows have different poses, so this is not
 a matched quality/FPS comparison. Firmware intervals do not establish optical
 refresh, touch-to-photon latency, or perceptual hitch removal. These are the
-historical receipts, not a new run. No representative COM14 pixel frame was
-provided: do not caption COM13 or host images as this run.
+historical receipts, not a new run. No matching original COM14 Fullscreen 001 frame was found in the available
+Main VISI0NS/Diviner threads (including compressed history), retained WANDERER
+intake artifacts or local graphics evidence. Nothing recovered binds a pixel
+frame to this exact app/run; no substitute image is attached. This evidence-only
+change is ready for review with that documented availability limit.
 
 ## Receipt integrity and availability
 
