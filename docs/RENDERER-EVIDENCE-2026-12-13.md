@@ -2,6 +2,16 @@
 
 Status: evidence reconciliation only, Draft/HOLD. This note records independent lines of work. It does not change source selection or physical acceptance, ship firmware, or combine research targets.
 
+## Roof Atlas: three distinct receipts
+
+The [Roof Atlas evidence index](ROOF-ATLAS-EVIDENCE.md) now recovers the two
+COM14 Fullscreen 001 receipts at source `5ff82123`, tree `a71aef97`.
+That source is already an ancestor of qualified `5ba41293`; recording evidence
+requires no firmware integration. Keep this run separate from the earlier
+`aa8b0459` fixed 240×200 host witness and the following COM13 record.
+PRs #13/#14/#19/#21 and this #23 remain distinct drafts, not prerequisites
+for indexing those historical receipts.
+
 ## COM13: fullscreen Auto 3 Settle, orientation 005
 
 - [Exact source e132eca](https://github.com/techrote/CYD-WANDERER/commit/e132eca60475f6a5d2753f8ce89dd5cc904637eb), reachable on `dot/roofed-atlas-orientation-qualified`; [exact app archive 8385f37](https://github.com/techrote/CYD-WANDERER/commit/8385f372675137c57eba0aea6ea203a8225eb288). App-only write: 498,656 bytes, SHA-256 `1d0cebf88222c5083c512fe9be74fedfd218ce2fae3c504cdcf9b906c7bce5ee`; protected regions unchanged; COM14 untouched.
