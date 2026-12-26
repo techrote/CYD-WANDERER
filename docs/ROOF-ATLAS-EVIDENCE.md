@@ -1,7 +1,11 @@
 # Roof Atlas evidence index
 
+[Orientation 005 prerelease](https://github.com/techrote/CYD-WANDERER/releases/tag/roof-atlas-orientation-005) · [COM13 original image and measurements](https://github.com/techrote/CYD-WANDERER/tree/5ba412931ae112f9c02be95492fcb7d65042b98b/experiments/roofed-portrait-240x200/orientation-005) · [Host gallery](https://techrote.github.io/cyd-evidence/#com14)
+
+The release uses the COM13 app from the qualified archive. The COM14 receipts below belong to Fullscreen 001. The 16 gallery renders illustrate that earlier source and are separate from the orientation benchmark.
+
 Reconciled 23 December 2026. Evidence-only update on the existing renderer
-review draft [#23](https://github.com/techrote/CYD-WANDERER/pull/23).
+review [#23](https://github.com/techrote/CYD-WANDERER/pull/23).
 The three records below describe different workloads and revisions.
 
 | Run | Exact source | Scope and openable evidence |
@@ -60,8 +64,7 @@ flash SHA-256:
 `5f58d52a88f1ae5f062b6b3f9d1ebc61e0bb2165909526503b4e251cd2d1214d`.
 Private build logs, owner paths and firmware binaries were not copied.
 
-The receipts and this index are openable on the published review ref; main
-and the independent firmware drafts are unchanged. [Renderer evidence and
+The receipts and index merged in #23. Independent firmware reviews remain separate. [Renderer evidence and
 PR lanes](RENDERER-EVIDENCE-2026-12-13.md) remains the owning crosswalk.
 
 [CYD evidence gallery](https://techrote.github.io/cyd-evidence/#com14) indexes
