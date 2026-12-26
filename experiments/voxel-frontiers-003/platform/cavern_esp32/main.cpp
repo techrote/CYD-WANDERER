@@ -512,7 +512,7 @@ void setup() {
 #if defined(CAVERN_ATLAS_VIEW180)
 #if defined(CAVERN_ATLAS_FULLSCREEN)
 #if defined(CAVERN_ATLAS_COMPARE)
-  Serial.println("ROOFED ATLAS / FULLSCREEN AUTO 3 SETTLE / ORIENTATION 005");
+  Serial.println("ROOFED ATLAS / FULLSCREEN AUTO 3 SETTLE / ORIENTATION 006");
   Serial.println("G rotate | Q matched ABBA demo/benchmark | ! cancel");
 #else
   Serial.println("ROOFED ATLAS / FULLSCREEN PORTRAIT 3-TIER ADAPTIVE / SETTLE 003");

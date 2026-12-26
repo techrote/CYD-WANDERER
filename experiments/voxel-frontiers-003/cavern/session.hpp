@@ -139,18 +139,42 @@ class Session {
    return n<5&&k<int(std::strlen(s))&&(glyph(s[k],v-by)&(16u>>n));
   };
 #if defined(CAVERN_ATLAS_COMPARE)
-  const int stop=portrait_?std::min(n,int(Width)-demoTop()-x):n;
-#else
-  const int stop=std::min(n,int(Width)-demoTop()-x);
+  // Touch uses floor(screen * logical / native). Map cell boundaries
+  // back with ceil, but rasterize each glyph directly on the LCD grid.
+  if(!portrait_){
+   const auto left=[](int u){return (u*320+239)/240;};
+   const auto edge=[](int v){return (v*240+319)/320;};
+   const int top=edge(demoTop()),middle=edge(demoTop()+demoMenuRow()),foot=edge(footerY());
+   if(y<top)return;
+   const bool footer=y>=foot;
+   const int row=y>=middle;
+   const int y0=footer?foot:row?middle:top,y1=footer?240:row?foot:middle;
+   const int edges[]={0,left(footer?130:80),left(footer?186:160),320};
+   const char* labels[]={"RESUME","INSPECT","RANGE","RETURN","LEVEL","CRUISE"};
+   const char* actions[]={demoModeLabel(demoMode_),"ROTATE","DEMO"};
+   for(int col=0;col<3;++col){
+    const int l=edges[col],r=edges[col+1];
+    const char* text=footer?actions[col]:labels[row*3+col];
+    const bool range=!footer&&row==0&&col==2;
+    const int tx=(l+r-int(std::strlen(text))*12+2)/2;
+    const int ty=(y0+y1-14)/2-(range?6:0);
+    for(int u=std::max(x,l);u<std::min(x+n,r);++u){
+     auto c=y==top||y==foot?mint:y==middle||u==l?rail:dark;
+     if(u>=tx&&y>=ty&&letters((u-tx)/2,(y-ty)/2,0,0,text))c=ink;
+     if(range&&letters(u,y,(l+r-11)/2,y1-12,
+         game_.drawDistance()==18?"18":game_.drawDistance()==24?"24":"48"))c=mint;
+     out[u-x]=c;
+    }
+   }
+   return;
+  }
 #endif
+  const int stop=std::min(n,int(Width)-demoTop()-x);
   for(int i=0;i<stop;++i){
 #if defined(CAVERN_ATLAS_COMPARE)
-   const int px=portrait_?y:(x+i)*240/320;
-   const int py=portrait_?319-x-i:y*320/240;
-   if(py<demoTop())continue;
-#else
-   const int py=319-x-i;
+   const int px=y;
 #endif
+   const int py=319-x-i;
    auto c=panel;
    if(py==demoTop())c=mint;
    else if(paused_){
