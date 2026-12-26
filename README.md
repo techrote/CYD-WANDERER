@@ -1,8 +1,26 @@
 # CYD WANDERER
 
-[Roof Atlas evidence: COM14 Fullscreen 001, COM13 Orientation 005, and the earlier host witness](docs/ROOF-ATLAS-EVIDENCE.md). Evidence review draft #23; firmware lanes retain their separate status.
+[Download Roof Atlas 005](https://github.com/techrote/CYD-WANDERER/releases/tag/roof-atlas-orientation-005) · [Browse the Roof Atlas gallery](https://techrote.github.io/cyd-evidence/#com14) · [Compare the three runs](docs/ROOF-ATLAS-EVIDENCE.md)
 
-**Current work:** [stock COM14 baseline](docs/stock-baseline-com14.md) and [Wanderer 004](wanderer-004/README.md), which adds three-zone movement and in-scene transfers, with BOOT to open the stock controls. Hardware qualification of 004 is pending.
+## Roof Atlas · Portrait and landscape
+
+Explore the same route in both orientations. **Auto 3 Settle** lowers the sampling cost during movement and restores detail at rest. Use **ROTATE** (`G`) to change orientation or **DEMO** (`Q`) to run the comparison. Touch, BOOT or `!` cancels the run.
+
+| COM13 route | Portrait | Landscape |
+|---|---:|---:|
+| Native sampling | 3.55 FPS | 3.52 FPS |
+| Half resolution | 9.21 FPS | 10.64 FPS |
+| Third resolution | 17.52 FPS | 18.92 FPS |
+
+[Orientation 005 evidence](https://github.com/techrote/CYD-WANDERER/tree/5ba412931ae112f9c02be95492fcb7d65042b98b/experiments/roofed-portrait-240x200/orientation-005) covers four 70-frame passes on one classic CYD at 80 MHz LCD clock. The numbers measure firmware throughput. [Evidence PR #23](https://github.com/techrote/CYD-WANDERER/pull/23) brought the receipts into main. The [firmware tag](https://github.com/techrote/CYD-WANDERER/releases/tag/roof-atlas-orientation-005) points to the separately tested source.
+
+**Check the layout first.** The app-only binary requires a matching bootloader and partition table. The release notes include slot sizes, backup guidance and the image hash. For the broader effects collection, see [VISI0NS](https://github.com/techrote/CYD-VISI0NS/tree/main/docs/fx-atlas/release-2026-12).
+
+## Earlier builds
+
+[008 · Free steering](https://github.com/techrote/CYD-WANDERER/releases/tag/wanderer-008) · [010 · Elevated forest camera with control limitation](https://github.com/techrote/CYD-WANDERER/releases/tag/wanderer-010)
+
+**Historical baseline:** [stock COM14 baseline](docs/stock-baseline-com14.md) and [Wanderer 004](wanderer-004/README.md), which adds three-zone movement and in-scene transfers, with BOOT to open the stock controls. This checkpoint predates the later steering and Roof Atlas builds.
 
 > **Baseline reset.** The standalone re-creation below and the [guided-travel experiment](direct-visions/README.md) are archived prototypes, not the foundation for CYD-WANDERER. The next baseline is unmodified CYD-VISI0NS, qualified on the actual CYD with original atlas scene #090 and its native display pipeline. Do not flash these experiments as the baseline.
 
@@ -31,4 +49,3 @@ Compile `tests/preview.cpp` with C++17 and the `src` include path (for example `
 Serial at 115200: `?` prints status; `o`, `c`, and `l` tap the projected overlook, grove and landing. `w` tries an unwalkable spot from the opening. These test the same picking and walking code, not the touch surface itself.
 
 After a fresh boot, `powershell -ExecutionPolicy Bypass -File tests/commission.ps1 -Port COM14` runs the on-board route and out-and-back scene-switch smoke test. Do not touch the panel until it finishes.
-
