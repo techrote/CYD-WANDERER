@@ -1,12 +1,16 @@
 # CYD WANDERER
 
-[Download Roof Atlas 005](https://github.com/techrote/CYD-WANDERER/releases/tag/roof-atlas-orientation-005) · [Browse the Roof Atlas gallery](https://techrote.github.io/cyd-evidence/#com14) · [Compare the three runs](docs/ROOF-ATLAS-EVIDENCE.md)
+[Download Roof Atlas 006](https://github.com/techrote/CYD-WANDERER/releases/tag/roof-atlas-orientation-006) · [Browse the Roof Atlas gallery](https://techrote.github.io/cyd-evidence/#com14) · [Compare the three runs](docs/ROOF-ATLAS-EVIDENCE.md)
 
 ## Roof Atlas · Portrait and landscape
 
 Explore the same route in both orientations. **Auto 3 Settle** lowers the sampling cost during movement and restores detail at rest. Use **ROTATE** (`G`) to change orientation or **DEMO** (`Q`) to run the comparison. Touch, BOOT or `!` cancels the run.
 
-| COM13 route | Portrait | Landscape |
+**006 fixes the landscape menu after ROTATE.** The labels are larger, with the same touch boundaries. COM14 passed a cold boot and owner retest after an app-only upgrade. [Compare the menus and read the test results](https://techrote.github.io/cyd-evidence/full-images.html#rotate).
+
+For a fresh 4 MiB ESP32-2432S028R with ILI9341, follow the [full-image guide](https://github.com/techrote/CYD-WANDERER/releases/tag/roof-atlas-orientation-006). Only the FULL-4MB file goes at zero. It replaces all existing data. The 006 full bundle was verified offline.
+
+| COM13 route · 005 | Portrait | Landscape |
 |---|---:|---:|
 | Native sampling | 3.55 FPS | 3.52 FPS |
 | Half resolution | 9.21 FPS | 10.64 FPS |
